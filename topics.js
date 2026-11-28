@@ -3,14 +3,14 @@
 // make a proposal they can easily identify what in ai world they want fixed ... connect to the policy section ... give
 // people a clear idea of ai safety"). data/ai_effects.json: areas, each with effects, their dated evidence, the rules
 // that reach them (linked to AI governance) and the recurring asks that cover them. Click an effect for its record.
-(function () {
+(() => {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const src = (u, label = "source") => (u ? ` <a href="${esc(u)}" rel="noopener" target="_blank" class="src">${esc(label)}<span class="visually-hidden"> (opens in a new tab)</span></a>` : "");
   const LEAD = new Set(["lead filer", "filed (named in proxy)"]);
   const median = (v) => { const s = [...v].sort((a, b) => a - b), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
   const pct = (v) => (v == null ? "none" : `${Math.round(v)}%`);
 
-  window.renderTopics = function (data) {
+  window.renderTopics = (data) => {
     const el = document.getElementById("tab-topics");
     if (!el || el.dataset.built) return;
     const A = data.asks || {}, G = data.graph && data.graph.nodes ? data.graph : { nodes: [], edges: [] };
@@ -75,9 +75,7 @@
     };
     const draw = (E) => {
       const areas = (E && E.areas) || [];
-      const nEf = areas.reduce((n, a) => n + (a.effects || []).length, 0);
       el.innerHTML = `<h2>Effects of AI</h2>
-        <p class="intro">${areas.length} areas and ${nEf} effects, grouped by this site, as of ${D(E.updated)}. Click an effect for its evidence, the rules that reach it (with links to AI governance) and the investor asks that cover it. "No ask yet" marks effects no recurring shareholder ask covers in this dataset. Support figures leave out proposals lead-filed by filers critical of ESG.</p>
         <div class="tp-grid">${areas.map(areaCard).join("")}</div>`;
       el.addEventListener("click", (e) => {
         const al = e.target.closest("[data-al]");
@@ -85,7 +83,7 @@
           // Opens the folded safety asks below and brings that ask into view.
           e.preventDefault();
           const f = document.getElementById("fold-asks");
-          if (f) { f.open = true; setTimeout(() => { const t = document.getElementById("ask-" + al.dataset.al); (t || f).scrollIntoView({ block: "start" }); }, 150); }
+          if (f) { f.open = true; setTimeout(() => { const t = document.getElementById("ask-" + al.dataset.al); if (t && t.tagName === "DETAILS") t.open = true; (t || f).scrollIntoView({ block: "start" }); }, 150); }
           return;
         }
         const b = e.target.closest(".tp-ef");

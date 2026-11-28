@@ -723,7 +723,9 @@ button:active:not([disabled]) { transform: scale(.98); }
   @page { margin: 22mm 20mm; }
 }
 .leg .mark.vc-line { width: 44px; height: 10px; }
-.vc-wkey .mark.vc-line { width: 30px; height: 20px; margin-left: 6px; }
+.vc-krow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 0 0 8px; width: 100%; }
+.vc-klabel { font-weight: 600; color: var(--ink); margin-right: 4px; }
+.leg .mark.vc-wline { width: 44px; height: 20px; }
 
 /* Your portfolio (network): picker and summary. */
 .net-hold.port { max-width: none; }
@@ -1014,7 +1016,7 @@ button.bd-btn { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
 .bd-minelist .linklike { text-align: left; }
 
 /* About (cover page). */
-.ab-h { font-size: 30px; line-height: 1.2; margin: var(--s-3) 0 10px; max-width: 30ch; }
+.ab-h { font-size: 30px; line-height: 1.2; margin: var(--s-3) 0 10px; }
 .ab-lede { font-size: 18px; line-height: 1.5; max-width: 62ch; margin: 0 0 22px; color: var(--ink); }
 .ab-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 0 0 28px; }
 .ab-stat { background: var(--surface); padding: 16px; display: flex; flex-direction: column; gap: 4px; }
@@ -1180,8 +1182,8 @@ details.bd-post > summary::-webkit-details-marker, details.bd-suggest > summary:
 .hdr-art .ha-mesh circle { fill: var(--blue-1); fill-opacity: .25; }
 .hdr-art .ha-seg { stroke: var(--blue-1); stroke-opacity: .28; stroke-width: 1.6; stroke-dasharray: 4 5; transition: stroke-opacity .8s ease; }
 .hdr-art .ha-seg.on { stroke-opacity: .9; stroke-dasharray: none; }
-.hdr-art .ha-halo { opacity: 0; transition: opacity .9s ease; }
-.hdr-art.all .ha-hub[data-g="plan"] .ha-halo { opacity: .8; }
+/* No glow on the summit (owner, 2026-11-28). */
+.hdr-art .ha-halo { display: none; }
 .hdr-art .ha-core { fill: var(--bg); stroke: var(--blue-1); stroke-width: 1.8; stroke-opacity: .7; transition: fill .6s ease; }
 .hdr-art .ha-hub.on .ha-core { fill: var(--blue-1); stroke: var(--bg); stroke-opacity: 1; }
 .hdr-art .ha-spoke { stroke: var(--blue-1); stroke-width: 1; stroke-opacity: .16; transition: stroke-opacity .6s ease; }
@@ -1189,8 +1191,6 @@ details.bd-post > summary::-webkit-details-marker, details.bd-suggest > summary:
 .hdr-art .ha-sat { fill: var(--bg); stroke: var(--blue-1); stroke-width: 1.2; stroke-opacity: .35; transform-box: fill-box; transform-origin: center; transition: fill .5s ease, stroke-opacity .5s ease; }
 .hdr-art .ha-sat.on { fill: var(--blue-1); stroke-opacity: 1; }
 .hdr-art .ha-sat.new { animation: ha-pop 1.1s ease-out; }
-.hdr-art .ha-hub.new .ha-halo { animation: ha-pulse 1.6s ease-out; }
-.hdr-art.all .ha-hub[data-g="plan"] .ha-halo { animation: ha-breathe 3.2s ease-in-out infinite alternate; }
 @keyframes ha-pop { 0% { transform: scale(0); } 60% { transform: scale(2); } 100% { transform: scale(1); } }
 @keyframes ha-pulse { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 1; } }
 @keyframes ha-breathe { from { opacity: .55; } to { opacity: 1; } }
@@ -1356,3 +1356,15 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 .pf-item[aria-current="true"] { color: #c2410c; font-weight: 500; }
 .pf-card { padding: 14px 16px; position: sticky; top: 64px; }
 .pf-quote { color: var(--ink-soft); font-size: 13px; }
+/* Header art: mesh points can be dragged to reshape the mountains (hdrdrag.js). A wide transparent stroke makes the
+   small points easy to catch; the rest of the art still lets clicks through. */
+.hdr-art .ha-mesh circle.ha-drag { pointer-events: all; stroke: transparent; stroke-width: 18; cursor: grab; touch-action: none; transition: fill-opacity .2s ease; }
+.hdr-art .ha-mesh circle.ha-drag:hover, .hdr-art .ha-mesh circle.ha-drag.dragging { fill-opacity: .8; }
+.hdr-art .ha-mesh circle.ha-drag.dragging { cursor: grabbing; }
+/* Safety asks: each ask folds open on a click (owner, 2026-11-28). */
+details.al-ask > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+details.al-ask > summary::-webkit-details-marker { display: none; }
+details.al-ask > summary::before { content: "▸"; color: var(--blue-1); transition: transform .2s ease; }
+details.al-ask[open] > summary::before { transform: rotate(90deg); }
+details.al-ask .al-sum { margin: 0; font-size: 17px; }
+details.al-ask:not([open]) { padding-top: 12px; padding-bottom: 12px; }

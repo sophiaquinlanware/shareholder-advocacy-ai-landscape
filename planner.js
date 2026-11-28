@@ -4,7 +4,7 @@
 // policy already requires. Every signal links to its source. It informs; it does not recommend a vote or a partner
 // (PRODUCT.md "Never claim"), and it speaks only for this dataset. Reviews: docs/reviews/2026-11-26 planner *.
 
-(function () {
+(() => {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const src = (url, label = "source") => (url ? ` <a class="src" href="${esc(url)}" target="_blank" rel="noopener">[${esc(label)}]</a>` : "");
   const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
@@ -462,7 +462,7 @@
     ["pl-co", "pl-ask", "pl-mine"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = { "pl-co": S.co, "pl-ask": S.ask, "pl-mine": S.mine }[id] || ""; });
     const mq = document.getElementById("pl-mine-q");
     if (mq && document.activeElement !== mq) mq.value = S.mine && idx.nodes.has(S.mine) ? idx.nodes.get(S.mine).label : "";
-    store.set(PLAN, { co: S.co, ask: S.ask, mine: S.mine });
+    visit.set(PLAN, { co: S.co, ask: S.ask, mine: S.mine });
     if (write) try {
       const q = new URLSearchParams(location.search);
       q.delete("plan");
@@ -528,7 +528,7 @@
       if (window.showTab) window.showTab("planner", true);
     }));
   }
-  window.renderPlanner = function (data) {
+  window.renderPlanner = (data) => {
     window.buildTrackerInto = (t) => buildTracker(t, data);
     const el = document.getElementById("tab-planner");
     if (!el) return;
@@ -546,9 +546,10 @@
     const topAsk = [...askCount.entries()].sort((a, b) => b[1] - a[1])[0];
     const fromUrl = (new URLSearchParams(location.search).get("plan") || "").split("~").map((s) => { try { return decodeURIComponent(s); } catch (e) { return ""; } });
     const soonCo = soon ? coById(soon.company) : null;
-    // Owner, 2026-11-27: the planner opens blank; what you enter is kept in this browser, so it is still there after
-    // other tabs or a later visit. A shared link (?plan=) takes precedence.
-    const kept = store.get(PLAN, {});
+    // The planner opens blank on each new visit (owner, 2026-11-28: "make sure the filters are clear when you first
+    // enter the website"); what you enter is kept only for this visit, across tabs. A shared link (?plan=) wins.
+    try { localStorage.removeItem(PLAN); } catch (e) { /* an older version kept the plan across visits */ }
+    const kept = visit.get(PLAN, {});
     const linked = fromUrl.some(Boolean);
     S = { co: linked ? fromUrl[0] : kept.co || "", ask: linked ? fromUrl[1] : kept.ask || "", mine: linked ? fromUrl[2] || "" : kept.mine || "", memory: [], showAll: false };
     S.mine = S.mine || visit.get(MINE, "");
@@ -564,11 +565,11 @@
       <p class="intro">Choose a company and an ask. The plan shows where the record points, who already works on it and what supports it.</p>
       <div class="net-controls pl-controls">
         <label>Company <select id="pl-co"><option value="">Choose a company</option>${cos.map((c) => `<option value="${esc(c.id || c.ticker)}">${esc(c.name)} (${esc(c.ticker)})</option>`).join("")}</select></label>
-        <label>Ask <span class="pl-hint">(what you want the company to do)</span> <select id="pl-ask"><option value="">Choose an ask</option>${D.asks.map((a) => `<option value="${esc(a.id)}">${esc(a.label)} (${askCount.get(a.id) || 0} filed)</option>`).join("")}</select></label>
+        <label>Shareholder ask <span class="pl-hint">(the action a proposal requests of the company)</span> <select id="pl-ask"><option value="">Choose an ask</option>${D.asks.map((a) => `<option value="${esc(a.id)}">${esc(a.label)} · ${askCount.get(a.id) || 0} ${(askCount.get(a.id) || 0) === 1 ? "proposal" : "proposals"} filed</option>`).join("")}</select></label>
         <label>Your organization (optional) <input id="pl-mine-q" type="search" list="pl-mine-list" placeholder="Type to search" autocomplete="off"><datalist id="pl-mine-list">${orgs.map((o) => `<option value="${esc(o.label)}"></option>`).join("")}</datalist></label>
         <select id="pl-mine" hidden aria-hidden="true" tabindex="-1"><option value="">Not set</option>${orgs.map((o) => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join("")}</select>
-        <button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Save this plan as a link</button> <span id="pl-copy-msg" class="ticker"></span>
-        <p class="ticker pl-copy-note" id="pl-copy-note">Copies a web address that reopens this company, ask and organization. Bookmark it or send it to a colleague; nothing is stored on a server.</p>
+        <button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Copy a link to this plan</button> <span id="pl-copy-msg" class="ticker"></span>
+        <p class="ticker pl-copy-note" id="pl-copy-note">Not a file or PDF: a web address that opens this planner with the same company, ask and organization. Bookmark it or send it to a colleague; nothing is stored on a server.</p>
       </div>
       <p id="pl-status" class="visually-hidden" role="status"></p>
       <div id="pl-out"></div>
@@ -627,7 +628,7 @@
       const url = location.origin + planUrl();
       const st = document.getElementById("pl-status");
       const msg = document.getElementById("pl-copy-msg");
-      try { await navigator.clipboard.writeText(url); st.textContent = msg.textContent = "Link copied. Paste it into a bookmark or a message to come back to this plan."; } catch (e) { st.textContent = msg.textContent = `Copy this link: ${url}`; }
+      try { await navigator.clipboard.writeText(url); st.textContent = msg.textContent = "Link copied to your clipboard. Opening it reopens this planner with the same company, ask and organization."; } catch (e) { st.textContent = msg.textContent = `Copy this link: ${url}`; }
     });
     sync(false, false);
   }

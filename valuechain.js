@@ -143,7 +143,7 @@
         const mx = (a.x + b.x) / 2;
         return a.x === b.x ? `M${a.x},${a.y}C${a.x + 60},${a.y} ${b.x + 60},${b.y} ${b.x},${b.y}` : `M${a.x},${a.y}C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`;
       })
-      .attr("class", "vc-tie").attr("stroke", ink).attr("stroke-opacity", (t) => (t.amt ? 0.8 : 0.6)).attr("stroke-width", wOf).attr("stroke-dasharray", (t) => (t.amt ? null : DASH[t.type] || null)).attr("stroke-linecap", (t) => (t.amt ? "butt" : CAP[t.type] || "butt"))
+      .attr("class", "vc-tie").attr("stroke", ink).attr("stroke-opacity", (t) => (t.amt ? 0.8 : 0.6)).attr("stroke-width", wOf).attr("stroke-dasharray", dashOf).attr("stroke-linecap", (t) => CAP[t.type] || "butt")
       .append("title").text((t) => `${name(t.from)} ${phrase(t.type)} ${name(t.to)}${t.amt ? `: ${amtText(t.amt)}` : ""}`);
     // Tap (or Enter on) a line to trace it: the tie and every tie upstream of it and downstream of it along the
     // value chain turn orange, so a path from chips to AI products reads at a glance (owner, 2026-11-26). Wide,
@@ -173,10 +173,11 @@
     untiedCols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", top + c.ids.length * rowH + 4).attr("text-anchor", compact ? "start" : "middle").attr("font-size", 11.5).attr("fill", cssVar("--ink-soft")).text(`+${c.untied} with no sourced tie yet`));
     // Key: one dash pattern per tie type.
     // Width samples on the same scale as the lines.
-    const widthKey = V.ties.some((t) => t.amt) ? `<span class="leg static vc-wkey">Dollars a year:${[1, 10, 50].map((bn) => ` <svg class="mark vc-line" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.8" stroke-width="${wBn(bn).toFixed(1)}"></line></svg>${money(bn)}`).join("")}</span>` : "";
-    document.getElementById("vc-key").innerHTML = widthKey + [...new Set(V.ties.map((t) => t.type))].map((k) =>
-      `<span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="${ink}" stroke-width="2.5"${DASH[k] ? ` stroke-dasharray="${DASH[k]}"` : ""}${CAP[k] ? ` stroke-linecap="${CAP[k]}"` : ""}></line></svg>${esc(k)}</span>`).join("")
-      + `<span class="status-note">Tap a line to trace its path in orange; tap the chart again to clear. Each line is one sourced tie; open a company to read its ties in words. Filled circle size: market share, compared only among companies measured the same way (${peerKeyText()}). Hollow circles: size not known among peers; open a company for any figure it has. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line (sample widths in the key), from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term; open a company for each figure's basis and source. Hairlines: no amount found. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Listed companies tied to each lab.</span>`;
+    // Two rows, each saying what it encodes (owner, 2026-11-28: "dollars v the type be two separate lines").
+    const widthKey = V.ties.some((t) => t.amt) ? `<div class="vc-krow"><span class="vc-klabel">Line width: dollars a year</span>${[1, 10, 50].map((bn) => `<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.8" stroke-width="${wBn(bn).toFixed(1)}"></line></svg>${money(bn)}</span>`).join("")}<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.6" stroke-width="${W_MIN}"></line></svg>no amount found</span></div>` : "";
+    document.getElementById("vc-key").innerHTML = widthKey + `<div class="vc-krow"><span class="vc-klabel">Line pattern: type of tie</span>` + [...new Set(V.ties.map((t) => t.type))].map((k) =>
+      `<span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="${ink}" stroke-width="2.5"${DASH[k] ? ` stroke-dasharray="${DASH[k]}"` : ""}${CAP[k] ? ` stroke-linecap="${CAP[k]}"` : ""}></line></svg>${esc(k)}</span>`).join("") + `</div>`
+      + `<span class="status-note">Tap a line to trace its path in orange; tap the chart again to clear. Each line is one sourced tie; open a company to read its ties in words. Filled circle size: market share, compared only among companies measured the same way (${peerKeyText()}). Hollow circles: size not known among peers; open a company for any figure it has. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term; open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Listed companies tied to each lab.</span>`;
   }
 
   const REDUCED = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -556,6 +557,8 @@
   const W_MIN = 1.2, W_K = 2.1, W_MAX = 18;
   const wBn = (bn) => Math.min(W_MAX, W_MIN + W_K * Math.sqrt(bn));
   const wOf = (t) => (t.amt ? wBn(t.amt.usd_bn_per_year) : W_MIN);
+  // A tie's dash pattern grows with its width, so the type of tie still reads on a thick line.
+  const dashOf = (t) => { const d = DASH[t.type]; if (!d) return null; const k = Math.max(1, wOf(t) / 2.5); return d.split(" ").map((x) => +(x * k).toFixed(1)).join(" "); };
   const money = (bn) => (bn >= 10 ? `$${Math.round(bn)} billion` : bn >= 1 ? `$${Number(bn.toFixed(1))} billion` : `$${Math.round(bn * 1000)} million`);
   const amtText = (a) => `about ${money(a.usd_bn_per_year)} a year${a.method === "reported estimate" || a.source_kind === "secondary" ? " (reported estimate)" : ""}`;
   const amtSrc = (a) => (a.sources || []).map((x) => src(x.url)).join("");

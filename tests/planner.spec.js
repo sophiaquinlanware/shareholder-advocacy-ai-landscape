@@ -144,3 +144,20 @@ test("the tracker in Proposals and results is keyboard reachable and opens a squ
   expect(await page.locator("#pl-h-mx").count()).toBe(0);
   expect(await page.locator("#pl-h-trk").count()).toBe(1);
 });
+
+test("a new visit opens the planner blank, even if an earlier visit kept a plan", async ({ page }) => {
+  await page.addInitScript(() => {
+    try {
+      if (!sessionStorage.getItem("seeded")) {
+        localStorage.setItem(
+          "planner-plan-v1",
+          JSON.stringify({ co: "axon", ask: "ask-ai-fossil-fuels", mine: "parnassus" }),
+        );
+        sessionStorage.setItem("seeded", "1");
+      }
+    } catch (e) {}
+  });
+  await open(page);
+  await expect(page.locator("#pl-co")).toHaveValue("");
+  await expect(page.locator("#pl-ask")).toHaveValue("");
+});

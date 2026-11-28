@@ -72,10 +72,9 @@
   async function safetyAsks(el) {
     const A = await json("alignment_asks.json");
     el.innerHTML = `
-      <h2>Safety asks</h2>
-      <p class="intro">${esc(A.intro || "")}</p>
-      ${A.asks.map((a) => `<article class="pl-card al-ask" id="ask-${esc(a.id)}" aria-labelledby="al-a-${esc(a.id)}">
-        <h3 id="al-a-${esc(a.id)}">${esc(a.label)}</h3>
+      <p class="intro">Practices a shareholder could ask of a listed frontier lab or of the companies that fund, host or supply labs. Click an ask for who has committed to it, the rules that require it, past proposals and example wording.</p>
+      ${A.asks.map((a) => `<details class="pl-card al-ask" id="ask-${esc(a.id)}">
+        <summary><h3 class="al-sum" id="al-a-${esc(a.id)}">${esc(a.label)}</h3></summary>
         <p>${esc(a.practice)}</p>
         <dl class="al-dl">
           <div><dt>Who has committed to it</dt><dd>${(a.committed || []).map((x) => `${esc(x.text)}${src(x.url)}`).join("<br>") || "No public commitments found."}</dd></div>
@@ -86,8 +85,8 @@
           <div><dt>Example wording</dt><dd><blockquote class="al-quote">${esc(a.example)}</blockquote><span class="note">Written by this site as an illustration to adapt, not a recommendation.</span></dd></div>
         </dl>
         <p><a href="${plan((a.target || {}).company || "anthropic", a.planner_ask || "ask-ai-oversight-reporting")}">Plan this at ${esc((a.target || {}).label || "Anthropic")}</a> · <a href="#listed-labs">Listed labs: file directly</a></p>
-      </article>`).join("")}
-      <p class="note">${esc(A.about || "")}</p>`;
+      </details>`).join("")}
+      <p class="note">${esc(A.intro || "")} ${esc(A.about || "")}</p>`;
   }
 
   window.renderAlignment = () => {

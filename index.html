@@ -54,17 +54,18 @@
       <!-- Written into the page so it paints at once; app.js fills #about-body from the data. -->
         <section class="ab-sec">
           <h2 class="ab-h">Website principles and author's intention</h2>
-          <p><strong>Intention.</strong> To show where power sits in the AI value chain, who has a stake in it, and how investors can reach it.</p>
+          <p class="ab-lede">This site maps power in the AI value chain so that advocates for its responsible use can collaborate to see it put into practice.</p>
           <ol class="ab-principles">
-            <li><strong>Informs; does not coordinate.</strong> No vote recommendations; no organizing investors to act together.</li>
-            <li><strong>Not advice.</strong> Not investment, legal or tax advice.</li>
-            <li><strong>Computed figures labelled.</strong> Averages, scenarios and forecasts are marked as this site's.</li>
-            <li><strong>Public roles only.</strong> People appear by name, organization and published title.</li>
+            <li>The site informs and does not coordinate: it makes no vote recommendations and does not organize investors to act together.</li>
+            <li>Nothing on the site is investment, legal or tax advice.</li>
+            <li>Averages, scenarios and forecasts that the site computes are labelled as its own.</li>
+            <li>People appear only by name, organization and published title.</li>
           </ol>
         </section>
         <section class="ab-sec">
           <h3>Sources and scope</h3>
-          <p><strong>Sources.</strong> SEC EDGAR filings (proxy statements, vote results, Form N-PX, Form 13F), company and investor publications, and government records. Each row links its source. Records matched automatically are marked until a person reviews them.</p>
+          <p>SEC EDGAR filings (proxy statements, vote results, Form N-PX, Form 13F), company and investor publications, research and advocacy publications, and government records.</p>
+          <p>The site covers AI shareholder proposals at US-listed companies since 2023, the companies across the AI value chain, the investors, coalitions, research and advocacy groups engaging them, and the laws and rules that reach AI. Each record links its source, and records matched automatically are marked until a person reviews them.</p>
         </section>
 
     </section>
@@ -84,7 +85,7 @@
   </div>
 
   <div id="grp-effects" class="group" role="tabpanel" aria-labelledby="gbtn-effects" hidden>
-    <p class="group-q">The ways AI affects people and the world, from frontier model safety to data centers, with the evidence, the rules that reach each effect and the investor asks that cover it.</p>
+    <p class="group-q">The ways AI affects people and the world, from frontier model safety to data centers. Click an effect for its evidence, the rules that reach it and the investor asks that cover it; "no ask yet" marks effects no recurring shareholder ask covers.</p>
     <section id="tab-topics" class="panel" role="tabpanel" aria-labelledby="gbtn-effects" data-group="effects" hidden></section>
     <details class="fold" id="fold-asks"><summary>AI safety asks for frontier labs</summary><section id="tab-asks" class="fold-body" hidden></section></details>
     <p class="next-section"><a href="#causality">Next: AI governance →</a></p>
@@ -222,6 +223,7 @@
 <script defer src="board-live.js"></script>
 <script defer src="board.js"></script>
 <script defer src="planner-docs.js"></script>
+<script defer src="hdrdrag.js"></script>
 <script defer src="netmark.js"></script>
 <script defer src="app.js"></script>
 <!-- Motion libraries (docs/plans/2026-11-26-motion.md): GSAP, ScrollTrigger and Lenis, pinned. Last in order, so the

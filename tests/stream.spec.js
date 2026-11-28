@@ -22,7 +22,7 @@ test("value chain: line width follows dollars a year on one scale, and a trace l
 }) => {
   await page.goto("/index.html#value-chain");
   await page.waitForLoadState("networkidle");
-  await expect(page.locator("#vc-key .vc-wkey")).toContainText("Dollars a year");
+  await expect(page.locator("#vc-key .vc-krow").first()).toContainText("Line width: dollars a year");
   const widths = await page.evaluate(() =>
     [...document.querySelectorAll("#vc-flow path.vc-tie")].map((p) => +p.getAttribute("stroke-width")),
   );
@@ -41,4 +41,22 @@ test("value chain: line width follows dollars a year on one scale, and a trace l
   const early = await lit();
   await page.waitForTimeout(3000);
   expect(await lit()).toBeGreaterThan(early);
+});
+
+test("header: dragging a mesh point reshapes the mountains; a double-click puts it back", async ({ page }, info) => {
+  test.skip(info.project.name.startsWith("phone"), "drag checked on desktop");
+  await page.goto("/index.html#about");
+  await page.waitForLoadState("networkidle");
+  const pt = page.locator('.hdr-art .ha-mesh circle[cx="1250"][cy="56"]');
+  const before = await page.locator(".hdr-art path.ha-peak").getAttribute("d");
+  const box = await pt.boundingBox();
+  const cx = box.x + box.width / 2,
+    cy = box.y + box.height / 2;
+  await page.mouse.move(cx, cy);
+  await page.mouse.down();
+  await page.mouse.move(cx + 20, cy + 30, { steps: 5 });
+  await page.mouse.up();
+  const after = await page.locator(".hdr-art path.ha-peak").getAttribute("d");
+  expect(after).not.toBe(before);
+  expect(await page.locator(".hdr-art .ha-mesh circle.ha-drag").count()).toBeGreaterThan(20);
 });

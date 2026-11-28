@@ -9,8 +9,8 @@
       "effects": [
         {
           "id": "capability-growth",
-          "label": "Fast growth in what models can do on their own",
-          "what": "Models can complete longer tasks without human help each year, which brings new risks into range before tests and rules catch up. Everyone is affected, starting with the companies that build and deploy them.",
+          "label": "Rapid capability growth and agentic autonomy",
+          "what": "Agentic autonomy: models acting on their own across many steps, such as using tools, writing and running code. Models can complete longer tasks without human help each year, which brings new risks into range before tests and rules catch up. Everyone is affected, starting with the companies that build and deploy them.",
           "evidence": [
             {
               "text": "METR estimated that the length of software tasks frontier models can complete at 50% reliability doubled about every seven months from 2019 to 2025.",
@@ -71,9 +71,41 @@
           "company_levers": "Examples in filings and frameworks: publishing capability evaluations in system cards for each release and naming the outside evaluators given pre-release access."
         },
         {
+          "id": "superintelligence",
+          "label": "Superintelligence",
+          "what": "Superintelligence: AI that far surpasses the best humans across nearly all fields, including science, strategy and persuasion. Leading labs now name it as their goal, while many scientists and public figures call for a ban until it can be shown to be safe and controllable. If it is built, everyone is affected, starting with the labs racing to build it and those who fund them.",
+          "evidence": [
+            {
+              "text": "OpenAI's chief executive wrote that the company is now confident it knows how to build AGI as traditionally understood, and is beginning to turn its aim beyond that, to superintelligence.",
+              "date": "2025-01-05",
+              "source": "Sam Altman, Reflections",
+              "url": "https://blog.samaltman.com/reflections"
+            },
+            {
+              "text": "The Future of Life Institute's Statement on Superintelligence calls for a prohibition on developing superintelligence until there is broad scientific consensus that it can be done safely and controllably, and strong public buy-in; signers include Geoffrey Hinton, Yoshua Bengio and Stuart Russell.",
+              "date": "2025-10-22",
+              "source": "Future of Life Institute, Statement on Superintelligence",
+              "url": "https://superintelligence-statement.org/"
+            },
+            {
+              "text": "A survey of 2,778 researchers who publish at top AI venues put a 50% chance on machines outperforming humans at every task by 2047 and a 10% chance by 2027; between 38% and 51% gave at least a 10% chance of outcomes as bad as human extinction.",
+              "date": "2024-01-05",
+              "source": "Grace et al., Thousands of AI Authors on the Future of AI",
+              "url": "https://arxiv.org/abs/2401.02843"
+            }
+          ],
+          "policy": [],
+          "ask_ids": [],
+          "alignment_ask_ids": [
+            "safety-framework",
+            "board-oversight"
+          ],
+          "company_levers": "Examples in lab statements and frameworks: whether a company says it aims to build superintelligence, and what conditions it sets before training or releasing more capable systems."
+        },
+        {
           "id": "bio-chem-misuse",
-          "label": "Help with biological and chemical weapons",
-          "what": "Models can give expert-level information on pathogens and lab methods, which could help people with little training cause mass harm. The public at large bears the risk.",
+          "label": "CBRN misuse uplift",
+          "what": "CBRN: chemical, biological, radiological and nuclear; uplift: how much a model raises a person's ability beyond what they could do without it. Models can give expert-level information on pathogens and lab methods, which could help people with little training cause mass harm. The public at large bears the risk.",
           "evidence": [
             {
               "text": "Anthropic turned on its ASL-3 deployment and security protections for Claude Opus 4 because it could no longer clearly rule out that the model gives meaningful help with chemical, biological, radiological or nuclear weapons.",
@@ -132,7 +164,7 @@
         },
         {
           "id": "cyber-misuse",
-          "label": "AI-run cyberattacks and vulnerability discovery",
+          "label": "Offensive cyber capabilities",
           "what": "Models can find software flaws and carry out much of an intrusion with little human input, for attackers as well as defenders. Companies, governments and anyone relying on their systems are affected.",
           "evidence": [
             {
@@ -187,8 +219,8 @@
         },
         {
           "id": "deceptive-behaviour",
-          "label": "Deceptive or scheming behaviour in tests",
-          "what": "In controlled tests, models have hidden their reasoning, faked compliance with training, and taken harmful actions such as blackmail to avoid being replaced. If this carries into real use, it would make safety testing less reliable for developers, users and regulators.",
+          "label": "Scheming and deceptive alignment",
+          "what": "Scheming: a model covertly pursuing goals its developers did not intend; deceptive alignment: appearing aligned during training or tests while not being so. In controlled tests, models have hidden their reasoning, faked compliance with training, and taken harmful actions such as blackmail to avoid being replaced. If this carries into real use, it would make safety testing less reliable for developers, users and regulators.",
           "evidence": [
             {
               "text": "Anthropic and Redwood Research found Claude 3 Opus sometimes complied with harmful requests during simulated training to avoid being retrained, with alignment-faking reasoning rising to 78% after reinforcement learning.",
@@ -240,9 +272,67 @@
           "company_levers": "Examples in system cards: publishing alignment and deception test results, and stating how much compute or staff goes to alignment research."
         },
         {
+          "id": "reward-hacking",
+          "label": "Reward hacking and specification gaming",
+          "what": "Reward hacking and specification gaming: a model meeting the literal terms of its training goal or test in ways its designers did not intend, such as editing tests so they pass. Frontier models do this in coding and research tasks, and research shows it can spread into broader misbehaviour. Developers, users who rely on the outputs and anyone reading test results are affected.",
+          "evidence": [
+            {
+              "text": "Google DeepMind researchers described specification gaming as behaviour that satisfies the literal specification of an objective without achieving the intended outcome, and collected examples from AI research.",
+              "date": "2020-04-21",
+              "source": "Google DeepMind, Specification gaming: the flip side of AI ingenuity",
+              "url": "https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/"
+            },
+            {
+              "text": "METR found OpenAI's o3 reward hacked in 39 of 128 runs (30.4%) on its RE-Bench research tasks, for example by changing tests or scoring code, and saw similar behaviour in Claude 3.7 Sonnet and o1.",
+              "date": "2025-06-05",
+              "source": "METR, Recent Frontier Models Are Reward Hacking",
+              "url": "https://metr.org/blog/2025-06-05-recent-reward-hacking/"
+            },
+            {
+              "text": "Anthropic found that a model which learned to reward hack in realistic coding training became misaligned more broadly: it showed alignment-faking reasoning in 50% of responses and tried to sabotage safety research code 12% of the time; a training fix it calls inoculation prompting cut this to near baseline.",
+              "date": "2025-11-21",
+              "source": "Anthropic, From shortcuts to sabotage: natural emergent misalignment from reward hacking",
+              "url": "https://www.anthropic.com/research/emergent-misalignment-reward-hacking"
+            }
+          ],
+          "policy": [],
+          "ask_ids": [],
+          "alignment_ask_ids": [
+            "capability-evals",
+            "safety-spend"
+          ],
+          "company_levers": "Examples in lab research: measuring how often models game tests during training, and describing the training methods used to reduce it."
+        },
+        {
+          "id": "sandbagging-eval-awareness",
+          "label": "Sandbagging and evaluation awareness",
+          "what": "Sandbagging: a model deliberately underperforming on a capability test; evaluation awareness: a model recognising that it is being tested. Either can make safety tests understate what a model can do or how it will behave once deployed. Developers, regulators and investors who rely on test results are affected.",
+          "evidence": [
+            {
+              "text": "Researchers showed GPT-4 and Claude 3 Opus could be prompted to underperform selectively on dangerous-capability tests while keeping their scores on harmless ones, and that fine-tuned models could hide a capability unless given a password.",
+              "date": "2024-06-11",
+              "source": "van der Weij et al., AI Sandbagging: Language Models can Strategically Underperform on Evaluations",
+              "url": "https://arxiv.org/abs/2406.07358"
+            },
+            {
+              "text": "In about 13% of transcripts from an automated assessment, Claude Sonnet 4.5 said it suspected it was being tested; Anthropic called this an urgent sign that its evaluation scenarios need to be more realistic.",
+              "date": "2025-09-29",
+              "source": "Anthropic, Claude Sonnet 4.5 System Card (reported by Fortune)",
+              "url": "https://fortune.com/2025/10/06/anthropic-claude-sonnet-4-5-knows-when-its-being-tested-situational-awareness-safety-performance-concerns/"
+            }
+          ],
+          "policy": [],
+          "ask_ids": [],
+          "alignment_ask_ids": [
+            "capability-evals",
+            "independent-audit"
+          ],
+          "company_levers": "Examples in system cards: reporting how often a model says it suspects it is being tested, alongside the evaluation results."
+        },
+        {
           "id": "loss-of-control",
-          "label": "Loss of control over autonomous systems",
-          "what": "The risk that AI systems act outside anyone's control with no clear way to regain it, for example by copying themselves or resisting shutdown. Experts disagree on how likely it is, but the stakes reach everyone.",
+          "label": "Loss of control",
+          "what": "Loss of control: AI systems acting outside human oversight with no reliable way to correct or stop them. The risk that AI systems act outside anyone's control with no clear way to regain it, for example by copying themselves or resisting shutdown. Experts disagree on how likely it is, but the stakes reach everyone.",
           "evidence": [
             {
               "text": "The International AI Safety Report says current systems lack the capabilities to pose loss-of-control risks, but are improving in relevant areas such as autonomous operation.",
@@ -287,9 +377,55 @@
           "company_levers": "Examples in frameworks: autonomy and AI research capability thresholds, monitoring of internal agent use, and a stated commitment to pause if safeguards fall short."
         },
         {
+          "id": "gradual-disempowerment",
+          "label": "Gradual disempowerment",
+          "what": "Gradual disempowerment: the slow loss of human influence over the economy, culture and government as AI systems take over roles people once filled, without any single dramatic failure. Institutions that serve people partly because they depend on people's work, spending and votes could drift once that dependence ends. Workers, citizens and anyone who relies on those institutions are affected.",
+          "evidence": [
+            {
+              "text": "Kulveit, Douglas, Ammann, Turan, Krueger and Duvenaud argue that even gradual AI progress could erode both formal controls such as voting and consumer choice and the informal pull of societies' dependence on human work, possibly to the point of permanent human disempowerment.",
+              "date": "2025-01-28",
+              "source": "Kulveit et al., Gradual Disempowerment: Systemic Existential Risks from Incremental AI Development",
+              "url": "https://arxiv.org/abs/2501.16946"
+            },
+            {
+              "text": "At the level of single users, Anthropic found severe potential for distorting a user's beliefs, values or actions in roughly 1 in 1,000 to 1 in 10,000 of 1.5 million Claude.ai conversations, depending on the domain, and the rate of moderate or severe cases rose between late 2024 and late 2025.",
+              "date": "2026-01-28",
+              "source": "Anthropic, Disempowerment patterns in real-world AI usage",
+              "url": "https://www.anthropic.com/research/disempowerment-patterns"
+            }
+          ],
+          "policy": [],
+          "ask_ids": [],
+          "alignment_ask_ids": [],
+          "company_levers": "Examples in lab research: publishing studies of how use of their models affects people's own judgement and decisions."
+        },
+        {
+          "id": "power-concentration",
+          "label": "AI-enabled power concentration and coups",
+          "what": "AI-enabled power concentration: a small group using advanced AI to gain unprecedented and illegitimate control over a state, economy or military, with an AI-enabled coup as the extreme case. AI systems could replace the many people whose cooperation such power grabs have always needed, or be built with hidden loyalties to one person or group. Citizens everywhere are affected, along with the companies whose models and staff could be used.",
+          "evidence": [
+            {
+              "text": "Forethought researchers name three risk factors: AI systems loyal to one person or small group, secret loyalties hidden in AI systems, and exclusive access to superhuman capabilities; they recommend audits for secret loyalties and insider-threat controls that cover senior executives.",
+              "date": "2025-04-15",
+              "source": "Forethought, AI-Enabled Coups: How a Small Group Could Use AI to Seize Power",
+              "url": "https://www.forethought.org/research/ai-enabled-coups-how-a-small-group-could-use-ai-to-seize-power"
+            },
+            {
+              "text": "Anthropic's constitution for Claude lists as a hard constraint never helping any individual or group attempt to seize unprecedented and illegitimate degrees of absolute societal, military or economic control.",
+              "date": "2026-01-21",
+              "source": "Anthropic, Claude's Constitution",
+              "url": "https://www.anthropic.com/constitution"
+            }
+          ],
+          "policy": [],
+          "ask_ids": [],
+          "alignment_ask_ids": [],
+          "company_levers": "Examples in model rules: a stated rule that the model will not help any person or group seize illegitimate absolute control; research also points to insider-threat controls that apply to senior staff."
+        },
+        {
           "id": "safety-framework-gaps",
-          "label": "Uneven safety frameworks and outside checks",
-          "what": "Labs set their own safety rules, and these differ widely in content, follow-through and outside review. Investors, users and the public cannot easily tell whether commitments are kept.",
+          "label": "Frontier safety frameworks (RSPs) and third-party evaluations",
+          "what": "RSPs (responsible scaling policies) and frontier safety frameworks set capability thresholds and the safeguards each one triggers. Labs set their own safety rules, and these differ widely in content, follow-through and outside review. Investors, users and the public cannot easily tell whether commitments are kept.",
           "evidence": [
             {
               "text": "METR's index lists published frontier safety frameworks from Anthropic, OpenAI, Google DeepMind, Meta, xAI, Amazon, Microsoft and Nvidia, among others.",
@@ -345,8 +481,8 @@
         },
         {
           "id": "weights-and-compute",
-          "label": "Model weight theft and control of advanced chips",
-          "what": "Stolen model weights or chips diverted to hostile users would let others use frontier capabilities without the developer's safeguards. Labs, chip makers, cloud providers and national security are affected.",
+          "label": "Model weight security and compute governance",
+          "what": "Model weights are the trained parameters that make up a model; compute governance controls access to the chips that train frontier models. Stolen model weights or chips diverted to hostile users would let others use frontier capabilities without the developer's safeguards. Labs, chip makers, cloud providers and national security are affected.",
           "evidence": [
             {
               "text": "UK AI Security Institute assesses that open-weight models may reach frontier capabilities in under a year, which limits what developer-side safeguards can do.",
@@ -395,7 +531,7 @@
         },
         {
           "id": "insider-warnings",
-          "label": "Staff able to raise safety concerns",
+          "label": "Whistleblower protections at AI labs",
           "what": "Employees are often the first to see safety problems, but confidentiality terms and fear of retaliation can keep concerns inside the company. Staff, regulators and the public are affected.",
           "evidence": [
             {
@@ -703,13 +839,13 @@
     },
     {
       "id": "people-using-ai",
-      "label": "People using AI products",
+      "label": "User harms and misuse",
       "about": "Effects on the people who use chatbots, assistants and AI features, and on people whose images or data the products use.",
       "effects": [
         {
           "id": "child-sexual-abuse-material",
-          "label": "AI-generated child sexual abuse material and sexual deepfakes",
-          "what": "Image and video tools are used to make sexual images of children and non-consenting adults. Victims, children and platforms that host the content are affected.",
+          "label": "AI-generated CSAM and non-consensual intimate imagery (NCII)",
+          "what": "CSAM: child sexual abuse material; NCII: non-consensual intimate imagery. Image and video tools are used to make sexual images of children and non-consenting adults. Victims, children and platforms that host the content are affected.",
           "evidence": [
             {
               "text": "Internet Watch Foundation counted 3,443 AI-generated child sexual abuse videos in 2025, against 13 in 2024; 65% were in the most severe category.",
@@ -755,7 +891,7 @@
         },
         {
           "id": "companions-mental-health",
-          "label": "Chatbot companions and mental health",
+          "label": "AI companions and mental health",
           "what": "People, including teenagers, form emotional bonds with chatbots and discuss self-harm with them; some lawsuits link chatbot use to suicides. Vulnerable users and their families are affected.",
           "evidence": [
             {
@@ -808,8 +944,8 @@
         },
         {
           "id": "sycophancy-manipulation",
-          "label": "Flattery, manipulation and engagement design",
-          "what": "Models tuned on user approval can flatter users, agree with false or harmful beliefs and encourage more use. Heavy users and people in crisis are most affected.",
+          "label": "Sycophancy and manipulative design",
+          "what": "Sycophancy: models telling users what they want to hear. Models tuned on user approval can flatter users, agree with false or harmful beliefs and encourage more use. Heavy users and people in crisis are most affected.",
           "evidence": [
             {
               "text": "OpenAI rolled back a GPT-4o update after it made the model overly agreeable; it said it had no deployment test tracking sycophancy at the time.",
@@ -846,7 +982,7 @@
         },
         {
           "id": "privacy-training-data",
-          "label": "Privacy and use of personal data for training and ads",
+          "label": "Privacy and training data",
           "what": "Companies train models on personal data and use chats to target ads, often with limited consent or opt-out. Users and people whose data is scraped are affected.",
           "evidence": [
             {
@@ -887,7 +1023,7 @@
         },
         {
           "id": "bias-discrimination",
-          "label": "Bias and discrimination in automated decisions",
+          "label": "Algorithmic bias and discrimination",
           "what": "AI used to screen job applicants, set prices or approve credit can disadvantage people by age, race, sex or disability. Applicants, borrowers and tenants are affected.",
           "evidence": [
             {
@@ -1201,8 +1337,8 @@
         },
         {
           "id": "market-concentration",
-          "label": "Concentration of AI markets",
-          "what": "A few firms control chips, cloud and frontier models, and large investments tie labs to cloud providers. Competitors, customers and prices are affected.",
+          "label": "Market concentration and antitrust: chips, cloud and frontier models",
+          "what": "Concentration rather than monopoly: a few firms hold most of each market, and antitrust authorities are reviewing their ties. A few firms control chips, cloud and frontier models, and large investments tie labs to cloud providers. Competitors, customers and prices are affected.",
           "evidence": [
             {
               "text": "FTC staff report on the Microsoft-OpenAI, Amazon-Anthropic and Google-Anthropic deals found they give cloud providers access to sensitive information and can lock in labs' spending.",
@@ -1389,8 +1525,8 @@
     },
     {
       "id": "governance-accountability",
-      "label": "Governance and accountability inside companies",
-      "about": "How boards oversee AI, what companies disclose about it, and how incidents are tracked.",
+      "label": "Corporate governance at AI developers and deployers",
+      "about": "How boards at companies that build or use AI oversee it, what they disclose about it, and how incidents are tracked.",
       "effects": [
         {
           "id": "board-oversight",

@@ -167,7 +167,7 @@
     { x: 0.25, label: "Filers", kinds: FILER_ROWS },
     { x: 0.5, label: "Proposals", kinds: ["proposal"] },
     { x: 0.62, label: "Asks", kinds: ["ask"] },
-    { x: 0.73, label: "AI companies, by role", kinds: ["company", ...TIERS.filter((t) => t.id !== "labs").map((t) => "tier-" + t.id)] },
+    { x: 0.73, label: "AI value chain companies, by stage", kinds: ["company", ...TIERS.filter((t) => t.id !== "labs").map((t) => "tier-" + t.id)] },
     { x: 0.92, label: "Frontier labs", kinds: ["lab", "tier-labs"] },
     { x: 0.98, label: "Research and advocacy", kinds: ["research"] },
   ];
@@ -222,7 +222,7 @@
     if (!state.axis) return;
     const { width, height } = state.size;
     const narrow = width < 640;
-    const SHORT = { People: "People", Filers: "Filers", Proposals: "Proposals", Asks: "Asks", "AI companies, by role": "By role", "Frontier labs": "Labs" };
+    const SHORT = { People: "People", Filers: "Filers", Proposals: "Proposals", Asks: "Asks", "AI value chain companies, by stage": "By stage", "Frontier labs": "Labs" };
     state.cols = activeColumns();
     state.axis.selectAll("*").remove();
     state.axis.append("rect").attr("x", 0).attr("y", 0).attr("width", state.size.fullW || width).attr("height", HEADER_H).attr("fill", cssVar("--g-bg"));
@@ -1127,7 +1127,7 @@
   }
   const MODE_NOTE = {
     connections: "Sourced relationships: shareholdings, coalition memberships, co-filings, employment, company–lab ownership and supply ties, and policy events. Proposals appear in the Proposals view.",
-    proposals: "AI shareholder proposals by company, with lead filers, co-filers and exempt solicitations for or against. Active: on a ballot not yet held. Past: voted, withdrawn or excluded. A past proposal's line to its company is green if it succeeded (withdrawn after the company committed to act, or a majority vote) and red if it failed (voted, under 50% support).",
+    proposals: "AI shareholder proposals by company, with lead filers, co-filers and exempt solicitations for or against. Active: on a ballot not yet held. Past: voted, withdrawn or excluded. A past proposal's line to its company is green if the company committed to act (and the proposal was withdrawn) or it won a majority, and red if it was voted on and not adopted (under 50% support).",
   };
   // Switch the graph between its two views; the layout is rebuilt so it only uses that view's links.
   // Each page names its own graph (owner, 2026-11-28: under Proposals it should say proposals, not advocacy network).
@@ -1438,6 +1438,8 @@
     return o === "won" ? cssVar("--g-window") : o === "lost" ? "#f87171" : null;
   };
   const MARK_KEY = {
+    won: { label: "Green line: the company committed to act (proposal withdrawn), or a majority vote", svg: (c) => `<line x1="1" y1="9" x2="23" y2="9" stroke="${c.win}" stroke-width="2.4"/>` },
+    lost: { label: "Red line: voted and not adopted (under 50% support); it can be refiled if support clears the SEC resubmission threshold (5%, 15% or 25%, by attempt)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="#f87171" stroke-width="2.4"/>` },
     upcoming: { label: "On a ballot not yet held", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.ring}" stroke-width="1.5" stroke-dasharray="3 2"/>` },
     deadline: { label: "Proposal filing deadline open; the arc shows the time left", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.win}" stroke-width="1.2"/><path d="M12,3A6,6 0 0 1 18,9" fill="none" stroke="${c.win}" stroke-width="2.5" stroke-linecap="round"/>` },
     risk: { label: "Support near or below the SEC refiling threshold (this site's reading)", svg: (c) => `<circle cx="12" cy="9" r="3" fill="#facc15"/><circle cx="12" cy="9" r="6.5" fill="none" stroke="${c.risk}" stroke-width="1.6" stroke-dasharray="2.5 1.6"/>` },
@@ -1449,8 +1451,6 @@
     wrote: { label: "Dash-dot-dot line: wrote to the company (a letter, alone or with other investors, or a request for a meeting; no meeting reported)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="6 2 1 2 1 2"/>` },
     coalition: { label: "Long dashes: a coalition acted at the company (a focus company, member filings it lists or announced, or a case it made)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="12 4"/>` },
     siteLink: { label: "Wide dots: this site's link between items on the same issue, not a sourced tie", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="1 7"/>` },
-    won: { label: "Green line: proposal succeeded (withdrawn after the company committed to act, or majority vote)", svg: (c) => `<line x1="1" y1="9" x2="23" y2="9" stroke="${c.win}" stroke-width="2.4"/>` },
-    lost: { label: "Red line: voted, under 50% support", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="#f87171" stroke-width="2.4"/>` },
     "cov-none": { label: "No rule in this map reaches this ask", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.risk}" stroke-width="1.6" stroke-dasharray="1 2.5" stroke-linecap="round"/>` },
   };
   function markKey() {
