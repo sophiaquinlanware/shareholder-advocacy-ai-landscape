@@ -114,7 +114,7 @@
     const top = 30, left = 10;
     const ev = C.events.filter(inView);
     if (!ev.length) { box.innerHTML = `<p class="status-note cz-empty">No events match these filters.</p>`; C.nodeSel = C.labelSel = C.linkSel = null; return; }
-    const W = Math.max(box.clientWidth || 900, 720, ev.length * 34);
+    const W = Math.max(box.clientWidth || 900, 720, ev.length * 46);
     // Only lanes that hold events in the current view take space.
     const lanes = LANES.filter((l) => ev.some((e) => e.lane === l.key));
     const dates = ev.map((e) => new Date(e.date));
@@ -128,10 +128,11 @@
     ev.sort((a, b) => (a.date < b.date ? -1 : 1)).forEach((e) => {
       const x0 = xr(new Date(e.date));
       let off = 0, k = 0;
-      while (placed.some((p) => p.lane === e.lane && Math.abs(p.x - x0) < 16 && Math.abs(p.off - off) < 14)) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 15; }
+      while (placed.some((p) => p.lane === e.lane && Math.abs(p.x - x0) < 22 && Math.abs(p.off - off) < 22)) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 24; }
       e._x = x0; e._off = off; placed.push({ lane: e.lane, x: x0, off });
     });
-    const laneHs = lanes.map((l) => Math.max(70, 2 * Math.max(0, ...placed.filter((p) => p.lane === l.key).map((p) => Math.abs(p.off))) + 40));
+    // Owner, 2026-11-28: spread the lines further apart (24px between stacked events, roomier lanes).
+    const laneHs = lanes.map((l) => Math.max(96, 2 * Math.max(0, ...placed.filter((p) => p.lane === l.key).map((p) => Math.abs(p.off))) + 56));
     const laneTop = (i) => top + laneHs.slice(0, i).reduce((a, b) => a + b, 0);
     const H = laneTop(lanes.length) + 30;
     const laneY = (k) => { const i = Math.max(0, lanes.findIndex((l) => l.key === k)); return laneTop(i) + laneHs[i] / 2; };

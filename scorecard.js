@@ -20,19 +20,22 @@
     const crit = S.criteria.filter((k) => !S.pillar || k.pillar === S.pillar);
     const pillars = [...new Set(crit.map((k) => k.pillar))];
     const cos = [...S.companies].sort((a, b) => S.sort === "score" ? total(b, S.pillar).got - total(a, S.pillar).got : a.name.localeCompare(b.name));
-    const head1 = pillars.map((p) => `<th colspan="${crit.filter((k) => k.pillar === p).length}" class="sc-pillar">${esc(p)}</th>`).join("");
-    const head2 = crit.map((k) => `<th class="sc-crit" title="${esc(k.test)}"><span>${esc(k.label)}</span></th>`).join("");
-    const rows = cos.map((c) => {
+    // Criteria run down the side so their names read level, companies across the top (owner, 2026-11-28: "rotate it
+    // the other way so the bigger text things are level"). Each pillar is a labelled band of rows.
+    const head = cos.map((c) => {
       const t = total(c, S.pillar);
       const pct = Math.round((100 * t.got) / t.max);
-      const cells = crit.map((k) => {
+      return `<th scope="col" class="sc-co">${esc(c.name)}<div class="sc-bar"><span style="width:${pct}%"></span></div><div class="ticker">${t.got} of ${t.max}</div></th>`;
+    }).join("");
+    const rows = pillars.map((p) => `<tr class="sc-pillar-row"><th scope="colgroup" colspan="${cos.length + 1}" class="sc-pillar">${esc(p)}</th></tr>` + crit.filter((k) => k.pillar === p).map((k) => {
+      const cells = cos.map((c) => {
         const s = c.scores.find((x) => x.id === k.id) || { score: "silent" };
         const on = S.sel && S.sel.t === c.ticker && S.sel.k === k.id;
         return `<td><button type="button" class="sc-cell ${esc(s.score)}${on ? " on" : ""}" data-t="${esc(c.ticker)}" data-k="${esc(k.id)}" aria-label="${esc(c.name)}, ${esc(k.label)}: ${esc(LABEL[s.score] || s.score)}"></button></td>`;
       }).join("");
-      return `<tr><th class="sc-co">${esc(c.name)}<div class="sc-bar"><span style="width:${pct}%"></span></div><div class="ticker">${t.got} of ${t.max} points</div></th>${cells}</tr>`;
-    }).join("");
-    document.getElementById("sc-matrix").innerHTML = `<table class="sc-table"><thead><tr><th></th>${head1}</tr><tr><th></th>${head2}</tr></thead><tbody>${rows}</tbody></table>`;
+      return `<tr><th scope="row" class="sc-crit" title="${esc(k.test)}">${esc(k.label)}</th>${cells}</tr>`;
+    }).join("")).join("");
+    document.getElementById("sc-matrix").innerHTML = `<table class="sc-table"><thead><tr><th scope="col" class="sc-corner">Criterion</th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
     document.querySelectorAll("#sc-matrix .sc-cell").forEach((b) => b.addEventListener("click", () => select(b.dataset.t, b.dataset.k)));
   }
 
