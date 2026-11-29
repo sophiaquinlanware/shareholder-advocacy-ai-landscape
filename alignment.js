@@ -27,7 +27,9 @@
 
   // ---------- Listed labs: file directly ----------
   async function listedLabs(el) {
-    const [L, C] = await Promise.all([json("lab_leverage.json"), json("companies.json")]);
+    // The company list is already loaded with the page (app.js); only the lab file is fetched here.
+    const loaded = typeof DATA !== "undefined" && Array.isArray(DATA.companies) ? DATA.companies : null;
+    const [L, C] = await Promise.all([json("lab_leverage.json"), loaded || json("companies.json")]);
     const co = Object.fromEntries(C.filter((c) => c.ticker).map((c) => [c.ticker, c]));
     const direct = L.labs.map((l) => ({ lab: l, row: l.routes.find((r) => r.direct && (l.status === "public" || l.parent === "spacex")) })).filter((x) => x.row);
     const others = L.labs.filter((l) => l.status === "private");

@@ -530,6 +530,42 @@
    "as_of": "2026-11",
    "source_url": "https://www.alibabacloud.com/help/en/model-studio/deepseek-api",
    "source_kind": "primary"
+  },
+  {
+   "from": "nvidia",
+   "to": "cisco-systems",
+   "type": "supplies chips",
+   "description": "Cisco's N9100 data center switch is built on Nvidia Spectrum-X Ethernet switch silicon.",
+   "as_of": "2025-10",
+   "source_url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2025/m10/cisco-delivers-ai-networking-innovations-across-neocloud-enterprise-and-telecom-with-nvidia.html",
+   "source_kind": "primary"
+  },
+  {
+   "from": "samsung-electronics",
+   "to": "amd",
+   "type": "supplies chips",
+   "description": "Samsung is AMD's primary HBM3E supplier for Instinct MI350X and MI355X, and the two plan to align on HBM4 for MI455X.",
+   "as_of": "2026-03",
+   "source_url": "https://newsroom.amd.com/news/samsung-and-amd-expand-strategic-collaboratio.html",
+   "source_kind": "primary"
+  },
+  {
+   "from": "arm-holdings",
+   "to": "nvidia",
+   "type": "supplies chips",
+   "description": "Nvidia's Vera CPU, the compute foundation for its Rubin systems, is Arm-based.",
+   "as_of": "2026-08",
+   "source_url": "https://newsroom.arm.com/blog/inside-arms-hyperscale-surge",
+   "source_kind": "primary"
+  },
+  {
+   "from": "arm-holdings",
+   "to": "alphabet",
+   "type": "supplies chips",
+   "description": "Google Cloud's Axion CPUs are Arm-based custom silicon.",
+   "as_of": "2026-08",
+   "source_url": "https://newsroom.arm.com/blog/inside-arms-hyperscale-surge",
+   "source_kind": "primary"
   }
  ],
  "per_tier": {
@@ -587,8 +623,8 @@
      ]
     }
    ],
-   "ties_from_tier": 27,
-   "ties_into_tier": 11,
+   "ties_from_tier": 31,
+   "ties_into_tier": 15,
    "ai_proposals": 35,
    "proposal_topics": {
     "Harms to people using AI products": 12,
@@ -651,12 +687,6 @@
     }
    ],
    "deadlines_next_90": [
-    {
-     "company": "AMD",
-     "name": "AMD",
-     "date": "2026-11-27",
-     "source_url": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm"
-    },
     {
      "company": "AMZN",
      "name": "Amazon",
@@ -830,6 +860,11 @@
    ],
    "coalitions": [
     {
+     "id": "vwfi",
+     "name": "Valuing Water Finance Initiative",
+     "members_active_here": 19
+    },
+    {
      "id": "iccr",
      "name": "Interfaith Center on Corporate Responsibility (ICCR)",
      "members_active_here": 16
@@ -838,11 +873,6 @@
      "id": "ceres-investor-network",
      "name": "Ceres Investor Network",
      "members_active_here": 15
-    },
-    {
-     "id": "vwfi",
-     "name": "Valuing Water Finance Initiative",
-     "members_active_here": 13
     },
     {
      "id": "iahr",
@@ -1733,6 +1763,11 @@
    ],
    "coalitions": [
     {
+     "id": "vwfi",
+     "name": "Valuing Water Finance Initiative",
+     "members_active_here": 10
+    },
+    {
      "id": "iccr",
      "name": "Interfaith Center on Corporate Responsibility (ICCR)",
      "members_active_here": 9
@@ -1741,11 +1776,6 @@
      "id": "ceres-investor-network",
      "name": "Ceres Investor Network",
      "members_active_here": 8
-    },
-    {
-     "id": "vwfi",
-     "name": "Valuing Water Finance Initiative",
-     "members_active_here": 6
     },
     {
      "id": "iahr",
@@ -2021,7 +2051,7 @@
    "ties_note": "ties_from_tier and ties_into_tier count every member, so a tie between two companies in the same tier counts in both",
    "labs_reached_in_two_steps": [],
    "ties_from_tier": 6,
-   "ties_into_tier": 18,
+   "ties_into_tier": 19,
    "ai_proposals": 46,
    "proposal_topics": {
     "Harms to people using AI products": 17,
@@ -2228,6 +2258,11 @@
    ],
    "coalitions": [
     {
+     "id": "vwfi",
+     "name": "Valuing Water Finance Initiative",
+     "members_active_here": 19
+    },
+    {
      "id": "iccr",
      "name": "Interfaith Center on Corporate Responsibility (ICCR)",
      "members_active_here": 15
@@ -2236,11 +2271,6 @@
      "id": "ceres-investor-network",
      "name": "Ceres Investor Network",
      "members_active_here": 14
-    },
-    {
-     "id": "vwfi",
-     "name": "Valuing Water Finance Initiative",
-     "members_active_here": 13
     },
     {
      "id": "iahr",
@@ -2974,8 +3004,8 @@
    ],
    "ties_note": "ties_from_tier and ties_into_tier count every member, so a tie between two companies in the same tier counts in both",
    "labs_reached_in_two_steps": [],
-   "ties_from_tier": 6,
-   "ties_into_tier": 21,
+   "ties_from_tier": 7,
+   "ties_into_tier": 22,
    "ai_proposals": 33,
    "proposal_topics": {
     "Harms to people using AI products": 22,
@@ -3202,6 +3232,11 @@
    ],
    "coalitions": [
     {
+     "id": "vwfi",
+     "name": "Valuing Water Finance Initiative",
+     "members_active_here": 19
+    },
+    {
      "id": "ceres-investor-network",
      "name": "Ceres Investor Network",
      "members_active_here": 16
@@ -3209,11 +3244,6 @@
     {
      "id": "iccr",
      "name": "Interfaith Center on Corporate Responsibility (ICCR)",
-     "members_active_here": 14
-    },
-    {
-     "id": "vwfi",
-     "name": "Valuing Water Finance Initiative",
      "members_active_here": 14
     },
     {
@@ -3816,8 +3846,8 @@
    ],
    "ties_note": "ties_from_tier and ties_into_tier count every member, so a tie between two companies in the same tier counts in both",
    "labs_reached_in_two_steps": [],
-   "ties_from_tier": 8,
-   "ties_into_tier": 17,
+   "ties_from_tier": 9,
+   "ties_into_tier": 19,
    "ai_proposals": 49,
    "proposal_topics": {
     "Harms to people using AI products": 17,
@@ -4047,6 +4077,11 @@
    ],
    "coalitions": [
     {
+     "id": "vwfi",
+     "name": "Valuing Water Finance Initiative",
+     "members_active_here": 19
+    },
+    {
      "id": "iccr",
      "name": "Interfaith Center on Corporate Responsibility (ICCR)",
      "members_active_here": 16
@@ -4055,11 +4090,6 @@
      "id": "ceres-investor-network",
      "name": "Ceres Investor Network",
      "members_active_here": 15
-    },
-    {
-     "id": "vwfi",
-     "name": "Valuing Water Finance Initiative",
-     "members_active_here": 13
     },
     {
      "id": "iahr",
@@ -4811,8 +4841,8 @@
    ],
    "ties_note": "ties_from_tier and ties_into_tier count every member, so a tie between two companies in the same tier counts in both",
    "labs_reached_in_two_steps": [],
-   "ties_from_tier": 10,
-   "ties_into_tier": 23,
+   "ties_from_tier": 11,
+   "ties_into_tier": 24,
    "ai_proposals": 73,
    "proposal_topics": {
     "Harms to people using AI products": 31,
@@ -5115,6 +5145,11 @@
    ],
    "coalitions": [
     {
+     "id": "vwfi",
+     "name": "Valuing Water Finance Initiative",
+     "members_active_here": 25
+    },
+    {
      "id": "ceres-investor-network",
      "name": "Ceres Investor Network",
      "members_active_here": 18
@@ -5123,11 +5158,6 @@
      "id": "iccr",
      "name": "Interfaith Center on Corporate Responsibility (ICCR)",
      "members_active_here": 18
-    },
-    {
-     "id": "vwfi",
-     "name": "Valuing Water Finance Initiative",
-     "members_active_here": 14
     },
     {
      "id": "iahr",
@@ -6441,6 +6471,50 @@
    "to_kind": "company"
   },
   {
+   "from": "nvidia",
+   "to": "cisco-systems",
+   "type": "supplies chips",
+   "description": "Cisco's N9100 data center switch is built on Nvidia Spectrum-X Ethernet switch silicon.",
+   "as_of": "2025-10",
+   "source_url": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2025/m10/cisco-delivers-ai-networking-innovations-across-neocloud-enterprise-and-telecom-with-nvidia.html",
+   "source_kind": "primary",
+   "kind": "supply chain",
+   "to_kind": "company"
+  },
+  {
+   "from": "samsung-electronics",
+   "to": "amd",
+   "type": "supplies chips",
+   "description": "Samsung is AMD's primary HBM3E supplier for Instinct MI350X and MI355X, and the two plan to align on HBM4 for MI455X.",
+   "as_of": "2026-03",
+   "source_url": "https://newsroom.amd.com/news/samsung-and-amd-expand-strategic-collaboratio.html",
+   "source_kind": "primary",
+   "kind": "supply chain",
+   "to_kind": "company"
+  },
+  {
+   "from": "arm-holdings",
+   "to": "nvidia",
+   "type": "supplies chips",
+   "description": "Nvidia's Vera CPU, the compute foundation for its Rubin systems, is Arm-based.",
+   "as_of": "2026-08",
+   "source_url": "https://newsroom.arm.com/blog/inside-arms-hyperscale-surge",
+   "source_kind": "primary",
+   "kind": "supply chain",
+   "to_kind": "company"
+  },
+  {
+   "from": "arm-holdings",
+   "to": "alphabet",
+   "type": "supplies chips",
+   "description": "Google Cloud's Axion CPUs are Arm-based custom silicon.",
+   "as_of": "2026-08",
+   "source_url": "https://newsroom.arm.com/blog/inside-arms-hyperscale-surge",
+   "source_kind": "primary",
+   "kind": "supply chain",
+   "to_kind": "company"
+  },
+  {
    "from": "microsoft",
    "to": "openai",
    "to_kind": "company",
@@ -7189,8 +7263,8 @@
    "to": "anthropic",
    "to_kind": "company",
    "to_label": "Anthropic",
-   "type": "chip supplier",
-   "description": "Named strategic infrastructure partner in Series H (terms undisclosed).",
+   "type": "revenue share/commercial agreement",
+   "description": "Named a strategic infrastructure partner in the Series H announcement (terms undisclosed).",
    "as_of": "2026-05",
    "strength": 1,
    "source_url": "https://www.anthropic.com/news/series-h",
@@ -7225,8 +7299,8 @@
    "to": "anthropic",
    "to_kind": "company",
    "to_label": "Anthropic",
-   "type": "chip supplier",
-   "description": "Named strategic infrastructure partner in Series H (terms undisclosed).",
+   "type": "revenue share/commercial agreement",
+   "description": "Named a strategic infrastructure partner in the Series H announcement (terms undisclosed).",
    "as_of": "2026-05",
    "strength": 1,
    "source_url": "https://www.anthropic.com/news/series-h",

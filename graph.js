@@ -1432,13 +1432,23 @@
     }
     return outcomeById.get(n.sec_id || n.id) || null;
   }
+  // Private engagement that won a commitment is green too (owner, 2026-11-28: the Nvidia commitments should show on
+  // the Proposals graph): an engagement line whose company records a commitment from that organization.
+  const engagedWon = (l) => {
+    if (!ENGAGE.has(l.relation)) return false;
+    const a = typeof l.source === "object" ? l.source : state.byId.get(l.source), b = typeof l.target === "object" ? l.target : state.byId.get(l.target);
+    const [org, co] = a && isCompanyKind(a.kind) ? [b, a] : [a, b];
+    if (!org || !co || !(co.commitments || []).length) return false;
+    return co.commitments.some((c) => String(c.engaged_by || "").toLowerCase().includes(String(org.label || "").toLowerCase()));
+  };
   const outcomeColor = (l) => {
+    if (state.mode === "proposals" && engagedWon(l)) return cssVar("--g-window");
     if (state.mode !== "proposals" || l.relation !== "proposal at") return null;
     const o = outcomeOf(l.source) || outcomeOf(l.target);
     return o === "won" ? cssVar("--g-window") : o === "lost" ? "#f87171" : null;
   };
   const MARK_KEY = {
-    won: { label: "Green line: the company committed to act (proposal withdrawn), or a majority vote", svg: (c) => `<line x1="1" y1="9" x2="23" y2="9" stroke="${c.win}" stroke-width="2.4"/>` },
+    won: { label: "Green line: the company committed to act (a proposal withdrawn, or after private engagement), or a majority vote", svg: (c) => `<line x1="1" y1="9" x2="23" y2="9" stroke="${c.win}" stroke-width="2.4"/>` },
     lost: { label: "Red line: voted and not adopted (under 50% support); it can be refiled if support clears the SEC resubmission threshold (5%, 15% or 25%, by attempt)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="#f87171" stroke-width="2.4"/>` },
     upcoming: { label: "On a ballot not yet held", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.ring}" stroke-width="1.5" stroke-dasharray="3 2"/>` },
     deadline: { label: "Proposal filing deadline open; the arc shows the time left", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.win}" stroke-width="1.2"/><path d="M12,3A6,6 0 0 1 18,9" fill="none" stroke="${c.win}" stroke-width="2.5" stroke-linecap="round"/>` },
@@ -1462,7 +1472,7 @@
     if (state.data.links.some((l) => LETTER.has(l.relation) && inMode(l) && visible(l.source) && visible(l.target))) kinds.add("wrote");
     if (state.data.links.some((l) => COALITION.has(l.relation) && inMode(l) && visible(l.source) && visible(l.target))) kinds.add("coalition");
     if (state.data.links.some((l) => l.relation === SITE_LINK && inMode(l) && visible(l.source) && visible(l.target))) kinds.add("siteLink");
-    state.data.links.forEach((l) => { if (visible(l.source) && visible(l.target) && inMode(l)) { const c = outcomeColor(l); if (c) kinds.add(outcomeOf(l.source) || outcomeOf(l.target)); } });
+    state.data.links.forEach((l) => { if (visible(l.source) && visible(l.target) && inMode(l)) { const c = outcomeColor(l); if (c) kinds.add(outcomeOf(l.source) || outcomeOf(l.target) || (engagedWon(l) ? "won" : null)); } });
     const list = Object.keys(MARK_KEY).filter((k) => kinds.has(k));
     el.hidden = !list.length;
     const c = { ring: cssVar("--g-ring"), win: cssVar("--g-window"), risk: cssVar("--g-risk"), seek: cssVar("--g-seeking") };
@@ -1981,9 +1991,11 @@
       .on("mouseleave", () => { state.hover = null; applyStyles(); })
       .on("click", (ev, d) => { ev.stopPropagation(); selectNode(d); })
       .call(d3.drag()
-        .on("start", (ev, d) => { if (!ev.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+        // Dragging keeps the layout cool and heavily damped, so neighbours follow calmly instead of jostling when a node
+        // is held near them (owner, 2026-11-28: "if you hold a bubble ... it starts to freak out").
+        .on("start", (ev, d) => { if (!ev.active) { state.dragDecay = sim.velocityDecay(); sim.velocityDecay(0.85).alphaTarget(0.06).restart(); } d.fx = d.x; d.fy = d.y; })
         .on("drag", (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
-        .on("end", (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }));
+        .on("end", (ev, d) => { if (!ev.active) sim.alphaTarget(0).velocityDecay(state.dragDecay || 0.6); d.fx = null; d.fy = null; }));
     // No SVG <title>: its browser tooltip printed a second label over the graph. The label itself shows on hover.
     // Lens rings (dashed, accent) and the keyboard focus mark (solid ink ring with a white gap) sit on top.
     state.ringLayer = g.append("g").attr("pointer-events", "none");

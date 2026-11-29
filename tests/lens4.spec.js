@@ -112,7 +112,7 @@ test("Value chain: a tier opens its details; zero cells are not buttons; capped 
   await page.click('.vc-tiers .chip[data-tier="compute"]');
   await expect(page.locator("#vc-panel-h")).toHaveText("Cloud and model platforms");
   await expect(page.locator("#vc-panel-h")).toBeFocused();
-  await expect(page.locator("#vc-panel")).toContainText("Frontier labs reached from this stage");
+  await expect(page.locator("#vc-panel")).toContainText("Frontier labs this stage's companies are tied to");
   // The stage table shows decision figures, not counts of why companies are in the dataset.
   await expect(page.locator(".vc-heat thead")).toContainText("Median support");
   await expect(page.locator(".vc-heat thead")).not.toContainText("Active filers");

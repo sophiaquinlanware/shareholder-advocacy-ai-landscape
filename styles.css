@@ -1368,3 +1368,7 @@ details.al-ask > summary::before { content: "▸"; color: var(--blue-1); transit
 details.al-ask[open] > summary::before { transform: rotate(90deg); }
 details.al-ask .al-sum { margin: 0; font-size: 17px; }
 details.al-ask:not([open]) { padding-top: 12px; padding-bottom: 12px; }
+
+/* AI value chain: section headings stand apart from the text under them (owner, 2026-11-28). */
+#grp-chain h3:not(#vc-panel-h), #grp-chain h4.vc-sub, #grp-chain .vc-panel h4, #grp-chain .vc-panel h5 { color: var(--blue-1); font-weight: 600; }
+#grp-chain h4.vc-sub, #grp-chain .vc-panel h4 { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 20px 0 6px; padding-bottom: 6px; border-bottom: 2px solid var(--blue-1); }
