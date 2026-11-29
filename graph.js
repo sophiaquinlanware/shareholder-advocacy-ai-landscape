@@ -62,7 +62,15 @@
   const link = (url, label = "source") => url ? `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">[${esc(label)}]</a>` : `<span class="unverified">source pending</span>`;
   // Node colours on the dark graph canvas: the --gn-* set (styles.css), one per --n-* type token.
   const nodeColor = (kind) => cssVar(String(TYPE_VAR[kind] || "--n-other").replace("--n-", "--gn-"));
-  const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888";
+  // Colour tokens are read once and kept: styling callbacks run per node and per line, and a computed-style lookup
+  // each time cost several milliseconds per hover. The cache is cleared if the colour scheme changes.
+  const cssCache = new Map();
+  const cssVar = (name) => {
+    let v = cssCache.get(name);
+    if (v === undefined) { v = getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "#888"; cssCache.set(name, v); }
+    return v;
+  };
+  window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change", () => cssCache.clear());
 
   let state = null;
 
@@ -87,7 +95,16 @@
       window.history.replaceState(null, "", u.pathname + u.search + location.hash);
     } catch (e) {}
   }
-  const rings = (n) => lens().rings(n, state.ctx) || [];
+  // A node's marks, kept until the lens, the year cap or the lens cache changes (the layout asks for them on every
+  // collision pass and label placement). Callers only read the returned list.
+  let ringMemo = new Map(), ringMemoFor = null, ringMemoKey = "";
+  const rings = (n) => {
+    const key = `${state.lens}|${state.ctx.upto || ""}`;
+    if (ringMemoFor !== state.ctx.cache || ringMemoKey !== key) { ringMemo = new Map(); ringMemoFor = state.ctx.cache; ringMemoKey = key; }
+    let r = ringMemo.get(n);
+    if (!r) { r = lens().rings(n, state.ctx) || []; ringMemo.set(n, r); }
+    return r;
+  };
   const actions = (n) => lens().actions(n, state.ctx) || [];
   const conf = (l) => (window.RULES ? window.RULES.edgeConfidence(l) : { level: l.source_url ? "verified" : "inferred", text: l.source_url ? "verified" : "inferred" });
 
@@ -231,12 +248,15 @@
       .text((c) => (narrow ? SHORT[c.label] || c.label : c.label).toUpperCase());
     state.axis.attr("display", state.cfg.group > 0 ? null : "none");
   }
-  const axisFollow = () => {
+  // `reuse`: keep the headings' cluster centres from the last call (the nodes haven't moved; only the view has).
+  const axisFollow = (reuse) => {
     if (!state.axis || !state.size) return;
     const t = state.zt || d3.zoomIdentity;
+    if (reuse && state.axisMid) { state.axis.selectAll("text.col").attr("x", (c) => t.applyX(state.axisMid.get(c.label) ?? c.x * state.size.width)); return; }
+    const V = vis();
     // Each heading sits over the middle of its column's visible nodes, falling back to the column's target position.
     const mid = (c) => {
-      const xs = state.data.nodes.filter((n) => c.kinds.includes(n.kind) && Number.isFinite(n.x) && visible(n)).map((n) => n.x);
+      const xs = state.data.nodes.filter((n) => c.kinds.includes(n.kind) && Number.isFinite(n.x) && V.has(n.id)).map((n) => n.x);
       const target = c.x * state.size.width;
       if (!xs.length) return target;
       // Centre of the cluster's main body (10th to 90th percentile), so a stray node doesn't pull the heading
@@ -245,7 +265,8 @@
       const q = (p) => xs[Math.min(xs.length - 1, Math.max(0, Math.round(p * (xs.length - 1))))];
       return (q(0.1) + q(0.9)) / 2;
     };
-    state.axis.selectAll("text.col").attr("x", (c) => t.applyX(mid(c)));
+    state.axisMid = new Map();
+    state.axis.selectAll("text.col").attr("x", (c) => { const m = mid(c); state.axisMid.set(c.label, m); return t.applyX(m); });
   };
   // Fit the box to the graph once the layout settles (owner, 2026-11-26: "fit the black box to the model so
   // there's a more natural fit"): the box's height shrinks to the nodes' extent, centred, never zoomed in past
@@ -295,7 +316,7 @@
     return Math.max(0, g.right - p.getBoundingClientRect().left + 16);
   };
   function fitToContent(smooth) {
-    if (state.userZoomed || !state.svg || state.view !== "graph") return;
+    if (state.userZoomed || !state.svg || state.view !== "graph" || state.laying) return;
     const vis = state.data.nodes.filter(visible);
     if (!vis.length) return;
     const pad = 24, top = HEADER_H + 10;
@@ -310,27 +331,81 @@
     const W = state.size.width - inset - right, H = state.size.height;
     const k = Math.min(1, (W - 2 * pad) / Math.max(1, x1 - x0), (H - top - pad) / Math.max(1, y1 - y0));
     const t = d3.zoomIdentity.translate(inset + (W - (x1 - x0) * k) / 2 - x0 * k, top + (H - top - pad - (y1 - y0) * k) / 2 - y0 * k).scale(k);
-    if (smooth && !REDUCED_MOTION) state.svg.transition().duration(450).call(state.zoom.transform, t);
-    else state.svg.call(state.zoom.transform, t);
+    glideZoom(t, smooth ? 450 : 0);
+  }
+  // Animated zoom and pan. Labels keep their places while the view glides (they move with the graph) and are laid
+  // out once when it stops: re-placing every label on each frame made a click take a quarter of a second.
+  function glideZoom(t, ms, ease) {
+    if (!ms || REDUCED_MOTION) { state.svg.call(state.zoom.transform, t); return; }
+    state.glideTok = (state.glideTok || 0) + 1;
+    const tok = state.glideTok;
+    state.gliding = true;
+    const done = () => {
+      if (tok !== state.glideTok) return;
+      state.gliding = false;
+      axisFollow();
+      layoutLabels();
+      placeSelectedPill(state.hover || state.selected || state.kbId);
+    };
+    let tr = state.svg.transition().duration(ms);
+    if (ease) tr = tr.ease(ease);
+    tr.call(state.zoom.transform, t).on("end.glide", done).on("interrupt.glide", done);
   }
   // A later change (another view, types shown or hidden, new settings): run most of the new layout off-screen,
   // then let it glide the rest of the way, heavily damped, instead of jumping.
+  // The off-screen part of a layout runs in slices of about 20 ms with a yield between them, so a click, a key or a
+  // scroll is handled at once instead of waiting a second or two. Same ticks, so the same final layout.
+  const nextTask = (fn) => {
+    if (window.scheduler && typeof window.scheduler.postTask === "function") window.scheduler.postTask(fn, { priority: "user-visible" });
+    else setTimeout(fn, 0);
+  };
+  function tickSliced(sim, n, done) {
+    state.laying = true;
+    let left = n;
+    const step = () => {
+      // A newer layout (another view, a resize) replaced this one.
+      if (state.sim !== sim) return;
+      sim.stop();
+      const t0 = performance.now();
+      do { sim.tick(); left--; } while (left > 0 && performance.now() - t0 < 20);
+      if (left > 0) { nextTask(step); return; }
+      state.laying = false;
+      done();
+      const q = state.afterLayout || [];
+      state.afterLayout = [];
+      q.forEach((f) => f());
+    };
+    nextTask(step);
+  }
+  // Run now, or once the layout in progress has finished (for anything that needs settled positions).
+  const afterLayout = (fn) => {
+    if (!state.laying) { fn(); return; }
+    if (!state.afterLayout) state.afterLayout = [];
+    state.afterLayout.push(fn);
+  };
+  // The last few percent, on screen and heavily damped (DESIGN: "gently wiggly"). Nodes move a pixel or two here,
+  // so the collision pass runs once a tick instead of three times, and the settle stops a little sooner; the
+  // separate() pass on "end" still removes any overlap.
+  function settleOnScreen(sim, alpha) {
+    sim.force("collide").iterations(1);
+    sim.force("charge").theta(1.2);
+    sim.alphaMin(0.004).velocityDecay(0.7).alpha(alpha).restart();
+  }
   function settleGently(sim) {
     sim.stop();
-    sim.alpha(0.5).tick(120);
-    if (state.draw) state.draw();
-    sim.velocityDecay(0.7).alpha(0.05).restart();
+    sim.alpha(0.5);
+    tickSliced(sim, 120, () => { if (state.draw) state.draw(); settleOnScreen(sim, 0.05); });
   }
-  // Re-aim the grouping forces after layers change, then let the layout settle again.
+  // Re-aim the grouping forces after layers change, then let the layout settle again. While a layout is already
+  // running, it picks up the new targets and nothing else is started.
   function regroup() {
     if (!state.sim) return;
-    // Showing or hiding types changes how many nodes there are: resize the box when it should change by over 12%.
-
     drawAxis();
     const { width, height } = state.size;
     state.sim.force("gx").x((d) => ovalTarget(d).x * width);
     state.sim.force("gy").y((d) => ovalTarget(d).y * height);
-    if (REDUCED_MOTION) { state.sim.alpha(1).stop(); state.sim.tick(300); state.draw(); } else settleGently(state.sim);
+    if (state.laying) return;
+    if (REDUCED_MOTION) { const sim = state.sim; sim.stop(); sim.alpha(1); tickSliced(sim, 300, () => state.draw()); } else settleGently(state.sim);
   }
   const groupY = (d) => {
     if (TOP_BAND.includes(d.kind)) return 0.06;
@@ -456,7 +531,9 @@
     sim.force("gx").strength(Math.min(1, state.cfg.group * 1.8));
     sim.force("gy").strength(state.cfg.group * 0.8);
     drawAxis();
-    // Sliders fire continuously, so no off-screen pass here: a damped restart keeps the motion gentle.
+    // Sliders fire continuously, so no off-screen pass here: a damped restart keeps the motion gentle. A layout
+    // already running picks up the new forces.
+    if (state.laying) return;
     if (REDUCED_MOTION) { sim.alpha(1).stop(); sim.tick(300); state.draw(); } else sim.velocityDecay(0.6).alpha(0.3).restart();
   }
   const linkBase = (l) => (l.relation === "member of" ? 90 : l.relation === "proposal at" ? 55 : l.relation === "works at" ? 22 : 45);
@@ -772,14 +849,17 @@
   // Counts for the intro and status lines. The total is the data's own nodes; recurring asks (Policymaker lens)
   // and "asks not yet filed" are added by the site, so they are counted on their own instead of changing the
   // total (a reviewer saw 906 in one line and 918 in another).
-  const ADDED = new Set(["ask", "gap"]);
   function counts() {
-    const base = state.data.nodes.filter((n) => !ADDED.has(n.kind));
-    const shown = base.filter(visible).length;
-    const asks = state.data.nodes.filter((n) => n.kind === "ask" && visible(n)).length;
-    const gaps = state.data.nodes.filter((n) => n.kind === "gap" && visible(n)).length;
+    const V = vis();
+    let shown = 0, total = 0, asks = 0, gaps = 0;
+    for (const n of state.data.nodes) {
+      const on = V.has(n.id) ? 1 : 0;
+      if (n.kind === "ask") asks += on;
+      else if (n.kind === "gap") gaps += on;
+      else { total++; shown += on; }
+    }
     const extra = [asks && `${asks} recurring ask${asks === 1 ? "" : "s"}`, gaps && `${gaps} ask${gaps === 1 ? "" : "s"} not yet filed`].filter(Boolean);
-    return { shown, total: base.length, extra: extra.length ? `, plus ${extra.join(" and ")}` : "" };
+    return { shown, total, extra: extra.length ? `, plus ${extra.join(" and ")}` : "" };
   }
   // Key panel (owner, 2026-11-26: a "Key" at the bottom that opens the key "in an aesthetically balanced way so
   // that you have all the info in one screenshottable section"). Closed by default, so the band stays nodes only.
@@ -828,54 +908,65 @@
   // A proposal's whole stream (owner, 2026-11-28: "you want the user to see the whole stream of work that went into
   // each proposal"): its filers and campaigners, the coalitions they belong to and the networks those sit under, every
   // engagement those organizations had with the company, the company, and the people leading the work.
+  // Both walk only the lines drawn at each node (adjacency()) and are kept until what is shown changes.
+  // Callers read the returned sets and never change them.
   function streamOf(id) {
     const p = state.byId.get(id);
     if (!p || p.kind !== "proposal" || state.mode !== "proposals") return null;
-    const ok = (l) => inMode(l) && visible(l.source) && visible(l.target);
+    const adj = adjacency();
+    const memoKey = `s|${id}`;
+    if (state.nearMemo.has(memoKey)) return state.nearMemo.get(memoKey);
+    const at = (x) => adj.get(x) || [];
     const s = new Set([id]);
-    const orgs = [];
-    state.data.links.forEach((l) => {
-      if (!ok(l)) return;
-      const o = l.source.id === id ? l.target : l.target.id === id ? l.source : null;
-      if (!o) return;
+    const orgs = new Set();
+    for (const l of at(id)) {
+      const o = l.source.id === id ? l.target : l.source;
       s.add(o.id);
-      if (o.kind !== "proposal" && !isCompanyKind(o.kind)) orgs.push(o.id);
-    });
+      if (o.kind !== "proposal" && !isCompanyKind(o.kind)) orgs.add(o.id);
+    }
     // Up through membership, but only to coalitions that engaged this company themselves (a filer's other
     // memberships are not part of this proposal's story), then on up to the networks those coalitions sit under.
     const co = [...s].map((x) => state.byId.get(x)).find((n) => n && isCompanyKind(n.kind));
     const engagedCo = new Set();
-    if (co) state.data.links.forEach((l) => { if (ok(l) && ENGAGE.has(l.relation) && (l.source.id === co.id || l.target.id === co.id)) engagedCo.add(l.source.id === co.id ? l.target.id : l.source.id); });
+    if (co) for (const l of at(co.id)) if (ENGAGE.has(l.relation)) engagedCo.add(l.source.id === co.id ? l.target.id : l.source.id);
     const isMember = (l) => l.relation === "member of" || l.relation === "coalition role";
     const q = [];
-    state.data.links.forEach((l) => {
-      if (!ok(l) || !isMember(l) || !orgs.includes(l.source.id) || !engagedCo.has(l.target.id)) return;
-      if (!s.has(l.target.id)) { s.add(l.target.id); q.push(l.target.id); }
-    });
+    for (const o of orgs) {
+      for (const l of at(o)) {
+        if (l.source.id !== o || !isMember(l) || !engagedCo.has(l.target.id)) continue;
+        if (!s.has(l.target.id)) { s.add(l.target.id); q.push(l.target.id); }
+      }
+    }
     while (q.length) {
       const x = q.shift();
-      state.data.links.forEach((l) => {
-        if (!ok(l) || l.source.id !== x || !isMember(l)) return;
+      for (const l of at(x)) {
+        if (l.source.id !== x || !isMember(l)) continue;
         if (!s.has(l.target.id)) { s.add(l.target.id); q.push(l.target.id); }
-      });
+      }
     }
-    state.data.links.forEach((l) => { if (ok(l) && l.relation === "works at" && s.has(l.target.id)) s.add(l.source.id); });
+    for (const x of [...s]) for (const l of at(x)) if (l.relation === "works at" && l.target.id === x) s.add(l.source.id);
+    state.nearMemo.set(memoKey, s);
     return s;
   }
   function neighbors(id, depth = 1) {
     if (depth <= 1) { const st = streamOf(id); if (st) return st; }
+    const adj = adjacency();
+    const memoKey = `n|${id}|${depth}`;
+    if (state.nearMemo.has(memoKey)) return state.nearMemo.get(memoKey);
     const s = new Set([id]);
     let frontier = new Set([id]);
     for (let d = 0; d < depth && frontier.size; d++) {
       const next = new Set();
-      state.data.links.forEach((l) => {
-        if (!inMode(l) || !visible(l.source) || !visible(l.target)) return;
-        if (frontier.has(l.source.id) && !s.has(l.target.id)) next.add(l.target.id);
-        if (frontier.has(l.target.id) && !s.has(l.source.id)) next.add(l.source.id);
-      });
+      for (const x of frontier) {
+        for (const l of adj.get(x) || []) {
+          const o = l.source.id === x ? l.target.id : l.source.id;
+          if (!s.has(o)) next.add(o);
+        }
+      }
       next.forEach((x) => s.add(x));
       frontier = next;
     }
+    state.nearMemo.set(memoKey, s);
     return s;
   }
   // Click on a node: the first click opens it with its direct connections; clicking it again reaches one step further.
@@ -889,7 +980,8 @@
     state.selected = d.id;
     if (!again) showPanel(d);
     applyStyles();
-    if (!wasOpen) fitToContent(true);
+    // Fit beside the panel once it has laid out (reading its size now would force a layout inside the click).
+    if (!wasOpen) requestAnimationFrame(() => fitToContent(true));
     const n = neighbors(d.id, state.depth).size - 1;
     say(state.depth === 1 && streamOf(d.id)
       ? `Opened ${d.label}: its stream lit, ${n} organizations, coalitions, people and the company behind it. Click it again to reach one step further.`
@@ -1050,11 +1142,12 @@
     state.selected = id;
     showPanel(n);
     applyStyles();
-    if (state.zoom && n.x != null) {
+    if (state.zoom) afterLayout(() => {
+      if (n.x == null) return;
       const { width, height } = state.size;
       state.userZoomed = true;
-      state.svg.transition().duration(REDUCED_MOTION ? 0 : 500).ease(d3.easeExpOut).call(state.zoom.transform, d3.zoomIdentity.translate(width / 2, (state.fitH || height) / 2).scale(1.6).translate(-n.x, -n.y));
-    }
+      glideZoom(d3.zoomIdentity.translate(width / 2, (state.fitH || height) / 2).scale(1.6).translate(-n.x, -n.y), 500, d3.easeExpOut);
+    });
   }
 
   // The year a node belongs to for the year scrubber: proposals by year, events (ev- nodes) by date.
@@ -1067,9 +1160,16 @@
     // Policy and responses stay in Proposals for the Policymaker lens, whose asks link to them.
     proposals: { label: "Proposals", eyebrow: "Proposals: filers to companies", hides: () => new Set(["lab", "tier-labs", ...(state.lens === "policy" ? [] : ["policy", "public"])]) },
   };
+  // Built once per view and lens: visibility tests call this for every node.
+  let modeMemo = null, modeMemoKey = "";
   const mode = () => {
-    const m = MODES[state.mode] || MODES.connections;
-    return { ...m, hides: m.hides() };
+    const key = `${state.mode}|${state.lens}`;
+    if (key !== modeMemoKey) {
+      const m = MODES[state.mode] || MODES.connections;
+      modeMemo = { ...m, hides: m.hides() };
+      modeMemoKey = key;
+    }
+    return modeMemo;
   };
   // An edge belongs to the Proposals view when the data puts it in the proposals layer; every other edge
   // (shareholdings, coalition membership and roles, co-filing partners, employers, colleagues and co-authors,
@@ -1200,7 +1300,13 @@
     return true;
   }
   // With "Orphans" off, a node shows only if at least one of its links has both ends shown.
+  // Everything that decides what is shown, as one string. The shown set, the index of drawn lines and the lit
+  // neighbourhoods are rebuilt only when it changes, so a click or a zoom frame doesn't rescan every line.
+  const visKey = () => `${state.mode}|${state.lens}|${state.upto || ""}|${state.pstatus || ""}|${state.topic}|${state.year}|${state.cfg.catColor ? 1 : 0}|${state.cfg.orphans ? 1 : 0}|${[...state.hiddenKinds].join(",")}|${state.cfg.catColor ? [...state.hiddenCats].join(",") : ""}|${state.dataGen || 0}|${state.data.nodes.length}|${state.data.links.length}`;
   function refreshConnected() {
+    const key = visKey();
+    if (key === state.visKey) return;
+    state.visKey = key;
     const byId = state.byId;
     state.connected = new Set();
     state.data.links.forEach((l) => {
@@ -1208,10 +1314,33 @@
       const a = byId.get(endId(l.source)), b = byId.get(endId(l.target));
       if (a && b && baseVisible(a) && baseVisible(b)) { state.connected.add(a.id); state.connected.add(b.id); }
     });
+    const orph = state.cfg.orphans && state.mode !== "proposals";
+    state.visSet = new Set();
+    for (const n of state.data.nodes) if (baseVisible(n) && (orph || state.connected.has(n.id))) state.visSet.add(n.id);
+    state.adj = null;
+    state.nearMemo = new Map();
   }
   // In the Proposals view a filer or company shows only when a proposal links it in (orphans never show there).
   function visible(n) {
     return baseVisible(n) && ((state.cfg.orphans && state.mode !== "proposals") || state.connected.has(n.id));
+  }
+  // The ids shown right now (kept current), for loops over every node.
+  const vis = () => { refreshConnected(); return state.visSet; };
+  // Lines drawn in this view, by node id: both ends shown and the line in the current view.
+  function adjacency() {
+    refreshConnected();
+    if (state.adj) return state.adj;
+    const V = state.visSet, adj = new Map();
+    const push = (id, l) => { const a = adj.get(id); if (a) a.push(l); else adj.set(id, [l]); };
+    for (const l of state.data.links) {
+      if (!inMode(l)) continue;
+      const a = endId(l.source), b = endId(l.target);
+      if (!V.has(a) || !V.has(b)) continue;
+      push(a, l);
+      if (b !== a) push(b, l);
+    }
+    state.adj = adj;
+    return adj;
   }
 
   // Default labels: companies, labs (all tiers) and nodes at or above the label threshold.
@@ -1220,6 +1349,7 @@
   // Hide default labels that would print over a higher-priority one (companies and labs first, then by
   // connections). Hovering or selecting a node still shows its label.
   function declutter() {
+    if (state.laying) return;
     state.hiddenLabels = new Set();
     if (!state.labels) return;
     const kept = [];
@@ -1242,7 +1372,8 @@
     return !!(anyCat && d.kind === "proposal" && state.litCats.has(d.category));
   }
   function applyStyles() {
-    refreshConnected();
+    const V = vis();
+    const shown = (d) => V.has(d.id);
     const focusId = state.hover || state.selected;
     const near = focusId ? neighbors(focusId, focusId === state.selected ? state.depth || 1 : 1) : null;
     const fn = focusId && state.byId.get(focusId);
@@ -1269,13 +1400,13 @@
     // so it stands apart from every other coloured node (owner, 2026-11-26: "a specialness to the fund you selected").
     // The fund you play as stands out until you choose another node; then that node's network takes over.
     const you = state.holdings.size && state.portInvestor && !(near && !near.has(state.portInvestor)) ? state.portInvestor : null;
-    state.node.attr("display", (d) => (visible(d) ? null : "none"))
+    state.node.attr("display", (d) => (shown(d) ? null : "none"))
       .classed("is-you", (d) => d.id === you)
       .attr("opacity", nodeOpacity)
       .attr("stroke", (d) => (d.id === you || d.id === state.selected || (state.holdings.size && isCompanyKind(d.kind) && isHeld(d)) ? cssVar("--g-focus") : d.kind === "gap" ? cssVar("--g-label-soft") : edgeOf(d)))
       .attr("stroke-width", (d) => (d.id === you ? 3.5 : d.id === state.selected ? 2.5 : state.holdings.size && isCompanyKind(d.kind) && isHeld(d) ? 2 : d.kind === "gap" ? 1.5 : 1));
-    if (state.ringSel) state.ringSel.attr("display", (d) => (visible(d) ? null : "none")).attr("opacity", nodeOpacity);
-    state.linkSel.attr("display", (l) => (inMode(l) && visible(l.source) && visible(l.target) ? null : "none"))
+    if (state.ringSel) state.ringSel.attr("display", (d) => (shown(d) ? null : "none")).attr("opacity", nodeOpacity);
+    state.linkSel.attr("display", (l) => (inMode(l) && shown(l.source) && shown(l.target) ? null : "none"))
       .attr("stroke-opacity", (l) => {
         if (P) return P.links.has(l) ? 0.95 : 0.03;
         // Owner, 2026-11-27 ("why are all the spider webs lit up"): one click lights only the node's own lines; lines
@@ -1289,8 +1420,10 @@
       })
       .attr("stroke-width", (l) => (P && P.links.has(l) ? 2.5 : you && (l.source.id === you || l.target.id === you) ? 1.8 : (l.relation === "lead filer" ? 1.4 : 1)) * state.cfg.linkScale)
       .attr("stroke", (l) => (you && (l.source.id === you || l.target.id === you) ? cssVar("--g-focus") : outcomeColor(l)));
-    const fewShown = state.data.nodes.filter(visible).length <= 25;
-    state.labels.attr("display", (d) => (visible(d) ? null : "none"))
+    const fewShown = V.size <= 25;
+    // Highlighted types: every highlighted node is named when there are 25 or fewer (counted once, not per label).
+    const fewLit = !!(state.litKinds.size || (state.cfg.catColor && state.litCats.size)) && state.data.nodes.filter((n) => shown(n) && isLit(n)).length <= 25;
+    state.labels.attr("display", (d) => (shown(d) ? null : "none"))
       .attr("opacity", (d) => {
         if (P) return P.nodes.has(d.id) ? 1 : 0;
         if (!held(d) && d.id !== focusId) return 0;
@@ -1301,7 +1434,7 @@
         if (d.id === you) return 1;
         if (reach && isCompanyKind(d.kind) && isHeld(d) && !state.hiddenLabels.has(d.id)) return 1;
         // Highlighted types: name every highlighted node when there are 25 or fewer.
-        if ((state.litKinds.size || (state.cfg.catColor && state.litCats.size)) && state.data.nodes.filter((n) => visible(n) && isLit(n)).length <= 25) return 1;
+        if (fewLit) return 1;
         // Labels are off by default; selecting a node (or hovering, or keyboard focus) names it and its connections.
         // Recurring asks (Policymaker lens) are always named: there are only a dozen and they are the point of the view.
         if (d.kind === "ask") return 1;
@@ -1319,12 +1452,23 @@
   }
 
   // A blue pill behind the focused node's label, so its name reads as the one chosen.
+  // The label's box relative to its anchor point, by font, anchor and text, is measured once (getBBox on every
+  // layout frame forced a layout each time).
+  const pillBoxes = new Map();
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => pillBoxes.clear());
   function placeSelectedPill(focusId) {
     if (!state.selPill) return;
-    const el = focusId && state.labels.filter((d) => d.id === focusId).node();
+    const el = focusId && state.labelEl && state.labelEl.get(focusId);
     if (!el || el.getAttribute("display") === "none" || Number(el.getAttribute("opacity")) === 0) { state.selPill.attr("display", "none"); return; }
-    const b = el.getBBox();
-    state.selPill.attr("display", null).attr("x", b.x - 5).attr("y", b.y - 2).attr("width", b.width + 10).attr("height", b.height + 4);
+    const x = Number(el.getAttribute("x")) || 0, y = Number(el.getAttribute("y")) || 0;
+    const key = `${el.getAttribute("font-size")}|${el.getAttribute("font-weight")}|${el.getAttribute("text-anchor")}|${el.textContent}`;
+    let o = pillBoxes.get(key);
+    if (!o) {
+      const b = el.getBBox();
+      o = { dx: b.x - x, dy: b.y - y, w: b.width, h: b.height };
+      if (b.width > 0) pillBoxes.set(key, o);
+    }
+    state.selPill.attr("display", null).attr("x", x + o.dx - 5).attr("y", y + o.dy - 2).attr("width", o.w + 10).attr("height", o.h + 4);
   }
 
   // ---------- Label placement: no two shown labels overlap ----------
@@ -1332,8 +1476,12 @@
   // that clears every label already placed and the header strip. Priority: the selected, hovered or
   // keyboard-focused node, then companies and labs, then by connections. A label with no free spot is
   // hidden; that node is still listed by name in the panel's connections and in the List view.
+  // Label widths by font size, weight and text, measured once by the browser. Widths are in the graph's own units,
+  // so zooming never changes them; re-measuring each label on every frame forced a layout per label.
+  const labelWidths = new Map();
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", () => labelWidths.clear());
   function layoutLabels() {
-    if (!state.labels || !state.size) return;
+    if (!state.labels || !state.size || state.laying) return;
     // Bounds are the part of the graph visible on screen at the current zoom, so no label is cut off.
     const { width, height } = state.size;
     const t = state.svg ? d3.zoomTransform(state.svg.node()) : { x: 0, y: 0, k: 1 };
@@ -1354,7 +1502,8 @@
     const ringPad = (d) => (rings(d).length ? 12 : 0);
     // With a node selected, the faded nodes (12% opacity) stay out of the count so its connections can still be named.
     const lit = focusId ? neighbors(focusId, focusId === state.selected ? state.depth || 1 : 1) : null;
-    const circles = state.data.nodes.filter((d) => d.x != null && visible(d) && (!lit || lit.has(d.id))).map((d) => ({ x: d.x, y: d.y, r: radius(d) + ringPad(d) }));
+    const V = vis();
+    const circles = state.data.nodes.filter((d) => d.x != null && V.has(d.id) && (!lit || lit.has(d.id))).map((d) => ({ x: d.x, y: d.y, r: radius(d) + ringPad(d) }));
     const hits = (b) => placed.some((p) => b[0] < p[2] && p[0] < b[2] && b[1] < p[3] && p[1] < b[3])
       || circles.some((c) => c.x > b[0] - c.r && c.x < b[2] + c.r && c.y > b[1] - c.r && c.y < b[3] + c.r && !(c.x === b.nx && c.y === b.ny));
     // Candidate spots: right, left, above, below, then the four diagonals. If none is free, the label is
@@ -1382,16 +1531,27 @@
       const r = radius(d) + 4 + ringPad(d);
       let pick = null;
       let text = full;
-      // Measured width of the text (the browser's own measure), plus a small gap.
-      const measure = (t) => { if (el.textContent !== t) el.textContent = t; return (el.getComputedTextLength ? el.getComputedTextLength() : t.length * fs * 0.6) + 3; };
+      // Measured width of the text (the browser's own measure, cached), plus a small gap.
+      const fw = el.getAttribute("font-weight") || "400";
+      const measure = (t) => {
+        const key = `${fs}|${fw}|${t}`;
+        let w = labelWidths.get(key);
+        if (w === undefined) {
+          if (el.textContent !== t) el.textContent = t;
+          w = (el.getComputedTextLength ? el.getComputedTextLength() : t.length * fs * 0.6) + 3;
+          // A label measured before it has laid out reads 0; don't keep that.
+          if (w > 3) labelWidths.set(key, w);
+        }
+        return w;
+      };
+      const w = measure(full);
       for (const t of short === full ? [full] : [full, short]) {
-        for (const c of spots(d, fs, measure(t), h, r)) {
+        for (const c of spots(d, fs, t === full ? w : measure(t), h, r)) {
           c.box.nx = d.x; c.box.ny = d.y;
           if (!hits(c.box)) { pick = c; text = t; break; }
         }
         if (pick) break;
       }
-      const w = measure(full);
       const cands = spots(d, fs, w, h, r);
       if (el.textContent !== text) el.textContent = text;
       // The focused node always keeps its label, at its first in-bounds spot.
@@ -1490,7 +1650,7 @@
       const first = state.ringSig === undefined;
       state.ringSig = sig;
       state.sim.force("collide").radius(collideR);
-      if (!first) state.sim.alpha(Math.max(state.sim.alpha(), 0.2)).restart();
+      if (!first && !state.laying) state.sim.alpha(Math.max(state.sim.alpha(), 0.2)).restart();
     }
     if (!state.ringLayer) return;
     state.ringLayer.selectAll("*").remove();
@@ -1696,7 +1856,7 @@
     box.querySelectorAll("[data-port-node]").forEach((b) => b.addEventListener("click", () => {
       if (state.view !== "graph") document.querySelector('#tab-network .seg [data-view="graph"]').click();
       focus(b.dataset.portNode);
-      document.getElementById("net-graph").scrollIntoView({ block: "center" });
+      window.MOTION.glide(document.getElementById("net-graph"), { block: "nearest" });
     }));
   }
 
@@ -1742,6 +1902,7 @@
     state.byId = new Map(d.nodes.map((x) => [x.id, x]));
     state.ctx.byId = state.byId;
     state.ctx.cache = {};
+    state.dataGen = (state.dataGen || 0) + 1;
     state.gaps = on;
     if (btn) btn.setAttribute("aria-pressed", String(on));
     if (state.drawn) { state.sim.stop(); drawGraph(); }
@@ -1823,7 +1984,7 @@
     if (!go) return;
     const out = document.getElementById("net-path-result");
     const clear = () => {
-      state.path = null; out.innerHTML = ""; applyStyles(); go.focus(); say("Path cleared");
+      state.path = null; out.innerHTML = ""; applyStyles(); go.focus({ preventScroll: true }); say("Path cleared");
     };
     go.addEventListener("click", () => {
       const to = document.getElementById("net-path-to").value;
@@ -1886,7 +2047,7 @@
     const { width, height } = state.size;
     const k = zoomIn ? 1.6 : d3.zoomTransform(state.svg.node()).k;
     state.userZoomed = true;
-    state.svg.transition().duration(REDUCED_MOTION ? 0 : 200).ease(d3.easeExpOut).call(state.zoom.transform, d3.zoomIdentity.translate(width / 2, (state.fitH || height) / 2).scale(k).translate(-n.x, -n.y));
+    glideZoom(d3.zoomIdentity.translate(width / 2, (state.fitH || height) / 2).scale(k).translate(-n.x, -n.y), 200, d3.easeExpOut);
   }
   function wireKeys() {
     const el = document.getElementById("net-graph");
@@ -1910,7 +2071,9 @@
   // over its right side, so the layout uses the strip minus that panel.
   function drawGraph() {
     const el = document.getElementById("net-graph");
-    el.innerHTML = "";
+    // The new graph is built off the page while its layout runs (tickSliced), then shown in one step.
+    el.innerHTML = `<p class="net-laying" role="status">Laying out the graph…</p>`;
+    el.setAttribute("aria-busy", "true");
     el.style.height = "";
     const fullW = el.clientWidth || 800;
     // With the panel floating over the strip, lay the graph out only to the left of where the panel starts.
@@ -1923,7 +2086,7 @@
     state.cols = activeColumns();
     const data = state.data;
 
-    const svg = d3.select(el).append("svg").attr("viewBox", [0, 0, fullW, height]).attr("width", fullW).attr("height", height);
+    const svg = d3.create("svg").attr("viewBox", [0, 0, fullW, height]).attr("width", fullW).attr("height", height);
     const g = svg.append("g");
     state.svg = svg;
     // A plain mouse wheel scrolls the page (owner, 2026-11-26: scrolling over the graph used to zoom it out); pinch, or
@@ -1936,8 +2099,11 @@
         g.attr("transform", ev.transform);
         state.zt = ev.transform;
         if (ev.sourceEvent) state.userZoomed = true;
-        axisFollow();
-        layoutLabels();
+        // A glide lays the labels out once, at its end (glideZoom). A pinch, drag or Ctrl + wheel lays them out
+        // at most once a frame.
+        if (state.gliding && !ev.sourceEvent) { axisFollow(true); return; }
+        if (state.zoomRaf) return;
+        state.zoomRaf = requestAnimationFrame(() => { state.zoomRaf = 0; axisFollow(); layoutLabels(); });
       });
     svg.call(state.zoom).on("dblclick.zoom", null);
     svg.on("click", (ev) => { if (ev.target.tagName === "svg") { state.selected = null; applyStyles(); } });
@@ -1976,6 +2142,8 @@
         }
       });
     state.sim = sim;
+    // Links now point at node objects: rebuild the shown set and line index from them.
+    state.visKey = null;
     state.linkSel = g.append("g").attr("stroke", cssVar("--g-link")).attr("fill", "none").selectAll("path").data(data.links).join("path")
       .attr("stroke-width", (l) => (l.relation === "lead filer" ? 1.4 : 1) * state.cfg.linkScale)
       // Membership links are dashed; links with no source (inferred) are dotted, so the two never look alike.
@@ -1993,9 +2161,25 @@
       .call(d3.drag()
         // Dragging keeps the layout cool and heavily damped, so neighbours follow calmly instead of jostling when a node
         // is held near them (owner, 2026-11-28: "if you hold a bubble ... it starts to freak out").
-        .on("start", (ev, d) => { if (!ev.active) { state.dragDecay = sim.velocityDecay(); sim.velocityDecay(0.85).alphaTarget(0.06).restart(); } d.fx = d.x; d.fy = d.y; })
-        .on("drag", (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
-        .on("end", (ev, d) => { if (!ev.active) sim.alphaTarget(0).velocityDecay(state.dragDecay || 0.6); d.fx = null; d.fy = null; }));
+        // The layout warms up only once the pointer actually moves: a plain click no longer restarts it, so the
+        // graph stays still and the click paints at once.
+        .on("start", (ev, d) => { d.dragMoved = false; })
+        .on("drag", (ev, d) => {
+          if (!d.dragMoved) {
+            d.dragMoved = true;
+            state.dragCount = (state.dragCount || 0) + 1;
+            if (state.dragCount === 1) { state.dragDecay = sim.velocityDecay(); sim.velocityDecay(0.85).alphaTarget(0.06).restart(); }
+          }
+          d.fx = ev.x; d.fy = ev.y;
+        })
+        .on("end", (ev, d) => {
+          if (d.dragMoved) {
+            d.dragMoved = false;
+            state.dragCount = Math.max(0, (state.dragCount || 1) - 1);
+            if (!state.dragCount) sim.alphaTarget(0).velocityDecay(state.dragDecay || 0.6);
+          }
+          d.fx = null; d.fy = null;
+        }));
     // No SVG <title>: its browser tooltip printed a second label over the graph. The label itself shows on hover.
     // Lens rings (dashed, accent) and the keyboard focus mark (solid ink ring with a white gap) sit on top.
     state.ringLayer = g.append("g").attr("pointer-events", "none");
@@ -2014,6 +2198,8 @@
       // A dark outline under each label keeps it legible over lines and nodes.
       .attr("stroke", cssVar("--g-bg")).attr("stroke-width", 3).attr("stroke-linejoin", "round").attr("paint-order", "stroke")
       .attr("dx", 0).attr("dy", 0);
+    state.labelEl = new Map();
+    state.labels.each(function (d) { state.labelEl.set(d.id, this); });
     // Column labels for the grouped layout: pinned in a strip at the top of the box, sliding sideways with the graph.
     state.axis = svg.append("g").attr("font-size", 12).attr("font-weight", 400).attr("fill", cssVar("--g-label-soft"))
       .attr("pointer-events", "none").attr("display", state.cfg.group > 0 ? null : "none");
@@ -2037,7 +2223,13 @@
     };
     state.draw = draw;
     sim.on("tick", draw);
-    sim.on("end", () => { separate(); fitToContent(); axisFollow(); declutter(); applyStyles(); });
+    sim.on("end", () => {
+      // Back to the full forces (settleOnScreen eased them) for dragging and later restarts.
+      sim.force("collide").iterations(3);
+      sim.force("charge").theta(0.9);
+      sim.alphaMin(0.001);
+      separate(); fitToContent(); axisFollow(); declutter(); applyStyles();
+    });
     // Work out most of the layout before showing it (owner, 2026-11-26: the nodes "shake a lot" when a graph first
     // opens; "gently wiggly … nothing violent"): nodes start near their column, the layout runs off-screen, and
     // only the last few percent plays on screen, heavily damped.
@@ -2049,12 +2241,16 @@
         n.y = t.y * height + (Math.random() - 0.5) * 60;
       }
     }
-    sim.alpha(1).tick(REDUCED_MOTION ? 300 : 240);
-    draw();
-    fitToContent();
-    if (REDUCED_MOTION) declutter();
-    else sim.velocityDecay(0.7).alpha(0.04).restart();
-    applyStyles();
+    sim.alpha(1);
+    tickSliced(sim, REDUCED_MOTION ? 300 : 240, () => {
+      el.replaceChildren(svg.node());
+      el.removeAttribute("aria-busy");
+      draw();
+      fitToContent();
+      if (REDUCED_MOTION) declutter();
+      else settleOnScreen(sim, 0.04);
+      applyStyles();
+    });
   }
 
   // Text equivalent of the graph: every visible node, with the lens's status and actions.
@@ -2084,7 +2280,7 @@
     document.getElementById("net-list-sort").addEventListener("click", () => {
       state.listSort = dir === "descending" ? "ascending" : "descending";
       drawList();
-      document.getElementById("net-list-sort").focus();
+      document.getElementById("net-list-sort").focus({ preventScroll: true });
     });
     el.querySelectorAll(".linklike").forEach((b) => b.addEventListener("click", () => {
       const n = state.byId.get(b.dataset.id);
@@ -2156,6 +2352,7 @@
     state.byId = new Map(d.nodes.map((x) => [x.id, x]));
     state.ctx.byId = state.byId;
     state.ctx.cache = {};
+    state.dataGen = (state.dataGen || 0) + 1;
     if (quiet) return;
     legend(d);
     if (state.drawn) { state.sim.stop(); drawGraph(); }
@@ -2312,9 +2509,13 @@
     });
     document.getElementById("net-topic").addEventListener("change", (e) => { state.topic = e.target.value; refresh(); });
     document.getElementById("net-year").addEventListener("change", (e) => { state.year = e.target.value; stopPlay(); state.upto = null; state.ctx.upto = null; state.ctx.cache = {}; scrubSync(); refresh(); });
+    // A key click repaints at once. Highlighting only restyles; showing or hiding a type also re-runs the layout,
+    // which starts after the click has painted and runs in slices (tickSliced).
+    const relayoutAfterPaint = () => requestAnimationFrame(() => setTimeout(regroup, 0));
     document.getElementById("net-legend").addEventListener("click", (e) => {
       const all = e.target.closest("[data-all]");
       const b = e.target.closest(".leg");
+      const before = visKey();
       let msg = "";
       if (all) {
         state.hiddenKinds = new Set();
@@ -2330,10 +2531,10 @@
         msg = `${kindLabel(k)} ${KEY_SAY[next]}.`;
       } else return;
       syncLegend();
+      const c = counts();
+      document.getElementById("net-lens-status").textContent = `${msg} ${c.shown} of ${c.total} organizations, people, proposals and companies shown${c.extra}.`;
       refresh();
-      regroup();
-      refreshConnected();
-      document.getElementById("net-lens-status").textContent = `${msg} ${counts().shown} of ${counts().total} organizations, people, proposals and companies shown${counts().extra}.`;
+      if (visKey() !== before) relayoutAfterPaint();
     });
     // Proposal categories (when colour by category is on): the same toggle, only and show-all controls.
     document.getElementById("net-catkey").addEventListener("click", (e) => {
@@ -2350,7 +2551,6 @@
       } else return;
       catKey();
       refresh();
-      refreshConnected();
       document.getElementById("net-lens-status").textContent = `Proposals shown for: ${catList().filter((c) => !state.hiddenCats.has(c.id)).map((c) => c.label).join(", ") || "no category"}.`;
     });
     wireScrubber(refresh);

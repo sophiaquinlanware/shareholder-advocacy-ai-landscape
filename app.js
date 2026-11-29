@@ -4,7 +4,7 @@
 // Audience: shareholder-advocacy practitioners. Labels are plain; no definitions or explainers.
 
 const DATA = {};
-const FILES = ["site", "companies", "upcoming", "network", "people", "pathways", "changes", "tracking", "proposals", "causality", "graph", "scorecard", "fund_votes", "asks", "coverage", "value_chain", "value_chain_amounts", "holdings", "pass_through_voting", "public_opinion"];
+const FILES = ["site", "companies", "upcoming", "people", "pathways", "changes", "tracking", "proposals", "causality", "graph", "scorecard", "fund_votes", "asks", "coverage", "value_chain", "value_chain_amounts", "holdings", "pass_through_voting", "public_opinion"];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -86,7 +86,7 @@ function wireSort(box, state, redraw) {
     state.key = k;
     redraw();
     const again = box.querySelector(`.th-sort[data-sort="${k}"]`);
-    if (again) again.focus();
+    if (again) again.focus({ preventScroll: true });
   }));
 }
 
@@ -516,7 +516,7 @@ function renderFeed() {
           .attr("class", (q) => (q.id === pickedProp ? "feed-pick" : null));
         d3.select(ev.currentTarget).raise();
         const row = pinRow();
-        if (row) row.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        if (row) window.MOTION.glide(row, { block: "nearest" });
       })
       .append("title").text((p) => `${companyName(p.company)}, ${fmtDate(p.meeting_date, true)}: ${p.title}. ${p.support_pct}%${p.support_note ? ". " + p.support_note : ""}`);
   };
@@ -742,6 +742,7 @@ let prevView = "";
 // under reduced motion, on the first paint, and in automated test browsers (navigator.webdriver), where the
 // switch must be synchronous.
 let tabsReady = false;
+let siteReady = false; // set once main() has drawn every view (the siteready event)
 let historyReady = false;
 function showTab(name, focus = false) {
   const vt = tabsReady && document.startViewTransition && !navigator.webdriver && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -758,7 +759,13 @@ function applyTab(name, focus = false) {
   if (name === "tracker") { window.feedWant = "grid"; if (window.feedView) window.feedView("grid"); }
   // Views folded into another one (owner, 2026-11-27: fewer tabs): open the fold and bring it into view.
   const fold = document.getElementById("fold-" + name);
-  if (fold && fold.tagName === "DETAILS") setTimeout(() => { fold.open = true; fold.scrollIntoView({ block: "start" }); }, 0);
+  // The jump waits until the views above it have drawn (siteready), so the fold isn't pushed down after landing on it.
+  if (fold && fold.tagName === "DETAILS") {
+    setTimeout(() => { fold.open = true; }, 0);
+    const land = () => setTimeout(() => fold.scrollIntoView({ block: "start" }), 0);
+    if (siteReady) land();
+    else document.addEventListener("siteready", land, { once: true });
+  }
   name = TAB_ALIASES[name] || name;
   if (name === "network" && !historyReady) {
     const q = new URLSearchParams(location.search);
@@ -818,30 +825,9 @@ function applyTab(name, focus = false) {
 window.showTab = showTab;
 // Header art (owner, 2026-11-27: "have the graphic scroll up past the title so that the title goes over it"): the
 // title drifts down more slowly than the page scrolls, so the ridges pass up behind it.
-// The section menu spreads along the mountain and ends under the summit (owner, 2026-11-28: "distributed over the
-// length of the mountain, stopping right at the peak point"). Wide screens only; phones keep the wrapping row.
-function spreadTabs() {
-  const row = document.querySelector(".tabs .tab-row"), peak = document.querySelector('.hdr-art .ha-hub[data-g="plan"] .ha-core');
-  if (!row || !peak) return;
-  const fit = () => {
-    row.style.paddingRight = "";
-    row.classList.remove("spread");
-    if (innerWidth < 900) return;
-    const r = row.getBoundingClientRect(), cs = getComputedStyle(row);
-    const contentRight = r.right - parseFloat(cs.paddingRight || 0);
-    const p = peak.getBoundingClientRect();
-    const end = Math.min(contentRight, p.left + p.width / 2 + 10);
-    // Room for the tabs at their natural width, or leave the row as it is.
-    const natural = [...row.children].reduce((w, b) => w + b.getBoundingClientRect().width, 0);
-    if (end - (r.left + parseFloat(cs.paddingLeft || 0)) < natural) return;
-    row.style.paddingRight = `${Math.round(r.right - end)}px`;
-    row.classList.add("spread");
-  };
-  addEventListener("resize", fit);
-  fit();
-}
+// The section menu spreads along the mountain and ends under the summit (owner, 2026-11-28): index.html sets it
+// before the first paint (window.spreadTabs), so the tabs don't shift sideways once this script runs.
 function setupHeaderArt() {
-  spreadTabs();
   const title = document.querySelector(".site-header .wrap");
   if (!title || !document.querySelector(".hdr-art") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   let raf = 0;
@@ -937,8 +923,11 @@ async function main() {
   const PRELOADED = ["site", "companies", "upcoming", "proposals", "asks"]; // asks: the Proposals tab's category filter
   const load = async (f) => {
     try {
-      // Preloaded files use the browser's normal cache rules, so the fetch picks up the preload instead of asking again.
-      const r = await fetch(`data/${f}.json`, PRELOADED.includes(f) ? {} : { cache: "no-cache" });
+      // The published site's data addresses carry a content version (scripts/build.mjs adds ?v=), so the browser's
+      // normal cache rules are safe there and a repeat visit makes no data requests. Unversioned (npm run dev), each
+      // file is still revalidated so edits show up.
+      const url = `data/${f}.json`;
+      const r = await fetch(url, url.includes("?v=") ? {} : { cache: "no-cache" });
       DATA[f] = r.ok ? await r.json() : {};
     } catch (e) { DATA[f] = {}; }
   };
@@ -992,8 +981,11 @@ async function main() {
     hasCompany: (t) => companyEntries().some((e) => e.key === keyForTicker(t)),
     openCompany,
   };
-  window.renderNetwork(DATA.graph && DATA.graph.nodes ? DATA.graph : DATA.network, (DATA.people || {}).people);
-  window.renderPathways(DATA.pathways, DATA.graph && DATA.graph.nodes ? DATA.graph : DATA.network, {
+  // network.json is the older relationship file, kept only as a fallback when graph.json has no nodes.
+  if (!(DATA.graph && DATA.graph.nodes)) await load("network");
+  const G = DATA.graph && DATA.graph.nodes ? DATA.graph : DATA.network;
+  window.renderNetwork(G, (DATA.people || {}).people);
+  window.renderPathways(DATA.pathways, G, {
     holdings: DATA.holdings || null,
     vcTies: (DATA.value_chain && DATA.value_chain.all_ties) || [],
   });
@@ -1008,6 +1000,7 @@ async function main() {
   if (window.renderAlignment) window.renderAlignment();
   if (window.renderTopics) window.renderTopics(DATA);
   if (window.renderProfiles) window.renderProfiles(DATA);
+  siteReady = true;
   document.dispatchEvent(new Event("siteready"));
 }
 main();

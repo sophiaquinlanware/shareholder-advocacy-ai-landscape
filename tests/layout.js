@@ -71,3 +71,10 @@ export function findOverlappingText() {
   }
   return found;
 }
+
+// True once the network graph is on the page and its layout has finished. The layout runs in slices after the
+// view opens or changes (graph.js tickSliced) and marks the box aria-busy meanwhile.
+export function graphIsReady() {
+  const g = document.getElementById("net-graph");
+  return !!g && !g.hasAttribute("aria-busy") && !!g.querySelector("svg");
+}

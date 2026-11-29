@@ -286,3 +286,16 @@ Loading an investor's holdings marks that investor's node in the network. It get
 - **Value chain direction:** arrowheads where each line meets its customer (supplier → customer; owner → company), sized to the line, coloured with it; keyed as "Arrow: direction". A trace draws orange along each line in that direction, stage by stage. Tapping a company: its own ties in full orange, its suppliers' and customers' onward ties in pale orange (they may not involve the company), said in the status line and key. Panel headings "What X supplies, makes or owns (n)" and "Who supplies, makes for or owns X (n)", blue uppercase with a rule; an empty list says it is a gap in the data.
 - **AI disclosure scores grid:** criteria run down the side as rows (labels level), grouped under pillar bands; companies across the top with their score bar (owner, 2026-11-28).
 - **AI governance timeline:** stacked events 24 px apart (was 15), lanes at least 96 px, 46 px of width per event (owner, 2026-11-28: lines spread further apart).
+
+## 2026-11-28: performance and smoothness (owner: "no jumping scrolling or delayed click selections … a mature feel")
+- **Graph first open and view changes:** the off-screen layout runs in short slices, so the page keeps responding; the band shows "Laying out the graph…" (and is marked busy) until the graph appears, then settles on screen as before. Same ticks, same final layout.
+- **Graph on-screen settle:** lighter collision and repulsion passes for the last few percent, ending a little sooner; the overlap pass at the end is unchanged.
+- **Graph key chips:** highlighting restyles at once with no re-layout; showing or hiding a type repaints at once and the re-layout follows in slices.
+- **Graph clicks:** a click no longer restarts the layout (only dragging does), so the graph stays still and the selection paints at once.
+- **Graph labels during a zoom glide:** labels ride with the graph and are re-placed once when the glide ends; pinch and Ctrl + wheel re-place them at most once a frame.
+- **Scrolls the site starts** (value-chain glide to details, jumps to a heading, row or ledger) go through one helper (MOTION.glide): one scroller and curve; a wheel, touch, press or scrolling key cancels it; a delayed glide is dropped if the reader has scrolled more than 40 px; reduced motion jumps. Focus moves to re-drawn controls no longer scroll the page.
+- **Deep links:** the asked-for section is open at the first paint (no flash of About), and the section menu is spread under the summit before the first paint.
+- **Loading views** keep a screen's height until they draw (empty, or busy while fetching), so the links and folds after them don't jump. Company profiles are exempt (short picker).
+- **Sticky page title:** the bar grows over the content under it instead of pushing the page down by a line.
+- **Fold addresses** (#votes, #outcomes and the others) land on their fold after the views above it have drawn.
+- **Data:** Effects of AI and the lab-routes file load when their page is first shown; network.json loads only if graph.json is empty; published data files use the browser's cache (their addresses are versioned).

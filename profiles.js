@@ -34,7 +34,15 @@
     const tcount = new Map();
     topics.forEach((ts) => ts.forEach((t) => tcount.set(t, (tcount.get(t) || 0) + 1)));
     const topicList = [...tcount].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-    const ties = (id) => G.edges.filter((e) => e.source === id || e.target === id);
+    // Each node's ties, indexed once (a list redraw on every keystroke used to rescan every edge per name).
+    const tieMap = new Map();
+    for (const e of G.edges) {
+      for (const id of e.source === e.target ? [e.source] : [e.source, e.target]) {
+        const a = tieMap.get(id);
+        if (a) a.push(e); else tieMap.set(id, [e]);
+      }
+    }
+    const ties = (id) => tieMap.get(id) || [];
     const kinds = [...new Set(items.map(T.kindOf))].sort();
     el.innerHTML = `<h2>${esc(T.title)}</h2>
       <p class="intro">${esc(T.intro)} Pick a name for its profile.</p>
@@ -74,7 +82,7 @@
         el.querySelectorAll(".pf-item[aria-current]").forEach((x) => x.removeAttribute("aria-current"));
         it.setAttribute("aria-current", "true");
         profile(nodes.get(it.dataset.id));
-        if (innerWidth < 900) card.scrollIntoView({ block: "start" });
+        if (innerWidth < 900) window.MOTION.glide(card, { block: "start" });
         return;
       }
       const g = e.target.closest(".pf-graph");

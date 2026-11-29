@@ -7,7 +7,7 @@
 // window.LENS_CTX, companies.json (rights, deadlines), proposals.json (AI proposals, support) and asks.json.
 // Never claim: ties are routes, not pressure; related asks are this site's grouping, not advice.
 
-(function () {
+(() => {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const link = (url, label = "source") => url ? `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">[${esc(label)}]</a>` : `<span class="unverified">source pending</span>`;
   const extLink = (url, text) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : `${esc(text)} <span class="unverified">source pending</span>`;
@@ -214,7 +214,7 @@
       routesTable();
       document.getElementById("pw-status").textContent = `${S.summary} Sorted by ${c.say[sortState.dir === "asc" ? 0 : 1]}.`;
       const again = box.querySelector(`.th-sort[data-sort="${c.key}"]`);
-      if (again) again.focus();
+      if (again) again.focus({ preventScroll: true });
     }));
     box.querySelectorAll("[data-open-co]").forEach((b) => b.addEventListener("click", () => ctx().openCompany && ctx().openCompany(b.dataset.openCo)));
     // Phones: each cell carries its column name, so a row reads as a card.
@@ -450,8 +450,10 @@
   const redrawMap = () => { if (S.drawn) draw(); };
 
   // ---------- Selection ----------
+  // After choosing a lab, its routes heading takes focus and glides into view if it is off screen.
+  const routesHeading = () => { const h = document.getElementById("pw-routes-h"); if (h) { h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "nearest" }); } };
   function selectLab(labId, focus) {
-    if (S.lab === labId && !S.selectedCos.size) { if (focus) document.getElementById("pw-routes-h").focus(); return; }
+    if (S.lab === labId && !S.selectedCos.size) { if (focus) routesHeading(); return; }
     S.lab = labId;
     S.selectedCos.clear();
     document.querySelectorAll('#tab-pathways .pw-cos input[type="checkbox"]').forEach((b) => (b.checked = false));
@@ -477,17 +479,22 @@
     directRoute(lab);
     tieTable(S.data.ties);
     redrawMap();
-    if (focus) document.getElementById("pw-routes-h").focus();
+    if (focus) routesHeading();
   }
 
   // The direct route first (data/lab_leverage.json): where a lab is listed itself (Anthropic, xAI inside SpaceX) or
   // sits inside a listed parent (Google DeepMind in Alphabet), a shareholder can file there. Deadlines are compared
   // with today here, since the file's status is set when it is built.
   let LEV = null;
+  // The lab file is fetched only once this page is shown (the page picks its first lab on every visit).
+  let directLater = null;
   async function directRoute(lab) {
     const box = document.getElementById("pw-direct");
     if (!box) return;
     box.innerHTML = "";
+    const panel = document.getElementById("tab-pathways");
+    if (!LEV && panel && panel.hidden) { directLater = lab; return; }
+    directLater = null;
     try { LEV = LEV || (await (await fetch("data/lab_leverage.json")).json()); } catch (e) { return; }
     if (S.lab !== lab.id) return;
     const L = (LEV.labs || []).find((x) => x.id === lab.id);
@@ -556,7 +563,7 @@
     selectCompanies();
   }
 
-  window.renderPathways = function (data, network, extra = {}) {
+  window.renderPathways = (data, network, extra = {}) => {
     const el = document.getElementById("tab-pathways");
     if (!data || !data.labs || !data.labs.length) {
       el.innerHTML = `<div class="coming"><h2>Routes to a frontier lab</h2><p>Being sourced now.</p></div>`;
@@ -570,7 +577,10 @@
       selectCompanies();
     }));
     selectLab(data.labs[0].id, false);
-    const go = () => { if (!el.hidden && !S.drawn && window.d3) { S.drawn = true; draw(); } };
+    const go = () => {
+      if (!el.hidden && directLater) directRoute(directLater);
+      if (!el.hidden && !S.drawn && window.d3) { S.drawn = true; draw(); }
+    };
     new MutationObserver(go).observe(el, { attributes: true, attributeFilter: ["hidden"] });
     go();
     if (!window.d3) window.addEventListener("load", go, { once: true });

@@ -83,7 +83,7 @@
           // Opens the folded safety asks below and brings that ask into view.
           e.preventDefault();
           const f = document.getElementById("fold-asks");
-          if (f) { f.open = true; setTimeout(() => { const t = document.getElementById("ask-" + al.dataset.al); if (t && t.tagName === "DETAILS") t.open = true; (t || f).scrollIntoView({ block: "start" }); }, 150); }
+          if (f) { f.open = true; setTimeout(() => { const t = document.getElementById("ask-" + al.dataset.al); if (t && t.tagName === "DETAILS") t.open = true; window.MOTION.glide(t || f, { block: "start" }); }, 150); }
           return;
         }
         const b = e.target.closest(".tp-ef");
@@ -99,7 +99,19 @@
         box.hidden = false;
       });
     };
+    // The effects file is fetched the first time this page is shown, not on every visit to the site. Until it has
+    // drawn, the panel is marked busy and keeps its room (styles.css), so the folds below don't jump.
     el.innerHTML = `<p class="status-note" role="status">Loading…</p>`;
-    fetch("data/ai_effects.json").then((r) => r.json()).then(draw).catch(() => { el.innerHTML = `<p class="status-note">This view's data did not load.</p>`; });
+    el.setAttribute("aria-busy", "true");
+    const done = () => el.removeAttribute("aria-busy");
+    const load = () => {
+      if (el.hidden || el.dataset.loading) return;
+      el.dataset.loading = "1";
+      seen.disconnect();
+      fetch("data/ai_effects.json").then((r) => r.json()).then(draw).then(done, () => { el.innerHTML = `<p class="status-note">This view's data did not load.</p>`; done(); });
+    };
+    const seen = new MutationObserver(load);
+    seen.observe(el, { attributes: true, attributeFilter: ["hidden"] });
+    load();
   };
 })();

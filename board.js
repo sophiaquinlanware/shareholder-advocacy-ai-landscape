@@ -10,6 +10,11 @@
 //   - the crowd is scored against the site's base rate, as markets were scored against polls and surveys;
 //   - conditional pairs ("if the SEC adopts..., then...") show what forecasters expect a rule to change.
 (() => {
+  // The published site's data addresses carry a content version (scripts/build.mjs adds ?v=), so the browser's own
+  // cache rules are safe there; unversioned (npm run dev), the files are revalidated so edits show up.
+  const PREDICTIONS_URL = "data/predictions.json";
+  const QUESTIONS_URL = "data/forecast-questions.json";
+  const fresh = (u) => (u.includes("?v=") ? {} : { cache: "no-cache" });
   const REPO = "sophiaquinlanware/shareholder-advocacy-ai-landscape";
   const STORE = "board-mine-v1";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -268,7 +273,7 @@ ${postFields()}
     if (!st.signedIn || !st.name) {
       msg.textContent = !st.signedIn ? "Sign in first: enter your email in the box under How to take part." : "Choose your display name first, in the box under How to take part.";
       const acct = el.querySelector("#bd-acct");
-      if (acct) acct.scrollIntoView({ block: "center" });
+      if (acct) window.MOTION.glide(acct, { block: "nearest" });
       return true;
     }
     return false;
@@ -280,7 +285,7 @@ ${postFields()}
     if (!live) return;
     let site = [], gh = [];
     try { site = await live.forecasts(); } catch (e) { return; }
-    try { gh = ((await fetch("data/predictions.json", { cache: "no-cache" }).then((r) => r.json())).forecasts || []); } catch (e) { /* none */ }
+    try { gh = ((await fetch(PREDICTIONS_URL, fresh(PREDICTIONS_URL)).then((r) => r.json())).forecasts || []); } catch (e) { /* none */ }
     const rows = [
       ...gh.map((f) => ({ q: f.question, who: `gh:${f.handle}`, p: f.p, g: f.group, stake: !!f.filer, made: f.made })),
       ...site.map((f) => ({ q: f.question, who: `site:${f.display_name}`, p: +f.p, g: f.stakeholder_group, stake: !!f.stake, made: f.made })),
@@ -314,6 +319,8 @@ ${postFields()}
       const f = e.target;
       if (!f.matches(".bd-postform, .bd-suggestform, .bd-postall")) return;
       e.preventDefault();
+      // Where the reader was when they posted: the scroll after the round trip is dropped if they have moved since.
+      const fromY = window.scrollY;
       if (await needSignIn(f)) return;
       const msg = f.querySelector(".bd-post-msg");
       const fd = new FormData(f);
@@ -335,7 +342,7 @@ ${postFields()}
           const live = el.querySelector("#bd-live");
           if (live) live.textContent = `Posted ${done} forecast${done === 1 ? "" : "s"}.`;
           const box = el.querySelector(".bd-minebox");
-          if (box) box.scrollIntoView({ block: "start" });
+          if (box) window.MOTION.glide(box, { block: "nearest", fromY });
         } else if (f.matches(".bd-postform")) {
           const qid = f.dataset.q;
           const all = mine.get();
@@ -347,7 +354,7 @@ ${postFields()}
           const live = el.querySelector("#bd-live");
           if (live) live.textContent = `Posted ${pct(all[qid].p)}.`;
           const card = el.querySelector(`#bd-${CSS.escape(qid)}`);
-          if (card) card.scrollIntoView({ block: "center" });
+          if (card) window.MOTION.glide(card, { block: "nearest", fromY });
         } else {
           await window.BOARD_LIVE.suggest({ company: fd.get("company"), ask: fd.get("ask"), standing: fd.get("standing"), question: fd.get("question"),
             source_url: fd.get("source_url") || null, stake: fd.get("stake") === "on" });
@@ -396,14 +403,14 @@ ${postFields()}
         if (live) live.textContent = msg;
         const note = el.querySelector(".bd-seat-msg");
         if (note) note.textContent = msg;
-        el.querySelector("#bd-h-mine").scrollIntoView({ block: "start" });
+        window.MOTION.glide(el.querySelector("#bd-h-mine"), { block: "start" });
         return;
       }
       const j = e.target.closest("[data-jump]");
       if (j) {
         const t = document.getElementById(j.dataset.jump);
         if (t) {
-          t.scrollIntoView({ block: "start" });
+          window.MOTION.glide(t, { block: "start" });
           const f = t.matches("h3") ? el.querySelector(".bd-view button") : t.querySelector("input, button, h4");
           if (f) f.focus({ preventScroll: true });
         }
@@ -439,14 +446,16 @@ ${postFields()}
     });
   }
 
-  window.renderBoard = function () {
+  window.renderBoard = () => {
     el = document.getElementById("tab-predict");
     if (!el) return;
     const go = async () => {
       if (el.hidden || el.dataset.built) return;
       el.dataset.built = "1";
       el.innerHTML = `<p class="status-note" role="status">Loading the board…</p>`;
-      try { Q = await fetch("data/forecast-questions.json", { cache: "no-cache" }).then((r) => r.json()); } catch (e) { el.innerHTML = `<p class="status-note">The board's data did not load.</p>`; return; }
+      el.setAttribute("aria-busy", "true");
+      try { Q = await fetch(QUESTIONS_URL, fresh(QUESTIONS_URL)).then((r) => r.json()); } catch (e) { el.innerHTML = `<p class="status-note">The board's data did not load.</p>`; el.removeAttribute("aria-busy"); return; }
+      el.removeAttribute("aria-busy");
       draw();
       wire();
       if (window.BOARD_LIVE) liveCrowd().then(draw);

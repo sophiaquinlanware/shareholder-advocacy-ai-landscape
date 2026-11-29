@@ -303,15 +303,10 @@
   }
   // A slow, eased glide to the details (about 1.6 s), after the stage-by-stage light-up has played (about 3.4 s) (owner, 2026-11-27: "a second
   // slower so they have time to look at the graph"), through the page's smooth scroller when it is running.
+  // MOTION.glide (motion.js) gives way to the reader: scrolling, a key or a press during the trace cancels it.
   let glidedTo = null;
   function glideTo(el) {
-    if (!el) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.scrollIntoView({ block: "start" }); return; }
-    const L = window.MOTION && window.MOTION.lenis;
-    setTimeout(() => {
-      if (L && L.scrollTo) L.scrollTo(el, { offset: -96, duration: 1.6 });
-      else el.scrollIntoView({ block: "start", behavior: "smooth" });
-    }, 3400);
+    if (el) window.MOTION.glide(el, { delay: 3400, offset: -96, duration: 1.6 });
   }
 
   // Ties of the chosen tier or company stay strong; the rest fade, so crossing lines stay readable.
@@ -406,7 +401,7 @@
     const sel = section && document.querySelector(`#${section} > summary`);
     const target = sel || document.getElementById("vc-panel-h");
     target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    window.MOTION.glide(target, { block: "start" });
   }
 
   function showCompany(id) {

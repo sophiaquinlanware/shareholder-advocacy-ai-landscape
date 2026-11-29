@@ -1,6 +1,7 @@
 // Lens Phase 4 (Policymaker): recurring asks with coverage, and the year scrubber (all lenses). Live data.
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+import { graphIsReady } from "./layout.js";
 
 async function open(page, query = "?lens=policy") {
   await page.goto(`/index.html${query}#network`);
@@ -222,10 +223,12 @@ test("Network views: Connections hides proposals; Proposals shows them, with Act
   await page.click("#gbtn-proposals");
   await expect(page).toHaveURL(/graph=proposals/);
   await expect(page.locator("#net-pstatus")).toBeVisible();
+  await page.waitForFunction(graphIsReady);
   expect(await shown("proposal")).toBeGreaterThan(10);
   expect(await shown("lab")).toBe(0);
   const active = Number((await page.locator('#net-pstatus [data-pstatus="active"]').textContent()).match(/\d+/)[0]);
   await page.click('#net-pstatus [data-pstatus="active"]');
+  await page.waitForFunction(graphIsReady);
   expect(await shown("proposal")).toBe(active);
   await expect(page.locator("#net-lens-status")).toContainText("Active");
 });
@@ -237,6 +240,7 @@ test("Network views: the Policymaker lens opens on Proposals; focusing a proposa
   await expect(page.locator('#net-mode [data-mode="proposals"]')).toHaveAttribute("aria-pressed", "true");
   await open(page, "?lens=impact");
   await page.click("#gbtn-engaging");
+  await page.waitForFunction(graphIsReady);
   const pid = await page.evaluate(() => {
     const c = [...document.querySelectorAll("#net-graph svg > g > g > circle")].find(
       (x) => x.__data__ && x.__data__.kind === "proposal",

@@ -7,7 +7,7 @@
 //   - Ask designer: where a draft "resolved" clause's main request sits, from disclosure request to operational
 //     mandate, next to past proposals and their results. It describes the wording; it does not judge the draft.
 // The planner draws .pltools-slot elements; window.PLANNER_TOOLS.fill(root, ctx) fills them.
-(function () {
+(() => {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const link = (url, label = "source") => (url ? ` <a class="src" href="${esc(url)}" target="_blank" rel="noopener">[${esc(label)}]</a>` : "");
   const pct = (x, d = 1) => (x == null || Number.isNaN(x) ? "–" : `${(Math.round(x * 10 ** d) / 10 ** d).toFixed(d)}%`);
@@ -158,7 +158,7 @@
       e.preventDefault();
       const f = Object.fromEntries(new FormData(form));
       const lo = +f.lo, hi = +f.hi, msg = form.querySelector(".pt-log-msg");
-      if (!(hi >= lo)) { msg.textContent = "The high figure must be at least the low one."; msg.focus(); return; }
+      if (!(hi >= lo)) { msg.textContent = "The high figure must be at least the low one."; msg.focus({ preventScroll: true }); window.MOTION.glide(msg, { block: "nearest" }); return; }
       const all = store.get();
       all.push({ co: form.dataset.co, ask: form.dataset.ask, coName: ctx.coName, askLabel: ctx.askLabel, season: +f.season, lo, hi, made: today() });
       store.set(all);
@@ -185,7 +185,7 @@
     s.innerHTML = forecastHtml(s.dataset.co, s.dataset.ask, s.dataset.name, s.dataset.upcoming);
     wire(s, ctx);
     const m = s.querySelector(".pt-log-msg");
-    if (m) { m.textContent = message; m.focus(); }
+    if (m) { m.textContent = message; m.focus({ preventScroll: true }); window.MOTION.glide(m, { block: "nearest" }); }
   }
   window.PLANNER_TOOLS = { fill, load, level };
 })();

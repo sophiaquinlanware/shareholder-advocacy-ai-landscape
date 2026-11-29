@@ -108,10 +108,15 @@
     const a = e.target.closest(".cp-open-co");
     if (!a || !window.LENS_CTX || !window.LENS_CTX.openCompany) return;
     e.preventDefault();
+    // Land on the ledger, not the top of the profile (it fills once the timelines load). The glide is measured from
+    // where the page stood once the profile opened, so a reader who scrolls while it loads is left where they are.
     window.LENS_CTX.openCompany(a.dataset.co);
-    // Land on the ledger, not the top of the profile (it fills once the timelines load).
+    const fromY = window.scrollY;
     let tries = 0;
-    const go = () => { const h = document.getElementById("co-ledger"); if (h) { h.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); } else if (tries++ < 20) setTimeout(go, 100); };
+    const go = () => {
+      const h = document.getElementById("co-ledger");
+      if (h) { h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "start", fromY }); } else if (tries++ < 20) setTimeout(go, 100);
+    };
     setTimeout(go, 50);
   });
 

@@ -1,5 +1,6 @@
 // AI advocacy network lenses (lenses.js): the "View as" choice, its URL, the actions block and keyboard use.
 import { expect, test } from "@playwright/test";
+import { graphIsReady } from "./layout.js";
 
 async function openNetwork(page, query = "") {
   await page.goto(`/index.html${query}#network`);
@@ -86,6 +87,7 @@ test("opening a tab puts its name in the address (#hash)", async ({ page }) => {
 
 test("labels are off until a node is selected, then name it and its connections", async ({ page }, info) => {
   await openNetwork(page, "?lens=impact");
+  await page.waitForFunction(graphIsReady);
   await page.waitForTimeout(800);
   const shown = () =>
     page.$$eval("#net-graph text", (ts) =>

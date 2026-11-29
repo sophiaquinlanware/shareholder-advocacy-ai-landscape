@@ -362,7 +362,7 @@
     box.innerHTML = `<h3 id="pl-h-list" tabindex="-1">Your shortlist (${list.length})</h3>
       ${list.length ? `<ul class="steps tight">${list.map((s) => `<li><strong>${esc(s.name)}</strong>${s.people ? ` · ${esc(s.people)}` : ""} <span class="ticker">for ${esc(s.context)}</span> <button type="button" class="linklike pl-remove" data-org="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">Remove</button></li>`).join("")}</ul>
         <p><button type="button" class="chip" id="pl-export">Download as CSV</button> <button type="button" class="chip" id="pl-clear">Clear</button></p>` : `<p class="status-note">Use "Shortlist" in the table to build an outreach list. It is kept in this browser only; nothing is sent anywhere.</p>`}`;
-    box.querySelectorAll(".pl-remove").forEach((b) => b.addEventListener("click", () => { setList(getList().filter((s) => s.id !== b.dataset.org)); draw(); document.getElementById("pl-h-list").focus(); }));
+    box.querySelectorAll(".pl-remove").forEach((b) => b.addEventListener("click", () => { setList(getList().filter((s) => s.id !== b.dataset.org)); draw(); document.getElementById("pl-h-list").focus({ preventScroll: true }); }));
     const ex = document.getElementById("pl-export");
     if (ex) ex.addEventListener("click", () => {
       const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
@@ -374,7 +374,7 @@
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });
     const cl = document.getElementById("pl-clear");
-    if (cl) cl.addEventListener("click", () => { setList([]); draw(); document.getElementById("pl-h-list").focus(); });
+    if (cl) cl.addEventListener("click", () => { setList([]); draw(); document.getElementById("pl-h-list").focus({ preventScroll: true }); });
   }
 
   // ---------- Page ----------
@@ -391,13 +391,13 @@
       setList(list.some((s) => s.id === id) ? list.filter((s) => s.id !== id) : list.concat([{ id, name: n.label, people: (idx.people.get(id) || []).slice(0, 2).map((p) => p.name).join("; "), context: `${c.name}: ${askOf(S.ask).label}`, record }]));
       draw();
       const again = document.querySelector(`.pl-add[data-org="${CSS.escape(id)}"]`);
-      if (again) again.focus();
+      if (again) again.focus({ preventScroll: true });
     }));
     out.querySelectorAll(".pl-ask").forEach((b) => b.addEventListener("click", () => { S.ask = b.dataset.ask; sync(true); }));
     out.querySelectorAll(".pl-co").forEach((b) => b.addEventListener("click", () => { S.co = b.dataset.co; sync(true); }));
-    out.querySelectorAll(".pl-jump").forEach((a) => a.addEventListener("click", (e) => { const h = document.getElementById(a.dataset.to); if (!h) return; e.preventDefault(); h.tabIndex = -1; h.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); h.focus({ preventScroll: true }); }));
+    out.querySelectorAll(".pl-jump").forEach((a) => a.addEventListener("click", (e) => { const h = document.getElementById(a.dataset.to); if (!h) return; e.preventDefault(); h.tabIndex = -1; h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "start" }); }));
     const more = document.getElementById("pl-more");
-    if (more) more.addEventListener("click", () => { S.showAll = !S.showAll; draw(); document.getElementById("pl-h-who").focus(); });
+    if (more) more.addEventListener("click", () => { S.showAll = !S.showAll; draw(); const h = document.getElementById("pl-h-who"); h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "nearest" }); });
     // Grid: one square in the tab order; arrow keys move.
     const cells = [...out.querySelectorAll("button.pl-mx")];
     if (cells.length && !cells.some((b) => b.tabIndex === 0)) cells[0].tabIndex = 0;
@@ -409,8 +409,7 @@
         if (again) again.focus({ preventScroll: true });
         // Choosing a square (click, Enter or Space; arrow keys only move focus) shows the result: scroll to the plan.
         const h = document.getElementById("pl-h-rec");
-        const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (h) h.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+        if (h) window.MOTION.glide(h, { block: "start" });
       });
       b.addEventListener("keydown", (e) => {
         const r = +b.dataset.r, ci = +b.dataset.c;
@@ -471,7 +470,7 @@
       history.replaceState(null, "", `${location.pathname}${rest || code ? "?" : ""}${rest}${rest && code ? "&" : ""}${code ? `plan=${code}` : ""}${location.hash}`);
     } catch (e) { /* address bar unchanged */ }
     draw(write);
-    if (focus) { const h = document.getElementById("pl-h-rec"); if (h) { h.tabIndex = -1; h.focus(); } }
+    if (focus) { const h = document.getElementById("pl-h-rec"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "nearest" }); } }
   }
 
   // Read-only access for planner-docs.js: the current plan and the data it draws from.

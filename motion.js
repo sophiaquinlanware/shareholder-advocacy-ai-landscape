@@ -2,7 +2,7 @@
 // Lenis smooths native scrolling and stays synced with GSAP ScrollTrigger, so later stages can tie reveals to
 // scroll. It never takes over scrolling: the page still scrolls natively, keyboard and find-in-page included.
 // Under prefers-reduced-motion nothing here runs, and later stages fall back to simple fades.
-(function () {
+(() => {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
   // GSAP's name for the same curve as --ease (expo.out is the closest built-in; custom curves need a plugin).
@@ -14,7 +14,7 @@
     window.gsap.registerPlugin(window.ScrollTrigger);
     const lenis = new window.Lenis({
       duration: 1.0,
-      easing: (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)), // expo out: the site's one curve
+      easing: (t) => (t === 1 ? 1 : 1 - 2 ** (-10 * t)), // expo out: the site's one curve
       smoothWheel: true,
       // The network graph no longer zooms on a plain wheel (pinch or Ctrl/⌘ + scroll does), so the page scrolls over it.
       prevent: (node) => !!(node.closest && node.closest("[data-lenis-prevent]")),
@@ -79,6 +79,69 @@
     const finish = () => { el.classList.add("rl-done"); el.removeAttribute("aria-label"); done(); };
     Promise.all(anims.map((a) => a.finished)).then(finish, finish);
   }
+  // ---------- One way to move the page for the reader ----------
+  // Every scroll the site starts (a glide to details, a jump to a heading or a row) goes through MOTION.glide, so
+  // all of them use one scroller (Lenis when it runs, else the browser's own), one curve, and give way to the
+  // reader: a wheel, touch, pointer press or scrolling key cancels a pending or running glide, and a delayed glide
+  // is dropped if the reader has scrolled more than 40 px since it was asked for. Reduced motion: an instant jump,
+  // with no delay.
+  // el: the element to bring into view. opts: block "start" (default), "nearest" (no move when already in view)
+  // or "center"; offset (px kept clear above it; default the sticky bar's scroll padding); delay (ms); duration (s);
+  // fromY (the scroll position to compare against, when the request was made earlier than this call).
+  const SCROLL_KEYS = new Set(["PageUp", "PageDown", "ArrowUp", "ArrowDown", "Home", "End", " ", "Spacebar", "Tab"]);
+  const INPUTS = ["wheel", "touchstart", "pointerdown", "keydown"];
+  let glide = null;
+  function endGlide(cancel) {
+    const g = glide;
+    if (!g) return;
+    glide = null;
+    clearTimeout(g.timer);
+    clearTimeout(g.endTimer);
+    INPUTS.forEach((t) => window.removeEventListener(t, g.onInput, true));
+    if (cancel && g.running) {
+      const L = window.MOTION.lenis;
+      if (L) L.scrollTo(L.scroll, { immediate: true, force: true });
+      else window.scrollTo({ top: window.scrollY, behavior: "instant" });
+    }
+  }
+  const barH = () => Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  function targetTop(el, block, offset) {
+    const r = el.getBoundingClientRect(), y = window.scrollY, clear = offset != null ? -offset : barH();
+    let top;
+    if (block === "nearest") {
+      if (r.top >= clear && r.bottom <= window.innerHeight) return null;
+      top = r.top < clear || r.height > window.innerHeight - clear ? y + r.top - clear : y + r.bottom - window.innerHeight + 16;
+    } else if (block === "center") top = y + r.top - Math.max(clear, (window.innerHeight - r.height) / 2);
+    else top = y + r.top - clear;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.max(0, Math.min(max, Math.round(top)));
+  }
+  function glideTo(el, opts = {}) {
+    endGlide(true);
+    if (!el) return;
+    const g = { running: false, y0: opts.fromY ?? window.scrollY };
+    g.onInput = (e) => { if (e.type !== "keydown" || SCROLL_KEYS.has(e.key)) endGlide(true); };
+    glide = g;
+    INPUTS.forEach((t) => window.addEventListener(t, g.onInput, { capture: true, passive: true }));
+    const finish = () => { if (glide === g) endGlide(false); };
+    const run = () => {
+      if (glide !== g) return;
+      if (Math.abs(window.scrollY - g.y0) > 40) { finish(); return; }
+      const top = targetTop(el, opts.block || "start", opts.offset);
+      if (top == null || Math.abs(top - window.scrollY) < 2) { finish(); return; }
+      g.running = true;
+      const L = window.MOTION.lenis;
+      if (reduced) { window.scrollTo({ top, behavior: "instant" }); finish(); }
+      else if (L) L.scrollTo(top, { duration: opts.duration || 1, onComplete: finish });
+      else { window.scrollTo({ top, behavior: "smooth" }); g.endTimer = setTimeout(finish, (opts.duration || 1) * 1000 + 400); }
+    };
+    const delay = reduced ? 0 : opts.delay || 0;
+    if (delay) g.timer = setTimeout(run, delay);
+    else run();
+  }
+  window.MOTION.glide = glideTo;
+  window.MOTION.stopGlide = () => endGlide(true);
+
   const pageHeading = (panel) => panel && panel.querySelector("h2");
   // The site title stays still: it is the page's largest text, and browsers time the page's "largest paint" from
   // it, so animating it made measured load time swing from 1 to 15 seconds. Each page's own heading reveals instead.

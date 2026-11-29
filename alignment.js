@@ -18,7 +18,10 @@
       if (el.hidden || el.dataset.built) return;
       el.dataset.built = "1";
       el.innerHTML = `<p class="status-note" role="status">Loading…</p>`;
+      // Busy panels keep their room while loading (styles.css), so what follows them doesn't jump.
+      el.setAttribute("aria-busy", "true");
       try { await build(el); } catch (e) { el.innerHTML = `<p class="status-note">This view's data did not load.</p>`; }
+      el.removeAttribute("aria-busy");
     };
     new MutationObserver(go).observe(el, { attributes: true, attributeFilter: ["hidden"] });
     go();

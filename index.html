@@ -9,6 +9,10 @@
      usually ready before the first paint and the page doesn't jump when it arrives. One variable file covers 400
      and 500, Latin characters (U+0000-00FF and common punctuation); anything else falls back to Arial. -->
 <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- d3 (every chart) and the motion libraries come from these two CDNs: open the connections while the page parses.
+     No crossorigin: the scripts load without CORS, so the warmed connection is the one they use. -->
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <!-- The first tabs draw from these five small files (app.js main); fetch them while the page parses. -->
 <link rel="preload" href="data/site.json" as="fetch" crossorigin>
 <link rel="preload" href="data/companies.json" as="fetch" crossorigin>
@@ -154,6 +158,40 @@
   </div>
 
 </main>
+<!-- Open the section the address asks for before the first paint, so a deep link doesn't show About for a moment and
+     then shift (app.js showTab does the rest: the view, its tab and the history entry). -->
+<script>
+(function () {
+  var h = decodeURIComponent(location.hash.slice(1)), p = h && document.getElementById("tab-" + h), g = p && p.dataset.group;
+  if (!g || g === "about" || !document.getElementById("grp-" + g)) return;
+  document.querySelectorAll(".group").forEach(function (x) { x.hidden = x.id !== "grp-" + g; });
+  document.querySelectorAll(".tabs [role=tab][data-group]").forEach(function (b) { var on = b.dataset.group === g; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+})();
+// The section menu spreads along the mountain and ends under the summit (owner, 2026-11-28: "distributed over the
+// length of the mountain, stopping right at the peak point"). Wide screens only; phones keep the wrapping row.
+// Set here, before the first paint, and again once the font has loaded and on resize.
+(function () {
+  var row = document.querySelector(".tabs .tab-row"), peak = document.querySelector('.hdr-art .ha-hub[data-g="plan"] .ha-core');
+  if (!row || !peak) return;
+  function fit() {
+    row.style.paddingRight = "";
+    row.classList.remove("spread");
+    if (innerWidth < 900) return;
+    var r = row.getBoundingClientRect(), cs = getComputedStyle(row);
+    var contentRight = r.right - parseFloat(cs.paddingRight || 0);
+    var p = peak.getBoundingClientRect();
+    var end = Math.min(contentRight, p.left + p.width / 2 + 10);
+    // Room for the tabs at their natural width, or leave the row as it is.
+    var natural = Array.prototype.reduce.call(row.children, function (n, c) { return n + c.getBoundingClientRect().width; }, 0);
+    if (end - (r.left + parseFloat(cs.paddingLeft || 0)) < natural) return;
+    row.style.paddingRight = Math.round(r.right - end) + "px";
+    row.classList.add("spread");
+  }
+  addEventListener("resize", fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+})();
+</script>
 
 <footer class="site-footer">
   <!-- Footer (owner, 2026-11-26: "something functionally like this but of the aesthetic of the rest of my site"):

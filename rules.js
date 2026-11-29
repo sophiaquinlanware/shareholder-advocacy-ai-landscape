@@ -1,7 +1,7 @@
 // Rule-based settings the views read, kept apart from page copy so they can be checked and edited in one place.
 // Nothing here is a legal or regulatory fact. Phase 2 adds deadline and resubmission settings here.
 
-(function () {
+(() => {
   // Edge confidence: how directly the source behind a connection supports it.
   //   verified: the edge has a source URL on a domain not listed below (SEC filings, the filer's or
   //             company's own site, coalition pages).
@@ -79,9 +79,11 @@
   // The countdown arc is full at this many days left or more, and empty at 0.
   const WINDOW_FULL_DAYS = 90;
 
+  // en-CA formats as YYYY-MM-DD. One formatter for the page: building one per call was the graph's single biggest
+  // cost after a click (the layout asks for every node's deadline mark).
+  const TODAY_FMT = new Intl.DateTimeFormat("en-CA", { timeZone: DEADLINE_TZ, year: "numeric", month: "2-digit", day: "2-digit" });
   function todayISO(now = new Date()) {
-    // en-CA formats as YYYY-MM-DD.
-    return new Intl.DateTimeFormat("en-CA", { timeZone: DEADLINE_TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+    return TODAY_FMT.format(now);
   }
   const dayNum = (iso) => {
     const [y, m, d] = String(iso).slice(0, 10).split("-").map(Number);

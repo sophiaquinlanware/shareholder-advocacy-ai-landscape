@@ -514,7 +514,7 @@
         const out = el.querySelector("#sim-out");
         out.querySelectorAll(".pl-card, .chart-card").forEach((c) => { c.classList.remove("sim-updated"); void c.offsetWidth; c.classList.add("sim-updated"); setTimeout(() => c.classList.remove("sim-updated"), 2000); });
         const h = out.querySelector("h3");
-        if (h) { h.tabIndex = -1; h.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); h.focus({ preventScroll: true }); }
+        if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "start" }); }
       }
     }, 20);
   }
@@ -688,7 +688,7 @@
         S.touched = true;
         S.plans[0].targets.push({ co: b.dataset.co, ask: b.dataset.ask });
         drawPlans();
-        el.querySelector("#sim-plans").scrollIntoView({ block: "start" });
+        window.MOTION.glide(el.querySelector("#sim-plans"), { block: "start" });
       }));
     }, 20);
   }
@@ -719,7 +719,9 @@
       if (el.hidden || el.dataset.built) return;
       el.dataset.built = "1";
       el.innerHTML = `<p class="status-note" role="status">Loading the model…</p>`;
-      try { P = await fetch("data/sim_params.json").then((r) => r.json()); } catch (e) { el.innerHTML = `<p class="status-note">The model's data did not load.</p>`; return; }
+      el.setAttribute("aria-busy", "true");
+      try { P = await fetch("data/sim_params.json").then((r) => r.json()); } catch (e) { el.innerHTML = `<p class="status-note">The model's data did not load.</p>`; el.removeAttribute("aria-busy"); return; }
+      el.removeAttribute("aria-busy");
       build();
     };
     new MutationObserver(go).observe(el, { attributes: true, attributeFilter: ["hidden"] });
