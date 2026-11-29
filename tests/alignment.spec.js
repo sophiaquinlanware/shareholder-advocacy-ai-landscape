@@ -24,18 +24,20 @@ test("safety asks list sources, precedents, exclusion risk and labelled example 
   await expect(el.locator("#ask-safety-framework")).toContainText("None found in SEC full-text search");
 });
 
-test("Effects of AI: areas lead with AI safety; an effect opens its evidence, rules and asks", async ({ page }) => {
+test("Effects of AI: a coverage table led by AI safety; a row opens its evidence, rules and asks", async ({ page }) => {
   await page.goto("/index.html#topics");
   await page.waitForLoadState("networkidle");
-  const first = page.locator("#tab-topics .tp-card").first();
-  await expect(first.locator("h3")).toHaveText("AI safety and alignment of frontier models");
-  await first.locator(".tp-ef").first().click();
-  const box = first.locator(".tp-more");
+  const t = page.locator("#tab-topics .tp-table");
+  await expect(t.locator(".tp-area").first()).toContainText("AI safety and alignment of frontier models");
+  await t.locator(".tp-row").first().click();
+  const box = t.locator(".tp-detail .tp-more");
   await expect(box).toBeVisible();
   await expect(box).toContainText("Evidence");
   await expect(box.locator("a.src").first()).toHaveAttribute("href", /^https:\/\//);
-  // A rule that is on the AI governance page links there.
-  await expect(page.locator("#tab-topics .tp-card .tp-ef").first()).toHaveAttribute("aria-expanded", "true");
+  await expect(t.locator(".tp-ef").first()).toHaveAttribute("aria-expanded", "true");
+  // Fewest asks first puts effects with no ask at the top.
+  await page.locator('#tab-topics [data-order="gaps"]').click();
+  await expect(t.locator(".tp-row").first().locator("td").nth(3)).toContainText("none");
 });
 
 test("Stakeholder network: research and advocacy group and investor profiles open on a click", async ({ page }) => {
@@ -47,6 +49,7 @@ test("Stakeholder network: research and advocacy group and investor profiles ope
   await expect(page.locator("#tab-groups .pf-card")).toContainText(/evaluated/i);
   await page.goto("/index.html#investors");
   await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => !window.MOTION?.gliding?.());
   await page.locator("#tab-investors .pf-item", { hasText: "Parnassus Investments" }).first().click();
   await expect(page.locator("#tab-investors .pf-card")).toContainText(/engaged directly/i);
 });

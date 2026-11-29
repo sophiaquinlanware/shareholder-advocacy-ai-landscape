@@ -51,6 +51,8 @@ test("each seat lists its moves, and a covered move can be tried in the scenario
   await page.locator("#sim-seat .sim-apply").first().click();
   await expect(page.locator('#sim-settings input[data-s="rescind"]')).toBeChecked();
   await expect(page.locator("#sim-status")).toContainText(/updated below|unchanged/);
+  // Running takes the reader to the results with a glide; wait for the page to be still.
+  await page.waitForFunction(() => !window.MOTION?.gliding?.());
   await page.locator('[data-seat="advisor"]').first().click();
   await expect(page.locator("#sim-seat")).toContainText("not public");
   await page.locator("summary", { hasText: "Game clock" }).click();

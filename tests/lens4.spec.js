@@ -117,6 +117,7 @@ test("Value chain: a tier opens its details; zero cells are not buttons; capped 
   // The stage table shows decision figures, not counts of why companies are in the dataset.
   await expect(page.locator(".vc-heat thead")).toContainText("Median support");
   await expect(page.locator(".vc-heat thead")).not.toContainText("Active filers");
+  await page.waitForFunction(() => !window.MOTION?.gliding?.());
   await page.locator('.vc-heat [data-sec="vc-asks"]').first().click();
   // A count opens its section and focuses the section's heading.
   await expect(page.locator("#vc-panel details[open] > summary:focus")).toHaveCount(1);

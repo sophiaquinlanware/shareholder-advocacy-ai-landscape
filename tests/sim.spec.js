@@ -94,6 +94,7 @@ test("running the same plans again says so, and a changed plan takes the reader 
   await expect(page.locator("#sim-status")).toContainText("Results");
   await page.locator("#sim-run").click();
   await expect(page.locator("#sim-status")).toContainText("Same plans and assumptions as the last run");
+  await page.waitForFunction(() => !window.MOTION?.gliding?.());
   await page.locator('#sim-plans input[data-f="lead"]').first().uncheck();
   await page.locator("#sim-run").click();
   await expect(page.locator("#sim-status")).toContainText("Results updated below");

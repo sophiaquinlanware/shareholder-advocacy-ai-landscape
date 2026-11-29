@@ -61,23 +61,53 @@
         ${al ? `<p class="tp-al">AI safety asks for frontier labs that cover it:</p><ul class="tp-list">${al}</ul>` : ""}
         ${ef.company_levers ? `<p class="note">${esc(ef.company_levers)}</p>` : ""}`;
     };
-    const areaCard = (a) => {
-      const chips = (a.effects || []).map((ef) => {
-        const gap = !(ef.ask_ids || []).length && !(ef.alignment_ask_ids || []).length;
-        return `<button type="button" class="chip tp-ef" data-area="${esc(a.id)}" data-ef="${esc(ef.id)}" aria-expanded="false">${esc(ef.label)}${gap ? ' <span class="tp-gap">no ask yet</span>' : ""}</button>`;
-      }).join("");
-      return `<article class="card tp-card${a.id === "frontier-safety" ? " tp-safety" : ""}" id="area-${esc(a.id)}">
-        <h3>${esc(a.label)}</h3>
-        <p>${esc(a.about)}</p>
-        <div class="tp-asks" role="group" aria-label="Effects in ${esc(a.label)}">${chips}</div>
-        <div class="tp-more" hidden></div>
-      </article>`;
+    // Coverage table (owner, 2026-11-29: "you can also change the effects of ai slide"; layout proposal A): one row per
+    // effect, grouped by area, with evidence, the rules that reach it, the investor asks and the lab safety asks that
+    // cover it as marks on shared scales, so gaps line up down a column. A row opens its record underneath.
+    const ACTIVE = ["in force", "adopted", "proposed", "voluntary"];
+    const statusOf = (x) => { const t = String(x.status || "").toLowerCase(); return t.startsWith("in force") ? "in force" : t.startsWith("adopted") ? "adopted" : t.startsWith("proposed") ? "proposed" : t.startsWith("voluntary") ? "voluntary" : "other"; };
+    const stats = (ef) => {
+      const ev = ef.evidence || [];
+      const years = ev.map((x) => String(x.date || "").slice(0, 4)).filter(Boolean).sort();
+      const rules = { "in force": 0, adopted: 0, proposed: 0, voluntary: 0 };
+      (ef.policy || []).forEach((x) => { const k = statusOf(x); if (k in rules) rules[k]++; });
+      const filed = (ef.ask_ids || []).reduce((n, id) => n + (byAsk.get(id) || []).length, 0);
+      return { ev: ev.length, latest: years[years.length - 1] || "", rules, nRules: ACTIVE.reduce((n, k) => n + rules[k], 0), asks: (ef.ask_ids || []).length, filed, lab: (ef.alignment_ask_ids || []).length };
+    };
+    const none = `<span class="tp-none">none</span>`;
+    const row = (area, ef, flat, max) => {
+      const st = stats(ef);
+      const seg = ACTIVE.filter((k) => st.rules[k]).map((k) => `<span class="tp-seg tp-seg-${k.replace(" ", "-")}" style="width:${(st.rules[k] / max.rules) * 100}%" title="${st.rules[k]} ${k}"></span>`).join("");
+      return `<tr class="tp-row" data-area="${esc(area.id)}" data-ef="${esc(ef.id)}">
+        <th scope="row" class="tp-eff"><button type="button" class="tp-ef" data-area="${esc(area.id)}" data-ef="${esc(ef.id)}" aria-expanded="false">${esc(ef.label)}</button>${flat ? `<span class="ticker tp-area-of">${esc(area.label)}</span>` : ""}</th>
+        <td data-col="Evidence">${st.ev ? `<span class="num">${st.ev}</span> <span class="ticker">latest ${esc(st.latest)}</span>` : none}</td>
+        <td data-col="Rules that reach it">${st.nRules ? `<span class="tp-bar">${seg}</span><span class="num">${st.nRules}</span>` : none}</td>
+        <td data-col="Investor proposals filed">${st.filed ? `<span class="tp-bar"><span class="tp-seg tp-seg-filed" style="width:${(st.filed / max.filed) * 100}%"></span></span><span class="num">${st.filed}</span> <span class="ticker">${st.asks === 1 ? "1 ask" : `${st.asks} asks`}</span>` : st.asks ? `<span class="num">0</span> <span class="ticker">${st.asks === 1 ? "1 ask" : `${st.asks} asks`}, none filed</span>` : none}</td>
+        <td data-col="Lab safety asks">${st.lab ? `<span class="num">${st.lab}</span>` : none}</td>
+      </tr>`;
     };
     const draw = (E) => {
       const areas = (E && E.areas) || [];
+      const all = areas.flatMap((a) => (a.effects || []).map((ef) => ({ a, ef, st: stats(ef) })));
+      const max = { rules: Math.max(1, ...all.map((x) => x.st.nRules)), filed: Math.max(1, ...all.map((x) => x.st.filed)) };
+      let order = "area";
+      const body = () => order === "area"
+        ? areas.map((a) => `<tr class="tp-area"><th colspan="5" scope="colgroup">${esc(a.label)}<span class="tp-about">${esc(a.about)}</span></th></tr>${(a.effects || []).map((ef) => row(a, ef, false, max)).join("")}`).join("")
+        : all.slice().sort((x, y) => (x.st.asks + x.st.lab) - (y.st.asks + y.st.lab) || x.st.filed - y.st.filed || x.st.nRules - y.st.nRules).map((x) => row(x.a, x.ef, true, max)).join("");
       el.innerHTML = `<h2>Effects of AI</h2>
-        <div class="tp-grid">${areas.map(areaCard).join("")}</div>`;
+        <div class="net-controls tp-controls"><div class="seg" role="group" aria-label="Order"><button type="button" data-order="area" aria-pressed="true">By area</button><button type="button" data-order="gaps" aria-pressed="false">Fewest asks first</button></div>
+          <span class="tp-key" aria-hidden="true">Rules: <span class="tp-k tp-seg-in-force"></span>in force <span class="tp-k tp-seg-adopted"></span>adopted <span class="tp-k tp-seg-proposed"></span>proposed <span class="tp-k tp-seg-voluntary"></span>voluntary</span></div>
+        <div class="table-wrap"><table class="tp-table as-cards"><thead><tr><th scope="col">Effect</th><th scope="col">Evidence</th><th scope="col">Rules that reach it</th><th scope="col">Investor proposals filed</th><th scope="col">Lab safety asks</th></tr></thead><tbody>${body()}</tbody></table></div>
+        <p class="note">Proposals filed: AI shareholder proposals under the recurring asks that cover the effect, counted by this site; proposals lead-filed by filers critical of ESG are listed in each record. Bars share one scale per column.</p>`;
+      const tbody = el.querySelector(".tp-table tbody");
       el.addEventListener("click", (e) => {
+        const o = e.target.closest("[data-order]");
+        if (o) {
+          order = o.dataset.order;
+          el.querySelectorAll("[data-order]").forEach((x) => x.setAttribute("aria-pressed", String(x === o)));
+          tbody.innerHTML = body();
+          return;
+        }
         const al = e.target.closest("[data-al]");
         if (al) {
           // Opens the folded safety asks below and brings that ask into view.
@@ -86,17 +116,19 @@
           if (f) { f.open = true; setTimeout(() => { const t = document.getElementById("ask-" + al.dataset.al); if (t && t.tagName === "DETAILS") t.open = true; window.MOTION.glide(t || f, { block: "start" }); }, 150); }
           return;
         }
-        const b = e.target.closest(".tp-ef");
-        if (!b) return;
-        const art = b.closest(".tp-card"), box = art.querySelector(".tp-more");
+        if (e.target.closest(".tp-detail")) return;
+        const r = e.target.closest(".tp-row");
+        if (!r) return;
+        const b = r.querySelector(".tp-ef");
         const open = b.getAttribute("aria-expanded") === "true";
-        art.querySelectorAll(".tp-ef").forEach((x) => x.setAttribute("aria-expanded", "false"));
-        if (open) { box.hidden = true; return; }
-        const area = areas.find((x) => x.id === b.dataset.area), ef = area && (area.effects || []).find((x) => x.id === b.dataset.ef);
+        tbody.querySelectorAll(".tp-detail").forEach((x) => x.remove());
+        tbody.querySelectorAll(".tp-ef[aria-expanded='true']").forEach((x) => { x.setAttribute("aria-expanded", "false"); x.closest(".tp-row").classList.remove("on"); });
+        if (open) return;
+        const area = areas.find((x) => x.id === r.dataset.area), ef = area && (area.effects || []).find((x) => x.id === r.dataset.ef);
         if (!ef) return;
         b.setAttribute("aria-expanded", "true");
-        box.innerHTML = panel(area, ef);
-        box.hidden = false;
+        r.classList.add("on");
+        r.insertAdjacentHTML("afterend", `<tr class="tp-detail"><td colspan="5"><div class="tp-more">${panel(area, ef)}</div></td></tr>`);
       });
     };
     // The effects file is fetched the first time this page is shown, not on every visit to the site. Until it has

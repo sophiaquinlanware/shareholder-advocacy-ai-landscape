@@ -140,6 +140,8 @@
     else run();
   }
   window.MOTION.glide = glideTo;
+  // True while a glide is waiting or moving (tests wait for the page to be still before the next click).
+  window.MOTION.gliding = () => !!glide;
   window.MOTION.stopGlide = () => endGlide(true);
 
   const pageHeading = (panel) => panel && panel.querySelector("h2");

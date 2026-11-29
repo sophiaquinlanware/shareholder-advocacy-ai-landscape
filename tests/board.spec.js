@@ -95,6 +95,7 @@ test("board links stay on the board, saving updates Your forecasts, and a seat k
   await el.locator('[data-jump="bd-questions"]').click();
   await expect(el).toBeVisible();
   await expect(page.locator("#tab-start")).toBeHidden();
+  await page.waitForFunction(() => !window.MOTION?.gliding?.());
   const card = el.locator('.bd-card[data-q="q-msft-water-absolute-2028"]');
   await card.locator('input[type="range"]').fill("40");
   await card.locator(".bd-save").click();
@@ -102,6 +103,7 @@ test("board links stay on the board, saving updates Your forecasts, and a seat k
   await expect(el.locator(".bd-minelist")).toContainText("Yours 40%");
   await el.locator(".bd-minelist [data-jump]").first().click();
   await expect(page.locator("#tab-start")).toBeHidden();
+  await page.waitForFunction(() => !window.MOTION?.gliding?.());
   await el.locator("[data-seat]").first().click();
   await expect(el.locator(".bd-minelist li")).toHaveCount(4);
   await expect(el.locator('.bd-card[data-q="q-msft-water-absolute-2028"]')).toContainText("Your forecast 40%");
