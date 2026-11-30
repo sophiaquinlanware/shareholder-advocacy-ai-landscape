@@ -71,9 +71,9 @@ test("Effects of AI heatmap: one row per effect, in named groups, and a row open
   const rows = page.locator("#tab-topics .tp-heat-row");
   expect(await rows.count()).toBeGreaterThan(30);
   await expect(page.locator("#tab-topics .tp-heat-group").first()).toContainText(
-    "Shareholder proposals and lab safety asks",
+    "AI safety and alignment of frontier models",
   );
   await expect(page.locator("#tab-topics .tp-heat-table thead")).not.toContainText("Evidence");
   await rows.first().click();
-  await expect(page.locator("#tab-topics .tp-heat-more")).toContainText("Evidence");
+  await expect(page.locator("#tab-topics .tp-heat-more")).toContainText("What has been done");
 });
