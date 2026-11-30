@@ -285,7 +285,7 @@ Loading an investor's holdings marks that investor's node in the network. It get
 - **Planner wording:** "Shareholder ask (the action a proposal requests of the company)"; options "Label · N proposals filed"; "Copy a link to this plan", noting it is a web address, not a file.
 - **Value chain direction:** arrowheads where each line meets its customer (supplier → customer; owner → company), sized to the line, coloured with it; keyed as "Arrow: direction". A trace draws orange along each line in that direction, stage by stage. Tapping a company: its own ties in full orange, its suppliers' and customers' onward ties in pale orange (they may not involve the company), said in the status line and key. Panel headings "What X supplies, makes or owns (n)" and "Who supplies, makes for or owns X (n)", blue uppercase with a rule; an empty list says it is a gap in the data.
 - **AI disclosure scores grid:** criteria run down the side as rows (labels level), grouped under pillar bands; companies across the top with their score bar (owner, 2026-11-28).
-- **AI governance timeline:** stacked events 24 px apart (was 15), lanes at least 96 px, 46 px of width per event (owner, 2026-11-28: lines spread further apart).
+- **AI governance timeline:** stacked events 36 px apart (was 15, then 24), lanes at least 110 px, 46 px of width per event (owner, 2026-11-28: lines spread further apart).
 
 ## 2026-11-28: performance and smoothness (owner: "no jumping scrolling or delayed click selections … a mature feel")
 - **Graph first open and view changes:** the off-screen layout runs in short slices, so the page keeps responding; the band shows "Laying out the graph…" (and is marked busy) until the graph appears, then settles on screen as before. Same ticks, same final layout.

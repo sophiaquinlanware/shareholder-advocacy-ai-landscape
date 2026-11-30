@@ -128,11 +128,11 @@
     ev.sort((a, b) => (a.date < b.date ? -1 : 1)).forEach((e) => {
       const x0 = xr(new Date(e.date));
       let off = 0, k = 0;
-      while (placed.some((p) => p.lane === e.lane && Math.abs(p.x - x0) < 22 && Math.abs(p.off - off) < 22)) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 24; }
+      while (placed.some((p) => p.lane === e.lane && Math.abs(p.x - x0) < 22 && Math.abs(p.off - off) < 34)) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 36; }
       e._x = x0; e._off = off; placed.push({ lane: e.lane, x: x0, off });
     });
-    // Owner, 2026-11-28: spread the lines further apart (24px between stacked events, roomier lanes).
-    const laneHs = lanes.map((l) => Math.max(96, 2 * Math.max(0, ...placed.filter((p) => p.lane === l.key).map((p) => Math.abs(p.off))) + 56));
+    // Owner, 2026-11-28/29: spread the lines further apart (36px between stacked events, roomier lanes).
+    const laneHs = lanes.map((l) => Math.max(110, 2 * Math.max(0, ...placed.filter((p) => p.lane === l.key).map((p) => Math.abs(p.off))) + 64));
     const laneTop = (i) => top + laneHs.slice(0, i).reduce((a, b) => a + b, 0);
     const H = laneTop(lanes.length) + 30;
     const laneY = (k) => { const i = Math.max(0, lanes.findIndex((l) => l.key === k)); return laneTop(i) + laneHs[i] / 2; };
