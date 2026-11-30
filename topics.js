@@ -74,19 +74,6 @@
       const filed = (ef.ask_ids || []).reduce((n, id) => n + (byAsk.get(id) || []).length, 0);
       return { ev: ev.length, latest: years[years.length - 1] || "", rules, nRules: ACTIVE.reduce((n, k) => n + rules[k], 0), asks: (ef.ask_ids || []).length, filed, lab: (ef.alignment_ask_ids || []).length };
     };
-    const none = `<span class="tp-none">none</span>`;
-    const row = (area, ef, flat, max) => {
-      const st = stats(ef);
-      // One square per rule, by status: a count, not a share of some maximum (owner, 2026-11-29: "why is it out of three").
-      const seg = ACTIVE.flatMap((k) => Array.from({ length: st.rules[k] }, () => `<span class="tp-unit tp-seg-${k.replace(" ", "-")}" title="${k}"></span>`)).join("");
-      return `<tr class="tp-row" data-area="${esc(area.id)}" data-ef="${esc(ef.id)}">
-        <th scope="row" class="tp-eff"><button type="button" class="tp-ef" data-area="${esc(area.id)}" data-ef="${esc(ef.id)}" aria-expanded="false">${esc(ef.label)}</button>${flat ? `<span class="ticker tp-area-of">${esc(area.label)}</span>` : ""}</th>
-        <td data-col="Evidence">${st.ev ? `${st.ev} ${st.ev === 1 ? "source" : "sources"}<span class="ticker tp-sub">latest ${esc(st.latest)}</span>` : none}</td>
-        <td data-col="Rules that reach it">${st.nRules ? `<span class="tp-units" aria-hidden="true">${seg}</span>${st.nRules} ${st.nRules === 1 ? "rule" : "rules"}` : none}</td>
-        <td data-col="Shareholder proposals filed">${st.asks ? `${st.filed ? `<span class="tp-bar" aria-hidden="true"><span class="tp-seg tp-seg-filed" style="width:${(st.filed / max.filed) * 100}%"></span></span>` : ""}${st.filed} ${st.filed === 1 ? "proposal" : "proposals"}<span class="ticker tp-sub">asking for ${esc((ef.ask_ids || []).map((id) => (asks.find((a) => a.id === id) || {}).short_label || askName.get(id) || id).join("; ").toLowerCase())}</span>` : none}</td>
-        <td data-col="Safety asks for labs">${st.lab ? `${st.lab} ${st.lab === 1 ? "ask" : "asks"}<span class="ticker tp-sub">${esc((ef.alignment_ask_ids || []).map((id) => id.replace(/-/g, " ")).join("; "))}</span>` : none}</td>
-      </tr>`;
-    };
     // Engagement heatmap (owner, 2026-11-29, revised 2026-11-30: "the evidence axis doesn't make sense" and "these
     // groupings are not clear"). Columns are only the ways people act on an effect: rules (binding or proposed),
     // voluntary codes, shareholder proposals and safety asks put to labs. Evidence is context, not engagement, so it
@@ -138,36 +125,38 @@
         <div class="tp-heat-more" hidden></div>`;
       box.addEventListener("keydown", (e) => { const g = e.target.closest("[data-heat-ef]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
     }
+    // Two views (owner, 2026-11-30): Topics, one box per area of responsible AI with its effects as chips, for
+    // learning the field; then Gaps, the heatmap, for seeing where nobody is acting yet. A chip or a heatmap row opens
+    // that effect's record.
+    const areaCard = (a) => `<article class="card tp-card${a.id === "frontier-safety" ? " tp-safety" : ""}" id="area-${esc(a.id)}">
+        <h3>${esc(a.label)}</h3>
+        <p>${esc(a.about)}</p>
+        <div class="tp-asks" role="group" aria-label="Effects in ${esc(a.label)}">${(a.effects || []).map((ef) => `<button type="button" class="chip tp-chip" data-area="${esc(a.id)}" data-ef="${esc(ef.id)}" aria-expanded="false">${esc(ef.label)}</button>`).join("")}</div>
+        <div class="tp-more" hidden></div>
+      </article>`;
     const draw = (E) => {
       const areas = (E && E.areas) || [];
       const all = areas.flatMap((a) => (a.effects || []).map((ef) => ({ a, ef, st: stats(ef) })));
-      const max = { filed: Math.max(1, ...all.map((x) => x.st.filed)) };
-      let order = "area", view = "table";
-      // Most engaged first within each area (owner, 2026-11-29): shareholder proposals filed, then lab safety asks,
-      // then rules.
-      const engaged = (st) => [st.filed, st.lab, st.nRules, st.ev];
-      const byEngaged = (a, b) => { const x = engaged(stats(a)), y = engaged(stats(b)); for (let i = 0; i < x.length; i++) if (y[i] !== x[i]) return y[i] - x[i]; return 0; };
-      const body = () => order === "area"
-        ? areas.map((a) => `<tr class="tp-area"><th colspan="5" scope="colgroup">${esc(a.label)}<span class="tp-about">${esc(a.about)}</span></th></tr>${(a.effects || []).slice().sort(byEngaged).map((ef) => row(a, ef, false, max)).join("")}`).join("")
-        : all.slice().sort((x, y) => (x.st.asks + x.st.lab) - (y.st.asks + y.st.lab) || x.st.filed - y.st.filed || x.st.nRules - y.st.nRules).map((x) => row(x.a, x.ef, true, max)).join("");
       el.innerHTML = `<h2>Effects of AI</h2>
-        <div class="net-controls tp-controls"><div class="seg" role="group" aria-label="View"><button type="button" data-view="table" aria-pressed="true">Table</button><button type="button" data-view="heat" aria-pressed="false">Heatmap</button></div><div class="seg tp-order" role="group" aria-label="Order"><button type="button" data-order="area" aria-pressed="true">By area</button><button type="button" data-order="gaps" aria-pressed="false">Fewest asks first</button></div>
-          <span class="tp-key" aria-hidden="true">Rules: <span class="tp-k tp-seg-in-force"></span>in force <span class="tp-k tp-seg-adopted"></span>adopted <span class="tp-k tp-seg-proposed"></span>proposed <span class="tp-k tp-seg-voluntary"></span>voluntary</span></div>
-        <div class="tp-heat" hidden></div>
-        <div class="table-wrap tp-wrap"><table class="tp-table as-cards"><thead><tr><th scope="col">Effect</th><th scope="col">Evidence</th><th scope="col">Rules that reach it</th><th scope="col">Shareholder proposals filed</th><th scope="col">Safety asks for labs</th></tr></thead><tbody>${body()}</tbody></table></div>
-        <p class="note">Evidence: dated sources in this site's record. Rules: laws, rules and voluntary codes found that reach the effect, one square each, by status. Shareholder proposals filed: AI proposals under the recurring shareholder asks that cover the effect, with those asks named; bars share one scale. Safety asks for labs: practices a shareholder could ask of a frontier lab, listed under AI safety asks below. Open a row for the sources.</p>`;
-      const tbody = el.querySelector(".tp-table tbody");
-      const heatBox = el.querySelector(".tp-heat"), tableBox = el.querySelector(".tp-wrap");
+        <div class="net-controls tp-controls"><div class="seg" role="group" aria-label="View"><button type="button" data-view="topics" aria-pressed="true">Topics</button><button type="button" data-view="heat" aria-pressed="false">Gaps</button></div></div>
+        <div class="tp-grid">${areas.map(areaCard).join("")}</div>
+        <div class="tp-heat" hidden></div>`;
+      const heatBox = el.querySelector(".tp-heat"), grid = el.querySelector(".tp-grid");
       el.addEventListener("click", (e) => {
         const v = e.target.closest("[data-view]");
         if (v) {
-          view = v.dataset.view;
           el.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === v)));
-          heatBox.hidden = view !== "heat";
-          tableBox.hidden = view === "heat";
-          el.querySelector(".tp-order").hidden = view === "heat";
-          el.querySelector(".tp-key").hidden = view === "heat";
-          if (view === "heat" && !heatBox.dataset.built) { heatBox.dataset.built = "1"; drawHeat(heatBox, all); }
+          heatBox.hidden = v.dataset.view !== "heat";
+          grid.hidden = v.dataset.view === "heat";
+          if (!heatBox.hidden && !heatBox.dataset.built) { heatBox.dataset.built = "1"; drawHeat(heatBox, all); }
+          return;
+        }
+        const al = e.target.closest("[data-al]");
+        if (al) {
+          // Opens the folded safety asks below and brings that ask into view.
+          e.preventDefault();
+          const f = document.getElementById("fold-asks");
+          if (f) { f.open = true; setTimeout(() => { const t = document.getElementById("ask-" + al.dataset.al); if (t && t.tagName === "DETAILS") t.open = true; window.MOTION.glide(t || f, { block: "start" }); }, 150); }
           return;
         }
         const hr = e.target.closest("[data-heat-ef]");
@@ -180,34 +169,17 @@
           window.MOTION.glide(box, { block: "nearest" });
           return;
         }
-        const o = e.target.closest("[data-order]");
-        if (o) {
-          order = o.dataset.order;
-          el.querySelectorAll("[data-order]").forEach((x) => x.setAttribute("aria-pressed", String(x === o)));
-          tbody.innerHTML = body();
-          return;
-        }
-        const al = e.target.closest("[data-al]");
-        if (al) {
-          // Opens the folded safety asks below and brings that ask into view.
-          e.preventDefault();
-          const f = document.getElementById("fold-asks");
-          if (f) { f.open = true; setTimeout(() => { const t = document.getElementById("ask-" + al.dataset.al); if (t && t.tagName === "DETAILS") t.open = true; window.MOTION.glide(t || f, { block: "start" }); }, 150); }
-          return;
-        }
-        if (e.target.closest(".tp-detail")) return;
-        const r = e.target.closest(".tp-row");
-        if (!r) return;
-        const b = r.querySelector(".tp-ef");
+        const b = e.target.closest(".tp-chip");
+        if (!b) return;
+        const art = b.closest(".tp-card"), box = art.querySelector(".tp-more");
         const open = b.getAttribute("aria-expanded") === "true";
-        tbody.querySelectorAll(".tp-detail").forEach((x) => x.remove());
-        tbody.querySelectorAll(".tp-ef[aria-expanded='true']").forEach((x) => { x.setAttribute("aria-expanded", "false"); x.closest(".tp-row").classList.remove("on"); });
-        if (open) return;
-        const area = areas.find((x) => x.id === r.dataset.area), ef = area && (area.effects || []).find((x) => x.id === r.dataset.ef);
+        art.querySelectorAll(".tp-chip").forEach((x) => x.setAttribute("aria-expanded", "false"));
+        if (open) { box.hidden = true; return; }
+        const area = areas.find((x) => x.id === b.dataset.area), ef = area && (area.effects || []).find((x) => x.id === b.dataset.ef);
         if (!ef) return;
         b.setAttribute("aria-expanded", "true");
-        r.classList.add("on");
-        r.insertAdjacentHTML("afterend", `<tr class="tp-detail"><td colspan="5"><div class="tp-more">${panel(area, ef)}</div></td></tr>`);
+        box.innerHTML = panel(area, ef);
+        box.hidden = false;
       });
     };
     // The effects file is fetched the first time this page is shown, not on every visit to the site. Until it has

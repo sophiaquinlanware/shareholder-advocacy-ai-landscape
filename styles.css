@@ -1332,7 +1332,7 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 .tp-stats { font-size: 14px; color: var(--ink-soft); }
 .tp-asks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .tp-ask .tp-n { color: var(--ink-soft); margin-left: 4px; }
-.tp-ask[aria-expanded="true"], .tp-ef[aria-expanded="true"] { border-color: #e8590c; box-shadow: 0 0 0 2px rgba(232, 89, 12, .25); }
+.tp-ask[aria-expanded="true"], .tp-ef[aria-expanded="true"], .tp-chip[aria-expanded="true"] { border-color: #e8590c; box-shadow: 0 0 0 2px rgba(232, 89, 12, .25); }
 .tp-ask[aria-expanded="true"] .tp-n { color: inherit; }
 .tp-more { margin-top: 12px; border-top: 2px solid #e8590c; padding-top: 10px; }
 .tp-more h4 { margin: 0 0 4px; color: #c2410c; }

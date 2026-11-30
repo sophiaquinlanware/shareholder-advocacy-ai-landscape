@@ -24,20 +24,17 @@ test("safety asks list sources, precedents, exclusion risk and labelled example 
   await expect(el.locator("#ask-safety-framework")).toContainText("None found in SEC full-text search");
 });
 
-test("Effects of AI: a coverage table led by AI safety; a row opens its evidence, rules and asks", async ({ page }) => {
+test("Effects of AI: topic boxes led by AI safety; a chip opens its evidence, rules and asks", async ({ page }) => {
   await page.goto("/index.html#topics");
   await page.waitForLoadState("networkidle");
-  const t = page.locator("#tab-topics .tp-table");
-  await expect(t.locator(".tp-area").first()).toContainText("AI safety and alignment of frontier models");
-  await t.locator(".tp-row").first().click();
-  const box = t.locator(".tp-detail .tp-more");
+  const card = page.locator("#tab-topics .tp-card").first();
+  await expect(card.locator("h3")).toContainText("AI safety and alignment of frontier models");
+  await card.locator(".tp-chip").first().click();
+  const box = card.locator(".tp-more");
   await expect(box).toBeVisible();
   await expect(box).toContainText("Evidence");
   await expect(box.locator("a.src").first()).toHaveAttribute("href", /^https:\/\//);
-  await expect(t.locator(".tp-ef").first()).toHaveAttribute("aria-expanded", "true");
-  // Fewest asks first puts effects with no ask at the top.
-  await page.locator('#tab-topics [data-order="gaps"]').click();
-  await expect(t.locator(".tp-row").first().locator("td").nth(3)).toContainText("none");
+  await expect(card.locator(".tp-chip").first()).toHaveAttribute("aria-expanded", "true");
 });
 
 test("Stakeholder network: research and advocacy group and investor profiles open on a click", async ({ page }) => {
