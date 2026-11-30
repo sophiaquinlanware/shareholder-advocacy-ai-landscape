@@ -98,7 +98,10 @@
   // A node's marks, kept until the lens, the year cap or the lens cache changes (the layout asks for them on every
   // collision pass and label placement). Callers only read the returned list.
   let ringMemo = new Map(), ringMemoFor = null, ringMemoKey = "";
+  // Marks (deadlines, ballots, outcomes, coverage) are about proposals, so only the Proposals view draws them
+  // (owner, 2026-11-30: "isn't that only relevant for the proposals side").
   const rings = (n) => {
+    if (state.mode !== "proposals") return [];
     const key = `${state.lens}|${state.ctx.upto || ""}`;
     if (ringMemoFor !== state.ctx.cache || ringMemoKey !== key) { ringMemo = new Map(); ringMemoFor = state.ctx.cache; ringMemoKey = key; }
     let r = ringMemo.get(n);

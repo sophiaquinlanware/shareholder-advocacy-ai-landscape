@@ -155,3 +155,10 @@ test("key: clicking a type cycles shown, highlighted, crossed off; 'Show all' re
   await page.click("#net-legend [data-all]");
   await expect(page.locator('#net-legend .leg:not([data-state="on"])')).toHaveCount(0);
 });
+
+test("deadline and ballot rings show in the Proposals view only", async ({ page }) => {
+  await openNetwork(page, "?lens=impact&graph=connections");
+  await expect(page.locator("#net-marks")).not.toContainText("filing deadline");
+  await openNetwork(page, "?lens=impact&graph=proposals");
+  await expect(page.locator("#net-marks")).toContainText("filing deadline");
+});
