@@ -1455,3 +1455,8 @@ p.bd-oneline { max-width: none; }
 .bd-view { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .bd-ki .bd-k { margin: 0; flex: none; }
 .bd-rules-h { margin: 0 0 8px; font-size: 15px; font-weight: 500; }
+.bd-minefold > summary { display: flex; align-items: baseline; gap: 12px; cursor: pointer; list-style: none; }
+.bd-minefold > summary::-webkit-details-marker { display: none; }
+.bd-minefold > summary h3 { margin: 0; }
+.bd-fold-hint { font-size: 13px; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.bd-minefold[open] > summary { margin-bottom: 8px; }

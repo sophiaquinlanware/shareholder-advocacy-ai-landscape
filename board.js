@@ -143,18 +143,29 @@ ${postFields()}
     </article>`;
   }
 
+  // The list folds away to free the page (owner, 2026-11-30: "if someone makes a lot of forecasts make sure there's a
+  // way to minimize them"); the choice holds while the board redraws.
+  let mineFolded = false;
+  document.addEventListener("toggle", (e) => {
+    const d = e.target;
+    if (!(d instanceof HTMLDetailsElement) || !d.classList.contains("bd-minefold")) return;
+    mineFolded = !d.open;
+    const h = d.querySelector(".bd-fold-hint");
+    if (h) h.textContent = d.open ? "Hide" : "Show";
+  }, true);
   function mineHtml() {
     const mineQs = Q.questions.filter((q) => M[q.id]);
     const seats = [...new Set(Q.questions.flatMap((q) => (q.scenarios || []).map((x) => x.seat)))];
     const status = (q) => (q.resolved === "void" ? "void" : q.resolved != null ? `resolved ${q.resolved ? "Yes" : "No"}, your score ${((M[q.id].p - q.resolved) ** 2).toFixed(3)}` : isClosed(q) ? "closed, awaiting the result" : `open until ${day(q.closes)}`);
     return `<section class="pl-card bd-minebox" aria-labelledby="bd-h-mine">
-      <h3 id="bd-h-mine">Your forecasts</h3>
+      <details class="bd-minefold"${mineFolded ? "" : " open"}><summary><h3 id="bd-h-mine">Your forecasts${mineQs.length ? ` (${mineQs.length})` : ""}</h3><span class="bd-fold-hint">${mineFolded ? "Show" : "Hide"}</span></summary>
       ${mineQs.length ? `<ul class="bd-minelist">${mineQs.map((q) => `<li><button type="button" class="linklike" data-jump="bd-${esc(q.id)}">${esc(q.title)}</button> <span class="bd-pill">Yours ${pct(M[q.id].p)}</span>${M[q.id].posted ? ` <span class="note">posted ${pct(M[q.id].posted)}</span>` : ` <span class="note">not posted</span>`} <span class="note">Crowd ${q.crowd && q.crowd.n ? `${pct(q.crowd.equal_weight)} (n = ${q.crowd.n})` : "none yet"}; ${esc(status(q))}.</span></li>`).join("")}</ul>
         <p class="note">Kept in this browser. They glow wherever they appear below; post one to make it public.</p>
         ${(() => { const un = mineQs.filter((q) => q.resolved == null && !isClosed(q) && M[q.id].posted !== M[q.id].p); return un.length ? `<details class="bd-post"><summary class="bd-btn">Post all ${un.length} not yet posted</summary><form class="bd-postall">${postFields()}<button type="submit" class="bd-btn">Post ${un.length} forecast${un.length === 1 ? "" : "s"}</button><p class="note bd-post-msg" role="status"></p></form></details>` : ""; })()}`
         : `<p class="note">None yet. Forecasts you save appear here and glow in the list below, so you can check on them easily.</p>`}
       ${seats.map((st) => `<p><button type="button" class="chip" data-seat="${esc(st)}">Try the ${esc(st)} figures as your own</button> <span class="note">Copies this site's scenario figures for that seat into your forecasts in this browser, to adjust and post if you agree. Forecasts you already saved are kept. Nothing is posted.</span></p>`).join("")}
       <p class="note bd-seat-msg"></p>
+      </details>
     </section>`;
   }
 
