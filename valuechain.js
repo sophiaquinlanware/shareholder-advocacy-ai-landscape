@@ -105,7 +105,10 @@
     const top = compact ? 56 : 80;
     const H = top + longest * rowH + 48;
     const pos = new Map();
-    cols.forEach((c) => c.ids.forEach((id, j) => pos.set(id, { x: c.x, y: top + j * rowH })));
+    // Shorter columns spread down the height of the longest (owner, 2026-11-29: "spread the other lines that have
+    // less companies in them out more to make the diagram more spacious"), at most 2.5 rows apart.
+    cols.forEach((c) => { c.step = c.ids.length > 1 ? Math.min(rowH * 2.5, ((longest - 1) * rowH) / (c.ids.length - 1)) : rowH; });
+    cols.forEach((c) => c.ids.forEach((id, j) => pos.set(id, { x: c.x, y: top + j * c.step })));
     // Each company's stage, left to right, so a trace lights up in value-chain order.
     const xs = [...new Set([...pos.values()].map((p) => p.x))].sort((a, b) => a - b);
     S.stageOf = new Map([...pos].map(([id, p]) => [id, xs.indexOf(p.x)]));
@@ -171,7 +174,7 @@
     // outline so crossing lines never run through the letters.
     co.append("text").attr("x", ([id]) => (compact ? rOf(id) + 4 : 0)).attr("y", ([id]) => (compact ? 4 : -rOf(id) - 6)).attr("text-anchor", compact ? "start" : "middle").attr("font-size", compact ? 12 : 13).attr("font-weight", 400).attr("fill", ([id]) => (deg.get(id) ? cssVar("--ink") : cssVar("--ink-soft")))
       .attr("stroke", cssVar("--surface")).attr("stroke-width", 5).attr("stroke-linejoin", "round").attr("paint-order", "stroke").text(([id]) => { const n = name(id), max = compact ? 20 : 26; return n.length > max ? n.slice(0, max - 1) + "…" : n; });
-    untiedCols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", top + c.ids.length * rowH + 4).attr("text-anchor", compact ? "start" : "middle").attr("font-size", 11.5).attr("fill", cssVar("--ink-soft")).text(`+${c.untied} with no sourced tie yet`));
+    untiedCols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", top + Math.max(0, c.ids.length - 1) * c.step + rowH + 4).attr("text-anchor", compact ? "start" : "middle").attr("font-size", 11.5).attr("fill", cssVar("--ink-soft")).text(`+${c.untied} with no sourced tie yet`));
     // Key: one dash pattern per tie type.
     // Width samples on the same scale as the lines.
     // Two rows, each saying what it encodes (owner, 2026-11-28: "dollars v the type be two separate lines").

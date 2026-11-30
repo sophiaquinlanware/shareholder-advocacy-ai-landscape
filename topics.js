@@ -81,10 +81,10 @@
       const seg = ACTIVE.flatMap((k) => Array.from({ length: st.rules[k] }, () => `<span class="tp-unit tp-seg-${k.replace(" ", "-")}" title="${k}"></span>`)).join("");
       return `<tr class="tp-row" data-area="${esc(area.id)}" data-ef="${esc(ef.id)}">
         <th scope="row" class="tp-eff"><button type="button" class="tp-ef" data-area="${esc(area.id)}" data-ef="${esc(ef.id)}" aria-expanded="false">${esc(ef.label)}</button>${flat ? `<span class="ticker tp-area-of">${esc(area.label)}</span>` : ""}</th>
-        <td data-col="Evidence">${st.ev ? `<span class="num">${st.ev}</span> <span class="ticker">latest ${esc(st.latest)}</span>` : none}</td>
-        <td data-col="Rules that reach it">${st.nRules ? `<span class="tp-units" aria-label="${st.nRules} rules">${seg}</span><span class="num">${st.nRules}</span>` : none}</td>
-        <td data-col="Investor proposals filed">${st.filed ? `<span class="tp-bar"><span class="tp-seg tp-seg-filed" style="width:${(st.filed / max.filed) * 100}%"></span></span><span class="num">${st.filed}</span> <span class="ticker">${st.asks === 1 ? "1 ask" : `${st.asks} asks`}</span>` : st.asks ? `<span class="num">0</span> <span class="ticker">${st.asks === 1 ? "1 ask" : `${st.asks} asks`}, none filed</span>` : none}</td>
-        <td data-col="Lab safety asks">${st.lab ? `<span class="num">${st.lab}</span>` : none}</td>
+        <td data-col="Evidence">${st.ev ? `${st.ev} ${st.ev === 1 ? "source" : "sources"}<span class="ticker tp-sub">latest ${esc(st.latest)}</span>` : none}</td>
+        <td data-col="Rules that reach it">${st.nRules ? `<span class="tp-units" aria-hidden="true">${seg}</span>${st.nRules} ${st.nRules === 1 ? "rule" : "rules"}` : none}</td>
+        <td data-col="Shareholder proposals filed">${st.asks ? `${st.filed ? `<span class="tp-bar" aria-hidden="true"><span class="tp-seg tp-seg-filed" style="width:${(st.filed / max.filed) * 100}%"></span></span>` : ""}${st.filed} ${st.filed === 1 ? "proposal" : "proposals"}<span class="ticker tp-sub">asking for ${esc((ef.ask_ids || []).map((id) => (asks.find((a) => a.id === id) || {}).short_label || askName.get(id) || id).join("; ").toLowerCase())}</span>` : none}</td>
+        <td data-col="Safety asks for labs">${st.lab ? `${st.lab} ${st.lab === 1 ? "ask" : "asks"}<span class="ticker tp-sub">${esc((ef.alignment_ask_ids || []).map((id) => id.replace(/-/g, " ")).join("; "))}</span>` : none}</td>
       </tr>`;
     };
     const draw = (E) => {
@@ -98,8 +98,8 @@
       el.innerHTML = `<h2>Effects of AI</h2>
         <div class="net-controls tp-controls"><div class="seg" role="group" aria-label="Order"><button type="button" data-order="area" aria-pressed="true">By area</button><button type="button" data-order="gaps" aria-pressed="false">Fewest asks first</button></div>
           <span class="tp-key" aria-hidden="true">Rules: <span class="tp-k tp-seg-in-force"></span>in force <span class="tp-k tp-seg-adopted"></span>adopted <span class="tp-k tp-seg-proposed"></span>proposed <span class="tp-k tp-seg-voluntary"></span>voluntary</span></div>
-        <div class="table-wrap tp-wrap"><table class="tp-table as-cards"><thead><tr><th scope="col">Effect</th><th scope="col">Evidence</th><th scope="col">Rules that reach it</th><th scope="col">Investor proposals filed</th><th scope="col">Lab safety asks</th></tr></thead><tbody>${body()}</tbody></table></div>
-        <p class="note">Proposals filed: AI shareholder proposals under the recurring asks that cover the effect, counted by this site; proposals lead-filed by filers critical of ESG are listed in each record. Rules: one square per rule this site found that reaches the effect, by status. Proposals filed: bars on one scale.</p>`;
+        <div class="table-wrap tp-wrap"><table class="tp-table as-cards"><thead><tr><th scope="col">Effect</th><th scope="col">Evidence</th><th scope="col">Rules that reach it</th><th scope="col">Shareholder proposals filed</th><th scope="col">Safety asks for labs</th></tr></thead><tbody>${body()}</tbody></table></div>
+        <p class="note">Evidence: dated sources in this site's record. Rules: laws, rules and voluntary codes found that reach the effect, one square each, by status. Shareholder proposals filed: AI proposals under the recurring shareholder asks that cover the effect, with those asks named; bars share one scale. Safety asks for labs: practices a shareholder could ask of a frontier lab, listed under AI safety asks below. Open a row for the sources.</p>`;
       const tbody = el.querySelector(".tp-table tbody");
       el.addEventListener("click", (e) => {
         const o = e.target.closest("[data-order]");

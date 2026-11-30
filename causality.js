@@ -2,7 +2,7 @@
 // Time runs left to right; each actor type has its own lane. Arrows show sourced causal links.
 // Click an event to trace its causes (upstream) and its effects (downstream).
 
-(function () {
+(() => {
   const LANES = [
     { key: "government", label: "Government and regulators" },
     { key: "investors", label: "Investors and advocates" },
@@ -121,7 +121,7 @@
     // Time runs on a power scale (exponent 1.8) so the crowded recent months get more room than quiet years.
     const [t0, t1] = d3.extent(dates);
     const span = t1 - t0 || 1;
-    const xr = (d) => left + 20 + (W - left - 60) * Math.pow((d - t0) / span, 1.8);
+    const xr = (d) => left + 20 + (W - left - 60) * ((d - t0) / span) ** 1.8;
     // Spread events that land close together in the same lane so they don't overlap (offsets from the lane's
     // middle), then size each lane to its tallest stack, so a busy lane grows instead of spilling into the next.
     const placed = [];
@@ -199,6 +199,26 @@
     apply();
   }
 
+  // Clicking a key item lights its events or arrows in orange (owner, 2026-11-29: "when you click on these labels it
+  // turns the correlating parts ... orange"); clicking it again, or another item, changes or clears it.
+  function keyPaint() {
+    if (!C.nodeSel) return;
+    C.nodeSel.selectAll(".cz-keyhi").remove();
+    C.linkSel.attr("stroke", (l) => cssVar(LINK_VAR[l.type] || "--cz-link")).attr("stroke-width", 1.3);
+    const k = C.keyHi;
+    document.querySelectorAll(".cz-keybtn").forEach((b) => { const on = !!k && b.dataset.keyKind === k.kind && b.dataset.key === k.key; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    if (!k) return;
+    if (k.kind === "status") {
+      const hit = (e) => statusOf(e) === k.key;
+      if (!C.highlight) C.nodeSel.attr("opacity", (e) => (hit(e) ? 1 : 0.2));
+      C.nodeSel.filter(hit).insert("circle", ":first-child").attr("class", "cz-keyhi").attr("r", 12).attr("fill", "none").attr("stroke", PICK).attr("stroke-width", 2.5);
+      C.nodeSel.filter(hit).raise();
+    } else {
+      const hit = (l) => l.type === k.key;
+      C.linkSel.attr("stroke", (l) => (hit(l) ? PICK : cssVar(LINK_VAR[l.type] || "--cz-link"))).attr("stroke-opacity", (l) => (hit(l) ? 1 : 0.08)).attr("stroke-width", (l) => (hit(l) ? 2 : 1.3));
+      C.linkSel.filter(hit).raise();
+    }
+  }
   // Node mark by legal status (also drawn in the status key).
   function mark(g, st, r) {
     const blue = cssVar("--cz-node"), white = cssVar("--surface"), grey = "#9a9a9a";
@@ -213,13 +233,21 @@
     } else if (st === "probe") g.append("circle").attr("r", r).attr("fill", white).attr("stroke", blue).attr("stroke-width", 1.6).attr("stroke-dasharray", "2 2");
     else g.append("circle").attr("r", r).attr("fill", blue).attr("stroke", white).attr("stroke-width", 1.5);
   }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".cz-keybtn");
+    if (!b) return;
+    const same = C.keyHi && C.keyHi.kind === b.dataset.keyKind && C.keyHi.key === b.dataset.key;
+    C.keyHi = same ? null : { kind: b.dataset.keyKind, key: b.dataset.key };
+    apply();
+  });
   function statusKey() {
     const shown = new Set(C.events.filter(inView).map(statusOf));
     const keys = [...STATUS.map((x) => x.key), "event"].filter((k) => shown.has(k));
     document.getElementById("cz-status-key").innerHTML = `<span class="status-note">Status:</span> ${keys.map((k) => {
       const svg = d3.create("svg").attr("class", "mark").attr("viewBox", "-9 -9 18 18").attr("aria-hidden", "true");
       mark(svg.append("g"), k, 5);
-      return `<span class="leg static">${svg.node().outerHTML}${esc(STATUS_LABEL[k])}</span>`;
+      const on = C.keyHi && C.keyHi.kind === "status" && C.keyHi.key === k;
+      return `<button type="button" class="leg cz-keybtn${on ? " on" : ""}" data-key-kind="status" data-key="${esc(k)}" aria-pressed="${on}">${svg.node().outerHTML}${esc(STATUS_LABEL[k])}</button>`;
     }).join("")}`;
   }
   // Selected chain (owner, 2026-11-27: "make sure … you can read all text when you select certain causal chains …
@@ -233,6 +261,7 @@
     C.nodeSel.attr("opacity", (e) => (!hi || hi.has(e.id) ? 1 : 0.15));
     C.linkSel.attr("stroke-opacity", (l) => (!hi ? 0.55 : hi.has(l.from) && hi.has(l.to) ? 1 : 0.06));
     C.nodeSel.selectAll(".cz-pick").remove();
+    keyPaint();
     C.labelSel.attr("fill", cssVar("--ink")).attr("font-weight", 400).attr("font-size", 10.5);
     if (!hi) { C.labelSel.attr("opacity", 0); d3.select(C.nodeSel.node().ownerSVGElement).selectAll("g.cz-top").remove(); return; }
     if (sel) {
@@ -320,7 +349,7 @@
     return `<table><thead><tr><th scope="col">Date</th><th scope="col">Region</th><th scope="col">Status</th><th scope="col">Lane</th><th scope="col">Event</th><th scope="col">From</th><th scope="col">Led to</th><th scope="col"><span class="visually-hidden">Map</span></th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
-  window.renderCausality = function (data) {
+  window.renderCausality = (data) => {
     const el = document.getElementById("tab-causality");
     if (!data || !data.events || !data.events.length) { el.innerHTML = `<div class="coming"><h2>Policy and causality</h2><p>Being sourced now.</p></div>`; return; }
     C = { events: data.events, links: data.links || [], mode: "both", highlight: null, juris: "", region: "", status: "" };
@@ -328,7 +357,7 @@
     const regions = [...new Set(C.events.map((e) => e.region).filter(Boolean))].sort((a, b) => (REGION_ORDER.indexOf(a) + 99) % 99 - (REGION_ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b));
     const statuses = [...STATUS.map((x) => x.key), "event"].filter((k) => C.events.some((e) => statusOf(e) === k));
     const jurisOptions = () => [...new Set(C.events.filter((e) => !C.region || e.region === C.region).map((e) => e.jurisdiction).filter(Boolean))].sort();
-    const legend = Object.keys(LINK_VAR).map((k) => `<span class="leg static"><svg class="mark" viewBox="0 0 24 12" aria-hidden="true"><line x1="0" y1="6" x2="24" y2="6" stroke="${cssVar("--cz-link")}" stroke-width="2"${LINK_DASH[k] ? ` stroke-dasharray="${LINK_DASH[k]}"` : ""}></line></svg>${esc(rel(k))}</span>`).join("");
+    const legend = Object.keys(LINK_VAR).map((k) => `<button type="button" class="leg cz-keybtn" data-key-kind="link" data-key="${esc(k)}" aria-pressed="false"><svg class="mark" viewBox="0 0 24 12" aria-hidden="true"><line x1="0" y1="6" x2="24" y2="6" stroke="${cssVar("--cz-link")}" stroke-width="2"${LINK_DASH[k] ? ` stroke-dasharray="${LINK_DASH[k]}"` : ""}></line></svg>${esc(rel(k))}</button>`).join("");
     el.innerHTML = `
       <h2>Causal map of AI policy and governance</h2>
       <p class="intro">${C.events.length} dated events, ${fmt(d3min(C.events))} to ${fmt(d3max(C.events))}: AI laws, regulation and SEC rule changes, and how companies, investors and labs responded. Each of the ${C.links.length} arrows is a causal link stated in a cited source. Select an event to trace its causes and effects.</p>
