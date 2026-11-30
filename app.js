@@ -213,13 +213,20 @@ function renderCompany() {
   const R = window.ROLES;
   const roleIds = R ? R.list.filter((r) => cos.some((c) => R.roleOf(c) === r.id)).map((r) => r.id) : [];
   const bases = [...new Set(cos.map((c) => c.basis_type).filter(Boolean))].sort();
+  // Plain names for why a company is covered (owner, 2026-11-30: "any reason included ... doesn't make sense").
+  const BASIS_LABEL = {
+    "safety commitment": "Signed a public AI safety commitment",
+    "shareholder proposal": "Had an AI shareholder proposal on its ballot",
+    "investor engagement": "Engaged by investors on AI",
+    "compute agreement": "Signed a major AI compute or infrastructure deal",
+  };
   const F = { sector: "", basis: "" };
   el.innerHTML = `
     <h2>One company in full</h2>
     <p class="intro">One company: why it is included, next ballot and deadline, AI proposals and results, filers, lab ties and proposal rights.</p>
     <div class="net-controls">
       ${roleIds.length ? `<select id="co-role" aria-label="Main role in AI"><option value="">All roles</option>${roleIds.map((r) => `<option value="${esc(r)}">${esc(R.label(r))}</option>`).join("")}</select>` : ""}
-      ${bases.length ? `<select id="co-basis" aria-label="Why included"><option value="">Any reason included</option>${bases.map((s) => `<option>${esc(s)}</option>`).join("")}</select>` : ""}
+      ${bases.length ? `<select id="co-basis" aria-label="Why the company is on this site"><option value="">Why it's on this site: any reason</option>${bases.map((s) => `<option value="${esc(s)}">${esc(BASIS_LABEL[s] || s)}</option>`).join("")}</select>` : ""}
       <select id="co-pick" aria-label="Company"></select>
     </div>
     <p class="count-line" id="co-count" aria-live="polite"></p>
