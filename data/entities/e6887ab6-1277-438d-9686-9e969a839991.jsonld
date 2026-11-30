@@ -1,0 +1,40 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "e6887ab6-1277-438d-9686-9e969a839991",
+ "siteId": "wellington-management",
+ "label": "Wellington Management",
+ "description": "Boston-based private investment management firm that publishes an annual sustainability and stewardship report.",
+ "source": "https://www.wellington.com/content/dam/wellington/insights/en/pdf/2025-sustainability-report.pdf",
+ "orgType": "investor",
+ "website": "https://www.wellington.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/043cbeb8-3c03-4e2e-9c95-2fe933a7e304.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld",
+   "source": "https://www.wellington.com/content/dam/wellington/insights/en/pdf/2025-sustainability-report.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42c5dbd7-b941-4dc1-a808-449df9f090a0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld",
+   "source": "https://www.wellington.com/content/dam/wellington/insights/en/pdf/2025-sustainability-report.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f8394189-2a03-4b50-9074-03e788ac553d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld",
+   "source": "https://www.wellington.com/en/insights/evaluating-human-capital-amid-ai-adoption"
+  }
+ ]
+}

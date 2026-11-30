@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/95ecaed4-6841-4345-9ba1-6c4450ef1e14.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "95ecaed4-6841-4345-9ba1-6c4450ef1e14",
+ "siteId": "person-thomas-p-dinapoli",
+ "label": "Thomas P. DiNapoli",
+ "source": "https://www.osc.ny.gov/files/common-retirement-fund/corporate-governance/pdf/anthropic-pbc-amodei-dario-091526.pdf",
+ "title": "New York State Comptroller and Trustee, New York State Common Retirement Fund",
+ "orgName": "New York State Common Retirement Fund",
+ "aiFocus": "Wrote to Anthropic in September 2026 urging one-share, one-vote governance before its IPO; the Fund reached AI transparency report agreements with three US airlines in 2025",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/95ecaed4-6841-4345-9ba1-6c4450ef1e14.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld",
+   "source": "https://www.osc.ny.gov/files/common-retirement-fund/corporate-governance/pdf/anthropic-pbc-amodei-dario-091526.pdf"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/237d42b4-0ba0-4f8f-be19-c5ea915a1c5d.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "237d42b4-0ba0-4f8f-be19-c5ea915a1c5d",
+ "siteId": "ev-cn-anthropomorphic-ai-measures",
+ "label": "China publishes Interim Measures for anthropomorphic AI interaction services",
+ "description": "In force from July 15, 2026 for AI companion and emotional interaction services: providers may not offer virtual partner or relative services to minors, need guardian consent for users under 14, must offer a minors' mode, intervene when users signal self-harm, avoid fostering dependence, and manage training data. Services with 1 million registered or 100,000 monthly active users must file security assessments with provincial regulators and complete algorithm filing.",
+ "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+ "date": "2026-04-10",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Cyberspace Administration of China; NDRC; MIIT; Ministry of Public Security; SAMR",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4633cd1-f1e1-4885-9131-cdd5865a2415.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/237d42b4-0ba0-4f8f-be19-c5ea915a1c5d.jsonld",
+   "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+   "explanation": "The anthropomorphic AI measures name the minors online protection regulations as a legal basis."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/237d42b4-0ba0-4f8f-be19-c5ea915a1c5d.jsonld",
+   "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+   "explanation": "The measures require AI companion providers to file under the Algorithmic Recommendation Provisions."
+  }
+ ]
+}

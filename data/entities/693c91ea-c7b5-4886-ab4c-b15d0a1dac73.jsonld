@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/693c91ea-c7b5-4886-ab4c-b15d0a1dac73.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "693c91ea-c7b5-4886-ab4c-b15d0a1dac73",
+ "siteId": "person-ruthly-cadestin",
+ "label": "Ruthly Cadestin",
+ "source": "https://iasj.org/ruthlycadestin/",
+ "title": "Executive Director",
+ "orgName": "Investor Advocates for Social Justice (IASJ)",
+ "aiFocus": "Leads IASJ, which supported 2026 tech human rights proposals at Palantir, Microsoft and Amazon; no personal AI filing found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/693c91ea-c7b5-4886-ab4c-b15d0a1dac73.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ec089a1-8c9c-43fb-8e0a-16884b6851c5.jsonld",
+   "source": "https://iasj.org/ruthlycadestin/"
+  }
+ ]
+}

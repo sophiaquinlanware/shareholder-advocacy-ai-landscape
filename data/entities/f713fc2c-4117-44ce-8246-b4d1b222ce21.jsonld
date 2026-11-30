@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f713fc2c-4117-44ce-8246-b4d1b222ce21.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "f713fc2c-4117-44ce-8246-b4d1b222ce21",
+ "siteId": "ev-us-eo-14148",
+ "label": "EO 14148 revokes EO 14110",
+ "description": "Initial rescissions order revoked Biden's AI order on the first day of the new administration, ending its reporting directions for frontier developers.",
+ "source": "https://www.whitehouse.gov/presidential-actions/2025/01/initial-rescissions-of-harmful-executive-orders-and-actions/",
+ "date": "2025-01-20",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "President Trump",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f713fc2c-4117-44ce-8246-b4d1b222ce21.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
+   "source": "https://www.whitehouse.gov/presidential-actions/2025/01/initial-rescissions-of-harmful-executive-orders-and-actions/",
+   "explanation": "EO 14148 revoked EO 14110 on January 20, 2025."
+  }
+ ]
+}

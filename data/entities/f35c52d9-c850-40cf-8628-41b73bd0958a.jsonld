@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35c52d9-c850-40cf-8628-41b73bd0958a.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "f35c52d9-c850-40cf-8628-41b73bd0958a",
+ "siteId": "schroders",
+ "label": "Schroders",
+ "description": "UK-based global asset and wealth manager whose active ownership team publishes annual Engagement Blueprints setting its stewardship priorities.",
+ "source": "https://www.schroders.com/nl-nl/nl/professionele/inzichten/launching-our-2026-engagement-blueprints/",
+ "orgType": "investor",
+ "website": "https://www.schroders.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/554412b1-8b79-4f24-b0fe-65d6d1f962b6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35c52d9-c850-40cf-8628-41b73bd0958a.jsonld",
+   "source": "https://www.schroders.com/nl-nl/nl/professionele/inzichten/launching-our-2026-engagement-blueprints/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cfa35b15-2533-4e5a-9afa-736f68b59df2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35c52d9-c850-40cf-8628-41b73bd0958a.jsonld",
+   "source": "https://www.cazenovecapital.com/en-gb/uk/charity/what-we-offer/sustainability/engagement-report/"
+  }
+ ]
+}

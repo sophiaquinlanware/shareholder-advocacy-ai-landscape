@@ -1,0 +1,148 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5",
+ "siteId": "co-005930",
+ "label": "Samsung Electronics",
+ "description": "2024: Samsung Electronics signed the Frontier AI Safety Commitments (gov.uk Frontier AI Safety Commitments page)",
+ "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+ "ticker": "005930",
+ "sectors": [
+  "data centers & compute",
+  "consumer AI",
+  "frontier lab"
+ ],
+ "shareholderRoute": "listed outside the US",
+ "tier": "chips",
+ "tiers": [
+  "chips",
+  "labs",
+  "deployers"
+ ],
+ "basisType": "safety commitment",
+ "exchange": "Korea Exchange",
+ "country": "South Korea",
+ "size": {
+  "measure": "share of DRAM revenue (TrendForce)",
+  "segment": "DRAM memory",
+  "value": 39.4,
+  "unit": "%",
+  "year": "2Q26",
+  "source_url": "https://www.trendforce.com/presscenter/news/20260907-13219.html",
+  "source_kind": "research firm estimate",
+  "quote": "The company ranked first with a market share of 39.4%."
+ },
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/",
+   "date": "2026-09",
+   "description": "Led Mistral's €3B Series D (~€21B valuation)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:chipSupplier",
+   "relationLabel": "chip supplier",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+   "source": "https://openai.com/index/samsung-and-sk-join-stargate/",
+   "date": "2025-10",
+   "description": "Stargate partner; LOI to supply memory (DRAM) for OpenAI data centers."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:revenueShareCommercialAgreement",
+   "relationLabel": "revenue share/commercial agreement",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+   "source": "https://www.anthropic.com/news/series-h",
+   "date": "2026-05",
+   "description": "Named a strategic infrastructure partner in the Series H announcement (terms undisclosed)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:distributionPartner",
+   "relationLabel": "distribution partner",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/696c61e8-7d41-41b6-95ea-a014bcf54b83.jsonld",
+   "source": "https://www.outlookbusiness.com/deeptech/tech/samsung-partners-with-perplexity-to-boost-galaxy-s26-ai-capabilities",
+   "date": "2026-02",
+   "description": "Perplexity integrated into Galaxy S26 AI features (reported)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:engagedDirectly",
+   "relationLabel": "engaged directly",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "source": "https://bostoncommonasset.com/stewardship-engagement/the-ai-buildout/",
+   "steps": [
+    {
+     "title": "Asked Samsung Electronics for division-wide efficiency targets, interim 2030 and 2035 decarbonization targets, site water targets and a PFAS phase-out timeline in an engagement on AI infrastructure (post published 2026-10-02; engagement date not stated)",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/the-ai-buildout/"
+    }
+   ]
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
+   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+   "quote": "The UK and Republic of Korea governments announced that the following organisations have agreed to the Frontier AI Safety Commitments:",
+   "date": "2024-05-21",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "On the UK government's signatory list."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:suppliesChips",
+   "relationLabel": "supplies chips",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+   "date": "2026-01",
+   "description": "Nvidia's 10-K names Samsung as one of its memory suppliers."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:manufacturesFor",
+   "relationLabel": "manufactures for",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+   "date": "2026-01",
+   "description": "Nvidia's 10-K names Samsung, with TSMC, among the foundries producing its wafers."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:manufacturesFor",
+   "relationLabel": "manufactures for",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40953529-5f18-4ee2-802c-d4b8ee344486.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm",
+   "date": "2026-01",
+   "description": "Tesla's 10-K cites a new collaboration with Samsung to make advanced AI inference and training chips in the US."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:suppliesChips",
+   "relationLabel": "supplies chips",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f112255-dffa-429a-872a-3b4505b80168.jsonld",
+   "source": "https://newsroom.amd.com/news/samsung-and-amd-expand-strategic-collaboratio.html",
+   "date": "2026-03",
+   "description": "Samsung is AMD's primary HBM3E supplier for Instinct MI350X and MI355X, and the two plan to align on HBM4 for MI455X."
+  }
+ ]
+}

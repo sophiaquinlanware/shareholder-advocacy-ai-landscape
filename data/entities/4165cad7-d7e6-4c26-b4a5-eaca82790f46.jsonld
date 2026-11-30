@@ -1,0 +1,173 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4165cad7-d7e6-4c26-b4a5-eaca82790f46.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "4165cad7-d7e6-4c26-b4a5-eaca82790f46",
+ "siteId": "dlr-2025-5",
+ "label": "DLR 2025: Stockholder Proposal Regarding Human Right to Water",
+ "source": "https://www.sec.gov/Archives/edgar/data/1297996/000130817925000509/dlr000000-def14a.htm",
+ "company": "DLR",
+ "year": 2025,
+ "topic": "Data centers and the physical footprint",
+ "subtopic": "WATER: human right to water policy and minimizing data center water use in high water stress regions",
+ "status": "voted",
+ "supportPct": 10.37,
+ "proponent": "The NorthStar Asset Management, Inc. Funded Pension Plan",
+ "filingDeadline": "2024-12-27",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1297996/000130817924000607/ldlr2024_def14a.htm",
+ "meetingDate": "2025-06-06",
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1297996/000155837025008511/dlr-20250606x8k.htm",
+ "supportNote": "8-K gives counts only (30,399,496 For, 262,854,063 Against, 2,801,831 abstentions); no company percentage.",
+ "plainSummary": "Asks the board to create a policy committing the company to the human right to water, including strategies to cut water use in high water stress regions.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1297996/000130817925000509/dlr000000-def14a.htm",
+ "askId": "ask-dc-water",
+ "category": "physical-footprint",
+ "fundVotes": [
+  {
+   "family": "BlackRock (iShares)",
+   "vote": "SPLIT",
+   "counts": {
+    "SPLIT_WITHIN_FUND": 1,
+    "AGAINST": 36
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002321/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002322/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002323/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002324/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002325/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002326/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002327/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002328/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002329/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002330/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Calvert",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1105446/000114036125031861/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Domini",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/851680/000102140825002684/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Green Century",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/877232/000143893425000756/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Impax (Pax)",
+   "vote": "ABSTAIN",
+   "counts": {
+    "ABSTAIN": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/76721/000139834425017033/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Praxis",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/912900/000139834425014799/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 5
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041325002829/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 12,
+    "FOR": 1,
+    "SPLIT_WITHIN_FUND": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083451/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083457/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083462/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083464/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083473/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083475/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083616/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083702/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465925083530/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465925083784/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "DLR|ask-dc-water",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4165cad7-d7e6-4c26-b4a5-eaca82790f46.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000130817925000509/dlr000000-def14a.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:filedNamedInProxy",
+   "relationLabel": "filed (named in proxy)",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4165cad7-d7e6-4c26-b4a5-eaca82790f46.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000130817925000509/dlr000000-def14a.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4165cad7-d7e6-4c26-b4a5-eaca82790f46.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000130817925000509/dlr000000-def14a.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4165cad7-d7e6-4c26-b4a5-eaca82790f46.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000121465925008240/z522250px14a6g.htm"
+  }
+ ]
+}

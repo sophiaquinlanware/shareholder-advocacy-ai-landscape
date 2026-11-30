@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8478b482-05aa-4121-8e53-66fd4e9b0dfe.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "8478b482-05aa-4121-8e53-66fd4e9b0dfe",
+ "siteId": "ev-iigcc-ai-data-centres-insight",
+ "label": "IIGCC publishes research on AI data center climate and nature risks",
+ "description": "Insight covering data center emissions, water use for cooling and physical risk; IIGCC said it plans guidance, insights and engagement tools on data center operations, developed with members.",
+ "source": "https://www.iigcc.org/insights/ai-data-centres-climate-and-nature-risks-for-investors",
+ "date": "2026-02-05",
+ "lane": "investors",
+ "kind": "milestone",
+ "actor": "IIGCC",
+ "jurisdiction": "Europe / Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f84f035a-4330-4a2c-9b83-d441dd0a2a92.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8478b482-05aa-4121-8e53-66fd4e9b0dfe.jsonld",
+   "source": "https://www.iigcc.org/insights/ai-data-centres-climate-and-nature-risks-for-investors"
+  }
+ ]
+}

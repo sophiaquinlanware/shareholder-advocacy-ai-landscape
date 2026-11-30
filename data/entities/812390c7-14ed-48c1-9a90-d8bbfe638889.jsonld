@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/812390c7-14ed-48c1-9a90-d8bbfe638889.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "812390c7-14ed-48c1-9a90-d8bbfe638889",
+ "siteId": "ev-g7-hiroshima-ai-process-launch",
+ "label": "G7 leaders launch the Hiroshima AI Process",
+ "description": "In the Hiroshima Leaders' Communique, G7 leaders tasked ministers to establish the Hiroshima AI process through a G7 working group, with the OECD and GPAI, for discussions on generative AI by the end of 2023.",
+ "source": "https://web.archive.org/web/2023/https://www.whitehouse.gov/briefing-room/statements-releases/2023/05/20/g7-hiroshima-leaders-communique/",
+ "date": "2023-05-20",
+ "lane": "government",
+ "kind": "milestone",
+ "actor": "G7 leaders",
+ "jurisdiction": "G7",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/812390c7-14ed-48c1-9a90-d8bbfe638889.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems",
+   "explanation": "The Hiroshima AI Process launched in May 2023 produced the October 2023 Code of Conduct."
+  }
+ ]
+}

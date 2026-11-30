@@ -1,0 +1,97 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "aa3262b4-6978-47f9-9231-8ac7648aaea9",
+ "siteId": "adl",
+ "label": "Anti-Defamation League",
+ "description": "Civil rights group; co-files exempt solicitations with JLens opposing proposals.",
+ "source": "https://www.adl.org",
+ "orgType": "advocacy nonprofit",
+ "website": "https://www.adl.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0229ca9-2386-49e0-b7e8-82352b6c29bb.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000092189525002903/px14a6g14098msft_11062025.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a904ef77-ae92-4cc6-a041-ac05fd51053c.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000092189526001098/px14a6g14098010_04282026.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c23270cf-9381-4a09-8b92-125b687cb7d6.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000092189524000827/px14a6g14098002_04112024.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000092189525002903/px14a6g14098msft_11062025.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000092189526002869/px14a6g14098012_10282026.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000092189525001315/px14a6g14098010_05072025.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000092189526001098/px14a6g14098010_04282026.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ceac6bd-8764-4fb9-bf28-15fe2d43d6bd.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000092189525001315/px14a6g14098010_05072025.htm",
+   "note": "Opposing: urged shareholders to vote AGAINST Proposal 9"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be875306-68b5-4963-9e05-524e7bdad0b1.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000092189526002869/px14a6g14098012_10282026.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/14dcc4a1-331c-4f44-af71-cfc2a753a4a3.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000092189526002869/px14a6g14098012_10282026.htm"
+  }
+ ]
+}

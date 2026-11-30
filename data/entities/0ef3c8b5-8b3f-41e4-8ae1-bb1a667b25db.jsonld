@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ef3c8b5-8b3f-41e4-8ae1-bb1a667b25db.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "0ef3c8b5-8b3f-41e4-8ae1-bb1a667b25db",
+ "siteId": "co-beijing-baidu-network-technology",
+ "label": "Beijing Baidu Network Technology Co., Ltd.",
+ "description": "2024: Beijing Baidu Network Technology signed China's AI Safety Commitments as a first signatory (China AI Industry Alliance; ETO AGORA)",
+ "source": "https://agora.eto.tech/instrument/1831",
+ "sectors": [
+  "consumer AI",
+  "enterprise AI"
+ ],
+ "tier": "deployers",
+ "tiers": [
+  "deployers"
+ ],
+ "basisType": "safety commitment",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:focusCompanyOf",
+   "relationLabel": "focus company of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ef3c8b5-8b3f-41e4-8ae1-bb1a667b25db.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
+   "source": "https://investorsforhumanrights.org/sites/default/files/attachments/2025-12/List%20of%20RDR%20engagement%20companies%20Dec%202025.pdf",
+   "date": "2025-12",
+   "context": "Baidu is on the Investor Alliance for Human Rights' list of technology companies it engages, based on the 2025 Ranking Digital Rights Big Tech Score Card."
+  }
+ ]
+}

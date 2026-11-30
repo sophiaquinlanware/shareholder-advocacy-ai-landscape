@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9f144c11-97e6-4dd7-9409-065434e74c67.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "9f144c11-97e6-4dd7-9409-065434e74c67",
+ "siteId": "person-louise-schreiber",
+ "label": "Louise Schreiber",
+ "source": "https://www.mirova.com/sites/default/files/2026-06/mirova-RAPPORT-ENGAGEMENT-2026-EN_FINAL.pdf",
+ "title": "Co-Head of Sustainability Research, Listed Assets",
+ "orgName": "Mirova",
+ "aiFocus": "Co-leads the listed-assets sustainability research team behind Mirova's engagements, where digital transformation and responsible AI is a core theme (16 engagements with 9 companies in 2025)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9f144c11-97e6-4dd7-9409-065434e74c67.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/034736f4-f4dd-489a-96c7-5f0270514d88.jsonld",
+   "source": "https://www.mirova.com/sites/default/files/2026-06/mirova-RAPPORT-ENGAGEMENT-2026-EN_FINAL.pdf"
+  }
+ ]
+}

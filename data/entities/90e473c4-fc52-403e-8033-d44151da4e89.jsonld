@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90e473c4-fc52-403e-8033-d44151da4e89.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "90e473c4-fc52-403e-8033-d44151da4e89",
+ "siteId": "person-arnav-prasad",
+ "label": "Arnav Prasad",
+ "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/",
+ "title": "Senior Investment Analyst, ESG & Stewardship",
+ "orgName": "AustralianSuper",
+ "aiFocus": "Speaker at the ICGN Summer Conference 2026 Future Leaders session, where AI was one of three core themes",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90e473c4-fc52-403e-8033-d44151da4e89.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4b4e93-178c-4264-bb8f-b59bbd01422f.jsonld",
+   "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8cf755f9-b981-4fe9-be25-d3d097b9ceb3.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "8cf755f9-b981-4fe9-be25-d3d097b9ceb3",
+ "siteId": "person-alison-ewings",
+ "label": "Alison Ewings",
+ "source": "https://www.climateaction100.org/about/",
+ "title": "General Manager ESG; member, Climate Action 100+ Steering Committee",
+ "orgName": "QIC",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8cf755f9-b981-4fe9-be25-d3d097b9ceb3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2b603b19-12d8-4b5c-a28c-8c124f29275f.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3fd3cccb-8334-4404-8496-5b956f1c8530.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "3fd3cccb-8334-4404-8496-5b956f1c8530",
+ "siteId": "co-scale-ai",
+ "label": "Scale AI",
+ "description": "2023: Scale AI signed the US voluntary AI commitments in the second round of eight companies (White House fact sheet, September 2023)",
+ "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+ "sectors": [
+  "enterprise AI"
+ ],
+ "tier": "deployers",
+ "tiers": [
+  "deployers"
+ ],
+ "basisType": "safety commitment",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3fd3cccb-8334-4404-8496-5b956f1c8530.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/98ee83c7-b197-4c91-8455-353e734f308f.jsonld",
+   "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+   "quote": "Today, these eight leading AI companies commit to:",
+   "date": "2023-09-12",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Named among the eight companies in the White House fact sheet."
+  }
+ ]
+}

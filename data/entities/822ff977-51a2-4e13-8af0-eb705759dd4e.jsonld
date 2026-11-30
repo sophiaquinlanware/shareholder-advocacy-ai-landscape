@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/822ff977-51a2-4e13-8af0-eb705759dd4e.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "822ff977-51a2-4e13-8af0-eb705759dd4e",
+ "siteId": "durocher-fund",
+ "label": "Fonds Durocher / Durocher Fund",
+ "description": "Faith-based fund that co-filed the 2025 Meta child safety proposal and was lead filer of a 2026 UnitedHealth proposal on healthcare consequences of acquisitions.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm",
+ "orgType": "faith-based investor",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/822ff977-51a2-4e13-8af0-eb705759dd4e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d1cc935-c69a-496b-8efa-f15c04f8ccbc.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/822ff977-51a2-4e13-8af0-eb705759dd4e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e0790d-6476-40fb-adb2-5944ed949768.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm"
+  }
+ ]
+}

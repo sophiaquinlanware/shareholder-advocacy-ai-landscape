@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3f3746b3-60e6-4c11-923c-a0801f910a78.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "3f3746b3-60e6-4c11-923c-a0801f910a78",
+ "siteId": "person-seamus-finn",
+ "label": "Rev. Seamus Finn, OMI",
+ "source": "https://omiusajpic.org/about/our-staff/",
+ "title": "Director, JPIC Office; Chief of Faith Consistent Investing, OIP Investment Trust",
+ "orgName": "Missionary Oblates of Mary Immaculate, U.S. Province",
+ "aiFocus": "Leads Oblate shareholder engagement; the Oblates co-filed the 2026 Palantir human rights harms proposal and the 2026 Amazon responsible AI proposal",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3f3746b3-60e6-4c11-923c-a0801f910a78.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
+   "source": "https://omiusajpic.org/about/our-staff/"
+  }
+ ]
+}

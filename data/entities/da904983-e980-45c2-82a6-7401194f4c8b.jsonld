@@ -1,0 +1,47 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da904983-e980-45c2-82a6-7401194f4c8b.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "da904983-e980-45c2-82a6-7401194f4c8b",
+ "siteId": "org-secure-ai-project",
+ "label": "Secure AI Project",
+ "description": "We develop and advocate for pragmatic policies to reduce risks of severe harm from advanced AI.",
+ "source": "https://secureaiproject.org/",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "governance",
+  "safety and alignment"
+ ],
+ "website": "https://secureaiproject.org/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publiclySupported",
+   "relationLabel": "publicly supported",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da904983-e980-45c2-82a6-7401194f4c8b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
+   "source": "https://encodeai.org/wp-content/uploads/2025/08/SB-53_Support_AFC_8.7.pdf",
+   "quote": "On behalf of the organizations signed below, we write to you today in support of SB 53 (Wiener), as amended on July 17th, 2025.",
+   "date": "2025-08-07",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Supported SB 53 as amended on July 17, 2025, in a coalition letter of 2025-08-07, before later amendments; the letter is signed by named individuals \"on behalf of the organizations signed below\"."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publiclySupported",
+   "relationLabel": "publicly supported",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da904983-e980-45c2-82a6-7401194f4c8b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fee5a725-68f2-448a-bffc-f1206440999c.jsonld",
+   "source": "https://secureaiproject.org/bills-we-support/",
+   "quote": "We’ve supported prescient lawmakers in their efforts to develop, explain, negotiate, and advance such bills in nine states so far: Utah, Nebraska, Tennessee, Michigan, Colorado, New York, Massachusetts, Illinois, and California.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "The page's 'Bills We Support' table lists the New York RAISE Act as signed into law (2025)."
+  }
+ ]
+}

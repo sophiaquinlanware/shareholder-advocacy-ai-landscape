@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/caa6c1b1-59d4-4416-bf25-a9d2d3dbd171.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "caa6c1b1-59d4-4416-bf25-a9d2d3dbd171",
+ "siteId": "person-angele-nsenga",
+ "label": "Angèle Nsenga",
+ "source": "https://share.ca/about/team/",
+ "title": "Manager, Shareholder Advocacy",
+ "orgName": "SHARE (Shareholder Association for Research and Education)",
+ "aiFocus": "Shareholder advocacy manager and certified civil rights auditor; no AI-specific engagement found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/caa6c1b1-59d4-4416-bf25-a9d2d3dbd171.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
+   "source": "https://share.ca/about/team/"
+  }
+ ]
+}

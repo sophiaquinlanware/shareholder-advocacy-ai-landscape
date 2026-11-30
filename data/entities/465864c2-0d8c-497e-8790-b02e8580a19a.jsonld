@@ -1,0 +1,55 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "465864c2-0d8c-497e-8790-b02e8580a19a",
+ "siteId": "ev-us-eo-14110",
+ "label": "Biden signs EO 14110 on safe, secure and trustworthy AI",
+ "description": "Used the Defense Production Act to make developers of large dual-use foundation models report training plans and red-team results to Commerce, and directed agency guidance on bias, privacy and watermarking.",
+ "source": "https://www.federalregister.gov/documents/2023/11/01/2023-24283/safe-secure-and-trustworthy-development-and-use-of-artificial-intelligence",
+ "date": "2023-10-30",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "President Biden",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f713fc2c-4117-44ce-8246-b4d1b222ce21.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
+   "source": "https://www.whitehouse.gov/presidential-actions/2025/01/initial-rescissions-of-harmful-executive-orders-and-actions/",
+   "explanation": "EO 14148 revoked EO 14110 on January 20, 2025."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e3da85b-665c-452e-81d8-8c6a71dba493.jsonld",
+   "source": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence",
+   "explanation": "EO 14179 ordered a review of actions taken under the revoked EO 14110."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be3a28ac-43e3-48b5-b152-a32012a7e5c0.jsonld",
+   "source": "https://www.whitehouse.gov/wp-content/uploads/2024/03/M-24-10-Advancing-Governance-Innovation-and-Risk-Management-for-Agency-Use-of-Artificial-Intelligence.pdf",
+   "explanation": "OMB issued M-24-10 as directed by EO 14110."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c94fc0b8-6c8c-4f6a-bfa2-d89aec1922fa.jsonld",
+   "source": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2024/10/24/memorandum-on-advancing-the-united-states-leadership-in-artificial-intelligence-harnessing-artificial-intelligence-to-fulfill-national-security-objectives-and-fostering-the-safety-security/",
+   "explanation": "The National Security Memorandum was issued under EO 14110."
+  }
+ ]
+}

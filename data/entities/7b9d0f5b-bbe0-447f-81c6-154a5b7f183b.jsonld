@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7b9d0f5b-bbe0-447f-81c6-154a5b7f183b.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "7b9d0f5b-bbe0-447f-81c6-154a5b7f183b",
+ "siteId": "ev-uk-crime-policing-act-ai",
+ "label": "UK Crime and Policing Act 2026 adds AI child abuse and chatbot powers",
+ "description": "Section 72 will make it an offence, once commenced, to make, possess or supply tools designed to create child sexual abuse images (England and Wales). Section 248, in force, lets the Secretary of State extend Online Safety Act illegal content duties to any AI service by regulations; none have been made yet.",
+ "source": "https://www.legislation.gov.uk/ukpga/2026/20/section/248",
+ "date": "2026-04-29",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "UK Parliament",
+ "jurisdiction": "UK",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4bbf86c-5f17-4d91-ab49-5231e69a1c93.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7b9d0f5b-bbe0-447f-81c6-154a5b7f183b.jsonld",
+   "source": "https://www.gov.uk/government/news/pm-no-platform-gets-a-free-pass-government-takes-action-to-keep-children-safe-online",
+   "explanation": "After the Grok images, the government said it would close the legal gap for chatbots through an amendment to the Crime and Policing Bill."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/07570e86-4820-4517-b902-f53540bae069.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "07570e86-4820-4517-b902-f53540bae069",
+ "siteId": "person-dan-carroll",
+ "label": "Dan Carroll",
+ "source": "https://www.politicalaccountability.net/about-us/staff/",
+ "title": "Vice President for Programs and Counsel",
+ "orgName": "Center for Political Accountability",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/07570e86-4820-4517-b902-f53540bae069.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0ff9b8f-be7b-4f75-9243-ddf67a4252ce.jsonld",
+   "source": "https://www.politicalaccountability.net/about-us/staff/"
+  }
+ ]
+}

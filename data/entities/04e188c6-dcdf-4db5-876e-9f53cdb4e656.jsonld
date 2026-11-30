@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/04e188c6-dcdf-4db5-876e-9f53cdb4e656.jsonld",
+ "@type": [
+  "vocab:PublicEvent"
+ ],
+ "uuid": "04e188c6-dcdf-4db5-876e-9f53cdb4e656",
+ "siteId": "ev-s7-2026-32-comment-count",
+ "label": "Rescission docket reaches 394 public comments",
+ "description": "The docket for the proposal to rescind Rule 14a-8 showed 394 entries on November 25, 2026, the newest dated November 24; comments closed November 20. Letters on file include TIAA and Nuveen, L&G Asset Management, Wespath, the Washington State Investment Board, the Investment Adviser Association, the AJL Foundation with Oxfam America, the State Financial Officers Foundation and a staff memo of a meeting with CII. This site has not reviewed each letter's position.",
+ "source": "https://www.sec.gov/rules-regulations/public-comments/s7-2026-32",
+ "date": "2026-11-25",
+ "lane": "public",
+ "kind": "milestone",
+ "actor": "Public commenters",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/04e188c6-dcdf-4db5-876e-9f53cdb4e656.jsonld",
+   "source": "https://www.sec.gov/rules-regulations/public-comments/s7-2026-32",
+   "explanation": "Proposal opened File S7-2026-32 for public comment."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0938ab35-7166-4a2e-afa1-d4785f39af07.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "0938ab35-7166-4a2e-afa1-d4785f39af07",
+ "siteId": "person-francois-humbert",
+ "label": "Francois Humbert",
+ "source": "https://www.climateaction100.org/about/",
+ "title": "Engagement Lead Manager; member, Climate Action 100+ Steering Committee",
+ "orgName": "Generali Investments",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0938ab35-7166-4a2e-afa1-d4785f39af07.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3020bc1-9830-4ef9-87de-a8deb7223fcf.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  }
+ ]
+}

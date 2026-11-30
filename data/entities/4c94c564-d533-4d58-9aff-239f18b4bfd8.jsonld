@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c94c564-d533-4d58-9aff-239f18b4bfd8.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "4c94c564-d533-4d58-9aff-239f18b4bfd8",
+ "siteId": "ev-proponent-lawsuits-2026",
+ "label": "Proponents sue companies that excluded proposals without SEC review",
+ "description": "Law firm reports litigation against companies rose after the revised 14a-8 process; Skadden later counted six proponents suing six companies. Date is month of memo.",
+ "source": "https://www.jonesday.com/es/insights/2026/03/shareholder-proposal-litigation-increases-following-the-secs-revised-rule-14a8-process",
+ "date": "2026-03-01",
+ "lane": "investors",
+ "kind": "response",
+ "actor": "Shareholder proponents",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c94c564-d533-4d58-9aff-239f18b4bfd8.jsonld",
+   "source": "https://www.jonesday.com/es/insights/2026/03/shareholder-proposal-litigation-increases-following-the-secs-revised-rule-14a8-process",
+   "explanation": "Law firm ties rising proposal litigation against companies to the revised 14a-8 process."
+  }
+ ]
+}

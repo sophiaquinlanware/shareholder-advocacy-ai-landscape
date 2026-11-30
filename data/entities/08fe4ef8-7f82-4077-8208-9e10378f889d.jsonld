@@ -1,0 +1,136 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "08fe4ef8-7f82-4077-8208-9e10378f889d",
+ "siteId": "green-century",
+ "label": "Green Century Capital Management",
+ "description": "Environmental fund manager; lead filer on Nvidia AI emissions.",
+ "source": "https://www.greencentury.com",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.greencentury.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ae2410a-cab3-42e5-9d45-1a5e87afdd9d.jsonld",
+   "source": "https://www.greencentury.com/shareholders-call-for-nvidia-to-report-carbon-costs-of-ai/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ae2410a-cab3-42e5-9d45-1a5e87afdd9d.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1045810/000121465926006075/b513262px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+   "source": "https://www.iccr.org/member-directory/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
+   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
+   "date": "2024-04"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:engagedDirectly",
+   "relationLabel": "engaged directly",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "source": "https://www.greencentury.com/green-centurys-advocates-hold-big-tech-accountable/",
+   "steps": [
+    {
+     "title": "Reports its shareholder advocacy team has regularly met with NVIDIA, Microsoft and Intel on the environmental consequences of data centers and AI (no dates given)",
+     "source_url": "https://www.greencentury.com/green-centurys-advocates-hold-big-tech-accountable/"
+    }
+   ]
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:engagedDirectly",
+   "relationLabel": "engaged directly",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "source": "https://www.greencentury.com/green-centurys-advocates-hold-big-tech-accountable/",
+   "steps": [
+    {
+     "title": "Reports its shareholder advocacy team has regularly met with NVIDIA, Microsoft and Intel on the environmental consequences of data centers and AI (no dates given)",
+     "source_url": "https://www.greencentury.com/green-centurys-advocates-hold-big-tech-accountable/"
+    }
+   ]
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
+   "proposals": [
+    "nvda-2026-product-ghg"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7b81da9f-aebb-4aab-961b-b1b47f4f5fda.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "source": "https://www.greencentury.com/team/annie-sanders/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6702fbb-8338-443e-831b-a0b6b9bf7703.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "source": "https://www.greencentury.com/team/giovanna-eichner-shareholder-advocate/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a7ec2341-cb93-46b6-ae14-e94523570540.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "source": "https://www.greencentury.com/team/andrew-shalit/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74ec8b69-2d13-4891-995e-35e9294e5300.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "source": "https://www.greencentury.com/team/frances-fairhead-stanova/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4ab9842-2306-4da1-8e5c-0d4524dd76fa.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "source": "https://www.greencentury.com/meet-our-team/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ae2410a-cab3-42e5-9d45-1a5e87afdd9d.jsonld",
+   "source": "https://www.greencentury.com/shareholders-call-for-nvidia-to-report-carbon-costs-of-ai/"
+  }
+ ]
+}

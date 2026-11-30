@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae07d5eb-2554-45f8-99d9-e4817103a8f7.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "ae07d5eb-2554-45f8-99d9-e4817103a8f7",
+ "siteId": "ev-eu-ai-act-proposal",
+ "label": "Commission proposes the AI Act",
+ "description": "The Commission proposed the first EU legal framework on AI, COM(2021) 206, together with a new Coordinated Plan with member states. The proposal was later adopted as Regulation (EU) 2024/1689.",
+ "source": "https://ec.europa.eu/commission/presscorner/detail/en/IP_21_1682",
+ "date": "2021-04-21",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Commission",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae07d5eb-2554-45f8-99d9-e4817103a8f7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474f6540-f1e1-4072-9d6f-bf704d8d4d23.jsonld",
+   "source": "https://ec.europa.eu/commission/presscorner/detail/en/IP_23_6473",
+   "explanation": "Council and Parliament negotiators agreed a text based on the Commission proposal."
+  }
+ ]
+}

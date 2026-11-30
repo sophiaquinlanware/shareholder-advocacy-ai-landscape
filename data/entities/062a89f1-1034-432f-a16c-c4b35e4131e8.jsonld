@@ -1,0 +1,45 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/062a89f1-1034-432f-a16c-c4b35e4131e8.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "062a89f1-1034-432f-a16c-c4b35e4131e8",
+ "siteId": "ev-ny-raise-amended",
+ "label": "New York amends RAISE Act to mirror California SB 53",
+ "description": "Chapter amendment adopts SB 53's $500 million revenue threshold and cuts penalties to $1 million and $3 million. Effective January 1, 2027 (per law firm).",
+ "source": "https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely",
+ "date": "2026-03-27",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "New York Legislature; Governor Hochul",
+ "jurisdiction": "New York",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d873cf9-0e89-4154-b19a-1a55e948626a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/062a89f1-1034-432f-a16c-c4b35e4131e8.jsonld",
+   "source": "https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fee5a725-68f2-448a-bffc-f1206440999c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/062a89f1-1034-432f-a16c-c4b35e4131e8.jsonld",
+   "source": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027",
+   "explanation": "Governor signed on condition of 2026 chapter amendments, enacted in March 2026."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/062a89f1-1034-432f-a16c-c4b35e4131e8.jsonld",
+   "source": "https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely",
+   "explanation": "Amendments adopted SB 53's revenue threshold to align New York with California."
+  }
+ ]
+}

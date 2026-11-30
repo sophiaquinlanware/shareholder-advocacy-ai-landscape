@@ -1,0 +1,175 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "de0aca15-5010-4f8e-80ee-3177f4561e39",
+ "siteId": "harrington",
+ "label": "Harrington Investments",
+ "description": "California socially responsible manager and frequent shareholder activist.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923005962/b425233px14a6g.htm",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.harringtoninvestments.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/94d7a945-6301-4508-bbd8-1e0cc00c148e.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923005962/b425233px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/94d7a945-6301-4508-bbd8-1e0cc00c148e.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923005962/b425233px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b3572c0-f08c-46e3-869a-75820c5ad32e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "proposals": [
+    "googl-2023-audit-committee-review"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a86555d8-25ef-42a6-8520-4172474d9abe.jsonld",
+   "proposals": [
+    "googl-2023-audit-committee-review"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e09461-0fac-47e5-804f-915bcc8c1b03.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "source": "https://www.harringtoninvestments.com/about-us/our-staff/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/46075e38-52ca-42e7-b499-5f669aa1dd9f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "source": "https://www.harringtoninvestments.com/about-us/our-staff/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/973c49db-0997-471d-b097-012f687f3e45.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f112255-dffa-429a-872a-3b4505b80168.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10260cc3-7102-4e80-a469-7a8f931ee810.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca9b964-77bb-4c12-bcb2-e4a4da933769.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3f1b292d-eb1e-4833-92b1-588dec3ef0f4.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7db4f330-c742-40f9-9679-9fb0a1950710.jsonld",
+   "source": "https://collaborate.unpri.org/group/15921/home"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a54c743-c618-4266-9bff-555b9f70fa5c.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924045910/tm2329302d4_def14a.htm",
+   "note": "Proxy (Item 14, Report on Customer Use of Certain Technologies) names the shareholder as John Harrington; the firm name Harrington Investments does not appear in the proxy"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/94d7a945-6301-4508-bbd8-1e0cc00c148e.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817923000736/lgoog2023_def14a.htm"
+  }
+ ]
+}

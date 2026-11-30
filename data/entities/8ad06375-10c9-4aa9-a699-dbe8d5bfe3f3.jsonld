@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8ad06375-10c9-4aa9-a699-dbe8d5bfe3f3.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "8ad06375-10c9-4aa9-a699-dbe8d5bfe3f3",
+ "siteId": "omidyar-network",
+ "label": "Omidyar Network",
+ "description": "Philanthropic investment firm that funds and convenes work on technology and society, including investor engagement on responsible AI.",
+ "source": "https://peievents.com/en/event/ri-europe/agenda",
+ "orgType": "foundation/endowment",
+ "website": "https://omidyar.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/35aefd63-8cd3-48b2-a888-2b9a0cf10324.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8ad06375-10c9-4aa9-a699-dbe8d5bfe3f3.jsonld",
+   "source": "https://peievents.com/en/event/ri-europe/agenda"
+  }
+ ]
+}

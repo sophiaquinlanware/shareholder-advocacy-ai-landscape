@@ -1,0 +1,55 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60c947e8-3cd8-4be4-9fdf-8600db5a25dd.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "60c947e8-3cd8-4be4-9fdf-8600db5a25dd",
+ "siteId": "state-street",
+ "label": "State Street Investment Management",
+ "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
+ "orgType": "investor",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60c947e8-3cd8-4be4-9fdf-8600db5a25dd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
+   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
+   "date": "2024-04"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80ca3c2d-4d33-4285-86e2-ae1a215c4d3e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60c947e8-3cd8-4be4-9fdf-8600db5a25dd.jsonld",
+   "source": "https://www.ssga.com/library-content/assets/pdf/global/asset-stewardship/stewardship-report-2025.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0379628-93bb-4c54-adb9-a8e8a659e4d1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60c947e8-3cd8-4be4-9fdf-8600db5a25dd.jsonld",
+   "source": "https://www.ssga.com/library-content/assets/pdf/global/asset-stewardship/stewardship-report-2025.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ddf48920-2ded-44e6-8236-cf1f8475d857.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60c947e8-3cd8-4be4-9fdf-8600db5a25dd.jsonld",
+   "source": "https://www.ssga.com/library-content/assets/pdf/global/asset-stewardship/stewardship-report-2025.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a17c2126-0213-4143-b239-8856b8d8ac9f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60c947e8-3cd8-4be4-9fdf-8600db5a25dd.jsonld",
+   "source": "https://www.ssga.com/library-content/assets/pdf/global/asset-stewardship/stewardship-report-2025.pdf"
+  }
+ ]
+}

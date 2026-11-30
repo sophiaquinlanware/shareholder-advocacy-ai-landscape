@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c790f968-630a-47f7-bc0c-8ea1ead835c8.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "c790f968-630a-47f7-bc0c-8ea1ead835c8",
+ "siteId": "person-doug-mcmurdo",
+ "label": "Cllr Doug McMurdo",
+ "source": "https://www.lapfforum.org/about/",
+ "title": "Chairman",
+ "orgName": "Local Authority Pension Fund Forum (LAPFF)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c790f968-630a-47f7-bc0c-8ea1ead835c8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e2421-bde6-44c5-9358-8ce54f596468.jsonld",
+   "source": "https://www.lapfforum.org/about/"
+  }
+ ]
+}

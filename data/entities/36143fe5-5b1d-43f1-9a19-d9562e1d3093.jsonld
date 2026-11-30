@@ -1,0 +1,151 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36143fe5-5b1d-43f1-9a19-d9562e1d3093.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "36143fe5-5b1d-43f1-9a19-d9562e1d3093",
+ "siteId": "msft-2023-hr-hotspots",
+ "label": "Microsoft 2023: Report on Data Operations in Human Rights Hotspots",
+ "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312523259247/d356108ddef14a1.pdf",
+ "company": "MSFT",
+ "year": 2023,
+ "topic": "Data centers and the physical footprint",
+ "subtopic": "Human rights risks of siting cloud data centers in countries of human rights concern",
+ "status": "voted",
+ "supportPct": 33.58,
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312523291720/d636199d8k.htm",
+ "secId": "msft-2023-11",
+ "filingDeadline": "2023-06-29",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/789019/000119312522270484/d318171ddef14a.htm",
+ "meetingDate": "2023-12-07",
+ "supportNote": "Microsoft reports 33.57% \"Votes For\", which matches For/(For+Against) to within 0.01 (Microsoft appears to truncate rather than round).",
+ "plainSummary": "Asks the board to commission a report on the implications of siting Microsoft cloud datacenters in countries of \"significant human rights concern\" and how it mitigates those impacts.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/789019/000119312523259247/d356108ddef14a.htm",
+ "askId": "ask-dc-siting-rights",
+ "category": "physical-footprint",
+ "fundVotes": [
+  {
+   "family": "Calvert",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 4
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1105446/000114036124039144/",
+    "https://www.sec.gov/Archives/edgar/data/356682/000114036124038969/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Domini",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/851680/000102140824007381/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Green Century",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/877232/000143893424000980/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Impax (Pax)",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 5
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/76721/000139834424017055/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Parnassus",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 3
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/747546/000102140824002675/",
+    "https://www.sec.gov/Archives/edgar/data/866256/000102140824002683/"
+   ],
+   "reviewed": true
+  },
+  {
+   "family": "Praxis",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/912900/000139834424015297/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 8
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041324002594/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 15
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094482/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094497/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094502/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094540/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094273/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094300/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094302/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094321/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094331/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094332/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094336/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094346/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465924094269/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465924094274/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "MSFT|ask-dc-siting-rights",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36143fe5-5b1d-43f1-9a19-d9562e1d3093.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312523259247/d356108ddef14a1.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36143fe5-5b1d-43f1-9a19-d9562e1d3093.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312523259247/d356108ddef14a1.pdf"
+  }
+ ]
+}

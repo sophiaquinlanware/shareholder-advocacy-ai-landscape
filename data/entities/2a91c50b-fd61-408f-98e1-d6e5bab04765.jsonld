@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2a91c50b-fd61-408f-98e1-d6e5bab04765.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "2a91c50b-fd61-408f-98e1-d6e5bab04765",
+ "siteId": "amazon-employees-for-climate-justice",
+ "label": "Amazon Employees for Climate Justice",
+ "description": "Group of Amazon employees, independent from the company, campaigning on Amazon's climate impact, including data center energy demand from AI.",
+ "source": "https://www.iccr.org/?p=50803",
+ "orgType": "advocacy nonprofit",
+ "website": "https://www.amazonclimatejustice.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2a91c50b-fd61-408f-98e1-d6e5bab04765.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1996c9db-09f2-4e5b-851a-045c1c7f44f1.jsonld",
+   "source": "https://www.iccr.org/?p=50803"
+  }
+ ]
+}

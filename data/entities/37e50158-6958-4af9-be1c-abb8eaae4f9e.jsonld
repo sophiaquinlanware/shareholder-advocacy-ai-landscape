@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/37e50158-6958-4af9-be1c-abb8eaae4f9e.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "37e50158-6958-4af9-be1c-abb8eaae4f9e",
+ "siteId": "person-duane-roberts",
+ "label": "Duane Roberts, CFA",
+ "source": "https://www.danainvestment.com/meet-the-team/",
+ "title": "Director of Faith and Values-based Strategies",
+ "orgName": "Dana Investment Advisors",
+ "aiFocus": "Leads Dana's faith and values-based strategies; no AI-specific engagement found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/37e50158-6958-4af9-be1c-abb8eaae4f9e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d145e32e-2403-4187-aa33-7060f8503d7a.jsonld",
+   "source": "https://www.danainvestment.com/meet-the-team/"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/43536d4f-f949-461b-9557-031021518ae8.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "43536d4f-f949-461b-9557-031021518ae8",
+ "siteId": "org-cset",
+ "label": "Center for Security and Emerging Technology (CSET)",
+ "description": "A policy research organization within Georgetown University's Walsh School of Foreign Service.",
+ "source": "https://cset.georgetown.edu/about-us/",
+ "orgType": "research or advocacy organization",
+ "kind": "university centre",
+ "focus": [
+  "governance",
+  "safety and alignment"
+ ],
+ "website": "https://cset.georgetown.edu",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:submittedCommentsOn",
+   "relationLabel": "submitted comments on",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/43536d4f-f949-461b-9557-031021518ae8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld",
+   "source": "https://cset.georgetown.edu/publication/csets-recommendations-for-an-ai-action-plan/",
+   "quote": "has submitted a set of strategic recommendations to guide the United States",
+   "date": "2025-03-14",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Submitted to the request for information for developing the AI Action Plan, before the plan was released."
+  }
+ ]
+}

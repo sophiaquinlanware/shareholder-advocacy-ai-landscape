@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a7ec2341-cb93-46b6-ae14-e94523570540.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "a7ec2341-cb93-46b6-ae14-e94523570540",
+ "siteId": "person-andrew-shalit",
+ "label": "Andrew Shalit",
+ "source": "https://www.greencentury.com/team/andrew-shalit/",
+ "title": "Shareholder Advocate",
+ "orgName": "Green Century Capital Management",
+ "aiFocus": "Shareholder Advocate at Green Century, whose engagement program covers data center and AI companies on clean energy and emissions",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a7ec2341-cb93-46b6-ae14-e94523570540.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "source": "https://www.greencentury.com/team/andrew-shalit/"
+  }
+ ]
+}

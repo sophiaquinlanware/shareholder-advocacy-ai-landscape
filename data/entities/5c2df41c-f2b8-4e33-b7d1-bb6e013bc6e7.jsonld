@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5c2df41c-f2b8-4e33-b7d1-bb6e013bc6e7.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "5c2df41c-f2b8-4e33-b7d1-bb6e013bc6e7",
+ "siteId": "person-ellie-higgins",
+ "label": "Ellie Higgins",
+ "source": "https://www.federatedhermes.com/en-gb/people/ellie-higgins",
+ "title": "Assistant Manager - Engagement, North America",
+ "orgName": "Federated Hermes EOS",
+ "aiFocus": "general shareholder advocacy (sector coverage includes software and communications; thematic work on human rights and natural resources; no AI engagement named)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5c2df41c-f2b8-4e33-b7d1-bb6e013bc6e7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a0e70a77-5637-4e5f-87e7-a011148eceae.jsonld",
+   "source": "https://www.federatedhermes.com/en-gb/people/ellie-higgins"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "d08de504-b749-482f-9cd1-0e21b9e7f5b0",
+ "siteId": "co-ANT",
+ "label": "Anthropic",
+ "description": "2024: Anthropic signed the Frontier AI Safety Commitments (gov.uk Frontier AI Safety Commitments page)",
+ "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+ "ticker": "ANT",
+ "sectors": [
+  "frontier lab",
+  "enterprise AI",
+  "consumer AI"
+ ],
+ "shareholderRoute": "US proxy rules apply",
+ "tier": "labs",
+ "tiers": [
+  "labs"
+ ],
+ "basisType": "safety commitment",
+ "nextProposalDeadlineSource": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+ "nextProposalDeadlineNote": "No annual meeting held yet as a public company, so no Rule 14a-8 date is set; the deadline is a reasonable time before the first proxy is sent.",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e3d2e4c-84ff-41a9-a714-8811214b80d8.jsonld",
+   "source": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36a608be-c78d-427d-b9e7-862cddf76859.jsonld",
+   "source": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6cb3ae61-8b1d-4a3a-9294-d2237c1740cb.jsonld",
+   "source": "https://www.anthropic.com/news/eu-code-practice"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/67288ee3-9e38-4dac-adba-55c8de5e8643.jsonld",
+   "source": "https://anthropic.com/news/anthropic-is-endorsing-sb-53"
+  }
+ ]
+}

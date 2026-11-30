@@ -1,0 +1,57 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03d59caa-7a7a-4492-974c-0a296dd96956.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "03d59caa-7a7a-4492-974c-0a296dd96956",
+ "siteId": "ev-msft-rai-report-2024",
+ "label": "Microsoft publishes first Responsible AI Transparency Report",
+ "description": "Inaugural annual report on how Microsoft builds, deploys and oversees generative AI, fulfilling a July 2023 White House commitment.",
+ "source": "https://blogs.microsoft.com/on-the-issues/2024/05/01/responsible-ai-transparency-report-2024/",
+ "date": "2024-05-01",
+ "lane": "companies",
+ "kind": "disclosure",
+ "actor": "Microsoft",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03d59caa-7a7a-4492-974c-0a296dd96956.jsonld",
+   "source": "https://blogs.microsoft.com/on-the-issues/2024/05/01/responsible-ai-transparency-report-2024/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4cf118d1-0424-4f73-aeb9-0e2c68f027e0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03d59caa-7a7a-4492-974c-0a296dd96956.jsonld",
+   "source": "https://news.bloomberglaw.com/business-and-practice/meta-apple-microsoft-move-to-fend-off-mounting-ai-concerns",
+   "explanation": "Microsoft's opposition cited the planned report; press framed release as response to shareholder pressure."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03d59caa-7a7a-4492-974c-0a296dd96956.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d508e40c-18a4-4000-8dbd-88aec3f152f0.jsonld",
+   "source": "https://www.openmic.org/news/2024/7/16/open-mic-refiles-shareholder-proposal-at-microsoft-calling-for-annual-report-on-mitigation-of-ai-risks",
+   "explanation": "Filers refiled, saying the report lacked risk detail and metrics."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03d59caa-7a7a-4492-974c-0a296dd96956.jsonld",
+   "source": "https://blogs.microsoft.com/on-the-issues/2024/05/01/responsible-ai-transparency-report-2024/",
+   "quote": "We believe we have an obligation to share our responsible AI practices with the public",
+   "date": "2024-05-01",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

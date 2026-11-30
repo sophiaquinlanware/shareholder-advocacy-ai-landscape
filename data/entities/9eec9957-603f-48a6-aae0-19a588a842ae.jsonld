@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9eec9957-603f-48a6-aae0-19a588a842ae.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "9eec9957-603f-48a6-aae0-19a588a842ae",
+ "siteId": "person-catherine-mccall",
+ "label": "Catherine McCall",
+ "source": "https://ccgg.ca/senior-management-and-staff/",
+ "title": "Chief Executive Officer",
+ "orgName": "Canadian Coalition for Good Governance (CCGG)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9eec9957-603f-48a6-aae0-19a588a842ae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49b6d9cb-8ea9-4187-baf6-fcbd11d107e2.jsonld",
+   "source": "https://ccgg.ca/senior-management-and-staff/"
+  }
+ ]
+}

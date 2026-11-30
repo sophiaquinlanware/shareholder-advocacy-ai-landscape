@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c9c56729-0f21-440a-bd97-d170d6662a4f.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "c9c56729-0f21-440a-bd97-d170d6662a4f",
+ "siteId": "person-landon-shea",
+ "label": "Landon Shea",
+ "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/",
+ "title": "Research Lead, Investment Stewardship",
+ "orgName": "AllianceBernstein",
+ "aiFocus": "Moderator of the ICGN Summer Conference 2026 Future Leaders session, where AI was one of three core themes",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c9c56729-0f21-440a-bd97-d170d6662a4f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8ab7b2b9-9974-4d87-b88a-c31e05ec4256.jsonld",
+   "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/"
+  }
+ ]
+}

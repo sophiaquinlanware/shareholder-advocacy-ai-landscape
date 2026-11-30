@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/121ad04d-78d3-4780-befa-dc66c347e0a6.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "121ad04d-78d3-4780-befa-dc66c347e0a6",
+ "siteId": "org-earthjustice",
+ "label": "Earthjustice",
+ "description": "Earthjustice is the premier nonprofit public interest environmental law organization.",
+ "source": "https://earthjustice.org/about",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "environment and data centers"
+ ],
+ "website": "https://earthjustice.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/121ad04d-78d3-4780-befa-dc66c347e0a6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
+   "source": "https://earthjustice.org/press/2026/xai-sued-for-illegal-power-plant",
+   "quote": "xAI has been pumping illegal pollution into this community in its rush to power the 'Colossus 2' data center.",
+   "date": "2026-04-14",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Earthjustice is co-counsel with the Southern Environmental Law Center for the NAACP in the lawsuit."
+  }
+ ]
+}

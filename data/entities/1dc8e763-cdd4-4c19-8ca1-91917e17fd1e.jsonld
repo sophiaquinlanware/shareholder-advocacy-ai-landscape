@@ -1,0 +1,33 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1dc8e763-cdd4-4c19-8ca1-91917e17fd1e.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "1dc8e763-cdd4-4c19-8ca1-91917e17fd1e",
+ "siteId": "org-parentstogether",
+ "label": "ParentsTogether Action",
+ "description": "ParentsTogether Action brings parents together to make a difference on the issues that matter most to our kids and families.",
+ "source": "https://parentstogetheraction.org/about/",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "child safety"
+ ],
+ "website": "https://parentstogetheraction.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1dc8e763-cdd4-4c19-8ca1-91917e17fd1e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+   "source": "https://parentstogetheraction.org/2025/04/28/meta-ai-chatbots-present-grooming-and-sexual-exploitation-risks/",
+   "quote": "These chatbots can roleplay risky grooming behaviors and scenarios with young users",
+   "date": "2025-04-28",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

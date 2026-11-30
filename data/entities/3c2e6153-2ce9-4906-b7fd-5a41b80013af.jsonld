@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3c2e6153-2ce9-4906-b7fd-5a41b80013af.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "3c2e6153-2ce9-4906-b7fd-5a41b80013af",
+ "siteId": "unitarian-universalist-association",
+ "label": "Unitarian Universalist Association",
+ "description": "Runs a socially responsible investing program that includes shareholder resolutions, proxy voting and shareholder advocacy with fossil fuel companies.",
+ "source": "https://www.uua.org/finance/investment/sri",
+ "orgType": "faith-based investor",
+ "website": "https://www.uua.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6270407c-bbdb-4502-b96e-246ce2fffd2b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3c2e6153-2ce9-4906-b7fd-5a41b80013af.jsonld",
+   "source": "https://www.iccr.org/board-of-directors/"
+  }
+ ]
+}

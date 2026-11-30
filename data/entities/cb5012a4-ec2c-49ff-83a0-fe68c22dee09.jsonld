@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb5012a4-ec2c-49ff-83a0-fe68c22dee09.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "cb5012a4-ec2c-49ff-83a0-fe68c22dee09",
+ "siteId": "wsib",
+ "label": "Washington State Investment Board (WSIB)",
+ "description": "Washington state agency that manages the pension and trust funds of public employees and runs an asset stewardship program.",
+ "source": "https://sib.wa.gov/docs/reports/sustainability/2025.pdf",
+ "orgType": "public pension",
+ "website": "https://www.sib.wa.gov",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9885df8-7028-49a8-846c-08fd95941699.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb5012a4-ec2c-49ff-83a0-fe68c22dee09.jsonld",
+   "source": "https://sib.wa.gov/docs/reports/sustainability/2025.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ead7b861-b6f2-4e8c-b8b9-a6664a10915f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb5012a4-ec2c-49ff-83a0-fe68c22dee09.jsonld",
+   "source": "https://www.sib.wa.gov/docs/meetings/board/25_0417final.pdf"
+  }
+ ]
+}

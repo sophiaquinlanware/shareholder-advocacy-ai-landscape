@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1f5c45c-ce24-439b-b6f4-6b77359c4fd3.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "c1f5c45c-ce24-439b-b6f4-6b77359c4fd3",
+ "siteId": "ev-au-national-ai-plan",
+ "label": "Australia's National AI Plan drops a standalone AI act",
+ "description": "Plan relies on existing technology-neutral laws, with possible targeted changes, instead of mandatory AI guardrails or an AI act. No new company duties.",
+ "source": "https://www.industry.gov.au/publications/national-ai-plan",
+ "date": "2025-12-02",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Australian Government",
+ "jurisdiction": "Australia",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/934e92e1-2009-4855-9165-f2ce292cb2a9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1f5c45c-ce24-439b-b6f4-6b77359c4fd3.jsonld",
+   "source": "https://consult.industry.gov.au/ai-regulatory-guardrails",
+   "explanation": "The government says feedback on the guardrails paper informed the National AI Plan and it will not proceed with mandatory guardrails at this time."
+  }
+ ]
+}

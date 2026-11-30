@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8b54c6d8-9974-4dd8-88d9-c623441d7e8d.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "8b54c6d8-9974-4dd8-88d9-c623441d7e8d",
+ "siteId": "person-cynthia-mchale",
+ "label": "Cynthia McHale",
+ "source": "https://www.ceres.org/people/mchale",
+ "title": "Vice President, Investor Network (leads the Ceres Investor Network)",
+ "orgName": "Ceres",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8b54c6d8-9974-4dd8-88d9-c623441d7e8d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
+   "source": "https://www.ceres.org/people/mchale"
+  }
+ ]
+}

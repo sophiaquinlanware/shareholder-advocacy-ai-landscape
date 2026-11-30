@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e617c390-7135-454b-9a51-8c93fa2f8cd5.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e617c390-7135-454b-9a51-8c93fa2f8cd5",
+ "siteId": "person-tim-smith",
+ "label": "Tim Smith",
+ "source": "https://www.iccr.org/our-team/",
+ "title": "Senior Policy Advisor",
+ "orgName": "Interfaith Center on Corporate Responsibility (ICCR)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e617c390-7135-454b-9a51-8c93fa2f8cd5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+   "source": "https://www.iccr.org/our-team/"
+  }
+ ]
+}

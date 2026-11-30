@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a65d5999-a827-42a1-9265-7d27789a193f.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "a65d5999-a827-42a1-9265-7d27789a193f",
+ "siteId": "person-leola-ross",
+ "label": "Leola Ross",
+ "source": "https://www.seattle.gov/documents/Departments/Retirement/Publications/performance/ESG%20Updates/ESG_Report_2026Sept.pdf",
+ "title": "Deputy Chief Investment Officer & Head of ESG",
+ "orgName": "Seattle City Employees' Retirement System (SCERS)",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a65d5999-a827-42a1-9265-7d27789a193f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7266214b-1e3a-449d-99a7-a80d51dea223.jsonld",
+   "source": "https://www.seattle.gov/documents/Departments/Retirement/Publications/performance/ESG%20Updates/ESG_Report_2026Sept.pdf"
+  }
+ ]
+}

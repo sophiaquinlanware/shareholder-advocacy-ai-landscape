@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d979273-04cf-4c0a-95fd-6cb94ef9ef92.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7d979273-04cf-4c0a-95fd-6cb94ef9ef92",
+ "siteId": "person-diana-kearney",
+ "label": "Diana Kearney",
+ "source": "https://www.oxfamamerica.org/explore/people/diana-kearney/",
+ "title": "Lead, Legal & Shareholder Advocacy",
+ "orgName": "Oxfam America",
+ "aiFocus": "general shareholder advocacy (ESG resolutions, corporate accountability, climate justice)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d979273-04cf-4c0a-95fd-6cb94ef9ef92.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/75cb9ca0-9a0d-4218-ac80-e7292af8e101.jsonld",
+   "source": "https://www.oxfamamerica.org/explore/people/diana-kearney/"
+  }
+ ]
+}

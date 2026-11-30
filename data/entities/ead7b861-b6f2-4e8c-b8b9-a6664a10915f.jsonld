@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ead7b861-b6f2-4e8c-b8b9-a6664a10915f.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "ead7b861-b6f2-4e8c-b8b9-a6664a10915f",
+ "siteId": "person-bridget-murphy",
+ "label": "Bridget Murphy",
+ "source": "https://www.sib.wa.gov/docs/meetings/board/25_0417final.pdf",
+ "title": "Asset Stewardship Officer",
+ "orgName": "Washington State Investment Board (WSIB)",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ead7b861-b6f2-4e8c-b8b9-a6664a10915f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb5012a4-ec2c-49ff-83a0-fe68c22dee09.jsonld",
+   "source": "https://www.sib.wa.gov/docs/meetings/board/25_0417final.pdf"
+  }
+ ]
+}

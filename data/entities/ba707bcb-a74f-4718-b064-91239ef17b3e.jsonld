@@ -1,0 +1,124 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba707bcb-a74f-4718-b064-91239ef17b3e.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "ba707bcb-a74f-4718-b064-91239ef17b3e",
+ "siteId": "meta-2025-dc-ghg",
+ "label": "Meta 2025: GHG Emissions Reduction Actions (data centers)",
+ "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm",
+ "company": "META",
+ "year": 2025,
+ "topic": "Data centers and the physical footprint",
+ "subtopic": "Renewable energy transition plan matching the energy demand of expanded AI data centers",
+ "status": "voted",
+ "supportPct": 3.25,
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000090/meta-20250528.htm",
+ "secId": "meta-2025-12",
+ "filingDeadline": "2024-12-20",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm",
+ "meetingDate": "2025-05-28",
+ "supportNote": "Not stated in the 8-K; this site computed it from the vote counts. The counts are votes cast under dual-class voting (Class B = 10 votes per share), so this site infers that support among holders without the 10-vote shares was higher than this figure.",
+ "plainSummary": "Asks Meta to disclose a transition plan for new renewable energy or other actions that cut emissions at least as much as its expanded data centers' added energy demand.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm",
+ "askId": "ask-dc-climate-energy",
+ "category": "physical-footprint",
+ "fundVotes": [
+  {
+   "family": "BlackRock (iShares)",
+   "vote": "SPLIT",
+   "counts": {
+    "SPLIT_WITHIN_FUND": 1,
+    "AGAINST": 38
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002321/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002322/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002323/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002324/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002325/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002326/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002327/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002328/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002329/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002330/",
+    "https://www.sec.gov/Archives/edgar/data/1524513/000143893425002314/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Praxis",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/912900/000139834425014799/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 5
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041325002829/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 17,
+    "FOR": 3,
+    "SPLIT_WITHIN_FUND": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083451/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083454/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083457/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083473/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083585/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083616/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083702/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083720/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083726/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083734/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465925083530/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465925083784/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "META|ask-dc-climate-energy",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba707bcb-a74f-4718-b064-91239ef17b3e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba707bcb-a74f-4718-b064-91239ef17b3e.jsonld",
+   "source": "https://www.boardroomalpha.com/meetings/meta-2025-annual-meeting"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba707bcb-a74f-4718-b064-91239ef17b3e.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000121465925006514/p428257px14a6g.htm"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a10d477-99bd-4fe7-b25f-16cf7f1bcb7d.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "0a10d477-99bd-4fe7-b25f-16cf7f1bcb7d",
+ "siteId": "danske-bank",
+ "label": "Danske Bank",
+ "description": "Danish bank whose asset management arm invests on behalf of clients.",
+ "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/",
+ "orgType": "investor",
+ "website": "https://danskebank.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08cc1234-8c64-42a3-95db-a21b79dafc87.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a10d477-99bd-4fe7-b25f-16cf7f1bcb7d.jsonld",
+   "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/"
+  }
+ ]
+}

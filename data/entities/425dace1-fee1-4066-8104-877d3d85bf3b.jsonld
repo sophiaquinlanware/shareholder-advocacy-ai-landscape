@@ -1,0 +1,167 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "425dace1-fee1-4066-8104-877d3d85bf3b",
+ "siteId": "co-DIS",
+ "label": "Walt Disney",
+ "description": "2024: SEC staff declined Disney's request to leave the proposal off the ballot; the proposal sought an AI transparency report (AFL-CIO Equity Index Funds and co-filers; SEC staff letter)",
+ "source": "https://www.sec.gov/files/corpfin/no-action/14a-8/aflciodisney010324-14a8.pdf",
+ "ticker": "DIS",
+ "sectors": [
+  "consumer AI"
+ ],
+ "shareholderRoute": "US proxy rules apply",
+ "tier": "deployers",
+ "tiers": [
+  "deployers"
+ ],
+ "basisType": "shareholder proposal",
+ "nextProposalDeadline": "2026-09-24",
+ "nextProposalDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000013/dis-20260122.htm",
+ "nextProposalDeadlineStatus": "passed",
+ "nextProposalDeadlineQuote": "shareholder proposals must be received by the Company's Secretary no later than the close of business on September 24, 2026",
+ "campaigns": [
+  {
+   "id": "DIS|ask-ai-oversight-reporting",
+   "ask": "ask-ai-oversight-reporting",
+   "ask_label": "Board oversight and AI transparency reporting",
+   "stage": 4,
+   "stage_label": "Commitment delivered",
+   "stage_basis": "the company's own report of delivery",
+   "filings": 1,
+   "votes": 0,
+   "best_support": null
+  }
+ ],
+ "commitments": [
+  {
+   "id": "dis-2024-afl-ai-disclosure",
+   "engaged_by": "AFL-CIO Equity Index Funds and co-filers",
+   "related_proposal_id": "dis-2024-afl-ai",
+   "promised": "Enhance its disclosure on its use of AI (exact terms not public).",
+   "status": "delivered",
+   "commitment_source_url": "https://corpgov.law.harvard.edu/2024/09/29/unveiling-key-trends-in-ai-shareholder-proposals/",
+   "commitment_source_kind": "third party"
+  }
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:listsAMemberFilingAt",
+   "relationLabel": "lists a member filing at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
+   "date": "2024-02",
+   "context": "ICCR's 2024 proxy guide lists an AI Transparency Report resolution at Disney, asking for a public report on its use of AI and the board's role in overseeing it; its filer index names AFL-CIO as filer."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/884541/000088454126000005/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1132708/000113270826000004/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ff0150a-1e8a-4256-90ce-f8669f70470c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/919192/000091919226000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a0e70a77-5637-4e5f-87e7-a011148eceae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1056288/000162363226001675/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a6917bf9-5265-4c8b-8bb8-a3dc7ea3398f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/995b3520-8e09-480a-95eb-d2a807b4b936.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d06cce8b-fbf4-4d43-b11d-63d5a0bb83ca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d145e32e-2403-4187-aa33-7060f8503d7a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1427514/000142751426000007/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/34b30b92-6eb3-4808-8ebd-ca615d8519bd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1656282/000165628226000008/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3951c716-2f91-473c-b80b-f103bfdcd216.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/750641/000117266126004508/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/272f0830-463a-41dd-a17e-1c984ed12806.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/44f2bcbb-9034-4a16-911c-db636a737f17.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1744489/000174448924000073/dis-20240201.htm"
+  }
+ ]
+}

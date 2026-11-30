@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25bfdaa3-0e08-4d2e-9407-a404570b7c42.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "25bfdaa3-0e08-4d2e-9407-a404570b7c42",
+ "siteId": "ev-eu-omnibus-proposal",
+ "label": "Commission proposes digital omnibus delaying AI Act rules",
+ "description": "Proposal to push high-risk AI obligations back toward 2027 as part of a simplification package.",
+ "source": "https://www.euronews.com/2025/11/19/european-commission-delays-full-implementation-of-ai-act-to-2027",
+ "date": "2025-11-19",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "European Commission",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25bfdaa3-0e08-4d2e-9407-a404570b7c42.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld",
+   "source": "https://www.cuatrecasas.com/en/global/intellectual-property/art/council-eu-approves-digital-omnibus-ai",
+   "explanation": "Commission proposal was approved by Council with postponed high-risk dates."
+  }
+ ]
+}

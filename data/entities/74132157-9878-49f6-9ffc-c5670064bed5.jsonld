@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74132157-9878-49f6-9ffc-c5670064bed5.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "74132157-9878-49f6-9ffc-c5670064bed5",
+ "siteId": "ev-cn-ai-safety-framework-1",
+ "label": "TC260 releases the AI Safety Governance Framework 1.0",
+ "description": "A non-binding technical guide that classifies AI risks (model, data, system, and cyber, physical-world, cognitive and ethical application risks) and sets out technical and governance measures and safe development guidelines for developers and providers.",
+ "source": "https://www.cac.gov.cn/2024-09/09/c_1727567886199789.htm",
+ "date": "2024-09-09",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "National Cybersecurity Standardization Technical Committee (TC260)",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e5e8f890-96a2-4090-8456-a9ec8dd2931b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74132157-9878-49f6-9ffc-c5670064bed5.jsonld",
+   "source": "https://www.cac.gov.cn/2024-09/09/c_1727567886199789.htm",
+   "explanation": "The CAC said TC260 drafted the framework to implement the Global AI Governance Initiative."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74132157-9878-49f6-9ffc-c5670064bed5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2843cabc-b22e-4ed7-90ad-1f70a7deb5a2.jsonld",
+   "source": "https://www.cac.gov.cn/2025-09/15/c_1759653448369123.htm",
+   "explanation": "Framework 2.0 builds on the 2024 framework."
+  }
+ ]
+}

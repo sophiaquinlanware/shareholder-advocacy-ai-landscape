@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d6b43c5-88b8-43fa-b862-02f1b14ed043.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "1d6b43c5-88b8-43fa-b862-02f1b14ed043",
+ "siteId": "person-gabrielle-ferhat",
+ "label": "Gabrielle Ferhat",
+ "source": "https://www.mirova.com/sites/default/files/2025-06/PositionPaper_AIClimate_MIROVA_2025_EN.pdf",
+ "title": "Impact & ESG Analyst",
+ "orgName": "Mirova",
+ "aiFocus": "Co-wrote Mirova's June 2025 position paper on how sustainable investors can engage on AI and its environmental footprint",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d6b43c5-88b8-43fa-b862-02f1b14ed043.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/034736f4-f4dd-489a-96c7-5f0270514d88.jsonld",
+   "source": "https://www.mirova.com/sites/default/files/2025-06/PositionPaper_AIClimate_MIROVA_2025_EN.pdf"
+  }
+ ]
+}

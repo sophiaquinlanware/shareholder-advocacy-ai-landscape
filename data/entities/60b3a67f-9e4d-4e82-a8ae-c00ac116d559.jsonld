@@ -1,0 +1,51 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60b3a67f-9e4d-4e82-a8ae-c00ac116d559.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "60b3a67f-9e4d-4e82-a8ae-c00ac116d559",
+ "siteId": "co-inflection-ai",
+ "label": "Inflection AI",
+ "description": "2024: Inflection AI signed the Frontier AI Safety Commitments (gov.uk Frontier AI Safety Commitments page)",
+ "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+ "sectors": [
+  "frontier lab",
+  "enterprise AI"
+ ],
+ "shareholderRoute": "private",
+ "tier": "labs",
+ "tiers": [
+  "labs"
+ ],
+ "basisType": "safety commitment",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60b3a67f-9e4d-4e82-a8ae-c00ac116d559.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/56d9d897-1cb5-4a21-a661-923770b66d00.jsonld",
+   "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+   "quote": "Today, these seven leading AI companies are committing to:",
+   "date": "2023-07-21",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Named among the seven companies in the White House fact sheet."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60b3a67f-9e4d-4e82-a8ae-c00ac116d559.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
+   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+   "quote": "The UK and Republic of Korea governments announced that the following organisations have agreed to the Frontier AI Safety Commitments:",
+   "date": "2024-05-21",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "On the UK government's signatory list."
+  }
+ ]
+}

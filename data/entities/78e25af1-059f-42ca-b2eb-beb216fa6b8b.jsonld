@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78e25af1-059f-42ca-b2eb-beb216fa6b8b.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "78e25af1-059f-42ca-b2eb-beb216fa6b8b",
+ "siteId": "person-amy-d-augustine",
+ "label": "Amy D. Augustine",
+ "source": "https://www.bostontrustwalden.com/about-us/our-team/",
+ "title": "Director, ESG Investing",
+ "orgName": "Boston Trust Walden",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78e25af1-059f-42ca-b2eb-beb216fa6b8b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
+   "source": "https://www.bostontrustwalden.com/about-us/our-team/"
+  }
+ ]
+}

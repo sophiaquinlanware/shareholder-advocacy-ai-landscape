@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4307d428-992d-4099-803a-57476cb1f825.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "4307d428-992d-4099-803a-57476cb1f825",
+ "siteId": "church-commissioners-for-england",
+ "label": "Church Commissioners for England",
+ "description": "Endowment fund of the Church of England and one of its National Investing Bodies, with its own responsible investment team.",
+ "source": "https://www.churchofengland.org/media-and-news/press-releases/commissioners-appoints-olga-hancock",
+ "orgType": "faith-based investor",
+ "website": "https://www.churchofengland.org/about/leadership-and-governance/church-commissioners",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4655a1e6-d1ed-4fc3-8afc-cd4f491907a6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4307d428-992d-4099-803a-57476cb1f825.jsonld",
+   "source": "https://www.churchofengland.org/media-and-news/press-releases/commissioners-appoints-olga-hancock"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3032f5d2-1cf7-4aee-9b10-ac2b880baaa2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4307d428-992d-4099-803a-57476cb1f825.jsonld",
+   "source": "https://www.ihrb.org/people/daniel-neale"
+  }
+ ]
+}

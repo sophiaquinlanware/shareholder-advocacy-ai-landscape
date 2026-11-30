@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3517998-0ea1-4c05-b2b2-e9cd1c17c5fb.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "d3517998-0ea1-4c05-b2b2-e9cd1c17c5fb",
+ "siteId": "person-gregoire-couste",
+ "label": "Gregoire Couste",
+ "source": "https://www.frenchsif.org/isr_esg/forum-pour-l-investissement-responsable-fir/equipe/",
+ "title": "Delegue general",
+ "orgName": "Forum pour l'Investissement Responsable (FIR)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3517998-0ea1-4c05-b2b2-e9cd1c17c5fb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/66bc1498-a080-479f-860f-e2053a060e79.jsonld",
+   "source": "https://www.frenchsif.org/isr_esg/forum-pour-l-investissement-responsable-fir/equipe/"
+  }
+ ]
+}

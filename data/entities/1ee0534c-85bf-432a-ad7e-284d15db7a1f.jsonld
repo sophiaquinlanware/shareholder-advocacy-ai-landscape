@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1ee0534c-85bf-432a-ad7e-284d15db7a1f.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "1ee0534c-85bf-432a-ad7e-284d15db7a1f",
+ "siteId": "ev-crenshaw-dissent-14m",
+ "label": "Commissioner Crenshaw criticizes SLB 14M",
+ "description": "Dissenting statement said the bulletin changes the rules for excluding shareholder proposals mid-season.",
+ "source": "https://www.sec.gov/newsroom/speeches-statements/crenshaw-statement-staff-legal-bulletin-14m-021225",
+ "date": "2025-02-12",
+ "lane": "government",
+ "kind": "response",
+ "actor": "SEC Commissioner Caroline Crenshaw",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65b0a1c5-d22a-495c-b764-8f3b7dfd6b11.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1ee0534c-85bf-432a-ad7e-284d15db7a1f.jsonld",
+   "source": "https://www.sec.gov/newsroom/speeches-statements/crenshaw-statement-staff-legal-bulletin-14m-021225",
+   "explanation": "Commissioner issued a dissenting statement the day SLB 14M was released."
+  }
+ ]
+}

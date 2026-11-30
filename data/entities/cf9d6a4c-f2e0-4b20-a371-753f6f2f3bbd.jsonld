@@ -1,0 +1,44 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd",
+ "siteId": "person-lauren-compere",
+ "label": "Lauren Compere",
+ "source": "https://bostoncommonasset.com/team/lauren-compere/",
+ "title": "Managing Director / Head of Stewardship & Engagement",
+ "orgName": "Boston Common Asset Management",
+ "aiFocus": "Firm co-leads WBA Collective Impact Coalition for Ethical AI",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "source": "https://bostoncommonasset.com/team/lauren-compere/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coalitionRole",
+   "relationLabel": "coalition role",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+   "source": "https://www.worldbenchmarkingalliance.org/latest/wba-wins-recognition-pri-awards-2025",
+   "context": "Boston Common co-leads WBA Ethical AI coalition (firm-level role)"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe1f9526-a516-4365-b721-5f6bf16c8caf.jsonld",
+   "source": "https://bostoncommonasset.com/team",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

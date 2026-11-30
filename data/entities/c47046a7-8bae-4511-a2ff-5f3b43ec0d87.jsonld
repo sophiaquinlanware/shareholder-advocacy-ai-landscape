@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c47046a7-8bae-4511-a2ff-5f3b43ec0d87.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "c47046a7-8bae-4511-a2ff-5f3b43ec0d87",
+ "siteId": "athena-coalition",
+ "label": "Athena",
+ "description": "Coalition challenging Amazon's power that speaks at Amazon's annual meeting on worker, climate and cloud services human rights concerns, and targets Amazon surveillance, AI and data centers.",
+ "source": "https://www.iccr.org/at-amazons-annual-meeting-investors-continue-to-raise-significant-risks-to-workers-and-the-environment/",
+ "orgType": "coalition",
+ "website": "https://athenaforall.org/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/18e8eea4-c605-4526-a327-b5917bb5c508.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c47046a7-8bae-4511-a2ff-5f3b43ec0d87.jsonld",
+   "source": "https://www.iccr.org/at-amazons-annual-meeting-investors-continue-to-raise-significant-risks-to-workers-and-the-environment/"
+  }
+ ]
+}

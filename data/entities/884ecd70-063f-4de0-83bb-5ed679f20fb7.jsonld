@@ -1,0 +1,39 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/884ecd70-063f-4de0-83bb-5ed679f20fb7.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "884ecd70-063f-4de0-83bb-5ed679f20fb7",
+ "siteId": "co-035420",
+ "label": "Naver",
+ "description": "2024: Naver signed the Frontier AI Safety Commitments (gov.uk Frontier AI Safety Commitments page)",
+ "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+ "ticker": "035420",
+ "sectors": [
+  "frontier lab",
+  "consumer AI"
+ ],
+ "shareholderRoute": "listed outside the US",
+ "tier": "deployers",
+ "tiers": [
+  "deployers"
+ ],
+ "basisType": "safety commitment",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/884ecd70-063f-4de0-83bb-5ed679f20fb7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
+   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+   "quote": "The UK and Republic of Korea governments announced that the following organisations have agreed to the Frontier AI Safety Commitments:",
+   "date": "2024-05-21",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "On the UK government's signatory list."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/830bb61b-c605-4b54-b676-1aa25e1f6ad0.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "830bb61b-c605-4b54-b676-1aa25e1f6ad0",
+ "siteId": "ev-alphabet-genai-vote-2024",
+ "label": "Alphabet AI misinformation proposal gets 45.7% of independent votes",
+ "description": "Generative AI risk report proposal failed but drew strong independent support, per filers.",
+ "source": "https://www.openmic.org/news/2024/6/2024-shareholder-votes-send-strong-message-to-meta-and-alphabet-regarding-artificial-intelligence",
+ "date": "2024-06-07",
+ "lane": "investors",
+ "kind": "campaign",
+ "actor": "Open MIC; Arjuna Capital; Eko",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/830bb61b-c605-4b54-b676-1aa25e1f6ad0.jsonld",
+   "source": "https://www.openmic.org/news/2024/6/2024-shareholder-votes-send-strong-message-to-meta-and-alphabet-regarding-artificial-intelligence"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11ab4c38-3441-42b1-ac37-821dde9b782c.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "11ab4c38-3441-42b1-ac37-821dde9b782c",
+ "siteId": "person-rob-berridge",
+ "label": "Rob Berridge",
+ "source": "https://www.ceres.org/about/staff",
+ "title": "Senior Director, Investor Network, Investment Stewardship",
+ "orgName": "Ceres",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11ab4c38-3441-42b1-ac37-821dde9b782c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
+   "source": "https://www.ceres.org/about/staff"
+  }
+ ]
+}

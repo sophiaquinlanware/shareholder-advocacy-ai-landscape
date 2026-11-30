@@ -1,0 +1,46 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "99b0d08a-d99a-4323-b9fa-7bb1d1015c1f",
+ "siteId": "ev-cn-genai-measures",
+ "label": "China publishes the Interim Measures for Generative AI Services",
+ "description": "In force from August 15, 2023 for anyone, Chinese or foreign, offering generative AI to the public in China, including through APIs: training data must come from lawful sources, respect IP and have consent for personal data; providers must prevent discrimination in design and training data, label generated images and video, guard against minors' over-reliance, and report illegal content. Services with public-opinion capacity need a security assessment and algorithm filing, and overseas services that break the rules can be blocked.",
+ "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+ "date": "2023-07-13",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Cyberspace Administration of China; NDRC; Ministry of Education; MOST; MIIT; Ministry of Public Security; NRTA",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6e4a382-2e17-4ed3-8d1f-977c227ab8a8.jsonld",
+   "source": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+   "explanation": "The CAC said it runs generative AI filing as required by the Interim Measures."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
+   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+   "explanation": "The labeling measures name the generative AI Interim Measures as a legal basis."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53287640-de85-498c-a68d-f60f1b14079d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
+   "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+   "explanation": "The Interim Measures were made under the Personal Information Protection Law, among other laws."
+  }
+ ]
+}

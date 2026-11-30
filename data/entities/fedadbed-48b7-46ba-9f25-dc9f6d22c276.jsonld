@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fedadbed-48b7-46ba-9f25-dc9f6d22c276.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "fedadbed-48b7-46ba-9f25-dc9f6d22c276",
+ "siteId": "person-sarah-couturier-tanoh",
+ "label": "Sarah Couturier-Tanoh",
+ "source": "https://share.ca/about/team/",
+ "title": "Director, Shareholder Advocacy",
+ "orgName": "SHARE (Shareholder Association for Research and Education)",
+ "aiFocus": "Directs SHARE's shareholder advocacy on human rights, decent work, corporate lobbying and supply chain due diligence; no individually sourced AI filing found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fedadbed-48b7-46ba-9f25-dc9f6d22c276.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
+   "source": "https://share.ca/about/team/"
+  }
+ ]
+}

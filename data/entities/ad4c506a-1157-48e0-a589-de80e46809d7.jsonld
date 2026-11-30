@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4c506a-1157-48e0-a589-de80e46809d7.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "ad4c506a-1157-48e0-a589-de80e46809d7",
+ "siteId": "person-peter-taylor-iigcc",
+ "label": "Peter Taylor",
+ "source": "https://www.iigcc.org/our-team",
+ "title": "Corporate Programme Director (leads corporate team covering Climate Action 100+, Net Zero Engagement Initiative and Nature Action 100)",
+ "orgName": "IIGCC (Institutional Investors Group on Climate Change)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4c506a-1157-48e0-a589-de80e46809d7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f84f035a-4330-4a2c-9b83-d441dd0a2a92.jsonld",
+   "source": "https://www.iigcc.org/our-team"
+  }
+ ]
+}

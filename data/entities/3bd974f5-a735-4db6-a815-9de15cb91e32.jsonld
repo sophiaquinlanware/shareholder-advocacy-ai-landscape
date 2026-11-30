@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3bd974f5-a735-4db6-a815-9de15cb91e32.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "3bd974f5-a735-4db6-a815-9de15cb91e32",
+ "siteId": "ev-openai-eu-code",
+ "label": "OpenAI says it intends to sign EU AI code",
+ "description": "OpenAI said it would sign the GPAI Code of Practice, subject to formal approval by the AI Board.",
+ "source": "https://openai.com/global-affairs/eu-code-of-practice/",
+ "date": "2025-07-11",
+ "lane": "labs",
+ "kind": "response",
+ "actor": "OpenAI",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/134c299a-8b89-4d15-b5c9-5c353b1cf19c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3bd974f5-a735-4db6-a815-9de15cb91e32.jsonld",
+   "source": "https://openai.com/global-affairs/eu-code-of-practice/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3bd974f5-a735-4db6-a815-9de15cb91e32.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+   "source": "https://openai.com/global-affairs/eu-code-of-practice/",
+   "explanation": "OpenAI announced intent to sign the code."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7591393a-d6fe-4678-b366-341daf7aa5f3.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7591393a-d6fe-4678-b366-341daf7aa5f3",
+ "siteId": "person-raymond-j-burnell",
+ "label": "Raymond J. Burnell",
+ "source": "https://cbisonline.com/us/wp-content/uploads/sites/2/2026/04/2026-Q1-IJ-Quarterly-Review.pdf",
+ "title": "Senior Director, Catholic Responsible Investments",
+ "orgName": "Christian Brothers Investment Services, Inc.",
+ "aiFocus": "Works on CBIS child safety and ethical AI engagements with tech companies and spoke on health and AI at ICCR's 2026 conference",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7591393a-d6fe-4678-b366-341daf7aa5f3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbf21794-83cf-4526-8322-109cf253af98.jsonld",
+   "source": "https://cbisonline.com/us/wp-content/uploads/sites/2/2026/04/2026-Q1-IJ-Quarterly-Review.pdf"
+  }
+ ]
+}

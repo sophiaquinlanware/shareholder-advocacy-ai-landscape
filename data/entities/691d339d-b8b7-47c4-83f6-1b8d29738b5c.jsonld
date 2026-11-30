@@ -1,0 +1,45 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "691d339d-b8b7-47c4-83f6-1b8d29738b5c",
+ "siteId": "ev-eu-csrd-in-force",
+ "label": "EU Corporate Sustainability Reporting Directive enters into force",
+ "description": "Large companies report under the European Sustainability Reporting Standards, including greenhouse gas emissions (scopes 1 to 3), energy, water and own-workforce and value-chain impacts where material, with first reports for financial year 2024 from the largest public-interest entities. EU subsidiaries of US tech groups are covered; non-EU parent reporting starts later.",
+ "source": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj",
+ "date": "2023-01-05",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Union",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
+   "source": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c099d28-bf8a-431b-94d6-3d978789039b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
+   "source": "https://eur-lex.europa.eu/eli/dir/2025/794/oj",
+   "explanation": "Postponed CSRD reporting for companies not yet reporting by two years."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
+   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal",
+   "explanation": "Raised CSRD thresholds to over 1,000 employees and 450 million euros turnover."
+  }
+ ]
+}

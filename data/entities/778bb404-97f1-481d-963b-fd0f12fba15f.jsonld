@@ -1,0 +1,147 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "778bb404-97f1-481d-963b-fd0f12fba15f",
+ "siteId": "pltr-2026-4",
+ "label": "PLTR 2026: Independent Report on Due Diligence Process",
+ "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm",
+ "company": "PLTR",
+ "year": 2026,
+ "topic": "High-risk deployment: military, surveillance and fossil fuels",
+ "subtopic": "Due diligence on customer use of defense-related products (including AI targeting such as Project Maven) in conflict-affected and high-risk areas; human rights and humanitarian law",
+ "status": "voted",
+ "supportPct": 8.28,
+ "proponent": "The Presbyterian Church (U.S.A.), as lead filer",
+ "filingDeadline": "2025-12-26",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1321655/000132165525000057/pltr-20250424.htm",
+ "meetingDate": "2026-06-03",
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000033/pltr-20260603.htm",
+ "supportNote": "8-K counts after giving effect to voting power: For 192,995,867; Against 2,137,396,027; Abstain 24,466,108; broker non-votes 381,084,411. Dual/multi-class: Class B has 10 votes per share and Class F about 160.412 votes per share on this item, so support among Class A holders alone is higher but not reported.",
+ "plainSummary": "Asks for an independent report on Palantir's due diligence on whether customers' use of its defense products contributes to human rights harms or humanitarian law violations in conflict areas.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm",
+ "askId": "ask-customer-due-diligence",
+ "category": "customer-use",
+ "fundVotes": [
+  {
+   "family": "BlackRock (iShares)",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 37,
+    "SPLIT_WITHIN_FUND": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002265/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002269/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002272/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002275/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002278/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002282/",
+    "https://www.sec.gov/Archives/edgar/data/1524513/000143893426002350/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 6
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041326002625/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 22,
+    "FOR": 7,
+    "SPLIT_WITHIN_FUND": 6
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101970/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101979/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101982/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101997/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102106/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102121/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102124/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102129/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465926101896/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465926101899/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "PLTR|ask-customer-due-diligence",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1cb184f6-e903-435a-94cf-f11787a19a42.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:filedNamedInProxy",
+   "relationLabel": "filed (named in proxy)",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16be214f-6624-4439-baf6-bde0d8c142a4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16be214f-6624-4439-baf6-bde0d8c142a4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16be214f-6624-4439-baf6-bde0d8c142a4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926005220/o429261px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15c784eb-d649-438a-b03f-63e1de1e9443.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926005220/o429261px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15c784eb-d649-438a-b03f-63e1de1e9443.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926005220/o429261px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926005220/o429261px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926005220/o429261px14a6g.htm"
+  }
+ ]
+}

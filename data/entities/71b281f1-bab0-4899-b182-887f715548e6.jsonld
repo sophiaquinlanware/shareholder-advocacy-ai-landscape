@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71b281f1-bab0-4899-b182-887f715548e6.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "71b281f1-bab0-4899-b182-887f715548e6",
+ "siteId": "ev-un-ga-res-78-265",
+ "label": "UN General Assembly adopts first AI resolution on safe, secure and trustworthy AI",
+ "description": "US-led resolution adopted without a vote encourages states and companies to develop AI that respects human rights. It is nonbinding and imposes no duties on companies.",
+ "source": "https://digitallibrary.un.org/record/4043244",
+ "date": "2024-03-21",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "UN General Assembly",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71b281f1-bab0-4899-b182-887f715548e6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6befd0b-d80e-4355-bbf2-26e9de943642.jsonld",
+   "source": "https://digitallibrary.un.org/record/4054005/files/A_RES_78_311-EN.pdf",
+   "explanation": "The July 2024 resolution reaffirms resolution 78/265 of March 21, 2024."
+  }
+ ]
+}

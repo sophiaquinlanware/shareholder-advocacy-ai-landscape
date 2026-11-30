@@ -1,0 +1,42 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b07f9d1-5ec7-44c1-8806-efae71abf5bf.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "1b07f9d1-5ec7-44c1-8806-efae71abf5bf",
+ "siteId": "ttt-investments",
+ "label": "TTT Investments LLC",
+ "description": "Investor entity; co-filer of Nvidia military AI proposal.",
+ "source": "https://collaborate.unpri.org/group/38826/home",
+ "orgType": "other",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b07f9d1-5ec7-44c1-8806-efae71abf5bf.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10e8b651-e0c9-477c-86b3-7eeac49c6d56.jsonld",
+   "source": "https://collaborate.unpri.org/group/38826/home"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b07f9d1-5ec7-44c1-8806-efae71abf5bf.jsonld",
+   "proposals": [
+    "nvda-2026-military-ai"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b07f9d1-5ec7-44c1-8806-efae71abf5bf.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10e8b651-e0c9-477c-86b3-7eeac49c6d56.jsonld",
+   "source": "https://www.sec.gov/files/corpfin/no-action/14a-8/tttnvidia31026.pdf"
+  }
+ ]
+}

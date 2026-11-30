@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc6abd2f-32dc-44be-a215-47a2efa9ea21.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "dc6abd2f-32dc-44be-a215-47a2efa9ea21",
+ "siteId": "dominican-sisters-springfield-il",
+ "label": "Dominican Sisters of Springfield, Illinois",
+ "description": "Catholic congregation of women religious in Springfield, Illinois.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1018724/000121465926006345/amz515260px14a6g.htm",
+ "orgType": "faith-based investor",
+ "website": "https://www.springfieldop.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc6abd2f-32dc-44be-a215-47a2efa9ea21.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000121465926006345/amz515260px14a6g.htm",
+   "note": "Signatory of the IASJ exempt solicitation (filed by Investor Advocates for Social Justice) announcing votes AGAINST four Amazon directors over the company's exclusion of this proposal; the letter does not solicit votes on the proposal itself, which was excluded from the ballot"
+  }
+ ]
+}

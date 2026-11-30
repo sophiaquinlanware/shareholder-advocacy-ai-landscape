@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/82a8bc46-a04b-4367-9865-eaef88710c61.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "82a8bc46-a04b-4367-9865-eaef88710c61",
+ "siteId": "person-amra-balic",
+ "label": "Amra Balic",
+ "source": "https://www.blackrock.com/gls-download/literature/publication/investment-stewardship-voting-spotlight.pdf",
+ "title": "Global Co-Head of BlackRock Investment Stewardship",
+ "orgName": "BlackRock",
+ "aiFocus": "Co-leads BIS (index equity); the 2026 Global Voting Spotlight she co-signed names AI adoption as a board oversight theme",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/82a8bc46-a04b-4367-9865-eaef88710c61.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9375f09-2da8-4dfa-b3a7-dbf76925e26a.jsonld",
+   "source": "https://www.blackrock.com/gls-download/literature/publication/investment-stewardship-voting-spotlight.pdf"
+  }
+ ]
+}

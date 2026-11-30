@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ca8bd91-8d9c-4c54-bf2b-485fa38a2385.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "7ca8bd91-8d9c-4c54-bf2b-485fa38a2385",
+ "siteId": "ev-sec-oira-submission",
+ "label": "SEC sends 14a-8 rescission rule for interagency review",
+ "description": "Ballotpedia reports the proposed rescission was submitted for interagency review and listed as economically significant on the regulatory agenda.",
+ "source": "https://news.ballotpedia.org/2026/08/24/sec-makes-shareholder-proposal-no-action-pause-permanent-2/",
+ "date": "2026-08-28",
+ "lane": "government",
+ "kind": "milestone",
+ "actor": "SEC",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ca8bd91-8d9c-4c54-bf2b-485fa38a2385.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+   "source": "https://news.ballotpedia.org/2026/09/09/sec-moves-to-eliminate-shareholder-proposal-rule-shift-power-to-states-2/",
+   "explanation": "Rule cleared interagency review and was then proposed for public comment."
+  }
+ ]
+}

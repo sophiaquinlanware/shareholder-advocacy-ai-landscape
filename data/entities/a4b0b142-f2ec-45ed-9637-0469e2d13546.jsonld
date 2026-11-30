@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4b0b142-f2ec-45ed-9637-0469e2d13546.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "a4b0b142-f2ec-45ed-9637-0469e2d13546",
+ "siteId": "ev-ca-aida-dies",
+ "label": "Canada's AIDA dies when Parliament is prorogued",
+ "description": "Bill C-27, which held the Artificial Intelligence and Data Act and a privacy law rewrite, died on the order paper; Canada has no federal AI statute.",
+ "source": "https://www.dlapiper.com/insights/publications/2025/01/canadian-privacy-and-ai-horizon-shifts-again",
+ "date": "2025-01-06",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Parliament of Canada",
+ "jurisdiction": "Canada",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/929a3af3-19dc-437c-8954-9f76918e2e85.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4b0b142-f2ec-45ed-9637-0469e2d13546.jsonld",
+   "source": "https://www.dlapiper.com/insights/publications/2025/01/canadian-privacy-and-ai-horizon-shifts-again",
+   "explanation": "AIDA, part of Bill C-27, died when Parliament was prorogued."
+  }
+ ]
+}

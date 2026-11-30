@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8a67513d-afc8-4245-a109-0a31f1d28668.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "8a67513d-afc8-4245-a109-0a31f1d28668",
+ "siteId": "uss",
+ "label": "Universities Superannuation Scheme (USS)",
+ "description": "UK higher education pension scheme whose in-house manager runs voting and company engagement and publishes an annual stewardship report.",
+ "source": "https://www.uss.co.uk/news-and-views/views-from-uss/2026/07/07172026_protecting-and-enhancing-long-term-value-for-the-scheme---stewardship-report-2026",
+ "orgType": "asset owner",
+ "website": "https://www.uss.co.uk",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33919531-2bb6-433a-9d30-359e4fe8409c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8a67513d-afc8-4245-a109-0a31f1d28668.jsonld",
+   "source": "https://www.uss.co.uk/about-us/how-were-governed/people/investment-executive-committee"
+  }
+ ]
+}

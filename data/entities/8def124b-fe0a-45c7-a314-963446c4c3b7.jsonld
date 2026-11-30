@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "8def124b-fe0a-45c7-a314-963446c4c3b7",
+ "siteId": "ev-oecd-ai-principles-2024",
+ "label": "OECD updates its 2019 AI Principles",
+ "description": "Revised Recommendation on AI addresses general-purpose and generative AI, adding safety, information integrity and environmental sustainability. It is addressed to governments and is not binding on companies.",
+ "source": "https://www.oecd.org/en/about/news/press-releases/2024/05/oecd-updates-ai-principles-to-stay-abreast-of-rapid-technological-developments.html",
+ "date": "2024-05-03",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "OECD Council at Ministerial level",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems",
+   "explanation": "The G7 Code says it builds on the OECD AI Principles (the 2019 version; the 2024 update came later)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
+   "source": "https://legalinstruments.oecd.org/api/instruments/OECD-LEGAL-0449",
+   "explanation": "The OECD amended its 2019 Recommendation on AI on May 3, 2024."
+  }
+ ]
+}

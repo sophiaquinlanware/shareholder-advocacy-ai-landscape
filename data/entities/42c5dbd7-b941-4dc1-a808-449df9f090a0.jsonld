@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42c5dbd7-b941-4dc1-a808-449df9f090a0.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "42c5dbd7-b941-4dc1-a808-449df9f090a0",
+ "siteId": "person-ellen-chae",
+ "label": "Ellen Chae",
+ "source": "https://www.wellington.com/content/dam/wellington/insights/en/pdf/2025-sustainability-report.pdf",
+ "title": "Head of Sustainability Group",
+ "orgName": "Wellington Management",
+ "aiFocus": "Heads Wellington's Sustainability Group; its 2025 sustainability report describes company engagements on AI governance and risk mitigation practices",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42c5dbd7-b941-4dc1-a808-449df9f090a0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld",
+   "source": "https://www.wellington.com/content/dam/wellington/insights/en/pdf/2025-sustainability-report.pdf"
+  }
+ ]
+}

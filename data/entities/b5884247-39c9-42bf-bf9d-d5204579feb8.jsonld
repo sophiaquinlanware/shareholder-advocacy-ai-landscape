@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5884247-39c9-42bf-bf9d-d5204579feb8.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "b5884247-39c9-42bf-bf9d-d5204579feb8",
+ "siteId": "ev-microsoft-eu-code",
+ "label": "Microsoft confirms it will sign EU AI code",
+ "description": "Microsoft publicly shared its decision to become a signatory a day after Google, per trade press.",
+ "source": "https://www.ciodive.com/news/Google-european-union-AI-act-code-signatory/756343/",
+ "date": "2025-07-31",
+ "lane": "labs",
+ "kind": "response",
+ "actor": "Microsoft",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5884247-39c9-42bf-bf9d-d5204579feb8.jsonld",
+   "source": "https://www.ciodive.com/news/Google-european-union-AI-act-code-signatory/756343/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5884247-39c9-42bf-bf9d-d5204579feb8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+   "source": "https://www.ciodive.com/news/Google-european-union-AI-act-code-signatory/756343/",
+   "explanation": "Microsoft confirmed it would become a signatory."
+  }
+ ]
+}

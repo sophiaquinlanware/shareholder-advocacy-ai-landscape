@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3497846-e648-44ad-880b-fbb973b00982.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "e3497846-e648-44ad-880b-fbb973b00982",
+ "siteId": "ev-vwfi-benchmark-2025",
+ "label": "Second VWFI benchmark, with a high-tech industry analysis",
+ "description": "Assessed 71 focus companies; the high-tech analysis covers Alphabet, Amazon, Apple, Microsoft and Sony and discusses data center and semiconductor water use. Tech industry average rose to 32.7 of 90 points from 23.7 in 2023.",
+ "source": "https://assets.ceres.org/files/vwfi-benchmark-tech-2025-(1).pdf",
+ "date": "2025-10-29",
+ "lane": "investors",
+ "kind": "milestone",
+ "actor": "Ceres",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3497846-e648-44ad-880b-fbb973b00982.jsonld",
+   "source": "https://assets.ceres.org/files/vwfi-benchmark-tech-2025-(1).pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc12041-bce9-40ad-a769-1bd6852d3eca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3497846-e648-44ad-880b-fbb973b00982.jsonld",
+   "source": "https://www.ceres.org/resources/news/companies-are-stepping-up-on-water-stewardship-but-ceres-latest-benchmark-urges-faster-action-as-water-risks-deepen",
+   "explanation": "Second biennial benchmark of the same focus companies, with a high-tech analysis of data center and chip water use."
+  }
+ ]
+}

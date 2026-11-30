@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4ba464f7-eb57-4e89-ada3-87538f73facd.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "4ba464f7-eb57-4e89-ada3-87538f73facd",
+ "siteId": "resp-anthropic-rsp-v1-2023",
+ "label": "Anthropic publishes its Responsible Scaling Policy",
+ "description": "Anthropic publishes its Responsible Scaling Policy, a framework tying safety measures to a model's potential for catastrophic risk.",
+ "source": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy",
+ "date": "2023-09-19",
+ "kind": "policy position",
+ "actors": [
+  "lab-anthropic"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4ba464f7-eb57-4e89-ada3-87538f73facd.jsonld",
+   "source": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy",
+   "quote": "Today, we’re publishing our Responsible Scaling Policy (RSP)",
+   "date": "2023-09-19",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

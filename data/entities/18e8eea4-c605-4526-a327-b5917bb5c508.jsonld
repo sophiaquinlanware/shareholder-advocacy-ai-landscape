@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/18e8eea4-c605-4526-a327-b5917bb5c508.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "18e8eea4-c605-4526-a327-b5917bb5c508",
+ "siteId": "person-ryan-gerety",
+ "label": "Ryan Gerety",
+ "source": "https://www.iccr.org/at-amazons-annual-meeting-investors-continue-to-raise-significant-risks-to-workers-and-the-environment/",
+ "title": "Director",
+ "orgName": "Athena",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/18e8eea4-c605-4526-a327-b5917bb5c508.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c47046a7-8bae-4511-a2ff-5f3b43ec0d87.jsonld",
+   "source": "https://www.iccr.org/at-amazons-annual-meeting-investors-continue-to-raise-significant-risks-to-workers-and-the-environment/"
+  }
+ ]
+}

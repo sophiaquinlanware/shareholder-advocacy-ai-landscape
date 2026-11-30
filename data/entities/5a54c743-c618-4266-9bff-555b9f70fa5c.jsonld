@@ -1,0 +1,138 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a54c743-c618-4266-9bff-555b9f70fa5c.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "5a54c743-c618-4266-9bff-555b9f70fa5c",
+ "siteId": "amzn-2024-facial-recognition",
+ "label": "Amazon 2024: Report on Customer Use of Certain Technologies",
+ "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924057037/tm2413031d1_defa14a.htm",
+ "company": "AMZN",
+ "year": 2024,
+ "topic": "High-risk deployment: military, surveillance and fossil fuels",
+ "subtopic": "Facial recognition: civil rights and privacy",
+ "status": "voted",
+ "supportPct": 19.08,
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924065117/tm2414140d1_8k.htm",
+ "secId": "amzn-2024-14",
+ "voteHistory": [
+  {
+   "year": 2023,
+   "proposal_id": "amzn-2023-23",
+   "title": "Report on Customer Use of Certain Technologies (Rekognition facial recognition)",
+   "support_pct": 37.48,
+   "results_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465923065457/tm2315877d1_8k.htm"
+  }
+ ],
+ "filingDeadline": "2023-12-15",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1018724/000110465923044708/tm233694d2_def14a.htm",
+ "meetingDate": "2024-05-22",
+ "supportNote": "The 8-K gives raw counts only, no percentage.",
+ "plainSummary": "Asks the board to commission an independent study of Rekognition on its privacy and civil rights risks in the US, its sale to \"repressive\" governments, and related financial risks.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924045910/tm2329302d4_def14a.htm",
+ "askId": "ask-customer-due-diligence",
+ "category": "customer-use",
+ "fundVotes": [
+  {
+   "family": "Calvert",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 3
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1105446/000114036124039144/",
+    "https://www.sec.gov/Archives/edgar/data/356682/000114036124038969/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Domini",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/851680/000102140824007381/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Parnassus",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/747546/000102140824002675/"
+   ],
+   "reviewed": true
+  },
+  {
+   "family": "Praxis",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/912900/000139834424015297/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 5
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041324002594/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 16,
+    "TAKE NO ACTION": 2,
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094482/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094497/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094502/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094540/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094273/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094300/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094302/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094336/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094346/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094359/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465924094269/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465924094274/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "AMZN|ask-customer-due-diligence",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a54c743-c618-4266-9bff-555b9f70fa5c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924057037/tm2413031d1_defa14a.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a54c743-c618-4266-9bff-555b9f70fa5c.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924045910/tm2329302d4_def14a.htm",
+   "note": "Proxy (Item 14, Report on Customer Use of Certain Technologies) names the shareholder as John Harrington; the firm name Harrington Investments does not appear in the proxy"
+  }
+ ]
+}

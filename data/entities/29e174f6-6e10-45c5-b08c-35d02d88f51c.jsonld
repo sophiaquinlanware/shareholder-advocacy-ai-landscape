@@ -1,0 +1,277 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "29e174f6-6e10-45c5-b08c-35d02d88f51c",
+ "siteId": "eko",
+ "label": "Ekō (formerly SumOfUs)",
+ "description": "Online campaigning group that files and backs shareholder proposals against corporate abuses.",
+ "source": "https://www.eko.org",
+ "orgType": "advocacy nonprofit",
+ "website": "https://www.eko.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36143fe5-5b1d-43f1-9a19-d9562e1d3093.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312523259247/d356108ddef14a1.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/219870c1-cda6-4eb3-8ea0-5f6419f08281.jsonld",
+   "source": "https://www.openmic.org/news/shareholders-demand-transparency-from-microsoft-on-material-risks-of-ai-powered-disinformation"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e10f5-f43a-444d-86bd-1a3cd0905080.jsonld",
+   "source": "https://openmic.org/news/2024/7/16/open-mic-refiles-shareholder-proposal-at-microsoft-calling-for-annual-report-on-mitigation-of-ai-risks"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0229ca9-2386-49e0-b7e8-82352b6c29bb.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925016907/j1117252px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f6b62db-f524-4c9c-9cc4-001812cdfa44.jsonld",
+   "source": "https://investorsforhumanrights.org/2023-meta-and-alphabet-shareholder-resolutions"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f6b62db-f524-4c9c-9cc4-001812cdfa44.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923007656/s522230px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a904ef77-ae92-4cc6-a041-ac05fd51053c.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465926006524/d518261px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "source": "https://openmic.org/news/2024/5/23/shareholders-prepare-to-vote-on-handling-of-generative-ai-by-meta-and-alphabet-amid-global-information-integrity-concerns"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000121465924009867/o523240px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+   "source": "https://www.iccr.org/member-directory/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "proposals": [
+    "msft-2023-ai-misinfo",
+    "msft-2024-ai-misinfo",
+    "meta-2024-genai-misinfo"
+   ],
+   "weight": 3
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b46515a0-fa57-4100-b524-b527a4c3fa39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "proposals": [
+    "msft-2023-ai-misinfo",
+    "msft-2025-hrdd-ai-misuse"
+   ],
+   "weight": 2
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
+   "proposals": [
+    "msft-2023-ai-misinfo",
+    "msft-2024-ai-misinfo",
+    "meta-2024-genai-misinfo"
+   ],
+   "weight": 3
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61dcb8f8-740c-499d-993c-5d58ad78ebdc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "proposals": [
+    "msft-2025-hrdd-ai-misuse"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ec089a1-8c9c-43fb-8e0a-16884b6851c5.jsonld",
+   "proposals": [
+    "msft-2025-hrdd-ai-misuse"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8122b5-c39b-4a83-9b1a-9c9e71bd510f.jsonld",
+   "proposals": [
+    "msft-2025-hrdd-ai-misuse"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d145e32e-2403-4187-aa33-7060f8503d7a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "proposals": [
+    "googl-2023-dc-siting-hr"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610e5d50-fdee-41fe-a906-bedb3aa9c443.jsonld",
+   "proposals": [
+    "googl-2023-dc-siting-hr"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
+   "proposals": [
+    "googl-2023-dc-siting-hr"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
+   "proposals": [
+    "googl-2026-data-privacy-cloud"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a8be3b9-b101-431d-abb7-f3dcc6a2a3d5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "source": "https://www.eko.org/about"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/faf22dc3-be8c-4db2-9b6d-b53e45d2e576.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "source": "https://techpolicy.press/the-role-of-shareholder-activism-in-tech-accountability"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f94655f9-fab4-46c8-9d09-212ef24a9f3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/858877/000121465926014472/x1116261px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36ad2dcf-7576-4b21-8849-2f9b202bebf1.jsonld",
+   "source": "https://openmic.org/news/2024/5/23/shareholders-prepare-to-vote-on-handling-of-generative-ai-by-meta-and-alphabet-amid-global-information-integrity-concerns",
+   "note": "Open MIC: co-filed by Arjuna Capital, Open MIC, and Ekō"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe43e87e-aad6-41b9-a462-c3ae0ebf3439.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm",
+   "note": "Ekō investor briefing (Oct 2025 exempt solicitation) says the 2024 resolution on the Saudi Arabia data center and other human rights hotspots was filed by Ekō and won about a third of the vote; it does not say whether Ekō was lead or co-filer"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d98d9175-ae09-4d32-83f6-743ea2e84f8f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925016907/j1117252px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be875306-68b5-4963-9e05-524e7bdad0b1.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465926011511/o91268px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0229ca9-2386-49e0-b7e8-82352b6c29bb.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925010900/i725250px14a6g.htm"
+  }
+ ]
+}

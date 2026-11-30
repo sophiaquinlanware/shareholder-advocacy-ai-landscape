@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4b506bcd-5ef0-458a-add0-a1a20d900201.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "4b506bcd-5ef0-458a-add0-a1a20d900201",
+ "siteId": "sumitomo-mitsui-trust-am",
+ "label": "Sumitomo Mitsui Trust Asset Management (SuMi TRUST AM)",
+ "description": "Japanese asset manager whose 2024-2025 stewardship report covers its business and human rights engagement and ESG points to consider with fast-spreading AI.",
+ "source": "https://eu.sumitrust-am.com/docs/stewardship-report-2024-2025pdf/download",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.sumitrust-am.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4b506bcd-5ef0-458a-add0-a1a20d900201.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  }
+ ]
+}

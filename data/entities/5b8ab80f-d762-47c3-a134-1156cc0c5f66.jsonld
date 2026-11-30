@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b8ab80f-d762-47c3-a134-1156cc0c5f66.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "5b8ab80f-d762-47c3-a134-1156cc0c5f66",
+ "siteId": "ev-eu-dsa-x-grok-proceedings",
+ "label": "Commission opens DSA investigation into Grok on X",
+ "description": "Formal proceedings examine whether X assessed and reduced the risks of rolling out Grok in the EU, including manipulated sexual images that may amount to child sexual abuse material, and widen the 2023 case on X's recommender systems. X must file an ad hoc risk assessment of Grok's functions.",
+ "source": "https://digital-strategy.ec.europa.eu/en/news/commission-investigates-grok-and-xs-recommender-systems-under-digital-services-act",
+ "date": "2026-01-26",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Commission",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f22563c6-56f2-452a-ad19-85d2dc47b2f9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b8ab80f-d762-47c3-a134-1156cc0c5f66.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/news/commission-investigates-grok-and-xs-recommender-systems-under-digital-services-act",
+   "explanation": "The Commission says X had to assess Grok's risks under the DSA systemic risk duties before deploying it."
+  }
+ ]
+}

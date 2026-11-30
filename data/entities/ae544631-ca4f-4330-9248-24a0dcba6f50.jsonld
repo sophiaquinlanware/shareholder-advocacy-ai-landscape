@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae544631-ca4f-4330-9248-24a0dcba6f50.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "ae544631-ca4f-4330-9248-24a0dcba6f50",
+ "siteId": "person-jeff-mahoney-jd-cpa",
+ "label": "Jeff Mahoney, JD, CPA",
+ "source": "https://www.cii.org/staff",
+ "title": "General Counsel",
+ "orgName": "Council of Institutional Investors (CII)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae544631-ca4f-4330-9248-24a0dcba6f50.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/107f5c58-5a2b-4e40-a771-0911c982294e.jsonld",
+   "source": "https://www.cii.org/staff"
+  }
+ ]
+}

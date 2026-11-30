@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05194348-add2-4335-9996-31e9fdc71e4d.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "05194348-add2-4335-9996-31e9fdc71e4d",
+ "siteId": "broz-family-investments",
+ "label": "Broz Family Investments LLC",
+ "description": "Private investment entity represented by Proxy Impact in filing a shareholder proposal at Digital Realty.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1297996/000130817926000296/dlr015307-def14a.htm",
+ "orgType": "investor",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05194348-add2-4335-9996-31e9fdc71e4d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ee1e9c78-1a8b-4ea6-a517-5433f372e9a2.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000130817926000296/dlr015307-def14a.htm"
+  }
+ ]
+}

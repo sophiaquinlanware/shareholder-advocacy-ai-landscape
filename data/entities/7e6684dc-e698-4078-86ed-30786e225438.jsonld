@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6684dc-e698-4078-86ed-30786e225438.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "7e6684dc-e698-4078-86ed-30786e225438",
+ "siteId": "ev-it-rome-court-annuls-openai-fine",
+ "label": "Rome court annuls the Garante's OpenAI fine",
+ "description": "The court held the Garante lacked competence because OpenAI's EU establishment in Ireland put the case under the GDPR one-stop-shop, led by the Irish DPC. It did not rule on whether the GDPR was breached.",
+ "source": "https://www.wsgr.com/en/insights/openai-prevails-in-landmark-italian-ai-and-gdpr-enforcement-case.html",
+ "date": "2026-03-18",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Tribunale di Roma",
+ "jurisdiction": "Italy (EU)",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/76730e03-829d-4f85-ba87-baef4558fa77.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6684dc-e698-4078-86ed-30786e225438.jsonld",
+   "source": "https://www.wsgr.com/en/insights/openai-prevails-in-landmark-italian-ai-and-gdpr-enforcement-case.html",
+   "explanation": "OpenAI's appeal of the fine led the Rome court to annul it."
+  }
+ ]
+}

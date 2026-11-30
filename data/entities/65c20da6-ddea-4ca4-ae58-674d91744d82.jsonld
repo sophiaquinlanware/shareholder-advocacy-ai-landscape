@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65c20da6-ddea-4ca4-ae58-674d91744d82.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "65c20da6-ddea-4ca4-ae58-674d91744d82",
+ "siteId": "council-on-ethics-swedish-ap-funds",
+ "label": "Council on Ethics of the Swedish National Pension Funds (Etikradet)",
+ "description": "Joint ethics body of the AP2, AP3 and AP4 funds that coordinates the Big Tech and Human Rights investor collaboration (more than 35 investors, over EUR 7 trillion) engaging Alibaba, Alphabet, Amazon, Apple, Meta, Microsoft and Tencent, with AI governance in its engagement framework.",
+ "source": "https://etikradet.se/en/our-work/proactive-work/big-tech-human-rights/big-tech-human-rights-investor-collaboration/",
+ "orgType": "coalition",
+ "website": "https://etikradet.se/en/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dab10dac-5759-46df-86eb-29ffa3af6ecb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65c20da6-ddea-4ca4-ae58-674d91744d82.jsonld",
+   "source": "https://www.ap4.se/en/news/press-releases-and-news/news/annual-report-2025-the-council-on-ethics-summarises-an-eventful-year/"
+  }
+ ]
+}

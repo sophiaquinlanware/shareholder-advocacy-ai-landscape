@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0f8f25e0-8ef6-4001-8f96-0787891922bd.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "0f8f25e0-8ef6-4001-8f96-0787891922bd",
+ "siteId": "newground-social-investment",
+ "label": "Newground Social Investment",
+ "description": "Seattle-based social investment firm.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.newground.net",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cdbf5b09-7e73-428b-b3cd-628dd6f25374.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0f8f25e0-8ef6-4001-8f96-0787891922bd.jsonld",
+   "source": "https://www.newground.net/about-us"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0f8f25e0-8ef6-4001-8f96-0787891922bd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
+  }
+ ]
+}

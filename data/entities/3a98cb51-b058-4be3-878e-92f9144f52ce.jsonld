@@ -1,0 +1,60 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3a98cb51-b058-4be3-878e-92f9144f52ce.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "3a98cb51-b058-4be3-878e-92f9144f52ce",
+ "siteId": "co-g42",
+ "label": "G42",
+ "description": "2024: G42 signed the Frontier AI Safety Commitments (gov.uk Frontier AI Safety Commitments page)",
+ "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+ "sectors": [
+  "frontier lab",
+  "enterprise AI",
+  "data centers & compute"
+ ],
+ "shareholderRoute": "private",
+ "tier": "compute",
+ "tiers": [
+  "compute",
+  "labs"
+ ],
+ "basisType": "safety commitment",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3a98cb51-b058-4be3-878e-92f9144f52ce.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
+   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+   "quote": "The UK and Republic of Korea governments announced that the following organisations have agreed to the Frontier AI Safety Commitments:",
+   "date": "2024-05-21",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "On the UK government's signatory list."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:suppliesChips",
+   "relationLabel": "supplies chips",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f112255-dffa-429a-872a-3b4505b80168.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3a98cb51-b058-4be3-878e-92f9144f52ce.jsonld",
+   "source": "https://investor.cisco.com/news/news-details/2025/Cisco-and-G42-Deepen-US-UAE-Technology-Partnership-to-Build-Secure-End-to-End-AI-Infrastructure-in-the-UAE/default.aspx",
+   "date": "2025-10",
+   "description": "G42's large-scale AI cluster in the UAE features AMD MI350X GPUs, per Cisco's release."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:suppliesChips",
+   "relationLabel": "supplies chips",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3a98cb51-b058-4be3-878e-92f9144f52ce.jsonld",
+   "source": "https://investor.cisco.com/news/news-details/2025/Cisco-and-G42-Deepen-US-UAE-Technology-Partnership-to-Build-Secure-End-to-End-AI-Infrastructure-in-the-UAE/default.aspx",
+   "date": "2025-10",
+   "description": "Cisco will power, connect and secure a large G42 AI cluster with its networking, compute and security stack."
+  }
+ ]
+}

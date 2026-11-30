@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8f5551d9-09d7-4acf-b77f-93073bb5ff0e.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "8f5551d9-09d7-4acf-b77f-93073bb5ff0e",
+ "siteId": "ev-amazon-surveillance-votes-2020",
+ "label": "About 32% back Amazon surveillance tech due diligence proposals",
+ "description": "A proposal for an independent report on customer due diligence for Amazon's surveillance and computer vision products got about 32.1% of votes cast for and against, and a repeat Rekognition study proposal about 32.0%, per Amazon's 8-K.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000015/amznx2020x05x29x8k.htm",
+ "date": "2020-05-27",
+ "lane": "investors",
+ "kind": "campaign",
+ "actor": "Sisters of St. Joseph of Brentwood and co-filers (Investor Advocates for Social Justice); Amazon",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8f5551d9-09d7-4acf-b77f-93073bb5ff0e.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000015/amznx2020x05x29x8k.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6db17de-4706-4c87-95ac-43554eaede65.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8f5551d9-09d7-4acf-b77f-93073bb5ff0e.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000119312520108422/d897711ddef14a.htm",
+   "explanation": "A Rekognition study proposal was resubmitted in 2020 alongside a new customer due diligence proposal."
+  }
+ ]
+}

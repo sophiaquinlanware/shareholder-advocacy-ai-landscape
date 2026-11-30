@@ -1,0 +1,224 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03240a80-7702-4a35-935b-7cc2e110ec1a.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "03240a80-7702-4a35-935b-7cc2e110ec1a",
+ "siteId": "googl-2026-ai-board-oversight",
+ "label": "Alphabet 2026: AI Board Oversight",
+ "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog2025_courtesy-pdf.pdf",
+ "company": "GOOGL",
+ "year": 2026,
+ "topic": "Corporate governance at AI developers and deployers",
+ "subtopic": "Board oversight of AI",
+ "status": "voted",
+ "supportPct": 3.74,
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm",
+ "secId": "googl-2026-12",
+ "voteHistory": [
+  {
+   "year": 2024,
+   "proposal_id": "googl-2024-11",
+   "title": "AI Principles and Board Oversight",
+   "support_pct": 7.4,
+   "results_url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312524160721/d805807d8k.htm"
+  }
+ ],
+ "filingDeadline": "2025-12-26",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
+ "meetingDate": "2026-06-05",
+ "supportNote": "Not stated in the 8-K; this site computed it from the vote counts. The counts are votes cast under dual-class voting (Class B = 10 votes per share), so this site infers that support among holders without the 10-vote shares was higher than this figure.",
+ "plainSummary": "Asks the board to update the Audit Committee charter to give it formal oversight of responsible AI development and deployment and of AI risks to users' human rights.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+ "askId": "ask-ai-oversight-reporting",
+ "category": "governance-accountability",
+ "fundVotes": [
+  {
+   "family": "BlackRock (iShares)",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 41,
+    "SPLIT_WITHIN_FUND": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002265/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002269/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002272/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002275/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002278/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002282/",
+    "https://www.sec.gov/Archives/edgar/data/1524513/000143893426002350/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Calvert",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 3
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1105446/000114036126032180/",
+    "https://www.sec.gov/Archives/edgar/data/356682/000114036126032175/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Domini",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/851680/000119312526344195/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Green Century",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/877232/000143893426000241/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Impax (Pax)",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/76721/000139834426016225/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Parnassus",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 5
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/747546/000119312526358191/",
+    "https://www.sec.gov/Archives/edgar/data/866256/000119312526358189/"
+   ],
+   "reviewed": true
+  },
+  {
+   "family": "Praxis",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 3
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/912900/000139834426013432/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 6
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041326002625/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 34,
+    "SPLIT_WITHIN_FUND": 7,
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101970/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101979/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101982/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101997/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102044/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102078/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102090/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102095/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102121/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102124/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102129/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465926101896/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465926101899/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "GOOGL|ask-ai-oversight-reporting",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03240a80-7702-4a35-935b-7cc2e110ec1a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog2025_courtesy-pdf.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03240a80-7702-4a35-935b-7cc2e110ec1a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog2025_courtesy-pdf.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a55a28b0-9201-445b-9b6c-a73b82ab7475.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03240a80-7702-4a35-935b-7cc2e110ec1a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog2025_courtesy-pdf.pdf",
+   "note": "SHARE filed on behalf of the plan"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03240a80-7702-4a35-935b-7cc2e110ec1a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465926005268/o429268px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03240a80-7702-4a35-935b-7cc2e110ec1a.jsonld",
+   "source": "https://share.ca/blog/alphabet-shareholders-ai-technology-risks/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/79d563a0-ad54-4d39-8754-14f274c7bbf5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03240a80-7702-4a35-935b-7cc2e110ec1a.jsonld",
+   "source": "https://share.ca/blog/alphabet-shareholders-ai-technology-risks/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:addressesTheSameIssueAs",
+   "relationLabel": "addresses the same issue as",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ce3f62ef-7e29-4410-92f0-04078431208c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03240a80-7702-4a35-935b-7cc2e110ec1a.jsonld",
+   "source": "https://ai.google/static/documents/ai-responsibility-update-2026.pdf",
+   "quote": "Progress Report Published in February 2026",
+   "basis": "site topical link",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "linked by this site by topic; the source does not say it answers this"
+  }
+ ]
+}

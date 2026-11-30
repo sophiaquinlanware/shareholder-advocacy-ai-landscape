@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/76730e03-829d-4f85-ba87-baef4558fa77.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "76730e03-829d-4f85-ba87-baef4558fa77",
+ "siteId": "ev-it-garante-openai-fine",
+ "label": "Italian Garante fines OpenAI 15 million euros over ChatGPT training data",
+ "description": "The Garante found OpenAI trained ChatGPT on personal data without an adequate legal basis and breached transparency duties, fined it 15 million euros and ordered a six-month public information campaign. A Rome court annulled the decision in March 2026.",
+ "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432",
+ "date": "2024-12-20",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Garante per la protezione dei dati personali",
+ "jurisdiction": "Italy (EU)",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/76730e03-829d-4f85-ba87-baef4558fa77.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6684dc-e698-4078-86ed-30786e225438.jsonld",
+   "source": "https://www.wsgr.com/en/insights/openai-prevails-in-landmark-italian-ai-and-gdpr-enforcement-case.html",
+   "explanation": "OpenAI's appeal of the fine led the Rome court to annul it."
+  }
+ ]
+}

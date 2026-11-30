@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5440160e-f44f-4887-8a74-564e7849b873.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "5440160e-f44f-4887-8a74-564e7849b873",
+ "siteId": "pri-advance",
+ "label": "Advance (PRI)",
+ "description": "PRI-led collaborative stewardship initiative on human rights and social issues, launched December 2022; its page reports 270 endorsing investors (107 in engagements) and 35 companies engaged.",
+ "source": "https://www.unpri.org/initiatives/advance",
+ "orgType": "coalition",
+ "website": "https://www.unpri.org/initiatives/advance",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5440160e-f44f-4887-8a74-564e7849b873.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d478caab-af5f-477d-88fd-cce9fa86a70f.jsonld",
+   "source": "https://www.unpri.org/initiatives/advance",
+   "note": "Advance is a PRI-led initiative"
+  }
+ ]
+}

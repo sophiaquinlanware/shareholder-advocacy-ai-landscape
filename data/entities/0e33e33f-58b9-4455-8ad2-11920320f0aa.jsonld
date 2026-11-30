@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0e33e33f-58b9-4455-8ad2-11920320f0aa.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "0e33e33f-58b9-4455-8ad2-11920320f0aa",
+ "siteId": "benedictine-sisters-of-boerne-texas",
+ "label": "Benedictine Sisters of Boerne, Texas",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/042955c7-0d27-45c2-b2c9-d8b56a48d85b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0e33e33f-58b9-4455-8ad2-11920320f0aa.jsonld",
+   "source": "https://boernebenedictines.org/sister/sister-susan-mika/"
+  }
+ ]
+}

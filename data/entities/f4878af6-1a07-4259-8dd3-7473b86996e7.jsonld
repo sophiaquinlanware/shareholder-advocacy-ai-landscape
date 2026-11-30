@@ -1,0 +1,223 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "f4878af6-1a07-4259-8dd3-7473b86996e7",
+ "siteId": "co-CSCO",
+ "label": "Cisco Systems",
+ "description": "2026: Cisco's proxy ballot included Proposal 5 asking for a human rights impact assessment of high-risk customers; the solicitation cites AI infrastructure sales to government and military (SEC exempt solicitation)",
+ "source": "https://www.sec.gov/Archives/edgar/data/858877/000121465926014472/x1116261px14a6g.htm",
+ "ticker": "CSCO",
+ "sectors": [
+  "enterprise AI",
+  "data centers & compute"
+ ],
+ "shareholderRoute": "US proxy rules apply",
+ "tier": "chips",
+ "tiers": [
+  "chips"
+ ],
+ "basisType": "shareholder proposal",
+ "exchange": "Nasdaq",
+ "country": "US",
+ "nextProposalDeadline": "2027-07-01",
+ "nextProposalDeadlineSource": "https://www.sec.gov/Archives/edgar/data/858877/000130817926000439/csco-20261029.htm",
+ "nextProposalDeadlineStatus": "open",
+ "nextProposalDeadlineQuote": "such proposals must be received by Cisco no later than July 1, 2027.",
+ "campaigns": [
+  {
+   "id": "CSCO|ask-customer-due-diligence",
+   "ask": "ask-customer-due-diligence",
+   "ask_label": "Customer and end-use due diligence (surveillance, military, facial recognition)",
+   "stage": 1,
+   "stage_label": "Concern raised",
+   "stage_basis": "a filing",
+   "filings": 1,
+   "votes": 0,
+   "best_support": null
+  }
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
+   "source": "https://x.ai/news/series-e",
+   "date": "2026-01",
+   "description": "Cisco Investments named strategic investor in $20B Series E."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b960da5c-b187-45bc-96d4-2565b6e26b01.jsonld",
+   "source": "https://techcrunch.com/2025/07/15/mira-muratis-thinking-machines-lab-is-worth-12b-in-seed-round/",
+   "date": "2025-07",
+   "description": "Participated in $2B seed (Jul 2025)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:madeTheCaseAt",
+   "relationLabel": "made the case at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/0000858877/000121465926014472/x1116261px14a6g.htm",
+   "date": "2026-11",
+   "context": "An investor briefing for Cisco's 2026 annual meeting, whose disclaimer names Ekō, RJI, CMEI and Azzad Asset Management, supports shareholder proposal 5 asking for an independent Human Rights Impact Assessment."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/884541/000088454126000005/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1394096/000139409626000004/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1703208/000139834426019466/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1132708/000113270826000004/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ff0150a-1e8a-4256-90ce-f8669f70470c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/919192/000091919226000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a0e70a77-5637-4e5f-87e7-a011148eceae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1056288/000162363226001675/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a6917bf9-5265-4c8b-8bb8-a3dc7ea3398f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/995b3520-8e09-480a-95eb-d2a807b4b936.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d06cce8b-fbf4-4d43-b11d-63d5a0bb83ca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d145e32e-2403-4187-aa33-7060f8503d7a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1427514/000142751426000007/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/34b30b92-6eb3-4808-8ebd-ca615d8519bd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1656282/000165628226000008/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3951c716-2f91-473c-b80b-f103bfdcd216.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/750641/000117266126004508/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b46515a0-fa57-4100-b524-b527a4c3fa39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1121914/000112191426000009/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/272f0830-463a-41dd-a17e-1c984ed12806.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f94655f9-fab4-46c8-9d09-212ef24a9f3b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/858877/000130817926000439/csco-20261029.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:suppliesChips",
+   "relationLabel": "supplies chips",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3a98cb51-b058-4be3-878e-92f9144f52ce.jsonld",
+   "source": "https://investor.cisco.com/news/news-details/2025/Cisco-and-G42-Deepen-US-UAE-Technology-Partnership-to-Build-Secure-End-to-End-AI-Infrastructure-in-the-UAE/default.aspx",
+   "date": "2025-10",
+   "description": "Cisco will power, connect and secure a large G42 AI cluster with its networking, compute and security stack."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:suppliesChips",
+   "relationLabel": "supplies chips",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2025/m10/cisco-delivers-ai-networking-innovations-across-neocloud-enterprise-and-telecom-with-nvidia.html",
+   "date": "2025-10",
+   "description": "Cisco's N9100 data center switch is built on Nvidia Spectrum-X Ethernet switch silicon."
+  }
+ ]
+}

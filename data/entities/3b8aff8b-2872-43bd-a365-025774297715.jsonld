@@ -1,0 +1,62 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "3b8aff8b-2872-43bd-a365-025774297715",
+ "siteId": "racial-justice-investing",
+ "label": "Racial Justice Investing (RJI) coalition",
+ "description": "Investor coalition that co-authored investor briefings backing the Microsoft human rights due diligence proposal.",
+ "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm",
+ "orgType": "coalition",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:madeTheCaseAt",
+   "relationLabel": "made the case at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm",
+   "date": "2025-07",
+   "context": "Racial Justice Investing is one of the groups named as having produced the investor briefing \"Risky Business\" backing the Microsoft proposal on human rights due diligence, filed as an exempt solicitation. The lead proponents named are the Religious of the Sacred Heart of Mary Charitable Trust and the Sisters of the Sacred Heart of Mary."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:madeTheCaseAt",
+   "relationLabel": "made the case at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465926011511/o91268px14a6g.htm",
+   "date": "2026-07",
+   "context": "Racial Justice Investing is named, with the filer Investor Advocates for Social Justice, in the exempt solicitation on the refiled Microsoft proposal on human rights due diligence. The lead proponents named are the Religious of the Sacred Heart of Mary Charitable Trust and the Sisters of the Sacred Heart of Mary."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:madeTheCaseAt",
+   "relationLabel": "made the case at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/0000858877/000121465926014472/x1116261px14a6g.htm",
+   "date": "2026-11",
+   "context": "An investor briefing for Cisco's 2026 annual meeting, whose disclaimer names Ekō, RJI, CMEI and Azzad Asset Management, supports shareholder proposal 5 asking for an independent Human Rights Impact Assessment."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0229ca9-2386-49e0-b7e8-82352b6c29bb.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be875306-68b5-4963-9e05-524e7bdad0b1.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465926011511/o91268px14a6g.htm"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "80544669-ce09-423d-992b-5f3b2ccba85a",
+ "siteId": "co-SPCX",
+ "label": "SpaceX (including xAI)",
+ "description": "2024: xAI signed the Frontier AI Safety Commitments (gov.uk Frontier AI Safety Commitments page)",
+ "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+ "ticker": "SPCX",
+ "sectors": [
+  "frontier lab",
+  "consumer AI",
+  "data centers & compute"
+ ],
+ "shareholderRoute": "US proxy rules apply",
+ "tier": "labs",
+ "tiers": [
+  "labs",
+  "datacenters"
+ ],
+ "basisType": "safety commitment",
+ "exchange": "Nasdaq",
+ "country": "US",
+ "nextProposalDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+ "nextProposalDeadlineNote": "No annual meeting held yet as a public company, so no Rule 14a-8 date is set; the deadline is a reasonable time before the first proxy is sent.",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:parentCompany",
+   "relationLabel": "parent company",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
+   "source": "https://www.npr.org/2026/06/12/nx-s1-5855004/stock-ai-spacex-ipo-elon-musk",
+   "date": "2026-06",
+   "description": "SpaceX acquired xAI in all-stock deal (Feb 2026); SpaceX listed as SPCX June 2026."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:cloudComputeProvider",
+   "relationLabel": "cloud/compute provider",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+   "source": "https://www.anthropic.com/news/series-h",
+   "date": "2026-05",
+   "description": "Anthropic gets GPU capacity in Colossus 1 and Colossus 2."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:cloudComputeProvider",
+   "relationLabel": "cloud/compute provider",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e05af4-4a66-4eb5-8601-39bb422ba2b0.jsonld",
+   "source": "https://thenextweb.com/news/spacex-reflection-ai-6-3bn-compute-deal",
+   "date": "2026-06",
+   "description": "about $6.3B ($150M/month) for Nvidia GB300 capacity at Colossus 2, Jul 2026-2029."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1132708/000113270826000004/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ff0150a-1e8a-4256-90ce-f8669f70470c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/919192/000091919226000006/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a0e70a77-5637-4e5f-87e7-a011148eceae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1056288/000162363226001675/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a6917bf9-5265-4c8b-8bb8-a3dc7ea3398f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/995b3520-8e09-480a-95eb-d2a807b4b936.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d06cce8b-fbf4-4d43-b11d-63d5a0bb83ca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:holdsSharesIn",
+   "relationLabel": "holds shares in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/272f0830-463a-41dd-a17e-1c984ed12806.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1abeac34-1842-43a0-ba13-6447e4a366b4.jsonld",
+   "source": "https://www.euronews.com/2025/08/01/some-26-tech-companies-sign-up-to-eu-commissions-ai-code"
+  }
+ ]
+}

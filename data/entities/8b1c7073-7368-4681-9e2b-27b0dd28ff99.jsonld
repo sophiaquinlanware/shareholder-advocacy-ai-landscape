@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8b1c7073-7368-4681-9e2b-27b0dd28ff99.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "8b1c7073-7368-4681-9e2b-27b0dd28ff99",
+ "siteId": "person-mary-beth-gallagher",
+ "label": "Mary Beth Gallagher",
+ "source": "https://domini.com/investing-for-impact/strategies/engagement/",
+ "title": "Director of Engagement",
+ "orgName": "Domini Impact Investments",
+ "verified": "2025-07",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8b1c7073-7368-4681-9e2b-27b0dd28ff99.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4ab94ab-be2e-4dc4-a329-516e67de943a.jsonld",
+   "source": "https://domini.com/investing-for-impact/strategies/engagement/"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80ca3c2d-4d33-4285-86e2-ae1a215c4d3e.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "80ca3c2d-4d33-4285-86e2-ae1a215c4d3e",
+ "siteId": "person-karen-wong",
+ "label": "Karen Wong",
+ "source": "https://www.ssga.com/library-content/assets/pdf/global/asset-stewardship/stewardship-report-2025.pdf",
+ "title": "Senior Vice President, Global Head of Sustainable Investing and Asset Stewardship",
+ "orgName": "State Street Investment Management",
+ "aiFocus": "Leads State Street's asset stewardship and sustainable investing functions; the firm's 2025 report covers an engagement with Microsoft on AI and data centers",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80ca3c2d-4d33-4285-86e2-ae1a215c4d3e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60c947e8-3cd8-4be4-9fdf-8600db5a25dd.jsonld",
+   "source": "https://www.ssga.com/library-content/assets/pdf/global/asset-stewardship/stewardship-report-2025.pdf"
+  }
+ ]
+}

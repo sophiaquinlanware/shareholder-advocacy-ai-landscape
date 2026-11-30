@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5eb443cc-3158-49c4-a6dc-d7f87f697b7d.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "5eb443cc-3158-49c4-a6dc-d7f87f697b7d",
+ "siteId": "nathan-cummings-foundation",
+ "label": "Nathan Cummings Foundation",
+ "description": "Foundation that files shareholder proposals, including racial equity audits at PepsiCo (2025) and proposals at Coca-Cola Consolidated (2024).",
+ "source": "https://www.sec.gov/Archives/edgar/data/77476/000130817925000289/pep4354281-def14a.htm",
+ "orgType": "foundation/endowment",
+ "website": "https://nathancummings.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1981d1b-413e-4a3f-a01c-b7415cdd6645.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5eb443cc-3158-49c4-a6dc-d7f87f697b7d.jsonld",
+   "source": "https://nathancummings.org/team-member/laura-campos/"
+  }
+ ]
+}

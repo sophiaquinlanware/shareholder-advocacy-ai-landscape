@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3767d5c5-146a-40e0-a040-289c5a837ef4.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "3767d5c5-146a-40e0-a040-289c5a837ef4",
+ "siteId": "ev-br-pl-2338-introduced",
+ "label": "Brazil AI bill PL 2338/2023 introduced in the Senate",
+ "description": "Senate President Rodrigo Pacheco filed PL 2338/2023, the Legal Framework for Artificial Intelligence, on 3 May 2023.",
+ "source": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
+ "date": "2023-05-03",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Senator Rodrigo Pacheco",
+ "jurisdiction": "Brazil",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3767d5c5-146a-40e0-a040-289c5a837ef4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b35dd5a-0165-4bf1-869b-314a4fb56c6e.jsonld",
+   "source": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
+   "explanation": "The Senate passed PL 2338/2023 in December 2024."
+  }
+ ]
+}

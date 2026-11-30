@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/82a31ccf-c49a-42ae-9980-cac53d2b0bef.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "82a31ccf-c49a-42ae-9980-cac53d2b0bef",
+ "siteId": "person-thomas-abrams",
+ "label": "Thomas Abrams",
+ "source": "https://www.unpri.org/blog?id=ai-investment-risks-and-opportunities-what-investors-can-do-now",
+ "title": "Head of Human Rights, Social and Governance Issues",
+ "orgName": "PRI",
+ "aiFocus": "Authored PRI guidance on AI investment risks and investor action",
+ "verified": "2026",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/82a31ccf-c49a-42ae-9980-cac53d2b0bef.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d478caab-af5f-477d-88fd-cce9fa86a70f.jsonld",
+   "source": "https://www.unpri.org/blog?id=ai-investment-risks-and-opportunities-what-investors-can-do-now"
+  }
+ ]
+}

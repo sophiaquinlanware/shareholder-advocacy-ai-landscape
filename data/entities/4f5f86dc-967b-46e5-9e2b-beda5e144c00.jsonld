@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f5f86dc-967b-46e5-9e2b-beda5e144c00.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "4f5f86dc-967b-46e5-9e2b-beda5e144c00",
+ "siteId": "person-meg-jones-monteiro",
+ "label": "Meg Jones-Monteiro",
+ "source": "https://www.iccr.org/our-team/",
+ "title": "Senior Director, Health Equity and Evaluation",
+ "orgName": "Interfaith Center on Corporate Responsibility (ICCR)",
+ "aiFocus": "Leads ICCR health equity engagement, including member engagements on prevention of algorithmic harms in health care",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f5f86dc-967b-46e5-9e2b-beda5e144c00.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+   "source": "https://www.iccr.org/our-team/"
+  }
+ ]
+}

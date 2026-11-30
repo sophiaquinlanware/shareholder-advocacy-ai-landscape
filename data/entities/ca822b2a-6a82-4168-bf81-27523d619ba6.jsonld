@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ca822b2a-6a82-4168-bf81-27523d619ba6.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "ca822b2a-6a82-4168-bf81-27523d619ba6",
+ "siteId": "person-tim-nixon",
+ "label": "Tim Nixon",
+ "source": "https://www.bostoncommonasset.com/team",
+ "title": "Director, Material Risk Research",
+ "orgName": "Boston Common Asset Management",
+ "aiFocus": "Co-author of Boston Common's 2026 \"Global AI Governance\" research, which reviews the WBA Collective Impact Coalition for Ethical AI",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ca822b2a-6a82-4168-bf81-27523d619ba6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "source": "https://www.bostoncommonasset.com/team"
+  }
+ ]
+}

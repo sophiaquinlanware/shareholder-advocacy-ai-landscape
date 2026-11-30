@@ -1,0 +1,48 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4b4e93-178c-4264-bb8f-b59bbd01422f.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "ad4b4e93-178c-4264-bb8f-b59bbd01422f",
+ "siteId": "australiansuper",
+ "label": "AustralianSuper",
+ "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
+ "orgType": "investor",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4b4e93-178c-4264-bb8f-b59bbd01422f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
+   "date": "2024-05"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4b4e93-178c-4264-bb8f-b59bbd01422f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://www.ceres.org/water/valuing-water-finance-initiative",
+   "date": "2026-11"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aaa15be5-e065-4d96-8fac-72328308dab7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4b4e93-178c-4264-bb8f-b59bbd01422f.jsonld",
+   "source": "https://www.responsibleinvestment.org/membership/working-groups/human-rights"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90e473c4-fc52-403e-8033-d44151da4e89.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4b4e93-178c-4264-bb8f-b59bbd01422f.jsonld",
+   "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/"
+  }
+ ]
+}

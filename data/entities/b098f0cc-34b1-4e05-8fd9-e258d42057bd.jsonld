@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b098f0cc-34b1-4e05-8fd9-e258d42057bd.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "b098f0cc-34b1-4e05-8fd9-e258d42057bd",
+ "siteId": "person-claudia-kruse",
+ "label": "Claudia Kruse",
+ "source": "https://assetmanagement.apg.nl/media/a0bl145c/stewardship-overview-2024-apg.pdf",
+ "title": "Managing Director RI Strategy",
+ "orgName": "APG Asset Management",
+ "aiFocus": "APG's Stewardship Overview 2024 describes engagement on responsible AI with leading AI companies in China and Korea, mapped against regional AI governance frameworks",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b098f0cc-34b1-4e05-8fd9-e258d42057bd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c572b5c0-2f39-46dc-8aa1-9c096f057726.jsonld",
+   "source": "https://assetmanagement.apg.nl/media/a0bl145c/stewardship-overview-2024-apg.pdf"
+  }
+ ]
+}

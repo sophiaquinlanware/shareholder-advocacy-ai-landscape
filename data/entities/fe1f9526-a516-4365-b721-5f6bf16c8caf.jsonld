@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe1f9526-a516-4365-b721-5f6bf16c8caf.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "fe1f9526-a516-4365-b721-5f6bf16c8caf",
+ "siteId": "person-amy-orr",
+ "label": "Amy Orr",
+ "source": "https://bostoncommonasset.com/team/amy-orr/",
+ "title": "Director of US Shareholder Engagement",
+ "orgName": "Boston Common Asset Management",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe1f9526-a516-4365-b721-5f6bf16c8caf.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "source": "https://bostoncommonasset.com/team/amy-orr/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe1f9526-a516-4365-b721-5f6bf16c8caf.jsonld",
+   "source": "https://bostoncommonasset.com/team",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

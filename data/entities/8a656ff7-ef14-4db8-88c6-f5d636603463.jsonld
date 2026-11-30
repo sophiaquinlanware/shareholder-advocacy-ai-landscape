@@ -1,0 +1,40 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8a656ff7-ef14-4db8-88c6-f5d636603463.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "8a656ff7-ef14-4db8-88c6-f5d636603463",
+ "siteId": "sisters-of-st-francis-philadelphia",
+ "label": "Sisters of St. Francis of Philadelphia",
+ "description": "Catholic women's religious congregation active in shareholder advocacy.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm",
+ "orgType": "faith-based investor",
+ "website": "https://www.osfphila.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8a656ff7-ef14-4db8-88c6-f5d636603463.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e546988a-9d32-49e4-9e75-aebf663d1d76.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8a656ff7-ef14-4db8-88c6-f5d636603463.jsonld",
+   "source": "https://iccrconference.org/speakers"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8a656ff7-ef14-4db8-88c6-f5d636603463.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
+  }
+ ]
+}

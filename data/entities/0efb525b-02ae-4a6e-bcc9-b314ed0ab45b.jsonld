@@ -1,0 +1,59 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0efb525b-02ae-4a6e-bcc9-b314ed0ab45b.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "0efb525b-02ae-4a6e-bcc9-b314ed0ab45b",
+ "siteId": "org-consumer-reports",
+ "label": "Consumer Reports",
+ "description": "Consumer Reports is an independent, nonprofit member organization that works side by side with consumers for truth, transparency, and fairness in the marketplace.",
+ "source": "https://advocacy.consumerreports.org/press_release/consumer-reports-backs-senate-vote-upholding-states-role-over-ai-regulation/",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "consumer protection",
+  "governance"
+ ],
+ "website": "https://www.consumerreports.org/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publiclySupported",
+   "relationLabel": "publicly supported",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0efb525b-02ae-4a6e-bcc9-b314ed0ab45b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
+   "source": "https://advocacy.consumerreports.org/press_release/consumer-reports-backs-senate-vote-upholding-states-role-over-ai-regulation/",
+   "quote": "We are pleased with the bipartisan vote to reject the 10-year moratorium on states regulating AI.",
+   "date": "2025-07-01",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0efb525b-02ae-4a6e-bcc9-b314ed0ab45b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld",
+   "source": "https://advocacy.consumerreports.org/press_release/consumer-reports-raises-concerns-over-white-house-ai-action-plan",
+   "quote": "Consumer Reports is concerned about provisions in the plan that would block federal AI-related funding from going to states with so-called “burdensome” AI laws",
+   "date": "2025-07-23",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publiclySupported",
+   "relationLabel": "publicly supported",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0efb525b-02ae-4a6e-bcc9-b314ed0ab45b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c86deb1-20fa-46bc-91c8-12b6e7b398c4.jsonld",
+   "source": "https://advocacy.consumerreports.org/research/consumer-reports-urges-gov-newsom-to-sign-california-ai-transparency-act-ab-853/",
+   "quote": "Consumer Reports sent a letter to California Governor Gavin Newsom requesting that he sign the California AI Transparency Act (AB 853).",
+   "date": "2025-10-10",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Support for AB 853 before signature, as published by Consumer Reports."
+  }
+ ]
+}

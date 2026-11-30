@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/600def1d-5c94-429c-af71-33e01f989c0c.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "600def1d-5c94-429c-af71-33e01f989c0c",
+ "siteId": "person-javier-hernandez",
+ "label": "Javier Hernandez",
+ "source": "https://www.calwellness.org/mission/staff/",
+ "title": "Director of Investments",
+ "orgName": "The California Wellness Foundation",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/600def1d-5c94-429c-af71-33e01f989c0c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6ba80c50-0921-4605-828e-e2c3a85c6521.jsonld",
+   "source": "https://www.calwellness.org/mission/staff/"
+  }
+ ]
+}

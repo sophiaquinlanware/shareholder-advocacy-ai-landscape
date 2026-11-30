@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a8e89835-f3bd-47d0-8f3a-9f91cedf43cd.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "a8e89835-f3bd-47d0-8f3a-9f91cedf43cd",
+ "siteId": "university-pension-plan",
+ "label": "University Pension Plan (UPP)",
+ "description": "Ontario university pension plan whose CEO chairs the Climate Engagement Canada Steering Committee and whose Director, Investor Stewardship is vice chair of its Technical Committee.",
+ "source": "https://climateengagement.ca/governance/",
+ "orgType": "public pension",
+ "website": "https://myupp.ca",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5503d6b1-e78b-4b45-be65-56c5664f3fd0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a8e89835-f3bd-47d0-8f3a-9f91cedf43cd.jsonld",
+   "source": "https://climateengagement.ca/governance/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6edc5ecd-75b4-4fbf-aa60-8d47474d62c5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a8e89835-f3bd-47d0-8f3a-9f91cedf43cd.jsonld",
+   "source": "https://climateengagement.ca/governance/"
+  }
+ ]
+}

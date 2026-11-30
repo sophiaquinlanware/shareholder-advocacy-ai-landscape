@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eb7795e5-8777-4b5c-a648-64078c923161.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "eb7795e5-8777-4b5c-a648-64078c923161",
+ "siteId": "person-jane-karen-ho",
+ "label": "Jane Karen Ho",
+ "source": "https://www.climateaction100.org/about/",
+ "title": "Head of Stewardship for Asia Pacific; member, Climate Action 100+ Steering Committee",
+ "orgName": "BNP Paribas Asset Management (incl. AXA IM)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eb7795e5-8777-4b5c-a648-64078c923161.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  }
+ ]
+}

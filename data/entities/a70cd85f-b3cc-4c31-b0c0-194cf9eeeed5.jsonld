@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a70cd85f-b3cc-4c31-b0c0-194cf9eeeed5.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "a70cd85f-b3cc-4c31-b0c0-194cf9eeeed5",
+ "siteId": "resp-msft-fgf-2025",
+ "label": "Microsoft publishes its Frontier Governance Framework",
+ "description": "Microsoft publishes the initial version of its Frontier Governance Framework, which manages national security and public safety risks from more capable AI models.",
+ "source": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Frontier-Governance-Framework-Feb-2026.pdf",
+ "date": "2025-02",
+ "kind": "policy position",
+ "actors": [
+  "co-MSFT"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a70cd85f-b3cc-4c31-b0c0-194cf9eeeed5.jsonld",
+   "source": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Frontier-Governance-Framework-Feb-2026.pdf",
+   "quote": "February 2025 Initial version",
+   "date": "2025-02",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

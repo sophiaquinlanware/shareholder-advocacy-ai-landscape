@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4157b4c3-6a46-4c6e-8070-e015da503edb.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "4157b4c3-6a46-4c6e-8070-e015da503edb",
+ "siteId": "person-cole-genge",
+ "label": "Cole Genge",
+ "source": "https://www.asyousow.org/staff/cole-genge",
+ "title": "Senior Director of Programs",
+ "orgName": "As You Sow",
+ "aiFocus": "Oversees As You Sow's program areas including Climate and Energy (home of its AI data center proposals) and shareholder relations management",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4157b4c3-6a46-4c6e-8070-e015da503edb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
+   "source": "https://www.asyousow.org/staff/cole-genge"
+  }
+ ]
+}

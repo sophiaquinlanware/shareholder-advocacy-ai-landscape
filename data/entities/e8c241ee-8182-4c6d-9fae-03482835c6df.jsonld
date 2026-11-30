@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8c241ee-8182-4c6d-9fae-03482835c6df.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e8c241ee-8182-4c6d-9fae-03482835c6df",
+ "siteId": "person-maria-elena-drew",
+ "label": "Maria Elena Drew",
+ "source": "https://www.troweprice.com/financial-intermediary/us/en/search.html/biokey/maria-elena-drew",
+ "title": "Head, Global Sustainability",
+ "orgName": "T. Rowe Price",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8c241ee-8182-4c6d-9fae-03482835c6df.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58b088ac-7b96-4b0d-b651-08b8c18213c8.jsonld",
+   "source": "https://www.troweprice.com/financial-intermediary/us/en/search.html/biokey/maria-elena-drew"
+  }
+ ]
+}

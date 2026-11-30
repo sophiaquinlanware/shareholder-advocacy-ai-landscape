@@ -1,0 +1,163 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "864664f0-3f79-421a-b320-73551e237297",
+ "siteId": "meta-2024-genai-misinfo",
+ "label": "Meta 2024: Report on Generative AI Misinformation and Disinformation Risks",
+ "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm",
+ "company": "META",
+ "year": 2024,
+ "topic": "Information ecosystem and democracy",
+ "subtopic": "GenAI misinformation/disinformation",
+ "status": "voted",
+ "supportPct": 16.73,
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000057/meta-20240529.htm",
+ "secId": "meta-2024-6",
+ "filingDeadline": "2023-12-16",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000050/meta-20230414.htm",
+ "meetingDate": "2024-05-29",
+ "supportNote": "Not stated in the 8-K; this site computed it from the vote counts. The counts are votes cast under dual-class voting (Class B = 10 votes per share), so this site infers that support among holders without the 10-vote shares was higher than this figure.",
+ "plainSummary": "Asks the board for an annual report on risks from Meta's role in spreading generative AI misinformation and disinformation, its remediation steps, and how it measures their effectiveness.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm",
+ "askId": "ask-ai-misinformation",
+ "category": "information-democracy",
+ "fundVotes": [
+  {
+   "family": "BlackRock (iShares)",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 35,
+    "SPLIT_WITHIN_FUND": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1100663/000102140824004976/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000102140824004978/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000102140824004981/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000102140824004983/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000102140824004987/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000102140824004991/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000102140824004992/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000102140824004995/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000102140824004999/",
+    "https://www.sec.gov/Archives/edgar/data/1524513/000102140824004930/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Praxis",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/912900/000139834424015297/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 5
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041324002594/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 15,
+    "TAKE NO ACTION": 2,
+    "FOR": 3
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094482/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094497/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094502/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094540/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094273/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094300/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094302/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094336/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094346/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094361/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465924094269/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465924094274/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "META|ask-ai-misinformation",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "source": "https://collaborate.unpri.org/group/23361/home"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "source": "https://www.boardroomalpha.com/meetings/meta-2024-annual-meeting"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "source": "https://openmic.org/news/2024/5/23/shareholders-prepare-to-vote-on-handling-of-generative-ai-by-meta-and-alphabet-amid-global-information-integrity-concerns"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000121465924007454/o423247px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000121465924009867/o523240px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/768e5d00-f8ed-451a-ac82-437059c6159a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ecc0a0ce-1204-41c4-8b8f-926ce4e7a1a7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm"
+  }
+ ]
+}

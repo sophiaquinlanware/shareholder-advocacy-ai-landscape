@@ -1,0 +1,60 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e74b20de-7e92-47a1-a37e-8ec375e77e65.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "e74b20de-7e92-47a1-a37e-8ec375e77e65",
+ "siteId": "co-deepseek",
+ "label": "DeepSeek",
+ "description": "2024: DeepSeek joined sixteen other Chinese companies in signing China's AI Safety Commitments (Carnegie Endowment analysis)",
+ "source": "https://carnegieendowment.org/research/2025/01/deepseek-and-other-chinese-firms-converge-with-western-companies-on-ai-promises",
+ "sectors": [
+  "frontier lab",
+  "consumer AI"
+ ],
+ "shareholderRoute": "private",
+ "tier": "labs",
+ "tiers": [
+  "labs"
+ ],
+ "basisType": "safety commitment",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:evaluated",
+   "relationLabel": "evaluated",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f03df4a5-5499-4951-a10b-8afa63a4d793.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e74b20de-7e92-47a1-a37e-8ec375e77e65.jsonld",
+   "source": "https://www.nist.gov/news-events/news/2025/09/caisi-evaluation-deepseek-ai-models-finds-shortcomings-and-risks",
+   "quote": "The Center for AI Standards and Innovation (CAISI) at the Department of Commerce’s National Institute of Standards and Technology (NIST) evaluated AI models from the People’s Republic of China (PRC) developer DeepSeek and found they lag behind U.S. models in performance, cost, security and adoption.",
+   "date": "2025-09-30",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "CAISI later published a second evaluation, of DeepSeek V4 Pro, on 2026-05-01 (nist.gov/news-events/news/2026/05/caisi-evaluation-deepseek-v4-pro)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:evaluated",
+   "relationLabel": "evaluated",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d878609a-5043-4494-a6d7-7d3bdfe443f5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e74b20de-7e92-47a1-a37e-8ec375e77e65.jsonld",
+   "source": "https://arxiv.org/abs/2512.10169",
+   "quote": "evaluates companies like Alibaba, DeepSeek, and xAI for the first time",
+   "date": "2025-12-11",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:distributesModels",
+   "relationLabel": "distributes models",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96280666-e11d-4be8-9eb5-944bbeab8064.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e74b20de-7e92-47a1-a37e-8ec375e77e65.jsonld",
+   "source": "https://www.alibabacloud.com/help/en/model-studio/deepseek-api",
+   "date": "2026-11",
+   "description": "Alibaba Cloud Model Studio lets customers call DeepSeek series models, including DeepSeek V4 versions."
+  }
+ ]
+}

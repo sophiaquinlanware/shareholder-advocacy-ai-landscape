@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6bc79a55-f7d4-4074-a5fd-10aa41444a67.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "6bc79a55-f7d4-4074-a5fd-10aa41444a67",
+ "siteId": "person-pia-garavaglia",
+ "label": "Pía Garavaglia",
+ "source": "https://iccrconference.org/speakers/pia-garavaglia",
+ "title": "Consultant",
+ "orgName": "Interfaith Center on Corporate Responsibility (ICCR)",
+ "aiFocus": "Economist on the digital economy and platform work who consults for ICCR and spoke on platform worker solidarity in the age of AI at ICCR's 2026 conference",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6bc79a55-f7d4-4074-a5fd-10aa41444a67.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+   "source": "https://iccrconference.org/speakers/pia-garavaglia"
+  }
+ ]
+}

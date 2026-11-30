@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6db12496-356b-4c2c-a1ac-9ac4931aa72d.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "6db12496-356b-4c2c-a1ac-9ac4931aa72d",
+ "siteId": "person-shama-perveen",
+ "label": "Shama Perveen, Ph.D.",
+ "source": "https://www.ceres.org/people/perveen",
+ "title": "Director, Water, Research",
+ "orgName": "Ceres",
+ "aiFocus": "Leads Ceres water research, including the VWFI benchmarks and co-authorship of the data center water reports.",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6db12496-356b-4c2c-a1ac-9ac4931aa72d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
+   "source": "https://www.ceres.org/people/perveen"
+  }
+ ]
+}

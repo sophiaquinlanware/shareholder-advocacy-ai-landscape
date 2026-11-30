@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c28172fe-9f06-48bd-83ff-239e33ee6e12.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "c28172fe-9f06-48bd-83ff-239e33ee6e12",
+ "siteId": "person-richard-proudlove",
+ "label": "Richard Proudlove",
+ "source": "https://www.climateaction100.org/about/",
+ "title": "Director, Corporate Engagement (IGCC team page lists him as Chair, Corporate Engagement Working Group)",
+ "orgName": "Investor Group on Climate Change (IGCC)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c28172fe-9f06-48bd-83ff-239e33ee6e12.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad672c93-7df3-45f6-a233-a92be07d6a61.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  }
+ ]
+}

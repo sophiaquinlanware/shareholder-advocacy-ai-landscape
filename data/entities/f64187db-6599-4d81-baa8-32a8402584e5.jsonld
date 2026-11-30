@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f64187db-6599-4d81-baa8-32a8402584e5.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "f64187db-6599-4d81-baa8-32a8402584e5",
+ "siteId": "ev-jp-ai-basic-plan",
+ "label": "Japan adopts first AI Basic Plan",
+ "description": "First plan under the AI Promotion Act aims for reliable AI and more staff at the Japan AI Safety Institute. No binding company duties.",
+ "source": "https://english.adnkronos.com/2025/12/23/japan-govt-adopts-1st-basic-plan-on-ai/",
+ "date": "2025-12-23",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Cabinet of Japan",
+ "jurisdiction": "Japan",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cee03dcb-a8c5-4212-a3e2-7490fd1116b5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f64187db-6599-4d81-baa8-32a8402584e5.jsonld",
+   "source": "https://www8.cao.go.jp/cstp/ai/ai_hou_gaiyou_en.pdf",
+   "explanation": "The Basic AI Plan is made under the AI Promotion Act."
+  }
+ ]
+}

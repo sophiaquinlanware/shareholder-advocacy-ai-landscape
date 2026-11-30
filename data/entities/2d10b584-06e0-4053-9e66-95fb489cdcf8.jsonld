@@ -1,0 +1,97 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "2d10b584-06e0-4053-9e66-95fb489cdcf8",
+ "siteId": "bowyer",
+ "label": "Bowyer Research",
+ "description": "Conservative proxy adviser filing and opposing proposals for faith clients.",
+ "source": "https://www.bowyerresearch.com",
+ "orgType": "other",
+ "website": "https://www.bowyerresearch.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/081f8260-f635-476b-9073-fb7498ae5fb6.jsonld",
+   "source": "https://collaborate.unpri.org/group/33336/home"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/081f8260-f635-476b-9073-fb7498ae5fb6.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000109690625000742/bowy_px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b536847-d322-4d8b-b42c-c19d69ae6a7a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/320193/000109690624000156/bowy_px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/91355c71-8d0e-4238-9819-d49ffa49ad75.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1996368/000109690625000742/bowy_px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:filedNamedInProxy",
+   "relationLabel": "filed (named in proxy)",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6605c720-6735-494c-a4f2-7e67e0f63d4f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/320193/000130817925000008/aapl4359751-def14a.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationFor",
+   "relationLabel": "exempt solicitation for",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000109690625000742/bowy_px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationAgainst",
+   "relationLabel": "exempt solicitation against",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/320193/000109690624000156/bowy_px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitationFor",
+   "relationLabel": "exempt solicitation for",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/320193/000109690625000152/bowy_px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6605c720-6735-494c-a4f2-7e67e0f63d4f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/320193/000109690625000152/bowy_px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000109690625000830/insp_px14a6g.htm",
+   "note": "Signatory of the Inspire Investing exempt solicitation urging a YES vote on Proposal 10"
+  }
+ ]
+}

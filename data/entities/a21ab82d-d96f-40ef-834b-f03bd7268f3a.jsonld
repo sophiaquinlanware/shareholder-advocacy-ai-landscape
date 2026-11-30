@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a21ab82d-d96f-40ef-834b-f03bd7268f3a.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "a21ab82d-d96f-40ef-834b-f03bd7268f3a",
+ "siteId": "person-kirsten-james",
+ "label": "Kirsten James",
+ "source": "https://www.ceres.org/people/james",
+ "title": "Senior Program Director, Water",
+ "orgName": "Ceres",
+ "aiFocus": "Leads the Valuing Water Finance Initiative; co-author of Ceres' data center water reports (Drained by Data, 2025; Water Behind the Watts, 2026).",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a21ab82d-d96f-40ef-834b-f03bd7268f3a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
+   "source": "https://www.ceres.org/people/james"
+  }
+ ]
+}

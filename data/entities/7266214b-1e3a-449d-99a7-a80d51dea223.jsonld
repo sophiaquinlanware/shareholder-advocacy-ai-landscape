@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7266214b-1e3a-449d-99a7-a80d51dea223.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "7266214b-1e3a-449d-99a7-a80d51dea223",
+ "siteId": "scers",
+ "label": "Seattle City Employees' Retirement System (SCERS)",
+ "description": "Pension system for City of Seattle employees that publishes regular ESG and proxy voting updates.",
+ "source": "https://www.seattle.gov/documents/Departments/Retirement/Publications/performance/ESG%20Updates/ESG_Report_2026Sept.pdf",
+ "orgType": "public pension",
+ "website": "https://www.seattle.gov/retirement",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a65d5999-a827-42a1-9265-7d27789a193f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7266214b-1e3a-449d-99a7-a80d51dea223.jsonld",
+   "source": "https://www.seattle.gov/documents/Departments/Retirement/Publications/performance/ESG%20Updates/ESG_Report_2026Sept.pdf"
+  }
+ ]
+}

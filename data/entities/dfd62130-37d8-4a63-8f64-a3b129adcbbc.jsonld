@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dfd62130-37d8-4a63-8f64-a3b129adcbbc.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "dfd62130-37d8-4a63-8f64-a3b129adcbbc",
+ "siteId": "org-access-now",
+ "label": "Access Now",
+ "description": "Access Now defends and extends the digital rights of people and communities at risk.",
+ "source": "https://www.accessnow.org/about-us/",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "civil rights and bias",
+  "privacy",
+  "governance"
+ ],
+ "website": "https://www.accessnow.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dfd62130-37d8-4a63-8f64-a3b129adcbbc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2fa683de-9e2a-4151-9375-3d26244da98c.jsonld",
+   "source": "https://www.accessnow.org/press-release/ai-action-summit-a-missed-opportunity-for-human-rights-centered-ai-governance/",
+   "quote": "As a result, the Summit failed to meet the current consensus standards at the United Nations General Assembly (UNGA).",
+   "date": "2025-02-14",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "0559b5a1-b5ba-4142-b965-c3646d7668b9",
+ "siteId": "ev-oecd-ai-principles-2019",
+ "label": "OECD adopts its Recommendation on AI, the OECD AI Principles",
+ "description": "The OECD Council adopts the Recommendation of the Council on Artificial Intelligence on 22 May 2019. It was last amended on 3 May 2024.",
+ "source": "https://legalinstruments.oecd.org/api/instruments/OECD-LEGAL-0449",
+ "date": "2019-05-22",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "OECD Council",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33e9c4a2-07a1-4d14-856b-791213053747.jsonld",
+   "source": "http://www.g20.utoronto.ca/2019/2019-g20-trade.html",
+   "explanation": "The G20 AI Principles annexed to the Tsukuba statement are drawn from the OECD Recommendation on AI."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
+   "source": "https://legalinstruments.oecd.org/api/instruments/OECD-LEGAL-0449",
+   "explanation": "The OECD amended its 2019 Recommendation on AI on May 3, 2024."
+  }
+ ]
+}

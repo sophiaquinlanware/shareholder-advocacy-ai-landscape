@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba78ac96-6bb0-4fdc-8ea3-78c75fb43ee6.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "ba78ac96-6bb0-4fdc-8ea3-78c75fb43ee6",
+ "siteId": "person-michael-herskovich",
+ "label": "Michael Herskovich",
+ "source": "https://www.bnpparibas-am.com/en/press/mediaroom-en-bnp-paribas-asset-management-unveils-its-2026-annual-general-meeting-season-review-underpinned-by-its-unified-voting-policy/",
+ "title": "Global Head of Stewardship",
+ "orgName": "BNP Paribas Asset Management (incl. AXA IM)",
+ "aiFocus": "Leads stewardship at the combined BNPP AM and AXA IM; the 2026 AGM review calls for board capability on AI, and the firm's 2025 report has a responsible AI engagement case study",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba78ac96-6bb0-4fdc-8ea3-78c75fb43ee6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
+   "source": "https://www.bnpparibas-am.com/en/press/mediaroom-en-bnp-paribas-asset-management-unveils-its-2026-annual-general-meeting-season-review-underpinned-by-its-unified-voting-policy/"
+  }
+ ]
+}

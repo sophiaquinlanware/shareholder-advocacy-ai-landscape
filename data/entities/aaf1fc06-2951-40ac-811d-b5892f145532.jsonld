@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aaf1fc06-2951-40ac-811d-b5892f145532.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "aaf1fc06-2951-40ac-811d-b5892f145532",
+ "siteId": "chemsec-iihc",
+ "label": "ChemSec Investor Initiative on Hazardous Chemicals (IIHC)",
+ "description": "Investor-led collaborative engagement coordinated by ChemSec in which more than 75 investors with over $20 trillion hold dialogues with the largest listed chemical companies on hazardous chemicals.",
+ "source": "https://chemsec.org/investors/iihc/",
+ "orgType": "coalition",
+ "website": "https://chemsec.org/investors/iihc/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eee1bb46-846f-423a-8d5d-1717debde74f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aaf1fc06-2951-40ac-811d-b5892f145532.jsonld",
+   "source": "https://chemsec.org/investors/iihc/"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6d2954a-6070-467a-a659-e7b0ea5f6565.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e6d2954a-6070-467a-a659-e7b0ea5f6565",
+ "siteId": "person-angelique-laskewitz",
+ "label": "Angelique Laskewitz",
+ "source": "https://www.vbdo.nl/en/about-vbdo/team/",
+ "title": "Executive Director",
+ "orgName": "VBDO (Dutch Association of Investors for Sustainable Development)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6d2954a-6070-467a-a659-e7b0ea5f6565.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d39fd2c-7ac9-4986-b678-daa51f1cc0e6.jsonld",
+   "source": "https://www.vbdo.nl/en/about-vbdo/team/"
+  }
+ ]
+}

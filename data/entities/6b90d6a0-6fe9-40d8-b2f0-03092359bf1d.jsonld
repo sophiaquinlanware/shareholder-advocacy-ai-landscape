@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b90d6a0-6fe9-40d8-b2f0-03092359bf1d.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "6b90d6a0-6fe9-40d8-b2f0-03092359bf1d",
+ "siteId": "ev-cn-algorithm-registry",
+ "label": "CAC begins publishing the national algorithm filing registry",
+ "description": "The CAC began publishing the names and filing numbers of algorithms filed under the Algorithmic Recommendation Provisions, searchable at beian.cac.gov.cn, and has kept adding batches through October 2026.",
+ "source": "https://www.cac.gov.cn/2022-08/12/c_1661927474338504.htm",
+ "date": "2022-08-12",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Cyberspace Administration of China",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b90d6a0-6fe9-40d8-b2f0-03092359bf1d.jsonld",
+   "source": "https://www.cac.gov.cn/2022-08/12/c_1661927474338504.htm",
+   "explanation": "The CAC published the algorithm filing list under the Algorithmic Recommendation Provisions."
+  }
+ ]
+}

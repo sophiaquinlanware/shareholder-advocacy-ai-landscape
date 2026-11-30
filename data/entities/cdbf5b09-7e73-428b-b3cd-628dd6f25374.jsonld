@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cdbf5b09-7e73-428b-b3cd-628dd6f25374.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "cdbf5b09-7e73-428b-b3cd-628dd6f25374",
+ "siteId": "person-bruce-herbert",
+ "label": "Bruce Herbert",
+ "source": "https://www.newground.net/about-us",
+ "title": "Founder and Chief Executive",
+ "orgName": "Newground Social Investment",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cdbf5b09-7e73-428b-b3cd-628dd6f25374.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0f8f25e0-8ef6-4001-8f96-0787891922bd.jsonld",
+   "source": "https://www.newground.net/about-us"
+  }
+ ]
+}

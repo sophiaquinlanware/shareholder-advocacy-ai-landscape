@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15b9a62c-6f42-4f7e-bb8b-2ed0828f26fd.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "15b9a62c-6f42-4f7e-bb8b-2ed0828f26fd",
+ "siteId": "person-jared-fernandez",
+ "label": "Jared Fernandez",
+ "source": "https://www.bostontrustwalden.com/team-member/jared-fernandez/",
+ "title": "Manager, Proxy Voting and ESG Analysis",
+ "orgName": "Boston Trust Walden",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15b9a62c-6f42-4f7e-bb8b-2ed0828f26fd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
+   "source": "https://www.bostontrustwalden.com/team-member/jared-fernandez/"
+  }
+ ]
+}

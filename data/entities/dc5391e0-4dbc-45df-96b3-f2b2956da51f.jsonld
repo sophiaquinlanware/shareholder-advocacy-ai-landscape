@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc5391e0-4dbc-45df-96b3-f2b2956da51f.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "dc5391e0-4dbc-45df-96b3-f2b2956da51f",
+ "siteId": "ev-meta-frontier-ai-framework",
+ "label": "Meta publishes its Frontier AI Framework",
+ "description": "Meta describes how it weighs cybersecurity and chemical and biological weapons risks when deciding whether to release its most advanced models, following a 2024 Seoul Summit commitment.",
+ "source": "https://about.fb.com/news/2025/02/meta-approach-frontier-ai/",
+ "date": "2025-02-03",
+ "lane": "labs",
+ "kind": "policy",
+ "actor": "Meta",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc5391e0-4dbc-45df-96b3-f2b2956da51f.jsonld",
+   "source": "https://about.fb.com/news/2025/02/meta-approach-frontier-ai/"
+  }
+ ]
+}

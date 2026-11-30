@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6ea25d09-9ccd-415f-8a61-d016edddf8e6.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "6ea25d09-9ccd-415f-8a61-d016edddf8e6",
+ "siteId": "person-steven-heim",
+ "label": "Steven Heim",
+ "source": "https://www.bostoncommonasset.com/team/steven-heim",
+ "title": "Director of Sustainability Research",
+ "orgName": "Boston Common Asset Management",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6ea25d09-9ccd-415f-8a61-d016edddf8e6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "source": "https://www.bostoncommonasset.com/team/steven-heim"
+  }
+ ]
+}

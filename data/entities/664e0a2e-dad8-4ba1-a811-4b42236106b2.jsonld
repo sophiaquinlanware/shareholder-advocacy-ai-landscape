@@ -1,0 +1,46 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/664e0a2e-dad8-4ba1-a811-4b42236106b2.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "664e0a2e-dad8-4ba1-a811-4b42236106b2",
+ "siteId": "crm-2026-dual-use-defense",
+ "label": "CRM 2026: Dual-use and Defense Technologies",
+ "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm",
+ "company": "CRM",
+ "year": 2026,
+ "topic": "High-risk deployment: military, surveillance and fossil fuels",
+ "subtopic": "Dual-use and military AI (Missionforce) and international humanitarian law risk",
+ "status": "excluded",
+ "proponent": "Open MIC, on behalf of Emily Scott",
+ "filingDeadline": "2025-12-25",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000009/crm-20250424.htm",
+ "meetingDate": "2026-05-28",
+ "statusReason": "Excluded by Salesforce under Rule 14a-8(b) and 14a-8(f)(1): the proponent did not give adequate proof of three years' continuous ownership after a deficiency notice. SEC staff said they would not object, based solely on the company's representation (February 10, 2026).",
+ "statusSourceUrl": "https://www.sec.gov/files/corpfin/no-action/14a-8/scottsalesforce21026.pdf",
+ "plainSummary": "Asks for an annual report summarizing Salesforce's dual-use and military AI projects.",
+ "plainSummarySource": "https://www.sec.gov/files/corpfin/no-action/14a-8/scottsalesforce21026.pdf",
+ "plainSummaryNote": "The resolution was not in a proxy statement; text from Exhibit A of the company's SEC notice.",
+ "askId": "ask-customer-due-diligence",
+ "category": "customer-use",
+ "campaignId": "CRM|ask-customer-due-diligence",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/664e0a2e-dad8-4ba1-a811-4b42236106b2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/664e0a2e-dad8-4ba1-a811-4b42236106b2.jsonld",
+   "source": "https://www.sec.gov/files/corpfin/no-action/14a-8/scottsalesforce21026.pdf"
+  }
+ ]
+}

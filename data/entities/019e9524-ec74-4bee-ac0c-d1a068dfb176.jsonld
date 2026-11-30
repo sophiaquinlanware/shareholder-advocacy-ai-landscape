@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/019e9524-ec74-4bee-ac0c-d1a068dfb176.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "019e9524-ec74-4bee-ac0c-d1a068dfb176",
+ "siteId": "shareaction",
+ "label": "ShareAction",
+ "description": "UK charity that runs investor initiatives and helps savers and investors co-file shareholder resolutions and question companies at AGMs.",
+ "source": "https://shareaction.org/savers-resource-hub/co-filing-resolutions",
+ "orgType": "advocacy nonprofit",
+ "website": "https://shareaction.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e301fc4f-5178-44b3-84fc-433dbf6c81a9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/019e9524-ec74-4bee-ac0c-d1a068dfb176.jsonld",
+   "source": "https://shareaction.org/about-us/our-team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7556760e-cd43-4daf-9b03-c2e8a3d30fbe.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/019e9524-ec74-4bee-ac0c-d1a068dfb176.jsonld",
+   "source": "https://shareaction.org/about-us/our-team"
+  }
+ ]
+}

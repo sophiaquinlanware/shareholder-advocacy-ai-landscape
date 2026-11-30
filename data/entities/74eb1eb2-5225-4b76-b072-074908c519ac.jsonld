@@ -1,0 +1,33 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74eb1eb2-5225-4b76-b072-074908c519ac.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "74eb1eb2-5225-4b76-b072-074908c519ac",
+ "siteId": "asia-research-engagement",
+ "label": "Asia Research and Engagement (ARE)",
+ "description": "Runs collaborative engagement programs that bring global institutional investors together to engage Asian companies on energy transition and protein transition.",
+ "source": "https://asiareengage.com/our-team/",
+ "orgType": "coalition",
+ "website": "https://asiareengage.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d0d401f-13bb-48e2-9c03-46f38571688e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74eb1eb2-5225-4b76-b072-074908c519ac.jsonld",
+   "source": "https://asiareengage.com/our-team/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c7bf24-0188-4642-a82c-d5c93d9035ae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74eb1eb2-5225-4b76-b072-074908c519ac.jsonld",
+   "source": "https://asiareengage.com/our-team/"
+  }
+ ]
+}

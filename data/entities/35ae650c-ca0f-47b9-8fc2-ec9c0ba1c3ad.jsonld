@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/35ae650c-ca0f-47b9-8fc2-ec9c0ba1c3ad.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "35ae650c-ca0f-47b9-8fc2-ec9c0ba1c3ad",
+ "siteId": "stepstone-group",
+ "label": "StepStone Group",
+ "description": "Private markets investment firm that manages and advises on private equity, infrastructure, credit and property.",
+ "source": "https://pip2026.unpri.org/amsterdam/agenda",
+ "orgType": "investor",
+ "website": "https://www.stepstonegroup.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ab5e332-3e06-495d-83f0-5fb91a7ce42c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/35ae650c-ca0f-47b9-8fc2-ec9c0ba1c3ad.jsonld",
+   "source": "https://pip2026.unpri.org/amsterdam/agenda"
+  }
+ ]
+}

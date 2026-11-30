@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe34219b-476f-4af0-8ecc-a9303fa2c853.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "fe34219b-476f-4af0-8ecc-a9303fa2c853",
+ "siteId": "person-jeremy-hubbard",
+ "label": "Jeremy Hubbard",
+ "source": "https://www.responsibleinvestment.org/events-news/conference/speaker/jeremy-hubbard",
+ "title": "Chief Technology and Data Officer",
+ "orgName": "Rest",
+ "aiFocus": "Speaker at the RIAA Conference Australia 2026 session on AI for responsible investors: use cases, risks and readiness",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe34219b-476f-4af0-8ecc-a9303fa2c853.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea61331e-5d3d-45bd-b392-af9eaad9846c.jsonld",
+   "source": "https://www.responsibleinvestment.org/events-news/conference/speaker/jeremy-hubbard"
+  }
+ ]
+}

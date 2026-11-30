@@ -1,0 +1,40 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58b088ac-7b96-4b0d-b651-08b8c18213c8.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "58b088ac-7b96-4b0d-b651-08b8c18213c8",
+ "siteId": "t-rowe-price",
+ "label": "T. Rowe Price",
+ "description": "Mutual fund family whose corporate governance team publishes reviews of each proxy season and votes under its own proxy voting guidelines.",
+ "source": "https://www.troweprice.com/en/us/insights/2026-pre-agm-season-review",
+ "orgType": "mutual fund family",
+ "website": "https://www.troweprice.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5576a400-c41f-4426-8716-d2cc24a930f5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58b088ac-7b96-4b0d-b651-08b8c18213c8.jsonld",
+   "source": "https://www.troweprice.com/en/us/insights/2026-pre-agm-season-review"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8c241ee-8182-4c6d-9fae-03482835c6df.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58b088ac-7b96-4b0d-b651-08b8c18213c8.jsonld",
+   "source": "https://www.troweprice.com/financial-intermediary/us/en/search.html/biokey/maria-elena-drew"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f23e884-fba1-4cdf-9e71-0124a0f0c8ea.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58b088ac-7b96-4b0d-b651-08b8c18213c8.jsonld",
+   "source": "https://www.troweprice.com/en/is/insights/2026-pre-agm-season-review"
+  }
+ ]
+}

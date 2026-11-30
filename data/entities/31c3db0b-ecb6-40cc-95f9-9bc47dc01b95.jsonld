@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/31c3db0b-ecb6-40cc-95f9-9bc47dc01b95.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "31c3db0b-ecb6-40cc-95f9-9bc47dc01b95",
+ "siteId": "co-ASML",
+ "label": "ASML Holding",
+ "tier": "chips",
+ "ticker": "ASML",
+ "exchange": "Euronext Amsterdam / Nasdaq",
+ "country": "Netherlands",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/31c3db0b-ecb6-40cc-95f9-9bc47dc01b95.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://www.asml.com/en/news/press-releases/2025/asml-mistral-ai-enter-strategic-partnership",
+   "date": "2025-09",
+   "description": "Led Series C with €1.3B for about 11% fully diluted stake; became largest shareholder."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:boardSeatOrObserver",
+   "relationLabel": "board seat or observer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/31c3db0b-ecb6-40cc-95f9-9bc47dc01b95.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://www.asml.com/en/news/press-releases/2025/asml-mistral-ai-enter-strategic-partnership",
+   "date": "2025-09",
+   "description": "ASML CFO Roger Dassen sits on Mistral's Strategic Committee (advisory)."
+  }
+ ]
+}

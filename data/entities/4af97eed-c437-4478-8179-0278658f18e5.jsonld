@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4af97eed-c437-4478-8179-0278658f18e5.jsonld",
+ "@type": [
+  "vocab:PublicEvent"
+ ],
+ "uuid": "4af97eed-c437-4478-8179-0278658f18e5",
+ "siteId": "ev-vanguard-investor-choice-2026",
+ "label": "Vanguard Investor Choice passes half a million participants",
+ "description": "Pass-through voting participation grew more than sixfold; no single voting policy got over 38% of selections.",
+ "source": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-vanguard-investor-choice-participation-grows-more-than-sixfold-surpassing-half-a-million-investors-092926.html",
+ "date": "2026-09-29",
+ "lane": "public",
+ "kind": "milestone",
+ "actor": "Vanguard",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/07b54a2e-a850-48f0-8644-6464b764824b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4af97eed-c437-4478-8179-0278658f18e5.jsonld",
+   "source": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-vanguard-investor-choice-participation-grows-more-than-sixfold-surpassing-half-a-million-investors-092926.html"
+  }
+ ]
+}

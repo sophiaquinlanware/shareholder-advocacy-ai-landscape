@@ -1,0 +1,108 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae3b8b0a-f4fa-4f91-b142-b759fc12340f.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "ae3b8b0a-f4fa-4f91-b142-b759fc12340f",
+ "siteId": "co-TSM",
+ "label": "TSMC",
+ "description": "2024 to 2025: TSMC was engaged by Parnassus on water and renewable energy (Parnassus Investments; 2025 Stewardship Report)",
+ "source": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/91360fd7-d84f-4f28-bc04-01cf1e43bcae/Parnassus%20Investments_Stewardship%20Report_2025_Web.pdf",
+ "ticker": "TSM",
+ "sectors": [
+  "data centers & compute"
+ ],
+ "shareholderRoute": "US-listed foreign issuer",
+ "tier": "chips",
+ "tiers": [
+  "chips"
+ ],
+ "basisType": "investor engagement",
+ "exchange": "Taiwan Stock Exchange / NYSE (ADR)",
+ "country": "Taiwan",
+ "size": {
+  "measure": "share of global foundry revenue (TrendForce)",
+  "segment": "foundry",
+  "value": 72.5,
+  "unit": "%",
+  "year": "2Q26",
+  "source_url": "https://www.trendforce.com/presscenter/news/20260909-13225.html",
+  "source_kind": "research firm estimate",
+  "quote": "TSMC maintained its lead with 2Q26 revenue nearing $40.2 billion, a 12.1% increase QoQ, capturing a 72.5% market share."
+ },
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:engagedDirectly",
+   "relationLabel": "engaged directly",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae3b8b0a-f4fa-4f91-b142-b759fc12340f.jsonld",
+   "source": "https://bostoncommonasset.com/stewardship-engagement/the-ai-buildout/",
+   "note": "AI governance outreach is part of the World Benchmarking Alliance Ethical AI initiative",
+   "steps": [
+    {
+     "title": "Asked TSMC about future emissions and declining water recycling at its Arizona and China sites, in an engagement on AI infrastructure; also part of WBA Ethical AI outreach (post published 2026-10-02; engagement date not stated)",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/the-ai-buildout/"
+    }
+   ]
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:engagedDirectly",
+   "relationLabel": "engaged directly",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae3b8b0a-f4fa-4f91-b142-b759fc12340f.jsonld",
+   "source": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/91360fd7-d84f-4f28-bc04-01cf1e43bcae/Parnassus%20Investments_Stewardship%20Report_2025_Web.pdf",
+   "steps": [
+    {
+     "date": "2025-H1",
+     "title": "Water quantity and quality risk engagement",
+     "source_url": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/91360fd7-d84f-4f28-bc04-01cf1e43bcae/Parnassus%20Investments_Stewardship%20Report_2025_Web.pdf",
+     "source_page": "22"
+    }
+   ]
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:manufacturesFor",
+   "relationLabel": "manufactures for",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae3b8b0a-f4fa-4f91-b142-b759fc12340f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+   "date": "2026-01",
+   "description": "Nvidia's 10-K says it uses foundries such as TSMC to produce its semiconductor wafers."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:manufacturesFor",
+   "relationLabel": "manufactures for",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae3b8b0a-f4fa-4f91-b142-b759fc12340f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f112255-dffa-429a-872a-3b4505b80168.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000018/amd-20251227.htm",
+   "date": "2026-02",
+   "description": "AMD relies on TSMC for all wafers for its microprocessor and GPU products at 7nm or smaller."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:manufacturesFor",
+   "relationLabel": "manufactures for",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae3b8b0a-f4fa-4f91-b142-b759fc12340f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10260cc3-7102-4e80-a469-7a8f931ee810.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+   "date": "2025-12",
+   "description": "About 95% of wafers made by Broadcom's contract manufacturers in fiscal 2025 were produced by TSMC."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:manufacturesFor",
+   "relationLabel": "manufactures for",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae3b8b0a-f4fa-4f91-b142-b759fc12340f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+   "source": "https://www.apple.com/newsroom/2026/10/apple-announces-american-manufacturing-program-partners-for-latest-iphone-lineup/",
+   "date": "2026-10",
+   "description": "TSMC's Arizona fab is producing more than 100 million chips for Apple products in 2026."
+  }
+ ]
+}

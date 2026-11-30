@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/816d047e-e4e4-4d33-aef3-3b0d81af0a22.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "816d047e-e4e4-4d33-aef3-3b0d81af0a22",
+ "siteId": "phoenix-group",
+ "label": "Phoenix Group",
+ "description": "UK long-term savings group whose Head of Stewardship sits on the Climate Action 100+ global Steering Committee.",
+ "source": "https://www.climateaction100.org/about/",
+ "orgType": "asset owner",
+ "website": "https://www.standardlifeplc.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ab354345-d98a-4f5b-9968-18f438303be0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/816d047e-e4e4-4d33-aef3-3b0d81af0a22.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  }
+ ]
+}

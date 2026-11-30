@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5040f852-921c-4b66-87ee-27f837bb40ce.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "5040f852-921c-4b66-87ee-27f837bb40ce",
+ "siteId": "person-nimrit-kang-cfa",
+ "label": "Nimrit Kang, CFA",
+ "source": "https://northstarasset.com/team/",
+ "title": "Chief Investment Officer",
+ "orgName": "NorthStar Asset Management",
+ "aiFocus": "Directs strategy at NorthStar, whose 2025-26 activism included a responsible AI proposal at Salesforce and AI water-risk work at Digital Realty",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5040f852-921c-4b66-87ee-27f837bb40ce.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "source": "https://northstarasset.com/team/"
+  }
+ ]
+}

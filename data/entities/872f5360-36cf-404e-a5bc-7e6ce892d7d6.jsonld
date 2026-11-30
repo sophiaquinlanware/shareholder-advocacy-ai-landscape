@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/872f5360-36cf-404e-a5bc-7e6ce892d7d6.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "872f5360-36cf-404e-a5bc-7e6ce892d7d6",
+ "siteId": "ev-bis-diffusion-rescission",
+ "label": "BIS rescinds the AI Diffusion Rule and issues chip guidance",
+ "description": "BIS said it would not enforce the diffusion rule and would replace it, and warned that using Huawei Ascend chips anywhere risks violating US export controls, with diligence expectations for chips used to train Chinese models.",
+ "source": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
+ "date": "2025-05-13",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Commerce Department, Bureau of Industry and Security",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/872f5360-36cf-404e-a5bc-7e6ce892d7d6.jsonld",
+   "source": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
+   "explanation": "Commerce rescinded the rule before its May 15, 2025 compliance date and promised a replacement."
+  }
+ ]
+}

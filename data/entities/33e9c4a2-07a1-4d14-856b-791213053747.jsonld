@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33e9c4a2-07a1-4d14-856b-791213053747.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "33e9c4a2-07a1-4d14-856b-791213053747",
+ "siteId": "ev-g20-ai-principles",
+ "label": "G20 ministers endorse the G20 AI Principles",
+ "description": "Meeting in Tsukuba, Japan on 8-9 June 2019, G20 ministers commit to a human-centered approach to AI guided by non-binding G20 AI Principles drawn from the OECD Recommendation on AI.",
+ "source": "http://www.g20.utoronto.ca/2019/2019-g20-trade.html",
+ "date": "2019-06-09",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "G20 trade and digital economy ministers",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33e9c4a2-07a1-4d14-856b-791213053747.jsonld",
+   "source": "http://www.g20.utoronto.ca/2019/2019-g20-trade.html",
+   "explanation": "The G20 AI Principles annexed to the Tsukuba statement are drawn from the OECD Recommendation on AI."
+  }
+ ]
+}

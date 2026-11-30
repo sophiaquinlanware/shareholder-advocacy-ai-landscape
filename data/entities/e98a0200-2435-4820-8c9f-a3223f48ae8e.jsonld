@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e98a0200-2435-4820-8c9f-a3223f48ae8e.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "e98a0200-2435-4820-8c9f-a3223f48ae8e",
+ "siteId": "ev-cn-deep-synthesis-provisions",
+ "label": "China publishes the Deep Synthesis Provisions",
+ "description": "In force from January 10, 2023, providers of deepfake and other synthetic text, voice, image and video services must label generated content, keep logs, manage training data security, get separate consent before editing a person's face or voice, and not produce fake news. Providers with public-opinion capacity, and their technical supporters, must file under the algorithm registry.",
+ "source": "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm",
+ "date": "2022-12-11",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Cyberspace Administration of China; MIIT; Ministry of Public Security",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e98a0200-2435-4820-8c9f-a3223f48ae8e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
+   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+   "explanation": "The labeling measures name the Deep Synthesis Provisions as a basis and implement their Articles 16 and 17."
+  }
+ ]
+}

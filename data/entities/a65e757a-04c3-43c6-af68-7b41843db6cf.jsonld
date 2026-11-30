@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a65e757a-04c3-43c6-af68-7b41843db6cf.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "a65e757a-04c3-43c6-af68-7b41843db6cf",
+ "siteId": "person-jenni-black",
+ "label": "Jenni Black",
+ "source": "https://www.worldbenchmarkingalliance.org/profile/jenni-black",
+ "title": "Head of Company and Industry Engagement",
+ "orgName": "World Benchmarking Alliance",
+ "aiFocus": "Gave the ethical AI session at the ICGN Summer Conference 2026 in Amsterdam",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a65e757a-04c3-43c6-af68-7b41843db6cf.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+   "source": "https://www.worldbenchmarkingalliance.org/profile/jenni-black"
+  }
+ ]
+}

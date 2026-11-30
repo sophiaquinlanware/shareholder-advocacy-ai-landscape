@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4905c69b-0cd7-42b5-9e58-4f8bddef53ac.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "4905c69b-0cd7-42b5-9e58-4f8bddef53ac",
+ "siteId": "ev-uk-bletchley-declaration",
+ "label": "Bletchley Declaration on frontier AI safety",
+ "description": "28 countries and the EU agreed that frontier AI developers have a strong responsibility for the safety of their systems, including through testing and evaluation. It is a nonbinding statement with no company duties.",
+ "source": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023",
+ "date": "2023-11-01",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "UK Government (AI Safety Summit)",
+ "jurisdiction": "UK",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4905c69b-0cd7-42b5-9e58-4f8bddef53ac.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efcd4e29-2e11-4bc3-bc0e-9d791835d3ad.jsonld",
+   "source": "https://www.gov.uk/government/publications/ai-safety-institute-overview/introducing-the-ai-safety-institute",
+   "explanation": "The UK announced the AI Safety Institute at the Bletchley Park summit."
+  }
+ ]
+}

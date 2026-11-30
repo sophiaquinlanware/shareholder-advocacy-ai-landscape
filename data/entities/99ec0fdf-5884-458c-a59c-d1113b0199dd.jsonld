@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99ec0fdf-5884-458c-a59c-d1113b0199dd.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "99ec0fdf-5884-458c-a59c-d1113b0199dd",
+ "siteId": "whistle-stop-capital",
+ "label": "Whistle Stop Capital",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/94a5ef61-749e-46a0-a51a-8afabfca8abc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99ec0fdf-5884-458c-a59c-d1113b0199dd.jsonld",
+   "source": "https://whistlestop.capital/team"
+  }
+ ]
+}

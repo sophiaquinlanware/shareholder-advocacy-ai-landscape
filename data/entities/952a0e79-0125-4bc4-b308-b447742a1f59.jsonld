@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/952a0e79-0125-4bc4-b308-b447742a1f59.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "952a0e79-0125-4bc4-b308-b447742a1f59",
+ "siteId": "person-jennifer-conovitz",
+ "label": "Jennifer Conovitz",
+ "source": "https://comptroller.nyc.gov/wp-content/uploads/documents/2025-Postseason-Report.pdf",
+ "title": "Special Counsel for Corporate Governance and Responsible Investment",
+ "orgName": "NYC Comptroller's Office (Bureau of Asset Management)",
+ "aiFocus": "Credited on the NYC pension funds' 2025 postseason report, which covers AI and human rights proposals at Uber and Lyft and Uber's commitment to publish Responsible AI Principles",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/952a0e79-0125-4bc4-b308-b447742a1f59.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld",
+   "source": "https://comptroller.nyc.gov/wp-content/uploads/documents/2025-Postseason-Report.pdf"
+  }
+ ]
+}

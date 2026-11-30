@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9074eb11-c4b5-41d5-a18a-cdbd26738f05.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "9074eb11-c4b5-41d5-a18a-cdbd26738f05",
+ "siteId": "person-edmond-ho",
+ "label": "Edmond Ho",
+ "source": "https://www.vcim.ca/team-members/edmond-ho",
+ "title": "Associate Portfolio Manager, ESG",
+ "orgName": "Vancity Investment Management",
+ "aiFocus": "Supports execution of VCIM's shareholder engagement and ESG strategy; VCIM's ESG team filed the 2026 AI-misinformation proposal at Alphabet",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9074eb11-c4b5-41d5-a18a-cdbd26738f05.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
+   "source": "https://www.vcim.ca/team-members/edmond-ho"
+  }
+ ]
+}

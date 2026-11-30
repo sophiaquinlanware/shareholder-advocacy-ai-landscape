@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60f62b1d-e871-4fc4-a7aa-06e2e5fefd4c.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "60f62b1d-e871-4fc4-a7aa-06e2e5fefd4c",
+ "siteId": "person-morrigan-simpson-marran",
+ "label": "Morrigan Simpson-Marran",
+ "source": "https://www.vcim.ca/team-members/morrigan-simpson-marran",
+ "title": "Investment Analyst, ESG",
+ "orgName": "Vancity Investment Management",
+ "aiFocus": "Engages listed companies on social, environmental and governance issues on VCIM's ESG team, which filed the 2026 AI-misinformation proposal at Alphabet",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60f62b1d-e871-4fc4-a7aa-06e2e5fefd4c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
+   "source": "https://www.vcim.ca/team-members/morrigan-simpson-marran"
+  }
+ ]
+}

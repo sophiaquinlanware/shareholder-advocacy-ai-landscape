@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/af370aa7-d36f-42ce-8af4-e1258ea9c8bb.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "af370aa7-d36f-42ce-8af4-e1258ea9c8bb",
+ "siteId": "person-serena-chan",
+ "label": "Serena Chan",
+ "source": "https://share.ca/about/team/",
+ "title": "Shareholder Advocacy Specialist",
+ "orgName": "SHARE (Shareholder Association for Research and Education)",
+ "aiFocus": "Engages companies and investors on human rights and decent work practices in SHARE's human rights program; no AI-specific engagement found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/af370aa7-d36f-42ce-8af4-e1258ea9c8bb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
+   "source": "https://share.ca/about/team/"
+  }
+ ]
+}

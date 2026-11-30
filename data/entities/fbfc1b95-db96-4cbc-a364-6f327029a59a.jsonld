@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbfc1b95-db96-4cbc-a364-6f327029a59a.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "fbfc1b95-db96-4cbc-a364-6f327029a59a",
+ "siteId": "person-eric-darrisaw",
+ "label": "Rev. Eric Darrisaw",
+ "source": "https://www.iccr.org/board-of-directors/",
+ "title": "Director, COGIC First Ecclesiastical Jurisdiction of Eastern New York Urban Initiatives and Social Justice Ministry; ICCR board member",
+ "orgName": "Church of God in Christ (COGIC)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbfc1b95-db96-4cbc-a364-6f327029a59a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c133beab-ed7f-463b-ae21-052c4a01f10b.jsonld",
+   "source": "https://www.iccr.org/board-of-directors/"
+  }
+ ]
+}

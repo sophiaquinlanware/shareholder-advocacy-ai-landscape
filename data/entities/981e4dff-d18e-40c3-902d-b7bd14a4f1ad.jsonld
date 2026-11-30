@@ -1,0 +1,135 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+ "@type": [
+  "cids:Organization",
+  "vocab:FrontierLab"
+ ],
+ "uuid": "981e4dff-d18e-40c3-902d-b7bd14a4f1ad",
+ "siteId": "lab-mistral",
+ "label": "Mistral AI",
+ "description": "French open-weight/sovereign AI lab; €3B Series D led by Samsung, Sept 2026.",
+ "source": "https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/",
+ "status": "private",
+ "tier": "labs",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://dealroom.co/news/140157-microsoft-commits-multibillion-dollar-deal-to-fund-mistrals-european-ai/",
+   "date": "2026-07",
+   "description": "Small stake from 2024 investment; no new equity in 2026 deal (amount UNVERIFIED)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:revenueShareCommercialAgreement",
+   "relationLabel": "revenue share/commercial agreement",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://news.microsoft.com/source/2026/07/21/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control/",
+   "date": "2026-07",
+   "description": "Multibillion-dollar commitment to use Mistral's European GPU capacity; Mistral models in Foundry/Copilot Studio; joint sales."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/",
+   "date": "2026-09",
+   "description": "Existing backer that invested again in €3B Series D."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:chipSupplier",
+   "relationLabel": "chip supplier",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://siliconangle.com/2026/07/21/mistral-ai-strikes-multibillion-deal-microsoft-build-azure-infrastructure-europe/",
+   "date": "2026-07",
+   "description": "Mistral adding thousands of Vera Rubin GPUs to French data centers."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/",
+   "date": "2026-09",
+   "description": "Salesforce Ventures invested again in €3B Series D."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://techcrunch.com/2026/09/08/mistral-raises-e3b-as-sovereign-ai-becomes-big-business/",
+   "date": "2026-09",
+   "description": "Led Mistral's €3B Series D (~€21B valuation)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/31c3db0b-ecb6-40cc-95f9-9bc47dc01b95.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://www.asml.com/en/news/press-releases/2025/asml-mistral-ai-enter-strategic-partnership",
+   "date": "2025-09",
+   "description": "Led Series C with €1.3B for about 11% fully diluted stake; became largest shareholder."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:boardSeatOrObserver",
+   "relationLabel": "board seat or observer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/31c3db0b-ecb6-40cc-95f9-9bc47dc01b95.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "source": "https://www.asml.com/en/news/press-releases/2025/asml-mistral-ai-enter-strategic-partnership",
+   "date": "2025-09",
+   "description": "ASML CFO Roger Dassen sits on Mistral's Strategic Committee (advisory)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7fe4b6ee-81b4-486d-a04f-8aa54635f9ac.jsonld",
+   "source": "https://www.thorn.org/press-releases/thorn-atih-generative-ai-principles/",
+   "quote": "Anthropic, Civitai, Google, Meta, Metaphysic, Microsoft, Mistral AI, OpenAI, and Stability AI",
+   "date": "2024-04-23",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Named in Thorn's list of committing companies."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
+   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+   "quote": "The UK and Republic of Korea governments announced that the following organisations have agreed to the Frontier AI Safety Commitments:",
+   "date": "2024-05-21",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "On the UK government's signatory list."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+   "quote": "Signatories of the code of practice",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Named on the Commission's list of signatories."
+  }
+ ]
+}

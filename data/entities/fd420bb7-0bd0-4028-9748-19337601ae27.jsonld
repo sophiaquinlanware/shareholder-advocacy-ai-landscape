@@ -1,0 +1,64 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "fd420bb7-0bd0-4028-9748-19337601ae27",
+ "siteId": "ev-sec-14a8-rescission-proposal",
+ "label": "SEC proposes rescinding Rule 14a-8 and amending Rule 14a-4",
+ "description": "Release 34-106383, File S7-2026-32 (September 16, 2026; 91 FR 59904), would end the federal shareholder proposal rule and amend Rule 14a-4, leaving proposals to state law and company governing documents. Comments were due November 20, 2026. It is a proposal, not a final rule.",
+ "source": "https://www.sec.gov/rules/proposed/2026/34-106383.pdf",
+ "date": "2026-09-16",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "SEC",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ca8bd91-8d9c-4c54-bf2b-485fa38a2385.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+   "source": "https://news.ballotpedia.org/2026/09/09/sec-moves-to-eliminate-shareholder-proposal-rule-shift-power-to-states-2/",
+   "explanation": "Rule cleared interagency review and was then proposed for public comment."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/624eeb8c-9b17-482e-a04b-5caee53fc02f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+   "source": "https://corpgov.law.harvard.edu/2026/09/23/sec-proposes-to-rescind-rule-14a-8/",
+   "explanation": "Release notes Texas is the only state with a shareholder proposal law."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/04e188c6-dcdf-4db5-876e-9f53cdb4e656.jsonld",
+   "source": "https://www.sec.gov/rules-regulations/public-comments/s7-2026-32",
+   "explanation": "Proposal opened File S7-2026-32 for public comment."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6f941e6-01d9-42f1-9107-f83732c1168a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+   "source": "https://www.cohenmilstein.com/the-end-of-the-federal-shareholder-proposal-rule-the-secs-effort-to-rescind-rule-14a-8/",
+   "explanation": "CII publicly opposed the proposal on its release day."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3c409572-d7fd-48e3-87b5-50ad87c9841b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+   "source": "https://www.osc.ny.gov/press/releases/2026/09/nys-comptroller-dinapoli-and-nyc-comptroller-levine-statement-secs-plan-silence-shareholders-public",
+   "explanation": "Joint statement opposing the rescission proposal."
+  }
+ ]
+}

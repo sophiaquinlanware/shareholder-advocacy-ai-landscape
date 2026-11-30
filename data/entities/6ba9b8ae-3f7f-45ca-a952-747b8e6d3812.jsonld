@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6ba9b8ae-3f7f-45ca-a952-747b8e6d3812.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "6ba9b8ae-3f7f-45ca-a952-747b8e6d3812",
+ "siteId": "achmea-investment-management",
+ "label": "Achmea Investment Management",
+ "description": "Dutch manager whose engagement program covers climate, biodiversity, human rights and health, and whose Q4 2025 voting report names responsible AI use as a focus area.",
+ "source": "https://www.achmeainvestmentmanagement.nl/-/media/Files/AchmeaIM/Documenten-Inst-en-Part/AIM-Corporate-Governance-en-Stemverslag-Q4-2025.pdf",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.achmeainvestmentmanagement.nl",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6ba9b8ae-3f7f-45ca-a952-747b8e6d3812.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  }
+ ]
+}

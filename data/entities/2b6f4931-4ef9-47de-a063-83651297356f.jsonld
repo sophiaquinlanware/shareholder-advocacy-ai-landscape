@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2b6f4931-4ef9-47de-a063-83651297356f.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "2b6f4931-4ef9-47de-a063-83651297356f",
+ "siteId": "ev-amazon-rekognition-moratorium",
+ "label": "Amazon pauses police use of Rekognition for one year",
+ "description": "Amazon announces a one-year moratorium on police use of its Rekognition facial recognition technology, with exceptions for groups fighting human trafficking and finding missing children.",
+ "source": "https://www.aboutamazon.com/news/policy-news-views/we-are-implementing-a-one-year-moratorium-on-police-use-of-rekognition",
+ "date": "2020-06-10",
+ "lane": "companies",
+ "kind": "response",
+ "actor": "Amazon",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2b6f4931-4ef9-47de-a063-83651297356f.jsonld",
+   "source": "https://www.aboutamazon.com/news/policy-news-views/we-are-implementing-a-one-year-moratorium-on-police-use-of-rekognition"
+  }
+ ]
+}

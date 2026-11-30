@@ -1,0 +1,40 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9714610-0720-410f-bb99-d45b87c3e698.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "e9714610-0720-410f-bb99-d45b87c3e698",
+ "siteId": "market-forces",
+ "label": "Market Forces",
+ "description": "Climate finance campaign group that, with Kiko Network and Rainforest Action Network, filed climate shareholder proposals at Japan's three megabanks and Chubu Electric Power in 2024.",
+ "source": "https://kikonet.org/en/content/34616",
+ "orgType": "advocacy nonprofit",
+ "website": "https://www.marketforces.org.au",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a9bae058-a5ec-4ec7-a395-2492d7b74b3d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9714610-0720-410f-bb99-d45b87c3e698.jsonld",
+   "source": "https://www.marketforces.org.au/about-us/our-team/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e7bac5b3-8e6b-4d0b-8df2-0ed3b7322e72.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9714610-0720-410f-bb99-d45b87c3e698.jsonld",
+   "source": "https://www.marketforces.org.au/about-us/our-team/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e34d55bf-245a-434e-878a-ec6424dc8b68.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9714610-0720-410f-bb99-d45b87c3e698.jsonld",
+   "source": "https://www.marketforces.org.au/about-us/our-team/"
+  }
+ ]
+}

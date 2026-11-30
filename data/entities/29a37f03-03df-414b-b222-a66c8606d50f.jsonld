@@ -1,0 +1,47 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29a37f03-03df-414b-b222-a66c8606d50f.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "29a37f03-03df-414b-b222-a66c8606d50f",
+ "siteId": "org-apollo-research",
+ "label": "Apollo Research",
+ "description": "Its goal is to secure frontier AI systems across development, deployment, and governance.",
+ "source": "https://www.apolloresearch.ai/about",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit research",
+ "focus": [
+  "safety and alignment",
+  "evaluation"
+ ],
+ "website": "https://www.apolloresearch.ai",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:evaluated",
+   "relationLabel": "evaluated",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29a37f03-03df-414b-b222-a66c8606d50f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+   "source": "https://www.apolloresearch.ai/science",
+   "quote": "We found that o1 has the capability to do basic in-context scheming",
+   "date": "2024-12-05",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Apollo's pre-deployment evaluation as listed on its science page; the primary document is the OpenAI o1 system card."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:announcedAPartnershipWith",
+   "relationLabel": "announced a partnership with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29a37f03-03df-414b-b222-a66c8606d50f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+   "source": "https://www.apolloresearch.ai/science/stress-testing-deliberative-alignment-for-anti-scheming-training",
+   "quote": "We partnered with OpenAI to assess frontier language models for early signs of scheming",
+   "date": "2025-09-17",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

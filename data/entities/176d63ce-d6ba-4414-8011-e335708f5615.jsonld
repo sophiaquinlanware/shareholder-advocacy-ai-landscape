@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/176d63ce-d6ba-4414-8011-e335708f5615.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "176d63ce-d6ba-4414-8011-e335708f5615",
+ "siteId": "ev-apple-aflcio-vote-2024",
+ "label": "Apple shareholders reject AFL-CIO AI transparency proposal",
+ "description": "Proposal sought a report on Apple's AI use and ethics. Apple said it already provides AI transparency. It received 37.5% of votes cast for and against, per Apple's 8-K.",
+ "source": "https://www.sec.gov/Archives/edgar/data/320193/000114036124010155/ny20022580x1_8k.htm",
+ "date": "2024-02-28",
+ "lane": "investors",
+ "kind": "campaign",
+ "actor": "AFL-CIO Equity Index Funds; Apple",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/176d63ce-d6ba-4414-8011-e335708f5615.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/320193/000114036124010155/ny20022580x1_8k.htm"
+  }
+ ]
+}

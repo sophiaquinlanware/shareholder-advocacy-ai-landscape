@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ef7592aa-a558-431f-9a9b-34040e1c50d9.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "ef7592aa-a558-431f-9a9b-34040e1c50d9",
+ "siteId": "ev-msft-lobbying-ai-vote-2021",
+ "label": "38% back Microsoft proposal on lobbying and its AI principles",
+ "description": "Proposal asked Microsoft to report on whether its lobbying aligns with its policies on AI, human rights and racial justice, citing facial recognition and border work; it got 38.04% of votes cast, per Microsoft's 8-K.",
+ "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312521343711/d205343d8k.htm",
+ "date": "2021-11-30",
+ "lane": "investors",
+ "kind": "campaign",
+ "actor": "Sisters of St. Joseph of Peace and five co-filers; Microsoft",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ef7592aa-a558-431f-9a9b-34040e1c50d9.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312521343711/d205343d8k.htm"
+  }
+ ]
+}

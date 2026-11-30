@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dbb9e84a-0fad-4ae5-97f0-ec117d7ab322.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "dbb9e84a-0fad-4ae5-97f0-ec117d7ab322",
+ "siteId": "ev-cn-ai-agents-opinions",
+ "label": "China issues Implementation Opinions on AI agents",
+ "description": "Sets principles for AI agents and tiered governance: in sensitive and key sectors, agents face filing, testing and recall of problem products, while low-risk uses rely on self-testing and reporting; it also targets addiction and emotional dependence risks for minors and older people.",
+ "source": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm",
+ "date": "2026-05-08",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Cyberspace Administration of China; NDRC; MIIT",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54a8310-f7f4-4ffa-bf09-59a46d40bb57.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dbb9e84a-0fad-4ae5-97f0-ec117d7ab322.jsonld",
+   "source": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm",
+   "explanation": "The agent opinions state they were made to implement the State Council AI Plus opinions."
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe4c2e35-b92d-44ca-a982-695741e5db36.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "fe4c2e35-b92d-44ca-a982-695741e5db36",
+ "siteId": "person-kirsty-jenkinson",
+ "label": "Kirsty Jenkinson",
+ "source": "https://www.ai-cio.com/news/calstrs-names-senior-investment-director-for-private-markets-sustainable-investments-stewardship/",
+ "title": "Senior Investment Director, Private Markets and Sustainable Investment & Stewardship Strategies",
+ "orgName": "CalSTRS",
+ "verified": "2025-08",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe4c2e35-b92d-44ca-a982-695741e5db36.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d06cce8b-fbf4-4d43-b11d-63d5a0bb83ca.jsonld",
+   "source": "https://www.ai-cio.com/news/calstrs-names-senior-investment-director-for-private-markets-sustainable-investments-stewardship/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d5300157-0d83-4584-b39e-75d97bbc2b36.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe4c2e35-b92d-44ca-a982-695741e5db36.jsonld",
+   "source": "https://www.esgtoday.com/calstrs-appoints-nick-abel-as-director-of-sustainable-investment-and-stewardship-strategies",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1025ad9-861c-4ed4-a048-bf8b5d8c23e8.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "c1025ad9-861c-4ed4-a048-bf8b5d8c23e8",
+ "siteId": "ev-ftc-take-it-down-enforcement",
+ "label": "FTC begins enforcing TAKE IT DOWN Act platform duties",
+ "description": "Platform removal duties took effect May 19, 2026; the FTC sent warning letters to 12 operators of nudify tools, after reminder letters to 15 major platforms including Alphabet, Amazon, Apple, Meta and Microsoft.",
+ "source": "https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-sends-warning-letters-companies-about-compliance-take-it-down-act",
+ "date": "2026-05-19",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Federal Trade Commission",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5171e750-2df6-480f-968c-8c2bc4eaf084.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1025ad9-861c-4ed4-a048-bf8b5d8c23e8.jsonld",
+   "source": "https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-sends-warning-letters-companies-about-compliance-take-it-down-act",
+   "explanation": "The Act gave platforms one year to set up removal processes, enforced by the FTC from May 19, 2026."
+  }
+ ]
+}

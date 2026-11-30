@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6399ee3f-b4d4-4d4c-9df7-1e73dbe6ff12.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "6399ee3f-b4d4-4d4c-9df7-1e73dbe6ff12",
+ "siteId": "person-hyewon-han",
+ "label": "Hyewon Han",
+ "source": "https://www.trilliuminvest.com/team/hyewon-han",
+ "title": "Director of Shareholder Advocacy",
+ "orgName": "Trillium Asset Management",
+ "aiFocus": "Director on Trillium's shareholder advocacy team; Trillium co-filed 2026 AI data center climate proposals at Amazon, Meta and Alphabet; no individually sourced AI filing found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6399ee3f-b4d4-4d4c-9df7-1e73dbe6ff12.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+   "source": "https://www.trilliuminvest.com/team/hyewon-han"
+  }
+ ]
+}

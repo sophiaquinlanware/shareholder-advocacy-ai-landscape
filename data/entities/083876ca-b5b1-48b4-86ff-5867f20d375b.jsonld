@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/083876ca-b5b1-48b4-86ff-5867f20d375b.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "083876ca-b5b1-48b4-86ff-5867f20d375b",
+ "siteId": "person-fiona-manning",
+ "label": "Fiona Manning",
+ "source": "https://acsi.org.au/about/our-team",
+ "title": "Acting Executive Manager, Stewardship",
+ "orgName": "Australian Council of Superannuation Investors (ACSI)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/083876ca-b5b1-48b4-86ff-5867f20d375b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
+   "source": "https://acsi.org.au/about/our-team"
+  }
+ ]
+}

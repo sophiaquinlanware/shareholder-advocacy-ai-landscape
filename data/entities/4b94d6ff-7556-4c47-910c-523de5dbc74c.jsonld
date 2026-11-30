@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4b94d6ff-7556-4c47-910c-523de5dbc74c.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "4b94d6ff-7556-4c47-910c-523de5dbc74c",
+ "siteId": "clean-yield-asset-management",
+ "label": "Clean Yield Asset Management",
+ "description": "Vermont adviser that files shareholder proposals for clients, including a 2023 Walmart proposal on reproductive rights and data privacy and political spending proposals at Cigna and FedEx.",
+ "source": "https://cleanyield.com/shareholder-advocacy/",
+ "orgType": "wealth manager/adviser",
+ "website": "https://cleanyield.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1bf1e5ed-3377-4b74-a6a4-ec7e908e29ac.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4b94d6ff-7556-4c47-910c-523de5dbc74c.jsonld",
+   "source": "https://cleanyield.com/team/"
+  }
+ ]
+}

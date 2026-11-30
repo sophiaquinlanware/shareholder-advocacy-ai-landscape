@@ -1,0 +1,113 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb1c01e0-179c-4d96-854a-1ef08383073d.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "bb1c01e0-179c-4d96-854a-1ef08383073d",
+ "siteId": "axa-im",
+ "label": "AXA Investment Managers",
+ "description": "Global asset manager; co-filer at Meta 2023.",
+ "source": "https://collaborate.unpri.org/group/17361/home",
+ "orgType": "other",
+ "website": "https://www.axa-im.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb1c01e0-179c-4d96-854a-1ef08383073d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc6d298e-dcbd-4846-965f-85344ec66690.jsonld",
+   "source": "https://collaborate.unpri.org/group/17361/home"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:engagedDirectly",
+   "relationLabel": "engaged directly",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb1c01e0-179c-4d96-854a-1ef08383073d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "source": "https://core.axa-im.com/sites/core/files/2025-03/STEWARDSHIP_2024-FinalB.pdf",
+   "note": "as part of the Big Tech and Human Rights coalition",
+   "steps": [
+    {
+     "date": "2024",
+     "title": "Met Microsoft ahead of its 2024 AGM to understand its approach to responsible AI, as a member of the Big Tech and Human Rights coalition; the meeting concerned a shareholder proposal on AI-generated misinformation, which AXA IM did not support",
+     "source_url": "https://core.axa-im.com/sites/core/files/2025-03/STEWARDSHIP_2024-FinalB.pdf",
+     "source_page": "64"
+    }
+   ]
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:engagedDirectly",
+   "relationLabel": "engaged directly",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb1c01e0-179c-4d96-854a-1ef08383073d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "source": "https://nordics.axa-im.com/sites/nordics/files/2025-03/AXA-IM-STEWARDSHIP2023-REPORT%20(1).pdf",
+   "note": "letter sent through the Big Tech and Human Rights initiative; the regular meetings are on human rights and privacy, with AI named as a risk driver. The same case study (p. 23) says AXA IM co-filed a 2023 proposal asking Alphabet for more information on its algorithmic systems.",
+   "steps": [
+    {
+     "date": "2023",
+     "title": "Reports it has engaged Alphabet since 2019, meeting the company regularly on human rights and privacy (noting growing AI adoption may raise privacy and discrimination risks), and in 2023 wrote to Alphabet through the Big Tech and Human Rights initiative on human rights risks of its products and business model, with discussions to start in 2024",
+     "source_url": "https://nordics.axa-im.com/sites/nordics/files/2025-03/AXA-IM-STEWARDSHIP2023-REPORT%20(1).pdf",
+     "source_page": "23"
+    }
+   ]
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb1c01e0-179c-4d96-854a-1ef08383073d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/466b4b9a-99e2-4d01-99f1-f5d1bcfc8217.jsonld",
+   "proposals": [
+    "meta-2023-targeted-ads-hr"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb1c01e0-179c-4d96-854a-1ef08383073d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/387532b9-8a3f-43e4-9a85-1e30d8729c3b.jsonld",
+   "proposals": [
+    "meta-2023-targeted-ads-hr"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb1c01e0-179c-4d96-854a-1ef08383073d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
+   "proposals": [
+    "meta-2023-targeted-ads-hr"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb1c01e0-179c-4d96-854a-1ef08383073d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e3ef14-e9d2-4940-bfa1-8d7b577d9564.jsonld",
+   "proposals": [
+    "meta-2023-targeted-ads-hr"
+   ],
+   "weight": 1
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiledWith",
+   "relationLabel": "co-filed with",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb1c01e0-179c-4d96-854a-1ef08383073d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
+   "proposals": [
+    "meta-2023-targeted-ads-hr"
+   ],
+   "weight": 1
+  }
+ ]
+}

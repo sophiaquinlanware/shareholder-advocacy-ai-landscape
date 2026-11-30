@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0ea8c9-fc5b-4cdc-852b-a479f457b979.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "de0ea8c9-fc5b-4cdc-852b-a479f457b979",
+ "siteId": "ev-eu-dsa-meta-minors-findings",
+ "label": "Commission preliminarily finds Meta breaches DSA on under-13 users",
+ "description": "Preliminary findings say Facebook and Instagram fail to identify, assess and reduce the risk of children under 13 using them, since a false birthdate is not checked.",
+ "source": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failing-prevent-minors-under-13",
+ "date": "2026-04-29",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Commission",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fb1813bc-bc18-45f9-ba18-89eb30b869ba.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0ea8c9-fc5b-4cdc-852b-a479f457b979.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failing-prevent-minors-under-13",
+   "explanation": "The Commission used its 2025 minors guidelines as a benchmark in its preliminary findings against Meta."
+  }
+ ]
+}

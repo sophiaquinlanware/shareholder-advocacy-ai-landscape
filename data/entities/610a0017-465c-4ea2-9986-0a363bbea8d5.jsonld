@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610a0017-465c-4ea2-9986-0a363bbea8d5.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "610a0017-465c-4ea2-9986-0a363bbea8d5",
+ "siteId": "miller-howard-investments",
+ "label": "Miller/Howard Investments",
+ "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
+ "orgType": "investor",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610a0017-465c-4ea2-9986-0a363bbea8d5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
+   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
+   "date": "2024-04"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a46c3209-d4df-467a-8470-ad48636a6451.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610a0017-465c-4ea2-9986-0a363bbea8d5.jsonld",
+   "source": "https://mhinvest.com/people"
+  }
+ ]
+}

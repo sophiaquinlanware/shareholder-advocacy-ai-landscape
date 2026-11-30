@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1bf1e5ed-3377-4b74-a6a4-ec7e908e29ac.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "1bf1e5ed-3377-4b74-a6a4-ec7e908e29ac",
+ "siteId": "person-elizabeth-levy-cfa",
+ "label": "Elizabeth Levy, CFA",
+ "source": "https://cleanyield.com/team/",
+ "title": "Managing Director and Portfolio Manager",
+ "orgName": "Clean Yield Asset Management",
+ "aiFocus": "Wrote Clean Yield's 2026 shareholder advocacy report, which records votes for AI use and oversight proposals at Alphabet and Meta",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1bf1e5ed-3377-4b74-a6a4-ec7e908e29ac.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4b94d6ff-7556-4c47-910c-523de5dbc74c.jsonld",
+   "source": "https://cleanyield.com/team/"
+  }
+ ]
+}

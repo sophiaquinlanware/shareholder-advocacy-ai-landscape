@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c3dfd594-22bb-45bd-8f6e-97bea6c9802c.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "c3dfd594-22bb-45bd-8f6e-97bea6c9802c",
+ "siteId": "person-veena-ramani",
+ "label": "Veena Ramani",
+ "source": "https://www.mapension.com/wp-content/uploads/2026/01/Stwardship-and-Sustainability-2025-Stewardship-and-Sustainability-Meeting-Minutes-11252025.pdf",
+ "title": "Director of Stewardship",
+ "orgName": "Massachusetts Pension Reserves Investment Management Board (MassPRIM)",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c3dfd594-22bb-45bd-8f6e-97bea6c9802c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a939679a-e050-4f3e-9919-2cea9e3c6ed1.jsonld",
+   "source": "https://www.mapension.com/wp-content/uploads/2026/01/Stwardship-and-Sustainability-2025-Stewardship-and-Sustainability-Meeting-Minutes-11252025.pdf"
+  }
+ ]
+}

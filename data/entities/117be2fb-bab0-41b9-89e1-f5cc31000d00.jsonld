@@ -1,0 +1,45 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/117be2fb-bab0-41b9-89e1-f5cc31000d00.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "117be2fb-bab0-41b9-89e1-f5cc31000d00",
+ "siteId": "org-cais",
+ "label": "Center for AI Safety (CAIS)",
+ "description": "An AI safety non-profit whose mission is to reduce societal-scale risks from artificial intelligence.",
+ "source": "https://safe.ai/about",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit research",
+ "focus": [
+  "safety and alignment"
+ ],
+ "website": "https://safe.ai",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/117be2fb-bab0-41b9-89e1-f5cc31000d00.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2b950dc6-03f1-4498-b445-093087105c67.jsonld",
+   "source": "https://safe.ai/work/statement-on-ai-risk",
+   "quote": "Mitigating the risk of extinction from AI should be a global priority alongside other societal-scale risks such as pandemics and nuclear war.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/117be2fb-bab0-41b9-89e1-f5cc31000d00.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+   "source": "https://safe.ai/news/anthropic-is-not-a-safe-ai-company",
+   "quote": "Anthropic is not a safe AI company, and we must reject its reckless attempt to amass power in the name of the greater good.",
+   "date": "2026-11-18",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "CAIS press release saying it joined the MisAnthropic Statement; the quote is the statement's text as reproduced there."
+  }
+ ]
+}

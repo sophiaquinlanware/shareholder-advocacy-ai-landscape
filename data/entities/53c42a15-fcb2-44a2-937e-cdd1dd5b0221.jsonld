@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53c42a15-fcb2-44a2-937e-cdd1dd5b0221.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "53c42a15-fcb2-44a2-937e-cdd1dd5b0221",
+ "siteId": "ev-texas-sb29",
+ "label": "Texas SB 29 codifies business judgment rule",
+ "description": "Effective on signing; protects listed Texas companies' directors, lets companies set ownership thresholds for derivative suits, and aims to attract incorporations.",
+ "source": "https://gov.texas.gov/news/post/governor-abbott-signs-pro-growth-business-legislation-into-law",
+ "date": "2025-05-14",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Texas Governor Greg Abbott",
+ "jurisdiction": "Texas",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53c42a15-fcb2-44a2-937e-cdd1dd5b0221.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld",
+   "source": "https://www.seyfarth.com/news-insights/texas-adopts-business-friendly-amendments-to-its-corporate-codea-response-to-delaware.html",
+   "explanation": "Law firm describes Texas amendments as a response to Delaware, competing for incorporations."
+  }
+ ]
+}

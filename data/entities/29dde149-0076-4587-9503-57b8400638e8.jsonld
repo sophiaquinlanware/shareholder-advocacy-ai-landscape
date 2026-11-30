@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29dde149-0076-4587-9503-57b8400638e8.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "29dde149-0076-4587-9503-57b8400638e8",
+ "siteId": "uksif",
+ "label": "UKSIF",
+ "description": "UK membership network for sustainable and responsible finance.",
+ "source": "https://www.uksif.org/people/sally-kramers/",
+ "orgType": "coalition",
+ "website": "https://www.uksif.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1267db6-f90c-40d9-8e61-754bcf1241c1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29dde149-0076-4587-9503-57b8400638e8.jsonld",
+   "source": "https://www.uksif.org/people/sally-kramers/"
+  }
+ ]
+}

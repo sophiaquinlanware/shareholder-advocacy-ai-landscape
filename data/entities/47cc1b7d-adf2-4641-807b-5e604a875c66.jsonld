@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/47cc1b7d-adf2-4641-807b-5e604a875c66.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "47cc1b7d-adf2-4641-807b-5e604a875c66",
+ "siteId": "person-jake-barnett",
+ "label": "Jake Barnett",
+ "source": "https://www.wespath.org/about-wespath/our-team/",
+ "title": "Managing Director, Sustainable Investment Strategies",
+ "orgName": "Wespath Benefits and Investments",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/47cc1b7d-adf2-4641-807b-5e604a875c66.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d755379-08cb-4cea-b6c8-4a42ab2368e1.jsonld",
+   "source": "https://www.wespath.org/about-wespath/our-team/"
+  }
+ ]
+}

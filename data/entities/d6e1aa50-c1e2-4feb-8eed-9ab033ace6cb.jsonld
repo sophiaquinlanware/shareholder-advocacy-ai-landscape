@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6e1aa50-c1e2-4feb-8eed-9ab033ace6cb.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "d6e1aa50-c1e2-4feb-8eed-9ab033ace6cb",
+ "siteId": "person-rabbi-rachel-kahn-troster",
+ "label": "Rabbi Rachel Kahn-Troster",
+ "source": "https://www.iccr.org/our-team/",
+ "title": "Executive Vice President",
+ "orgName": "Interfaith Center on Corporate Responsibility (ICCR)",
+ "aiFocus": "Executive vice president of ICCR, whose members engage tech companies on human rights through its Digital Rights and AI Accountability program",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6e1aa50-c1e2-4feb-8eed-9ab033ace6cb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+   "source": "https://www.iccr.org/our-team/"
+  }
+ ]
+}

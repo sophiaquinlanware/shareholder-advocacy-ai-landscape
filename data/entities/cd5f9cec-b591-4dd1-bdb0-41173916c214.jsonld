@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd5f9cec-b591-4dd1-bdb0-41173916c214.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "cd5f9cec-b591-4dd1-bdb0-41173916c214",
+ "siteId": "person-laura-hillis",
+ "label": "Laura Hillis",
+ "source": "https://www.churchofengland.org/finance-news/church-england-pensions-board-joins-investor-call-robust-and-predictable-eu-emissions",
+ "title": "Managing Director, Responsible Investment",
+ "orgName": "Church of England Pensions Board (National Investing Bodies)",
+ "aiFocus": "Leads responsible investment at the Pensions Board, which with the other National Investing Bodies has a Big Tech engagement policy; no AI-specific work by her was sourced",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd5f9cec-b591-4dd1-bdb0-41173916c214.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77c2f8d3-c228-4fd6-adb5-b0a1f39bbfc2.jsonld",
+   "source": "https://www.churchofengland.org/finance-news/church-england-pensions-board-joins-investor-call-robust-and-predictable-eu-emissions"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53287640-de85-498c-a68d-f60f1b14079d.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "53287640-de85-498c-a68d-f60f1b14079d",
+ "siteId": "ev-cn-pipl",
+ "label": "China adopts the Personal Information Protection Law",
+ "description": "In force from November 1, 2021, it requires any company that uses personal data for automated decisions in China to keep those decisions transparent and fair, bars unreasonable price discrimination, and requires a non-personalized option or easy opt-out for automated content pushes and marketing (Article 24). People can demand an explanation of, and refuse, decisions made solely by automated means that significantly affect them.",
+ "source": "http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html",
+ "date": "2021-08-20",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "National People's Congress Standing Committee",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53287640-de85-498c-a68d-f60f1b14079d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
+   "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+   "explanation": "The Interim Measures were made under the Personal Information Protection Law, among other laws."
+  }
+ ]
+}

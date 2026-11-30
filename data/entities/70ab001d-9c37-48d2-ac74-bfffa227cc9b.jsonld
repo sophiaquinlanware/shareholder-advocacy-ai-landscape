@@ -1,0 +1,52 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/70ab001d-9c37-48d2-ac74-bfffa227cc9b.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "70ab001d-9c37-48d2-ac74-bfffa227cc9b",
+ "siteId": "co-2513",
+ "label": "Zhipu AI (Knowledge Atlas Technology)",
+ "description": "2024: Zhipu.ai signed the Frontier AI Safety Commitments (gov.uk Frontier AI Safety Commitments page)",
+ "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+ "ticker": "2513",
+ "sectors": [
+  "frontier lab",
+  "enterprise AI"
+ ],
+ "shareholderRoute": "listed outside the US",
+ "tier": "labs",
+ "tiers": [
+  "labs"
+ ],
+ "basisType": "safety commitment",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:evaluated",
+   "relationLabel": "evaluated",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f03df4a5-5499-4951-a10b-8afa63a4d793.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/70ab001d-9c37-48d2-ac74-bfffa227cc9b.jsonld",
+   "source": "https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities",
+   "quote": "CAISI evaluated GLM-5.3’s performance on four benchmarks covering vulnerability discovery and exploit development",
+   "date": "2026-09-17",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "The quote is the page's sentence on what CAISI evaluated; the page names Z.ai (formerly Zhipu AI) as the developer of GLM-5.3."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/70ab001d-9c37-48d2-ac74-bfffa227cc9b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
+   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+   "quote": "The UK and Republic of Korea governments announced that the following organisations have agreed to the Frontier AI Safety Commitments:",
+   "date": "2024-05-21",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "On the UK government's signatory list."
+  }
+ ]
+}

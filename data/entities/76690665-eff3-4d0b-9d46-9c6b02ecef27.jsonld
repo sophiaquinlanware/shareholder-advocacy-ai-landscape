@@ -1,0 +1,38 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/76690665-eff3-4d0b-9d46-9c6b02ecef27.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "76690665-eff3-4d0b-9d46-9c6b02ecef27",
+ "siteId": "co-00100",
+ "label": "MiniMax (Shanghai Xiyu Technology)",
+ "description": "Undated: MiniMax signed the Frontier AI Safety Commitments as an added signatory (gov.uk Frontier AI Safety Commitments page)",
+ "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+ "ticker": "00100",
+ "sectors": [
+  "frontier lab",
+  "consumer AI"
+ ],
+ "shareholderRoute": "listed outside the US",
+ "tier": "labs",
+ "tiers": [
+  "labs"
+ ],
+ "basisType": "safety commitment",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/76690665-eff3-4d0b-9d46-9c6b02ecef27.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
+   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+   "quote": "The following organisations have been added to the existing list:",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "On the UK government's list of organisations added later; the page gives no date for the additions."
+  }
+ ]
+}

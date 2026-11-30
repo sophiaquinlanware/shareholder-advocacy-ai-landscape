@@ -1,0 +1,63 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "301f5549-683c-44c3-8219-ccbe781fadf3",
+ "siteId": "axon-2023-6",
+ "label": "AXON 2023: Shareholder Proposal to Discontinue the Development of a Non-Lethal TASER Drone System",
+ "source": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm",
+ "company": "AXON",
+ "year": 2023,
+ "topic": "High-risk deployment: military, surveillance and fossil fuels",
+ "subtopic": "Taser-equipped drones and AI surveillance in schools and public spaces; civil rights concerns raised by former members of Axon's AI Ethics Board",
+ "status": "voted",
+ "supportPct": 13.67,
+ "proponent": "the Jubitz Foundation",
+ "filingDeadline": "2022-12-09",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1069183/000155837022005230/tmb-20220520xdef14a.htm",
+ "meetingDate": "2023-05-31",
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1069183/000155837023010762/axon-20230531x8k.htm",
+ "supportNote": "8-K counts: For 7,399,803; Against 46,721,724; Abstain 2,743,129; broker non-votes 8,214,032. Single class of common stock.",
+ "plainSummary": "Asks the company to discontinue development and plans to sell a remotely operated, non-lethal TASER drone system.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm",
+ "askId": "ask-customer-due-diligence",
+ "category": "customer-use",
+ "campaignId": "AXON|ask-customer-due-diligence",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11589752-660a-40cc-81c6-dc8fca80ed4a.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a609c28c-e5d4-485c-8f37-d1937bd0f6aa.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1069183/000121465923006485/s53230px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coordinatedBy",
+   "relationLabel": "coordinated by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
+   "source": "https://openmic.org/news/open-mic-pressures-axon-to-abandon-plan-to-deploy-ai-powered-taser-drones-in-schools",
+   "note": "Open MIC release (April 11, 2023) says Open MIC submitted the proposal; the proxy names the Jubitz Foundation as proponent"
+  }
+ ]
+}

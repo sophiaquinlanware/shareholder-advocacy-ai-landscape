@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e1aaf3f-99e0-4cc9-a26d-377c297a93c0.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "2e1aaf3f-99e0-4cc9-a26d-377c297a93c0",
+ "siteId": "resp-gdm-fsf-v2-2025",
+ "label": "Google DeepMind updates the Frontier Safety Framework",
+ "description": "Google DeepMind publishes its second iteration of the Frontier Safety Framework, with stronger security protocols.",
+ "source": "https://deepmind.google/discover/blog/updating-the-frontier-safety-framework/",
+ "date": "2025-02-04",
+ "kind": "policy position",
+ "actors": [
+  "lab-gdm"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e1aaf3f-99e0-4cc9-a26d-377c297a93c0.jsonld",
+   "source": "https://deepmind.google/discover/blog/updating-the-frontier-safety-framework/",
+   "quote": "Our next iteration of the FSF sets out stronger security protocols on the path to AGI",
+   "date": "2025-02-04",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

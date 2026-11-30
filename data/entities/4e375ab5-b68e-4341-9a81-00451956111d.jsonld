@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e375ab5-b68e-4341-9a81-00451956111d.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "4e375ab5-b68e-4341-9a81-00451956111d",
+ "siteId": "person-flora-wang",
+ "label": "Flora Wang",
+ "source": "https://www.climateaction100.org/about/",
+ "title": "Head of Stewardship, Asia; member, Climate Action 100+ Steering Committee",
+ "orgName": "Fidelity International",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e375ab5-b68e-4341-9a81-00451956111d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4a119363-e33a-4d5a-b086-86cc9b6ced5b.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  }
+ ]
+}

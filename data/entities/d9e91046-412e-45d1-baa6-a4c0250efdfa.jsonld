@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9e91046-412e-45d1-baa6-a4c0250efdfa.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "d9e91046-412e-45d1-baa6-a4c0250efdfa",
+ "siteId": "castlefield-investment-partners",
+ "label": "Castlefield Investment Partners",
+ "description": "UK investment firm that helps individuals, charities and advisers align their investments with their values.",
+ "source": "https://www.castlefield.com/",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.castlefield.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9042ebc5-b1c7-4828-912f-96788cec838c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9e91046-412e-45d1-baa6-a4c0250efdfa.jsonld",
+   "source": "https://investorsforhumanrights.org/events/investor-webinar-governance-artificial-intelligence-what-does-data-tell-us"
+  }
+ ]
+}

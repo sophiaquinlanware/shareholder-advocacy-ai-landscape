@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/44fd4722-94f6-4924-925e-73826cb7574b.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "44fd4722-94f6-4924-925e-73826cb7574b",
+ "siteId": "resp-fli-pause-giant-ai-experiments-2023",
+ "label": "Pause Giant AI Experiments: An Open Letter",
+ "description": "FLI open letter calling on AI labs to pause for at least six months the training of systems more powerful than GPT-4.",
+ "source": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/",
+ "date": "2023-03-22",
+ "kind": "joint statement or open letter",
+ "actors": [
+  "org-fli"
+ ],
+ "signatoriesAsOf": "2026-11-28",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dec24232-de56-47a8-8ae7-3e2548aca4bc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/44fd4722-94f6-4924-925e-73826cb7574b.jsonld",
+   "source": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/",
+   "quote": "We call on all AI labs to immediately pause for at least 6 months the training of AI systems more powerful than GPT-4.",
+   "date": "2023-03-22",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

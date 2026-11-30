@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8e39f3d-8420-49eb-a9dc-63ce77289c7c.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "d8e39f3d-8420-49eb-a9dc-63ce77289c7c",
+ "siteId": "person-luke-perlot",
+ "label": "Luke Perlot",
+ "source": "https://www.sec.gov/Archives/edgar/data/1958085/000109690625001784/nlpc_px14a6g.htm",
+ "title": "Associate Director, Corporate Integrity Project",
+ "orgName": "National Legal and Policy Center",
+ "aiFocus": "Contact on NLPC's exempt solicitation for its AI data usage oversight proposal at Microsoft (2025)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8e39f3d-8420-49eb-a9dc-63ce77289c7c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4ac7144c-4e46-401d-a232-eb7361f21270.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1958085/000109690625001784/nlpc_px14a6g.htm"
+  }
+ ]
+}

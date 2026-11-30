@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d94911f1-3bba-4c8d-872d-9c2614f91535.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "d94911f1-3bba-4c8d-872d-9c2614f91535",
+ "siteId": "person-john-wilson",
+ "label": "John Wilson",
+ "source": "https://www.eatonvance.com/insights/press-release/calvert-research-and-management-presents-its-2025-stewardship-report.html",
+ "title": "Executive Director, Corporate Engagement",
+ "orgName": "Calvert Research and Management",
+ "verified": "2026-07",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d94911f1-3bba-4c8d-872d-9c2614f91535.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e928d53-2fa1-4bc7-9e00-8bd847ce3ad8.jsonld",
+   "source": "https://www.eatonvance.com/insights/press-release/calvert-research-and-management-presents-its-2025-stewardship-report.html"
+  }
+ ]
+}

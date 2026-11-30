@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe34f027-41c8-4c92-8fca-57251fffa228.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "fe34f027-41c8-4c92-8fca-57251fffa228",
+ "siteId": "mackenzie-investments",
+ "label": "Mackenzie Investments",
+ "description": "Canadian manager whose Director, Stewardship chairs the Climate Engagement Canada Technical Committee.",
+ "source": "https://climateengagement.ca/governance/",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.mackenzieinvestments.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/765ce5f4-20a6-4755-8d80-f76ef9dee96a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe34f027-41c8-4c92-8fca-57251fffa228.jsonld",
+   "source": "https://climateengagement.ca/governance/"
+  }
+ ]
+}

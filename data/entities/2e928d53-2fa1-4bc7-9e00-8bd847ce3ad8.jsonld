@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e928d53-2fa1-4bc7-9e00-8bd847ce3ad8.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "2e928d53-2fa1-4bc7-9e00-8bd847ce3ad8",
+ "siteId": "calvert-research-and-management",
+ "label": "Calvert Research and Management",
+ "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
+ "orgType": "investor",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e928d53-2fa1-4bc7-9e00-8bd847ce3ad8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
+   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
+   "date": "2024-04"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d94911f1-3bba-4c8d-872d-9c2614f91535.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e928d53-2fa1-4bc7-9e00-8bd847ce3ad8.jsonld",
+   "source": "https://www.eatonvance.com/insights/press-release/calvert-research-and-management-presents-its-2025-stewardship-report.html"
+  }
+ ]
+}

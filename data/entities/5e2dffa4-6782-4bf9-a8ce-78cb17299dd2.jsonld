@@ -1,0 +1,45 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e2dffa4-6782-4bf9-a8ce-78cb17299dd2.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "5e2dffa4-6782-4bf9-a8ce-78cb17299dd2",
+ "siteId": "aapl-2026-ai-energy",
+ "label": "Apple 2026: AI and Data Center Use in Energy Strategy",
+ "source": "https://www.minerva.info/post/apple-shareholders-stunted-proposals-plummet-as-sec-shift-bites",
+ "company": "AAPL",
+ "year": 2026,
+ "topic": "Data centers and the physical footprint",
+ "subtopic": "AI data center energy",
+ "status": "withdrawn",
+ "filingDeadline": "2025-09-12",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/320193/000130817925000008/aapl4359751-def14a.htm",
+ "meetingDate": "2026-02-24",
+ "statusReason": "Withdrawn by Tulipshare after Apple asked the SEC to let it exclude the proposal as not economically significant (Rule 14a-8(i)(5)) and as ordinary business or micromanagement (Rule 14a-8(i)(7)). No reason for the withdrawal is public.",
+ "statusSourceUrl": "https://www.sec.gov/files/corpfin/no-action/14a-8/tulipshareapple112625.pdf",
+ "plainSummary": "Asks for a report evaluating how AI and increased data center use may affect Apple's long-term energy strategy.",
+ "plainSummarySource": "https://www.minerva.info/post/apple-shareholders-stunted-proposals-plummet-as-sec-shift-bites",
+ "plainSummaryNote": "Secondary source: the resolution was not in a proxy statement.",
+ "askId": "ask-dc-climate-energy",
+ "category": "physical-footprint",
+ "campaignId": "AAPL|ask-dc-climate-energy",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e2dffa4-6782-4bf9-a8ce-78cb17299dd2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+   "source": "https://www.minerva.info/post/apple-shareholders-stunted-proposals-plummet-as-sec-shift-bites"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/caba1d59-affa-42ef-90e1-2cc7f2b74901.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e2dffa4-6782-4bf9-a8ce-78cb17299dd2.jsonld",
+   "source": "https://www.minerva.info/post/apple-shareholders-stunted-proposals-plummet-as-sec-shift-bites"
+  }
+ ]
+}

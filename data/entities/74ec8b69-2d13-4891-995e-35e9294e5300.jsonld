@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74ec8b69-2d13-4891-995e-35e9294e5300.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "74ec8b69-2d13-4891-995e-35e9294e5300",
+ "siteId": "person-frances-fairhead-stanova",
+ "label": "Frances Fairhead-Stanova",
+ "source": "https://www.greencentury.com/team/frances-fairhead-stanova/",
+ "title": "Shareholder Advocate",
+ "orgName": "Green Century Capital Management",
+ "aiFocus": "Shareholder Advocate at Green Century, whose engagement program covers data center and AI companies on clean energy and emissions",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74ec8b69-2d13-4891-995e-35e9294e5300.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "source": "https://www.greencentury.com/team/frances-fairhead-stanova/"
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9164eb1-d64d-4291-856b-6769e009ba23.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "b9164eb1-d64d-4291-856b-6769e009ba23",
+ "siteId": "googl-2024-child-online-safety",
+ "label": "Alphabet 2024: Report on Online Safety for Children",
+ "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.pdf",
+ "company": "GOOGL",
+ "year": 2024,
+ "topic": "User harms and misuse",
+ "subtopic": "child safety incl. generative AI",
+ "status": "voted",
+ "supportPct": 14.24,
+ "filingDeadline": "2023-12-23",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1652044/000130817923000736/lgoog2023_def14a.htm",
+ "meetingDate": "2024-06-07",
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000119312524160721/d805807d8k.htm",
+ "plainSummary": "Asks the board to adopt targets and publish an annual report with metrics on whether YouTube and Alphabet have improved child safety and reduced harm to children on their platforms.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.htm",
+ "askId": "ask-child-safety",
+ "category": "people-using-ai",
+ "fundVotes": [
+  {
+   "family": "Calvert",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 4
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1105446/000114036124039144/",
+    "https://www.sec.gov/Archives/edgar/data/356682/000114036124038969/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Domini",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/851680/000102140824007381/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Green Century",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/877232/000143893424000980/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Impax (Pax)",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/76721/000139834424017055/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Parnassus",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 3
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/747546/000102140824002675/",
+    "https://www.sec.gov/Archives/edgar/data/866256/000102140824002683/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Praxis",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/912900/000139834424015297/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 4
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041324002594/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 16,
+    "TAKE NO ACTION": 2,
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094482/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094497/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094502/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094540/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094273/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094300/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094302/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094331/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094336/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094346/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094361/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465924094269/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465924094274/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "GOOGL|ask-child-safety",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9164eb1-d64d-4291-856b-6769e009ba23.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9164eb1-d64d-4291-856b-6769e009ba23.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9164eb1-d64d-4291-856b-6769e009ba23.jsonld",
+   "source": "https://investorsforhumanrights.org/news/2024-tech-proposals",
+   "note": "Listed in the IAHR press release of 2024 tech proposals (February 1, 2024); release does not say IAHR coordinated"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9164eb1-d64d-4291-856b-6769e009ba23.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.htm"
+  }
+ ]
+}

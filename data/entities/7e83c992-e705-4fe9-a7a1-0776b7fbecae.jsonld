@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e83c992-e705-4fe9-a7a1-0776b7fbecae.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "7e83c992-e705-4fe9-a7a1-0776b7fbecae",
+ "siteId": "org-eff",
+ "label": "Electronic Frontier Foundation",
+ "description": "EFF's mission is to ensure that technology supports freedom, justice, and innovation for all people of the world.",
+ "source": "https://www.eff.org/about",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "privacy",
+  "governance"
+ ],
+ "website": "https://www.eff.org/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e83c992-e705-4fe9-a7a1-0776b7fbecae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5171e750-2df6-480f-968c-8c2bc4eaf084.jsonld",
+   "source": "https://www.eff.org/deeplinks/2025/02/take-it-down-act-flawed-attempt-protect-victims-will-lead-censorship",
+   "quote": "This bill contains none of those minimal speech protections and essentially greenlights misuse of its takedown regime.",
+   "date": "2025-02-11",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Published while the bill was pending, before it was signed."
+  }
+ ]
+}

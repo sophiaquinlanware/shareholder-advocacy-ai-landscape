@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33919531-2bb6-433a-9d30-359e4fe8409c.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "33919531-2bb6-433a-9d30-359e4fe8409c",
+ "siteId": "person-sandra-carlisle",
+ "label": "Sandra Carlisle",
+ "source": "https://www.uss.co.uk/about-us/how-were-governed/people/investment-executive-committee",
+ "title": "Head of Responsible Investment, USS Investment Management",
+ "orgName": "Universities Superannuation Scheme (USS)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33919531-2bb6-433a-9d30-359e4fe8409c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8a67513d-afc8-4245-a109-0a31f1d28668.jsonld",
+   "source": "https://www.uss.co.uk/about-us/how-were-governed/people/investment-executive-committee"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efcd4e29-2e11-4bc3-bc0e-9d791835d3ad.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "efcd4e29-2e11-4bc3-bc0e-9d791835d3ad",
+ "siteId": "ev-uk-aisi-launch",
+ "label": "UK launches the AI Safety Institute",
+ "description": "A government body to test advanced AI models before and after release, with access agreed voluntarily with developers. It has no powers to compel companies.",
+ "source": "https://www.gov.uk/government/publications/ai-safety-institute-overview/introducing-the-ai-safety-institute",
+ "date": "2023-11-02",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "UK Government",
+ "jurisdiction": "UK",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4905c69b-0cd7-42b5-9e58-4f8bddef53ac.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efcd4e29-2e11-4bc3-bc0e-9d791835d3ad.jsonld",
+   "source": "https://www.gov.uk/government/publications/ai-safety-institute-overview/introducing-the-ai-safety-institute",
+   "explanation": "The UK announced the AI Safety Institute at the Bletchley Park summit."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efcd4e29-2e11-4bc3-bc0e-9d791835d3ad.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b1543e3-e083-4f18-adea-d0020211064f.jsonld",
+   "source": "https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change",
+   "explanation": "The AI Safety Institute became the AI Security Institute."
+  }
+ ]
+}

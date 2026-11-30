@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ceecf24f-38e2-46d7-9c6c-c2a416f5cdbe.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "ceecf24f-38e2-46d7-9c6c-c2a416f5cdbe",
+ "siteId": "dnb-asset-management",
+ "label": "DNB Asset Management",
+ "description": "Norwegian manager that engages through voting, dialogue and screening and has engaged a large technology company on AI governance through the WBA Collective Impact Coalition.",
+ "source": "https://s3.eu-north-1.amazonaws.com/dnb-asset-management/ESG-SRI-pdf/Quarterly-Reports/ENG/2024/2024-Q3.pdf",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.dnb.no/en",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ceecf24f-38e2-46d7-9c6c-c2a416f5cdbe.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  }
+ ]
+}

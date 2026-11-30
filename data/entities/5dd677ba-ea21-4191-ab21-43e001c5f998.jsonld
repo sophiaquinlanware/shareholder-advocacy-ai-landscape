@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd677ba-ea21-4191-ab21-43e001c5f998.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "5dd677ba-ea21-4191-ab21-43e001c5f998",
+ "siteId": "person-kelly-featherstone",
+ "label": "Kelly Featherstone",
+ "source": "https://aimco.ca/who-we-are/leadership",
+ "title": "Chief Client Relations Officer (responsible for the Sustainable Investing function)",
+ "orgName": "Alberta Investment Management Corporation (AIMCo)",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd677ba-ea21-4191-ab21-43e001c5f998.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c2608bb0-58eb-4f19-a90a-efd9a330c342.jsonld",
+   "source": "https://aimco.ca/who-we-are/leadership"
+  }
+ ]
+}

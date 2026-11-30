@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a350cca3-65fb-4126-87c8-957b2f23b091.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "a350cca3-65fb-4126-87c8-957b2f23b091",
+ "siteId": "ifm-investors",
+ "label": "IFM Investors",
+ "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
+ "orgType": "investor",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a350cca3-65fb-4126-87c8-957b2f23b091.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
+   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
+   "date": "2024-04"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53a98449-24eb-47bd-bb5e-0ab7f016e916.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a350cca3-65fb-4126-87c8-957b2f23b091.jsonld",
+   "source": "https://www.responsibleinvestment.org/membership/working-groups/human-rights"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80285359-e984-4817-9ec6-467e662d6c97.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "80285359-e984-4817-9ec6-467e662d6c97",
+ "siteId": "ev-vwfi-launch",
+ "label": "Ceres launches the Valuing Water Finance Initiative",
+ "description": "64 investors with $9.8 trillion launched an effort to engage 72 large corporate water users, including Alphabet, Amazon, Apple and Microsoft, on six Corporate Expectations for Valuing Water.",
+ "source": "https://www.ceres.org/resources/news/ceres-launches-new-investor-led-effort-to-move-corporate-water-users-and-polluters-to-value-and-act-on-water-as-a-financial-risk",
+ "date": "2022-08-16",
+ "lane": "investors",
+ "kind": "campaign",
+ "actor": "Ceres",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80285359-e984-4817-9ec6-467e662d6c97.jsonld",
+   "source": "https://www.ceres.org/resources/news/ceres-launches-new-investor-led-effort-to-move-corporate-water-users-and-polluters-to-value-and-act-on-water-as-a-financial-risk"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80285359-e984-4817-9ec6-467e662d6c97.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc12041-bce9-40ad-a769-1bd6852d3eca.jsonld",
+   "source": "https://www.ceres.org/resources/news/companies-are-making-progress-on-water-management-but-new-report-calls-for-greater-action-to-ensure-sustainable-water-supplies",
+   "explanation": "Ceres benchmarks the focus companies the initiative engages every two years."
+  }
+ ]
+}

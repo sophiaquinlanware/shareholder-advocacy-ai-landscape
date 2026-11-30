@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/46075e38-52ca-42e7-b499-5f669aa1dd9f.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "46075e38-52ca-42e7-b499-5f669aa1dd9f",
+ "siteId": "person-brianna-harrington",
+ "label": "Brianna Harrington",
+ "source": "https://www.harringtoninvestments.com/about-us/our-staff/",
+ "title": "Research Analyst and Shareholder Advocacy Coordinator",
+ "orgName": "Harrington Investments",
+ "aiFocus": "Coordinates the firm's shareholder advocacy; no AI-specific engagement found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/46075e38-52ca-42e7-b499-5f669aa1dd9f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "source": "https://www.harringtoninvestments.com/about-us/our-staff/"
+  }
+ ]
+}

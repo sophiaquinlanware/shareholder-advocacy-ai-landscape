@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1062df34-8353-4225-91a5-8f99c0f740f4.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "1062df34-8353-4225-91a5-8f99c0f740f4",
+ "siteId": "person-mellissa-duru",
+ "label": "Mellissa Duru",
+ "source": "https://www.cii.org/staff",
+ "title": "Deputy Director and Deputy General Counsel",
+ "orgName": "Council of Institutional Investors (CII)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1062df34-8353-4225-91a5-8f99c0f740f4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/107f5c58-5a2b-4e40-a771-0911c982294e.jsonld",
+   "source": "https://www.cii.org/staff"
+  }
+ ]
+}

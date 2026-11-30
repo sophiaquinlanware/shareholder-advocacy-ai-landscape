@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2f2399f6-a0d4-4bba-8fda-934f2c552abf.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "2f2399f6-a0d4-4bba-8fda-934f2c552abf",
+ "siteId": "capuchin-province-st-joseph",
+ "label": "Province of Saint Joseph of the Capuchin Order",
+ "description": "Province of the Capuchin Franciscan friars that files shareholder proposals, including a 2024 Amazon proposal.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924045910/tm2329302d4_def14a.htm",
+ "orgType": "faith-based investor",
+ "website": "https://www.thecapuchins.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2f2399f6-a0d4-4bba-8fda-934f2c552abf.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b1e574ae-0b92-4605-9afe-b278128e45cf.jsonld",
+   "source": "https://collaborate.unpri.org/group/16096/home"
+  }
+ ]
+}

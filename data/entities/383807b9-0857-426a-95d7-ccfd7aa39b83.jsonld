@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/383807b9-0857-426a-95d7-ccfd7aa39b83.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "383807b9-0857-426a-95d7-ccfd7aa39b83",
+ "siteId": "person-louise-davidson",
+ "label": "Louise Davidson AM",
+ "source": "https://acsi.org.au/about/our-team",
+ "title": "Chief Executive Officer",
+ "orgName": "Australian Council of Superannuation Investors (ACSI)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/383807b9-0857-426a-95d7-ccfd7aa39b83.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
+   "source": "https://acsi.org.au/about/our-team"
+  }
+ ]
+}

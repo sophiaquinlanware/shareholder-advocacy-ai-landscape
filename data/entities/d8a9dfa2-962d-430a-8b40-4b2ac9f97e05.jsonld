@@ -1,0 +1,57 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8a9dfa2-962d-430a-8b40-4b2ac9f97e05.jsonld",
+ "@type": [
+  "cids:Organization",
+  "vocab:FrontierLab"
+ ],
+ "uuid": "d8a9dfa2-962d-430a-8b40-4b2ac9f97e05",
+ "siteId": "lab-ssi",
+ "label": "Safe Superintelligence (SSI)",
+ "description": "Ilya Sutskever's lab; $32B valuation (Apr 2025); Nvidia partnership July 2026.",
+ "source": "https://techcrunch.com/2026/07/27/ilya-sutskevers-safe-superintelligence-partners-with-nvidia-to-scale-its-ai-research/",
+ "status": "private",
+ "tier": "labs",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8a9dfa2-962d-430a-8b40-4b2ac9f97e05.jsonld",
+   "source": "https://www.computing.co.uk/news/2025/ai/alphabet-and-nvidia-back-sutskever-ssi",
+   "date": "2025-04",
+   "description": "Alphabet invested in SSI's Apr 2025 round; terms undisclosed."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:cloudComputeProvider",
+   "relationLabel": "cloud/compute provider",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8a9dfa2-962d-430a-8b40-4b2ac9f97e05.jsonld",
+   "source": "https://www.computing.co.uk/news/2025/ai/alphabet-and-nvidia-back-sutskever-ssi",
+   "date": "2025-04",
+   "description": "Google Cloud provides SSI access to TPUs."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8a9dfa2-962d-430a-8b40-4b2ac9f97e05.jsonld",
+   "source": "https://techcrunch.com/2026/07/27/ilya-sutskevers-safe-superintelligence-partners-with-nvidia-to-scale-its-ai-research/",
+   "date": "2026-07",
+   "description": "Long-term partnership with undisclosed investment (reported about $5B, UNVERIFIED); also in Apr 2025 round."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:chipSupplier",
+   "relationLabel": "chip supplier",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8a9dfa2-962d-430a-8b40-4b2ac9f97e05.jsonld",
+   "source": "https://techcrunch.com/2026/07/27/ilya-sutskevers-safe-superintelligence-partners-with-nvidia-to-scale-its-ai-research/",
+   "date": "2026-07",
+   "description": "Vera Rubin access to raise SSI compute 'by an order of magnitude'."
+  }
+ ]
+}

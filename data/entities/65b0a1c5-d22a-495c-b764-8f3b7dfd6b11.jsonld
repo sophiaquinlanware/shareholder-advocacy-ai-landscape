@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65b0a1c5-d22a-495c-b764-8f3b7dfd6b11.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "65b0a1c5-d22a-495c-b764-8f3b7dfd6b11",
+ "siteId": "ev-sec-slb-14m",
+ "label": "SEC staff issues SLB 14M, rescinding SLB 14L",
+ "description": "Staff guidance restored the pre-2021 approach to the ordinary business and economic relevance exclusions, giving companies more room to exclude proposals, including on AI.",
+ "source": "https://www.sec.gov/about/shareholder-proposals-staff-legal-bulletin-no-14m-cf",
+ "date": "2025-02-12",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "SEC Division of Corporation Finance",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65b0a1c5-d22a-495c-b764-8f3b7dfd6b11.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1ee0534c-85bf-432a-ad7e-284d15db7a1f.jsonld",
+   "source": "https://www.sec.gov/newsroom/speeches-statements/crenshaw-statement-staff-legal-bulletin-14m-021225",
+   "explanation": "Commissioner issued a dissenting statement the day SLB 14M was released."
+  }
+ ]
+}

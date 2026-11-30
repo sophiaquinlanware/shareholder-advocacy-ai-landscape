@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c61cef07-9cf8-401f-abcf-63a7cc5e5663.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "c61cef07-9cf8-401f-abcf-63a7cc5e5663",
+ "siteId": "person-charles-stott",
+ "label": "Charles Stott",
+ "source": "https://www.rlam.com/globalassets/media/literature/reports/2026/sustainable-and-ethical-ai-investor-expectations.pdf",
+ "title": "Responsible Investment Analyst",
+ "orgName": "Royal London Asset Management",
+ "aiFocus": "Quoted in Royal London Asset Management's June 2026 Sustainable and Ethical AI Investor Expectations, which set the firm's AI asks for investee companies",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c61cef07-9cf8-401f-abcf-63a7cc5e5663.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/34cb1060-1a14-4ed2-b547-583a0393917d.jsonld",
+   "source": "https://www.rlam.com/globalassets/media/literature/reports/2026/sustainable-and-ethical-ai-investor-expectations.pdf"
+  }
+ ]
+}

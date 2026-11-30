@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a609c28c-e5d4-485c-8f37-d1937bd0f6aa.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "a609c28c-e5d4-485c-8f37-d1937bd0f6aa",
+ "siteId": "jubitz-foundation",
+ "label": "Jubitz Foundation (Jubitz Family Foundation)",
+ "description": "Family foundation that filed the Axon 2023 proposal to stop development of a TASER drone system.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm",
+ "orgType": "foundation/endowment",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a609c28c-e5d4-485c-8f37-d1937bd0f6aa.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm"
+  }
+ ]
+}

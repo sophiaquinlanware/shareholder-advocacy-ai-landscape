@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c44b871a-d73c-4e0a-a80a-a9c2aa8910e0.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "c44b871a-d73c-4e0a-a80a-a9c2aa8910e0",
+ "siteId": "person-caroline-eriksen",
+ "label": "Caroline Eriksen",
+ "source": "https://www.nbim.no/en/news-and-insights/the-press/press-releases/2026/integrates-ownership-work-into-active-management/",
+ "title": "Global Head of Active Ownership",
+ "orgName": "Norges Bank Investment Management",
+ "aiFocus": "Leads NBIM's Active Ownership teams for voting and sustainability, which move into Active Strategies from January 1, 2027; no AI work by her personally was sourced",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c44b871a-d73c-4e0a-a80a-a9c2aa8910e0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6042243c-2b45-49cc-8787-d3aa9642ecdd.jsonld",
+   "source": "https://www.nbim.no/en/news-and-insights/the-press/press-releases/2026/integrates-ownership-work-into-active-management/"
+  }
+ ]
+}

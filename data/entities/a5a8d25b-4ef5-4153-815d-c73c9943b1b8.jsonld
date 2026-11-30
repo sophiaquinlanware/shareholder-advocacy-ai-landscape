@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5a8d25b-4ef5-4153-815d-c73c9943b1b8.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "a5a8d25b-4ef5-4153-815d-c73c9943b1b8",
+ "siteId": "person-joshua-brockwell",
+ "label": "Joshua Brockwell",
+ "source": "https://fortune.com/2026/06/04/worlds-largest-sovereign-wealth-fund-backs-push-for-google-oversight-on-government-ai-contracts/",
+ "title": "Director of Investment Communications",
+ "orgName": "Azzad Asset Management",
+ "aiFocus": "Backed Zevin-led 2026 Alphabet government AI contracts proposal",
+ "verified": "2026-06",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5a8d25b-4ef5-4153-815d-c73c9943b1b8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b46515a0-fa57-4100-b524-b527a4c3fa39.jsonld",
+   "source": "https://fortune.com/2026/06/04/worlds-largest-sovereign-wealth-fund-backs-push-for-google-oversight-on-government-ai-contracts/"
+  }
+ ]
+}

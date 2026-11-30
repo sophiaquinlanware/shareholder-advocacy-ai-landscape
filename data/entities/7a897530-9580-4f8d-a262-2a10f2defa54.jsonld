@@ -1,0 +1,46 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "7a897530-9580-4f8d-a262-2a10f2defa54",
+ "siteId": "ev-g7-hiroshima-code",
+ "label": "G7 issues Hiroshima Process Code of Conduct for advanced AI developers",
+ "description": "Voluntary code asking organizations that build advanced AI to manage risks across the lifecycle, publish transparency reports on capabilities and limits, disclose governance and risk policies, and use content authentication.",
+ "source": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems",
+ "date": "2023-10-30",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "G7 leaders",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems",
+   "explanation": "The G7 Code says it builds on the OECD AI Principles (the 2019 version; the 2024 update came later)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/55778ef7-a0f1-4d09-b9db-b9c67efe9cf9.jsonld",
+   "source": "https://oecd.org/en/about/news/press-releases/2025/02/oecd-launches-global-framework-to-monitor-application-of-g7-hiroshima-ai-code-of-conduct.html",
+   "explanation": "OECD built the reporting framework to monitor how organizations apply the G7 Code."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/812390c7-14ed-48c1-9a90-d8bbfe638889.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems",
+   "explanation": "The Hiroshima AI Process launched in May 2023 produced the October 2023 Code of Conduct."
+  }
+ ]
+}

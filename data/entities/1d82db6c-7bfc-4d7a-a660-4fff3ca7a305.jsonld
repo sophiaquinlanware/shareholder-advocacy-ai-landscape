@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d82db6c-7bfc-4d7a-a660-4fff3ca7a305.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "1d82db6c-7bfc-4d7a-a660-4fff3ca7a305",
+ "siteId": "general-atlantic",
+ "label": "General Atlantic",
+ "description": "Global growth investor in private companies.",
+ "source": "https://www.generalatlantic.com/people/team/cornelia-gomez/",
+ "orgType": "investor",
+ "website": "https://www.generalatlantic.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ffb02b7b-d460-45f9-9b1e-7929172b8b7d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d82db6c-7bfc-4d7a-a660-4fff3ca7a305.jsonld",
+   "source": "https://www.generalatlantic.com/people/team/cornelia-gomez/"
+  }
+ ]
+}

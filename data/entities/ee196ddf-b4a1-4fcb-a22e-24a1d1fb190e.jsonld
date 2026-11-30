@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ee196ddf-b4a1-4fcb-a22e-24a1d1fb190e.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "ee196ddf-b4a1-4fcb-a22e-24a1d1fb190e",
+ "siteId": "responsible-investment-association-australasia-riaa",
+ "label": "Responsible Investment Association Australasia (RIAA)",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/14e42c29-c986-4580-a2fe-1fdd68b15920.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ee196ddf-b4a1-4fcb-a22e-24a1d1fb190e.jsonld",
+   "source": "https://www.responsibleinvestment.org/people/estelle-parker"
+  }
+ ]
+}

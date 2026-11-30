@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90884c1a-2ebc-43cf-b3e2-4a65ffc2a1d1.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "90884c1a-2ebc-43cf-b3e2-4a65ffc2a1d1",
+ "siteId": "ev-colorado-sb24-205",
+ "label": "Colorado governor signs SB 24-205 on consumer protections for AI",
+ "description": "Consumer Protections for Artificial Intelligence (SB 24-205) was signed by the governor on May 17, 2024.",
+ "source": "https://leg.colorado.gov/bills/sb24-205",
+ "date": "2024-05-17",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Colorado General Assembly; Governor Jared Polis",
+ "jurisdiction": "Colorado",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90884c1a-2ebc-43cf-b3e2-4a65ffc2a1d1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld",
+   "source": "https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/colorado-postpones-implementation-of-colorado-ai-act-sb-24-205",
+   "explanation": "The 2025 special session delayed SB 24-205's effective date to June 30, 2026."
+  }
+ ]
+}

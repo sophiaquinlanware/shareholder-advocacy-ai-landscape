@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2843cabc-b22e-4ed7-90ad-1f70a7deb5a2.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "2843cabc-b22e-4ed7-90ad-1f70a7deb5a2",
+ "siteId": "ev-cn-ai-safety-framework-2",
+ "label": "AI Safety Governance Framework 2.0 released",
+ "description": "Updates the 2024 framework with revised risk categories, risk grading and updated safety measures; it remains a non-binding technical document.",
+ "source": "https://www.cac.gov.cn/2025-09/15/c_1759653448369123.htm",
+ "date": "2025-09-15",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "CNCERT/CC under CAC guidance; TC260",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74132157-9878-49f6-9ffc-c5670064bed5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2843cabc-b22e-4ed7-90ad-1f70a7deb5a2.jsonld",
+   "source": "https://www.cac.gov.cn/2025-09/15/c_1759653448369123.htm",
+   "explanation": "Framework 2.0 builds on the 2024 framework."
+  }
+ ]
+}

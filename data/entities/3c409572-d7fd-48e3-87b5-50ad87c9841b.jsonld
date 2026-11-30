@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3c409572-d7fd-48e3-87b5-50ad87c9841b.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "3c409572-d7fd-48e3-87b5-50ad87c9841b",
+ "siteId": "ev-ny-comptrollers-statement",
+ "label": "NY State and NYC comptrollers oppose 14a-8 rescission",
+ "description": "Joint statement opposed the proposal, urged companies to keep supporting shareholder proposals, and predicted lengthy legal challenges. A statement, not a docket letter.",
+ "source": "https://www.osc.ny.gov/press/releases/2026/09/nys-comptroller-dinapoli-and-nyc-comptroller-levine-statement-secs-plan-silence-shareholders-public",
+ "date": "2026-09-24",
+ "lane": "investors",
+ "kind": "response",
+ "actor": "NYS Comptroller DiNapoli; NYC Comptroller Levine",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3c409572-d7fd-48e3-87b5-50ad87c9841b.jsonld",
+   "source": "https://www.osc.ny.gov/press/releases/2026/09/nys-comptroller-dinapoli-and-nyc-comptroller-levine-statement-secs-plan-silence-shareholders-public"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3c409572-d7fd-48e3-87b5-50ad87c9841b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+   "source": "https://www.osc.ny.gov/press/releases/2026/09/nys-comptroller-dinapoli-and-nyc-comptroller-levine-statement-secs-plan-silence-shareholders-public",
+   "explanation": "Joint statement opposing the rescission proposal."
+  }
+ ]
+}

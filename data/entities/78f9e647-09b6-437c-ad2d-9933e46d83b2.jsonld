@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78f9e647-09b6-437c-ad2d-9933e46d83b2.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "78f9e647-09b6-437c-ad2d-9933e46d83b2",
+ "siteId": "manulife-investment-management",
+ "label": "Manulife Investment Management",
+ "description": "Global asset management arm of Manulife.",
+ "source": "https://icgn.org/event/icgn-autumn-conference-2026-toronto/",
+ "orgType": "investor",
+ "website": "https://www.manulifeim.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78f9e647-09b6-437c-ad2d-9933e46d83b2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2ca00eef-5905-4e75-8e35-a2d70d24b1c9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78f9e647-09b6-437c-ad2d-9933e46d83b2.jsonld",
+   "source": "https://icgn.org/event/icgn-autumn-conference-2026-toronto/"
+  }
+ ]
+}

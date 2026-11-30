@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7f901e2b-2dd6-4d65-8905-888c06cc3d40.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7f901e2b-2dd6-4d65-8905-888c06cc3d40",
+ "siteId": "person-anna-stefanovic",
+ "label": "Anna Stefanovic",
+ "source": "https://www.iccr.org/our-team/",
+ "title": "Senior Associate, Investor Alliance for Human Rights",
+ "orgName": "Interfaith Center on Corporate Responsibility (ICCR)",
+ "aiFocus": "Supports the Investor Alliance for Human Rights' investor engagement; bio does not cite AI-specific work",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7f901e2b-2dd6-4d65-8905-888c06cc3d40.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+   "source": "https://www.iccr.org/our-team/"
+  }
+ ]
+}

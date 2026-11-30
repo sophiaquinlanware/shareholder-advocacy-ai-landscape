@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8e598853-97a6-46dd-9717-95c91afee818.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "8e598853-97a6-46dd-9717-95c91afee818",
+ "siteId": "person-shane-mccullagh",
+ "label": "Shane McCullagh",
+ "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/",
+ "title": "Investment Associate - Sustainable Ownership",
+ "orgName": "Railpen",
+ "aiFocus": "Speaker at the ICGN Summer Conference 2026 Future Leaders session, where AI was one of three core themes",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8e598853-97a6-46dd-9717-95c91afee818.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e5a1a53-f027-4869-a9d2-f0e34b08e0fd.jsonld",
+   "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/"
+  }
+ ]
+}

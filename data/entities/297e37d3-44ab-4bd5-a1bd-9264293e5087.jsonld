@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/297e37d3-44ab-4bd5-a1bd-9264293e5087.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "297e37d3-44ab-4bd5-a1bd-9264293e5087",
+ "siteId": "ev-cn-ai-energy-action-plan",
+ "label": "China issues an action plan linking AI and energy",
+ "description": "Makes renewable energy plans, PUE, green electricity share and waste heat recovery key criteria in energy and carbon review of new and expanded computing facilities, and promotes direct green power supply to them.",
+ "source": "https://www.nea.gov.cn/20260508/4dae97ca01d348e4871bb8654be34b3a/c.html",
+ "date": "2026-04-08",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "NDRC; National Energy Administration; MIIT; National Data Administration",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54a8310-f7f4-4ffa-bf09-59a46d40bb57.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/297e37d3-44ab-4bd5-a1bd-9264293e5087.jsonld",
+   "source": "https://www.nea.gov.cn/20260508/4dae97ca01d348e4871bb8654be34b3a/c.html",
+   "explanation": "The AI and energy action plan says it implements the AI Plus opinions."
+  }
+ ]
+}

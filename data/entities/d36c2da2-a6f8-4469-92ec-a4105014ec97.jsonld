@@ -1,0 +1,75 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "d36c2da2-a6f8-4469-92ec-a4105014ec97",
+ "siteId": "world-benchmarking-alliance",
+ "label": "World Benchmarking Alliance",
+ "description": "Nonprofit that benchmarks the world's most influential companies and convenes investor coalitions, including the Collective Impact Coalition for Ethical AI.",
+ "source": "https://www.worldbenchmarkingalliance.org/who-we-work/financial-institutions/all-you-need-know-about-collective-impact-coalition-ethical-ai",
+ "orgType": "coalition",
+ "website": "https://www.worldbenchmarkingalliance.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4d28446-1a9b-420c-a1fd-4f42b4adf401.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+   "source": "https://www.worldbenchmarkingalliance.org/about-us/our-team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10d344a5-e3ec-4dd4-84b3-b1fd283c7c7d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+   "source": "https://www.worldbenchmarkingalliance.org/about-us/our-team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ea6e163-b879-464b-a181-40ec377026e7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+   "source": "https://www.worldbenchmarkingalliance.org/about-us/our-team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/623f46f1-4b98-4898-9ca3-7c2de3d6905c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+   "source": "https://www.worldbenchmarkingalliance.org/about-us/our-team?page=1"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a65e757a-04c3-43c6-af68-7b41843db6cf.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+   "source": "https://www.worldbenchmarkingalliance.org/profile/jenni-black"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coalitionRole",
+   "relationLabel": "coalition role",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ab444887-9533-426a-8ae3-7241fc1fca99.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+   "source": "https://www.candriam.com/nl-be/professional/insights/topics/esg/why-we-cant-ignore-ai-governance/",
+   "context": "Candriam co-leads WBA Collective Impact Coalition for Ethical AI"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coalitionRole",
+   "relationLabel": "coalition role",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+   "source": "https://www.worldbenchmarkingalliance.org/latest/wba-wins-recognition-pri-awards-2025",
+   "context": "Boston Common co-leads WBA Ethical AI coalition (firm-level role)"
+  }
+ ]
+}

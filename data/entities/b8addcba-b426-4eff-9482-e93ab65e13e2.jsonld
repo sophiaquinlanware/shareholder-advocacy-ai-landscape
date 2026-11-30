@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b8addcba-b426-4eff-9482-e93ab65e13e2.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "b8addcba-b426-4eff-9482-e93ab65e13e2",
+ "siteId": "sisters-of-charity-st-elizabeth",
+ "label": "Sisters of Charity of Saint Elizabeth",
+ "description": "Catholic congregation based in Convent Station, New Jersey, active in shareholder advocacy.",
+ "source": "https://collaborate.unpri.org/group/16096/home",
+ "orgType": "faith-based investor",
+ "website": "https://www.scnj.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b8addcba-b426-4eff-9482-e93ab65e13e2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b1e574ae-0b92-4605-9afe-b278128e45cf.jsonld",
+   "source": "https://collaborate.unpri.org/group/16096/home"
+  }
+ ]
+}

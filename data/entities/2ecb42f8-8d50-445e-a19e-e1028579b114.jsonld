@@ -1,0 +1,48 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2ecb42f8-8d50-445e-a19e-e1028579b114.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "2ecb42f8-8d50-445e-a19e-e1028579b114",
+ "siteId": "ethos-foundation",
+ "label": "Ethos Foundation",
+ "description": "Swiss foundation for sustainable investment and shareholder engagement.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm",
+ "orgType": "foundation/endowment",
+ "website": "https://www.ethosfund.ch",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2ecb42f8-8d50-445e-a19e-e1028579b114.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bba162e3-996b-43d7-b192-4ece0bce3675.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2ecb42f8-8d50-445e-a19e-e1028579b114.jsonld",
+   "source": "https://www.ethosfund.ch/en/about-ethos/team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f10c9697-a49c-4d45-b849-9afad7a41422.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2ecb42f8-8d50-445e-a19e-e1028579b114.jsonld",
+   "source": "https://www.ethosfund.ch/en/about-ethos/team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2ecb42f8-8d50-445e-a19e-e1028579b114.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
+  }
+ ]
+}

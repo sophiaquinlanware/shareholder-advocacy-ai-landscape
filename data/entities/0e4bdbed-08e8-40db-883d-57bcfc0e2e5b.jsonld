@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0e4bdbed-08e8-40db-883d-57bcfc0e2e5b.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "0e4bdbed-08e8-40db-883d-57bcfc0e2e5b",
+ "siteId": "person-patricia-fletcher",
+ "label": "Patricia Fletcher",
+ "source": "https://riacanada.ca/Web/AboutUs/Our-Team.aspx",
+ "title": "Chief Executive Officer",
+ "orgName": "Responsible Investment Association (RIA Canada)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0e4bdbed-08e8-40db-883d-57bcfc0e2e5b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/47495b02-3dd2-49c1-bc4f-abaf09d91554.jsonld",
+   "source": "https://riacanada.ca/Web/AboutUs/Our-Team.aspx"
+  }
+ ]
+}

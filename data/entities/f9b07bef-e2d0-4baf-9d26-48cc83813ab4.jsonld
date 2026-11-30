@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9b07bef-e2d0-4baf-9d26-48cc83813ab4.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "f9b07bef-e2d0-4baf-9d26-48cc83813ab4",
+ "siteId": "heat-initiative",
+ "label": "Heat Initiative",
+ "description": "Advocacy group pressing tech companies on child sexual exploitation online.",
+ "source": "https://www.prnewswire.com/news-releases/shareholders-to-demand-action-from-mark-zuckerberg-and-meta-on-child-safety-302466218.html",
+ "orgType": "advocacy nonprofit",
+ "website": "https://heatinitiative.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a78d68e3-29f7-4c27-a8b7-841df973cf97.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9b07bef-e2d0-4baf-9d26-48cc83813ab4.jsonld",
+   "source": "https://www.prnewswire.com/news-releases/shareholders-to-demand-action-from-mark-zuckerberg-and-meta-on-child-safety-302466218.html"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9b07bef-e2d0-4baf-9d26-48cc83813ab4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d1cc935-c69a-496b-8efa-f15c04f8ccbc.jsonld",
+   "source": "https://www.prnewswire.com/news-releases/shareholders-to-demand-action-from-mark-zuckerberg-and-meta-on-child-safety-302466218.html"
+  }
+ ]
+}

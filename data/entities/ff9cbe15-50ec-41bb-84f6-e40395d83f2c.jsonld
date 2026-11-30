@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff9cbe15-50ec-41bb-84f6-e40395d83f2c.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "ff9cbe15-50ec-41bb-84f6-e40395d83f2c",
+ "siteId": "person-adam-c-t-matthews",
+ "label": "Adam C.T. Matthews",
+ "source": "https://www.churchofengland.org/media/finance-news/response-joe-lycetts-letter-about-water-companies",
+ "title": "Chief Responsible Investment Officer",
+ "orgName": "Church of England Pensions Board (National Investing Bodies)",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff9cbe15-50ec-41bb-84f6-e40395d83f2c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77c2f8d3-c228-4fd6-adb5-b0a1f39bbfc2.jsonld",
+   "source": "https://www.churchofengland.org/media/finance-news/response-joe-lycetts-letter-about-water-companies"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7556760e-cd43-4daf-9b03-c2e8a3d30fbe.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7556760e-cd43-4daf-9b03-c2e8a3d30fbe",
+ "siteId": "person-rocio-domingo-ramos",
+ "label": "Rocío Domingo-Ramos",
+ "source": "https://shareaction.org/about-us/our-team",
+ "title": "Senior Investor Engagement Manager",
+ "orgName": "ShareAction",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7556760e-cd43-4daf-9b03-c2e8a3d30fbe.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/019e9524-ec74-4bee-ac0c-d1a068dfb176.jsonld",
+   "source": "https://shareaction.org/about-us/our-team"
+  }
+ ]
+}

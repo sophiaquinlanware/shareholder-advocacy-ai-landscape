@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58139051-38dd-4946-a2b7-742a9bdd9615.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "58139051-38dd-4946-a2b7-742a9bdd9615",
+ "siteId": "person-isabelle-laprise",
+ "label": "Isabelle Laprise",
+ "source": "https://www.desjardins.com/en/find-us/dgam-team.html",
+ "title": "Managing Director and Chief of Responsible Investment",
+ "orgName": "Desjardins Global Asset Management (DGAM)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58139051-38dd-4946-a2b7-742a9bdd9615.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/149753d5-ffc2-4554-a30a-fcd481f8c425.jsonld",
+   "source": "https://www.desjardins.com/en/find-us/dgam-team.html"
+  }
+ ]
+}

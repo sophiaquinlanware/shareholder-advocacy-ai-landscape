@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d403a607-c96c-4a73-972b-2fbd66fe960a.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "d403a607-c96c-4a73-972b-2fbd66fe960a",
+ "siteId": "ev-eu-ai-act-prohibitions-literacy",
+ "label": "EU AI Act bans and AI literacy duty apply",
+ "description": "Eight banned AI practices apply, including manipulative or exploitative AI, social scoring, untargeted scraping of facial images and emotion recognition at work or school, and providers and deployers must take measures for their staff's AI literacy. Commission guidelines on the bans followed on February 4, 2025; the 2026 omnibus recast the literacy duty as an obligation of means.",
+ "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-prohibited-ai-practices",
+ "date": "2025-02-02",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Commission",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d403a607-c96c-4a73-972b-2fbd66fe960a.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-prohibited-ai-practices",
+   "explanation": "The AI Act's bans and AI literacy article apply from February 2, 2025, six months after entry into force."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d403a607-c96c-4a73-972b-2fbd66fe960a.jsonld",
+   "source": "https://www.cuatrecasas.com/en/portugal/intellectual-property/art/digital-omnibus-ai-has-been-published",
+   "explanation": "The AI omnibus recast the Article 4 AI literacy duty in revised form, per law firm."
+  }
+ ]
+}

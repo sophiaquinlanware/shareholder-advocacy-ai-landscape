@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa2ad8ba-3a57-4481-96de-d2cb407d0f0d.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "aa2ad8ba-3a57-4481-96de-d2cb407d0f0d",
+ "siteId": "swedbank-robur",
+ "label": "Swedbank Robur",
+ "description": "Swedish fund manager that engages companies on climate, nature, human rights and corporate governance and publishes an annual corporate governance and engagement report.",
+ "source": "https://www.swedbank.com/newsroom/press-releases.details.swedbank-robur-corporate-governance-&-engagement-report-2025.B5BFCADFA6449AEE.html",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.swedbankrobur.se",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa2ad8ba-3a57-4481-96de-d2cb407d0f0d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a9139ca-983b-4c61-bbb7-98c92891fd24.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa2ad8ba-3a57-4481-96de-d2cb407d0f0d.jsonld",
+   "source": "https://www.swedbank.com/newsroom/press-releases.details.swedbank-robur-corporate-governance-&-engagement-report-2025.B5BFCADFA6449AEE.html"
+  }
+ ]
+}

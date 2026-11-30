@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/df10032c-d07d-40eb-b71f-e6681dbd27e2.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "df10032c-d07d-40eb-b71f-e6681dbd27e2",
+ "siteId": "ev-msft-community-first",
+ "label": "Microsoft launches Community-First AI Infrastructure commitments",
+ "description": "Five commitments to datacenter communities, including not raising local electricity prices and protecting water supplies.",
+ "source": "https://blogs.microsoft.com/on-the-issues/2026/01/13/community-first-ai-infrastructure/",
+ "date": "2026-01-13",
+ "lane": "companies",
+ "kind": "disclosure",
+ "actor": "Microsoft",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/df10032c-d07d-40eb-b71f-e6681dbd27e2.jsonld",
+   "source": "https://blogs.microsoft.com/on-the-issues/2026/01/13/community-first-ai-infrastructure/"
+  }
+ ]
+}

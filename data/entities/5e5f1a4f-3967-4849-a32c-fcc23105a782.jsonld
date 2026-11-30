@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e5f1a4f-3967-4849-a32c-fcc23105a782.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "5e5f1a4f-3967-4849-a32c-fcc23105a782",
+ "siteId": "hoopp",
+ "label": "Healthcare of Ontario Pension Plan (HOOPP)",
+ "description": "Ontario pension plan whose Senior Director, Sustainable Investing is vice chair of the Climate Engagement Canada Steering Committee.",
+ "source": "https://climateengagement.ca/governance/",
+ "orgType": "public pension",
+ "website": "https://hoopp.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e566faa1-dc16-44a1-bf7c-f88fb18e688d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e5f1a4f-3967-4849-a32c-fcc23105a782.jsonld",
+   "source": "https://climateengagement.ca/governance/"
+  }
+ ]
+}

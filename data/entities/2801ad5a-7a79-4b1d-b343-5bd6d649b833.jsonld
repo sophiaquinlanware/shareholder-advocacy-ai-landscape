@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2801ad5a-7a79-4b1d-b343-5bd6d649b833.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "2801ad5a-7a79-4b1d-b343-5bd6d649b833",
+ "siteId": "person-leon-kamhi",
+ "label": "Leon Kamhi",
+ "source": "https://www.hermes-investment.com/uploads/2026/05/bce7e29721dd9ac0119058bc65fca144/eos-corporate-policy-context-disclosure-2025.pdf",
+ "title": "Head of Responsibility and EOS",
+ "orgName": "Federated Hermes EOS",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2801ad5a-7a79-4b1d-b343-5bd6d649b833.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a0e70a77-5637-4e5f-87e7-a011148eceae.jsonld",
+   "source": "https://www.hermes-investment.com/uploads/2026/05/bce7e29721dd9ac0119058bc65fca144/eos-corporate-policy-context-disclosure-2025.pdf"
+  }
+ ]
+}

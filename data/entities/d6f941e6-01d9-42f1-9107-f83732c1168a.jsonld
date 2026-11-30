@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6f941e6-01d9-42f1-9107-f83732c1168a.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "d6f941e6-01d9-42f1-9107-f83732c1168a",
+ "siteId": "ev-cii-statement-rescission",
+ "label": "CII calls rescission a solution in search of a problem",
+ "description": "CII executive director Glenn Davis publicly opposed the proposal on release day, per a law firm summary. ICCR warned of losing an early warning system.",
+ "source": "https://www.cohenmilstein.com/the-end-of-the-federal-shareholder-proposal-rule-the-secs-effort-to-rescind-rule-14a-8/",
+ "date": "2026-09-16",
+ "lane": "investors",
+ "kind": "response",
+ "actor": "Council of Institutional Investors",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f84f035a-4330-4a2c-9b83-d441dd0a2a92.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6f941e6-01d9-42f1-9107-f83732c1168a.jsonld",
+   "source": "https://www.cohenmilstein.com/the-end-of-the-federal-shareholder-proposal-rule-the-secs-effort-to-rescind-rule-14a-8/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6f941e6-01d9-42f1-9107-f83732c1168a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+   "source": "https://www.cohenmilstein.com/the-end-of-the-federal-shareholder-proposal-rule-the-secs-effort-to-rescind-rule-14a-8/",
+   "explanation": "CII publicly opposed the proposal on its release day."
+  }
+ ]
+}

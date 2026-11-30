@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74e9804c-4fcc-4c75-ba52-af5b67e242f6.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "74e9804c-4fcc-4c75-ba52-af5b67e242f6",
+ "siteId": "person-kate-monahan",
+ "label": "Kate Monahan",
+ "source": "https://www.trilliuminvest.com/team/kate-monahan",
+ "title": "Director of Shareholder Advocacy",
+ "orgName": "Trillium Asset Management",
+ "aiFocus": "Director on Trillium's shareholder advocacy team; no individually sourced AI filing found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74e9804c-4fcc-4c75-ba52-af5b67e242f6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+   "source": "https://www.trilliuminvest.com/team/kate-monahan"
+  }
+ ]
+}

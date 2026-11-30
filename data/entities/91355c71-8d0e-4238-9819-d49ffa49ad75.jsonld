@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/91355c71-8d0e-4238-9819-d49ffa49ad75.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "91355c71-8d0e-4238-9819-d49ffa49ad75",
+ "siteId": "person-gerald-bowyer",
+ "label": "Gerald Bowyer",
+ "source": "https://www.sec.gov/Archives/edgar/data/1996368/000109690625000742/bowy_px14a6g.htm",
+ "title": "President",
+ "orgName": "Bowyer Research",
+ "aiFocus": "Contact on Bowyer Research's 2025 Meta exempt solicitation backing a report on deepfakes in online child exploitation",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/91355c71-8d0e-4238-9819-d49ffa49ad75.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1996368/000109690625000742/bowy_px14a6g.htm"
+  }
+ ]
+}

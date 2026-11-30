@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f84b836-330b-44a7-ad2d-b2fcc13af77f.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "6f84b836-330b-44a7-ad2d-b2fcc13af77f",
+ "siteId": "person-calvin-bader",
+ "label": "Calvin Bader",
+ "source": "https://bostoncommonasset.com/active-shareowner-update/active-shareowner-update-2026-q3/",
+ "title": "Sustainability Analyst",
+ "orgName": "Boston Common Asset Management",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f84b836-330b-44a7-ad2d-b2fcc13af77f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "source": "https://bostoncommonasset.com/active-shareowner-update/active-shareowner-update-2026-q3/"
+  }
+ ]
+}

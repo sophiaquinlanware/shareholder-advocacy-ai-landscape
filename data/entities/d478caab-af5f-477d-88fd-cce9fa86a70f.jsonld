@@ -1,0 +1,50 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d478caab-af5f-477d-88fd-cce9fa86a70f.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "d478caab-af5f-477d-88fd-cce9fa86a70f",
+ "siteId": "pri",
+ "label": "PRI",
+ "description": "UN-supported network of investors (Principles for Responsible Investment) that runs collaborative stewardship initiatives, including Advance on human rights.",
+ "source": "https://www.unpri.org/initiatives/advance",
+ "orgType": "coalition",
+ "website": "https://www.unpri.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5440160e-f44f-4887-8a74-564e7849b873.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d478caab-af5f-477d-88fd-cce9fa86a70f.jsonld",
+   "source": "https://www.unpri.org/initiatives/advance",
+   "note": "Advance is a PRI-led initiative"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/82a31ccf-c49a-42ae-9980-cac53d2b0bef.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d478caab-af5f-477d-88fd-cce9fa86a70f.jsonld",
+   "source": "https://www.unpri.org/blog?id=ai-investment-risks-and-opportunities-what-investors-can-do-now"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6d61941d-beef-4834-aa5f-07a6f55e103b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d478caab-af5f-477d-88fd-cce9fa86a70f.jsonld",
+   "source": "https://www.unpri.org/news-and-press/pri-appoints-cambria-allen-ratzlaff-interim-ceo/13521.article"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc28bbd-282c-4c32-b2bb-993a08af56a5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d478caab-af5f-477d-88fd-cce9fa86a70f.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  }
+ ]
+}

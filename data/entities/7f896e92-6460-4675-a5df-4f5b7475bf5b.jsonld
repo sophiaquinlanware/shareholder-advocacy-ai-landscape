@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7f896e92-6460-4675-a5df-4f5b7475bf5b.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7f896e92-6460-4675-a5df-4f5b7475bf5b",
+ "siteId": "person-michael-frerichs",
+ "label": "Michael W. Frerichs",
+ "source": "https://illinoistreasurer.gov/",
+ "title": "Illinois State Treasurer",
+ "orgName": "Illinois State Treasurer (Bright Start College Savings Trust)",
+ "aiFocus": "General shareholder advocacy; no AI work found (named as proponent in Berkshire Hathaway's 2024 proxy)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7f896e92-6460-4675-a5df-4f5b7475bf5b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5443244-1040-4cc5-80d3-8099c40d8ee3.jsonld",
+   "source": "https://illinoistreasurer.gov/"
+  }
+ ]
+}

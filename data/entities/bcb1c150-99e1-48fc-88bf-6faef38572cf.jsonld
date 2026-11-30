@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bcb1c150-99e1-48fc-88bf-6faef38572cf.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "bcb1c150-99e1-48fc-88bf-6faef38572cf",
+ "siteId": "ev-bjs-14a8-injunction-2026",
+ "label": "Court orders BJ's Wholesale Club to include an excluded proposal",
+ "description": "DiNapoli v. BJ's Wholesale Club Holdings (26-11075-LTS): the court granted the New York State Common Retirement Fund's motion for injunctive relief and denied BJ's motion to dismiss, rejecting its private-right-of-action, ordinary-business, Delaware-law and vagueness arguments. The order is a court-stamped filing hosted by a law firm, not a court site.",
+ "source": "https://governancebeat.cooley.com/wp-content/uploads/2026/04/BJ-Order.pdf",
+ "date": "2026-04-22",
+ "lane": "government",
+ "kind": "ruling",
+ "actor": "U.S. District Court, District of Massachusetts",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d4ec35d-2e28-4a95-a036-aaf17439b010.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bcb1c150-99e1-48fc-88bf-6faef38572cf.jsonld",
+   "source": "https://governancebeat.cooley.com/wp-content/uploads/2026/04/BJ-Order.pdf",
+   "explanation": "A proponent sued after the company excluded its proposal without SEC staff review."
+  }
+ ]
+}

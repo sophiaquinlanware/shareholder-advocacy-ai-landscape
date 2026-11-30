@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e1aab59-85bd-49ee-85e4-6a8100de4b36.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7e1aab59-85bd-49ee-85e4-6a8100de4b36",
+ "siteId": "person-lionella-pezza",
+ "label": "Lionella Pezza",
+ "source": "https://domini.com/2025impactreport",
+ "title": "Director of Impact Research",
+ "orgName": "Domini Impact Investments",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e1aab59-85bd-49ee-85e4-6a8100de4b36.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4ab94ab-be2e-4dc4-a329-516e67de943a.jsonld",
+   "source": "https://domini.com/2025impactreport"
+  }
+ ]
+}

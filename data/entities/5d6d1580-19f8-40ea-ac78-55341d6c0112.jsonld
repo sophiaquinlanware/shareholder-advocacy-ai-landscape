@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d6d1580-19f8-40ea-ac78-55341d6c0112.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "5d6d1580-19f8-40ea-ac78-55341d6c0112",
+ "siteId": "omers",
+ "label": "OMERS",
+ "description": "Defined benefit pension plan for Ontario municipal employees that invests directly across public and private markets.",
+ "source": "https://www.omers.com/katharine-preston",
+ "orgType": "public pension",
+ "website": "https://www.omers.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/97238355-a3ed-4602-b0e9-e8720b575132.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d6d1580-19f8-40ea-ac78-55341d6c0112.jsonld",
+   "source": "https://www.omers.com/katharine-preston"
+  }
+ ]
+}

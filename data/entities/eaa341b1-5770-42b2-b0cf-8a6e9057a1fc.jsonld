@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eaa341b1-5770-42b2-b0cf-8a6e9057a1fc.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "eaa341b1-5770-42b2-b0cf-8a6e9057a1fc",
+ "siteId": "person-laith-cahill",
+ "label": "Laith Cahill",
+ "source": "https://www.iigcc.org/our-team",
+ "title": "Head of Stewardship Research",
+ "orgName": "IIGCC (Institutional Investors Group on Climate Change)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eaa341b1-5770-42b2-b0cf-8a6e9057a1fc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f84f035a-4330-4a2c-9b83-d441dd0a2a92.jsonld",
+   "source": "https://www.iigcc.org/our-team"
+  }
+ ]
+}

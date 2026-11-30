@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74b2284c-fb0b-4a98-86ee-2ffd749b9c19.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "74b2284c-fb0b-4a98-86ee-2ffd749b9c19",
+ "siteId": "person-dolapo-makinde",
+ "label": "Dolapo Makinde",
+ "source": "https://share.ca/about/team/",
+ "title": "Shareholder Advocacy Specialist",
+ "orgName": "SHARE (Shareholder Association for Research and Education)",
+ "aiFocus": "Shareholder advocacy on decent work and human rights; doctoral research at UBC on AI and ESG as anti-corruption tools",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74b2284c-fb0b-4a98-86ee-2ffd749b9c19.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
+   "source": "https://share.ca/about/team/"
+  }
+ ]
+}

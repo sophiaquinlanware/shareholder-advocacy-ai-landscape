@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a17c2126-0213-4143-b239-8856b8d8ac9f.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "a17c2126-0213-4143-b239-8856b8d8ac9f",
+ "siteId": "person-devika-kaul",
+ "label": "Devika Kaul",
+ "source": "https://www.ssga.com/library-content/assets/pdf/global/asset-stewardship/stewardship-report-2025.pdf",
+ "title": "Vice President, Head of Stewardship Research",
+ "orgName": "State Street Investment Management",
+ "aiFocus": "Oversees stewardship research; the team published 'Opportunities and Risks Related to Emerging Technologies' (2025) on AI governance at tech companies",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a17c2126-0213-4143-b239-8856b8d8ac9f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60c947e8-3cd8-4be4-9fdf-8600db5a25dd.jsonld",
+   "source": "https://www.ssga.com/library-content/assets/pdf/global/asset-stewardship/stewardship-report-2025.pdf"
+  }
+ ]
+}

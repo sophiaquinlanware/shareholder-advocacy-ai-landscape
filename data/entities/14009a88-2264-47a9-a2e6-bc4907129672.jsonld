@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/14009a88-2264-47a9-a2e6-bc4907129672.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "14009a88-2264-47a9-a2e6-bc4907129672",
+ "siteId": "person-rickke-mananzala",
+ "label": "Rickke Mananzala",
+ "source": "https://www.nyf.org/",
+ "title": "President",
+ "orgName": "New York Foundation",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/14009a88-2264-47a9-a2e6-bc4907129672.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d873cf9-0e89-4154-b19a-1a55e948626a.jsonld",
+   "source": "https://www.nyf.org/"
+  }
+ ]
+}

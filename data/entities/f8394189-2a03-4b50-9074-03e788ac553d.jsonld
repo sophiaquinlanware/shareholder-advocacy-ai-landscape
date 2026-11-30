@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f8394189-2a03-4b50-9074-03e788ac553d.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "f8394189-2a03-4b50-9074-03e788ac553d",
+ "siteId": "person-caroline-c-conway",
+ "label": "Caroline C. Conway",
+ "source": "https://www.wellington.com/en/insights/evaluating-human-capital-amid-ai-adoption",
+ "title": "SI Analyst",
+ "orgName": "Wellington Management",
+ "aiFocus": "Wrote Wellington's 2026 investor guide on evaluating human capital management amid AI adoption, with engagement questions for companies",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f8394189-2a03-4b50-9074-03e788ac553d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld",
+   "source": "https://www.wellington.com/en/insights/evaluating-human-capital-amid-ai-adoption"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6270407c-bbdb-4502-b96e-246ce2fffd2b.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "6270407c-bbdb-4502-b96e-246ce2fffd2b",
+ "siteId": "person-mathew-jensen",
+ "label": "Mathew Jensen",
+ "source": "https://www.iccr.org/board-of-directors/",
+ "title": "Senior Investment Officer and Director of the Investment Office; ICCR board member",
+ "orgName": "Unitarian Universalist Association",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6270407c-bbdb-4502-b96e-246ce2fffd2b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3c2e6153-2ce9-4906-b7fd-5a41b80013af.jsonld",
+   "source": "https://www.iccr.org/board-of-directors/"
+  }
+ ]
+}

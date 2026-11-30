@@ -1,0 +1,72 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "5e894d57-ae09-45db-a468-53eaa76a06a1",
+ "siteId": "union-investment",
+ "label": "Union Investment",
+ "description": "German asset manager that votes at company AGMs under its own proxy voting policy and keeps a separate engagement policy.",
+ "source": "https://cdn.dam.union-investment.de/601825_ProxyVotingPolicy_2024_E.pdf",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.union-investment.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/613b2d38-0883-4ff9-ae41-133cf7ea0a9e.jsonld",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
+   "source": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/38248b2d-0b4c-40bf-932b-135d841aa22a.jsonld",
+   "source": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
+   "source": "https://eur-lex.europa.eu/eli/dir/2024/1760/oj"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c099d28-bf8a-431b-94d6-3d978789039b.jsonld",
+   "source": "https://eur-lex.europa.eu/eli/dir/2025/794/oj"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
+   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0a7b455-b036-46b2-8f7e-7b9954632b0e.jsonld",
+   "source": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence"
+  }
+ ]
+}

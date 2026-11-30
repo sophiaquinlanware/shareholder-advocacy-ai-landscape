@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0afe1e27-6d2c-48e2-9e57-557ec182356e.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "0afe1e27-6d2c-48e2-9e57-557ec182356e",
+ "siteId": "person-mark-d-levine",
+ "label": "Mark D. Levine",
+ "source": "https://comptroller.nyc.gov/reports/letter-to-anthropic-re-planned-initial-public-offering/",
+ "title": "New York City Comptroller",
+ "orgName": "NYC Comptroller's Office (Bureau of Asset Management)",
+ "aiFocus": "Signed the October 2026 letter urging Anthropic to pause its planned IPO until it addresses AI safety, governance and development-pace concerns",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0afe1e27-6d2c-48e2-9e57-557ec182356e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld",
+   "source": "https://comptroller.nyc.gov/reports/letter-to-anthropic-re-planned-initial-public-offering/"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbf3c805-8836-445c-8091-30056d0e9927.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "fbf3c805-8836-445c-8091-30056d0e9927",
+ "siteId": "etica-sgr",
+ "label": "Etica Sgr",
+ "description": "Italian responsible investment manager that runs a campaign on responsible AI, signed the Investor Statement on Ethical AI and joins the WBA Collective Impact Coalition for Ethical AI.",
+ "source": "https://www.eticasgr.com/en/storie/insights/stewardship-report-2025-dialogue-vote-advocacy",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.eticasgr.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbf3c805-8836-445c-8091-30056d0e9927.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
+  }
+ ]
+}

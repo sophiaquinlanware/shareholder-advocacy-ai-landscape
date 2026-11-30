@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e22df255-1643-40d9-9981-e0e2d968dfc6.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "e22df255-1643-40d9-9981-e0e2d968dfc6",
+ "siteId": "org-color-of-change",
+ "label": "Color Of Change",
+ "description": "Since 2005, Color Of Change has made vital progress as one of the nation’s leading racial justice organizations to help people respond effectively to injustice in the world around us.",
+ "source": "https://colorofchange.org/about/",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "civil rights and bias",
+  "consumer protection"
+ ],
+ "website": "https://colorofchange.org/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e22df255-1643-40d9-9981-e0e2d968dfc6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
+   "source": "https://www.citizen.org/wp-content/uploads/Public_Citizen_OMB_8.28.25.pdf",
+   "quote": "Allowing Grok into federal systems would likely invite chaos, controversy, and deeply compromised governance",
+   "date": "2025-08-28",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Joint letter to OMB; the organization is on the letter's own signature list (Public Citizen and Color of Change are listed first among the signers)."
+  }
+ ]
+}

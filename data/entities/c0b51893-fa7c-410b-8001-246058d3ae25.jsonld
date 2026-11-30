@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c0b51893-fa7c-410b-8001-246058d3ae25.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "c0b51893-fa7c-410b-8001-246058d3ae25",
+ "siteId": "person-yo-takatsuki",
+ "label": "Yo Takatsuki",
+ "source": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/sustainable-investing/investment-stewardship-report.pdf",
+ "title": "Global Head of Investment Stewardship",
+ "orgName": "J.P. Morgan Asset Management",
+ "aiFocus": "Leads J.P. Morgan AM's global engagement and proxy voting team, whose 2025 report includes an AI thematic engagement chapter and support for several AI-risk proposals",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c0b51893-fa7c-410b-8001-246058d3ae25.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c45eb201-5746-4315-9c63-896c6c2909c1.jsonld",
+   "source": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/sustainable-investing/investment-stewardship-report.pdf"
+  }
+ ]
+}

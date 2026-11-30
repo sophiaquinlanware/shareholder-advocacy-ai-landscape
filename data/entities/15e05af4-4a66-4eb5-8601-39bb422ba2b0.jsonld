@@ -1,0 +1,59 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e05af4-4a66-4eb5-8601-39bb422ba2b0.jsonld",
+ "@type": [
+  "cids:Organization",
+  "vocab:FrontierLab"
+ ],
+ "uuid": "15e05af4-4a66-4eb5-8601-39bb422ba2b0",
+ "siteId": "lab-reflection",
+ "label": "Reflection AI",
+ "description": "US open-weight frontier lab; $2B round led by Nvidia (Oct 2025).",
+ "source": "https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek",
+ "status": "private",
+ "tier": "labs",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:equityStake",
+   "relationLabel": "equity stake",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e05af4-4a66-4eb5-8601-39bb422ba2b0.jsonld",
+   "source": "https://techcrunch.com/2025/10/09/reflection-raises-2b-to-be-americas-open-frontier-ai-lab-challenging-deepseek",
+   "date": "2025-10",
+   "description": "Led $2B Oct 2025 round, reportedly $800M."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:cloudComputeProvider",
+   "relationLabel": "cloud/compute provider",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e05af4-4a66-4eb5-8601-39bb422ba2b0.jsonld",
+   "source": "https://thenextweb.com/news/spacex-reflection-ai-6-3bn-compute-deal",
+   "date": "2026-06",
+   "description": "about $6.3B ($150M/month) for Nvidia GB300 capacity at Colossus 2, Jul 2026-2029."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:cloudComputeProvider",
+   "relationLabel": "cloud/compute provider",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e05af4-4a66-4eb5-8601-39bb422ba2b0.jsonld",
+   "source": "https://techcrunch.com/2026/07/14/reflection-inks-1b-compute-deal-with-nebius/",
+   "date": "2026-07",
+   "description": "Contract worth more than $1B through 2029."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:signed",
+   "relationLabel": "signed",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e05af4-4a66-4eb5-8601-39bb422ba2b0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+   "quote": "Signatories of the code of practice",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Named on the Commission's list of signatories."
+  }
+ ]
+}

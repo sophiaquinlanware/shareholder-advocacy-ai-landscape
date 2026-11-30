@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a5262c6-f035-4aea-a99f-f4b541ba31fc.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7a5262c6-f035-4aea-a99f-f4b541ba31fc",
+ "siteId": "person-ayan-tewari",
+ "label": "Ayan Tewari",
+ "source": "https://icgn.org/about-us/who-we-are/",
+ "title": "Senior Policy Executive",
+ "orgName": "International Corporate Governance Network (ICGN)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a5262c6-f035-4aea-a99f-f4b541ba31fc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ac2dbd1-e4c1-46db-8146-70b435244aff.jsonld",
+   "source": "https://icgn.org/about-us/who-we-are/"
+  }
+ ]
+}

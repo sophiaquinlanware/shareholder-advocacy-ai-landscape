@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6ba80c50-0921-4605-828e-e2c3a85c6521.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "6ba80c50-0921-4605-828e-e2c3a85c6521",
+ "siteId": "california-wellness-foundation",
+ "label": "The California Wellness Foundation",
+ "description": "Co-filed a 2026 shareholder proposal with the New York Foundation at Home Depot on oversight of customer data from third-party license plate reader surveillance cameras.",
+ "source": "https://www.ai-cio.com/news/why-we-co-filed-shareholder-engagement-as-fiduciary-imperative-in-age-of-surveillance-risk/",
+ "orgType": "foundation/endowment",
+ "website": "https://www.calwellness.org/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/600def1d-5c94-429c-af71-33e01f989c0c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6ba80c50-0921-4605-828e-e2c3a85c6521.jsonld",
+   "source": "https://www.calwellness.org/mission/staff/"
+  }
+ ]
+}

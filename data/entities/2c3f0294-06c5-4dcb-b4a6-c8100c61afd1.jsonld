@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2c3f0294-06c5-4dcb-b4a6-c8100c61afd1.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "2c3f0294-06c5-4dcb-b4a6-c8100c61afd1",
+ "siteId": "person-tatiana-parrott",
+ "label": "Tatiana Parrott",
+ "source": "https://www.vcim.ca/team-members/tatiana-parrott",
+ "title": "Investment Analyst, ESG",
+ "orgName": "Vancity Investment Management",
+ "aiFocus": "Conducts ESG reviews and shareholder engagement on VCIM's ESG team, which filed the 2026 AI-misinformation proposal at Alphabet",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2c3f0294-06c5-4dcb-b4a6-c8100c61afd1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
+   "source": "https://www.vcim.ca/team-members/tatiana-parrott"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "9d7a978e-4e72-42eb-b6d3-e6d49e226290",
+ "siteId": "ev-eu-omnibus-adopted",
+ "label": "Council approves AI digital omnibus, delaying high-risk deadlines",
+ "description": "Annex III high-risk duties move to December 2, 2027 and Annex I to August 2, 2028; adds explicit deepfake ban. This site has not confirmed the entry-into-force date.",
+ "source": "https://www.cuatrecasas.com/en/global/intellectual-property/art/council-eu-approves-digital-omnibus-ai",
+ "date": "2026-06-29",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Council of the EU",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/107f5c58-5a2b-4e40-a771-0911c982294e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld",
+   "source": "https://www.cuatrecasas.com/en/global/intellectual-property/art/council-eu-approves-digital-omnibus-ai"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25bfdaa3-0e08-4d2e-9407-a404570b7c42.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld",
+   "source": "https://www.cuatrecasas.com/en/global/intellectual-property/art/council-eu-approves-digital-omnibus-ai",
+   "explanation": "Commission proposal was approved by Council with postponed high-risk dates."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
+   "source": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement",
+   "explanation": "Postpones the Act's high-risk system deadlines to 2027 and 2028."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d403a607-c96c-4a73-972b-2fbd66fe960a.jsonld",
+   "source": "https://www.cuatrecasas.com/en/portugal/intellectual-property/art/digital-omnibus-ai-has-been-published",
+   "explanation": "The AI omnibus recast the Article 4 AI literacy duty in revised form, per law firm."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08cc1234-8c64-42a3-95db-a21b79dafc87.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "08cc1234-8c64-42a3-95db-a21b79dafc87",
+ "siteId": "person-oshni-arachchi",
+ "label": "Oshni Arachchi",
+ "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/",
+ "title": "Global Head of Active Ownership and Head of Responsible Investment",
+ "orgName": "Danske Bank",
+ "aiFocus": "Speaker at the ICGN Summer Conference 2026 briefing on AI governance and the board",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08cc1234-8c64-42a3-95db-a21b79dafc87.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a10d477-99bd-4fe7-b25f-16cf7f1bcb7d.jsonld",
+   "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/"
+  }
+ ]
+}

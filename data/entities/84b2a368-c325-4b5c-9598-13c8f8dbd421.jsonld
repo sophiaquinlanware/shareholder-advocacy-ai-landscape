@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/84b2a368-c325-4b5c-9598-13c8f8dbd421.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "84b2a368-c325-4b5c-9598-13c8f8dbd421",
+ "siteId": "person-marie-marchais",
+ "label": "Marie Marchais",
+ "source": "https://www.frenchsif.org/isr_esg/forum-pour-l-investissement-responsable-fir/equipe/",
+ "title": "Responsable de la Plateforme Engagement (head of the Engagement Platform)",
+ "orgName": "Forum pour l'Investissement Responsable (FIR)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/84b2a368-c325-4b5c-9598-13c8f8dbd421.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/66bc1498-a080-479f-860f-e2053a060e79.jsonld",
+   "source": "https://www.frenchsif.org/isr_esg/forum-pour-l-investissement-responsable-fir/equipe/"
+  }
+ ]
+}

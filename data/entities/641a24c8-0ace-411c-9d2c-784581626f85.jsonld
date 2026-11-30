@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/641a24c8-0ace-411c-9d2c-784581626f85.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "641a24c8-0ace-411c-9d2c-784581626f85",
+ "siteId": "person-whitney-nguyen",
+ "label": "Whitney Nguyen",
+ "source": "https://northstarasset.com/team/",
+ "title": "Director of Impact Research (leads shareholder activism and corporate engagement program)",
+ "orgName": "NorthStar Asset Management",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/641a24c8-0ace-411c-9d2c-784581626f85.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "source": "https://northstarasset.com/team/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b9bc0e7-a52a-471c-87b8-61306d4d5419.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/641a24c8-0ace-411c-9d2c-784581626f85.jsonld",
+   "source": "https://northstarasset.com/team/",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33b810d1-f5ae-456e-bf6c-b25a3066faae.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "33b810d1-f5ae-456e-bf6c-b25a3066faae",
+ "siteId": "cpp-investments",
+ "label": "CPP Investments",
+ "description": "Organization that invests the assets of the Canada Pension Plan.",
+ "source": "https://cppinvestments.com/wp-content/uploads/2024/10/Integrating-AI-and-Human-Capital-Guiding-Boards-and-Management-EN.pdf",
+ "orgType": "public pension",
+ "website": "https://www.cppinvestments.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d7a05a-674b-4254-a06f-c5d9a5c1f40a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33b810d1-f5ae-456e-bf6c-b25a3066faae.jsonld",
+   "source": "https://cppinvestments.com/wp-content/uploads/2024/10/Integrating-AI-and-Human-Capital-Guiding-Boards-and-Management-EN.pdf"
+  }
+ ]
+}

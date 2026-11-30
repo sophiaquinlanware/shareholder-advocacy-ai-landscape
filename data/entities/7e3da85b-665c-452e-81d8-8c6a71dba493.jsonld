@@ -1,0 +1,46 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e3da85b-665c-452e-81d8-8c6a71dba493.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "7e3da85b-665c-452e-81d8-8c6a71dba493",
+ "siteId": "ev-us-eo-14179",
+ "label": "EO 14179 orders removal of barriers to US AI leadership",
+ "description": "Directed officials to review and undo actions taken under the revoked EO 14110, revise OMB AI memos, and produce an AI Action Plan within 180 days. No direct company duties.",
+ "source": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence",
+ "date": "2025-01-23",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "President Trump",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e3da85b-665c-452e-81d8-8c6a71dba493.jsonld",
+   "source": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence",
+   "explanation": "EO 14179 ordered a review of actions taken under the revoked EO 14110."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e3da85b-665c-452e-81d8-8c6a71dba493.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld",
+   "source": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence",
+   "explanation": "EO 14179 required an AI Action Plan within 180 days."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e3da85b-665c-452e-81d8-8c6a71dba493.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
+   "source": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence/",
+   "explanation": "EO 14365 cites EO 14179 in Section 1 (Purpose)."
+  }
+ ]
+}

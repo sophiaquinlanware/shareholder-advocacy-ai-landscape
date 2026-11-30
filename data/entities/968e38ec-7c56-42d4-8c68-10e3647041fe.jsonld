@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/968e38ec-7c56-42d4-8c68-10e3647041fe.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "968e38ec-7c56-42d4-8c68-10e3647041fe",
+ "siteId": "presentation-sisters-aberdeen",
+ "label": "Sisters of the Presentation of the Blessed Virgin Mary of Aberdeen, South Dakota",
+ "description": "Catholic women's religious congregation.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm",
+ "orgType": "faith-based investor",
+ "website": "https://www.presentationsisters.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/968e38ec-7c56-42d4-8c68-10e3647041fe.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d1cc935-c69a-496b-8efa-f15c04f8ccbc.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm"
+  }
+ ]
+}

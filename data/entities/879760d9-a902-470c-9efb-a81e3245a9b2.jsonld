@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/879760d9-a902-470c-9efb-a81e3245a9b2.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "879760d9-a902-470c-9efb-a81e3245a9b2",
+ "siteId": "person-courtney-wicks",
+ "label": "Courtney Wicks",
+ "source": "https://www.iccr.org/board-of-directors/",
+ "title": "Executive Director",
+ "orgName": "Center for Mission Aligned and Ethical Investment",
+ "aiFocus": "general shareholder advocacy (corporate accountability, human rights, faith-based investing)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/879760d9-a902-470c-9efb-a81e3245a9b2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/376fa83c-80b3-4ed6-9861-ebbaa1ffb17d.jsonld",
+   "source": "https://www.iccr.org/board-of-directors/"
+  }
+ ]
+}

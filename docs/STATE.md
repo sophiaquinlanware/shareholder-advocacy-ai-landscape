@@ -116,6 +116,16 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
   - `deal` is set for 3 ties (shown as a label, never as thickness).
 - Not reached: AI Now, SAG-AFTRA, WGA, ISO, U.S. PIRG (sites block automated reads). Nvidia, AMD and TSMC filings name no customers.
 - graph.js drawing for sizes, revenue shares and deals is the UI session's.
+14h. **Per-entity JSON-LD with permanent UUIDs (2026-11-30):**
+- Owner: "have each node/enties have its own jason ld ... uuid ... so that down the line if i refename cetrain nodes the uuid remains fixed". Plan: docs/plans/2026-11-30-entity-jsonld.md.
+- Every graph node has a `uuid`, held in `data/entity_ids.json`. That file only ever grows: aliases are kept, and retired entries stay.
+- `data/entities/<uuid>.jsonld` holds one file per entity: 1,258 files, about 7 MB. It also holds `index.jsonld`, and the shared context is `data/context.jsonld`. Each file lists its relationships, each with its source, quote, date and review status.
+- Renaming:
+  - Changing only a label needs nothing.
+  - To change an id, run `python3 scripts/rename_entity.py OLD NEW` before or after editing the source file.
+  - If an id disappears, the build prints "retired ..."; that is the cue to run the script.
+- The weekly refresh commits all of data/, so the registry is saved on every run.
+- Not done: JSON-LD expansion through a library (pyld could not be installed in this environment). The structural test stands in for it.
 14c. **Network on phones:** the PROPOSALS and AI COMPANIES, BY ROLE column headings overlap each other at 390 px. This was there before 18b388c; the UI session reported it on 2026-11-27.
 14d. **Planner cleanup:** after c306c42 removed the planner grid, the `#pl-mx-box` toggle wiring in planner.js no longer does anything. Remove it in the next planner change.
 14b. **Prediction board follow-ups:** proxy-advisor questions (recommendations aren't reliably public); per-proposal exclusion and withdrawal questions once 2027 filings are recorded; ask A vs ask B conditionals; calibration chart and season write-up; LMSR "scenario" sandbox; a route for forecasters without GitHub (Tally or similar); a structured `withdrawal_reason` instead of keyword matching; a link for the Wolfers and Zitzewitz citation. Pre-existing: `task=fund-votes` also republishes the site.

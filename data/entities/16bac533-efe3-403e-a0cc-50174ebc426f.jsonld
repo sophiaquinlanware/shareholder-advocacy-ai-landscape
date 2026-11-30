@@ -1,0 +1,60 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16bac533-efe3-403e-a0cc-50174ebc426f.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "16bac533-efe3-403e-a0cc-50174ebc426f",
+ "siteId": "org-public-citizen",
+ "label": "Public Citizen",
+ "description": "Public Citizen is a nonprofit consumer advocacy organization that champions the public interest in the halls of power.",
+ "source": "https://www.citizen.org/about/",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "consumer protection",
+  "governance"
+ ],
+ "website": "https://www.citizen.org/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16bac533-efe3-403e-a0cc-50174ebc426f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+   "source": "https://www.citizen.org/news/public-citizen-letter-calls-on-open-ai-to-withdraw-sora-2-video-generation/",
+   "quote": "The rushed release of Sora 2 exemplifies a consistent and dangerous pattern of OpenAI rushing to market with a product that is either inherently unsafe or lacking in needed guardrails.",
+   "date": "2025-11-11",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Letter asking OpenAI to withdraw Sora 2."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16bac533-efe3-403e-a0cc-50174ebc426f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
+   "source": "https://www.citizen.org/news/trump-grants-his-greedy-big-tech-buddies-christmas-wish-with-dangerous-ai-preemption-eo/",
+   "quote": "The President cannot unilaterally preempt state law.",
+   "date": "2025-12-11",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16bac533-efe3-403e-a0cc-50174ebc426f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
+   "source": "https://www.citizen.org/wp-content/uploads/Public_Citizen_OMB_8.28.25.pdf",
+   "quote": "Allowing Grok into federal systems would likely invite chaos, controversy, and deeply compromised governance",
+   "date": "2025-08-28",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Joint letter to OMB; the organization is on the letter's own signature list (Public Citizen and Color of Change are listed first among the signers)."
+  }
+ ]
+}

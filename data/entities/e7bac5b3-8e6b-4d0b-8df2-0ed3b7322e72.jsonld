@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e7bac5b3-8e6b-4d0b-8df2-0ed3b7322e72.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e7bac5b3-8e6b-4d0b-8df2-0ed3b7322e72",
+ "siteId": "person-cari-lin",
+ "label": "Cari Lin",
+ "source": "https://www.marketforces.org.au/about-us/our-team/",
+ "title": "Shareholder Action Campaigner",
+ "orgName": "Market Forces",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e7bac5b3-8e6b-4d0b-8df2-0ed3b7322e72.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9714610-0720-410f-bb99-d45b87c3e698.jsonld",
+   "source": "https://www.marketforces.org.au/about-us/our-team/"
+  }
+ ]
+}

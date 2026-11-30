@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fa7767da-01e9-4e60-b0b4-d396906bd28d.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "fa7767da-01e9-4e60-b0b4-d396906bd28d",
+ "siteId": "person-aaron-acosta",
+ "label": "Aaron Acosta",
+ "source": "https://iasj.org/aaron-acosta/",
+ "title": "Program Director",
+ "orgName": "Investor Advocates for Social Justice (IASJ)",
+ "aiFocus": "IASJ spokesperson and contact on the 2026 Palantir human rights impact assessment proposal and the 2026 Microsoft proposal on AI and cloud human rights due diligence",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fa7767da-01e9-4e60-b0b4-d396906bd28d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ec089a1-8c9c-43fb-8e0a-16884b6851c5.jsonld",
+   "source": "https://iasj.org/aaron-acosta/"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e09461-0fac-47e5-804f-915bcc8c1b03.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "15e09461-0fac-47e5-804f-915bcc8c1b03",
+ "siteId": "person-john-harrington",
+ "label": "John Harrington",
+ "source": "https://www.harringtoninvestments.com/about-us/our-staff/",
+ "title": "President and CEO",
+ "orgName": "Harrington Investments",
+ "aiFocus": "Leads a firm that filed a 2023 Alphabet proposal seeking review of board committee oversight of AI; no 2025-2026 AI filing found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e09461-0fac-47e5-804f-915bcc8c1b03.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
+   "source": "https://www.harringtoninvestments.com/about-us/our-staff/"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e5e8f890-96a2-4090-8456-a9ec8dd2931b.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "e5e8f890-96a2-4090-8456-a9ec8dd2931b",
+ "siteId": "ev-cn-global-ai-governance-initiative",
+ "label": "China announces the Global AI Governance Initiative",
+ "description": "A diplomatic statement of principles for AI governance, including a people-centered approach, respect for other countries' sovereignty when supplying AI, risk testing and opposition to using AI to interfere in other countries. It sets no company duties.",
+ "source": "https://www.cac.gov.cn/2023-10/18/c_1699291032884978.htm",
+ "date": "2023-10-18",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Government of China (Cyberspace Administration of China publication)",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e5e8f890-96a2-4090-8456-a9ec8dd2931b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74132157-9878-49f6-9ffc-c5670064bed5.jsonld",
+   "source": "https://www.cac.gov.cn/2024-09/09/c_1727567886199789.htm",
+   "explanation": "The CAC said TC260 drafted the framework to implement the Global AI Governance Initiative."
+  }
+ ]
+}

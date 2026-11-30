@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/152b6fee-6d0e-40be-b8d9-8e854f7a6968.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "152b6fee-6d0e-40be-b8d9-8e854f7a6968",
+ "siteId": "person-tyler-devere",
+ "label": "Tyler DeVere",
+ "source": "https://www.majorityaction.us/our-team",
+ "title": "Consultant",
+ "orgName": "Majority Action",
+ "aiFocus": "Strategist whose Majority Action work examines emerging technology and the system-level challenges of AI and data-center development",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/152b6fee-6d0e-40be-b8d9-8e854f7a6968.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99781697-0d31-4141-8749-e612dc6d0634.jsonld",
+   "source": "https://www.majorityaction.us/our-team"
+  }
+ ]
+}

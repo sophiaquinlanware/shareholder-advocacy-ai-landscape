@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a9cebe6-b022-47d0-86ac-a75d605be323.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "1a9cebe6-b022-47d0-86ac-a75d605be323",
+ "siteId": "ev-iccr-ays-lawsuit",
+ "label": "ICCR and As You Sow sue SEC over no-action pause",
+ "description": "Suit in D.C. federal court argues the SEC changed how Rule 14a-8 works without notice-and-comment rulemaking under the APA. Pending as of latest reports.",
+ "source": "https://news.ballotpedia.org/2026/03/30/advocacy-groups-sue-sec-over-proxy-policy-shift-2/",
+ "date": "2026-03-19",
+ "lane": "investors",
+ "kind": "response",
+ "actor": "ICCR; As You Sow",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a9cebe6-b022-47d0-86ac-a75d605be323.jsonld",
+   "source": "https://news.ballotpedia.org/2026/03/30/advocacy-groups-sue-sec-over-proxy-policy-shift-2/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a9cebe6-b022-47d0-86ac-a75d605be323.jsonld",
+   "source": "https://news.ballotpedia.org/2026/03/30/advocacy-groups-sue-sec-over-proxy-policy-shift-2/",
+   "explanation": "Lawsuit directly challenges the November 2025 policy as rulemaking without notice and comment."
+  }
+ ]
+}

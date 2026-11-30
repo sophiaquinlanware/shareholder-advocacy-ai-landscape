@@ -1,0 +1,131 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8c0f9369-9c03-4bba-812b-54485393d035.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "8c0f9369-9c03-4bba-812b-54485393d035",
+ "siteId": "meta-2024-ai-targeted-ads-hr",
+ "label": "Meta 2024: Human Rights Impact Assessment on AI-Driven Targeted Advertising",
+ "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm",
+ "company": "META",
+ "year": 2024,
+ "topic": "User harms and misuse",
+ "subtopic": "Human rights impact of AI-driven targeted ads",
+ "status": "voted",
+ "supportPct": 14.45,
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000057/meta-20240529.htm",
+ "secId": "meta-2024-10",
+ "voteHistory": [
+  {
+   "year": 2023,
+   "proposal_id": "meta-2023-5",
+   "title": "Human Rights Impact Assessment of Targeted Advertising",
+   "support_pct": 17.02,
+   "results_url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000083/meta-20230531.htm"
+  }
+ ],
+ "filingDeadline": "2023-12-16",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000050/meta-20230414.htm",
+ "meetingDate": "2024-05-29",
+ "supportNote": "Not stated in the 8-K; this site computed it from the vote counts. The counts are votes cast under dual-class voting (Class B = 10 votes per share), so this site infers that support among holders without the 10-vote shares was higher than this figure.",
+ "plainSummary": "Asks the board to publish an independent third-party human rights impact assessment of the AI systems that drive Facebook's targeted advertising policies and practices.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm",
+ "askId": "ask-targeted-ads-rights",
+ "category": "people-using-ai",
+ "fundVotes": [
+  {
+   "family": "Praxis",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/912900/000139834424015297/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 5
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041324002594/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 16,
+    "TAKE NO ACTION": 2,
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094482/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094497/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094502/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465924094540/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094273/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094300/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094302/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094336/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094346/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465924094361/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465924094269/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465924094274/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "META|ask-targeted-ads-rights",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8c0f9369-9c03-4bba-812b-54485393d035.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8c0f9369-9c03-4bba-812b-54485393d035.jsonld",
+   "source": "https://collaborate.unpri.org/group/24941/home"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e3ef14-e9d2-4940-bfa1-8d7b577d9564.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8c0f9369-9c03-4bba-812b-54485393d035.jsonld",
+   "source": "https://collaborate.unpri.org/group/24941/home"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8c0f9369-9c03-4bba-812b-54485393d035.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000121465924007262/b422241px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:addressesTheSameIssueAs",
+   "relationLabel": "addresses the same issue as",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/173e65be-b81b-4166-af00-bf3f95d78c3f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8c0f9369-9c03-4bba-812b-54485393d035.jsonld",
+   "source": "https://humanrights.fb.com/wp-content/uploads/2025/12/2024-Meta-Human-Rights-Report.pdf",
+   "quote": "This annual Human Rights Report covers insights and actions from January 1, 2024, through December 31, 2024.",
+   "basis": "site topical link",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "linked by this site by topic; the source does not say it answers this"
+  }
+ ]
+}

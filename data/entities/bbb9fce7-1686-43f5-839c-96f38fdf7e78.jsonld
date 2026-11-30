@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bbb9fce7-1686-43f5-839c-96f38fdf7e78.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "bbb9fce7-1686-43f5-839c-96f38fdf7e78",
+ "siteId": "ev-chubb-14a8-pi-denied-2026",
+ "label": "Court declines to order Chubb to include As You Sow's proposal",
+ "description": "As You Sow v. Chubb Limited (26-734): the court denied a preliminary injunction over a climate-report proposal Chubb excluded on ordinary-business grounds, finding As You Sow \"has not demonstrated that it is entitled to emergency injunctive relief\". The opinion is a court-stamped filing hosted by Climate Policy Radar, not a court site.",
+ "source": "https://cdn.climatepolicyradar.org/navigator/USA/2026/as-you-sow-v-chubb-ltd_67bef05a8839a64c5e67095d9da7c71d.pdf",
+ "date": "2026-03-31",
+ "lane": "government",
+ "kind": "ruling",
+ "actor": "U.S. District Court, District of Columbia",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d4ec35d-2e28-4a95-a036-aaf17439b010.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bbb9fce7-1686-43f5-839c-96f38fdf7e78.jsonld",
+   "source": "https://cdn.climatepolicyradar.org/navigator/USA/2026/as-you-sow-v-chubb-ltd_67bef05a8839a64c5e67095d9da7c71d.pdf",
+   "explanation": "A proponent sued after the company excluded its proposal on ordinary-business grounds."
+  }
+ ]
+}

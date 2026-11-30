@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/149753d5-ffc2-4554-a30a-fcd481f8c425.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "149753d5-ffc2-4554-a30a-fcd481f8c425",
+ "siteId": "desjardins-gam",
+ "label": "Desjardins Global Asset Management (DGAM)",
+ "description": "Quebec asset manager whose responsible investment team uses dialogue and proxy voting as its main tools for influencing issuers.",
+ "source": "https://www.desjardins.com/en/business/investment/desjardins-global-asset-management/responsible-investment.html",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.desjardins.com/en/business/investment/desjardins-global-asset-management.html",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58139051-38dd-4946-a2b7-742a9bdd9615.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/149753d5-ffc2-4554-a30a-fcd481f8c425.jsonld",
+   "source": "https://www.desjardins.com/en/find-us/dgam-team.html"
+  }
+ ]
+}

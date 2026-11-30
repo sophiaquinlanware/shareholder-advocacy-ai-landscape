@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ac2f0731-dec4-4f0b-ac09-3ae5a3060929.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "ac2f0731-dec4-4f0b-ac09-3ae5a3060929",
+ "siteId": "person-anna-murray",
+ "label": "Anna Murray",
+ "source": "https://www.otpp.com/en-ca/modals/bios/anna-murray/",
+ "title": "Senior Managing Director and Global Head of Sustainable Investing",
+ "orgName": "Ontario Teachers' Pension Plan (OTPP)",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ac2f0731-dec4-4f0b-ac09-3ae5a3060929.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/470735fe-d219-4ecc-91f7-c300e2a49009.jsonld",
+   "source": "https://www.otpp.com/en-ca/modals/bios/anna-murray/"
+  }
+ ]
+}

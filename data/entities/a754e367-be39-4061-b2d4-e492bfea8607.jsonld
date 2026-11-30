@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a754e367-be39-4061-b2d4-e492bfea8607.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "a754e367-be39-4061-b2d4-e492bfea8607",
+ "siteId": "person-dan-osusky",
+ "label": "Dan Osusky",
+ "source": "https://theshareholdercommons.com/about/",
+ "title": "Chief Executive Officer",
+ "orgName": "The Shareholder Commons",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a754e367-be39-4061-b2d4-e492bfea8607.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ac06c19-0673-4c29-88d4-21aa9ab02e99.jsonld",
+   "source": "https://theshareholdercommons.com/about/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a754e367-be39-4061-b2d4-e492bfea8607.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3387bb57-86c4-4f3d-b7a8-e3fc6d09f6ca.jsonld",
+   "source": "https://theshareholdercommons.com/about/",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

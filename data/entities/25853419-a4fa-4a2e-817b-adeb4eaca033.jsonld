@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25853419-a4fa-4a2e-817b-adeb4eaca033.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "25853419-a4fa-4a2e-817b-adeb4eaca033",
+ "siteId": "person-chris-meyer",
+ "label": "Chris Meyer",
+ "source": "https://praxismutualfunds.com/about-us/staff-bios/chris-meyer",
+ "title": "Stewardship Investing Research and Advocacy Manager",
+ "orgName": "Praxis Mutual Funds / Everence Financial",
+ "aiFocus": "Leads Praxis corporate engagement and supports its proxy voting; no AI-specific engagement by him found (Praxis signed a 2023 investor statement on the EU AI Act)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25853419-a4fa-4a2e-817b-adeb4eaca033.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bd604b46-253e-4a00-a519-c55409a0885b.jsonld",
+   "source": "https://praxismutualfunds.com/about-us/staff-bios/chris-meyer"
+  }
+ ]
+}

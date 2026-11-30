@@ -1,0 +1,56 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4fbf560a-e935-4df1-afeb-fda17ca0c3f0.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "4fbf560a-e935-4df1-afeb-fda17ca0c3f0",
+ "siteId": "impax",
+ "label": "Impax Asset Management",
+ "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
+ "orgType": "investor",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4fbf560a-e935-4df1-afeb-fda17ca0c3f0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
+   "date": "2024-05"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4fbf560a-e935-4df1-afeb-fda17ca0c3f0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
+   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
+   "date": "2024-04"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/31464d95-731e-480e-b0b8-132162d3a5bb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4fbf560a-e935-4df1-afeb-fda17ca0c3f0.jsonld",
+   "source": "https://impaxam.com/about/team/lisa-beauvilain"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/af5d255e-d87b-44c6-8f0a-061dfff45f46.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4fbf560a-e935-4df1-afeb-fda17ca0c3f0.jsonld",
+   "source": "https://impaxam.com/about/team/robin-lockyer"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5f59bbf2-440b-478f-aa0d-ee849fb4aebc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4fbf560a-e935-4df1-afeb-fda17ca0c3f0.jsonld",
+   "source": "https://impaxam.com/about/team/chris-dodwell/"
+  }
+ ]
+}

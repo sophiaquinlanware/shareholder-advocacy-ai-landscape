@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/613b2d38-0883-4ff9-ae41-133cf7ea0a9e.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "613b2d38-0883-4ff9-ae41-133cf7ea0a9e",
+ "siteId": "ev-eu-gdpr-applies",
+ "label": "GDPR starts to apply across the EU",
+ "description": "Under Article 99, the General Data Protection Regulation applies from 25 May 2018, including its Article 22 rules on automated individual decision-making.",
+ "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+ "date": "2018-05-25",
+ "lane": "government",
+ "kind": "milestone",
+ "actor": "European Union",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/613b2d38-0883-4ff9-ae41-133cf7ea0a9e.jsonld",
+   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+  }
+ ]
+}

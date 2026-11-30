@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/57a94a91-0806-43de-8a5d-39ffa50df15b.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "57a94a91-0806-43de-8a5d-39ffa50df15b",
+ "siteId": "org-cwa",
+ "label": "Communications Workers of America",
+ "description": "Members of the Communications Workers of America are part of one of America's largest and most diverse unions.",
+ "source": "https://cwa-union.org/about",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "labour"
+ ],
+ "website": "https://cwa-union.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/57a94a91-0806-43de-8a5d-39ffa50df15b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
+   "source": "https://cwa-union.org/news/releases/cwa-statement-executive-order-ai",
+   "quote": "is trying to stop state legislators from regulating AI to protect our jobs and our privacy.",
+   "date": "2025-12-12",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Statement on the executive order on state AI regulation."
+  }
+ ]
+}

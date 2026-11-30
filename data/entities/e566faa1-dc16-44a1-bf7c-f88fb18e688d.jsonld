@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e566faa1-dc16-44a1-bf7c-f88fb18e688d.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e566faa1-dc16-44a1-bf7c-f88fb18e688d",
+ "siteId": "person-sarah-takaki",
+ "label": "Sarah Takaki",
+ "source": "https://climateengagement.ca/governance/",
+ "title": "Senior Director, Sustainable Investing, HOOPP; Vice Chair, Climate Engagement Canada Steering Committee",
+ "orgName": "Healthcare of Ontario Pension Plan (HOOPP)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e566faa1-dc16-44a1-bf7c-f88fb18e688d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e5f1a4f-3967-4849-a32c-fcc23105a782.jsonld",
+   "source": "https://climateengagement.ca/governance/"
+  }
+ ]
+}

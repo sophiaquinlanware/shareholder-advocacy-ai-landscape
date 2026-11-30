@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc9204d3-e467-46fa-876a-2264c94b2f10.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "cc9204d3-e467-46fa-876a-2264c94b2f10",
+ "siteId": "person-jessica-weaver",
+ "label": "Jessica Weaver",
+ "source": "https://portal.ct.gov/-/media/ott/pension-funds/investment-advisory-council/090426iacmeetingmaterials-septexecsess.pdf",
+ "title": "Deputy Director, Corporate Governance & Sustainable Investments",
+ "orgName": "Connecticut Retirement Plans and Trust Funds (Office of the Treasurer)",
+ "aiFocus": "Presented the CRPTF's 2026 proxy season review in September 2026, which lists continued engagement on AI as a focus for the 2027 season",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc9204d3-e467-46fa-876a-2264c94b2f10.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/923e9a7d-0e1e-4b50-ab3a-180532b959c6.jsonld",
+   "source": "https://portal.ct.gov/-/media/ott/pension-funds/investment-advisory-council/090426iacmeetingmaterials-septexecsess.pdf"
+  }
+ ]
+}

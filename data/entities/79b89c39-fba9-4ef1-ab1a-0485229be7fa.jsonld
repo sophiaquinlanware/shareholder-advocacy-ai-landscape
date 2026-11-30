@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/79b89c39-fba9-4ef1-ab1a-0485229be7fa.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "79b89c39-fba9-4ef1-ab1a-0485229be7fa",
+ "siteId": "resp-gdm-fsf-v1-2024",
+ "label": "Google DeepMind introduces the Frontier Safety Framework",
+ "description": "Google DeepMind introduces a set of protocols for identifying future AI capabilities that could cause severe harm.",
+ "source": "https://deepmind.google/discover/blog/introducing-the-frontier-safety-framework/",
+ "date": "2024-05-17",
+ "kind": "policy position",
+ "actors": [
+  "lab-gdm"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/79b89c39-fba9-4ef1-ab1a-0485229be7fa.jsonld",
+   "source": "https://deepmind.google/discover/blog/introducing-the-frontier-safety-framework/",
+   "quote": "Today, we are introducing our Frontier Safety Framework",
+   "date": "2024-05-17",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e315c64c-9281-4700-8dfa-3243195e87c5.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e315c64c-9281-4700-8dfa-3243195e87c5",
+ "siteId": "person-andrew-mccarthy",
+ "label": "Andrew McCarthy",
+ "source": "https://www.railpen.com/media/vpsiiuia/railpen-ai-report-2026.pdf",
+ "title": "Investment Manager, Fundamental Equities",
+ "orgName": "Railpen",
+ "aiFocus": "Quoted in Railpen's 2026 report Navigating AI on using its AI Governance Framework to compare how companies govern AI and to engage them on it",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e315c64c-9281-4700-8dfa-3243195e87c5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e5a1a53-f027-4869-a9d2-f0e34b08e0fd.jsonld",
+   "source": "https://www.railpen.com/media/vpsiiuia/railpen-ai-report-2026.pdf"
+  }
+ ]
+}

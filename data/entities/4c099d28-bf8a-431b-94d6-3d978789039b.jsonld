@@ -1,0 +1,45 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c099d28-bf8a-431b-94d6-3d978789039b.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "4c099d28-bf8a-431b-94d6-3d978789039b",
+ "siteId": "ev-eu-stop-the-clock",
+ "label": "EU 'stop-the-clock' directive delays CSRD and CSDDD",
+ "description": "Directive 2025/794 postponed CSRD reporting for companies not yet reporting by two years and pushed back CSDDD transposition and first application by one year, while the Omnibus content changes were negotiated.",
+ "source": "https://eur-lex.europa.eu/eli/dir/2025/794/oj",
+ "date": "2025-04-14",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Union",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c099d28-bf8a-431b-94d6-3d978789039b.jsonld",
+   "source": "https://eur-lex.europa.eu/eli/dir/2025/794/oj"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c099d28-bf8a-431b-94d6-3d978789039b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
+   "source": "https://eur-lex.europa.eu/eli/dir/2025/794/oj",
+   "explanation": "Postponed CSRD reporting for companies not yet reporting by two years."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c099d28-bf8a-431b-94d6-3d978789039b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
+   "source": "https://eur-lex.europa.eu/eli/dir/2025/794/oj",
+   "explanation": "Postponed CSDDD transposition and first application by one year."
+  }
+ ]
+}

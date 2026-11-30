@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1505c04e-f98c-4173-af43-fd0ff38f8c9a.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "1505c04e-f98c-4173-af43-fd0ff38f8c9a",
+ "siteId": "goldman-sachs-asset-management",
+ "label": "Goldman Sachs Asset Management",
+ "description": "Asset management arm of Goldman Sachs, whose Global Stewardship Team runs proxy voting and company engagement.",
+ "source": "https://am.gs.com/cms-assets/gsam-app/documents/evergreen/en/GS-Stewardship-Report-2025.pdf",
+ "orgType": "investor",
+ "website": "https://am.gs.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5be1b287-060c-43da-83a9-002221d3374d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1505c04e-f98c-4173-af43-fd0ff38f8c9a.jsonld",
+   "source": "https://am.gs.com/cms-assets/gsam-app/documents/evergreen/en/GS-Stewardship-Report-2025.pdf"
+  }
+ ]
+}

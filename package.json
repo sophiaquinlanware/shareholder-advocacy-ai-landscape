@@ -10,8 +10,9 @@
     "build": "node scripts/build.mjs",
     "test": "playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "check": "npm run lint && npm run build && npm run test && npm run lighthouse",
-    "check:links": "node --env-file-if-exists=.env scripts/external-links.mjs"
+    "check": "npm run lint && npm run build && npm run test:entities && npm run test && npm run lighthouse",
+    "check:links": "node --env-file-if-exists=.env scripts/external-links.mjs",
+    "test:entities": "python3 scripts/test_entity_jsonld.py"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

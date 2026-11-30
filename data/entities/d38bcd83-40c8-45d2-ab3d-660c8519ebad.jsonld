@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d38bcd83-40c8-45d2-ab3d-660c8519ebad.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "d38bcd83-40c8-45d2-ab3d-660c8519ebad",
+ "siteId": "ev-eu-ai-continent-plan",
+ "label": "Commission adopts AI Continent Action Plan",
+ "description": "Plan for compute (including AI gigafactories), data, skills, adoption and simpler AI rules. It imposes no duties on companies itself; it led to the Cloud and AI Development Act proposal.",
+ "source": "https://digital-strategy.ec.europa.eu/en/faqs/ai-continent-action-plan-qa",
+ "date": "2025-04-09",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "European Commission",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d38bcd83-40c8-45d2-ab3d-660c8519ebad.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1bafff1-1fe8-4644-a7a1-98b03e81f98d.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada",
+   "explanation": "The Cloud and AI Development Act is part of the AI Continent Action Plan."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3032f5d2-1cf7-4aee-9b10-ac2b880baaa2.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "3032f5d2-1cf7-4aee-9b10-ac2b880baaa2",
+ "siteId": "person-dan-neale",
+ "label": "Dan Neale",
+ "source": "https://www.ihrb.org/people/daniel-neale",
+ "title": "Social Themes Lead",
+ "orgName": "Church Commissioners for England",
+ "aiFocus": "Speaker at PRI in Person 2026's session on stewardship in defence and dual-use tech, including AI",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3032f5d2-1cf7-4aee-9b10-ac2b880baaa2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4307d428-992d-4099-803a-57476cb1f825.jsonld",
+   "source": "https://www.ihrb.org/people/daniel-neale"
+  }
+ ]
+}

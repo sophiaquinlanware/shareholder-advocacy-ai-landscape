@@ -1,0 +1,33 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e86f9a-17e4-49cf-9f91-74233bde807c.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "42e86f9a-17e4-49cf-9f91-74233bde807c",
+ "siteId": "org-berkeley-chai",
+ "label": "Center for Human-Compatible AI",
+ "description": "CHAI aims to develop the conceptual and technical wherewithal to reorient the general thrust of AI research.",
+ "source": "https://humancompatible.ai/about/",
+ "orgType": "research or advocacy organization",
+ "kind": "university centre",
+ "focus": [
+  "safety and alignment"
+ ],
+ "website": "https://humancompatible.ai/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e86f9a-17e4-49cf-9f91-74233bde807c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
+   "source": "https://partnershiponai.org/partners/",
+   "quote": "Our 156 Partners around the globe",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Listed as \"Center for Human-Compatible AI\" among partner logos on PAI's partners page (names read from the page's logo list)."
+  }
+ ]
+}

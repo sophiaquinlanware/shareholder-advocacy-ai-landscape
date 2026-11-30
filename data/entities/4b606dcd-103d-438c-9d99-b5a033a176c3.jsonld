@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4b606dcd-103d-438c-9d99-b5a033a176c3.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "4b606dcd-103d-438c-9d99-b5a033a176c3",
+ "siteId": "person-jasmine-porter",
+ "label": "Jasmine Porter",
+ "source": "https://www.railpen.com/our-people/our-specialists/jasmine-porter/",
+ "title": "Senior Investment Analyst, Sustainable Ownership",
+ "orgName": "Railpen",
+ "aiFocus": "Focuses on Railpen's Responsible Technology stewardship priority",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4b606dcd-103d-438c-9d99-b5a033a176c3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e5a1a53-f027-4869-a9d2-f0e34b08e0fd.jsonld",
+   "source": "https://www.railpen.com/our-people/our-specialists/jasmine-porter/"
+  }
+ ]
+}

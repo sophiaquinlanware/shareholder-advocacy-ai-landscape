@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5c83e997-a6b5-4403-acbd-0fe4552beaa3.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "5c83e997-a6b5-4403-acbd-0fe4552beaa3",
+ "siteId": "person-kathleen-beaumont",
+ "label": "Kathleen Beaumont",
+ "source": "https://peievents.com/en/event/ri-europe/agenda",
+ "title": "Managing Director, Sustainable Investing",
+ "orgName": "Investment Management Corporation of Ontario (IMCO)",
+ "aiFocus": "Speaker on RI Europe 2026's panel 'AI and RI: Harnessing technology for sustainable outcomes'",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5c83e997-a6b5-4403-acbd-0fe4552beaa3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8c090e7b-63e4-418d-81f7-07c3b9da8922.jsonld",
+   "source": "https://peievents.com/en/event/ri-europe/agenda"
+  }
+ ]
+}

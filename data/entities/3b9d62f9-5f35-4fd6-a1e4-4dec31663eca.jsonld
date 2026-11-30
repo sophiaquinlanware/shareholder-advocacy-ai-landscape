@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b9d62f9-5f35-4fd6-a1e4-4dec31663eca.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "3b9d62f9-5f35-4fd6-a1e4-4dec31663eca",
+ "siteId": "person-colleen-raab-smith",
+ "label": "Colleen Raab Smith",
+ "source": "https://www.responsibleinvestment.org/events-news/conference/speaker/colleen-raab-smith",
+ "title": "Portfolio Manager and Lead Strategist for Sustainable Solutions",
+ "orgName": "Los Angeles Capital Management",
+ "aiFocus": "Speaker at the RIAA Conference Australia 2026 session on AI for responsible investors: use cases, risks and readiness",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b9d62f9-5f35-4fd6-a1e4-4dec31663eca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b494049-0feb-4eb3-8e15-f558627e8688.jsonld",
+   "source": "https://www.responsibleinvestment.org/events-news/conference/speaker/colleen-raab-smith"
+  }
+ ]
+}

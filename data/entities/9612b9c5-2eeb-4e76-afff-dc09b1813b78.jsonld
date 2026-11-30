@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9612b9c5-2eeb-4e76-afff-dc09b1813b78.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "9612b9c5-2eeb-4e76-afff-dc09b1813b78",
+ "siteId": "resp-msft-fgf-2026",
+ "label": "Microsoft updates its Frontier Governance Framework",
+ "description": "Microsoft publishes a one-year update of its Frontier Governance Framework, adding harmful manipulation and loss of control as tracked high-risk capabilities.",
+ "source": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Frontier-Governance-Framework-Feb-2026.pdf",
+ "date": "2026-02",
+ "kind": "policy position",
+ "actors": [
+  "co-MSFT"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9612b9c5-2eeb-4e76-afff-dc09b1813b78.jsonld",
+   "source": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Frontier-Governance-Framework-Feb-2026.pdf",
+   "quote": "February 2026 One year update following finalization of the EU Code of Practice for General Purpose AI",
+   "date": "2026-02",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

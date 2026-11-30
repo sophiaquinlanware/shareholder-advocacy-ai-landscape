@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/46c8e4f8-3642-470b-b6fe-ce3a82141938.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "46c8e4f8-3642-470b-b6fe-ce3a82141938",
+ "siteId": "ev-eu-eed-dc-reporting",
+ "label": "EU requires data centers to report energy and water use",
+ "description": "Delegated Regulation 2024/1364 under the Energy Efficiency Directive makes operators of EU data centers of 500 kW or more report energy use, power usage effectiveness, water use, renewable energy share and waste heat reuse to a European database each year, first by September 15, 2024. The Commission publishes aggregated figures, not per-site data.",
+ "source": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en",
+ "date": "2024-03-14",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Commission",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/46c8e4f8-3642-470b-b6fe-ce3a82141938.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a01e63e6-1781-416b-912e-6eb83cd1ab6c.jsonld",
+   "source": "https://commission.europa.eu/news-and-media/news/making-data-centres-energy-efficient-thanks-new-eu-rating-system-2026-09-21_en",
+   "explanation": "The rating scheme builds on the data center data reported under Delegated Regulation 2024/1364."
+  }
+ ]
+}

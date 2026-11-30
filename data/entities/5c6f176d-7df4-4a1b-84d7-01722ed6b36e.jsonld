@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5c6f176d-7df4-4a1b-84d7-01722ed6b36e.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "5c6f176d-7df4-4a1b-84d7-01722ed6b36e",
+ "siteId": "resp-anthropic-rsp-v2-2024",
+ "label": "Anthropic publishes an updated Responsible Scaling Policy",
+ "description": "Anthropic publishes a significant update to its Responsible Scaling Policy.",
+ "source": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
+ "date": "2024-10-15",
+ "kind": "policy position",
+ "actors": [
+  "lab-anthropic"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5c6f176d-7df4-4a1b-84d7-01722ed6b36e.jsonld",
+   "source": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
+   "quote": "Today we are publishing a significant update to our Responsible Scaling Policy (RSP)",
+   "date": "2024-10-15",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

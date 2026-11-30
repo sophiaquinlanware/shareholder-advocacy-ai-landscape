@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7dbcde4f-5db5-4315-baa6-6b384bb02806.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7dbcde4f-5db5-4315-baa6-6b384bb02806",
+ "siteId": "person-sophie-haywood",
+ "label": "Sophie Haywood",
+ "source": "https://www.parnassus.com/our-team/profile/sophie-haywood",
+ "title": "Analyst, Sustainability and Stewardship",
+ "orgName": "Parnassus Investments",
+ "aiFocus": "Sustainability research and stewardship analyst on the Parnassus engagement team; no AI-specific engagement credited to her found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7dbcde4f-5db5-4315-baa6-6b384bb02806.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
+   "source": "https://www.parnassus.com/our-team/profile/sophie-haywood"
+  }
+ ]
+}

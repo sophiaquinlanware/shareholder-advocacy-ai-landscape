@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c5518238-6551-4ab2-a040-abc92c461f75.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "c5518238-6551-4ab2-a040-abc92c461f75",
+ "siteId": "person-asha-mehta",
+ "label": "Asha Mehta",
+ "source": "https://investorsforhumanrights.org/events/public-webinar-how-are-big-telcos-responding-new-human-rights-threats",
+ "title": "Managing Partner and CIO",
+ "orgName": "Global Delta Capital",
+ "aiFocus": "Speaker at the Investor Alliance for Human Rights' September 2026 webinar on how big telcos are responding to human rights threats, including AI",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c5518238-6551-4ab2-a040-abc92c461f75.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa134c5e-7f88-4dc2-ad57-853656b09970.jsonld",
+   "source": "https://investorsforhumanrights.org/events/public-webinar-how-are-big-telcos-responding-new-human-rights-threats"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "828b40b2-afbf-4c66-a79a-888563fe2a87",
+ "siteId": "ev-sec-noaction-pause",
+ "label": "SEC staff stops responding to most 14a-8 no-action requests",
+ "description": "For the season of October 1, 2025 to September 30, 2026, staff said it would not respond to no-action requests except under Rule 14a-8(i)(1), citing post-shutdown resource limits. Companies still had to send Rule 14a-8(j) notices 80 days before filing a definitive proxy; a company that added an unqualified representation of a reasonable basis to exclude got a letter saying staff would not object, without staff evaluating it.",
+ "source": "https://www.sec.gov/newsroom/speeches-statements/statement-regarding-division-corporation-finances-role-exchange-act-rule-14a-8-process-current-proxy-season",
+ "date": "2025-11-17",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "SEC Division of Corporation Finance",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a9cebe6-b022-47d0-86ac-a75d605be323.jsonld",
+   "source": "https://news.ballotpedia.org/2026/03/30/advocacy-groups-sue-sec-over-proxy-policy-shift-2/",
+   "explanation": "Lawsuit directly challenges the November 2025 policy as rulemaking without notice and comment."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c94c564-d533-4d58-9aff-239f18b4bfd8.jsonld",
+   "source": "https://www.jonesday.com/es/insights/2026/03/shareholder-proposal-litigation-increases-following-the-secs-revised-rule-14a8-process",
+   "explanation": "Law firm ties rising proposal litigation against companies to the revised 14a-8 process."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d4ec35d-2e28-4a95-a036-aaf17439b010.jsonld",
+   "source": "https://corpgov.law.harvard.edu/2026/07/23/the-2026-shareholder-proposal-exclusion-experience-and-takeaways-for-the-2027-season/",
+   "explanation": "Companies excluded proposals on notice alone, without staff no-action relief, during the 2026 season."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05518509-49f9-4ed4-8e5b-15c14af0f1e4.jsonld",
+   "source": "https://sec.gov/newsroom/speeches-statements/corpfin-statement-rule-14a-8-process-081426",
+   "explanation": "The August statement extended the pause to all no-action requests, including (i)(1), until the Division announces otherwise."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a169a82-151e-4eee-93ec-51fbb330ddba.jsonld",
+   "source": "https://corpgov.law.harvard.edu/2026/08/31/2026-proxy-season-shareholder-proposals/",
+   "explanation": "D.F. King says that, in light of the SEC's updated no-action process, most companies made conservative exclusion decisions, so more proposals reached ballots than first estimated."
+  }
+ ]
+}

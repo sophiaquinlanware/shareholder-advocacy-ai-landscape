@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5576a400-c41f-4426-8716-d2cc24a930f5.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "5576a400-c41f-4426-8716-d2cc24a930f5",
+ "siteId": "person-jocelyn-brown",
+ "label": "Jocelyn Brown",
+ "source": "https://www.troweprice.com/en/us/insights/2026-pre-agm-season-review",
+ "title": "Head of Corporate Governance",
+ "orgName": "T. Rowe Price",
+ "aiFocus": "Co-author of T. Rowe Price's 2026 pre-AGM season review; no AI engagement by name found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5576a400-c41f-4426-8716-d2cc24a930f5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58b088ac-7b96-4b0d-b651-08b8c18213c8.jsonld",
+   "source": "https://www.troweprice.com/en/us/insights/2026-pre-agm-season-review"
+  }
+ ]
+}

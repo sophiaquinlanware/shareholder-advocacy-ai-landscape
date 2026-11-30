@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/712b5273-63b8-4dd5-a7be-bd8c29c71e26.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "712b5273-63b8-4dd5-a7be-bd8c29c71e26",
+ "siteId": "person-juana-lee",
+ "label": "Juana Lee",
+ "source": "https://share.ca/about/team/",
+ "title": "Associate Director, Corporate Engagement",
+ "orgName": "SHARE (Shareholder Association for Research and Education)",
+ "aiFocus": "Led SHARE's 2026 responsible AI policy proposal at Shopify and spoke for the 2025 Alphabet AI targeted-ads human rights impact assessment proposal",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/712b5273-63b8-4dd5-a7be-bd8c29c71e26.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
+   "source": "https://share.ca/about/team/"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6a0b0513-a3f7-4b94-8551-55f0419b5218.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "6a0b0513-a3f7-4b94-8551-55f0419b5218",
+ "siteId": "org-selc",
+ "label": "Southern Environmental Law Center",
+ "description": "We are one of the nation's most powerful defenders of the environment, rooted right here in the South.",
+ "source": "https://www.selc.org/about-us/",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "environment and data centers"
+ ],
+ "website": "https://www.selc.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6a0b0513-a3f7-4b94-8551-55f0419b5218.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d19c4d-61cb-4dcd-8750-d100abbf2cff.jsonld",
+   "source": "https://www.selc.org/news/southern-companys-fossil-fuel-gamble/",
+   "quote": "The only guarantee is a dirtier South",
+   "date": "2025-12-12",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

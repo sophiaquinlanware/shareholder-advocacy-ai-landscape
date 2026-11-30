@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5f59bbf2-440b-478f-aa0d-ee849fb4aebc.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "5f59bbf2-440b-478f-aa0d-ee849fb4aebc",
+ "siteId": "person-chris-dodwell",
+ "label": "Chris Dodwell",
+ "source": "https://impaxam.com/about/team/chris-dodwell/",
+ "title": "Co Head of Sustainability Centre, Global Head of Policy & Advocacy",
+ "orgName": "Impax Asset Management",
+ "aiFocus": "Co-heads the Impax Sustainability Centre, whose 2025 engagements assessed company governance of AI-related risks",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5f59bbf2-440b-478f-aa0d-ee849fb4aebc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4fbf560a-e935-4df1-afeb-fda17ca0c3f0.jsonld",
+   "source": "https://impaxam.com/about/team/chris-dodwell/"
+  }
+ ]
+}

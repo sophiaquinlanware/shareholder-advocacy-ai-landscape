@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8bee71ca-5431-45d5-86de-e0de3e78cce3.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "8bee71ca-5431-45d5-86de-e0de3e78cce3",
+ "siteId": "person-abigail-herron",
+ "label": "Abigail Herron",
+ "source": "https://www.fairr.org/about/our-team",
+ "title": "Executive Director",
+ "orgName": "FAIRR Initiative",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8bee71ca-5431-45d5-86de-e0de3e78cce3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec971309-785b-46e5-9ea0-f554032ee04a.jsonld",
+   "source": "https://www.fairr.org/about/our-team"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/18aa9705-2653-4da7-9eb4-3304e695cbf7.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "18aa9705-2653-4da7-9eb4-3304e695cbf7",
+ "siteId": "person-andre-shepley",
+ "label": "Andre Shepley",
+ "source": "https://www.unpri.org/events/webinar-ai-data-centres",
+ "title": "Senior Director, Responsible Investing",
+ "orgName": "Nuveen (TIAA)",
+ "aiFocus": "Speaker at PRI's December 2026 webinar on AI data centers and responsible investment",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/18aa9705-2653-4da7-9eb4-3304e695cbf7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45bf82ae-b412-4048-bef9-f765d833a9fe.jsonld",
+   "source": "https://www.unpri.org/events/webinar-ai-data-centres"
+  }
+ ]
+}

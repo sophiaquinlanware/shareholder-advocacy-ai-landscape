@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea61331e-5d3d-45bd-b392-af9eaad9846c.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "ea61331e-5d3d-45bd-b392-af9eaad9846c",
+ "siteId": "rest-super",
+ "label": "Rest",
+ "description": "Australian superannuation fund whose General Manager, Responsible Investment and Sustainability sits on the Climate Action 100+ global Steering Committee.",
+ "source": "https://www.climateaction100.org/about/",
+ "orgType": "asset owner",
+ "website": "https://rest.com.au",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/86b692ec-6539-4784-969c-e9fe64bc419a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea61331e-5d3d-45bd-b392-af9eaad9846c.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe34219b-476f-4af0-8ecc-a9303fa2c853.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea61331e-5d3d-45bd-b392-af9eaad9846c.jsonld",
+   "source": "https://www.responsibleinvestment.org/events-news/conference/speaker/jeremy-hubbard"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53a98449-24eb-47bd-bb5e-0ab7f016e916.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "53a98449-24eb-47bd-bb5e-0ab7f016e916",
+ "siteId": "person-ashley-kopczynski",
+ "label": "Ashley Kopczynski",
+ "source": "https://www.responsibleinvestment.org/membership/working-groups/human-rights",
+ "title": "Co-Chair, RIAA Human Rights Working Group",
+ "orgName": "IFM Investors",
+ "aiFocus": "Co-chairs RIAA's Human Rights Working Group, whose first 2026 meeting (March 4, 2026) was on AI and human rights",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53a98449-24eb-47bd-bb5e-0ab7f016e916.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a350cca3-65fb-4126-87c8-957b2f23b091.jsonld",
+   "source": "https://www.responsibleinvestment.org/membership/working-groups/human-rights"
+  }
+ ]
+}

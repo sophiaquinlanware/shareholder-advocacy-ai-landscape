@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/87722152-e2d8-413a-aa3f-9862eb3624aa.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "87722152-e2d8-413a-aa3f-9862eb3624aa",
+ "siteId": "person-khadija-foda",
+ "label": "Khadija Foda",
+ "source": "https://www.shareholderrightsgroup.com/",
+ "title": "Associate Counsel",
+ "orgName": "Shareholder Rights Group",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/87722152-e2d8-413a-aa3f-9862eb3624aa.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a6e4b2e-c737-4a1a-994c-1bf3026f207f.jsonld",
+   "source": "https://www.shareholderrightsgroup.com/"
+  }
+ ]
+}

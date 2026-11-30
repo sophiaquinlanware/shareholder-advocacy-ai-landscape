@@ -1,0 +1,66 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "15de15f6-3532-4eb9-84ef-6b7ccdbcfecb",
+ "siteId": "crm-2026-ai-human-rights",
+ "label": "CRM 2026: AI-Related Human Rights Risks",
+ "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm",
+ "company": "CRM",
+ "year": 2026,
+ "topic": "Corporate governance at AI developers and deployers",
+ "subtopic": "Whether Salesforce's AI development, marketing and deployment match its human rights commitments and AI Ethical Use principles, with board oversight of AI human rights risks",
+ "status": "withdrawn",
+ "proponent": "NorthStar Asset Management",
+ "filingDeadline": "2025-12-25",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1108524/000110852425000009/crm-20250424.htm",
+ "meetingDate": "2026-05-28",
+ "statusReason": "Not in Salesforce's 2026 proxy statement, whose only stockholder proposal was cumulative voting (NLPC). No SEC Rule 14a-8 correspondence for it is posted. The PRI resolution database lists it as withdrawn; no public reason or agreement terms found.",
+ "statusSourceUrl": "https://collaborate.unpri.org/group/38911/home",
+ "plainSummary": "Asks for a report on whether Salesforce's AI products and practices live up to its own human rights commitments and AI ethics principles, the risks of any gap, and how the board oversees AI human rights risks.",
+ "plainSummarySource": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
+ "plainSummaryNote": "Secondary source: the resolution was not in a proxy statement. Text from the ICCR guide.",
+ "askId": "ask-ai-oversight-reporting",
+ "category": "governance-accountability",
+ "campaignId": "CRM|ask-ai-oversight-reporting",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:filedNamedInProxy",
+   "relationLabel": "filed (named in proxy)",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
+   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:addressesTheSameIssueAs",
+   "relationLabel": "addresses the same issue as",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d74ba6e-d145-4a7e-94b1-094b79953e17.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
+   "source": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/reports/salesforce-trusted-ai-and-agents-impact-report.pdf",
+   "quote": "In this first-ever Trusted AI Impact Report, we aim to reinforce that commitment and provide a comprehensive overview of our efforts and learnings on this topic.",
+   "basis": "site topical link",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "linked by this site by topic; the source does not say it answers this"
+  }
+ ]
+}

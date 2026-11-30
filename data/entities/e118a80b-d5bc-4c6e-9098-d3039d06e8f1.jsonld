@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e118a80b-d5bc-4c6e-9098-d3039d06e8f1.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "e118a80b-d5bc-4c6e-9098-d3039d06e8f1",
+ "siteId": "ev-iigcc-bondholder-data-centres",
+ "label": "IIGCC research on bondholder stewardship of data center financing",
+ "description": "Notes hyperscaler (Alphabet, Amazon, Meta, Microsoft, Oracle) bond issuance and sets out water and resilience questions bondholders can raise; mentions a forthcoming IIGCC data center playbook.",
+ "source": "https://www.iigcc.org/insights/financing-ai-what-the-data-centre-boom-means-for-bondholder-stewardship",
+ "date": "2026-10-27",
+ "lane": "investors",
+ "kind": "milestone",
+ "actor": "IIGCC",
+ "jurisdiction": "Europe / Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f84f035a-4330-4a2c-9b83-d441dd0a2a92.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e118a80b-d5bc-4c6e-9098-d3039d06e8f1.jsonld",
+   "source": "https://www.iigcc.org/insights/financing-ai-what-the-data-centre-boom-means-for-bondholder-stewardship"
+  }
+ ]
+}

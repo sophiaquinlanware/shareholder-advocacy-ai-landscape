@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d83a985-03c1-41ed-b03a-8efe46736f94.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "2d83a985-03c1-41ed-b03a-8efe46736f94",
+ "siteId": "person-lisa-laird",
+ "label": "Lisa Laird",
+ "source": "https://www.mercyinvestmentservices.org/about-us/staff",
+ "title": "Chief Investment Officer",
+ "orgName": "Mercy Investment Services",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d83a985-03c1-41ed-b03a-8efe46736f94.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
+   "source": "https://www.mercyinvestmentservices.org/about-us/staff"
+  }
+ ]
+}

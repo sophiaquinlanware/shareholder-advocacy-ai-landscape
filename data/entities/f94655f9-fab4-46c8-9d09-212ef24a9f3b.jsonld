@@ -1,0 +1,57 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f94655f9-fab4-46c8-9d09-212ef24a9f3b.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "f94655f9-fab4-46c8-9d09-212ef24a9f3b",
+ "siteId": "csco-2026-5",
+ "label": "CSCO 2026: Human rights impact assessment of high-risk customers and end uses",
+ "source": "https://www.sec.gov/Archives/edgar/data/858877/000130817926000439/csco-20261029.htm",
+ "company": "CSCO",
+ "year": 2026,
+ "topic": "High-risk deployment: military, surveillance and fossil fuels",
+ "subtopic": "Surveillance, military and immigration enforcement uses of Cisco products",
+ "status": "upcoming",
+ "proponent": "Azzad Asset Management (lead filer)",
+ "meetingDate": "2026-12-15",
+ "plainSummary": "Asks the board to commission an independent human rights impact assessment of risks from high-risk customers, end users and business relationships, including surveillance, military and immigration enforcement uses.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/858877/000130817926000439/csco-20261029.htm",
+ "askId": "ask-customer-due-diligence",
+ "category": "customer-use",
+ "campaignId": "CSCO|ask-customer-due-diligence",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f94655f9-fab4-46c8-9d09-212ef24a9f3b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/858877/000130817926000439/csco-20261029.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:filedNamedInProxy",
+   "relationLabel": "filed (named in proxy)",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b46515a0-fa57-4100-b524-b527a4c3fa39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f94655f9-fab4-46c8-9d09-212ef24a9f3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/858877/000130817926000439/csco-20261029.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b46515a0-fa57-4100-b524-b527a4c3fa39.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f94655f9-fab4-46c8-9d09-212ef24a9f3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/858877/000121465926014472/x1116261px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f94655f9-fab4-46c8-9d09-212ef24a9f3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/858877/000121465926014472/x1116261px14a6g.htm"
+  }
+ ]
+}

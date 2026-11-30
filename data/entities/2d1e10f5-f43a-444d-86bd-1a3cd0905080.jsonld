@@ -1,0 +1,215 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e10f5-f43a-444d-86bd-1a3cd0905080.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "2d1e10f5-f43a-444d-86bd-1a3cd0905080",
+ "siteId": "msft-2024-ai-misinfo",
+ "label": "Microsoft 2024: Report on AI Misinformation and Disinformation",
+ "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312524242883/d858775ddef14a1.pdf",
+ "company": "MSFT",
+ "year": 2024,
+ "topic": "Information ecosystem and democracy",
+ "subtopic": "Generative AI misinformation/disinformation",
+ "status": "voted",
+ "supportPct": 18.67,
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/789019/000119312524275524/d865252d8k.htm",
+ "secId": "msft-2024-8",
+ "voteHistory": [
+  {
+   "year": 2023,
+   "proposal_id": "msft-2023-13",
+   "title": "Report on AI Misinformation and Disinformation",
+   "support_pct": 21.17,
+   "results_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312523291720/d636199d8k.htm"
+  }
+ ],
+ "filingDeadline": "2024-06-26",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/789019/000119312523259247/d356108ddef14a.htm",
+ "meetingDate": "2024-12-10",
+ "supportNote": "Microsoft reports 18.67% \"Votes For\", which matches For/(For+Against) to within 0.01 (Microsoft appears to truncate rather than round).",
+ "plainSummary": "Asks the board for an annual report on risks from Microsoft's role in AI-generated or AI-spread misinformation and disinformation, its planned remediation steps, and their effectiveness.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/789019/000119312524242883/d858775ddef14a.htm",
+ "askId": "ask-ai-misinformation",
+ "category": "information-democracy",
+ "fundVotes": [
+  {
+   "family": "BlackRock (iShares)",
+   "vote": "SPLIT",
+   "counts": {
+    "SPLIT_WITHIN_FUND": 1,
+    "AGAINST": 41
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002321/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002322/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002323/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002325/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002326/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002327/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002328/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002329/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893425002330/",
+    "https://www.sec.gov/Archives/edgar/data/1524513/000143893425002314/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Calvert",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 4
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1105446/000114036125031861/",
+    "https://www.sec.gov/Archives/edgar/data/356682/000114036125031857/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Domini",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/851680/000102140825002684/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Green Century",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/877232/000143893425000756/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Impax (Pax)",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 5
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/76721/000139834425017033/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Parnassus",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 3
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/747546/000102140825002660/",
+    "https://www.sec.gov/Archives/edgar/data/866256/000102140825002658/"
+   ],
+   "reviewed": true
+  },
+  {
+   "family": "Praxis",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/912900/000139834425014799/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "FOR",
+   "counts": {
+    "FOR": 8
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041325002829/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 15,
+    "FOR": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083451/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083454/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083457/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465925083473/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083616/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083702/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083704/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083708/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083714/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083717/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083720/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083726/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465925083734/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465925083530/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465925083784/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "MSFT|ask-ai-misinformation",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e10f5-f43a-444d-86bd-1a3cd0905080.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312524242883/d858775ddef14a1.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e10f5-f43a-444d-86bd-1a3cd0905080.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312524242883/d858775ddef14a1.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e10f5-f43a-444d-86bd-1a3cd0905080.jsonld",
+   "source": "https://openmic.org/news/2024/7/16/open-mic-refiles-shareholder-proposal-at-microsoft-calling-for-annual-report-on-mitigation-of-ai-risks"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e10f5-f43a-444d-86bd-1a3cd0905080.jsonld",
+   "source": "https://openmic.org/news/2024/7/16/open-mic-refiles-shareholder-proposal-at-microsoft-calling-for-annual-report-on-mitigation-of-ai-risks"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e10f5-f43a-444d-86bd-1a3cd0905080.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465924018068/j1030243px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e10f5-f43a-444d-86bd-1a3cd0905080.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465924018068/j1030243px14a6g.htm"
+  }
+ ]
+}

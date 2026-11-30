@@ -1,0 +1,43 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ce3f62ef-7e29-4410-92f0-04078431208c.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "ce3f62ef-7e29-4410-92f0-04078431208c",
+ "siteId": "resp-google-rai-report-2026",
+ "label": "Google publishes its 2026 Responsible AI Progress Report",
+ "description": "Google publishes its 2026 Responsible AI Progress Report.",
+ "source": "https://ai.google/static/documents/ai-responsibility-update-2026.pdf",
+ "date": "2026-02",
+ "kind": "report or disclosure",
+ "actors": [
+  "co-GOOGL"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ce3f62ef-7e29-4410-92f0-04078431208c.jsonld",
+   "source": "https://ai.google/static/documents/ai-responsibility-update-2026.pdf",
+   "quote": "Progress Report Published in February 2026",
+   "date": "2026-02",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:addressesTheSameIssueAs",
+   "relationLabel": "addresses the same issue as",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ce3f62ef-7e29-4410-92f0-04078431208c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03240a80-7702-4a35-935b-7cc2e110ec1a.jsonld",
+   "source": "https://ai.google/static/documents/ai-responsibility-update-2026.pdf",
+   "quote": "Progress Report Published in February 2026",
+   "basis": "site topical link",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "linked by this site by topic; the source does not say it answers this"
+  }
+ ]
+}

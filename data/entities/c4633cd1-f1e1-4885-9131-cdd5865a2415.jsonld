@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4633cd1-f1e1-4885-9131-cdd5865a2415.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "c4633cd1-f1e1-4885-9131-cdd5865a2415",
+ "siteId": "ev-cn-minors-online-regulations",
+ "label": "China publishes Regulations on the Protection of Minors Online",
+ "description": "In force from January 1, 2024, platforms with very large numbers of minor users or major influence on minors must run regular minors' protection impact assessments, offer a minors' mode, set up an independent oversight body mostly of outside members, and publish a yearly minors' online protection social responsibility report. Fines for some breaches reach 50 million yuan.",
+ "source": "https://www.gov.cn/zhengce/content/202310/content_6911288.htm",
+ "date": "2023-10-24",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "State Council",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4633cd1-f1e1-4885-9131-cdd5865a2415.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/237d42b4-0ba0-4f8f-be19-c5ea915a1c5d.jsonld",
+   "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+   "explanation": "The anthropomorphic AI measures name the minors online protection regulations as a legal basis."
+  }
+ ]
+}

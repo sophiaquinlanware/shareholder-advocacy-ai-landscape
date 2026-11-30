@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/12b07fdd-8564-4d4d-a161-e6a3bb0f3e17.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "12b07fdd-8564-4d4d-a161-e6a3bb0f3e17",
+ "siteId": "ev-ibm-exits-facial-recognition",
+ "label": "IBM tells Congress it has exited general-purpose facial recognition",
+ "description": "CEO Arvind Krishna writes to members of Congress on racial justice reform and says IBM has sunset its general-purpose facial recognition and analysis software products.",
+ "source": "http://web.archive.org/web/2020id_/https://www.ibm.com/blogs/policy/facial-recognition-sunset-racial-justice-reforms/",
+ "date": "2020-06-08",
+ "lane": "companies",
+ "kind": "response",
+ "actor": "IBM",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e34056a1-11ca-4af6-89f8-f0d78382086e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/12b07fdd-8564-4d4d-a161-e6a3bb0f3e17.jsonld",
+   "source": "http://web.archive.org/web/2020id_/https://www.ibm.com/blogs/policy/facial-recognition-sunset-racial-justice-reforms/"
+  }
+ ]
+}

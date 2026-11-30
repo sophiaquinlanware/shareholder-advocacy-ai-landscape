@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a9139ca-983b-4c61-bbb7-98c92891fd24.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "1a9139ca-983b-4c61-bbb7-98c92891fd24",
+ "siteId": "person-pia-gisgard",
+ "label": "Pia Gisgård",
+ "source": "https://www.swedbank.com/newsroom/press-releases.details.swedbank-robur-corporate-governance-&-engagement-report-2025.B5BFCADFA6449AEE.html",
+ "title": "Head of Sustainability and Corporate Governance",
+ "orgName": "Swedbank Robur",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a9139ca-983b-4c61-bbb7-98c92891fd24.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa2ad8ba-3a57-4481-96de-d2cb407d0f0d.jsonld",
+   "source": "https://www.swedbank.com/newsroom/press-releases.details.swedbank-robur-corporate-governance-&-engagement-report-2025.B5BFCADFA6449AEE.html"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e5a1a53-f027-4869-a9d2-f0e34b08e0fd.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "9e5a1a53-f027-4869-a9d2-f0e34b08e0fd",
+ "siteId": "railpen",
+ "label": "Railpen",
+ "description": "Investment manager for the UK railways pension schemes, with an in-house sustainable ownership team.",
+ "source": "https://www.railpen.com/news-media/2026/railpen-launches-enhanced-systems-stewardship-strategy-for-2026-2030/",
+ "orgType": "asset owner",
+ "website": "https://www.railpen.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0469ba13-8b29-4301-9c4a-afd7fdc3f009.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e5a1a53-f027-4869-a9d2-f0e34b08e0fd.jsonld",
+   "source": "https://www.railpen.com/our-people/our-specialists/caroline-escott/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4b606dcd-103d-438c-9d99-b5a033a176c3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e5a1a53-f027-4869-a9d2-f0e34b08e0fd.jsonld",
+   "source": "https://www.railpen.com/our-people/our-specialists/jasmine-porter/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e315c64c-9281-4700-8dfa-3243195e87c5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e5a1a53-f027-4869-a9d2-f0e34b08e0fd.jsonld",
+   "source": "https://www.railpen.com/media/vpsiiuia/railpen-ai-report-2026.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b0c68a80-9443-4a6a-93fb-47384f6bcfa3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e5a1a53-f027-4869-a9d2-f0e34b08e0fd.jsonld",
+   "source": "https://www.railpen.com/news-media/2026/railpen-launches-enhanced-systems-stewardship-strategy-for-2026-2030/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8e598853-97a6-46dd-9717-95c91afee818.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e5a1a53-f027-4869-a9d2-f0e34b08e0fd.jsonld",
+   "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/"
+  }
+ ]
+}

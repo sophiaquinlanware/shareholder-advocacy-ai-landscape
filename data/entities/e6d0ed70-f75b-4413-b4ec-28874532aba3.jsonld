@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6d0ed70-f75b-4413-b4ec-28874532aba3.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "e6d0ed70-f75b-4413-b4ec-28874532aba3",
+ "siteId": "ev-ie-dpc-meta-ai-training-2025",
+ "label": "Meta resumes EU AI training after Irish DPC review",
+ "description": "After the EDPB opinion, Meta changed its plan and added safeguards, including an objection option, before training on adults' public Facebook and Instagram content from May 27, 2025. The DPC made recommendations and required Meta to report on how well the safeguards work in October 2025.",
+ "source": "https://www.dataprotection.ie/news-media/latest-news/dpc-statement-meta-ai",
+ "date": "2025-05-21",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Irish Data Protection Commission",
+ "jurisdiction": "Ireland (EU)",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8b80338-05a8-4ad7-bd2e-579f0df46131.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6d0ed70-f75b-4413-b4ec-28874532aba3.jsonld",
+   "source": "https://www.dataprotection.ie/news-media/latest-news/dpc-statement-meta-ai",
+   "explanation": "After the EDPB opinion, Meta reassessed its plan and gave the DPC updated documents before resuming training."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/14ecffee-be7b-4759-b516-4abaff3f4b49.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "14ecffee-be7b-4759-b516-4abaff3f4b49",
+ "siteId": "googl-2025-15(floor)",
+ "label": "Alphabet 2025: Report on implementing AI app preload capabilities into Android OS (presented at the meeting; not in the proxy)",
+ "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
+ "company": "GOOGL",
+ "year": 2025,
+ "topic": "User harms and misuse",
+ "subtopic": "AI product strategy (floor proposal)",
+ "status": "voted",
+ "proponent": "UNVERIFIED (the 8-K does not name the proponent)",
+ "filingDeadline": "2024-12-27",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.htm",
+ "meetingDate": "2025-06-06",
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525139948/d949049d8k.htm",
+ "supportNote": "Floor proposal: raised at the meeting, so shares voted earlier by proxy could not vote on it. Support is not comparable with proposals in the proxy; the 8-K gives the raw counts.",
+ "plainSummary": "Asks for a report on building the ability to preload AI apps into the Android operating system.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525139948/d949049d8k.htm",
+ "plainSummaryNote": "Only the one-line description in the 8-K is public; no resolution text found.",
+ "category": "people-using-ai",
+ "campaignId": "GOOGL|other",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/14ecffee-be7b-4759-b516-4abaff3f4b49.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm"
+  }
+ ]
+}

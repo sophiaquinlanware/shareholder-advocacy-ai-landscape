@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b25c3abe-fc97-439d-848e-c77996732df5.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "b25c3abe-fc97-439d-848e-c77996732df5",
+ "siteId": "edentree",
+ "label": "EdenTree Investment Management",
+ "description": "UK responsible investment manager that pre-declared a vote for the 2025 Microsoft data center hotspots proposal on the PRI collaboration platform.",
+ "source": "https://collaborate.unpri.org/group/35676/home",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.edentreeim.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d74810e-3be5-4932-a47b-522f1f5308d1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b25c3abe-fc97-439d-848e-c77996732df5.jsonld",
+   "source": "https://www.edentreeim.com/about-us/our-people"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3ef4a8ef-6fb2-4f41-bb56-31fb5a345360.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b25c3abe-fc97-439d-848e-c77996732df5.jsonld",
+   "source": "https://www.edentreeim.com/about-us/our-people"
+  }
+ ]
+}

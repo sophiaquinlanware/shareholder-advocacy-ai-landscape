@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aaa15be5-e065-4d96-8fac-72328308dab7.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "aaa15be5-e065-4d96-8fac-72328308dab7",
+ "siteId": "person-antonia-parkes",
+ "label": "Antonia Parkes",
+ "source": "https://www.responsibleinvestment.org/membership/working-groups/human-rights",
+ "title": "Co-Chair, RIAA Human Rights Working Group",
+ "orgName": "AustralianSuper",
+ "aiFocus": "Co-chairs RIAA's Human Rights Working Group, whose first 2026 meeting (March 4, 2026) was on AI and human rights",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aaa15be5-e065-4d96-8fac-72328308dab7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4b4e93-178c-4264-bb8f-b59bbd01422f.jsonld",
+   "source": "https://www.responsibleinvestment.org/membership/working-groups/human-rights"
+  }
+ ]
+}

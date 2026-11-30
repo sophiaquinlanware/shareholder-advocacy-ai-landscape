@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/97794187-40c0-47f4-9ea1-c9bcb2b45e3b.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "97794187-40c0-47f4-9ea1-c9bcb2b45e3b",
+ "siteId": "person-sophie-walker",
+ "label": "Sophie Walker",
+ "source": "https://eqtgroup.com/about/people/sophie-walker",
+ "title": "Senior Advisor - Sustainability & Responsible AI",
+ "orgName": "EQT Group",
+ "aiFocus": "Speaker at PRI in Person 2026's workshop on investor action on AI and responsible technology",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/97794187-40c0-47f4-9ea1-c9bcb2b45e3b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e5713647-0cf4-4190-9d4c-13c7be781d3e.jsonld",
+   "source": "https://eqtgroup.com/about/people/sophie-walker"
+  }
+ ]
+}

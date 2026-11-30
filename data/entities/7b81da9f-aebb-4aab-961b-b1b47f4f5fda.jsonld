@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7b81da9f-aebb-4aab-961b-b1b47f4f5fda.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7b81da9f-aebb-4aab-961b-b1b47f4f5fda",
+ "siteId": "person-annie-sanders",
+ "label": "Annie Sanders",
+ "source": "https://www.greencentury.com/team/annie-sanders/",
+ "title": "Director of Shareholder Advocacy",
+ "orgName": "Green Century Capital Management",
+ "aiFocus": "Leads Green Century's shareholder advocacy team, whose engagements with tech and semiconductor companies target the climate footprint of AI and data centers",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7b81da9f-aebb-4aab-961b-b1b47f4f5fda.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
+   "source": "https://www.greencentury.com/team/annie-sanders/"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5d7f0b6-1207-4a52-bccc-971a312710a7.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "b5d7f0b6-1207-4a52-bccc-971a312710a7",
+ "siteId": "person-frederick-alexander",
+ "label": "Frederick Alexander",
+ "source": "https://theshareholdercommons.com/about-us/",
+ "title": "Founder",
+ "orgName": "The Shareholder Commons",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5d7f0b6-1207-4a52-bccc-971a312710a7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ac06c19-0673-4c29-88d4-21aa9ab02e99.jsonld",
+   "source": "https://theshareholdercommons.com/about-us/"
+  }
+ ]
+}

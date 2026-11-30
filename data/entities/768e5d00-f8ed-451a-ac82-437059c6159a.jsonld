@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/768e5d00-f8ed-451a-ac82-437059c6159a.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "768e5d00-f8ed-451a-ac82-437059c6159a",
+ "siteId": "marguerite-casey-foundation",
+ "label": "Marguerite Casey Foundation",
+ "description": "US private foundation that co-filed through Open MIC.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm",
+ "orgType": "foundation/endowment",
+ "website": "https://www.caseygrants.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/768e5d00-f8ed-451a-ac82-437059c6159a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm"
+  }
+ ]
+}

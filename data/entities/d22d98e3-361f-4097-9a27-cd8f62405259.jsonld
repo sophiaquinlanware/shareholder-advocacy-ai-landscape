@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d22d98e3-361f-4097-9a27-cd8f62405259.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "d22d98e3-361f-4097-9a27-cd8f62405259",
+ "siteId": "person-yumi-narita",
+ "label": "Yumi Narita",
+ "source": "https://comptroller.nyc.gov/reports/new-york-city-retirement-systems-2025-shareholder-initiatives/",
+ "title": "Executive Director of Corporate Governance",
+ "orgName": "NYC Comptroller's Office (Bureau of Asset Management)",
+ "verified": "2025",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d22d98e3-361f-4097-9a27-cd8f62405259.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld",
+   "source": "https://comptroller.nyc.gov/reports/new-york-city-retirement-systems-2025-shareholder-initiatives/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba5ec7e6-87e7-4a46-9abd-25ed152abfec.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d22d98e3-361f-4097-9a27-cd8f62405259.jsonld",
+   "source": "https://comptroller.nyc.gov/reports/new-york-city-retirement-systems-2025-shareholder-initiatives/",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

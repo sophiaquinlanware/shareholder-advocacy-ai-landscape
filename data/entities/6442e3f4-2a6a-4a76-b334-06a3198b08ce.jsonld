@@ -1,0 +1,86 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:Corporation"
+ ],
+ "uuid": "6442e3f4-2a6a-4a76-b334-06a3198b08ce",
+ "siteId": "co-000660",
+ "label": "SK hynix",
+ "description": "2025: SK hynix announced a partnership with OpenAI under Stargate to scale advanced memory chip production (OpenAI)",
+ "source": "https://openai.com/index/samsung-and-sk-join-stargate/",
+ "ticker": "000660",
+ "sectors": [
+  "data centers & compute"
+ ],
+ "shareholderRoute": "US-listed foreign issuer",
+ "tier": "chips",
+ "tiers": [
+  "chips"
+ ],
+ "basisType": "compute agreement",
+ "exchange": "Korea Exchange",
+ "country": "South Korea",
+ "size": {
+  "measure": "share of DRAM revenue (TrendForce)",
+  "segment": "DRAM memory",
+  "value": 24.9,
+  "unit": "%",
+  "year": "2Q26",
+  "source_url": "https://www.trendforce.com/presscenter/news/20260907-13219.html",
+  "source_kind": "research firm estimate",
+  "quote": "Its 2Q26 revenue increased 37.9% QoQ to $38.59 billion, while market share edged down to 24.9%."
+ },
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:chipSupplier",
+   "relationLabel": "chip supplier",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+   "source": "https://openai.com/index/samsung-and-sk-join-stargate/",
+   "date": "2025-10",
+   "description": "Stargate partner; LOI to supply HBM/DRAM."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:revenueShareCommercialAgreement",
+   "relationLabel": "revenue share/commercial agreement",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+   "source": "https://www.anthropic.com/news/series-h",
+   "date": "2026-05",
+   "description": "Named a strategic infrastructure partner in the Series H announcement (terms undisclosed)."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:engagedDirectly",
+   "relationLabel": "engaged directly",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
+   "source": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/",
+   "steps": [
+    {
+     "date": "2022",
+     "title": "Introduced core investor AI expectations in Seoul in 2022 and continues to advocate that SK hynix adopt a public Responsible AI policy (Jan 2026 post)",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/"
+    },
+    {
+     "title": "Recommended company-wide product efficiency and absolute emissions-reduction targets and a PFAS elimination timeline, and asked about water reuse at Cheongju, in an engagement on AI infrastructure (post published 2026-10-02; engagement date not stated)",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/the-ai-buildout/"
+    }
+   ]
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:suppliesChips",
+   "relationLabel": "supplies chips",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+   "date": "2026-01",
+   "description": "Nvidia's 10-K names SK hynix as one of its memory suppliers."
+  }
+ ]
+}

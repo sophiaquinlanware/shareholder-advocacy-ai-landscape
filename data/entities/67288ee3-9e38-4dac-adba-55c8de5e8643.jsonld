@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/67288ee3-9e38-4dac-adba-55c8de5e8643.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "67288ee3-9e38-4dac-adba-55c8de5e8643",
+ "siteId": "ev-anthropic-endorses-sb53",
+ "label": "Anthropic endorses California SB 53",
+ "description": "Anthropic backed the frontier AI transparency bill, while major tech groups lobbied against it.",
+ "source": "https://anthropic.com/news/anthropic-is-endorsing-sb-53",
+ "date": "2025-09-08",
+ "lane": "labs",
+ "kind": "response",
+ "actor": "Anthropic",
+ "jurisdiction": "California",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/67288ee3-9e38-4dac-adba-55c8de5e8643.jsonld",
+   "source": "https://anthropic.com/news/anthropic-is-endorsing-sb-53"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/67288ee3-9e38-4dac-adba-55c8de5e8643.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
+   "source": "https://techcrunch.com/2025/09/08/anthropic-endorses-californias-ai-safety-bill-sb-53/",
+   "explanation": "Anthropic endorsed the bill before it passed and was signed."
+  }
+ ]
+}

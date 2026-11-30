@@ -1,0 +1,40 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35ca0c9-bb30-4c8b-b549-08316a89c5ae.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "f35ca0c9-bb30-4c8b-b549-08316a89c5ae",
+ "siteId": "afl-cio-reserve-fund",
+ "label": "AFL-CIO Reserve Fund",
+ "description": "AFL-CIO fund listed as lead filer of 2024 AI transparency proposals at Comcast, Disney and Netflix on the PRI Collaboration Platform.",
+ "source": "https://collaborate.unpri.org/group/23611/home",
+ "orgType": "labor fund",
+ "website": "https://aflcio.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35ca0c9-bb30-4c8b-b549-08316a89c5ae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/439ba2ba-672e-430b-babf-ecccad6b6f65.jsonld",
+   "source": "https://collaborate.unpri.org/group/23411/home"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35ca0c9-bb30-4c8b-b549-08316a89c5ae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/44f2bcbb-9034-4a16-911c-db636a737f17.jsonld",
+   "source": "https://collaborate.unpri.org/group/22401/home"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35ca0c9-bb30-4c8b-b549-08316a89c5ae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03edd493-f464-4ab9-a70c-82d680c1fc3c.jsonld",
+   "source": "https://collaborate.unpri.org/group/23611/home"
+  }
+ ]
+}

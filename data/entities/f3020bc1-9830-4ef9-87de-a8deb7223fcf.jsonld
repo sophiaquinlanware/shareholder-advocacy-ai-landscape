@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3020bc1-9830-4ef9-87de-a8deb7223fcf.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "f3020bc1-9830-4ef9-87de-a8deb7223fcf",
+ "siteId": "generali-investments",
+ "label": "Generali Investments",
+ "description": "Manager whose Engagement Lead Manager sits on the Climate Action 100+ global Steering Committee.",
+ "source": "https://www.climateaction100.org/about/",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.generali-investments.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0938ab35-7166-4a2e-afa1-d4785f39af07.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3020bc1-9830-4ef9-87de-a8deb7223fcf.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5eebf442-2297-43cf-8fdf-71b4fdc89ba8.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "5eebf442-2297-43cf-8fdf-71b4fdc89ba8",
+ "siteId": "resp-gdm-fsf-v3-2025",
+ "label": "Google DeepMind publishes the third Frontier Safety Framework",
+ "description": "Google DeepMind publishes the third iteration of its Frontier Safety Framework.",
+ "source": "https://deepmind.google/discover/blog/strengthening-our-frontier-safety-framework/",
+ "date": "2025-09-22",
+ "kind": "policy position",
+ "actors": [
+  "lab-gdm"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5eebf442-2297-43cf-8fdf-71b4fdc89ba8.jsonld",
+   "source": "https://deepmind.google/discover/blog/strengthening-our-frontier-safety-framework/",
+   "quote": "Today, we’re publishing the third iteration of our Frontier Safety Framework (FSF)",
+   "date": "2025-09-22",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

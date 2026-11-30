@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb34b38e-840d-4671-99eb-eaeea57fddc7.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "cb34b38e-840d-4671-99eb-eaeea57fddc7",
+ "siteId": "ev-google-ai-principles-2018",
+ "label": "Google publishes its AI Principles",
+ "description": "Sundar Pichai publishes seven principles for Google's AI work and lists applications Google will not pursue, including weapons. Google updated the principles on 4 February 2025.",
+ "source": "https://blog.google/technology/ai/ai-principles/",
+ "date": "2018-06-07",
+ "lane": "companies",
+ "kind": "policy",
+ "actor": "Google",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb34b38e-840d-4671-99eb-eaeea57fddc7.jsonld",
+   "source": "https://blog.google/technology/ai/ai-principles/"
+  }
+ ]
+}

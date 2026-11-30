@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0f4a80d9-f7f7-4dcc-bf1d-3de29cf8805a.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "0f4a80d9-f7f7-4dcc-bf1d-3de29cf8805a",
+ "siteId": "meyer-memorial-trust",
+ "label": "Meyer Memorial Trust",
+ "description": "Private foundation that was lead filer, through As You Sow, of the 2023 Meta proposal on enforcement of community standards.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000050/meta-20230414.htm",
+ "orgType": "foundation/endowment",
+ "website": "https://mmt.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0f4a80d9-f7f7-4dcc-bf1d-3de29cf8805a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/172ff3f8-0c77-4e98-b83e-23a35a7c149d.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000050/meta-20230414.htm"
+  }
+ ]
+}

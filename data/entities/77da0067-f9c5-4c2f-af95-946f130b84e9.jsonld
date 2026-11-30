@@ -1,0 +1,56 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "77da0067-f9c5-4c2f-af95-946f130b84e9",
+ "siteId": "boston-trust-walden",
+ "label": "Boston Trust Walden",
+ "description": "Boston asset manager with an ESG Investing and Active Ownership team that engages companies and files shareholder proposals, such as its climate report proposal at Texas Roadhouse in 2023 and 2024.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1289460/000155837024004744/txrh-20240405xdef14a.htm",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.bostontrustwalden.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78e25af1-059f-42ca-b2eb-beb216fa6b8b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
+   "source": "https://www.bostontrustwalden.com/about-us/our-team/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/df5228f1-76ff-43fa-9e5a-08702e821fe0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
+   "source": "https://www.bostontrustwalden.com/about-us/our-team/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ac6ef252-cfd7-4af0-b17a-1bc8c115ac98.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
+   "source": "https://www.bostontrustwalden.com/team-member/kristen-lang/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15b9a62c-6f42-4f7e-bb8b-2ed0828f26fd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
+   "source": "https://www.bostontrustwalden.com/team-member/jared-fernandez/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8b7000c9-d1cc-420c-9f38-ab4eb7bd89d2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
+   "source": "https://www.bostontrustwalden.com/team-member/willow-huppert/"
+  }
+ ]
+}

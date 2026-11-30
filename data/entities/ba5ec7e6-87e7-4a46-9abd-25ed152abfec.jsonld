@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba5ec7e6-87e7-4a46-9abd-25ed152abfec.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "ba5ec7e6-87e7-4a46-9abd-25ed152abfec",
+ "siteId": "person-michael-garland",
+ "label": "Michael Garland",
+ "source": "https://comptroller.nyc.gov/reports/new-york-city-retirement-systems-2025-shareholder-initiatives/",
+ "title": "Assistant Comptroller for Corporate Governance and Responsible Investment",
+ "orgName": "NYC Comptroller's Office (Bureau of Asset Management)",
+ "aiFocus": "Office co-filed AI & human rights assessment proposals (Uber, Lyft) with AFL-CIO",
+ "verified": "2026-06",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba5ec7e6-87e7-4a46-9abd-25ed152abfec.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld",
+   "source": "https://comptroller.nyc.gov/reports/new-york-city-retirement-systems-2025-shareholder-initiatives/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba5ec7e6-87e7-4a46-9abd-25ed152abfec.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d22d98e3-361f-4097-9a27-cd8f62405259.jsonld",
+   "source": "https://comptroller.nyc.gov/reports/new-york-city-retirement-systems-2025-shareholder-initiatives/",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

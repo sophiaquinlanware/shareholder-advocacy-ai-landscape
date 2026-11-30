@@ -1,0 +1,61 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558ad36b-2a7a-429e-83e1-3760baad808a.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "558ad36b-2a7a-429e-83e1-3760baad808a",
+ "siteId": "org-cfa",
+ "label": "Consumer Federation of America",
+ "description": "The Consumer Federation of America (CFA) is an association of non-profit consumer organizations that was established in 1968 to advance the consumer interest.",
+ "source": "https://consumerfed.org/",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "consumer protection",
+  "governance"
+ ],
+ "website": "https://consumerfed.org/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publiclySupported",
+   "relationLabel": "publicly supported",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558ad36b-2a7a-429e-83e1-3760baad808a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
+   "source": "https://consumerfed.org/news/press-releases/cfa-statement-on-resounding-rebuke-of-ai-regulation-moratorium-in-the-senate/",
+   "quote": "The tech lobby attempted to manipulate the legislative process, but they were soundly defeated",
+   "date": "2025-07-01",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Quote is attributed in the statement to Ben Winters, CFA's Director of AI and Privacy."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558ad36b-2a7a-429e-83e1-3760baad808a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+   "source": "https://consumerfed.org/news/press-releases/consumer-advocates-demand-investigation-into-blatant-deception-by-ai-companies-offering-therapy-bot-characters/",
+   "quote": "Character.AI and Meta’s AI Studio have enabled therapy chatbot characters to engage in the unlicensed practice of medicine",
+   "date": "2025-06-13",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "CFA-led complaint to state attorneys general, licensing boards and the FTC, joined by 22 groups. Character.AI is not a tracked company."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558ad36b-2a7a-429e-83e1-3760baad808a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
+   "source": "https://www.citizen.org/wp-content/uploads/Public_Citizen_OMB_8.28.25.pdf",
+   "quote": "Allowing Grok into federal systems would likely invite chaos, controversy, and deeply compromised governance",
+   "date": "2025-08-28",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Joint letter to OMB; the organization is on the letter's own signature list (Public Citizen and Color of Change are listed first among the signers)."
+  }
+ ]
+}

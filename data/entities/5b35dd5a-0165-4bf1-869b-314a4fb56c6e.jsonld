@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b35dd5a-0165-4bf1-869b-314a4fb56c6e.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "5b35dd5a-0165-4bf1-869b-314a4fb56c6e",
+ "siteId": "ev-br-ai-bill-senate",
+ "label": "Brazil's Senate passes AI bill PL 2338/2023",
+ "description": "Risk-based AI bill with duties for high-risk systems, generative AI and copyright remuneration; it has been in a Chamber of Deputies special committee since 2025 without a vote.",
+ "source": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
+ "date": "2024-12-10",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Federal Senate of Brazil",
+ "jurisdiction": "Brazil",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3767d5c5-146a-40e0-a040-289c5a837ef4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b35dd5a-0165-4bf1-869b-314a4fb56c6e.jsonld",
+   "source": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
+   "explanation": "The Senate passed PL 2338/2023 in December 2024."
+  }
+ ]
+}

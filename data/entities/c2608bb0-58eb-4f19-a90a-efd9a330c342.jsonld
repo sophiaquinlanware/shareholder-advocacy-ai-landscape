@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c2608bb0-58eb-4f19-a90a-efd9a330c342.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "c2608bb0-58eb-4f19-a90a-efd9a330c342",
+ "siteId": "aimco",
+ "label": "Alberta Investment Management Corporation (AIMCo)",
+ "description": "Crown corporation that invests pension, endowment and government funds for Alberta public sector clients.",
+ "source": "https://aimco.ca/who-we-are/leadership",
+ "orgType": "public pension",
+ "website": "https://www.aimco.ca",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd677ba-ea21-4191-ab21-43e001c5f998.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c2608bb0-58eb-4f19-a90a-efd9a330c342.jsonld",
+   "source": "https://aimco.ca/who-we-are/leadership"
+  }
+ ]
+}

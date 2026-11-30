@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6888688-b073-4fa8-beef-ffe7cce7663c.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e6888688-b073-4fa8-beef-ffe7cce7663c",
+ "siteId": "person-richard-butters",
+ "label": "Richard Butters",
+ "source": "https://www.avivainvestors.com/en-gb/about/our-people/r/richard-butters/",
+ "title": "Head of Stewardship",
+ "orgName": "Aviva Investors",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6888688-b073-4fa8-beef-ffe7cce7663c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b3572c0-f08c-46e3-869a-75820c5ad32e.jsonld",
+   "source": "https://www.avivainvestors.com/en-gb/about/our-people/r/richard-butters/"
+  }
+ ]
+}

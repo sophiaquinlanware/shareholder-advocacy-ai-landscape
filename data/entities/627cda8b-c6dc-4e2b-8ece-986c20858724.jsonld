@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/627cda8b-c6dc-4e2b-8ece-986c20858724.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "627cda8b-c6dc-4e2b-8ece-986c20858724",
+ "siteId": "ev-cn-spc-ai-disputes-opinions",
+ "label": "Supreme People's Court issues opinions on AI dispute cases",
+ "description": "24 judicial rules for courts on AI cases, covering liability, use of public personal data in model training, AI product defects, open-source liability, deepfakes and algorithmic discrimination.",
+ "source": "https://www.court.gov.cn/zixun/xiangqing/511101.html",
+ "date": "2026-09-07",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Supreme People's Court",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b3a47235-adb2-47fc-8873-020b787299e9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/627cda8b-c6dc-4e2b-8ece-986c20858724.jsonld",
+   "source": "https://www.court.gov.cn/zixun/xiangqing/511101.html",
+   "explanation": "The Supreme People's Court cited the Five-Year Plan's call for AI rules as background for its opinions."
+  }
+ ]
+}

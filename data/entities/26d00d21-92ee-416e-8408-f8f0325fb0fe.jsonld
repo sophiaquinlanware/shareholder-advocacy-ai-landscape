@@ -1,0 +1,162 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/26d00d21-92ee-416e-8408-f8f0325fb0fe.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "26d00d21-92ee-416e-8408-f8f0325fb0fe",
+ "siteId": "amzn-2026-climate-cost",
+ "label": "Amazon 2026: Report on Impact of Climate Commitments",
+ "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+ "company": "AMZN",
+ "year": 2026,
+ "topic": "Data centers and the physical footprint",
+ "subtopic": "AI buildout vs climate cost (conservative filer, borderline)",
+ "status": "voted",
+ "supportPct": 1.23,
+ "filingDeadline": "2025-12-11",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925033442/tm252295-1_def14a.htm",
+ "meetingDate": "2026-05-20",
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926065717/tm2614288d1_8k.htm",
+ "plainSummary": "Asks the board to report, by March 31, 2027, the added capital and operating costs of Amazon's climate commitments since 2019 and its reassessment of them given changing expectations for AI infrastructure investment and energy usage.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+ "askId": "ask-dc-climate-energy",
+ "category": "physical-footprint",
+ "fundVotes": [
+  {
+   "family": "BlackRock (iShares)",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 41
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002265/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002269/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002272/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002275/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002278/",
+    "https://www.sec.gov/Archives/edgar/data/1100663/000143893426002282/",
+    "https://www.sec.gov/Archives/edgar/data/1524513/000143893426002350/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Calvert",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 4
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1105446/000114036126032180/",
+    "https://www.sec.gov/Archives/edgar/data/356682/000114036126032175/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Domini",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 1
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/851680/000119312526344195/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Impax (Pax)",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 2
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/76721/000139834426016225/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Parnassus",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 5
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/747546/000119312526358191/",
+    "https://www.sec.gov/Archives/edgar/data/866256/000119312526358189/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Praxis",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 4
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/912900/000139834426013432/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "TIAA-CREF",
+   "vote": "AGAINST",
+   "counts": {
+    "AGAINST": 7
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/1084380/000093041326002625/"
+   ],
+   "reviewed": false
+  },
+  {
+   "family": "Vanguard",
+   "vote": "SPLIT",
+   "counts": {
+    "AGAINST": 35,
+    "SPLIT_WITHIN_FUND": 7
+   },
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101970/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101979/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101982/",
+    "https://www.sec.gov/Archives/edgar/data/36405/000110465926101997/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102048/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102078/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102090/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102121/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102124/",
+    "https://www.sec.gov/Archives/edgar/data/52848/000110465926102129/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465926101896/",
+    "https://www.sec.gov/Archives/edgar/data/862084/000110465926101899/"
+   ],
+   "reviewed": false
+  }
+ ],
+ "campaignId": "AMZN|ask-dc-climate-energy",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/26d00d21-92ee-416e-8408-f8f0325fb0fe.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4ac7144c-4e46-401d-a232-eb7361f21270.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/26d00d21-92ee-416e-8408-f8f0325fb0fe.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4ac7144c-4e46-401d-a232-eb7361f21270.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/26d00d21-92ee-416e-8408-f8f0325fb0fe.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926054974/tm261382d4_defa14a.htm"
+  }
+ ]
+}

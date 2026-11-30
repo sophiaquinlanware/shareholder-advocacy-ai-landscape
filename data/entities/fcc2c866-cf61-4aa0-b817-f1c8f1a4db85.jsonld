@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fcc2c866-cf61-4aa0-b817-f1c8f1a4db85.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "fcc2c866-cf61-4aa0-b817-f1c8f1a4db85",
+ "siteId": "ev-intuit-ai-disclosure",
+ "label": "Intuit publishes AI governance and risk disclosure",
+ "description": "Per Parnassus, Intuit released public AI governance and risk management disclosure in the first half of 2025. The date shown is approximate.",
+ "source": "https://www.parnassus.com/updates/article/the_new_imperative_of_responsible_ai",
+ "date": "2025-06-30",
+ "lane": "companies",
+ "kind": "disclosure",
+ "actor": "Intuit",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca9b964-77bb-4c12-bcb2-e4a4da933769.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fcc2c866-cf61-4aa0-b817-f1c8f1a4db85.jsonld",
+   "source": "https://www.parnassus.com/updates/article/the_new_imperative_of_responsible_ai"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/56a34656-7e5a-42a0-84dc-217398f80ef0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fcc2c866-cf61-4aa0-b817-f1c8f1a4db85.jsonld",
+   "source": "https://www.parnassus.com/updates/article/the_new_imperative_of_responsible_ai",
+   "explanation": "Parnassus says Intuit published AI governance disclosure following its engagement."
+  }
+ ]
+}

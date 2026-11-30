@@ -1,0 +1,52 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6c03a637-0c28-48b7-ae2a-1f2091fae8d9.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "6c03a637-0c28-48b7-ae2a-1f2091fae8d9",
+ "siteId": "msft-2026-climate-ai-dc",
+ "label": "Microsoft 2026: Additional Disclosures Meeting Climate Commitments (AI data centers)",
+ "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a1.pdf",
+ "company": "MSFT",
+ "year": 2026,
+ "topic": "Data centers and the physical footprint",
+ "subtopic": "Climate commitments under AI data center energy demand and embodied carbon (the supporting statement cites generative AI)",
+ "status": "upcoming",
+ "secId": "msft-2026-4",
+ "filingDeadline": "2026-06-23",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a.htm",
+ "meetingDate": "2026-12-08",
+ "resultsNote": "Not yet filed (meeting December 8, 2026)",
+ "plainSummary": "Asks Microsoft to disclose additional information each year, beyond current disclosures, showing how it will manage its climate commitments as its emissions grow.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm",
+ "askId": "ask-dc-climate-energy",
+ "category": "physical-footprint",
+ "campaignId": "MSFT|ask-dc-climate-energy",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6c03a637-0c28-48b7-ae2a-1f2091fae8d9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a1.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6c03a637-0c28-48b7-ae2a-1f2091fae8d9.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a1.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6c03a637-0c28-48b7-ae2a-1f2091fae8d9.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465926013276/y1027263px14a6g.htm"
+  }
+ ]
+}

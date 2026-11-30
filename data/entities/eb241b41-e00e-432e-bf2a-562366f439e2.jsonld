@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eb241b41-e00e-432e-bf2a-562366f439e2.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "eb241b41-e00e-432e-bf2a-562366f439e2",
+ "siteId": "ev-cjeu-schufa-scoring",
+ "label": "EU Court of Justice rules credit scoring can be an automated decision",
+ "description": "In Case C-634/21 (SCHUFA), the Court held that credit scoring is an automated individual decision prohibited in principle by the GDPR where a lender gives it a determining role in granting credit.",
+ "source": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2023-12/cp230186en.pdf",
+ "date": "2023-12-07",
+ "lane": "government",
+ "kind": "ruling",
+ "actor": "Court of Justice of the EU",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eb241b41-e00e-432e-bf2a-562366f439e2.jsonld",
+   "source": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2023-12/cp230186en.pdf",
+   "explanation": "The Court interpreted GDPR Article 22 on automated individual decisions."
+  }
+ ]
+}

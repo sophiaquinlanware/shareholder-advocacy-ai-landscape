@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3ef4a8ef-6fb2-4f41-bb56-31fb5a345360.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "3ef4a8ef-6fb2-4f41-bb56-31fb5a345360",
+ "siteId": "person-hayley-grafton",
+ "label": "Hayley Grafton",
+ "source": "https://www.edentreeim.com/about-us/our-people",
+ "title": "Senior Sustainable Investment Analyst (leads corporate governance and proxy voting)",
+ "orgName": "EdenTree Investment Management",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3ef4a8ef-6fb2-4f41-bb56-31fb5a345360.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b25c3abe-fc97-439d-848e-c77996732df5.jsonld",
+   "source": "https://www.edentreeim.com/about-us/our-people"
+  }
+ ]
+}

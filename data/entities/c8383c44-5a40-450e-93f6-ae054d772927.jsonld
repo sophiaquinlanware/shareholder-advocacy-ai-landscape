@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8383c44-5a40-450e-93f6-ae054d772927.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "c8383c44-5a40-450e-93f6-ae054d772927",
+ "siteId": "ev-eu-dsa-election-guidelines",
+ "label": "Commission election guidelines for very large platforms cover generative AI",
+ "description": "Guidelines under DSA Article 35 recommend that very large platforms and search engines label AI-generated content, red-team generative AI systems before release, and stop recommender systems spreading AI-made disinformation. Platforms that do not follow them must show the Commission equally effective measures. Formally adopted April 26, 2024.",
+ "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-providers-vlops-and-vloses-mitigation-systemic-risks-electoral-processes",
+ "date": "2024-03-26",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "European Commission",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f22563c6-56f2-452a-ad19-85d2dc47b2f9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8383c44-5a40-450e-93f6-ae054d772927.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-providers-vlops-and-vloses-mitigation-systemic-risks-electoral-processes",
+   "explanation": "The election guidelines are issued under the DSA's Article 35 risk mitigation duty for very large platforms."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6befd0b-d80e-4355-bbf2-26e9de943642.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "e6befd0b-d80e-4355-bbf2-26e9de943642",
+ "siteId": "ev-un-ga-res-78-311",
+ "label": "UN General Assembly adopts China-led AI capacity-building resolution",
+ "description": "Resolution on international cooperation on AI capacity-building, adopted by consensus with US support, asks for help for developing countries. Nonbinding; no company duties.",
+ "source": "https://digitallibrary.un.org/record/4054005",
+ "date": "2024-07-01",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "UN General Assembly",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71b281f1-bab0-4899-b182-887f715548e6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6befd0b-d80e-4355-bbf2-26e9de943642.jsonld",
+   "source": "https://digitallibrary.un.org/record/4054005/files/A_RES_78_311-EN.pdf",
+   "explanation": "The July 2024 resolution reaffirms resolution 78/265 of March 21, 2024."
+  }
+ ]
+}

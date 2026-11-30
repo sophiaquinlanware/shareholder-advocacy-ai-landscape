@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7cff7aa4-0bf4-49bf-9aa9-3c1171c68ae6.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "7cff7aa4-0bf4-49bf-9aa9-3c1171c68ae6",
+ "siteId": "ev-ie-dpc-meta-pause",
+ "label": "Meta pauses EU AI training after Irish DPC request",
+ "description": "After engagement with the DPC, Meta's lead EU privacy regulator, Meta paused plans to train its large language models on public Facebook and Instagram posts by adults in the EU and EEA.",
+ "source": "https://www.dataprotection.ie/news-media/latest-news/dpcs-engagement-meta-ai",
+ "date": "2024-06-14",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Irish Data Protection Commission",
+ "jurisdiction": "Ireland (EU)",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7cff7aa4-0bf4-49bf-9aa9-3c1171c68ae6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8b80338-05a8-4ad7-bd2e-579f0df46131.jsonld",
+   "source": "https://www.edpb.europa.eu/news/news/2024/edpb-opinion-ai-models-gdpr-principles-support-responsible-ai_en",
+   "explanation": "The EDPB says the Irish DPC requested its opinion on AI models and personal data."
+  }
+ ]
+}

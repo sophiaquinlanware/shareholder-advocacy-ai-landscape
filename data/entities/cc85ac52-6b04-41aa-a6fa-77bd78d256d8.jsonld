@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc85ac52-6b04-41aa-a6fa-77bd78d256d8.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "cc85ac52-6b04-41aa-a6fa-77bd78d256d8",
+ "siteId": "person-kristin-drake",
+ "label": "Kristin Drake",
+ "source": "https://www.dimensional.com/us-en/sustainability",
+ "title": "Head of Investment Stewardship Group; Chair, Investment Stewardship Committee",
+ "orgName": "Dimensional Fund Advisors",
+ "aiFocus": "general investment stewardship (no public AI engagement found)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc85ac52-6b04-41aa-a6fa-77bd78d256d8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ebc06ee-49f8-4280-930f-fc91d1faf14f.jsonld",
+   "source": "https://www.dimensional.com/us-en/sustainability"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54a8310-f7f4-4ffa-bf09-59a46d40bb57.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "a54a8310-f7f4-4ffa-bf09-59a46d40bb57",
+ "siteId": "ev-cn-ai-plus-opinions",
+ "label": "State Council issues Opinions on the AI Plus action",
+ "description": "Sets national goals for AI adoption across science, industry, consumption, public welfare and governance, including more than 70% uptake of new smart devices and AI agents by 2027 and more than 90% by 2030. It is an industrial policy, not a set of company duties.",
+ "source": "https://www.gov.cn/zhengce/content/202508/content_7037861.htm",
+ "date": "2025-08-26",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "State Council",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54a8310-f7f4-4ffa-bf09-59a46d40bb57.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dbb9e84a-0fad-4ae5-97f0-ec117d7ab322.jsonld",
+   "source": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm",
+   "explanation": "The agent opinions state they were made to implement the State Council AI Plus opinions."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54a8310-f7f4-4ffa-bf09-59a46d40bb57.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/297e37d3-44ab-4bd5-a1bd-9264293e5087.jsonld",
+   "source": "https://www.nea.gov.cn/20260508/4dae97ca01d348e4871bb8654be34b3a/c.html",
+   "explanation": "The AI and energy action plan says it implements the AI Plus opinions."
+  }
+ ]
+}

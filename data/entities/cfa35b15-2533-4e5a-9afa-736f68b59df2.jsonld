@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cfa35b15-2533-4e5a-9afa-736f68b59df2.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "cfa35b15-2533-4e5a-9afa-736f68b59df2",
+ "siteId": "person-prudence-johnson-hill",
+ "label": "Prudence Johnson-Hill",
+ "source": "https://www.cazenovecapital.com/en-gb/uk/charity/what-we-offer/sustainability/engagement-report/",
+ "title": "Sustainable Investment Analyst, Cazenove Capital",
+ "orgName": "Schroders",
+ "aiFocus": "Quoted on Cazenove Capital's 2025 Engagement Report, which says the firm engaged companies on the cross-thematic impacts of artificial intelligence",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cfa35b15-2533-4e5a-9afa-736f68b59df2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35c52d9-c850-40cf-8628-41b73bd0958a.jsonld",
+   "source": "https://www.cazenovecapital.com/en-gb/uk/charity/what-we-offer/sustainability/engagement-report/"
+  }
+ ]
+}

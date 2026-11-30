@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba39d46c-97d7-49f7-b807-caf6afdd5a4c.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "ba39d46c-97d7-49f7-b807-caf6afdd5a4c",
+ "siteId": "raymond-john-wean-foundation",
+ "label": "Raymond John Wean Foundation",
+ "description": "Ohio-based private foundation that co-filed through As You Sow.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+ "orgType": "foundation/endowment",
+ "website": "https://www.weanfoundation.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba39d46c-97d7-49f7-b807-caf6afdd5a4c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4ff1c0c9-b2d8-41cc-95f1-5b98ca903643.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm"
+  }
+ ]
+}

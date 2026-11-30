@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/034736f4-f4dd-489a-96c7-5f0270514d88.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "034736f4-f4dd-489a-96c7-5f0270514d88",
+ "siteId": "mirova",
+ "label": "Mirova",
+ "description": "French sustainable investment manager (Natixis IM affiliate) that publishes annual engagement priorities and reports on climate, biodiversity and social issues.",
+ "source": "https://www.mirova.com/sites/default/files/2025-06/Mirova-engagement-report-2024.pdf",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.mirova.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9f144c11-97e6-4dd7-9409-065434e74c67.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/034736f4-f4dd-489a-96c7-5f0270514d88.jsonld",
+   "source": "https://www.mirova.com/sites/default/files/2026-06/mirova-RAPPORT-ENGAGEMENT-2026-EN_FINAL.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d6b43c5-88b8-43fa-b862-02f1b14ed043.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/034736f4-f4dd-489a-96c7-5f0270514d88.jsonld",
+   "source": "https://www.mirova.com/sites/default/files/2025-06/PositionPaper_AIClimate_MIROVA_2025_EN.pdf"
+  }
+ ]
+}

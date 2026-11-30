@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5f18bf5d-3c06-431a-b161-ba7594eaed5e.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "5f18bf5d-3c06-431a-b161-ba7594eaed5e",
+ "siteId": "person-terwase-tor",
+ "label": "Terwase Tor",
+ "source": "https://iasj.org/about-us/team/",
+ "title": "Proxy Voting Analyst",
+ "orgName": "Investor Advocates for Social Justice",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5f18bf5d-3c06-431a-b161-ba7594eaed5e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ec089a1-8c9c-43fb-8e0a-16884b6851c5.jsonld",
+   "source": "https://iasj.org/about-us/team/"
+  }
+ ]
+}

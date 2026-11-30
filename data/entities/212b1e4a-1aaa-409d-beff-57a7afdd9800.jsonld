@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/212b1e4a-1aaa-409d-beff-57a7afdd9800.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "212b1e4a-1aaa-409d-beff-57a7afdd9800",
+ "siteId": "resp-openai-preparedness-beta-2023",
+ "label": "OpenAI introduces its Preparedness Framework (Beta)",
+ "description": "OpenAI introduces a living document describing how it tracks, evaluates and protects against catastrophic risks from powerful models.",
+ "source": "https://cdn.openai.com/openai-preparedness-framework-beta.pdf",
+ "date": "2023-12-18",
+ "kind": "policy position",
+ "actors": [
+  "lab-openai"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/212b1e4a-1aaa-409d-beff-57a7afdd9800.jsonld",
+   "source": "https://cdn.openai.com/openai-preparedness-framework-beta.pdf",
+   "quote": "we are introducing our Preparedness Framework, a living document describing OpenAI’s processes to track, evaluate, forecast, and protect against catastrophic risks posed by increasingly powerful models.",
+   "date": "2023-12-18",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

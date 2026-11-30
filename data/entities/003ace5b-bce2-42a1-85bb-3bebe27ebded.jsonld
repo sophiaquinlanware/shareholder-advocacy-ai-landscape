@@ -1,0 +1,33 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/003ace5b-bce2-42a1-85bb-3bebe27ebded.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "003ace5b-bce2-42a1-85bb-3bebe27ebded",
+ "siteId": "investor-forum",
+ "label": "The Investor Forum",
+ "description": "UK body that organizes collective engagement by institutional investors with UK-listed companies, led by a Stewardship Director.",
+ "source": "https://investorforum.org.uk/who-we-are/",
+ "orgType": "coalition",
+ "website": "https://investorforum.org.uk",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3a785ff-66ec-4ef9-beb8-cebff18acde7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/003ace5b-bce2-42a1-85bb-3bebe27ebded.jsonld",
+   "source": "https://investorforum.org.uk/who-we-are/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f569314d-518c-4123-bf4a-9f47101d6b8d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/003ace5b-bce2-42a1-85bb-3bebe27ebded.jsonld",
+   "source": "https://investorforum.org.uk/who-we-are/"
+  }
+ ]
+}

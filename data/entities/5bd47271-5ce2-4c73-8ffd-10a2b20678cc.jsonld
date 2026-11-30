@@ -1,0 +1,45 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "5bd47271-5ce2-4c73-8ffd-10a2b20678cc",
+ "siteId": "ev-eu-omnibus-i-adopted",
+ "label": "Omnibus I cuts back CSRD and CSDDD",
+ "description": "The Omnibus I directive limits CSRD reporting to companies with over 1,000 employees and 450 million euros turnover, and limits the CSDDD to EU companies with over 5,000 employees and 1.5 billion euros turnover and non-EU companies with over 1.5 billion euros EU turnover. It deletes the CSDDD climate transition plan duty and sets CSDDD application for July 26, 2029. In force March 18, 2026.",
+ "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal",
+ "date": "2026-02-26",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Union",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
+   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
+   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal",
+   "explanation": "Raised CSRD thresholds to over 1,000 employees and 450 million euros turnover."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
+   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal",
+   "explanation": "Narrowed CSDDD scope, removed the climate transition plan duty and set application for July 2029."
+  }
+ ]
+}

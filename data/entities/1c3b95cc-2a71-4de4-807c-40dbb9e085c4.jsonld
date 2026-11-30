@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1c3b95cc-2a71-4de4-807c-40dbb9e085c4.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "1c3b95cc-2a71-4de4-807c-40dbb9e085c4",
+ "siteId": "person-louise-piffaut",
+ "label": "Louise Piffaut",
+ "source": "https://www.avivainvestors.com/en-us/about/our-people/l/louise-piffaut/",
+ "title": "Head of ESG",
+ "orgName": "Aviva Investors",
+ "aiFocus": "Quoted in the Investor Alliance for Human Rights' February 2023 release of the investor statement on the EU AI Act",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1c3b95cc-2a71-4de4-807c-40dbb9e085c4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b3572c0-f08c-46e3-869a-75820c5ad32e.jsonld",
+   "source": "https://www.avivainvestors.com/en-us/about/our-people/l/louise-piffaut/"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd34ef53-5652-42db-a2aa-5d732a382052.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "fd34ef53-5652-42db-a2aa-5d732a382052",
+ "siteId": "person-bram-wagner",
+ "label": "Bram Wagner",
+ "source": "https://accesstomedicinefoundation.org/who-we-are/our-team",
+ "title": "Investor Engagement Manager",
+ "orgName": "Access to Medicine Foundation",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd34ef53-5652-42db-a2aa-5d732a382052.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11197918-72ba-4285-828d-810dbf63d1ab.jsonld",
+   "source": "https://accesstomedicinefoundation.org/who-we-are/our-team"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/974dcce9-5c1d-4a75-b055-c77104bbac27.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "974dcce9-5c1d-4a75-b055-c77104bbac27",
+ "siteId": "person-katie-carter",
+ "label": "Katie Carter",
+ "source": "https://pcusa.org/news-storytelling/news/2026/10/13/investor-freedom-risk-with-sec-action-and-new-laws-being-proposed",
+ "title": "Director of Faith-Based Investing and Shareholder Engagement",
+ "orgName": "Presbyterian Church (U.S.A.), Mission Responsibility Through Investment (MRTI)",
+ "aiFocus": "Contact for the 2026 PC(USA) shareholder proposal at Palantir on customer use of products contributing to human rights harms",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/974dcce9-5c1d-4a75-b055-c77104bbac27.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16be214f-6624-4439-baf6-bde0d8c142a4.jsonld",
+   "source": "https://pcusa.org/news-storytelling/news/2026/10/13/investor-freedom-risk-with-sec-action-and-new-laws-being-proposed"
+  }
+ ]
+}

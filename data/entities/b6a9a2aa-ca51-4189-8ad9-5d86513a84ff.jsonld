@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b6a9a2aa-ca51-4189-8ad9-5d86513a84ff.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "b6a9a2aa-ca51-4189-8ad9-5d86513a84ff",
+ "siteId": "person-mary-minette",
+ "label": "Mary Minette",
+ "source": "https://mercyinvestmentservices.org/our-people/staff/",
+ "title": "Senior Director of Shareholder Advocacy",
+ "orgName": "Mercy Investment Services",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b6a9a2aa-ca51-4189-8ad9-5d86513a84ff.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
+   "source": "https://mercyinvestmentservices.org/our-people/staff/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/336789ee-41aa-4aad-aa7b-6ba220cdee22.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b6a9a2aa-ca51-4189-8ad9-5d86513a84ff.jsonld",
+   "source": "https://mercyinvestmentservices.org/our-people/staff/",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

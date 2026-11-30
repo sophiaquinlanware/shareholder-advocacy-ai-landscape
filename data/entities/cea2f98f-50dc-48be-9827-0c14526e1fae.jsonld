@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cea2f98f-50dc-48be-9827-0c14526e1fae.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "cea2f98f-50dc-48be-9827-0c14526e1fae",
+ "siteId": "person-charles-buck",
+ "label": "Rev. Dr. Charles Buck",
+ "source": "https://www.iccr.org/board-of-directors/",
+ "title": "President and Chief Executive Officer; ICCR Vice Chair",
+ "orgName": "United Church Funds",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cea2f98f-50dc-48be-9827-0c14526e1fae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ebfd5a89-73c3-4095-80d3-ab8be95c2524.jsonld",
+   "source": "https://www.iccr.org/board-of-directors/"
+  }
+ ]
+}

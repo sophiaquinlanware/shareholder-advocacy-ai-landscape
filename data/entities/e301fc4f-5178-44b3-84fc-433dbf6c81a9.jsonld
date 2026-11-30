@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e301fc4f-5178-44b3-84fc-433dbf6c81a9.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e301fc4f-5178-44b3-84fc-433dbf6c81a9",
+ "siteId": "person-catherine-howarth",
+ "label": "Catherine Howarth",
+ "source": "https://shareaction.org/about-us/our-team",
+ "title": "Chief Executive",
+ "orgName": "ShareAction",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e301fc4f-5178-44b3-84fc-433dbf6c81a9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/019e9524-ec74-4bee-ac0c-d1a068dfb176.jsonld",
+   "source": "https://shareaction.org/about-us/our-team"
+  }
+ ]
+}

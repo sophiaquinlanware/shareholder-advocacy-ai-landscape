@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/934e92e1-2009-4855-9165-f2ce292cb2a9.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "934e92e1-2009-4855-9165-f2ce292cb2a9",
+ "siteId": "ev-au-guardrails-proposal",
+ "label": "Australia proposes mandatory guardrails for high-risk AI",
+ "description": "Proposals paper set out ten guardrails for high-risk AI, such as testing, transparency and human oversight, and options to make them mandatory. The government said in December 2025 it will not proceed with them at this time.",
+ "source": "https://consult.industry.gov.au/ai-regulatory-guardrails",
+ "date": "2024-09-05",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Department of Industry, Science and Resources",
+ "jurisdiction": "Australia",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/934e92e1-2009-4855-9165-f2ce292cb2a9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1f5c45c-ce24-439b-b6f4-6b77359c4fd3.jsonld",
+   "source": "https://consult.industry.gov.au/ai-regulatory-guardrails",
+   "explanation": "The government says feedback on the guardrails paper informed the National AI Plan and it will not proceed with mandatory guardrails at this time."
+  }
+ ]
+}

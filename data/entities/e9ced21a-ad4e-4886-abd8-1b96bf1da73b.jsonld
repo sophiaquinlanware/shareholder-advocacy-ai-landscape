@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9ced21a-ad4e-4886-abd8-1b96bf1da73b.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e9ced21a-ad4e-4886-abd8-1b96bf1da73b",
+ "siteId": "person-christopher-jenkins",
+ "label": "Christopher Jenkins",
+ "source": "https://icgn.org/event/icgn-autumn-conference-2026-toronto/",
+ "title": "Senior Proxy Voting & Stewardship Specialist",
+ "orgName": "Sands Capital",
+ "aiFocus": "Moderator of the ICGN Autumn Conference 2026 briefing 'Oversight and Opportunity: Governing AI for Sustainable Value'",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9ced21a-ad4e-4886-abd8-1b96bf1da73b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b6adb533-8841-470e-90f4-7fb7d08c3a1b.jsonld",
+   "source": "https://icgn.org/event/icgn-autumn-conference-2026-toronto/"
+  }
+ ]
+}

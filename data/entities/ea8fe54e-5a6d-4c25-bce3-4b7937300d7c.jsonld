@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea8fe54e-5a6d-4c25-bce3-4b7937300d7c.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "ea8fe54e-5a6d-4c25-bce3-4b7937300d7c",
+ "siteId": "ev-un-global-digital-compact",
+ "label": "UN adopts Global Digital Compact with the Pact for the Future",
+ "description": "World leaders adopted the Pact for the Future, including a Global Digital Compact whose AI road map includes an International Scientific Panel and a Global Policy Dialogue on AI.",
+ "source": "https://web.archive.org/web/2024/https://press.un.org/en/2024/ga12641.doc.htm",
+ "date": "2024-09-22",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "UN General Assembly",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea8fe54e-5a6d-4c25-bce3-4b7937300d7c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0cd999e0-baa4-4faa-a164-33931b7ad938.jsonld",
+   "source": "https://web.archive.org/web/2024/https://press.un.org/en/2024/ga12641.doc.htm",
+   "explanation": "The Global Digital Compact committed member states to establish a scientific panel on AI and a global dialogue on AI governance."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b0ab4fb-f561-4ac6-ad7b-52257723063a.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "6b0ab4fb-f561-4ac6-ad7b-52257723063a",
+ "siteId": "person-dani-nurick",
+ "label": "Dani Nurick",
+ "source": "https://www.jlensnetwork.org/overview/people/",
+ "title": "Director of Advocacy",
+ "orgName": "JLens",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b0ab4fb-f561-4ac6-ad7b-52257723063a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c690b903-bb47-4eec-8df4-11b71dd03d67.jsonld",
+   "source": "https://www.jlensnetwork.org/overview/people/"
+  }
+ ]
+}

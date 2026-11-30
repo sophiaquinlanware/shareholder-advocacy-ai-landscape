@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/94a5ef61-749e-46a0-a51a-8afabfca8abc.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "94a5ef61-749e-46a0-a51a-8afabfca8abc",
+ "siteId": "person-meredith-benton",
+ "label": "Meredith Benton",
+ "source": "https://whistlestop.capital/team",
+ "title": "Principal and Founder (also Corporate Engagement Strategist, Nia Impact Capital)",
+ "orgName": "Whistle Stop Capital",
+ "aiFocus": "Tech accountability research on tech-sector governance, privacy and human rights; Nia Impact Capital lists her as a corporate engagement strategist",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/94a5ef61-749e-46a0-a51a-8afabfca8abc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99ec0fdf-5884-458c-a59c-d1113b0199dd.jsonld",
+   "source": "https://whistlestop.capital/team"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/320387ac-091d-4cb5-827f-a5b05d62c461.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "320387ac-091d-4cb5-827f-a5b05d62c461",
+ "siteId": "person-samuel-radford",
+ "label": "Samuel Radford",
+ "source": "https://www.robeco.com/en-uk/insights/2026/01/new-engagement-themes-for-2026-to-cover-climate-and-ai",
+ "title": "Engagement Specialist",
+ "orgName": "Robeco",
+ "aiFocus": "Co-leads Robeco's 2026 Responsible use of AI engagement theme, focusing on misinformation and content moderation controls",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/320387ac-091d-4cb5-827f-a5b05d62c461.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0493c185-fa90-4e51-8707-81d277871dce.jsonld",
+   "source": "https://www.robeco.com/en-uk/insights/2026/01/new-engagement-themes-for-2026-to-cover-climate-and-ai"
+  }
+ ]
+}

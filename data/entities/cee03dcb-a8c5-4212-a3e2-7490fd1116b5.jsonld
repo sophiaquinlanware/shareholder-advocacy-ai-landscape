@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cee03dcb-a8c5-4212-a3e2-7490fd1116b5.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "cee03dcb-a8c5-4212-a3e2-7490fd1116b5",
+ "siteId": "ev-jp-ai-promotion-act",
+ "label": "Japan enacts AI Promotion Act",
+ "description": "Framework law (Act No. 53 of 2025) creating an AI Strategic Headquarters led by the Prime Minister and a Basic AI Plan. Businesses must make efforts to cooperate with government measures; there are no penalties or detailed compliance duties.",
+ "source": "https://www.japaneselawtranslation.go.jp/en/laws/view/5066/en",
+ "date": "2025-05-28",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "National Diet of Japan",
+ "jurisdiction": "Japan",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cee03dcb-a8c5-4212-a3e2-7490fd1116b5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f64187db-6599-4d81-baa8-32a8402584e5.jsonld",
+   "source": "https://www8.cao.go.jp/cstp/ai/ai_hou_gaiyou_en.pdf",
+   "explanation": "The Basic AI Plan is made under the AI Promotion Act."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8ab7b2b9-9974-4d87-b88a-c31e05ec4256.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "8ab7b2b9-9974-4d87-b88a-c31e05ec4256",
+ "siteId": "alliancebernstein",
+ "label": "AllianceBernstein",
+ "description": "Global investment management firm.",
+ "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/",
+ "orgType": "investor",
+ "website": "https://www.alliancebernstein.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c9c56729-0f21-440a-bd97-d170d6662a4f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8ab7b2b9-9974-4d87-b88a-c31e05ec4256.jsonld",
+   "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/"
+  }
+ ]
+}

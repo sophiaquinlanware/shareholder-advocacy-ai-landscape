@@ -1,0 +1,33 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11197918-72ba-4285-828d-810dbf63d1ab.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "11197918-72ba-4285-828d-810dbf63d1ab",
+ "siteId": "access-to-medicine-foundation",
+ "label": "Access to Medicine Foundation",
+ "description": "Research foundation whose Access to Medicine Index is used by investors in engagement with pharmaceutical companies, with a dedicated investor engagement team.",
+ "source": "https://accesstomedicinefoundation.org/who-we-are/our-team",
+ "orgType": "coalition",
+ "website": "https://accesstomedicinefoundation.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9b57c97-5bb0-4fd3-b683-e488c1a4e452.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11197918-72ba-4285-828d-810dbf63d1ab.jsonld",
+   "source": "https://accesstomedicinefoundation.org/who-we-are/our-team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd34ef53-5652-42db-a2aa-5d732a382052.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11197918-72ba-4285-828d-810dbf63d1ab.jsonld",
+   "source": "https://accesstomedicinefoundation.org/who-we-are/our-team"
+  }
+ ]
+}

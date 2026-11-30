@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a01e63e6-1781-416b-912e-6eb83cd1ab6c.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "a01e63e6-1781-416b-912e-6eb83cd1ab6c",
+ "siteId": "ev-eu-dc-rating-scheme",
+ "label": "Commission sets out EU sustainability rating scheme for data centers",
+ "description": "A delegated regulation would give each EU data center above 500 kW a sustainability label based on reported energy and water use, waste heat reuse, clean energy and grid flexibility, with first labels expected in 2027. Parliament and Council had a two-month scrutiny period after September 21, 2026; entry into force is not confirmed.",
+ "source": "https://commission.europa.eu/news-and-media/news/making-data-centres-energy-efficient-thanks-new-eu-rating-system-2026-09-21_en",
+ "date": "2026-09-21",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Commission",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/46c8e4f8-3642-470b-b6fe-ce3a82141938.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a01e63e6-1781-416b-912e-6eb83cd1ab6c.jsonld",
+   "source": "https://commission.europa.eu/news-and-media/news/making-data-centres-energy-efficient-thanks-new-eu-rating-system-2026-09-21_en",
+   "explanation": "The rating scheme builds on the data center data reported under Delegated Regulation 2024/1364."
+  }
+ ]
+}

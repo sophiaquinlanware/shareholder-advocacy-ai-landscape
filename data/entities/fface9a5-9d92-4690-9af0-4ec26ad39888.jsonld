@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fface9a5-9d92-4690-9af0-4ec26ad39888.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "fface9a5-9d92-4690-9af0-4ec26ad39888",
+ "siteId": "person-sunil-rao",
+ "label": "Sunil Rao",
+ "source": "https://acsi.org.au/about/our-team",
+ "title": "Manager, Stewardship; Director of Human Rights & Modern Slavery",
+ "orgName": "Australian Council of Superannuation Investors (ACSI)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fface9a5-9d92-4690-9af0-4ec26ad39888.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
+   "source": "https://acsi.org.au/about/our-team"
+  }
+ ]
+}

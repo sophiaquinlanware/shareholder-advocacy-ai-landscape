@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e948192-e9a1-4b3b-9043-27c08b85c7a7.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "9e948192-e9a1-4b3b-9043-27c08b85c7a7",
+ "siteId": "teamsters-general-fund",
+ "label": "International Brotherhood of Teamsters General Fund",
+ "description": "The Teamsters' General Fund files shareholder proposals, including 2024 proposals asking Chipotle to report on automation and Republic Services to report on worker impacts of its automation and AI investments.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1058090/000114036124021181/ny20015905x2_def14a.htm",
+ "orgType": "labor fund",
+ "website": "https://teamster.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc429853-52d9-4dbf-ac7b-94fa05db6095.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e948192-e9a1-4b3b-9043-27c08b85c7a7.jsonld",
+   "source": "https://teamster.org/about/teamster-departments/"
+  }
+ ]
+}

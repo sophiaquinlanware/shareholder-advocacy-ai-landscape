@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9adf16e5-cbfc-4338-ae29-d6103bbf3a6e.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "9adf16e5-cbfc-4338-ae29-d6103bbf3a6e",
+ "siteId": "resp-openai-preparedness-v2-2025",
+ "label": "OpenAI releases an updated Preparedness Framework",
+ "description": "OpenAI releases an update to its Preparedness Framework for tracking and preparing for advanced AI capabilities that could introduce risks of severe harm.",
+ "source": "https://openai.com/index/updating-our-preparedness-framework/",
+ "date": "2025-04-15",
+ "kind": "policy position",
+ "actors": [
+  "lab-openai"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9adf16e5-cbfc-4338-ae29-d6103bbf3a6e.jsonld",
+   "source": "https://openai.com/index/updating-our-preparedness-framework/",
+   "quote": "We’re releasing an update to our Preparedness Framework, our process for tracking and preparing for advanced AI capabilities that could introduce new risks of severe harm.",
+   "date": "2025-04-15",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

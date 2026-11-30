@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "51aea8e0-4e4c-406a-9973-1680d8da209a",
+ "siteId": "ev-delaware-sb21",
+ "label": "Delaware enacts SB 21 amending DGCL sections 144 and 220",
+ "description": "Narrowed controlling-stockholder liability and books-and-records rights, responding to Chancery rulings like the Tesla pay case and to companies leaving Delaware.",
+ "source": "https://corpgov.law.harvard.edu/2025/04/06/delaware-revamps-its-general-corporation-law-will-it-stop-companies-from-leaving",
+ "date": "2025-03-25",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Delaware Governor Matt Meyer",
+ "jurisdiction": "Delaware",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8475feeb-6ef7-4fe9-a841-4ccf7c1be52c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld",
+   "source": "https://corpgov.law.harvard.edu/2025/04/06/delaware-revamps-its-general-corporation-law-will-it-stop-companies-from-leaving",
+   "explanation": "SB 21 responded to Chancery rulings and high-profile departures to Texas and Nevada."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53c42a15-fcb2-44a2-937e-cdd1dd5b0221.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld",
+   "source": "https://www.seyfarth.com/news-insights/texas-adopts-business-friendly-amendments-to-its-corporate-codea-response-to-delaware.html",
+   "explanation": "Law firm describes Texas amendments as a response to Delaware, competing for incorporations."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b1543e3-e083-4f18-adea-d0020211064f.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "3b1543e3-e083-4f18-adea-d0020211064f",
+ "siteId": "ev-uk-aisi-renamed",
+ "label": "UK AI Safety Institute renamed AI Security Institute",
+ "description": "The renamed institute focuses on national security and crime risks from AI, adds a criminal misuse team with the Home Office, and the government said it will not focus on bias or freedom of speech. It imposes no company duties.",
+ "source": "https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change",
+ "date": "2025-02-14",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "UK Government (DSIT)",
+ "jurisdiction": "UK",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efcd4e29-2e11-4bc3-bc0e-9d791835d3ad.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b1543e3-e083-4f18-adea-d0020211064f.jsonld",
+   "source": "https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change",
+   "explanation": "The AI Safety Institute became the AI Security Institute."
+  }
+ ]
+}

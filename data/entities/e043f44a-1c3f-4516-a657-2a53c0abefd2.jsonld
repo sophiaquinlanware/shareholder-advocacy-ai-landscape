@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e043f44a-1c3f-4516-a657-2a53c0abefd2.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e043f44a-1c3f-4516-a657-2a53c0abefd2",
+ "siteId": "person-marcela-pinilla",
+ "label": "Marcela Pinilla",
+ "source": "https://www.zevin.com/who-we-are",
+ "title": "Director of Sustainable Investing",
+ "orgName": "Zevin Asset Management",
+ "aiFocus": "Led 40+ investor coalition on Alphabet government AI contracts proposal (2026)",
+ "verified": "2026-06",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e043f44a-1c3f-4516-a657-2a53c0abefd2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
+   "source": "https://www.zevin.com/who-we-are"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coAuthored",
+   "relationLabel": "co-authored",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e043f44a-1c3f-4516-a657-2a53c0abefd2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/336789ee-41aa-4aad-aa7b-6ba220cdee22.jsonld",
+   "source": "https://impactalpha.com/googles-business-is-now-dependent-on-ai-were-asking-the-board-to-report-on-the-risks/",
+   "context": "Co-authored June 2026 ImpactAlpha piece on Alphabet AI user-data risk proposal"
+  }
+ ]
+}

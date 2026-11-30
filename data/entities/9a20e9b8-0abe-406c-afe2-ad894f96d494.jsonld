@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9a20e9b8-0abe-406c-afe2-ad894f96d494.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "9a20e9b8-0abe-406c-afe2-ad894f96d494",
+ "siteId": "pggm",
+ "label": "PGGM",
+ "description": "Dutch pension investment manager that co-filed a 2024 worker-driven social responsibility proposal at Nike and takes part in the Big Tech and Human Rights investor collaboration.",
+ "source": "https://www.sec.gov/Archives/edgar/data/320187/000121465924014213/o812245px14a6g.htm",
+ "orgType": "asset owner",
+ "website": "https://www.pggm.nl",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9a20e9b8-0abe-406c-afe2-ad894f96d494.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  }
+ ]
+}

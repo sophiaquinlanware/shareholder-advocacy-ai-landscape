@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d876e2e5-f2c3-4bad-8475-e163d21fabf9.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "d876e2e5-f2c3-4bad-8475-e163d21fabf9",
+ "siteId": "person-andrea-ranger",
+ "label": "Andrea Ranger",
+ "source": "https://www.trilliuminvest.com/team/andrea-ranger",
+ "title": "Director of Shareholder Advocacy",
+ "orgName": "Trillium Asset Management",
+ "aiFocus": "Alphabet proposal on AI power demand vs. climate goals (2026)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d876e2e5-f2c3-4bad-8475-e163d21fabf9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+   "source": "https://www.trilliuminvest.com/team/andrea-ranger"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4ad0273-b102-49fb-9acf-53d9d3d50f03.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d876e2e5-f2c3-4bad-8475-e163d21fabf9.jsonld",
+   "source": "https://www.trilliuminvest.com/team",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

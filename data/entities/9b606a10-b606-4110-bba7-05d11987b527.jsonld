@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9b606a10-b606-4110-bba7-05d11987b527.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "9b606a10-b606-4110-bba7-05d11987b527",
+ "siteId": "ev-amazon-datacenter-vote-2026",
+ "label": "Amazon data center energy proposal gets about 18% support",
+ "description": "Proposal on AI data center energy demand drew less support than a similar 2025 measure (20.1%). Date is report date.",
+ "source": "https://www.insurancejournal.com/news/national/2026/05/22/871049.htm",
+ "date": "2026-05-22",
+ "lane": "investors",
+ "kind": "campaign",
+ "actor": "As You Sow and co-filers; Amazon",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9b606a10-b606-4110-bba7-05d11987b527.jsonld",
+   "source": "https://www.insurancejournal.com/news/national/2026/05/22/871049.htm"
+  }
+ ]
+}

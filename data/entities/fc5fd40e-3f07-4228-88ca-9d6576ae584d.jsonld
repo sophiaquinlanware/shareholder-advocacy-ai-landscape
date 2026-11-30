@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc5fd40e-3f07-4228-88ca-9d6576ae584d.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "fc5fd40e-3f07-4228-88ca-9d6576ae584d",
+ "siteId": "ev-msft-no-police-face-recognition",
+ "label": "Microsoft won't sell facial recognition to US police without a law",
+ "description": "Microsoft president Brad Smith says at a Washington Post event that Microsoft will not sell facial recognition to US police departments until there is a national law, and calls on Congress to regulate it.",
+ "source": "https://www.pbs.org/newshour/nation/microsoft-joins-amazon-ibm-in-pausing-face-scans-for-police",
+ "date": "2020-06-11",
+ "lane": "companies",
+ "kind": "response",
+ "actor": "Microsoft",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc5fd40e-3f07-4228-88ca-9d6576ae584d.jsonld",
+   "source": "https://www.pbs.org/newshour/nation/microsoft-joins-amazon-ibm-in-pausing-face-scans-for-police"
+  }
+ ]
+}

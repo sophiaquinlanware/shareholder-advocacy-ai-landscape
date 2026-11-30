@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6b4ac4e-0733-4423-bb3b-b8179a668e47.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "d6b4ac4e-0733-4423-bb3b-b8179a668e47",
+ "siteId": "person-shelley-alpern",
+ "label": "Shelley Alpern",
+ "source": "https://rhiaventures.org/about/",
+ "title": "Associate Vice President of Corporate Engagement",
+ "orgName": "Rhia Ventures",
+ "aiFocus": "general shareholder advocacy (reproductive and maternal health)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6b4ac4e-0733-4423-bb3b-b8179a668e47.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c25eb4e3-3e08-42bf-9ca4-edf13c55e8e3.jsonld",
+   "source": "https://rhiaventures.org/about/"
+  }
+ ]
+}

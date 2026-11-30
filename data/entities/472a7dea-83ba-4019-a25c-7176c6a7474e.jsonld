@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/472a7dea-83ba-4019-a25c-7176c6a7474e.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "472a7dea-83ba-4019-a25c-7176c6a7474e",
+ "siteId": "person-simon-doong",
+ "label": "Simon Doong",
+ "source": "https://pcusa.org/news-storytelling/news/2025/10/29/mrti-committee-moves-add-director-voting-strategy-possible-tactic",
+ "title": "Associate for Corporate, Community and Church Engagement",
+ "orgName": "Presbyterian Church (U.S.A.), Mission Responsibility Through Investment (MRTI)",
+ "aiFocus": "Staff for MRTI corporate engagement and director-voting strategy; no AI-specific engagement found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/472a7dea-83ba-4019-a25c-7176c6a7474e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16be214f-6624-4439-baf6-bde0d8c142a4.jsonld",
+   "source": "https://pcusa.org/news-storytelling/news/2025/10/29/mrti-committee-moves-add-director-voting-strategy-possible-tactic"
+  }
+ ]
+}

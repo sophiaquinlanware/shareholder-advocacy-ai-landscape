@@ -24,6 +24,11 @@ from collections import defaultdict
 from itertools import combinations
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_jsonld  # noqa: E402
+import entity_ids  # noqa: E402
+
 DATA = Path(__file__).resolve().parent.parent / "data"
 
 TICKER_NAME = {"MSFT": "Microsoft", "GOOGL": "Alphabet", "META": "Meta", "AMZN": "Amazon",
@@ -453,8 +458,14 @@ def main():
     for n in nodes.values():
         n["degree"] = deg[n["id"]]
 
+    # Permanent UUIDs (data/entity_ids.json): fixed for good, whatever the entity is later renamed to.
+    for note in entity_ids.assign(nodes):
+        print("  " + note)
+
     out = {"nodes": list(nodes.values()), "edges": edges, "coverage_by_ask": dict(cov)}
     (DATA / "graph.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    # One JSON-LD file per entity, named by its UUID (data/entities/, data/context.jsonld).
+    print(f"  entities: {build_jsonld.write(out)} JSON-LD files in data/entities/")
     by_type = defaultdict(int)
     for n in nodes.values():
         by_type[n["type"]] += 1

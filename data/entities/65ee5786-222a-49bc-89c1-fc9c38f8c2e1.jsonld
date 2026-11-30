@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65ee5786-222a-49bc-89c1-fc9c38f8c2e1.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "65ee5786-222a-49bc-89c1-fc9c38f8c2e1",
+ "siteId": "person-minako-takaba",
+ "label": "Minako Takaba",
+ "source": "https://www.aigcc.net/about/our-management/",
+ "title": "Country Head, Japan",
+ "orgName": "Asia Investor Group on Climate Change (AIGCC)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65ee5786-222a-49bc-89c1-fc9c38f8c2e1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad672c93-7df3-45f6-a233-a92be07d6a61.jsonld",
+   "source": "https://www.aigcc.net/about/our-management/"
+  }
+ ]
+}

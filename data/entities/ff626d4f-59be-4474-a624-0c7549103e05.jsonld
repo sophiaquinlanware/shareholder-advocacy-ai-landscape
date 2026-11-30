@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff626d4f-59be-4474-a624-0c7549103e05.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "ff626d4f-59be-4474-a624-0c7549103e05",
+ "siteId": "person-emily-lethenstrom",
+ "label": "Emily Lethenstrom",
+ "source": "https://trilliuminvest.com/team/emily-lethenstrom",
+ "title": "Director of ESG Research and ESG Specialist",
+ "orgName": "Trillium Asset Management",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff626d4f-59be-4474-a624-0c7549103e05.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+   "source": "https://trilliuminvest.com/team/emily-lethenstrom"
+  }
+ ]
+}

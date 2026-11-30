@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/010c42d0-e132-4369-bd1d-5fcfb2b81c07.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "010c42d0-e132-4369-bd1d-5fcfb2b81c07",
+ "siteId": "socially-responsible-investment-coalition",
+ "label": "Socially Responsible Investment Coalition (SRIC)",
+ "description": "Texas coalition of religious congregations, an ICCR member since 1982, that promotes corporate responsibility through shareholder resolutions and corporate dialogues; its site says it plans to conclude operations by the end of 2026.",
+ "source": "http://www.sric-south.org/",
+ "orgType": "coalition",
+ "website": "http://www.sric-south.org/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/010c42d0-e132-4369-bd1d-5fcfb2b81c07.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  }
+ ]
+}

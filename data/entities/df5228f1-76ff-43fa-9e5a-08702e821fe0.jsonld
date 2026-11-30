@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/df5228f1-76ff-43fa-9e5a-08702e821fe0.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "df5228f1-76ff-43fa-9e5a-08702e821fe0",
+ "siteId": "person-laura-devenney",
+ "label": "Laura Devenney",
+ "source": "https://www.bostontrustwalden.com/about-us/our-team/",
+ "title": "Manager, ESG Engagement",
+ "orgName": "Boston Trust Walden",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/df5228f1-76ff-43fa-9e5a-08702e821fe0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
+   "source": "https://www.bostontrustwalden.com/about-us/our-team/"
+  }
+ ]
+}

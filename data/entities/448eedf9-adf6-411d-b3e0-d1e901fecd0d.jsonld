@@ -1,0 +1,44 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/448eedf9-adf6-411d-b3e0-d1e901fecd0d.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "448eedf9-adf6-411d-b3e0-d1e901fecd0d",
+ "siteId": "person-stacey-cram",
+ "label": "Stacey Cram",
+ "source": "https://investorsforhumanrights.org/stacey-cram",
+ "title": "Associate Director, Investor Alliance for Human Rights",
+ "orgName": "Investor Alliance for Human Rights",
+ "aiFocus": "Leads Alliance tech & human rights / Digital Rights and AI work",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/448eedf9-adf6-411d-b3e0-d1e901fecd0d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
+   "source": "https://investorsforhumanrights.org/stacey-cram"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a53bab2-35f2-4a70-bc36-a3d4b80e435b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/448eedf9-adf6-411d-b3e0-d1e901fecd0d.jsonld",
+   "source": "https://investorsforhumanrights.org/staff",
+   "context": "Listed together on organization's published team/staff page"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f40974d9-09c0-4f54-963d-e7f7f26d06de.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/448eedf9-adf6-411d-b3e0-d1e901fecd0d.jsonld",
+   "source": "https://www.iccr.org/our-team/",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

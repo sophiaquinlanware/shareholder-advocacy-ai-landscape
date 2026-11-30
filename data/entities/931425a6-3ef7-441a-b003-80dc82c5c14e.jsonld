@@ -1,0 +1,53 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "931425a6-3ef7-441a-b003-80dc82c5c14e",
+ "siteId": "ev-senate-strikes-moratorium",
+ "label": "Senate votes 99-1 to strike state AI law moratorium",
+ "description": "Proposed moratorium on state AI laws was removed from the budget reconciliation bill before passage.",
+ "source": "https://www.ncsl.org/press-room/details/partnership-not-preemption-state-legislators-stand-against-federal-ai-overreach",
+ "date": "2025-07-01",
+ "lane": "government",
+ "kind": "milestone",
+ "actor": "US Senate",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
+   "source": "https://news.bloomberglaw.com/bloomberg-government-news/trump-signs-order-seeking-to-limit-state-level-ai-regulation",
+   "explanation": "Bloomberg Law reports the order came after the Senate rejected a comparable moratorium 99-1 and a later attempt to add preemption to the defense bill failed."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publiclySupported",
+   "relationLabel": "publicly supported",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0efb525b-02ae-4a6e-bcc9-b314ed0ab45b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
+   "source": "https://advocacy.consumerreports.org/press_release/consumer-reports-backs-senate-vote-upholding-states-role-over-ai-regulation/",
+   "quote": "We are pleased with the bipartisan vote to reject the 10-year moratorium on states regulating AI.",
+   "date": "2025-07-01",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publiclySupported",
+   "relationLabel": "publicly supported",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558ad36b-2a7a-429e-83e1-3760baad808a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
+   "source": "https://consumerfed.org/news/press-releases/cfa-statement-on-resounding-rebuke-of-ai-regulation-moratorium-in-the-senate/",
+   "quote": "The tech lobby attempted to manipulate the legislative process, but they were soundly defeated",
+   "date": "2025-07-01",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Quote is attributed in the statement to Ben Winters, CFA's Director of AI and Privacy."
+  }
+ ]
+}

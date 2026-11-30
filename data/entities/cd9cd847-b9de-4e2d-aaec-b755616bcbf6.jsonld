@@ -1,0 +1,33 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd9cd847-b9de-4e2d-aaec-b755616bcbf6.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "cd9cd847-b9de-4e2d-aaec-b755616bcbf6",
+ "siteId": "bon-secours-mercy-health",
+ "label": "Bon Secours Mercy Health",
+ "description": "Catholic health system that co-files shareholder proposals, including the 2025 Ford proposal on DEI policy changes and the 2026 Target proposal on pesticides.",
+ "source": "https://www.sec.gov/Archives/edgar/data/37996/000110465925029100/tm2416981-6_def14a.htm",
+ "orgType": "faith-based investor",
+ "website": "https://bsmhealth.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd9cd847-b9de-4e2d-aaec-b755616bcbf6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd9cd847-b9de-4e2d-aaec-b755616bcbf6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7db4f330-c742-40f9-9679-9fb0a1950710.jsonld",
+   "source": "https://collaborate.unpri.org/group/15921/home",
+   "note": "Listed by PRI under its former name, Bon Secours Health System"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e2c9e9-6cc0-4568-9c81-4c1052e7366c.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "f7e2c9e9-6cc0-4568-9c81-4c1052e7366c",
+ "siteId": "ev-eu-wp29-adm-guidelines",
+ "label": "EU data regulators issue guidelines on automated decisions, profiling",
+ "description": "The Article 29 Working Party adopts guidelines (WP251) on automated individual decision-making and profiling under the GDPR on 3 October 2017, revised and adopted again on 6 February 2018.",
+ "source": "https://ec.europa.eu/newsroom/article29/items/612053",
+ "date": "2017-10-03",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Article 29 Data Protection Working Party",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e2c9e9-6cc0-4568-9c81-4c1052e7366c.jsonld",
+   "source": "https://ec.europa.eu/newsroom/article29/items/612053",
+   "explanation": "The guidelines interpret the GDPR's rules on automated decisions and profiling, including Article 22."
+  }
+ ]
+}

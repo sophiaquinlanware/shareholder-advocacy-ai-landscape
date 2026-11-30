@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4bbf86c-5f17-4d91-ab49-5231e69a1c93.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "b4bbf86c-5f17-4d91-ab49-5231e69a1c93",
+ "siteId": "ev-uk-ofcom-x-grok-investigation",
+ "label": "Ofcom investigates X over Grok sexualized images",
+ "description": "Formal investigation into whether X met its Online Safety Act duties to remove illegal content and protect children after Grok was used to make sexualized images. On February 3, 2026 Ofcom said it cannot currently investigate the standalone Grok service's creation of illegal images; by October 2026 Grok had restricted pornographic content for UK children after Ofcom engagement.",
+ "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-launches-investigation-into-x-over-grok-sexualised-imagery",
+ "date": "2026-01-12",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Ofcom",
+ "jurisdiction": "UK",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4bbf86c-5f17-4d91-ab49-5231e69a1c93.jsonld",
+   "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-launches-investigation-into-x-over-grok-sexualised-imagery",
+   "explanation": "Ofcom's investigation tests X against its Online Safety Act duties."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4bbf86c-5f17-4d91-ab49-5231e69a1c93.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7b9d0f5b-bbe0-447f-81c6-154a5b7f183b.jsonld",
+   "source": "https://www.gov.uk/government/news/pm-no-platform-gets-a-free-pass-government-takes-action-to-keep-children-safe-online",
+   "explanation": "After the Grok images, the government said it would close the legal gap for chatbots through an amendment to the Crime and Policing Bill."
+  }
+ ]
+}

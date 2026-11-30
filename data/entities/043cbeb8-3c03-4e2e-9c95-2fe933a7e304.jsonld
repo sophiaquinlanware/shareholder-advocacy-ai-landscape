@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/043cbeb8-3c03-4e2e-9c95-2fe933a7e304.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "043cbeb8-3c03-4e2e-9c95-2fe933a7e304",
+ "siteId": "person-wendy-cromwell",
+ "label": "Wendy Cromwell",
+ "source": "https://www.wellington.com/content/dam/wellington/insights/en/pdf/2025-sustainability-report.pdf",
+ "title": "Vice Chair and Head of Sustainable Investment",
+ "orgName": "Wellington Management",
+ "aiFocus": "Leads Wellington's sustainable investment work; its 2025 sustainability report describes company engagements on AI governance and risk mitigation practices",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/043cbeb8-3c03-4e2e-9c95-2fe933a7e304.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld",
+   "source": "https://www.wellington.com/content/dam/wellington/insights/en/pdf/2025-sustainability-report.pdf"
+  }
+ ]
+}

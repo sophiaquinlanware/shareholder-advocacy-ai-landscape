@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a46c3209-d4df-467a-8470-ad48636a6451.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "a46c3209-d4df-467a-8470-ad48636a6451",
+ "siteId": "person-patricia-karr-seabrook",
+ "label": "Patricia Karr Seabrook",
+ "source": "https://mhinvest.com/people",
+ "title": "Shareholder Advocacy Coordinator",
+ "orgName": "Miller/Howard Investments",
+ "aiFocus": "general shareholder advocacy",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a46c3209-d4df-467a-8470-ad48636a6451.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610a0017-465c-4ea2-9986-0a363bbea8d5.jsonld",
+   "source": "https://mhinvest.com/people"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "90df8d85-36fd-4587-952b-b4108db26b55",
+ "siteId": "ev-eu-csddd-in-force",
+ "label": "EU Corporate Sustainability Due Diligence Directive enters into force",
+ "description": "Large EU and non-EU companies must identify, prevent and remedy adverse human rights and environmental impacts in their own operations and chains of activities, and originally adopt a climate transition plan. Omnibus I later narrowed scope, removed the transition plan duty and moved application to July 2029.",
+ "source": "https://eur-lex.europa.eu/eli/dir/2024/1760/oj",
+ "date": "2024-07-25",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Union",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
+   "source": "https://eur-lex.europa.eu/eli/dir/2024/1760/oj"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c099d28-bf8a-431b-94d6-3d978789039b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
+   "source": "https://eur-lex.europa.eu/eli/dir/2025/794/oj",
+   "explanation": "Postponed CSDDD transposition and first application by one year."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
+   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal",
+   "explanation": "Narrowed CSDDD scope, removed the climate transition plan duty and set application for July 2029."
+  }
+ ]
+}

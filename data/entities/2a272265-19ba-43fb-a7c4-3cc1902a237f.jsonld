@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2a272265-19ba-43fb-a7c4-3cc1902a237f.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "2a272265-19ba-43fb-a7c4-3cc1902a237f",
+ "siteId": "person-divya-sundar",
+ "label": "Divya Sundar",
+ "source": "https://www.majorityaction.us/our-team",
+ "title": "Director of Research",
+ "orgName": "Majority Action",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2a272265-19ba-43fb-a7c4-3cc1902a237f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99781697-0d31-4141-8749-e612dc6d0634.jsonld",
+   "source": "https://www.majorityaction.us/our-team"
+  }
+ ]
+}

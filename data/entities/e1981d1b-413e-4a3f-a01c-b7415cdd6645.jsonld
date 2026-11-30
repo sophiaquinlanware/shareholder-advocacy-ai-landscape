@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1981d1b-413e-4a3f-a01c-b7415cdd6645.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e1981d1b-413e-4a3f-a01c-b7415cdd6645",
+ "siteId": "person-laura-campos",
+ "label": "Laura Campos",
+ "source": "https://nathancummings.org/team-member/laura-campos/",
+ "title": "Senior Director, Economic Justice and Head of Active Ownership",
+ "orgName": "Nathan Cummings Foundation",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1981d1b-413e-4a3f-a01c-b7415cdd6645.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5eb443cc-3158-49c4-a6dc-d7f87f697b7d.jsonld",
+   "source": "https://nathancummings.org/team-member/laura-campos/"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45fa1355-1974-432b-a6ce-e76ac3c94b47.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "45fa1355-1974-432b-a6ce-e76ac3c94b47",
+ "siteId": "region-vi-coalition-for-responsible-investment",
+ "label": "Region VI Coalition for Responsible Investment",
+ "description": "Regional coalition of faith-based investors affiliated with ICCR.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm",
+ "orgType": "coalition",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:madeTheCaseAt",
+   "relationLabel": "made the case at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45fa1355-1974-432b-a6ce-e76ac3c94b47.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1cb184f6-e903-435a-94cf-f11787a19a42.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm",
+   "date": "2026-05",
+   "context": "Region VI Coalition for Responsible Investment is a signatory of a May 14, 2026 investor letter to Palantir's board supporting a shareholder proposal for a Human Rights Impact Assessment, filed as an exempt solicitation by Investor Advocates for Social Justice."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45fa1355-1974-432b-a6ce-e76ac3c94b47.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
+  }
+ ]
+}

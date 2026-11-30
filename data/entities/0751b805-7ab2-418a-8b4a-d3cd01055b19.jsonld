@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0751b805-7ab2-418a-8b4a-d3cd01055b19.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "0751b805-7ab2-418a-8b4a-d3cd01055b19",
+ "siteId": "person-carine-smith-ihenacho",
+ "label": "Carine Smith Ihenacho",
+ "source": "https://www.nbim.no/en/news-and-insights/the-press/press-releases/2026/integrates-ownership-work-into-active-management/",
+ "title": "Chief Governance and Compliance Officer (stepping down; area reorganized from January 1, 2027)",
+ "orgName": "Norges Bank Investment Management",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0751b805-7ab2-418a-8b4a-d3cd01055b19.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6042243c-2b45-49cc-8787-d3aa9642ecdd.jsonld",
+   "source": "https://www.nbim.no/en/news-and-insights/the-press/press-releases/2026/integrates-ownership-work-into-active-management/"
+  }
+ ]
+}

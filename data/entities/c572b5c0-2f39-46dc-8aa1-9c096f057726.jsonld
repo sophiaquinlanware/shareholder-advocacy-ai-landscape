@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c572b5c0-2f39-46dc-8aa1-9c096f057726.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "c572b5c0-2f39-46dc-8aa1-9c096f057726",
+ "siteId": "apg-asset-management",
+ "label": "APG Asset Management",
+ "description": "Dutch pension investment manager that takes part in the Big Tech and Human Rights investor collaboration.",
+ "source": "https://etikradet.se/en/our-work/proactive-work/big-tech-human-rights/big-tech-human-rights-investor-collaboration/",
+ "orgType": "asset owner",
+ "website": "https://assetmanagement.apg.nl",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b6a20a3-0698-4b53-9743-cf3edb441c48.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c572b5c0-2f39-46dc-8aa1-9c096f057726.jsonld",
+   "source": "https://assetmanagement.apg.nl/publications/looking-for-the-next-tectonic-shift-in-big-tech/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b098f0cc-34b1-4e05-8fd9-e258d42057bd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c572b5c0-2f39-46dc-8aa1-9c096f057726.jsonld",
+   "source": "https://assetmanagement.apg.nl/media/a0bl145c/stewardship-overview-2024-apg.pdf"
+  }
+ ]
+}

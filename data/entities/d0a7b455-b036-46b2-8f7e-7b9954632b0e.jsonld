@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0a7b455-b036-46b2-8f7e-7b9954632b0e.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "d0a7b455-b036-46b2-8f7e-7b9954632b0e",
+ "siteId": "ev-coe-ai-convention-eu-ratifies",
+ "label": "EU ratifies the Council of Europe AI Convention",
+ "description": "EU deposited the first instrument of ratification. The treaty needs five ratifications, three by Council of Europe members, to enter into force; this site found no other confirmed ratification.",
+ "source": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence",
+ "date": "2026-05-15",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "European Union",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0a7b455-b036-46b2-8f7e-7b9954632b0e.jsonld",
+   "source": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ca0708d2-8ad3-44cd-8f7e-50f4e17dd645.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0a7b455-b036-46b2-8f7e-7b9954632b0e.jsonld",
+   "source": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence",
+   "explanation": "The EU, an original signer, became the first party to ratify."
+  }
+ ]
+}

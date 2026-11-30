@@ -1,0 +1,41 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "317fcfb9-564f-4246-8062-ec5f989b8b20",
+ "siteId": "acsi",
+ "label": "Australian Council of Superannuation Investors (ACSI)",
+ "description": "Member body of Australian asset owners that engages ASX-listed companies on ESG and governance and publishes an annual stewardship report.",
+ "source": "https://acsi.org.au/publications/stewardship-reports/",
+ "orgType": "coalition",
+ "website": "https://acsi.org.au",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/383807b9-0857-426a-95d7-ccfd7aa39b83.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
+   "source": "https://acsi.org.au/about/our-team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/083876ca-b5b1-48b4-86ff-5867f20d375b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
+   "source": "https://acsi.org.au/about/our-team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fface9a5-9d92-4690-9af0-4ec26ad39888.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
+   "source": "https://acsi.org.au/about/our-team"
+  }
+ ]
+}

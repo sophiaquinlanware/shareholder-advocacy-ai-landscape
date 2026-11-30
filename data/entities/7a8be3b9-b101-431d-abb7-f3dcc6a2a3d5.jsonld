@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a8be3b9-b101-431d-abb7-f3dcc6a2a3d5.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7a8be3b9-b101-431d-abb7-f3dcc6a2a3d5",
+ "siteId": "person-emma-ruby-sachs",
+ "label": "Emma Ruby-Sachs",
+ "source": "https://www.eko.org/about",
+ "title": "Executive Director",
+ "orgName": "Ekō",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a8be3b9-b101-431d-abb7-f3dcc6a2a3d5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
+   "source": "https://www.eko.org/about"
+  }
+ ]
+}

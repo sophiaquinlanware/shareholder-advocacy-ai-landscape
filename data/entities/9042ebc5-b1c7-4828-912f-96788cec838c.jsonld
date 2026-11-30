@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9042ebc5-b1c7-4828-912f-96788cec838c.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "9042ebc5-b1c7-4828-912f-96788cec838c",
+ "siteId": "person-ita-mcmahon",
+ "label": "Ita McMahon",
+ "source": "https://investorsforhumanrights.org/events/investor-webinar-governance-artificial-intelligence-what-does-data-tell-us",
+ "title": "Head of Stewardship",
+ "orgName": "Castlefield Investment Partners",
+ "aiFocus": "Speaker at the Investor Alliance for Human Rights' May 2026 investor webinar on governance of AI and what the data shows",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9042ebc5-b1c7-4828-912f-96788cec838c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9e91046-412e-45d1-baa6-a4c0250efdfa.jsonld",
+   "source": "https://investorsforhumanrights.org/events/investor-webinar-governance-artificial-intelligence-what-does-data-tell-us"
+  }
+ ]
+}

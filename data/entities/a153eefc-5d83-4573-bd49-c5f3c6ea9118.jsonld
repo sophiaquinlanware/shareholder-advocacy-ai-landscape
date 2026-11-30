@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a153eefc-5d83-4573-bd49-c5f3c6ea9118.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "a153eefc-5d83-4573-bd49-c5f3c6ea9118",
+ "siteId": "bci",
+ "label": "British Columbia Investment Management Corporation (BCI)",
+ "description": "Canadian public-sector investment manager whose Director, ESG sits on the Climate Action 100+ global Steering Committee.",
+ "source": "https://www.climateaction100.org/about/",
+ "orgType": "public pension",
+ "website": "https://www.bci.ca",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3ad5c482-8cfa-40e3-9cda-edb651f6b322.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a153eefc-5d83-4573-bd49-c5f3c6ea9118.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2cef5871-4503-4ef8-a656-8e8fde261917.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a153eefc-5d83-4573-bd49-c5f3c6ea9118.jsonld",
+   "source": "https://www.bci.ca/bci-releases-2024-2025-stewardship-report/"
+  }
+ ]
+}

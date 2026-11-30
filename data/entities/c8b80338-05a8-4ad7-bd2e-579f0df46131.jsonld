@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8b80338-05a8-4ad7-bd2e-579f0df46131.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "c8b80338-05a8-4ad7-bd2e-579f0df46131",
+ "siteId": "ev-eu-edpb-opinion-ai-models",
+ "label": "EDPB opinion on personal data in AI models",
+ "description": "Opinion 28/2024, requested by the Irish DPC, says AI models trained on personal data are not always anonymous, that legitimate interest can be a legal basis only after a three-step test case by case, and that unlawful training can affect use of the model. Regulators apply it when enforcing the GDPR against model developers.",
+ "source": "https://www.edpb.europa.eu/news/news/2024/edpb-opinion-ai-models-gdpr-principles-support-responsible-ai_en",
+ "date": "2024-12-18",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "European Data Protection Board",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7cff7aa4-0bf4-49bf-9aa9-3c1171c68ae6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8b80338-05a8-4ad7-bd2e-579f0df46131.jsonld",
+   "source": "https://www.edpb.europa.eu/news/news/2024/edpb-opinion-ai-models-gdpr-principles-support-responsible-ai_en",
+   "explanation": "The EDPB says the Irish DPC requested its opinion on AI models and personal data."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8b80338-05a8-4ad7-bd2e-579f0df46131.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6d0ed70-f75b-4413-b4ec-28874532aba3.jsonld",
+   "source": "https://www.dataprotection.ie/news-media/latest-news/dpc-statement-meta-ai",
+   "explanation": "After the EDPB opinion, Meta reassessed its plan and gave the DPC updated documents before resuming training."
+  }
+ ]
+}

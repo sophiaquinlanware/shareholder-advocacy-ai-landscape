@@ -1,0 +1,48 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9b9b949-a9bb-466f-a8ef-6c73f144e2bb.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "d9b9b949-a9bb-466f-a8ef-6c73f144e2bb",
+ "siteId": "accr",
+ "label": "Australasian Centre for Corporate Responsibility (ACCR)",
+ "description": "Shareholder advocacy organization that files and co-files resolutions at Australian and global companies (for example a 2025 co-filed resolution at Shell on its LNG outlook) and engages investors on climate and corporate conduct.",
+ "source": "https://www.accr.org.au/downloads/ACCR_AnnualReview1_FY24-25.pdf",
+ "orgType": "advocacy nonprofit",
+ "website": "https://www.accr.org.au",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e83567a-74aa-4305-a85c-285fcd702a1d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9b9b949-a9bb-466f-a8ef-6c73f144e2bb.jsonld",
+   "source": "https://accr.org.au/team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8cade1c6-32e7-468a-a1e4-f75be37623fd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9b9b949-a9bb-466f-a8ef-6c73f144e2bb.jsonld",
+   "source": "https://accr.org.au/team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9f5badf-0f65-4d44-891d-a111c6ad0ce3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9b9b949-a9bb-466f-a8ef-6c73f144e2bb.jsonld",
+   "source": "https://accr.org.au/team"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/37ac62ba-42ff-4c02-9553-5dafd97a6022.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9b9b949-a9bb-466f-a8ef-6c73f144e2bb.jsonld",
+   "source": "https://accr.org.au/team"
+  }
+ ]
+}

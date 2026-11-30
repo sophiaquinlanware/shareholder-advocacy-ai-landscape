@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0c28facc-2137-4c14-ac2f-6cbc7188b0a0.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "0c28facc-2137-4c14-ac2f-6cbc7188b0a0",
+ "siteId": "person-caitlin-mcsherry",
+ "label": "Caitlin McSherry",
+ "source": "https://www.nb.com/bios/caitlin-mcsherry",
+ "title": "Managing Director, Global Head of Stewardship and North America Sustainable Investing",
+ "orgName": "Neuberger Berman",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0c28facc-2137-4c14-ac2f-6cbc7188b0a0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8c90035-b67f-44ff-8ef8-763358444920.jsonld",
+   "source": "https://www.nb.com/bios/caitlin-mcsherry"
+  }
+ ]
+}

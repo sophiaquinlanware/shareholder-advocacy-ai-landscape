@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2509e013-b5d1-488e-af42-37eb6cc5f399.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "2509e013-b5d1-488e-af42-37eb6cc5f399",
+ "siteId": "person-michelle-edkins",
+ "label": "Michelle Edkins",
+ "source": "https://www.blackrock.com/corporate/literature/publication/blackrock-active-investment-stewardship-annual-report-2025.pdf",
+ "title": "Global Head of BlackRock Active Investment Stewardship",
+ "orgName": "BlackRock",
+ "aiFocus": "Heads BAIS (active funds); her 2025 report foreword cites directors' challenges in overseeing AI",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2509e013-b5d1-488e-af42-37eb6cc5f399.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9375f09-2da8-4dfa-b3a7-dbf76925e26a.jsonld",
+   "source": "https://www.blackrock.com/corporate/literature/publication/blackrock-active-investment-stewardship-annual-report-2025.pdf"
+  }
+ ]
+}

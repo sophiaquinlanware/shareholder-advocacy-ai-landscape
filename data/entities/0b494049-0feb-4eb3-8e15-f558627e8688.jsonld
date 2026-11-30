@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b494049-0feb-4eb3-8e15-f558627e8688.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "0b494049-0feb-4eb3-8e15-f558627e8688",
+ "siteId": "los-angeles-capital-management",
+ "label": "Los Angeles Capital Management",
+ "description": "Quantitative equity investment manager based in Los Angeles.",
+ "source": "https://www.responsibleinvestment.org/events-news/conference/speaker/colleen-raab-smith",
+ "orgType": "investor",
+ "website": "https://www.lacapm.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b9d62f9-5f35-4fd6-a1e4-4dec31663eca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b494049-0feb-4eb3-8e15-f558627e8688.jsonld",
+   "source": "https://www.responsibleinvestment.org/events-news/conference/speaker/colleen-raab-smith"
+  }
+ ]
+}

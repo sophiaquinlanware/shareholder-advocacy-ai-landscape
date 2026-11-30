@@ -1,0 +1,40 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2fa683de-9e2a-4151-9375-3d26244da98c.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "2fa683de-9e2a-4151-9375-3d26244da98c",
+ "siteId": "ev-paris-ai-action-summit",
+ "label": "Paris AI Action Summit statement; US and UK do not sign",
+ "description": "Statement on Inclusive and Sustainable AI for People and the Planet, signed by about 60 countries plus the EU and the African Union Commission, sets nonbinding priorities. The United States and United Kingdom did not sign. No company duties.",
+ "source": "https://www.elysee.fr/en/emmanuel-macron/2025/02/11/statement-on-inclusive-and-sustainable-artificial-intelligence-for-people-and-the-planet",
+ "date": "2025-02-11",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "France and India (co-chairs)",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2fa683de-9e2a-4151-9375-3d26244da98c.jsonld",
+   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+   "explanation": "Signatories committed to publish their safety frameworks before the next summit in France."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publishedACritiqueOf",
+   "relationLabel": "published a critique of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dfd62130-37d8-4a63-8f64-a3b129adcbbc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2fa683de-9e2a-4151-9375-3d26244da98c.jsonld",
+   "source": "https://www.accessnow.org/press-release/ai-action-summit-a-missed-opportunity-for-human-rights-centered-ai-governance/",
+   "quote": "As a result, the Summit failed to meet the current consensus standards at the United Nations General Assembly (UNGA).",
+   "date": "2025-02-14",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

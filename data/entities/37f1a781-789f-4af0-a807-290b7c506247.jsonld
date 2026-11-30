@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/37f1a781-789f-4af0-a807-290b7c506247.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "37f1a781-789f-4af0-a807-290b7c506247",
+ "siteId": "person-natasha-lamb",
+ "label": "Natasha Lamb",
+ "source": "https://arjuna-capital.com/natasha-lamb-mba",
+ "title": "Chief Executive Officer / Chief Investment Officer / Portfolio Manager",
+ "orgName": "Arjuna Capital",
+ "aiFocus": "Lead filer, AI misinformation proposals at Microsoft, Alphabet, Meta (2023-24)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/37f1a781-789f-4af0-a807-290b7c506247.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
+   "source": "https://arjuna-capital.com/natasha-lamb-mba"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/37f1a781-789f-4af0-a807-290b7c506247.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/641bd111-4df8-4198-adf0-f586f52eb399.jsonld",
+   "source": "https://arjuna-capital.com/team/",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

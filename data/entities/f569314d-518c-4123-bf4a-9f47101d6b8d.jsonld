@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f569314d-518c-4123-bf4a-9f47101d6b8d.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "f569314d-518c-4123-bf4a-9f47101d6b8d",
+ "siteId": "person-saul-chambers",
+ "label": "Saul Chambers",
+ "source": "https://investorforum.org.uk/who-we-are/",
+ "title": "Stewardship Director",
+ "orgName": "The Investor Forum",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f569314d-518c-4123-bf4a-9f47101d6b8d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/003ace5b-bce2-42a1-85bb-3bebe27ebded.jsonld",
+   "source": "https://investorforum.org.uk/who-we-are/"
+  }
+ ]
+}

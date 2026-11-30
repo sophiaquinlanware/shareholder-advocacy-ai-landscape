@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45abc159-d1f3-45b1-bf86-bafe418846dd.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "45abc159-d1f3-45b1-bf86-bafe418846dd",
+ "siteId": "person-glenn-booraem",
+ "label": "Glenn Booraem",
+ "source": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/vanguard-names-leaders-new-investment-stewardship-programs.html",
+ "title": "Principal; leads Vanguard Capital Management Investment Stewardship (VCMIS); Investment Stewardship Officer of the Vanguard funds",
+ "orgName": "Vanguard",
+ "aiFocus": "Leads VCMIS, whose 2026 annual report covers board oversight of AI risk and its votes on AI proposals at Alphabet and IBM",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45abc159-d1f3-45b1-bf86-bafe418846dd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/07b54a2e-a850-48f0-8644-6464b764824b.jsonld",
+   "source": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/vanguard-names-leaders-new-investment-stewardship-programs.html"
+  }
+ ]
+}

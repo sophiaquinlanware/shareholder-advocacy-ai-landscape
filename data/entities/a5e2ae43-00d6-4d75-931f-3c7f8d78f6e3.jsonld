@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5e2ae43-00d6-4d75-931f-3c7f8d78f6e3.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "a5e2ae43-00d6-4d75-931f-3c7f8d78f6e3",
+ "siteId": "ev-uk-data-use-access-act",
+ "label": "UK Data (Use and Access) Act 2025 passed",
+ "description": "Changes UK data protection law, including rules on automated decision-making, and requires the government (not companies) to publish an economic impact assessment and a report on copyright works in AI development, including developer disclosure of training data and web crawlers, within nine months.",
+ "source": "https://www.legislation.gov.uk/ukpga/2025/18/contents",
+ "date": "2025-06-19",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "UK Parliament",
+ "jurisdiction": "UK",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5e2ae43-00d6-4d75-931f-3c7f8d78f6e3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6ccff2c-7951-41c6-bd80-71ab364d7a89.jsonld",
+   "source": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
+   "explanation": "Sections 135 and 136 of the Act required the report and impact assessment."
+  }
+ ]
+}

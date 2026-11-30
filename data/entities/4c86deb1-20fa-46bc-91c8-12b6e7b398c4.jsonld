@@ -1,0 +1,41 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c86deb1-20fa-46bc-91c8-12b6e7b398c4.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "4c86deb1-20fa-46bc-91c8-12b6e7b398c4",
+ "siteId": "ev-ca-ab853",
+ "label": "California AB 853 delays and expands the AI Transparency Act",
+ "description": "Moved SB 942's start to August 2, 2026 and added duties for large online platforms and generative AI hosting platforms from 2027 and capture-device makers from 2028.",
+ "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853",
+ "date": "2025-10-13",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "California Governor Gavin Newsom",
+ "jurisdiction": "California",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:restricts",
+   "relationLabel": "restricts",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c86deb1-20fa-46bc-91c8-12b6e7b398c4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eafec086-ba8f-4c4c-ab0f-a0dd00155fb6.jsonld",
+   "source": "https://www.morganlewis.com/pubs/2026/08/new-california-ai-disclosure-rules-become-operative",
+   "explanation": "AB 853 delayed SB 942's operative date from January 1 to August 2, 2026."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:publiclySupported",
+   "relationLabel": "publicly supported",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0efb525b-02ae-4a6e-bcc9-b314ed0ab45b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c86deb1-20fa-46bc-91c8-12b6e7b398c4.jsonld",
+   "source": "https://advocacy.consumerreports.org/research/consumer-reports-urges-gov-newsom-to-sign-california-ai-transparency-act-ab-853/",
+   "quote": "Consumer Reports sent a letter to California Governor Gavin Newsom requesting that he sign the California AI Transparency Act (AB 853).",
+   "date": "2025-10-10",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Support for AB 853 before signature, as published by Consumer Reports."
+  }
+ ]
+}

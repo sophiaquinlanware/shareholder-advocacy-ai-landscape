@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aacd3b40-7f93-4637-bf78-71e0945c6ef7.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "aacd3b40-7f93-4637-bf78-71e0945c6ef7",
+ "siteId": "resp-xai-rmf-2025",
+ "label": "xAI publishes its Risk Management Framework",
+ "description": "xAI publishes its Risk Management Framework (version dated August 20, 2025) for handling significant risks from developing and releasing models such as Grok.",
+ "source": "https://data.x.ai/2025-08-20-xai-risk-management-framework.pdf",
+ "date": "2025-08-20",
+ "kind": "policy position",
+ "actors": [
+  "lab-xai"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aacd3b40-7f93-4637-bf78-71e0945c6ef7.jsonld",
+   "source": "https://data.x.ai/2025-08-20-xai-risk-management-framework.pdf",
+   "quote": "This Risk Management Framework (“RMF”) outlines xAI’s approach to policies for handling significant risks associated with the development, deployment, and release of AI models such as Grok.",
+   "date": "2025-08-20",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

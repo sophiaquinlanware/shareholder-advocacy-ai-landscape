@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe175588-e331-413b-bc9c-7eaf593cc4a1.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "fe175588-e331-413b-bc9c-7eaf593cc4a1",
+ "siteId": "person-sylvia-van-waveren",
+ "label": "Sylvia van Waveren",
+ "source": "https://www.robeco.com/files/docm/docu-202601-active-ownership-report-q4-en.pdf",
+ "title": "Senior Engagement Specialist",
+ "orgName": "Robeco",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe175588-e331-413b-bc9c-7eaf593cc4a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0493c185-fa90-4e51-8707-81d277871dce.jsonld",
+   "source": "https://www.robeco.com/files/docm/docu-202601-active-ownership-report-q4-en.pdf"
+  }
+ ]
+}

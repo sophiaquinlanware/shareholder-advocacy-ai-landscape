@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/38248b2d-0b4c-40bf-932b-135d841aa22a.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "38248b2d-0b4c-40bf-932b-135d841aa22a",
+ "siteId": "ev-au-continental-ai-strategy",
+ "label": "African Union endorses Continental AI Strategy",
+ "description": "The AU Executive Council endorsed the Continental AI Strategy at its 45th Ordinary Session in Accra, Ghana, held 18-19 July 2024.",
+ "source": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy",
+ "date": "2024-07-19",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "African Union Executive Council",
+ "jurisdiction": "African Union",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/38248b2d-0b4c-40bf-932b-135d841aa22a.jsonld",
+   "source": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy"
+  }
+ ]
+}

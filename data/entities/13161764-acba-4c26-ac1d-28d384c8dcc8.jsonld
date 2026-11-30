@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/13161764-acba-4c26-ac1d-28d384c8dcc8.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "13161764-acba-4c26-ac1d-28d384c8dcc8",
+ "siteId": "ev-kr-ai-basic-act-in-force",
+ "label": "South Korea's AI Basic Act and enforcement decree take effect",
+ "description": "Providers must tell users in advance when a product uses high-impact or generative AI and label generative AI outputs; high-impact AI operators need risk management, explanation and human oversight; large foreign providers above revenue or user thresholds must name a Korean representative.",
+ "source": "https://www.trade.gov/market-intelligence/south-korea-ai-basic-act",
+ "date": "2026-01-22",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Ministry of Science and ICT",
+ "jurisdiction": "South Korea",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea369322-e428-44f1-83ec-cf61a8611c60.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/13161764-acba-4c26-ac1d-28d384c8dcc8.jsonld",
+   "source": "https://fpf.org/blog/south-koreas-new-ai-framework-act-a-balancing-act-between-innovation-and-regulation/",
+   "explanation": "The Act took effect after a one-year transition with its enforcement decree."
+  }
+ ]
+}

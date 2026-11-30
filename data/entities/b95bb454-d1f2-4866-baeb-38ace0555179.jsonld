@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b95bb454-d1f2-4866-baeb-38ace0555179.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "b95bb454-d1f2-4866-baeb-38ace0555179",
+ "siteId": "person-jeremy-tedesco",
+ "label": "Jeremy Tedesco",
+ "source": "https://adflegal.org/press-release/in-4th-year-adf-business-index-sets-new-high-water-marks-for-engagement-wins-across-corporate-america/",
+ "title": "Senior Counsel and Vice President of Corporate Engagement (as of June 2025)",
+ "orgName": "Alliance Defending Freedom",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b95bb454-d1f2-4866-baeb-38ace0555179.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/55644139-89e9-4c88-9355-264d8312b14a.jsonld",
+   "source": "https://adflegal.org/press-release/in-4th-year-adf-business-index-sets-new-high-water-marks-for-engagement-wins-across-corporate-america/"
+  }
+ ]
+}

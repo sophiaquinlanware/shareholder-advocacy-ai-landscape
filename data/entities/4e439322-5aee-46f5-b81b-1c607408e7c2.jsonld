@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e439322-5aee-46f5-b81b-1c607408e7c2.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "4e439322-5aee-46f5-b81b-1c607408e7c2",
+ "siteId": "ev-gdm-frontier-safety-framework",
+ "label": "Google DeepMind introduces its Frontier Safety Framework",
+ "description": "Google DeepMind sets out Critical Capability Levels in autonomy, biosecurity, cybersecurity and ML R&D, with early-warning evaluations and mitigation plans, aiming for full implementation by early 2025.",
+ "source": "https://deepmind.google/discover/blog/introducing-the-frontier-safety-framework/",
+ "date": "2024-05-17",
+ "lane": "labs",
+ "kind": "policy",
+ "actor": "Google DeepMind",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e439322-5aee-46f5-b81b-1c607408e7c2.jsonld",
+   "source": "https://deepmind.google/discover/blog/introducing-the-frontier-safety-framework/"
+  }
+ ]
+}

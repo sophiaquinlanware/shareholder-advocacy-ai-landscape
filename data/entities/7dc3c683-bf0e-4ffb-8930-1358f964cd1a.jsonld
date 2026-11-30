@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7dc3c683-bf0e-4ffb-8930-1358f964cd1a.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7dc3c683-bf0e-4ffb-8930-1358f964cd1a",
+ "siteId": "person-sachi-suzuki",
+ "label": "Sachi Suzuki",
+ "source": "https://30percentclub.org/chapters/Uk/",
+ "title": "Stewardship Director, HSBC Asset Management; co-chair, 30% Club UK Investor Group",
+ "orgName": "HSBC Asset Management",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7dc3c683-bf0e-4ffb-8930-1358f964cd1a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d12437c-6f52-4a41-ac0e-880535fd24a3.jsonld",
+   "source": "https://30percentclub.org/chapters/Uk/"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11fef9ea-eaee-4477-840e-f67be48f875b.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "11fef9ea-eaee-4477-840e-f67be48f875b",
+ "siteId": "ev-cn-labeling-enforcement-2026",
+ "label": "CAC penalizes Jianying, Maoxiang and Jimeng AI for missing AI labels",
+ "description": "Local cyberspace offices summoned, warned and ordered corrections from the Jianying and Maoxiang apps and the Jimeng AI site for not properly labeling AI-generated content, under the labeling measures and generative AI rules.",
+ "source": "https://www.cac.gov.cn/2026-04/28/c_1779119736411711.htm",
+ "date": "2026-04-28",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Cyberspace Administration of China",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11fef9ea-eaee-4477-840e-f67be48f875b.jsonld",
+   "source": "https://www.cac.gov.cn/2026-04/28/c_1779119736411711.htm",
+   "explanation": "The CAC said the three platforms violated the labeling measures, among other rules."
+  }
+ ]
+}

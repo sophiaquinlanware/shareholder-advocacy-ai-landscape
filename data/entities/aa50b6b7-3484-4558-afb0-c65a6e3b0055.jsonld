@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "aa50b6b7-3484-4558-afb0-c65a6e3b0055",
+ "siteId": "ev-bis-ai-diffusion-rule",
+ "label": "BIS issues the AI Diffusion Rule",
+ "description": "Interim final rule set worldwide license requirements and country tiers for advanced AI chips and controlled some frontier model weights, with compliance due May 15, 2025.",
+ "source": "https://www.federalregister.gov/documents/2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion",
+ "date": "2025-01-15",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Commerce Department, Bureau of Industry and Security",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/872f5360-36cf-404e-a5bc-7e6ce892d7d6.jsonld",
+   "source": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
+   "explanation": "Commerce rescinded the rule before its May 15, 2025 compliance date and promised a replacement."
+  }
+ ]
+}

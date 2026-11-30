@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cad0f137-e554-469d-af81-fd148284059f.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "cad0f137-e554-469d-af81-fd148284059f",
+ "siteId": "ev-us-voluntary-commitments-1",
+ "label": "Seven AI companies make voluntary commitments to the White House",
+ "description": "The Biden administration announced voluntary AI safety, security and trust commitments from Amazon, Anthropic, Google, Inflection, Meta, Microsoft and OpenAI.",
+ "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+ "date": "2023-07-21",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "White House; Amazon, Anthropic, Google, Inflection, Meta, Microsoft, OpenAI",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cad0f137-e554-469d-af81-fd148284059f.jsonld",
+   "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/"
+  }
+ ]
+}

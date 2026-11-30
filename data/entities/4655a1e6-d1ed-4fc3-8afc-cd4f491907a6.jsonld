@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4655a1e6-d1ed-4fc3-8afc-cd4f491907a6.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "4655a1e6-d1ed-4fc3-8afc-cd4f491907a6",
+ "siteId": "person-olga-hancock",
+ "label": "Olga Hancock",
+ "source": "https://www.churchofengland.org/media-and-news/press-releases/commissioners-appoints-olga-hancock",
+ "title": "Head of Responsible Investment",
+ "orgName": "Church Commissioners for England",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4655a1e6-d1ed-4fc3-8afc-cd4f491907a6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4307d428-992d-4099-803a-57476cb1f825.jsonld",
+   "source": "https://www.churchofengland.org/media-and-news/press-releases/commissioners-appoints-olga-hancock"
+  }
+ ]
+}

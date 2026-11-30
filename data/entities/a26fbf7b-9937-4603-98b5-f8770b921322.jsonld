@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a26fbf7b-9937-4603-98b5-f8770b921322.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "a26fbf7b-9937-4603-98b5-f8770b921322",
+ "siteId": "auris-gestion",
+ "label": "Auris Gestion",
+ "description": "French asset management company.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+ "orgType": "investor",
+ "website": "https://www.aurisgestion.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:coFiler",
+   "relationLabel": "co-filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a26fbf7b-9937-4603-98b5-f8770b921322.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e0790d-6476-40fb-adb2-5944ed949768.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bc364c85-f52e-4619-897a-1bded574c161.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "bc364c85-f52e-4619-897a-1bded574c161",
+ "siteId": "ev-intl-ai-safety-report-2026",
+ "label": "Second International AI Safety Report published",
+ "description": "Updated scientific review of general-purpose AI capabilities and risks, released ahead of the India summit; it reports that 12 companies published or updated frontier AI safety frameworks in 2025. No duties.",
+ "source": "https://internationalaisafetyreport.org/",
+ "date": "2026-02-03",
+ "lane": "government",
+ "kind": "milestone",
+ "actor": "Expert panel chaired by Yoshua Bengio",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bc364c85-f52e-4619-897a-1bded574c161.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3713abb1-d4e3-47ca-afe5-5d500eb8b5df.jsonld",
+   "source": "https://www.techuk.org/insights/news/the-release-of-the-international-ai-safety-report-2026-navigating-rapid-ai-advancement-and-emerging-risks",
+   "explanation": "The second report was released ahead of the India AI Impact Summit to inform it."
+  }
+ ]
+}

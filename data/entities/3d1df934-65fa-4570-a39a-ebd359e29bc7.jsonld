@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3d1df934-65fa-4570-a39a-ebd359e29bc7.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "3d1df934-65fa-4570-a39a-ebd359e29bc7",
+ "siteId": "person-sonia-kowal",
+ "label": "Sonia Kowal",
+ "source": "https://www.zevin.com/meet-our-staff",
+ "title": "President",
+ "orgName": "Zevin Asset Management",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3d1df934-65fa-4570-a39a-ebd359e29bc7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
+   "source": "https://www.zevin.com/meet-our-staff"
+  }
+ ]
+}

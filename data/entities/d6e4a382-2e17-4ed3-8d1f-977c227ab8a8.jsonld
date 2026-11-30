@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6e4a382-2e17-4ed3-8d1f-977c227ab8a8.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "d6e4a382-2e17-4ed3-8d1f-977c227ab8a8",
+ "siteId": "ev-cn-genai-registry",
+ "label": "CAC begins publishing the generative AI service filing registry",
+ "description": "Lists generative AI services that completed filing under the 2023 Interim Measures and requires apps built on them to show the model name and filing number; by April 30, 2026, 868 services had been filed and 530 apps or features registered.",
+ "source": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+ "date": "2024-04-02",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Cyberspace Administration of China",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6e4a382-2e17-4ed3-8d1f-977c227ab8a8.jsonld",
+   "source": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+   "explanation": "The CAC said it runs generative AI filing as required by the Interim Measures."
+  }
+ ]
+}

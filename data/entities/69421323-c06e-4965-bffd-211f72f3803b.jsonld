@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69421323-c06e-4965-bffd-211f72f3803b.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "69421323-c06e-4965-bffd-211f72f3803b",
+ "siteId": "ev-haip-first-reports",
+ "label": "First Hiroshima AI Process reports published",
+ "description": "OECD published the first round of voluntary reports from 19 organizations. From this site's company list: Google, Microsoft, OpenAI, Anthropic, Salesforce and SoftBank Corp. (a SoftBank Group subsidiary). Amazon reported in Q4 2025 and Cohere in Q3 2026.",
+ "source": "https://oecd.ai/en/wonk/initial-submissions-g7-hiroshima-ai-process-reporting-framework",
+ "date": "2025-04-24",
+ "lane": "government",
+ "kind": "milestone",
+ "actor": "OECD; reporting companies",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/55778ef7-a0f1-4d09-b9db-b9c67efe9cf9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69421323-c06e-4965-bffd-211f72f3803b.jsonld",
+   "source": "https://oecd.ai/en/wonk/initial-submissions-g7-hiroshima-ai-process-reporting-framework",
+   "explanation": "First reports under the framework were published in April 2025."
+  }
+ ]
+}

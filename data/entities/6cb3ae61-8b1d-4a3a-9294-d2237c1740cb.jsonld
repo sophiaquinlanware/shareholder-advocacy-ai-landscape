@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6cb3ae61-8b1d-4a3a-9294-d2237c1740cb.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "6cb3ae61-8b1d-4a3a-9294-d2237c1740cb",
+ "siteId": "ev-anthropic-eu-code",
+ "label": "Anthropic announces it will sign EU AI code",
+ "description": "After review, Anthropic said it intends to sign the General-Purpose AI Code of Practice.",
+ "source": "https://www.anthropic.com/news/eu-code-practice",
+ "date": "2025-07-21",
+ "lane": "labs",
+ "kind": "response",
+ "actor": "Anthropic",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6cb3ae61-8b1d-4a3a-9294-d2237c1740cb.jsonld",
+   "source": "https://www.anthropic.com/news/eu-code-practice"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6cb3ae61-8b1d-4a3a-9294-d2237c1740cb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+   "source": "https://www.anthropic.com/news/eu-code-practice",
+   "explanation": "Anthropic announced intent to sign the code."
+  }
+ ]
+}

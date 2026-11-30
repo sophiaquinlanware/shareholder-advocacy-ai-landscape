@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3713abb1-d4e3-47ca-afe5-5d500eb8b5df.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "3713abb1-d4e3-47ca-afe5-5d500eb8b5df",
+ "siteId": "ev-india-ai-impact-summit",
+ "label": "India AI Impact Summit adopts New Delhi Declaration; US signs",
+ "description": "About 88 countries and organizations, including the US, China, UK and EU, endorsed a nonbinding declaration (counts vary by source); frontier AI companies separately signed voluntary New Delhi Frontier AI Impact Commitments, including publishing aggregated data on AI's economic effects.",
+ "source": "https://www.newsonair.gov.in/india-ai-impact-summit-2026-adopts-new-delhi-declaration/",
+ "date": "2026-02-21",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Government of India",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bc364c85-f52e-4619-897a-1bded574c161.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3713abb1-d4e3-47ca-afe5-5d500eb8b5df.jsonld",
+   "source": "https://www.techuk.org/insights/news/the-release-of-the-international-ai-safety-report-2026-navigating-rapid-ai-advancement-and-emerging-risks",
+   "explanation": "The second report was released ahead of the India AI Impact Summit to inform it."
+  }
+ ]
+}

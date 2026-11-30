@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b8c53a5f-ccce-4570-8657-6b38bbb336b3.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "b8c53a5f-ccce-4570-8657-6b38bbb336b3",
+ "siteId": "ev-partnership-on-ai-founded",
+ "label": "Amazon, Google, Facebook, IBM and Microsoft form Partnership on AI",
+ "description": "Five companies announce a non-profit, the Partnership on AI, to advance public understanding of AI and formulate best practices. It says it does not intend to lobby government or policymaking bodies.",
+ "source": "http://web.archive.org/web/20180531062809/https://www.partnershiponai.org/2016/09/industry-leaders-establish-partnership-on-ai-best-practices/",
+ "date": "2016-09-28",
+ "lane": "companies",
+ "kind": "milestone",
+ "actor": "Amazon, DeepMind/Google, Facebook, IBM, Microsoft",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b8c53a5f-ccce-4570-8657-6b38bbb336b3.jsonld",
+   "source": "http://web.archive.org/web/20180531062809/https://www.partnershiponai.org/2016/09/industry-leaders-establish-partnership-on-ai-best-practices/"
+  }
+ ]
+}

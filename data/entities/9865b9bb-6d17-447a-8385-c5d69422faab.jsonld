@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9865b9bb-6d17-447a-8385-c5d69422faab.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "9865b9bb-6d17-447a-8385-c5d69422faab",
+ "siteId": "natixis-investment-managers",
+ "label": "Natixis Investment Managers",
+ "description": "Global asset management group with a network of affiliated investment managers.",
+ "source": "https://www.im.natixis.com/",
+ "orgType": "investor",
+ "website": "https://www.im.natixis.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4bfee14a-3cbe-4d39-8279-70e8c9a09ed8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9865b9bb-6d17-447a-8385-c5d69422faab.jsonld",
+   "source": "https://pip2025.unpri.org/saopaulo/agenda"
+  }
+ ]
+}

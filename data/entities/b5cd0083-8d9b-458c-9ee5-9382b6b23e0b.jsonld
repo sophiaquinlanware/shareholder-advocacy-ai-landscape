@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5cd0083-8d9b-458c-9ee5-9382b6b23e0b.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "b5cd0083-8d9b-458c-9ee5-9382b6b23e0b",
+ "siteId": "ev-us-voluntary-commitments-2",
+ "label": "Eight more AI companies join White House voluntary commitments",
+ "description": "Adobe, Cohere, IBM, Nvidia, Palantir, Salesforce, Scale AI and Stability signed on to the voluntary AI commitments.",
+ "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+ "date": "2023-09-12",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "White House; Adobe, Cohere, IBM, Nvidia, Palantir, Salesforce, Scale AI, Stability",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5cd0083-8d9b-458c-9ee5-9382b6b23e0b.jsonld",
+   "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/"
+  }
+ ]
+}

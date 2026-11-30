@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/024b5c8d-3756-411e-823e-d85778fdf05b.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "024b5c8d-3756-411e-823e-d85778fdf05b",
+ "siteId": "person-peter-cashion",
+ "label": "Peter Cashion",
+ "source": "https://www.calpers.ca.gov/investments/about-investment-office/investment-office-senior-team/peter-cashion",
+ "title": "Managing Investment Director, Sustainable Investments",
+ "orgName": "CalPERS",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/024b5c8d-3756-411e-823e-d85778fdf05b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/995b3520-8e09-480a-95eb-d2a807b4b936.jsonld",
+   "source": "https://www.calpers.ca.gov/investments/about-investment-office/investment-office-senior-team/peter-cashion"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/870b06bc-de89-476b-9ae3-edb37fa00ec2.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "870b06bc-de89-476b-9ae3-edb37fa00ec2",
+ "siteId": "ev-alphabet-algorithm-vote-2023",
+ "label": "Alphabet algorithm disclosure proposal returns, gets 17%",
+ "description": "Trillium refiled its request for more disclosure on Alphabet's algorithmic systems; it got about 17.0% of votes cast for and against, per Alphabet's 8-K.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1652044/000119312523163590/d442583d8k.htm",
+ "date": "2023-06-02",
+ "lane": "investors",
+ "kind": "campaign",
+ "actor": "Trillium Asset Management; Alphabet",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/870b06bc-de89-476b-9ae3-edb37fa00ec2.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000119312523163590/d442583d8k.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fe38273-6d93-44c8-8a71-1c97f70d91d5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/870b06bc-de89-476b-9ae3-edb37fa00ec2.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923006504/r54230px14a6g.htm",
+   "explanation": "Trillium refiled the algorithm disclosure proposal for the 2023 meeting."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9b57c97-5bb0-4fd3-b683-e488c1a4e452.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "d9b57c97-5bb0-4fd3-b683-e488c1a4e452",
+ "siteId": "person-jayasree-iyer",
+ "label": "Jayasree K. Iyer",
+ "source": "https://accesstomedicinefoundation.org/who-we-are/our-team",
+ "title": "Chief Executive Officer",
+ "orgName": "Access to Medicine Foundation",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9b57c97-5bb0-4fd3-b683-e488c1a4e452.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11197918-72ba-4285-828d-810dbf63d1ab.jsonld",
+   "source": "https://accesstomedicinefoundation.org/who-we-are/our-team"
+  }
+ ]
+}

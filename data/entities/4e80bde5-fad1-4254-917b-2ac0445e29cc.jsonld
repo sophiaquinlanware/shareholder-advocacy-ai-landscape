@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e80bde5-fad1-4254-917b-2ac0445e29cc.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "4e80bde5-fad1-4254-917b-2ac0445e29cc",
+ "siteId": "resp-anthropic-rsp-v3-2026",
+ "label": "Anthropic releases Responsible Scaling Policy version 3",
+ "description": "Anthropic releases the third version of its Responsible Scaling Policy.",
+ "source": "https://www.anthropic.com/news/responsible-scaling-policy-v3",
+ "date": "2026-02-24",
+ "kind": "policy position",
+ "actors": [
+  "lab-anthropic"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e80bde5-fad1-4254-917b-2ac0445e29cc.jsonld",
+   "source": "https://www.anthropic.com/news/responsible-scaling-policy-v3",
+   "quote": "We’re releasing the third version of our Responsible Scaling Policy (RSP)",
+   "date": "2026-02-24",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

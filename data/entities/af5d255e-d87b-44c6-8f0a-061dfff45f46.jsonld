@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/af5d255e-d87b-44c6-8f0a-061dfff45f46.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "af5d255e-d87b-44c6-8f0a-061dfff45f46",
+ "siteId": "person-robyn-lockyer",
+ "label": "Robyn Lockyer",
+ "source": "https://impaxam.com/about/team/robin-lockyer",
+ "title": "Co-Head of Stewardship",
+ "orgName": "Impax Asset Management",
+ "aiFocus": "Impax's thematic engagement lead on AI Governance; oversees global engagement and voting",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/af5d255e-d87b-44c6-8f0a-061dfff45f46.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4fbf560a-e935-4df1-afeb-fda17ca0c3f0.jsonld",
+   "source": "https://impaxam.com/about/team/robin-lockyer"
+  }
+ ]
+}

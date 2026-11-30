@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a9bae058-a5ec-4ec7-a395-2492d7b74b3d.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "a9bae058-a5ec-4ec7-a395-2492d7b74b3d",
+ "siteId": "person-will-van-de-pol",
+ "label": "Will van de Pol",
+ "source": "https://www.marketforces.org.au/about-us/our-team/",
+ "title": "CEO",
+ "orgName": "Market Forces",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a9bae058-a5ec-4ec7-a395-2492d7b74b3d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9714610-0720-410f-bb99-d45b87c3e698.jsonld",
+   "source": "https://www.marketforces.org.au/about-us/our-team/"
+  }
+ ]
+}

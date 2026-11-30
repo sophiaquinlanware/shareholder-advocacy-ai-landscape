@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2757b38c-af78-4d44-bda8-0a9dcd741b32.jsonld",
+ "@type": [
+  "cids:SocialPurposeOrganization",
+  "vocab:ResearchOrAdvocacyOrganization"
+ ],
+ "uuid": "2757b38c-af78-4d44-bda8-0a9dcd741b32",
+ "siteId": "org-cdt",
+ "label": "Center for Democracy & Technology",
+ "description": "We shape technology policy, governance, and design with a focus on equity and democratic values.",
+ "source": "https://cdt.org/about/",
+ "orgType": "research or advocacy organization",
+ "kind": "nonprofit advocacy",
+ "focus": [
+  "civil rights and bias",
+  "privacy",
+  "governance"
+ ],
+ "website": "https://cdt.org/",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2757b38c-af78-4d44-bda8-0a9dcd741b32.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
+   "source": "https://partnershiponai.org/partners/",
+   "quote": "Our 156 Partners around the globe",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "Listed as \"CDT\" among partner logos on PAI's partners page (names read from the page's logo list)."
+  }
+ ]
+}

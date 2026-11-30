@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc429853-52d9-4dbf-ac7b-94fa05db6095.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "dc429853-52d9-4dbf-ac7b-94fa05db6095",
+ "siteId": "person-will-petty",
+ "label": "Will Petty",
+ "source": "https://teamster.org/about/teamster-departments/",
+ "title": "Director, Strategic Initiatives Department (oversees capital strategies)",
+ "orgName": "International Brotherhood of Teamsters General Fund",
+ "aiFocus": "His department oversees Teamsters capital strategies; the General Fund filed 2024 proposals on automation at Chipotle and on automation and AI at Republic Services (SEC proxies). His personal role in those filings is not stated.",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc429853-52d9-4dbf-ac7b-94fa05db6095.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e948192-e9a1-4b3b-9043-27c08b85c7a7.jsonld",
+   "source": "https://teamster.org/about/teamster-departments/"
+  }
+ ]
+}

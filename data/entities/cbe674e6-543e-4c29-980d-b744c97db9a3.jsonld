@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "cbe674e6-543e-4c29-980d-b744c97db9a3",
+ "siteId": "ev-eu-gdpr-adopted",
+ "label": "EU adopts the GDPR, with Article 22 on automated decisions",
+ "description": "Regulation (EU) 2016/679 is adopted on 27 April 2016. Article 22 gives people the right not to be subject to a decision based solely on automated processing, including profiling, that has legal or similarly significant effects.",
+ "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+ "date": "2016-04-27",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Parliament and Council of the EU",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e2c9e9-6cc0-4568-9c81-4c1052e7366c.jsonld",
+   "source": "https://ec.europa.eu/newsroom/article29/items/612053",
+   "explanation": "The guidelines interpret the GDPR's rules on automated decisions and profiling, including Article 22."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eb241b41-e00e-432e-bf2a-562366f439e2.jsonld",
+   "source": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2023-12/cp230186en.pdf",
+   "explanation": "The Court interpreted GDPR Article 22 on automated individual decisions."
+  }
+ ]
+}

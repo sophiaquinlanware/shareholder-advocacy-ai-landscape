@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19600b8b-6688-4854-a2f8-3dc5a97726bd.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "19600b8b-6688-4854-a2f8-3dc5a97726bd",
+ "siteId": "lbp-am",
+ "label": "La Banque Postale Asset Management (LBP AM)",
+ "description": "French asset manager specialized in socially responsible investment, part of La Banque Postale group.",
+ "source": "https://www.buildingbridges.org/speaker/camille-bisconte-de-st-julien/",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.lbpam.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19600b8b-6688-4854-a2f8-3dc5a97726bd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba96b829-af8c-40a3-9e0c-3ecd2c0dbbe0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19600b8b-6688-4854-a2f8-3dc5a97726bd.jsonld",
+   "source": "https://www.buildingbridges.org/speaker/camille-bisconte-de-st-julien/"
+  }
+ ]
+}

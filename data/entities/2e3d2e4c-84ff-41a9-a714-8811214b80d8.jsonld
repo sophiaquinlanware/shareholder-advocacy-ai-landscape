@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e3d2e4c-84ff-41a9-a714-8811214b80d8.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "2e3d2e4c-84ff-41a9-a714-8811214b80d8",
+ "siteId": "ev-anthropic-rsp-2023",
+ "label": "Anthropic publishes its Responsible Scaling Policy",
+ "description": "Anthropic publishes its Responsible Scaling Policy, which sets AI Safety Levels with safety requirements that rise with a model's potential for catastrophic harm.",
+ "source": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy",
+ "date": "2023-09-19",
+ "lane": "labs",
+ "kind": "policy",
+ "actor": "Anthropic",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e3d2e4c-84ff-41a9-a714-8811214b80d8.jsonld",
+   "source": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e3d2e4c-84ff-41a9-a714-8811214b80d8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36a608be-c78d-427d-b9e7-862cddf76859.jsonld",
+   "source": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
+   "explanation": "Anthropic published a major revision of its 2023 policy."
+  }
+ ]
+}

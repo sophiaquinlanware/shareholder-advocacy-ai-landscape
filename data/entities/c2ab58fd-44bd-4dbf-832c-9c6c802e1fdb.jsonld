@@ -1,0 +1,45 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c2ab58fd-44bd-4dbf-832c-9c6c802e1fdb.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "c2ab58fd-44bd-4dbf-832c-9c6c802e1fdb",
+ "siteId": "ev-openai-newsom-letter",
+ "label": "OpenAI urges Newsom to harmonize California AI rules",
+ "description": "Letter asked California to treat compliance with federal or EU frameworks, such as the EU code, as satisfying state AI safety rules.",
+ "source": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation",
+ "date": "2025-08-11",
+ "lane": "labs",
+ "kind": "response",
+ "actor": "OpenAI (Chris Lehane)",
+ "jurisdiction": "California",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/134c299a-8b89-4d15-b5c9-5c353b1cf19c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c2ab58fd-44bd-4dbf-832c-9c6c802e1fdb.jsonld",
+   "source": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:citedBy",
+   "relationLabel": "cited by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c2ab58fd-44bd-4dbf-832c-9c6c802e1fdb.jsonld",
+   "source": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation",
+   "explanation": "OpenAI proposed California treat EU code signatories as compliant with state rules."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c2ab58fd-44bd-4dbf-832c-9c6c802e1fdb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
+   "source": "https://techcrunch.com/2025/09/08/anthropic-endorses-californias-ai-safety-bill-sb-53/",
+   "explanation": "OpenAI letter urged harmonized rules while SB 53 was pending; it did not name the bill."
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d12437c-6f52-4a41-ac0e-880535fd24a3.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "4d12437c-6f52-4a41-ac0e-880535fd24a3",
+ "siteId": "hsbc-asset-management",
+ "label": "HSBC Asset Management",
+ "description": "Manager whose Stewardship Director co-chairs the 30% Club UK Investor Group's collaborative engagement on board diversity.",
+ "source": "https://30percentclub.org/uk-investor-group/",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.assetmanagement.hsbc.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7dc3c683-bf0e-4ffb-8930-1358f964cd1a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d12437c-6f52-4a41-ac0e-880535fd24a3.jsonld",
+   "source": "https://30percentclub.org/chapters/Uk/"
+  }
+ ]
+}

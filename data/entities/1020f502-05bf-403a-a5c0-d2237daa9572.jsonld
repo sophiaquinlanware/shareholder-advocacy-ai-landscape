@@ -1,0 +1,46 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "1020f502-05bf-403a-a5c0-d2237daa9572",
+ "siteId": "ev-cn-algorithm-provisions",
+ "label": "China publishes the Algorithmic Recommendation Provisions",
+ "description": "In force from March 1, 2022 for any company using recommendation algorithms in Chinese internet services: users must be able to switch off personalization or delete profile tags, minors must not be pushed harmful content or induced into addiction, scheduling algorithms must protect gig workers' pay and rest, and unfair algorithmic price discrimination is banned. Services with public-opinion or social-mobilization capacity must file their algorithms with the CAC within 10 working days and undergo security assessments.",
+ "source": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+ "date": "2022-01-04",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Cyberspace Administration of China; MIIT; Ministry of Public Security; SAMR",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b90d6a0-6fe9-40d8-b2f0-03092359bf1d.jsonld",
+   "source": "https://www.cac.gov.cn/2022-08/12/c_1661927474338504.htm",
+   "explanation": "The CAC published the algorithm filing list under the Algorithmic Recommendation Provisions."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
+   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+   "explanation": "The labeling measures name the Algorithmic Recommendation Provisions as a legal basis."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/237d42b4-0ba0-4f8f-be19-c5ea915a1c5d.jsonld",
+   "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+   "explanation": "The measures require AI companion providers to file under the Algorithmic Recommendation Provisions."
+  }
+ ]
+}

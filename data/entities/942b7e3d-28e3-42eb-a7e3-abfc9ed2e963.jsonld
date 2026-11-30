@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/942b7e3d-28e3-42eb-a7e3-abfc9ed2e963.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "942b7e3d-28e3-42eb-a7e3-abfc9ed2e963",
+ "siteId": "person-michael-cohen-calpers",
+ "label": "Michael Cohen",
+ "source": "https://www.climateaction100.org/about/",
+ "title": "Chief Operating Investment Officer; member, Climate Action 100+ Steering Committee",
+ "orgName": "CalPERS",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/942b7e3d-28e3-42eb-a7e3-abfc9ed2e963.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/995b3520-8e09-480a-95eb-d2a807b4b936.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  }
+ ]
+}

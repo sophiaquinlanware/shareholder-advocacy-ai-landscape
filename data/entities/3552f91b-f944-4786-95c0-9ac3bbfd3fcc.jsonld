@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3552f91b-f944-4786-95c0-9ac3bbfd3fcc.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "3552f91b-f944-4786-95c0-9ac3bbfd3fcc",
+ "siteId": "person-michael-connor",
+ "label": "Michael Connor",
+ "source": "https://www.openmic.org/staff",
+ "title": "Senior Adviser and Project Director (founding Executive Director to late 2025)",
+ "orgName": "Open MIC",
+ "aiFocus": "Led AI misinformation proposals at Alphabet, Meta, Microsoft (2023-24)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3552f91b-f944-4786-95c0-9ac3bbfd3fcc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
+   "source": "https://www.openmic.org/staff"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/791f1840-eb4d-4dba-a081-0c4adcb984a1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3552f91b-f944-4786-95c0-9ac3bbfd3fcc.jsonld",
+   "source": "https://www.openmic.org/staff",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

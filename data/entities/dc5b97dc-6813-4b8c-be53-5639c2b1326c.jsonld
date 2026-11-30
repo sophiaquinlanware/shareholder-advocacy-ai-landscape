@@ -1,0 +1,63 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc5b97dc-6813-4b8c-be53-5639c2b1326c.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "dc5b97dc-6813-4b8c-be53-5639c2b1326c",
+ "siteId": "googl-2023-algorithm-disclosure",
+ "label": "Alphabet 2023: Algorithm Disclosures",
+ "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817923000736/lgoog2023_def14a.htm",
+ "company": "GOOGL",
+ "year": 2023,
+ "topic": "Corporate governance at AI developers and deployers",
+ "subtopic": "Transparency about algorithms and AI systems",
+ "status": "voted",
+ "supportPct": 17.02,
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1652044/000119312523163590/d442583d8k.htm",
+ "secId": "googl-2023-12",
+ "filingDeadline": "2022-12-23",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1652044/000130817922000262/lgoog2022_def14a.htm",
+ "meetingDate": "2023-06-02",
+ "supportNote": "Not stated in the 8-K; this site computed it from the vote counts. The counts are votes cast under dual-class voting (Class B = 10 votes per share), so this site infers that support among holders without the 10-vote shares was higher than this figure.",
+ "plainSummary": "Asks Alphabet to disclose more quantitative and qualitative information on its algorithmic systems, such as how they target ads, their error rates, and effects on user speech.",
+ "plainSummarySource": "https://www.sec.gov/Archives/edgar/data/1652044/000130817923000736/lgoog2023_def14a.htm",
+ "askId": "ask-ai-oversight-reporting",
+ "category": "governance-accountability",
+ "campaignId": "GOOGL|ask-ai-oversight-reporting",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc5b97dc-6813-4b8c-be53-5639c2b1326c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817923000736/lgoog2023_def14a.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc5b97dc-6813-4b8c-be53-5639c2b1326c.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923006504/r54230px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:exemptSolicitation",
+   "relationLabel": "exempt solicitation",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc5b97dc-6813-4b8c-be53-5639c2b1326c.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923006504/r54230px14a6g.htm"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc5b97dc-6813-4b8c-be53-5639c2b1326c.jsonld",
+   "source": "https://investorsforhumanrights.org/2023-meta-and-alphabet-shareholder-resolutions",
+   "note": "IAHR page (January 31, 2023) says the proposal was announced by members of the Investor Alliance for Human Rights"
+  }
+ ]
+}

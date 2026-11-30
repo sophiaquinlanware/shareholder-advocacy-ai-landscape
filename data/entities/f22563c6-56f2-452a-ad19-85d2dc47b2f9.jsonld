@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f22563c6-56f2-452a-ad19-85d2dc47b2f9.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "f22563c6-56f2-452a-ad19-85d2dc47b2f9",
+ "siteId": "ev-eu-dsa-vlop-duties",
+ "label": "EU Digital Services Act duties apply to very large platforms",
+ "description": "Designated very large platforms and search engines, including Meta's Facebook and Instagram, Google Search and YouTube, Amazon Store, Apple App Store, LinkedIn, Bing and X, must assess and reduce systemic risks each year, including risks to minors, civic discourse and elections, publish risk reports and independent audits, and offer a recommender option not based on profiling. On all online platforms, ads based on profiling with sensitive data, and profiling-based ads shown to minors, are banned (Articles 26 and 28).",
+ "source": "https://digital-strategy.ec.europa.eu/en/policies/dsa-impact-platforms",
+ "date": "2023-08-25",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "European Commission",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f22563c6-56f2-452a-ad19-85d2dc47b2f9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8383c44-5a40-450e-93f6-ae054d772927.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-providers-vlops-and-vloses-mitigation-systemic-risks-electoral-processes",
+   "explanation": "The election guidelines are issued under the DSA's Article 35 risk mitigation duty for very large platforms."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f22563c6-56f2-452a-ad19-85d2dc47b2f9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b8ab80f-d762-47c3-a134-1156cc0c5f66.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/news/commission-investigates-grok-and-xs-recommender-systems-under-digital-services-act",
+   "explanation": "The Commission says X had to assess Grok's risks under the DSA systemic risk duties before deploying it."
+  }
+ ]
+}

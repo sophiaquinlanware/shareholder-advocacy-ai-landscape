@@ -1,0 +1,54 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/004f6f3d-3e94-4fa4-aefa-66544fe17616.jsonld",
+ "@type": [
+  "vocab:ShareholderProposal"
+ ],
+ "uuid": "004f6f3d-3e94-4fa4-aefa-66544fe17616",
+ "siteId": "amzn-2026-worker-ai-council",
+ "label": "Amazon 2026: Worker-Oriented AI Advisory Council (floor proposal)",
+ "source": "https://united4respect.org/wp-content/uploads/2026/03/AI-Advisory-Council_-Amazon-Floor-Resolution-2026-FINAL.pdf",
+ "company": "AMZN",
+ "year": 2026,
+ "topic": "Work and the economy",
+ "subtopic": "Workforce impacts of AI",
+ "status": "voted",
+ "resultsUrl": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926065717/tm2614288d1_8k.htm",
+ "secId": "amzn-2026-floor",
+ "filingDeadline": "2025-12-11",
+ "filingDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925033442/tm252295-1_def14a.htm",
+ "meetingDate": "2026-05-20",
+ "supportNote": "Floor proposal: raised at the meeting, so shares voted earlier by proxy could not vote on it. Support is not comparable with proposals in the proxy; the 8-K gives the raw counts.",
+ "plainSummary": "Asks Amazon to set up and keep an independent AI advisory council, made up mainly of frontline warehouse workers plus independent experts, to review and advise on its use of AI, robotics and automated decision-making.",
+ "plainSummarySource": "https://www.iccr.org/wp-content/uploads/2026/05/Amazon-Floor-Proposal_-Memo-in-Support-.pdf",
+ "plainSummaryNote": "Secondary source: the proponent's memorandum in support; the resolution was not in the proxy statement.",
+ "askId": "ask-ai-workforce",
+ "category": "work-economy",
+ "campaignId": "AMZN|ask-ai-workforce",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:proposalAt",
+   "relationLabel": "proposal at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/004f6f3d-3e94-4fa4-aefa-66544fe17616.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+   "source": "https://united4respect.org/wp-content/uploads/2026/03/AI-Advisory-Council_-Amazon-Floor-Resolution-2026-FINAL.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/004f6f3d-3e94-4fa4-aefa-66544fe17616.jsonld",
+   "source": "https://www.iccr.org/wp-content/uploads/2026/05/Amazon-Floor-Proposal_-Memo-in-Support-.pdf"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/004f6f3d-3e94-4fa4-aefa-66544fe17616.jsonld",
+   "source": "https://www.iccr.org/wp-content/uploads/2026/05/Amazon-Floor-Proposal_-Memo-in-Support-.pdf"
+  }
+ ]
+}

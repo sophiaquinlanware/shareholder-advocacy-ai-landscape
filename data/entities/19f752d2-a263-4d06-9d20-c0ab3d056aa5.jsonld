@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19f752d2-a263-4d06-9d20-c0ab3d056aa5.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "19f752d2-a263-4d06-9d20-c0ab3d056aa5",
+ "siteId": "ev-ceres-water-behind-the-watts",
+ "label": "Ceres report 'Water Behind the Watts' on water used to power data centers",
+ "description": "Finds data centers in seven states depend on about 3.4 trillion gallons of freshwater a year for their electricity; asks investors to seek fuller water disclosure from data center companies and power producers.",
+ "source": "https://www.ceres.org/resources/news/new-ceres-report-spotlights-data-centers-biggest-and-least-visible-water-use-the-power-that-runs-them",
+ "date": "2026-08-24",
+ "lane": "investors",
+ "kind": "milestone",
+ "actor": "Ceres",
+ "jurisdiction": "US (VA, TX, CA, IL, GA, OH, AZ)",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19f752d2-a263-4d06-9d20-c0ab3d056aa5.jsonld",
+   "source": "https://www.ceres.org/resources/news/new-ceres-report-spotlights-data-centers-biggest-and-least-visible-water-use-the-power-that-runs-them"
+  }
+ ]
+}

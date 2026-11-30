@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2ca00eef-5905-4e75-8e35-a2d70d24b1c9.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "2ca00eef-5905-4e75-8e35-a2d70d24b1c9",
+ "siteId": "person-pete-dervan",
+ "label": "Pete Dervan",
+ "source": "https://icgn.org/event/icgn-autumn-conference-2026-toronto/",
+ "title": "Senior Director",
+ "orgName": "Manulife Investment Management",
+ "aiFocus": "Speaker on the ICGN Autumn Conference 2026 plenary 'AI and the Future of Investor Voting: Evolution or Disruption?'",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2ca00eef-5905-4e75-8e35-a2d70d24b1c9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78f9e647-09b6-437c-ad2d-9933e46d83b2.jsonld",
+   "source": "https://icgn.org/event/icgn-autumn-conference-2026-toronto/"
+  }
+ ]
+}

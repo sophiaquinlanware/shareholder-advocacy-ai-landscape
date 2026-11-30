@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb4f4422-5d6f-47ad-b77c-a63012e189d3.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "cb4f4422-5d6f-47ad-b77c-a63012e189d3",
+ "siteId": "person-elizabeth-gordon",
+ "label": "Elizabeth Gordon",
+ "source": "https://www.universalassetowners.com/registry/person/elizabeth-gordon/",
+ "title": "Director, Corporate Governance",
+ "orgName": "New York State Common Retirement Fund",
+ "verified": "2026-07",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb4f4422-5d6f-47ad-b77c-a63012e189d3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld",
+   "source": "https://www.universalassetowners.com/registry/person/elizabeth-gordon/"
+  }
+ ]
+}

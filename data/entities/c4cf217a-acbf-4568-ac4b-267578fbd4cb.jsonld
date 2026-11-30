@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4cf217a-acbf-4568-ac4b-267578fbd4cb.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "c4cf217a-acbf-4568-ac4b-267578fbd4cb",
+ "siteId": "person-danielle-fugere",
+ "label": "Danielle Fugere",
+ "source": "https://www.asyousow.org/staff/danielle-fugere",
+ "title": "President and Chief Counsel",
+ "orgName": "As You Sow",
+ "aiFocus": "Quoted on Microsoft AI-for-fossil-fuels proposal (Dec 2025 AGM)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4cf217a-acbf-4568-ac4b-267578fbd4cb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
+   "source": "https://www.asyousow.org/staff/danielle-fugere"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:colleague",
+   "relationLabel": "colleague",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/728b32e1-d7d4-49ef-b135-bd61fa63da68.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4cf217a-acbf-4568-ac4b-267578fbd4cb.jsonld",
+   "source": "https://www.asyousow.org/about-us/staff/program-staff",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

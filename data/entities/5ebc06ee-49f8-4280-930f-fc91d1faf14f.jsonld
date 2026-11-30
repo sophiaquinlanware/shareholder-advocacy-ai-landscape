@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ebc06ee-49f8-4280-930f-fc91d1faf14f.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "5ebc06ee-49f8-4280-930f-fc91d1faf14f",
+ "siteId": "dimensional-fund-advisors",
+ "label": "Dimensional Fund Advisors",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc85ac52-6b04-41aa-a6fa-77bd78d256d8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ebc06ee-49f8-4280-930f-fc91d1faf14f.jsonld",
+   "source": "https://www.dimensional.com/us-en/sustainability"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4204c39f-145a-4940-b1f0-f0d621bdd484.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ebc06ee-49f8-4280-930f-fc91d1faf14f.jsonld",
+   "source": "https://www.dimensional.com/us-en/sustainability"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/139871c3-c042-4b59-b1de-5cd7daf550ac.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ebc06ee-49f8-4280-930f-fc91d1faf14f.jsonld",
+   "source": "https://www.dimensional.com/us-en/sustainability"
+  }
+ ]
+}

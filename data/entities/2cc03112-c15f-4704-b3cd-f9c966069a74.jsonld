@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2cc03112-c15f-4704-b3cd-f9c966069a74.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "2cc03112-c15f-4704-b3cd-f9c966069a74",
+ "siteId": "person-maria-orozco",
+ "label": "María Orozco",
+ "source": "https://iccrconference.org/speakers/maria-orozco",
+ "title": "Senior Program Officer, Investor Leadership",
+ "orgName": "SHARE (Shareholder Association for Research and Education)",
+ "aiFocus": "Helps coordinate the Labour Rights Investor Network for the Committee on Workers' Capital at SHARE and spoke on platform worker solidarity in the age of AI at ICCR's 2026 conference",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2cc03112-c15f-4704-b3cd-f9c966069a74.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
+   "source": "https://iccrconference.org/speakers/maria-orozco"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/912e01af-1493-4e71-9f83-5a0bce4de09f.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "912e01af-1493-4e71-9f83-5a0bce4de09f",
+ "siteId": "ev-google-eu-code",
+ "label": "Google says it will sign EU AI code",
+ "description": "Google committed to sign while voicing concerns that parts of the code and AI Act could slow innovation in Europe.",
+ "source": "https://blog.google/around-the-globe/google-europe/eu-ai-code-practice/",
+ "date": "2025-07-30",
+ "lane": "labs",
+ "kind": "response",
+ "actor": "Google",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/912e01af-1493-4e71-9f83-5a0bce4de09f.jsonld",
+   "source": "https://blog.google/around-the-globe/google-europe/eu-ai-code-practice/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/912e01af-1493-4e71-9f83-5a0bce4de09f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+   "source": "https://blog.google/around-the-globe/google-europe/eu-ai-code-practice/",
+   "explanation": "Google committed to sign the code."
+  }
+ ]
+}

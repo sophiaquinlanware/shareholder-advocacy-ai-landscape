@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/caba1d59-affa-42ef-90e1-2cc7f2b74901.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "caba1d59-affa-42ef-90e1-2cc7f2b74901",
+ "siteId": "tulipshare",
+ "label": "Tulipshare",
+ "description": "Activist investment platform filing tech accountability proposals.",
+ "source": "https://www.tulipshare.com",
+ "orgType": "impact/ESG asset manager",
+ "website": "https://www.tulipshare.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:leadFiler",
+   "relationLabel": "lead filer",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/caba1d59-affa-42ef-90e1-2cc7f2b74901.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e2dffa4-6782-4bf9-a8ce-78cb17299dd2.jsonld",
+   "source": "https://www.minerva.info/post/apple-shareholders-stunted-proposals-plummet-as-sec-shift-bites"
+  }
+ ]
+}

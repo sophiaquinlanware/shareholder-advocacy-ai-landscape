@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "61bfdb9f-aa1b-4938-915d-1cd48ac748ba",
+ "siteId": "ev-uk-osa-royal-assent",
+ "label": "UK Online Safety Act becomes law",
+ "description": "User-to-user and search services must assess and reduce risks of illegal content and, where children can use them, content harmful to children, under codes enforced by Ofcom with fines up to 18 million pounds or 10% of worldwide revenue.",
+ "source": "https://www.legislation.gov.uk/ukpga/2023/50/contents",
+ "date": "2023-10-26",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "UK Parliament",
+ "jurisdiction": "UK",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb9d4430-1d88-4202-ac19-71ce910f3d99.jsonld",
+   "source": "https://www.ofcom.org.uk/online-safety/protecting-children/online-age-checks-must-be-in-force-from-tomorrow",
+   "explanation": "The children's codes are made under the Online Safety Act."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:enables",
+   "relationLabel": "enables",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4bbf86c-5f17-4d91-ab49-5231e69a1c93.jsonld",
+   "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-launches-investigation-into-x-over-grok-sexualised-imagery",
+   "explanation": "Ofcom's investigation tests X against its Online Safety Act duties."
+  }
+ ]
+}

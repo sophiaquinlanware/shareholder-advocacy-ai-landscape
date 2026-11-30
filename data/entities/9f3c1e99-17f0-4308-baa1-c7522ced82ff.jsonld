@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9f3c1e99-17f0-4308-baa1-c7522ced82ff.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "9f3c1e99-17f0-4308-baa1-c7522ced82ff",
+ "siteId": "person-bryan-j-pini",
+ "label": "Bryan J. Pini",
+ "source": "https://www.mercyinvestmentservices.org/about-us/staff",
+ "title": "President",
+ "orgName": "Mercy Investment Services",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9f3c1e99-17f0-4308-baa1-c7522ced82ff.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
+   "source": "https://www.mercyinvestmentservices.org/about-us/staff"
+  }
+ ]
+}

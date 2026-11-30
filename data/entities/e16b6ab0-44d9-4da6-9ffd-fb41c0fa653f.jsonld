@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e16b6ab0-44d9-4da6-9ffd-fb41c0fa653f.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "e16b6ab0-44d9-4da6-9ffd-fb41c0fa653f",
+ "siteId": "person-aeisha-mastagni",
+ "label": "Aeisha Mastagni",
+ "source": "https://www.calstrs.com/calstrs-key-personnel",
+ "title": "Senior Portfolio Manager",
+ "orgName": "CalSTRS",
+ "aiFocus": "Senior portfolio manager at CalSTRS; the fund's 2025 stewardship priorities say artificial intelligence touches all three of its stewardship priorities",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e16b6ab0-44d9-4da6-9ffd-fb41c0fa653f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d06cce8b-fbf4-4d43-b11d-63d5a0bb83ca.jsonld",
+   "source": "https://www.calstrs.com/calstrs-key-personnel"
+  }
+ ]
+}

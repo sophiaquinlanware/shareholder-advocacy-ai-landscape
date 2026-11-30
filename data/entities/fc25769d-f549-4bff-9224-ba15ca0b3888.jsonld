@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc25769d-f549-4bff-9224-ba15ca0b3888.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "fc25769d-f549-4bff-9224-ba15ca0b3888",
+ "siteId": "person-andrew-collier",
+ "label": "Andrew Collier",
+ "source": "https://www.ceres.org/about/staff",
+ "title": "Director, Freedom to Invest",
+ "orgName": "Ceres",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc25769d-f549-4bff-9224-ba15ca0b3888.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
+   "source": "https://www.ceres.org/about/staff"
+  }
+ ]
+}

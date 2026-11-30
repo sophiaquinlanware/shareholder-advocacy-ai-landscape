@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c75b6523-3819-4911-9d5a-bb1bf7787e6c.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "c75b6523-3819-4911-9d5a-bb1bf7787e6c",
+ "siteId": "ev-meta-declines-eu-code",
+ "label": "Meta refuses to sign EU AI code",
+ "description": "Joel Kaplan said the code creates legal uncertainty and goes beyond the AI Act. Meta remained absent from the signatory list in 2026.",
+ "source": "https://www.euronews.com/2025/07/18/meta-rebuffs-eus-ai-code-of-practice",
+ "date": "2025-07-18",
+ "lane": "labs",
+ "kind": "response",
+ "actor": "Meta",
+ "jurisdiction": "EU",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c75b6523-3819-4911-9d5a-bb1bf7787e6c.jsonld",
+   "source": "https://www.euronews.com/2025/07/18/meta-rebuffs-eus-ai-code-of-practice"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:respondedTo",
+   "relationLabel": "responded to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c75b6523-3819-4911-9d5a-bb1bf7787e6c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+   "source": "https://www.euronews.com/2025/07/18/meta-rebuffs-eus-ai-code-of-practice",
+   "explanation": "Meta declined to sign, citing legal uncertainty."
+  }
+ ]
+}

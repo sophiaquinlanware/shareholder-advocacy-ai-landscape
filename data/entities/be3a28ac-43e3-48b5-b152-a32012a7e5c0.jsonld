@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be3a28ac-43e3-48b5-b152-a32012a7e5c0.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "be3a28ac-43e3-48b5-b152-a32012a7e5c0",
+ "siteId": "ev-us-omb-m-24-10",
+ "label": "OMB issues M-24-10 on agency AI governance",
+ "description": "Memo M-24-10 directed federal agencies on AI governance and risk management for uses affecting rights and safety. OMB memo M-25-21 rescinded and replaced it on April 3, 2025.",
+ "source": "https://www.whitehouse.gov/wp-content/uploads/2024/03/M-24-10-Advancing-Governance-Innovation-and-Risk-Management-for-Agency-Use-of-Artificial-Intelligence.pdf",
+ "date": "2024-03-28",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "Office of Management and Budget",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be3a28ac-43e3-48b5-b152-a32012a7e5c0.jsonld",
+   "source": "https://www.whitehouse.gov/wp-content/uploads/2024/03/M-24-10-Advancing-Governance-Innovation-and-Risk-Management-for-Agency-Use-of-Artificial-Intelligence.pdf",
+   "explanation": "OMB issued M-24-10 as directed by EO 14110."
+  }
+ ]
+}

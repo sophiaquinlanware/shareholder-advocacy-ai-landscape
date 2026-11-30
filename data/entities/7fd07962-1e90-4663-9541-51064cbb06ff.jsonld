@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7fd07962-1e90-4663-9541-51064cbb06ff.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "7fd07962-1e90-4663-9541-51064cbb06ff",
+ "siteId": "ev-cn-ai-safety-commitments-framework",
+ "label": "Chinese industry releases the China AI Safety Commitments Framework",
+ "description": "An expanded voluntary commitment framework, built on the December 2024 AIIA commitments, adding international safety cooperation and frontier AI risk prevention; CAICT said it would promote disclosure and testing by signatory firms.",
+ "source": "https://www.ithome.com/0/871/842.htm",
+ "date": "2025-07-26",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "China AI Safety and Development Association (CnAISDA); CAICT",
+ "jurisdiction": "China",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d4c21de-5b2b-4de9-9cb8-5e085198cb7b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7fd07962-1e90-4663-9541-51064cbb06ff.jsonld",
+   "source": "https://www.ithome.com/0/871/842.htm",
+   "explanation": "CAICT said the 2025 framework builds on the AIIA commitments of December 2024."
+  }
+ ]
+}

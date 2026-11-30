@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/01a3faec-e9e4-489c-832d-7b644348c117.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "01a3faec-e9e4-489c-832d-7b644348c117",
+ "siteId": "person-tenzing-tashishar-cfa",
+ "label": "Tenzing Tashishar, CFA",
+ "source": "https://northstarasset.com/team/",
+ "title": "Associate Director of Research",
+ "orgName": "NorthStar Asset Management",
+ "aiFocus": "Co-author of NorthStar's \"Drinking From an Empty Cup\" white paper on the water demands of AI; contributes to shareholder engagement",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/01a3faec-e9e4-489c-832d-7b644348c117.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
+   "source": "https://northstarasset.com/team/"
+  }
+ ]
+}

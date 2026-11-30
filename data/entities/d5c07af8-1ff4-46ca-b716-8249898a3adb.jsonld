@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d5c07af8-1ff4-46ca-b716-8249898a3adb.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "d5c07af8-1ff4-46ca-b716-8249898a3adb",
+ "siteId": "person-khine-thant",
+ "label": "Khine Thant",
+ "source": "https://bostoncommonasset.com/active-shareowner-update/active-shareowner-update-2026-q3/",
+ "title": "Sustainability Analyst",
+ "orgName": "Boston Common Asset Management",
+ "aiFocus": "Co-author of Boston Common's 2026 \"The AI Buildout\" engagement with Microsoft, SK hynix, Samsung, TSMC and Delta Electronics on water, community and chemical risks",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d5c07af8-1ff4-46ca-b716-8249898a3adb.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+   "source": "https://bostoncommonasset.com/active-shareowner-update/active-shareowner-update-2026-q3/"
+  }
+ ]
+}

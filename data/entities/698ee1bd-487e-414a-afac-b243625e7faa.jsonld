@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/698ee1bd-487e-414a-afac-b243625e7faa.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "698ee1bd-487e-414a-afac-b243625e7faa",
+ "siteId": "ev-msft-water-update",
+ "label": "Microsoft reports replenishing more water than it withdrew in FY25",
+ "description": "Blog on datacenter water intensity cites over $500 million in more than 75 water projects since 2020.",
+ "source": "https://blogs.microsoft.com/blog/2026/06/24/inside-microsofts-two-decade-push-to-cut-water-intensity-while-scaling-for-growth/",
+ "date": "2026-06-24",
+ "lane": "companies",
+ "kind": "disclosure",
+ "actor": "Microsoft",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/698ee1bd-487e-414a-afac-b243625e7faa.jsonld",
+   "source": "https://blogs.microsoft.com/blog/2026/06/24/inside-microsofts-two-decade-push-to-cut-water-intensity-while-scaling-for-growth/"
+  }
+ ]
+}

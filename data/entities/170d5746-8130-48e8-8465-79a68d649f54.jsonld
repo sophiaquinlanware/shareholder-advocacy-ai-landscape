@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/170d5746-8130-48e8-8465-79a68d649f54.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "170d5746-8130-48e8-8465-79a68d649f54",
+ "siteId": "person-olivia-knight",
+ "label": "Olivia Knight",
+ "source": "https://www.asyousow.org/about-us/staff",
+ "title": "Racial and Environmental Justice Sr. Manager",
+ "orgName": "As You Sow",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/170d5746-8130-48e8-8465-79a68d649f54.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
+   "source": "https://www.asyousow.org/about-us/staff"
+  }
+ ]
+}

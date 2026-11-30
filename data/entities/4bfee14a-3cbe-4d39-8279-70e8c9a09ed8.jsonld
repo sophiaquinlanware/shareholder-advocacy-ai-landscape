@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4bfee14a-3cbe-4d39-8279-70e8c9a09ed8.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "4bfee14a-3cbe-4d39-8279-70e8c9a09ed8",
+ "siteId": "person-lamia-yous-chouiten",
+ "label": "Lamia Yous-Chouiten",
+ "source": "https://pip2025.unpri.org/saopaulo/agenda",
+ "title": "Global Chief Sustainability Officer",
+ "orgName": "Natixis Investment Managers",
+ "aiFocus": "Speaker at PRI in Person 2025's session on AI's role in responsible investment work",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4bfee14a-3cbe-4d39-8279-70e8c9a09ed8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9865b9bb-6d17-447a-8385-c5d69422faab.jsonld",
+   "source": "https://pip2025.unpri.org/saopaulo/agenda"
+  }
+ ]
+}

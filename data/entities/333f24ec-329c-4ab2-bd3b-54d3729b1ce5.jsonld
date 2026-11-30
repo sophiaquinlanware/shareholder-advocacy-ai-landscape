@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/333f24ec-329c-4ab2-bd3b-54d3729b1ce5.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "333f24ec-329c-4ab2-bd3b-54d3729b1ce5",
+ "siteId": "person-katie-green",
+ "label": "Katie Green",
+ "source": "https://vpic.vermont.gov/about-us/staff-directory",
+ "title": "Deputy Chief Investment Officer",
+ "orgName": "Vermont Pension Investment Commission",
+ "aiFocus": "General shareholder advocacy; no AI work found (named as the contact on VPIC's 2023 Johnson & Johnson proposal)",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/333f24ec-329c-4ab2-bd3b-54d3729b1ce5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96656bd0-5f8d-476e-9636-9f005e7ff802.jsonld",
+   "source": "https://vpic.vermont.gov/about-us/staff-directory"
+  }
+ ]
+}

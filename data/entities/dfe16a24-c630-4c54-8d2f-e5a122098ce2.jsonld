@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dfe16a24-c630-4c54-8d2f-e5a122098ce2.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "dfe16a24-c630-4c54-8d2f-e5a122098ce2",
+ "siteId": "state-financial-officers-foundation",
+ "label": "State Financial Officers Foundation",
+ "description": "Nonprofit network of US state financial officers whose CEO signed a 2025 exempt solicitation at Alphabet with Inspire Investing and Bowyer Research.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1652044/000109690625000830/insp_px14a6g.htm",
+ "orgType": "advocacy nonprofit",
+ "website": "https://sfof.com",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:supportedBy",
+   "relationLabel": "supported by",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dfe16a24-c630-4c54-8d2f-e5a122098ce2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000109690625000830/insp_px14a6g.htm",
+   "note": "Signatory of the Inspire Investing exempt solicitation urging a YES vote on Proposal 10"
+  }
+ ]
+}

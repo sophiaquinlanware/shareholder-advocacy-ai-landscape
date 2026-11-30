@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/929a3af3-19dc-437c-8954-9f76918e2e85.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "929a3af3-19dc-437c-8954-9f76918e2e85",
+ "siteId": "ev-ca-bill-c27-tabled",
+ "label": "Canada tables Bill C-27 with the AI and Data Act",
+ "description": "Bill C-27, the Digital Charter Implementation Act, 2022, which would enact the Artificial Intelligence and Data Act, had first reading in the House of Commons on 16 June 2022. The bill died when Parliament was prorogued on 6 January 2025.",
+ "source": "https://www.parl.ca/legisinfo/en/bill/44-1/c-27",
+ "date": "2022-06-16",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Government of Canada",
+ "jurisdiction": "Canada",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/929a3af3-19dc-437c-8954-9f76918e2e85.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4b0b142-f2ec-45ed-9637-0469e2d13546.jsonld",
+   "source": "https://www.dlapiper.com/insights/publications/2025/01/canadian-privacy-and-ai-horizon-shifts-again",
+   "explanation": "AIDA, part of Bill C-27, died when Parliament was prorogued."
+  }
+ ]
+}

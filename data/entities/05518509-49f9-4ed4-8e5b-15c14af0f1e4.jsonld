@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05518509-49f9-4ed4-8e5b-15c14af0f1e4.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "05518509-49f9-4ed4-8e5b-15c14af0f1e4",
+ "siteId": "ev-sec-aug14-statement",
+ "label": "SEC staff ends all Rule 14a-8 no-action responses",
+ "description": "Staff stopped responding to all no-action requests, including (i)(1), and stopped sending will-not-object letters, \"effective immediately, unless and until the Division announces otherwise.\" Companies are still required to submit Rule 14a-8(j) notices, and the statement says they should use the online Shareholder Proposal Form. Staff received no (i)(1) requests in the 2025-2026 season.",
+ "source": "https://sec.gov/newsroom/speeches-statements/corpfin-statement-rule-14a-8-process-081426",
+ "date": "2026-08-14",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "SEC Division of Corporation Finance",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05518509-49f9-4ed4-8e5b-15c14af0f1e4.jsonld",
+   "source": "https://sec.gov/newsroom/speeches-statements/corpfin-statement-rule-14a-8-process-081426",
+   "explanation": "The August statement extended the pause to all no-action requests, including (i)(1), until the Division announces otherwise."
+  }
+ ]
+}

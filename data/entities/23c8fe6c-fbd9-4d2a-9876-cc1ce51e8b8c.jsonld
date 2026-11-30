@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/23c8fe6c-fbd9-4d2a-9876-cc1ce51e8b8c.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "23c8fe6c-fbd9-4d2a-9876-cc1ce51e8b8c",
+ "siteId": "person-charles-hambly",
+ "label": "Charles Hambly",
+ "source": "https://www.calpers.ca.gov/documents/202603-invest-agenda-item03c-00-a-mar17/download",
+ "title": "Investment Director, Global Public Equity (presents proxy voting & corporate engagement)",
+ "orgName": "CalPERS",
+ "verified": "2026-03",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/23c8fe6c-fbd9-4d2a-9876-cc1ce51e8b8c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/995b3520-8e09-480a-95eb-d2a807b4b936.jsonld",
+   "source": "https://www.calpers.ca.gov/documents/202603-invest-agenda-item03c-00-a-mar17/download"
+  }
+ ]
+}

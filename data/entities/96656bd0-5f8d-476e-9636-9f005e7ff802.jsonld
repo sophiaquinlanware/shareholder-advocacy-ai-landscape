@@ -1,0 +1,33 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96656bd0-5f8d-476e-9636-9f005e7ff802.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "96656bd0-5f8d-476e-9636-9f005e7ff802",
+ "siteId": "vermont-pension-investment-commission",
+ "label": "Vermont Pension Investment Commission",
+ "description": "Vermont's state pension investor engages companies and files proposals, such as executive pay proposals at Johnson & Johnson (2023) and a financial performance policy proposal at Alphabet (2025).",
+ "source": "https://www.sec.gov/Archives/edgar/data/200406/000020040623000023/jnj-20230313.htm",
+ "orgType": "public pension",
+ "website": "https://vpic.vermont.gov",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "org:memberOf",
+   "relationLabel": "member of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96656bd0-5f8d-476e-9636-9f005e7ff802.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
+   "note": "Listed on the UN page as \"Vermont Pension Investment Committee\", the body's earlier name."
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/333f24ec-329c-4ab2-bd3b-54d3729b1ce5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96656bd0-5f8d-476e-9636-9f005e7ff802.jsonld",
+   "source": "https://vpic.vermont.gov/about-us/staff-directory"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/052996a9-8e1d-44c8-9b67-5975e1a7424c.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "052996a9-8e1d-44c8-9b67-5975e1a7424c",
+ "siteId": "ev-hermes-alphabet-ai-oversight-2019",
+ "label": "Hermes EOS asks Alphabet's board to strengthen AI oversight",
+ "description": "At Alphabet's annual meeting, Hermes EOS director Christine Chow called on the company to strengthen board oversight of its use of AI, per a notice Hermes filed with the SEC.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1652044/000108514619001758/hermes-alphabet061919.htm",
+ "date": "2019-06-19",
+ "lane": "investors",
+ "kind": "campaign",
+ "actor": "Hermes EOS (Federated Hermes)",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:actedIn",
+   "relationLabel": "acted in",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a0e70a77-5637-4e5f-87e7-a011148eceae.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/052996a9-8e1d-44c8-9b67-5975e1a7424c.jsonld",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000108514619001758/hermes-alphabet061919.htm"
+  }
+ ]
+}

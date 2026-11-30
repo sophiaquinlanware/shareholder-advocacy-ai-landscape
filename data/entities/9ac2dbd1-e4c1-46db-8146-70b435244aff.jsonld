@@ -1,0 +1,41 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ac2dbd1-e4c1-46db-8146-70b435244aff.jsonld",
+ "@type": [
+  "cids:Organization",
+  "org:OrganizationalCollaboration"
+ ],
+ "uuid": "9ac2dbd1-e4c1-46db-8146-70b435244aff",
+ "siteId": "icgn",
+ "label": "International Corporate Governance Network (ICGN)",
+ "description": "Investor-led global network that sets stewardship and corporate governance standards and advocates on policy for its members.",
+ "source": "https://icgn.org/about-us/who-we-are/",
+ "orgType": "coalition",
+ "website": "https://icgn.org",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/426acf6d-027e-479c-815e-098f58f93f16.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ac2dbd1-e4c1-46db-8146-70b435244aff.jsonld",
+   "source": "https://icgn.org/about-us/who-we-are/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0f431c32-8a94-4ece-9a32-53766d40a408.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ac2dbd1-e4c1-46db-8146-70b435244aff.jsonld",
+   "source": "https://icgn.org/about-us/who-we-are/"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a5262c6-f035-4aea-a99f-f4b541ba31fc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ac2dbd1-e4c1-46db-8146-70b435244aff.jsonld",
+   "source": "https://icgn.org/about-us/who-we-are/"
+  }
+ ]
+}

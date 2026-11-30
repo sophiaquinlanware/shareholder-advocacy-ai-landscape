@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3a58fa6b-d678-4ca4-af63-df2693ed8721.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "3a58fa6b-d678-4ca4-af63-df2693ed8721",
+ "siteId": "person-steve-milloy",
+ "label": "Steve Milloy",
+ "source": "https://nationalcenter.org/staff/steve-milloy/",
+ "title": "Executive Director, Free Enterprise Project",
+ "orgName": "National Center for Public Policy Research (Free Enterprise Project)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3a58fa6b-d678-4ca4-af63-df2693ed8721.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f03784d-793b-4b17-b4f7-c4833d3ef11d.jsonld",
+   "source": "https://nationalcenter.org/staff/steve-milloy/"
+  }
+ ]
+}

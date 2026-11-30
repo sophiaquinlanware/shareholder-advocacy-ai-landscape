@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1f6bbd87-3d70-46c8-b16a-749832658c06.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "1f6bbd87-3d70-46c8-b16a-749832658c06",
+ "siteId": "cbus",
+ "label": "Cbus Super",
+ "description": "Industry superannuation fund with an internal responsible investment and stewardship team that engages companies and policymakers, recognised in IGCC's 2025 Climate Leaders Awards for policy work.",
+ "source": "https://www.cbussuper.com.au/about-us/news/media-release/head-of-responsible-investment-award-win",
+ "orgType": "asset owner",
+ "website": "https://www.cbussuper.com.au",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/699a3fd4-488b-44d7-a48c-2392e3289e55.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1f6bbd87-3d70-46c8-b16a-749832658c06.jsonld",
+   "source": "https://www.cbussuper.com.au/about-us/news/media-release/head-of-responsible-investment-award-win"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d1761a0-0146-4b87-a024-6dcbeb4db720.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "7d1761a0-0146-4b87-a024-6dcbeb4db720",
+ "siteId": "person-emmanuel-jaclot",
+ "label": "Emmanuel Jaclot",
+ "source": "https://www.lacaisse.com/en/about-us/cdpq-governance/executive-committee",
+ "title": "Executive Vice-President and Head of Infrastructure and Sustainability",
+ "orgName": "CDPQ (La Caisse)",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d1761a0-0146-4b87-a024-6dcbeb4db720.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e46a3325-824f-41fc-bf73-d2b55a115549.jsonld",
+   "source": "https://www.lacaisse.com/en/about-us/cdpq-governance/executive-committee"
+  }
+ ]
+}

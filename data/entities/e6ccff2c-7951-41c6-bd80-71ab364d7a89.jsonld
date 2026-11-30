@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6ccff2c-7951-41c6-bd80-71ab364d7a89.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "e6ccff2c-7951-41c6-bd80-71ab364d7a89",
+ "siteId": "ev-uk-copyright-ai-report",
+ "label": "UK government publishes report on copyright and AI",
+ "description": "Report and impact assessment required by the Data (Use and Access) Act covering training data transparency, technical measures and licensing; commentators say it drops the earlier opt-out proposal. It imposes no duties on AI developers.",
+ "source": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
+ "date": "2026-03-18",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "UK Government (DSIT, IPO)",
+ "jurisdiction": "UK",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5e2ae43-00d6-4d75-931f-3c7f8d78f6e3.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6ccff2c-7951-41c6-bd80-71ab364d7a89.jsonld",
+   "source": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
+   "explanation": "Sections 135 and 136 of the Act required the report and impact assessment."
+  }
+ ]
+}

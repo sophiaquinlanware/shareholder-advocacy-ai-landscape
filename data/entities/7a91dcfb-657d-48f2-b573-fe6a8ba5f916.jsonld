@@ -1,0 +1,43 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a91dcfb-657d-48f2-b573-fe6a8ba5f916.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "7a91dcfb-657d-48f2-b573-fe6a8ba5f916",
+ "siteId": "resp-google-rai-report-2025",
+ "label": "Google publishes its 2025 Responsible AI Progress Report",
+ "description": "Google publishes its Responsible AI Progress Report, describing how it governs, maps, measures and manages AI risks.",
+ "source": "https://ai.google/static/documents/ai-responsibility-update-published-february-2025.pdf",
+ "date": "2025-02",
+ "kind": "report or disclosure",
+ "actors": [
+  "co-GOOGL"
+ ],
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:published",
+   "relationLabel": "published",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a91dcfb-657d-48f2-b573-fe6a8ba5f916.jsonld",
+   "source": "https://ai.google/static/documents/ai-responsibility-update-published-february-2025.pdf",
+   "quote": "since then, we’ve published annual AI responsibility reports detailing our progress.",
+   "date": "2025-02",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:addressesTheSameIssueAs",
+   "relationLabel": "addresses the same issue as",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a91dcfb-657d-48f2-b573-fe6a8ba5f916.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e969f4f6-1950-43f6-857f-43bcf260646b.jsonld",
+   "source": "https://ai.google/static/documents/ai-responsibility-update-published-february-2025.pdf",
+   "quote": "since then, we’ve published annual AI responsibility reports detailing our progress.",
+   "basis": "site topical link",
+   "reviewStatus": "auto-detected, not yet reviewed",
+   "note": "linked by this site by topic; the source does not say it answers this"
+  }
+ ]
+}

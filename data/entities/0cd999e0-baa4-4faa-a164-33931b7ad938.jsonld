@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0cd999e0-baa4-4faa-a164-33931b7ad938.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "0cd999e0-baa4-4faa-a164-33931b7ad938",
+ "siteId": "ev-un-ai-panel-dialogue",
+ "label": "UN creates Independent International Scientific Panel on AI and Global Dialogue on AI Governance",
+ "description": "Resolution 79/325, adopted by consensus, sets up a 40-member scientific panel with an annual report and a Global Dialogue for governments and stakeholders. No company duties.",
+ "source": "https://digitallibrary.un.org/record/4087699",
+ "date": "2025-08-26",
+ "lane": "government",
+ "kind": "policy",
+ "actor": "UN General Assembly",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea8fe54e-5a6d-4c25-bce3-4b7937300d7c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0cd999e0-baa4-4faa-a164-33931b7ad938.jsonld",
+   "source": "https://web.archive.org/web/2024/https://press.un.org/en/2024/ga12641.doc.htm",
+   "explanation": "The Global Digital Compact committed member states to establish a scientific panel on AI and a global dialogue on AI governance."
+  }
+ ]
+}

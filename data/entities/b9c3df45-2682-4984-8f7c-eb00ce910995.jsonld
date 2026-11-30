@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9c3df45-2682-4984-8f7c-eb00ce910995.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "b9c3df45-2682-4984-8f7c-eb00ce910995",
+ "siteId": "person-bryant-sewell",
+ "label": "Bryant Sewell",
+ "source": "https://www.majorityaction.us/our-team",
+ "title": "Co-Executive Director",
+ "orgName": "Majority Action",
+ "aiFocus": "Co-leads Majority Action and is the contact for investor stewardship on AI accountability through its Collaborative for People-Centered AI",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9c3df45-2682-4984-8f7c-eb00ce910995.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99781697-0d31-4141-8749-e612dc6d0634.jsonld",
+   "source": "https://www.majorityaction.us/our-team"
+  }
+ ]
+}

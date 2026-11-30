@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3ad5c482-8cfa-40e3-9cda-edb651f6b322.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "3ad5c482-8cfa-40e3-9cda-edb651f6b322",
+ "siteId": "person-anne-marie-gagnon",
+ "label": "Anne-Marie Gagnon",
+ "source": "https://www.climateaction100.org/about/",
+ "title": "Director, ESG; member, Climate Action 100+ Steering Committee",
+ "orgName": "British Columbia Investment Management Corporation (BCI)",
+ "aiFocus": "General shareholder advocacy; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3ad5c482-8cfa-40e3-9cda-edb651f6b322.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a153eefc-5d83-4573-bd49-c5f3c6ea9118.jsonld",
+   "source": "https://www.climateaction100.org/about/"
+  }
+ ]
+}

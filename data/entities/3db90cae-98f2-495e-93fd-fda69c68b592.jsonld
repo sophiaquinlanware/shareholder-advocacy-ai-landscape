@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3db90cae-98f2-495e-93fd-fda69c68b592.jsonld",
+ "@type": [
+  "cids:FinancialOrganization"
+ ],
+ "uuid": "3db90cae-98f2-495e-93fd-fda69c68b592",
+ "siteId": "minnesota-sbi",
+ "label": "Minnesota State Board of Investment",
+ "description": "Minnesota state agency that invests the pension and other public funds of the State of Minnesota and runs its own stewardship program.",
+ "source": "https://www.msbi.us/staff",
+ "orgType": "public pension",
+ "website": "https://www.msbi.us",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e44761d-a18f-4f46-8726-ee63e8d3bf47.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3db90cae-98f2-495e-93fd-fda69c68b592.jsonld",
+   "source": "https://www.msbi.us/staff"
+  },
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b532d4bc-6e57-41c8-aba1-95c511447031.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3db90cae-98f2-495e-93fd-fda69c68b592.jsonld",
+   "source": "https://www.msbi.us/staff"
+  }
+ ]
+}

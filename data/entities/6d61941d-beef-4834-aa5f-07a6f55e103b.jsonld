@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6d61941d-beef-4834-aa5f-07a6f55e103b.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "6d61941d-beef-4834-aa5f-07a6f55e103b",
+ "siteId": "person-cambria-allen-ratzlaff",
+ "label": "Cambria Allen-Ratzlaff",
+ "source": "https://www.unpri.org/news-and-press/pri-appoints-cambria-allen-ratzlaff-interim-ceo/13521.article",
+ "title": "Interim Chief Executive Officer",
+ "orgName": "PRI",
+ "aiFocus": "General responsible investment leadership",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6d61941d-beef-4834-aa5f-07a6f55e103b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d478caab-af5f-477d-88fd-cce9fa86a70f.jsonld",
+   "source": "https://www.unpri.org/news-and-press/pri-appoints-cambria-allen-ratzlaff-interim-ceo/13521.article"
+  }
+ ]
+}

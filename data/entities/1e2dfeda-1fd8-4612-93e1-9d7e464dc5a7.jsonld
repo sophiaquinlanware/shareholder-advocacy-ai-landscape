@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1e2dfeda-1fd8-4612-93e1-9d7e464dc5a7.jsonld",
+ "@type": [
+  "cids:Person",
+  "schema:Person"
+ ],
+ "uuid": "1e2dfeda-1fd8-4612-93e1-9d7e464dc5a7",
+ "siteId": "person-ronnie-lim",
+ "label": "Ronnie Lim",
+ "source": "https://www.robeco.com/files/docm/docu-202601-active-ownership-report-q4-en.pdf",
+ "title": "Senior Engagement Specialist",
+ "orgName": "Robeco",
+ "aiFocus": "General stewardship; no AI work found",
+ "verified": "2026-11",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "schema:worksFor",
+   "relationLabel": "works at",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1e2dfeda-1fd8-4612-93e1-9d7e464dc5a7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0493c185-fa90-4e51-8707-81d277871dce.jsonld",
+   "source": "https://www.robeco.com/files/docm/docu-202601-active-ownership-report-q4-en.pdf"
+  }
+ ]
+}

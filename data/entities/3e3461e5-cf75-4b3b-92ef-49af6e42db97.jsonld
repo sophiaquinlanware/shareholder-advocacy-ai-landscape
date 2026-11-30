@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e3461e5-cf75-4b3b-92ef-49af6e42db97.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "3e3461e5-cf75-4b3b-92ef-49af6e42db97",
+ "siteId": "ev-un-hlab-ai-created",
+ "label": "UN Secretary-General creates High-level Advisory Body on AI",
+ "description": "The Secretary-General announced the creation of an advisory body on the risks, opportunities and international governance of AI.",
+ "source": "https://web.archive.org/web/2023/https://press.un.org/en/2023/sga2236.doc.htm",
+ "date": "2023-10-26",
+ "lane": "government",
+ "kind": "milestone",
+ "actor": "UN Secretary-General",
+ "jurisdiction": "Global",
+ "relationships": [
+  {
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e3461e5-cf75-4b3b-92ef-49af6e42db97.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec6ed461-c832-48cd-a02d-671e87e296e4.jsonld",
+   "source": "https://www.un.org/sites/un2.un.org/files/governing_ai_for_humanity_press_release.pdf",
+   "explanation": "The advisory body created in October 2023 issued its final report in September 2024."
+  }
+ ]
+}
