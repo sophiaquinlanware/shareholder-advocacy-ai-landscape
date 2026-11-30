@@ -934,7 +934,6 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 /* Prediction board (board.js) */
 .bd-rules p { margin: 6px 0; }
 .bd-view { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 16px 0 4px; }
-.bd-view button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
 .bd-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin: 12px 0; background: var(--surface); min-width: 0; }
 .bd-card h4 { margin: 0 0 6px; font-size: 15px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
 .bd-label { font: var(--label); color: var(--ink-soft); }
@@ -1448,3 +1447,11 @@ a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .tp-heat-row:focus { outline: none; }
 .tp-heat-leg { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ink-soft); margin: 4px 0 8px; }
 .tp-heat-more { margin-top: 12px; }
+/* Prediction board: the key on one line, labelled; notes that should not wrap early. */
+.bd-key { flex-wrap: nowrap; overflow-x: auto; max-width: none; gap: 14px; white-space: nowrap; }
+.bd-key-h { color: var(--ink); font-weight: 500; }
+.bd-ki { display: inline-flex; align-items: center; gap: 6px; }
+p.bd-oneline { max-width: none; }
+.bd-view { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bd-ki .bd-k { margin: 0; flex: none; }
+.bd-rules-h { margin: 0 0 8px; font-size: 15px; font-weight: 500; }

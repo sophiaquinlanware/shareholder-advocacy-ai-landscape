@@ -18,7 +18,7 @@ test("the board shows the site estimate, the public crowd and the post link", as
   await page.waitForLoadState("networkidle");
   const el = page.locator("#tab-predict");
   await expect(el).toContainText("Outcomes, not support.");
-  await expect(el).toContainText("Use public information only");
+  await expect(el).toContainText("Use public information only.");
   const card = el.locator('.bd-card[data-q$="-bar"]').first();
   await expect(card).toContainText("This site's starting estimate");
   await expect(card.locator(".bd-crowd")).toContainText("Crowd forecast (n = 0)");

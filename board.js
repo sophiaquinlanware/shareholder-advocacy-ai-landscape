@@ -218,21 +218,23 @@ ${postFields()}
           </div>
         </div>
         <div class="bd-acct" id="bd-acct"></div>
-        <p class="note">No account yet? Signing in with your email creates one. You can also post through GitHub instead: <a href="${SUGGEST()}" rel="noopener" target="_blank">suggestion form</a>; each question's post button has a GitHub link too.</p>
+        <p class="note bd-oneline">No account yet? Signing in with your email creates one, or post through GitHub with the <a href="${SUGGEST()}" rel="noopener" target="_blank">suggestion form</a>.</p>
       </section>
       <div class="pl-card bd-rules">
-        <p><strong>Outcomes, not support.</strong> A forecast here is your estimate of what will happen. It is not a statement of how you or your organization will vote, not a request for anyone to vote a certain way, and not a commitment to act. Nothing on this board gathers votes, pledges or sign-ons. No money is involved and no prize is offered.</p>
-        <p>Use public information only: don't post anything you learned in confidence, in a private engagement dialogue or from inside a company.</p>
-        <p>If you or your organization filed or plan to file at the company a question is about, are that company or advise it, say so on the form (for a question across companies, any company it covers; for a Rules question, working at or advising the SEC): your forecast is kept but left out of the crowd figure. Don't forecast your own live negotiations, and don't use the board to urge anyone to vote, file or act a certain way.</p>
+        <h4 class="bd-rules-h">Rules for forecasting</h4>
+        <p><strong>Outcomes, not support.</strong> A forecast is your estimate of what will happen. It is not a statement of how you or your organization will vote, a request that anyone vote a certain way, or a commitment to act. This board does not collect votes, pledges or signatures, and no money or prizes are involved.</p>
+        <p><strong>Use public information only.</strong> Do not post anything you learned in confidence, in a private engagement dialogue or from inside a company.</p>
+        <p><strong>Declare any conflict of interest.</strong> State it on the form if you or your organization has filed or plans to file at the company in question, works for that company or advises it. For a question that spans several companies, this applies to any company it covers; for a question about SEC rules, it applies to working at or advising the SEC. Your forecast is kept but left out of the crowd figure.</p>
+        <p><strong>Keep the board neutral.</strong> Do not forecast negotiations you are taking part in, and do not use the board to urge anyone to vote, file or act in a particular way.</p>
       </div>
       ${mineHtml()}
       <h3 id="bd-questions" class="visually-hidden">Questions</h3>
-      <p class="note bd-key"><span class="bd-k bd-k-open"></span>Open <span class="bd-k bd-k-post">★</span>Your posted forecast <span class="bd-k bd-k-right"></span>Resolved, your forecast beat a 50% guess <span class="bd-k bd-k-wrong"></span>Resolved, it did worse</p>
+      <p class="note bd-key"><span class="bd-key-h">Key:</span><span class="bd-ki"><span class="bd-k bd-k-open"></span>Open</span><span class="bd-ki"><span class="bd-k bd-k-post">★</span>Your posted forecast</span><span class="bd-ki"><span class="bd-k bd-k-right"></span>Resolved: beat a 50% guess</span><span class="bd-ki"><span class="bd-k bd-k-wrong"></span>Resolved: did worse</span></p>
       <div class="bd-view" role="group" aria-label="Group questions">
-        <span class="bd-label">Show</span>
+        <span class="bd-label">Show</span><span class="seg">
         <button type="button" data-view="likely" aria-pressed="${view === "likely"}">Most likely first</button>
         <button type="button" data-view="topic" aria-pressed="${view === "topic"}">By topic</button>
-        <button type="button" data-view="company" aria-pressed="${view === "company"}">By company</button>
+        <button type="button" data-view="company" aria-pressed="${view === "company"}">By company</button></span>
       </div>
       ${groupsHtml}
       <h3>Resolved</h3>

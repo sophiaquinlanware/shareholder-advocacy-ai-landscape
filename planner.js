@@ -141,6 +141,27 @@
     const regions = [...new Set(cov.map((r) => (ev.get(r.policy_id) || {}).region).filter(Boolean))];
     const polls = ((D.opinion && D.opinion.polls) || []).filter((p) => p.ask_id === ask).slice(0, 2);
     const jump = (id, text) => `<a href="#${id}" class="pl-jump" data-to="${id}">${text}</a>`;
+    // The site's findings ("What the data shows"), applied to this plan (owner, 2026-11-29): support for this ask by
+    // year against all AI proposals, and the frontier labs this company is tied to.
+    const byYear = (list) => {
+      const m = new Map();
+      list.filter((p) => p.status === "voted" && p.support_pct != null && !idx.critical.has(p.id)).forEach((p) => { const y = String(p.meeting_date || p.year).slice(0, 4); if (!m.has(y)) m.set(y, []); m.get(y).push(p.support_pct); });
+      return new Map([...m].sort().map(([y, v]) => [y, median(v)]));
+    };
+    const askYears = byYear(D.proposals.filter((p) => p.ask_id === ask)), allYears = byYear(D.proposals);
+    const trend = askYears.size
+      ? `${[...askYears].map(([y, v]) => `${esc(y)}: ${pct(v)}`).join(", ")} (median support for this ask). All AI proposals: ${[...allYears].map(([y, v]) => `${esc(y)} ${pct(v)}`).join(", ")}.`
+      : `No vote on this ask yet. All AI proposals: ${[...allYears].map(([y, v]) => `${esc(y)} ${pct(v)}`).join(", ")}.`;
+    const PW = D.pathways || {};
+    const pc = (PW.public_companies || []).find((x) => String(x.ticker || "").split(/\s*\/\s*/).includes(t));
+    const labName = (id) => ((PW.labs || []).find((l) => l.id === id) || {}).name || id;
+    const labTies = pc ? (PW.ties || []).filter((x) => x.from === pc.id).sort((a, b) => (b.strength || 0) - (a.strength || 0)) : [];
+    const byLab = new Map();
+    labTies.forEach((x) => { if (!byLab.has(x.to)) byLab.set(x.to, []); if (!byLab.get(x.to).includes(x.type)) byLab.get(x.to).push(x.type); });
+    const labList = [...byLab];
+    const labsLine = labList.length
+      ? `${labList.slice(0, 4).map(([id, types]) => `${esc(labName(id))} (${esc(types.join(", "))})`).join("; ")}${labList.length > 4 ? `; and ${labList.length - 4} more` : ""}. A proposal here can reach ${labList.length === 1 ? "that lab" : "these labs"} through ${esc(c.name)}.`
+      : `No sourced tie from ${esc(c.name)} to a frontier lab in this dataset.`;
     return `<section class="pl-card pl-wide pl-focus" aria-labelledby="pl-h-focus"><h3 id="pl-h-focus">Where to focus: ${esc(askOf(ask).label)} at ${esc(c.name)}</h3>
       <dl class="pl-focus-grid">
         <div><dt>Record of this ask</dt><dd>${esc(statText(me))}. ${jump("pl-h-rec", "Details")}</dd></div>
@@ -148,6 +169,8 @@
         <div><dt>Already working on it</dt><dd>${orgs.length ? `${orgs.map((o) => esc(o.name)).join(", ")}. ${jump("pl-h-who", "All organizations")}` : "No filer on file for this ask or at this company."}</dd></div>
         <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? holders.map((h) => `${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}`).join("; ") : "None reported in this dataset."}</dd></div>
         <div><dt>Policy support</dt><dd>${cov.length ? `${plural(cov.length, "policy", "policies")} already require part of this ask${regions.length ? ` (${esc(regions.join(", "))})` : ""}. ${jump("pl-h-pol", "Details")}` : "No policy on the map requires part of this ask yet."}</dd></div>
+        <div><dt>Support over time</dt><dd>${trend}</dd></div>
+        <div><dt>Frontier labs this company is tied to</dt><dd>${labsLine}</dd></div>
         <div><dt>Public opinion (polls)</dt><dd>${polls.length ? polls.map((p) => `<span class="pl-poll"><strong>${esc(p.result)}</strong> <span class="ticker">${esc(p.population || "")}${p.n ? `, n = ${Number(p.n).toLocaleString("en-US")}` : ""}; ${esc(p.pollster)}, fieldwork from ${esc(fmtMonth(p.fielded))}</span>${src(p.url)}${p.fit_note ? `<span class="note">${esc(p.fit_note)}</span>` : ""}</span>`).join("") : ((D.opinion && D.opinion.not_found) || {})[ask] ? esc(D.opinion.not_found[ask]) : "No sourced poll on file for this ask yet."}</dd></div>
       </dl>
       <p class="note">Computed by this site from the records on this page. A record shows what has happened, not what will; this is not a recommendation.</p>
@@ -499,7 +522,7 @@
     if (D) return;
     D = { graph: data.graph && data.graph.nodes ? data.graph : { nodes: [], edges: [] }, proposals: (data.proposals && data.proposals.proposals) || [],
       companies: data.companies || [], asks: (data.asks && data.asks.asks) || [], people: (data.people && data.people.people) || [],
-      fundVotes: data.fund_votes, holdings: data.holdings, coverage: data.coverage, causality: data.causality, valueChain: data.value_chain, opinion: data.public_opinion };
+      fundVotes: data.fund_votes, holdings: data.holdings, coverage: data.coverage, causality: data.causality, valueChain: data.value_chain, opinion: data.public_opinion, pathways: data.pathways };
     idx = index();
   }
   // Proposals and results › All AI proposals › Each ask by company: the plain grid; a square opens that company and ask in Plan an engagement.
