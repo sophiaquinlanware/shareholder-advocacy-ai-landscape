@@ -69,7 +69,7 @@ test("List view lists every visible node with status and actions", async ({ page
     "Type",
     /Connections/,
     "Status",
-    "Engagement levers",
+    "Ways to engage",
     "Record",
   ]);
   // A proposal's record (fund family votes) is in the list too, folded.

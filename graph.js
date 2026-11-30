@@ -1018,7 +1018,7 @@
     }).join("");
     // "What you can do": from the active lens; left out when the lens has nothing for this node.
     const acts = actions(n);
-    const actHtml = acts.length ? `<section class="net-actions" aria-labelledby="net-actions-h"><h4 id="net-actions-h">${esc((lens().actionsHeadingFor && lens().actionsHeadingFor(n)) || lens().actionsHeading || "Engagement levers")}</h4><ul>${acts.map((a, i) => `<li>${actionHtml(a, n.id, i)}</li>`).join("")}</ul></section>` : "";
+    const actHtml = acts.length ? `<section class="net-actions" aria-labelledby="net-actions-h"><h4 id="net-actions-h">${esc((lens().actionsHeadingFor && lens().actionsHeadingFor(n)) || lens().actionsHeading || "Ways to engage")}</h4><ul>${acts.map((a, i) => `<li>${actionHtml(a, n.id, i)}</li>`).join("")}</ul></section>` : "";
     const ringHtml = rings(n).map((r) => `<p class="ring-note ring-${esc(r.kind)}">${esc(r.text)}</p>`).join("");
     let facts = "";
     if (n.kind === "proposal") {
@@ -1040,8 +1040,9 @@
     facts += recordHtml(n);
     const head = `<p class="eyebrow" style="margin:0 0 4px">${esc(TYPE_LABEL[n.kind])}</p><h3>${esc(n.label)}</h3>${ringHtml}`;
     // For an ask, its name and coverage mark come first, so the long figures below are clearly about it.
-    // Name and type first (owner, 2026-11-26), then the engagement block, then the facts.
-    const top = n.kind === "ask" ? `${head}${facts}${actHtml}` : `${head}${actHtml}${facts}`;
+    // Name and type, then who they are, then ways to engage (owner, 2026-11-30: "put who they are before the
+    // engagement levers ... for all profiles").
+    const top = `${head}${facts}${actHtml}`;
     document.getElementById("net-panel").innerHTML = `
       <button type="button" class="net-close" id="net-close" aria-label="Close details">Close ×</button>
       ${top}
@@ -1955,11 +1956,13 @@
     const targets = state.data.nodes.filter((x) => x.id !== n.id && (isCompanyKind(x.kind) || FILER_ROWS.includes(x.kind)))
       .sort((a, b) => a.label.localeCompare(b.label));
     const opt = (x) => `<option value="${esc(x.id)}">${esc(x.label)}</option>`;
-    return `<section class="net-path" aria-labelledby="net-path-h"><h4 id="net-path-h">Find a path to…</h4>
-      <label class="sr-label" for="net-path-to">Target</label>
+    // Plain question and visible instructions (owner, 2026-11-30: "make it more intuitive").
+    return `<section class="net-path" aria-labelledby="net-path-h"><h4 id="net-path-h">How is ${esc(n.label)} connected to another company or organization?</h4>
+      <p class="ticker">Pick one and the map draws the shortest chain between them through people, coalitions, co-filing and filings, with each step listed.</p>
+      <label class="sr-label" for="net-path-to">Company or organization</label>
       <select id="net-path-to"><optgroup label="Companies">${targets.filter((x) => isCompanyKind(x.kind)).map(opt).join("")}</optgroup>
       <optgroup label="Organizations">${targets.filter((x) => !isCompanyKind(x.kind)).map(opt).join("")}</optgroup></select>
-      <button type="button" class="chip" id="net-path-go">Find</button>
+      <button type="button" class="chip" id="net-path-go">Show the connection</button>
       <div id="net-path-result"></div></section>`;
   }
   function hopHtml(st) {
@@ -2274,7 +2277,7 @@
     document.getElementById("net-list-table").innerHTML = `<div class="table-wrap"><table><thead><tr><th scope="col">Name</th><th scope="col">Type</th>
       ${m ? `<th scope="col" aria-sort="${dir}"><button type="button" class="th-sort" id="net-list-sort">${esc(sortLabel)} ${dir === "descending" ? "↓" : "↑"}</button></th><th scope="col">Connections</th>`
         : `<th scope="col" aria-sort="${dir}"><button type="button" class="th-sort" id="net-list-sort">Connections ${dir === "descending" ? "↓" : "↑"}</button></th>`}
-      ${state.holdings.size ? `<th scope="col">Held</th>` : ""}<th scope="col">Status</th><th scope="col">${esc(lens().actionsHeading || "Engagement levers")}</th><th scope="col">Record</th></tr></thead>
+      ${state.holdings.size ? `<th scope="col">Held</th>` : ""}<th scope="col">Status</th><th scope="col">${esc(lens().actionsHeading || "Ways to engage")}</th><th scope="col">Record</th></tr></thead>
       <tbody>${body || `<tr><td colspan="${(m ? 7 : 6) + (state.holdings.size ? 1 : 0)}">No matches.</td></tr>`}</tbody></table></div>`;
     document.getElementById("net-list-count").textContent = `${rows.length} nodes in this view (${lens().label}), sorted by ${sortLabel.toLowerCase()}.${state.upto ? ` Proposals and events up to ${state.upto} only (year slider above).` : ""}`;
     document.getElementById("net-list-sort").addEventListener("click", () => {

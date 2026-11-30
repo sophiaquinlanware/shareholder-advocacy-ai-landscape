@@ -1,5 +1,5 @@
 // Lens config for the co-filer network: one shared dataset, several ways to view it.
-// A lens changes only emphasis and the "Engagement levers" block; the facts about a node stay the same.
+// A lens changes only emphasis and the "Ways to engage" block; the facts about a node stay the same.
 // graph.js reads lenses only through the fields below, so a new lens is one more entry in LENSES.
 //
 // Each entry:
@@ -9,7 +9,7 @@
 //   size(n, ctx)     a radius in px, or null to keep the default size
 //   rings(n, ctx)    [{ kind, text }]: drawn as a ring on the node and always stated in text too
 //   measure    optional { label, value(n, ctx) }: the number behind node size, shown and sortable in the List view
-//   actionsHeading   optional heading for the actions block (default "Engagement levers")
+//   actionsHeading   optional heading for the actions block (default "Ways to engage")
 //   actions(n, ctx)  [{ text, href?, hrefLabel?, links?: [{ href, label }], button?: { label, run } }]: facts about where, when
 //                    or who; never advice and never how to vote (PRODUCT.md Never claim 1-2)
 //
@@ -91,7 +91,7 @@
     const people = ctx.links.filter((l) => l.relation === "works at" && end(l.target) === n.id)
       .map((l) => ctx.byId.get(end(l.source))).filter(Boolean)
       .sort((a, b) => a.label.localeCompare(b.label)).slice(0, 3);
-    people.forEach((p) => out.push({ text: `Public profile: ${p.label}${p.title ? ", " + p.title : ""}`, href: p.profile_url || p.source_url, hrefLabel: "profile" }));
+    people.forEach((p) => out.push({ text: `Contact: ${p.label}${p.title ? ", " + p.title : ""}`, href: p.profile_url || p.source_url, hrefLabel: "profile" }));
     // Exempt solicitations filed by this organisation: distinct filings, not graph edges (one filing can
     // appear on both the proposal and the company). "support" edges are statements, not filings.
     // Each link is named by what the filing is about (its proposal or company), so links can be told apart.
