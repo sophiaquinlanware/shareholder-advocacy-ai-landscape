@@ -431,6 +431,22 @@
       fillJuris();
       redraw();
     });
+    // Opened from another page (Effects of AI rules, owner 2026-11-30): show this tab, select the event, scroll the
+    // chart to it and bring its record into view.
+    window.czOpen = (id) => {
+      location.hash = "#causality";
+      requestAnimationFrame(() => {
+        go();
+        const e = C.events.find((x) => x.id === id);
+        if (!e) return;
+        if (!inView(e)) { C.region = ""; C.juris = ""; C.status = ""; ["cz-region", "cz-status"].forEach((k) => { const x = document.getElementById(k); if (x) x.value = ""; }); redraw(); }
+        select(id);
+        const sc = el.querySelector(".cz-scroll");
+        if (sc && e._x != null) sc.scrollLeft = Math.max(0, e._x - sc.clientWidth / 2);
+        const panel = document.getElementById("cz-panel");
+        if (panel) window.MOTION.glide(panel, { block: "start" });
+      });
+    };
     // Open scrolled to the latest events, so the current season is in view.
     const go = () => { if (!el.hidden && !C.drawn) { C.drawn = true; draw(); const sc = el.querySelector(".cz-scroll"); if (sc) sc.scrollLeft = sc.scrollWidth; } };
     new MutationObserver(go).observe(el, { attributes: true, attributeFilter: ["hidden"] });

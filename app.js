@@ -704,7 +704,27 @@ function renderPeople() {
 // What the site is for, who uses it, what each section answers, and the rules it keeps (PRODUCT.md). Counts come
 // from the data so they stay current.
 // About is written into index.html (principles, intention and sources), so it paints at once and needs no data.
-function renderAbout() {}
+// Every site cited (owner, 2026-11-30: "include any site that you have pulled from"): data/sources.json, built weekly
+// from every web address in data/, read the first time the fold opens.
+function renderAbout() {
+  const f = document.getElementById("fold-cited"), box = document.getElementById("ab-cited");
+  if (!f || !box || f.dataset.wired) return;
+  f.dataset.wired = "1";
+  f.addEventListener("toggle", async () => {
+    if (!f.open || box.dataset.built) return;
+    box.dataset.built = "1";
+    box.innerHTML = `<p class="status-note">Loading…</p>`;
+    try {
+      const d = await (await fetch("data/sources.json")).json();
+      const esc = (x) => String(x ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const disc = (d.discovery || []).map((x) => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a> <span class="ticker">${esc(x.used_for)}</span></li>`).join("");
+      box.innerHTML = `${disc ? `<h4>Used to find records</h4><p class="note">Overview pages that pointed to records; each record cites its own source.</p><ul class="ab-disc">${disc}</ul>` : ""}
+        <h4>Cited on records: ${d.sites.length.toLocaleString("en-US")} sites, ${d.total_pages.toLocaleString("en-US")} pages</h4>
+        <p class="note">Each site with the number of its pages cited, most cited first.</p>
+        <ul class="ab-cited">${d.sites.map((x) => `<li>${esc(x.site)} <span class="ticker">${x.pages}</span></li>`).join("")}</ul>`;
+    } catch (e) { box.innerHTML = `<p class="status-note">The list of sources did not load.</p>`; }
+  });
+}
 
 function renderStart() {
   const el = document.getElementById("tab-start");
@@ -742,7 +762,7 @@ function renderStart() {
 // Six sections in the order of an engagement cycle, each holding one or more views (index.html). Every view
 // keeps its own address (#feed, #network, ...), so old links and the tests open the right place.
 // Old addresses for views that were renamed or folded into another view.
-const TAB_ALIASES = { tracker: "feed", votes: "feed", outcomes: "feed", parnassus: "company", rights: "company", companies: "company", asks: "topics", effects: "topics", why: "causality", "weigh-in": "upcoming", water: "upcoming", overview: "start", new: "upcoming" };
+const TAB_ALIASES = { tracker: "feed", votes: "feed", outcomes: "feed", parnassus: "company", rights: "company", companies: "company", asks: "topics", "listed-labs": "topics", effects: "topics", why: "causality", "weigh-in": "upcoming", water: "upcoming", overview: "start", new: "upcoming" };
 const lastView = {}; // per section, the view last open in it
 let prevView = "";
 // Tab switches crossfade with the View Transitions API (motion brief stage 7) where the browser has it, except
@@ -768,7 +788,8 @@ function applyTab(name, focus = false) {
   const fold = document.getElementById("fold-" + name);
   // The jump waits until the views above it have drawn (siteready), so the fold isn't pushed down after landing on it.
   if (fold && fold.tagName === "DETAILS") {
-    setTimeout(() => { fold.open = true; }, 0);
+    // A fold inside another fold (Labs you can file at, inside the safety asks) opens its parents too.
+    setTimeout(() => { for (let d = fold; d; d = d.parentElement && d.parentElement.closest("details.fold")) d.open = true; }, 0);
     const land = () => setTimeout(() => fold.scrollIntoView({ block: "start" }), 0);
     if (siteReady) land();
     else document.addEventListener("siteready", land, { once: true });

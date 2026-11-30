@@ -35,26 +35,27 @@
     const won = (p) => !critical.has(p.id) && ((p.support_pct || 0) >= 50 || outcome.get(p.id) === "commitment");
     const voted = (list) => list.filter((p) => p.support_pct != null && !critical.has(p.id)).map((p) => p.support_pct);
 
-    const more = (askId) => {
-      const a = asks.find((x) => x.id === askId) || {};
-      const list = (byAsk.get(askId) || []).slice().sort((x, y) => String(y.meeting_date || y.year).localeCompare(String(x.meeting_date || x.year)));
-      const v = voted(list);
-      const rows = list.map((p) => `<li>${esc(p.label)}: ${p.support_pct != null ? `${esc(p.support_pct)}%` : esc(p.status)}${critical.has(p.id) ? " <span class=\"note\">(filed by a filer critical of ESG; left out of the figures)</span>" : ""}${src(p.results_url || p.source_url)}</li>`).join("");
-      const pl = (polls.get(askId) || []).map((p) => `<li>${esc(p.result)} (${esc(p.pollster)}, ${esc(p.population)}, n = ${esc(p.n)}, ${esc(p.fielded)})${src(p.url)}</li>`).join("");
-      return `<h4>${esc(a.label)}</h4>
-        <p class="tp-stats">${list.length} filed · best support ${pct(v.length ? Math.max(...v) : null)} · median ${pct(median(v))}</p>
-        ${rows ? `<ul class="tp-list">${rows}</ul>` : `<p class="note">No filings recorded for this ask yet.</p>`}
-        ${pl ? `<h5>Public opinion</h5><ul class="tp-list">${pl}</ul>` : ""}
-        <p><a href="#tracker">See this ask at every company</a></p>`;
-    };
-
+    const czEvents = new Map(((data.causality && data.causality.events) || []).map((e) => [e.id, e]));
     const askName = new Map(asks.map((a) => [a.id, a.label]));
     const STATUS = { "in force": "in force", "adopted, not yet in force": "adopted, not yet in force", proposed: "proposed", voluntary: "voluntary", revoked: "revoked" };
     const D = (d) => (window.DATES && d ? window.DATES.long(String(d)) : esc(d || ""));
     const panel = (area, ef) => {
       const ev = (ef.evidence || []).map((x) => `<li><span class="ticker">${D(x.date)}</span> ${esc(x.text)} <span class="ticker">(${esc(x.source)})</span>${src(x.url)}</li>`).join("");
-      const pol = (ef.policy || []).map((x) => `<li><span class="tp-st tp-st-${esc(String(x.status || "").split(",")[0].replace(/\s+/g, "-"))}">${esc(STATUS[x.status] || x.status || "")}</span> ${esc(x.text)} <span class="ticker">${D(x.date)}</span>${src(x.url)}${x.causality_id ? ` <a href="#causality" class="tp-gov">in AI governance</a>` : ""}</li>`).join("");
-      const ak = (ef.ask_ids || []).map((id) => `<details class="tp-askrec"><summary>${esc(askName.get(id) || id)} <span class="tp-n">${(byAsk.get(id) || []).length} filed, ${(byAsk.get(id) || []).filter(won).length} succeeded</span></summary>${more(id)}</details>`).join("");
+      // Name and status only, opening the event in AI governance, where its text, date and sources are (owner,
+      // 2026-11-30: no repeated records). A rule with no event there keeps its text and source here.
+      const pol = (ef.policy || []).map((x) => {
+        const chip = `<span class="tp-st tp-st-${esc(String(x.status || "").split(",")[0].replace(/\s+/g, "-"))}">${esc(STATUS[x.status] || x.status || "")}</span>`;
+        const ev = x.causality_id && czEvents.get(x.causality_id);
+        if (!ev) return `<li>${chip} ${esc(x.text)} <span class="ticker">${D(x.date)}</span>${src(x.url)}</li>`;
+        const colon = String(x.text || "").indexOf(":");
+        const name = colon > 0 && colon < 90 ? x.text.slice(0, colon) : ev.title;
+        return `<li>${chip} <a href="#causality" class="tp-czlink" data-cz="${esc(ev.id)}">${esc(name)}</a></li>`;
+      }).join("");
+      // Counts only; the filings themselves are in Advocacy proposals (owner, 2026-11-30: no repeated lists).
+      const ak = (ef.ask_ids || []).map((id) => {
+        const list = byAsk.get(id) || [], v = voted(list);
+        return `<li>${esc(askName.get(id) || id)}: ${list.length} filed, ${list.filter(won).length} succeeded${v.length ? `; median support ${pct(median(v))}` : ""}</li>`;
+      }).join("");
       const al = (ef.alignment_ask_ids || []).map((id) => `<li><a href="#asks" data-al="${esc(id)}">${esc(id.replace(/-/g, " "))}</a></li>`).join("");
       const first = String(ef.what || "").split(/(?<=\.)\s+(?=[A-Z])/)[0];
       return `<h4>${esc(ef.label)}</h4>
@@ -63,7 +64,7 @@
         <h6>Rules</h6>
         ${pol ? `<ul class="tp-list">${pol}</ul>` : `<p class="note">No rule found that reaches this yet.</p>`}
         <h6>Shareholder proposals</h6>
-        ${ak || `<p class="note">No recurring shareholder ask covers this yet in this dataset.</p>`}
+        ${ak ? `<ul class="tp-list">${ak}</ul><p class="tp-go"><a href="#tracker">Each filing and its result, in Advocacy proposals</a></p>` : `<p class="note">No recurring shareholder ask covers this yet in this dataset.</p>`}
         ${al ? `<h6>Safety asks for frontier labs</h6><ul class="tp-list">${al}</ul>` : ""}
         ${ef.company_levers ? `<p class="note">${esc(ef.company_levers)}</p>` : ""}
         ${ev ? `<details class="tp-ev"><summary>Evidence of this effect (${(ef.evidence || []).length})</summary><ul class="tp-list">${ev}</ul></details>` : ""}`;
@@ -119,23 +120,25 @@
           body += `<tr class="tp-heat-row" data-heat-ef="${esc(x.ef.id)}" tabindex="0" aria-label="${esc(x.ef.label)}: ${esc(HEAT_COLS.map((c, j) => `${c.label.join(" ").toLowerCase()} ${raw[i][j]}`).join(", "))}"><th scope="row">${esc(x.ef.label)}</th>${cells}</tr>`;
         });
       });
-      // Totals by area (owner, 2026-11-30: "a total section ... which sections have the most regulations and where they
-      // have the least"): each column summed over the area's effects, on its own count scale, plus how many effects in
-      // the area have no binding rule.
-      const tbin = (v) => (v <= 0 ? 0 : v <= 2 ? 1 : v <= 5 ? 2 : v <= 10 ? 3 : v <= 20 ? 4 : 5);
-      const totRows = areaIds.map((aid) => {
-        const ids = all.map((_, i) => i).filter((i) => all[i].a.id === aid);
-        const sums = HEAT_COLS.map((_, j) => ids.reduce((n, i) => n + raw[i][j], 0));
-        const noBinding = ids.filter((i) => raw[i][0] === 0).length;
-        return { label: all[ids[0]].a.label, sums, n: ids.length, noBinding };
-      });
-      const totCols = HEAT_COLS.map((_, j) => totRows.reduce((n, r) => n + r.sums[j], 0));
-      const totRow = (r, cls = "") => `<tr class="tp-tot-row${cls}"><th scope="row">${esc(r.label)}</th>${r.sums.map((v, j) => `<td class="tp-hc tp-hc-${cls ? 0 : tbin(v)}" title="${esc(r.label)}: ${esc(HEAT_COLS[j].unit(v))}">${v || ""}</td>`).join("")}<td class="tp-tot-gap">${r.noBinding}<span class="tp-hl-long"> of ${r.n}</span><span class="tp-hl-short">/${r.n}</span></td></tr>`;
-      const totals = `<h4 class="tp-tot-title">Totals by area</h4>
-        <table class="tp-heat-table tp-tot-table"><colgroup><col>${HEAT_COLS.map(() => `<col class="tp-hcol">`).join("")}<col class="tp-gapcol"></colgroup>
-        <thead><tr><th scope="col"><span class="visually-hidden">Area</span></th>${HEAT_COLS.map((c) => `<th scope="col"><span class="tp-hl-long">${esc(c.label[0])} ${esc(c.label[1])}</span><span class="tp-hl-short" aria-hidden="true">${esc(c.short)}</span></th>`).join("")}<th scope="col"><span class="tp-hl-long">Effects with no binding rule</span><span class="tp-hl-short">No binding rule</span></th></tr></thead>
-        <tbody>${totRows.map((r) => totRow(r)).join("")}${totRow({ label: "All areas", sums: totCols, n: all.length, noBinding: totRows.reduce((n, r) => n + r.noBinding, 0) }, " tp-tot-all")}</tbody></table>
-        <p class="tp-heat-leg">Totals scale: ${[["none", 0], ["1–2", 1], ["3–5", 2], ["6–10", 3], ["11–20", 4], ["21 or more", 5]].map(([t, n]) => `<span class="tp-heat-li"><span class="tp-k tp-hc-${n}"></span>${t}</span>`).join("")}</p>
+      // Coverage by area (owner, 2026-11-30: "which sections have the most regulations and where they have the least";
+      // a summed table was unclear and counted a rule or proposal once per effect it covers). Each bar is the share of
+      // the area's effects that have at least one binding rule, a proposal filed, or a proposal that succeeded, so areas
+      // of different sizes compare directly and nothing is counted twice.
+      const MEASURES = [
+        { label: "Have a binding rule", has: (r) => r[0] > 0 },
+        { label: "Have had a shareholder proposal", has: (r) => r[3] > 0 },
+        { label: "Have had a proposal succeed", has: (r) => r[4] > 0 },
+      ];
+      const covRow = (label, ids, cls = "") => `<tr class="tp-cov-row${cls}"><th scope="row">${esc(label)}</th>${MEASURES.map((m) => {
+        const k = ids.filter((i) => m.has(raw[i])).length, f = ids.length ? k / ids.length : 0;
+        return `<td><span class="tp-cov-bar" aria-hidden="true"><span style="width:${(100 * f).toFixed(1)}%"></span></span><span class="tp-cov-n">${k} of ${ids.length}</span></td>`;
+      }).join("")}</tr>`;
+      const areaRows = areaIds.map((aid) => ({ label: all.find((x) => x.a.id === aid).a.label, ids: all.map((_, i) => i).filter((i) => all[i].a.id === aid) }))
+        .sort((x, y) => x.ids.filter((i) => raw[i][0] > 0).length / x.ids.length - y.ids.filter((i) => raw[i][0] > 0).length / y.ids.length);
+      const totals = `<h4 class="tp-tot-title">Share of each area's effects that have been acted on</h4>
+        <p class="note tp-cov-note">Least regulated area first. Each bar is the share of that area's effects with at least one of these.</p>
+        <table class="tp-cov-table"><thead><tr><th scope="col"><span class="visually-hidden">Area</span></th>${MEASURES.map((m) => `<th scope="col">${esc(m.label)}</th>`).join("")}</tr></thead>
+        <tbody>${areaRows.map((r) => covRow(r.label, r.ids)).join("")}${covRow("All areas", all.map((_, i) => i), " tp-cov-all")}</tbody></table>
         <h4 class="tp-tot-title">Each effect</h4>`;
       const heads = HEAT_COLS.map((c) => `<th scope="col"><span class="tp-hl-long">${esc(c.label[0])} ${esc(c.label[1])}</span><span class="tp-hl-short" aria-hidden="true">${esc(c.short)}</span></th>`).join("");
       const legend = `<p class="tp-heat-leg">Count, one scale for every column: ${[["none", 0], ["1", 1], ["2", 2], ["3–4", 3], ["5–9", 4], ["10 or more", 5]].map(([t, n]) => `<span class="tp-heat-li"><span class="tp-k tp-hc-${n}"></span>${t}</span>`).join("")}</p>`;
@@ -175,6 +178,8 @@
           if (!heatBox.hidden && !heatBox.dataset.built) { heatBox.dataset.built = "1"; drawHeat(heatBox, all); }
           return;
         }
+        const cz = e.target.closest("[data-cz]");
+        if (cz) { e.preventDefault(); if (window.czOpen) window.czOpen(cz.dataset.cz); else location.hash = "#causality"; return; }
         const al = e.target.closest("[data-al]");
         if (al) {
           // Opens the folded safety asks below and brings that ask into view.

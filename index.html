@@ -70,6 +70,7 @@
           <h3>Sources and scope</h3>
           <p>SEC EDGAR filings (proxy statements, vote results, Form N-PX, Form 13F), company and investor publications, research and advocacy publications, and government records.</p>
           <p>The site covers AI shareholder proposals at US-listed companies since 2023, the companies across the AI value chain, the investors, coalitions, research and advocacy groups engaging them, and the laws and rules that reach AI. Each record links its source, and records matched automatically are marked until a person reviews them.</p>
+          <details class="fold" id="fold-cited"><summary>Every site this site cites</summary><div id="ab-cited" class="fold-body" hidden></div></details>
         </section>
 
     </section>
@@ -79,11 +80,9 @@
     <p class="group-q">Which companies own, fund, supply or sell through each frontier lab.</p>
     <div class="subtabs" role="tablist" aria-label="Value chain views">
       <button type="button" role="tab" id="tabbtn-value-chain" aria-controls="tab-value-chain" data-tab="value-chain" aria-selected="true">Chips to AI products</button>
-      <button type="button" role="tab" id="tabbtn-listed-labs" aria-controls="tab-listed-labs" data-tab="listed-labs" aria-selected="false" tabindex="-1">Listed labs: file directly</button>
       <button type="button" role="tab" id="tabbtn-pathways" aria-controls="tab-pathways" data-tab="pathways" aria-selected="false" tabindex="-1">Listed companies tied to each lab</button>
     </div>
     <section id="tab-value-chain" class="panel" role="tabpanel" aria-labelledby="tabbtn-value-chain" data-group="chain" hidden></section>
-    <section id="tab-listed-labs" class="panel" role="tabpanel" aria-labelledby="tabbtn-listed-labs" data-group="chain" hidden></section>
     <section id="tab-pathways" class="panel" role="tabpanel" aria-labelledby="tabbtn-pathways" data-group="chain" hidden></section>
     <p class="next-section"><a href="#topics">Next: Effects of AI →</a></p>
   </div>
@@ -91,7 +90,7 @@
   <div id="grp-effects" class="group" role="tabpanel" aria-labelledby="gbtn-effects" hidden>
     <p class="group-q">The ways AI affects people and the world, from frontier model safety to data centers. Topics shows each area of the field; select an effect for its evidence, the rules that reach it and the investor asks that cover it. Gaps shows how each effect is being acted on and where nobody has acted yet.</p>
     <section id="tab-topics" class="panel" role="tabpanel" aria-labelledby="gbtn-effects" data-group="effects" hidden></section>
-    <details class="fold" id="fold-asks"><summary>AI safety asks for frontier labs</summary><section id="tab-asks" class="fold-body" hidden></section></details>
+    <details class="fold" id="fold-asks"><summary>AI safety asks for frontier labs</summary><section id="tab-asks" class="fold-body" hidden></section><details class="fold" id="fold-listed-labs"><summary>Frontier labs you can file at</summary><section id="tab-listed-labs" class="fold-body" hidden></section></details></details>
     <p class="next-section"><a href="#causality">Next: AI governance →</a></p>
   </div>
 

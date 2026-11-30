@@ -44,3 +44,7 @@ Selection rule, as applied. A company is included when a source shows one of the
 - Every fact links to its source.
 - Anything found automatically is marked "auto-detected, not yet reviewed" until a person confirms it.
 - The site informs. It does not coordinate votes.
+
+## Every site cited
+
+`scripts/build_sources.py` lists every outside site cited anywhere in `data/` in `data/sources.json`, with the number of its pages cited; it runs in the weekly job and is shown under About. Overview pages used only to find records (such as published timelines of AI policy) are kept by hand in `data/discovery_sources.json`; each record found through them cites its own source.

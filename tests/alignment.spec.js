@@ -73,9 +73,29 @@ test("Effects of AI heatmap: one row per effect, in named groups, and a row open
   await expect(page.locator("#tab-topics .tp-heat-group").first()).toContainText(
     "AI safety and alignment of frontier models",
   );
-  await expect(page.locator("#tab-topics .tp-heat-table:not(.tp-tot-table) thead")).not.toContainText("Evidence");
+  await expect(page.locator("#tab-topics .tp-heat-table thead")).not.toContainText("Evidence");
   // Totals by area: one row per area plus All areas.
-  await expect(page.locator("#tab-topics .tp-tot-all")).toContainText("All areas");
+  await expect(page.locator("#tab-topics .tp-cov-all")).toContainText("All areas");
   await rows.first().click();
   await expect(page.locator("#tab-topics .tp-heat-more")).toContainText("What has been done");
+});
+
+test("About lists every site the data cites, and the overview pages used to find records", async ({ page }) => {
+  await page.goto("/index.html#about");
+  await page.waitForLoadState("networkidle");
+  await page.locator("#fold-cited > summary").click();
+  const box = page.locator("#ab-cited");
+  await expect(box).toContainText("sec.gov");
+  await expect(box).toContainText("Timeline of AI policy");
+});
+
+test("an effect's rule opens its event in AI governance", async ({ page }) => {
+  await page.goto("/index.html#topics");
+  await page.waitForLoadState("networkidle");
+  await page.locator('#tab-topics [data-view="heat"]').click();
+  await page.locator("#tab-topics .tp-heat-row").first().click();
+  await page.waitForFunction(() => !window.MOTION?.gliding?.());
+  await page.locator("#tab-topics .tp-czlink").first().click();
+  await expect(page).toHaveURL(/#causality/);
+  await expect(page.locator("#cz-panel h3")).toBeVisible();
 });
