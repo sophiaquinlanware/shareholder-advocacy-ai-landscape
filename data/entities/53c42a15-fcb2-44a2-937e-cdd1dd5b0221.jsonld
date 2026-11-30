@@ -16,6 +16,15 @@
  "jurisdiction": "Texas",
  "relationships": [
   {
+   "@id": "urn:uuid:63dfa511-8251-5f1e-a758-28a91974822c",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3a324fc-0b6a-4cb0-9b0e-2d976f8cd66c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53c42a15-fcb2-44a2-937e-cdd1dd5b0221.jsonld",
+   "source": "https://gov.texas.gov/news/post/governor-abbott-signs-pro-growth-business-legislation-into-law"
+  },
+  {
    "@id": "urn:uuid:e9aa14be-d90d-541f-a0ac-dc1b5e4156d8",
    "@type": "vocab:Relationship",
    "relation": "vocab:respondedTo",

@@ -16,6 +16,24 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:1eecc6db-45f0-5df0-9245-0720ef9caffb",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474f6540-f1e1-4072-9d6f-bf704d8d4d23.jsonld",
+   "source": "https://ec.europa.eu/commission/presscorner/detail/en/IP_23_6473"
+  },
+  {
+   "@id": "urn:uuid:4392d6fc-778c-58cd-ab8c-b78838dbfac6",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54af3da-2ffb-47a2-9f53-3feca0d12d90.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474f6540-f1e1-4072-9d6f-bf704d8d4d23.jsonld",
+   "source": "https://ec.europa.eu/commission/presscorner/detail/en/IP_23_6473"
+  },
+  {
    "@id": "urn:uuid:71cd2223-0c2f-5316-bbce-bb9f91aaf99f",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

@@ -32,6 +32,7 @@ TYPES = {
     "policy": ["vocab:PolicyEvent"],
     "response": ["vocab:Response"],
     "public": ["vocab:PublicEvent"],
+    "regulator": ["cids:Organization", "schema:GovernmentOrganization"],
 }
 ORG_KIND = {
     "standards body": ["cids:StandardsOrganization"],

@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d1a0805d-487d-4878-8ec5-97e28703c8d1.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "d1a0805d-487d-4878-8ec5-97e28703c8d1",
+ "siteId": "gov-de-government",
+ "label": "German Federal Government",
+ "source": "https://www.bundesregierung.de/",
+ "jurisdiction": "EU",
+ "website": "https://www.bundesregierung.de/",
+ "relationships": [
+  {
+   "@id": "urn:uuid:9d30a449-83ca-56e7-915a-5f6df2096e39",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d1a0805d-487d-4878-8ec5-97e28703c8d1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6e3a4293-446c-4b19-bd96-d05a6361c30f.jsonld",
+   "source": "https://www.bundesregierung.de/breg-de/aktuelles/ki-als-markenzeichen-fuer-deutschland-1549732"
+  },
+  {
+   "@id": "urn:uuid:334af7fe-5457-579f-8120-ae352188d7a7",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d1a0805d-487d-4878-8ec5-97e28703c8d1.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ddb0a602-9a5b-4198-83c8-9b01e3b9f80e.jsonld",
+   "source": "https://www.bundesregierung.de/breg-de/aktuelles/fortschreibung-ki-strategie-1824340"
+  }
+ ]
+}

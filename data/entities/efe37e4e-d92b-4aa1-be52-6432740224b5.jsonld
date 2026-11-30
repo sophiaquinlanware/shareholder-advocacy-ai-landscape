@@ -14,5 +14,15 @@
  "kind": "policy",
  "actor": "UK Department for Science, Innovation and Technology and Office for AI",
  "jurisdiction": "UK",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:b9812c8b-291e-5985-822e-e8ba786031d8",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efe37e4e-d92b-4aa1-be52-6432740224b5.jsonld",
+   "source": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach"
+  }
+ ]
 }

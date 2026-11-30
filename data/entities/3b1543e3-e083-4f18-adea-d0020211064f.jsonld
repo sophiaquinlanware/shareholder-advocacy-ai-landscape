@@ -16,6 +16,15 @@
  "jurisdiction": "UK",
  "relationships": [
   {
+   "@id": "urn:uuid:29b2904e-0657-511f-a72d-864c3701cc4e",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b1543e3-e083-4f18-adea-d0020211064f.jsonld",
+   "source": "https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change"
+  },
+  {
    "@id": "urn:uuid:1d22ef88-0d6f-5422-85a6-ea43621e67c0",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

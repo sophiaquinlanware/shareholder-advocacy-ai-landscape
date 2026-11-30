@@ -16,6 +16,15 @@
  "jurisdiction": "Brazil",
  "relationships": [
   {
+   "@id": "urn:uuid:86d0ff45-8386-54c0-8aa3-168b60c3cbc5",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6bf867-8e8a-4635-8f35-6704f80748aa.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3767d5c5-146a-40e0-a040-289c5a837ef4.jsonld",
+   "source": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233"
+  },
+  {
    "@id": "urn:uuid:d3058e33-757e-5278-80af-f8a50d989a6f",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

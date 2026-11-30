@@ -16,6 +16,15 @@
  "jurisdiction": "Global",
  "relationships": [
   {
+   "@id": "urn:uuid:ee9e5de9-de7b-5d0c-abae-646dcf65bc6f",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/48c75b3c-cbcb-401c-b1a6-bb1cdc8f907c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems"
+  },
+  {
    "@id": "urn:uuid:d6b883c8-b459-515f-a4a3-7d74b06a249d",
    "@type": "vocab:Relationship",
    "relation": "vocab:citedBy",

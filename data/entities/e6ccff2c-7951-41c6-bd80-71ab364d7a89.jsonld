@@ -16,6 +16,15 @@
  "jurisdiction": "UK",
  "relationships": [
   {
+   "@id": "urn:uuid:efe516ef-b86a-57b0-8421-f99756e00bae",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6ccff2c-7951-41c6-bd80-71ab364d7a89.jsonld",
+   "source": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence"
+  },
+  {
    "@id": "urn:uuid:11ab3494-6a15-5f6d-b095-71961baa4e8b",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

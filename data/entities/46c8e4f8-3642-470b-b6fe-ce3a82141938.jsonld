@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:ca3338f1-4e9f-50e3-881c-b5e8a97b5ea9",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/46c8e4f8-3642-470b-b6fe-ce3a82141938.jsonld",
+   "source": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en"
+  },
+  {
    "@id": "urn:uuid:f10ae055-2604-549b-b134-e43da6c12b4f",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

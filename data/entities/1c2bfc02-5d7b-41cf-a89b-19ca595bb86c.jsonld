@@ -14,5 +14,24 @@
  "kind": "rule",
  "actor": "Ministry of Commerce; Ministry of Science and Technology",
  "jurisdiction": "China",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:12285a18-b7f1-551c-b355-ef0f8117e213",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d6e7d48-5b11-42ce-9015-ae56de6de913.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1c2bfc02-5d7b-41cf-a89b-19ca595bb86c.jsonld",
+   "source": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_05e2643a8ca04eb9adf9dd0542991fe4.html"
+  },
+  {
+   "@id": "urn:uuid:a40275f2-ed3a-5004-8e2f-603a378d89c4",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb086c48-fc88-4cc8-9753-08ff529f7e6f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1c2bfc02-5d7b-41cf-a89b-19ca595bb86c.jsonld",
+   "source": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_05e2643a8ca04eb9adf9dd0542991fe4.html"
+  }
+ ]
 }

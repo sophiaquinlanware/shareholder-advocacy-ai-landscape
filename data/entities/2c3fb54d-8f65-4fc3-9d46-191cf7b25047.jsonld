@@ -14,5 +14,15 @@
  "kind": "ruling",
  "actor": "Garante per la protezione dei dati personali",
  "jurisdiction": "Italy",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:1faddb30-fb6d-590b-83e3-157b89a5271f",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc0b8ce-fdc8-4a87-a3df-07ec84e23c05.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2c3fb54d-8f65-4fc3-9d46-191cf7b25047.jsonld",
+   "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9870847"
+  }
+ ]
 }

@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:34d506f9-950d-5301-8fa9-656dda250cfb",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e199ffe2-4375-499a-a470-4f94ecb460ff.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/policies/gpai-code-practice"
+  },
+  {
    "@id": "urn:uuid:4543d4ed-6a92-5448-bb9a-0f5d499ccff4",
    "@type": "vocab:Relationship",
    "relation": "vocab:enables",

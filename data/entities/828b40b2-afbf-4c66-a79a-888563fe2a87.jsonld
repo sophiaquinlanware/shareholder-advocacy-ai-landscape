@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:4c3cb4f2-da21-58c8-83b8-6af8ac15ef88",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+   "source": "https://www.sec.gov/newsroom/speeches-statements/statement-regarding-division-corporation-finances-role-exchange-act-rule-14a-8-process-current-proxy-season"
+  },
+  {
    "@id": "urn:uuid:60d35686-6b03-5807-9c36-8a0800c0d1bc",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

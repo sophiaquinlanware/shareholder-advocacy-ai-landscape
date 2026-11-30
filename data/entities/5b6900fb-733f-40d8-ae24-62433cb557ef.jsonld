@@ -14,5 +14,15 @@
  "kind": "rule",
  "actor": "Treasury Board of Canada Secretariat",
  "jurisdiction": "Canada",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:6e9b6c53-d902-5ee6-9040-d2fd55c3496a",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d250862-b4da-4a36-b6a1-e8c836d1c8f9.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b6900fb-733f-40d8-ae24-62433cb557ef.jsonld",
+   "source": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+  }
+ ]
 }

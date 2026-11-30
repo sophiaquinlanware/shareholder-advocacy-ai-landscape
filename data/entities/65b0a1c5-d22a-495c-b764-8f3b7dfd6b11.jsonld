@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:d8363ce5-6b99-52da-b4d7-7797e0c4509a",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65b0a1c5-d22a-495c-b764-8f3b7dfd6b11.jsonld",
+   "source": "https://www.sec.gov/about/shareholder-proposals-staff-legal-bulletin-no-14m-cf"
+  },
+  {
    "@id": "urn:uuid:0eb7b991-de00-5881-b305-0cb016f20f75",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

@@ -16,6 +16,15 @@
  "jurisdiction": "California",
  "relationships": [
   {
+   "@id": "urn:uuid:7bad3355-c4a5-5e7f-8c17-83cbd9701ae7",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c86deb1-20fa-46bc-91c8-12b6e7b398c4.jsonld",
+   "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853"
+  },
+  {
    "@id": "urn:uuid:b5333b3e-082c-5ec5-8ae5-f207ee81083f",
    "@type": "vocab:Relationship",
    "relation": "vocab:restricts",

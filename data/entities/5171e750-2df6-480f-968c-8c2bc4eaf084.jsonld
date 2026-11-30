@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:a134571f-1345-5e1a-9908-52dc4e7e3ba0",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5171e750-2df6-480f-968c-8c2bc4eaf084.jsonld",
+   "source": "https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act"
+  },
+  {
    "@id": "urn:uuid:857a9832-6cb8-581e-90b0-e46577c5eea6",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

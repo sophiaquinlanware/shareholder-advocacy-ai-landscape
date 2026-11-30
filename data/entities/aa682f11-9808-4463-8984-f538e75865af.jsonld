@@ -1,0 +1,44 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa682f11-9808-4463-8984-f538e75865af.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "aa682f11-9808-4463-8984-f538e75865af",
+ "siteId": "gov-kr-government",
+ "label": "Government of South Korea",
+ "source": "https://www.korea.net/",
+ "jurisdiction": "Other",
+ "jurisdictionDetail": "South Korea",
+ "website": "https://www.korea.net/",
+ "relationships": [
+  {
+   "@id": "urn:uuid:7267af75-33b3-580a-8901-4a730182d658",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa682f11-9808-4463-8984-f538e75865af.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/88e3ccf5-6cf7-4395-b863-6735a9d3beb6.jsonld",
+   "source": "https://www.korea.kr/news/policyNewsView.do?newsId=148868542"
+  },
+  {
+   "@id": "urn:uuid:9ebf5a6f-6deb-5ade-9e53-257f58b066be",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa682f11-9808-4463-8984-f538e75865af.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea369322-e428-44f1-83ec-cf61a8611c60.jsonld",
+   "source": "https://www.foley.com/insights/publications/2025/01/south-korea-national-assembly-passes-new-ai-bill/"
+  },
+  {
+   "@id": "urn:uuid:0f35b494-fd89-55de-adce-4bc6c59d7a60",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa682f11-9808-4463-8984-f538e75865af.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/13161764-acba-4c26-ac1d-28d384c8dcc8.jsonld",
+   "source": "https://www.trade.gov/market-intelligence/south-korea-ai-basic-act"
+  }
+ ]
+}

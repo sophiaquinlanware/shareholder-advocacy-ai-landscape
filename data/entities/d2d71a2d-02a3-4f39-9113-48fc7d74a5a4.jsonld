@@ -16,6 +16,15 @@
  "jurisdiction": "California",
  "relationships": [
   {
+   "@id": "urn:uuid:4c12873b-a92c-5387-9ab8-30b1a8d91186",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
+   "source": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/"
+  },
+  {
    "@id": "urn:uuid:0880f870-f711-5d95-b0bb-c39ea1a88e25",
    "@type": "vocab:Relationship",
    "relation": "vocab:respondedTo",

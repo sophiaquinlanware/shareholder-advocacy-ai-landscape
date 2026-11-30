@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3109eba-42ab-46a3-aa34-bc2297fa723a.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "d3109eba-42ab-46a3-aa34-bc2297fa723a",
+ "siteId": "gov-us-va",
+ "label": "Commonwealth of Virginia (Governor and General Assembly)",
+ "source": "https://www.virginia.gov/",
+ "jurisdiction": "US",
+ "website": "https://www.virginia.gov/",
+ "relationships": [
+  {
+   "@id": "urn:uuid:c4acee02-3101-5a1a-a636-ed7e6e8c30ef",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3109eba-42ab-46a3-aa34-bc2297fa723a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d5c3798-21fc-4568-8308-732c9b046018.jsonld",
+   "source": "https://lis.virginia.gov/bill-details/20251/HB2084"
+  }
+ ]
+}

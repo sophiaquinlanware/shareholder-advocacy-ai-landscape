@@ -1,0 +1,52 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2992f264-7ddd-405d-b1e3-8d0932101e3f.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "2992f264-7ddd-405d-b1e3-8d0932101e3f",
+ "siteId": "gov-uk-government",
+ "label": "UK Government",
+ "source": "https://www.gov.uk/",
+ "jurisdiction": "UK",
+ "website": "https://www.gov.uk/",
+ "relationships": [
+  {
+   "@id": "urn:uuid:955df835-735c-5796-9b24-914cb3ba5486",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:partOf",
+   "relationLabel": "part of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2992f264-7ddd-405d-b1e3-8d0932101e3f.jsonld",
+   "source": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology"
+  },
+  {
+   "@id": "urn:uuid:85331ad8-ef73-5fcc-96e9-8022128685ca",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2992f264-7ddd-405d-b1e3-8d0932101e3f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4905c69b-0cd7-42b5-9e58-4f8bddef53ac.jsonld",
+   "source": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023"
+  },
+  {
+   "@id": "urn:uuid:fc534326-bbaa-5cba-bca7-9cee4e892eb9",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2992f264-7ddd-405d-b1e3-8d0932101e3f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efcd4e29-2e11-4bc3-bc0e-9d791835d3ad.jsonld",
+   "source": "https://www.gov.uk/government/publications/ai-safety-institute-overview/introducing-the-ai-safety-institute"
+  },
+  {
+   "@id": "urn:uuid:9cc8e81a-164a-5854-a8e9-ccde12f9c3c4",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2992f264-7ddd-405d-b1e3-8d0932101e3f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
+   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024"
+  }
+ ]
+}

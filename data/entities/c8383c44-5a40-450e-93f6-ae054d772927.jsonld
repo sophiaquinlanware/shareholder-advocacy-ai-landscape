@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:3a860dc5-b132-5699-a5f0-1d37ba31c9ae",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8383c44-5a40-450e-93f6-ae054d772927.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-providers-vlops-and-vloses-mitigation-systemic-risks-electoral-processes"
+  },
+  {
    "@id": "urn:uuid:24bf4fd1-4647-59a8-98ca-ecc34e7323af",
    "@type": "vocab:Relationship",
    "relation": "vocab:enables",

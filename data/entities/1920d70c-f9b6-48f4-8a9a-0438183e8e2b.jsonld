@@ -1,0 +1,43 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1920d70c-f9b6-48f4-8a9a-0438183e8e2b.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "1920d70c-f9b6-48f4-8a9a-0438183e8e2b",
+ "siteId": "gov-eu-edpb",
+ "label": "European Data Protection Board (formerly the Article 29 Working Party)",
+ "source": "https://www.edpb.europa.eu/",
+ "jurisdiction": "EU",
+ "website": "https://www.edpb.europa.eu/",
+ "relationships": [
+  {
+   "@id": "urn:uuid:7a8a4da0-0335-5e21-a07e-e80e5026dfa3",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:partOf",
+   "relationLabel": "part of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1920d70c-f9b6-48f4-8a9a-0438183e8e2b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8f17845-fac5-49f8-a680-16a962bae99a.jsonld",
+   "source": "https://www.edpb.europa.eu/"
+  },
+  {
+   "@id": "urn:uuid:d7f02694-bc9f-5dae-b978-a3c479458c05",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1920d70c-f9b6-48f4-8a9a-0438183e8e2b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e2c9e9-6cc0-4568-9c81-4c1052e7366c.jsonld",
+   "source": "https://ec.europa.eu/newsroom/article29/items/612053"
+  },
+  {
+   "@id": "urn:uuid:6ffad6b8-007d-5e74-b189-40f9ccfcc9e6",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1920d70c-f9b6-48f4-8a9a-0438183e8e2b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8b80338-05a8-4ad7-bd2e-579f0df46131.jsonld",
+   "source": "https://www.edpb.europa.eu/news/news/2024/edpb-opinion-ai-models-gdpr-principles-support-responsible-ai_en"
+  }
+ ]
+}

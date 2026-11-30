@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:888c4124-4eb8-581a-8477-46a7312bdc6c",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b8ab80f-d762-47c3-a134-1156cc0c5f66.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/news/commission-investigates-grok-and-xs-recommender-systems-under-digital-services-act"
+  },
+  {
    "@id": "urn:uuid:79da186c-c75a-570d-8d2a-121696f3313b",
    "@type": "vocab:Relationship",
    "relation": "vocab:enables",

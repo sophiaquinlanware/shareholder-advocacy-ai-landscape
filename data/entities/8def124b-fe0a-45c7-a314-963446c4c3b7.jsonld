@@ -16,6 +16,15 @@
  "jurisdiction": "Global",
  "relationships": [
   {
+   "@id": "urn:uuid:19efed5a-8f75-5e28-9740-45e9217526fa",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
+   "source": "https://www.oecd.org/en/about/news/press-releases/2024/05/oecd-updates-ai-principles-to-stay-abreast-of-rapid-technological-developments.html"
+  },
+  {
    "@id": "urn:uuid:d6b883c8-b459-515f-a4a3-7d74b06a249d",
    "@type": "vocab:Relationship",
    "relation": "vocab:citedBy",

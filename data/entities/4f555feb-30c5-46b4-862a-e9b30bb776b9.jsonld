@@ -14,5 +14,15 @@
  "kind": "rule",
  "actor": "eSafety Commissioner",
  "jurisdiction": "Australia",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:64b27691-10b0-5996-868f-d2ecf34d1bbd",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5820329-2bc8-4287-933c-92918bb9a14d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f555feb-30c5-46b4-862a-e9b30bb776b9.jsonld",
+   "source": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions"
+  }
+ ]
 }

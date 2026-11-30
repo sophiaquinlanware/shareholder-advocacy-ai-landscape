@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc0b8ce-fdc8-4a87-a3df-07ec84e23c05.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "4dc0b8ce-fdc8-4a87-a3df-07ec84e23c05",
+ "siteId": "gov-it-garante",
+ "label": "Italian Data Protection Authority (Garante)",
+ "source": "https://www.garanteprivacy.it/",
+ "jurisdiction": "EU",
+ "website": "https://www.garanteprivacy.it/",
+ "relationships": [
+  {
+   "@id": "urn:uuid:1faddb30-fb6d-590b-83e3-157b89a5271f",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc0b8ce-fdc8-4a87-a3df-07ec84e23c05.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2c3fb54d-8f65-4fc3-9d46-191cf7b25047.jsonld",
+   "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9870847"
+  },
+  {
+   "@id": "urn:uuid:891003b7-2e2e-5ead-b3aa-2ede4af8a5b7",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc0b8ce-fdc8-4a87-a3df-07ec84e23c05.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/76730e03-829d-4f85-ba87-baef4558fa77.jsonld",
+   "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432"
+  }
+ ]
+}

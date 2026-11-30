@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:5c8c2124-b48d-5891-a23f-a45c695a590c",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
+   "source": "https://www.federalregister.gov/documents/2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion"
+  },
+  {
    "@id": "urn:uuid:efa50e5e-e3fe-5373-843a-8c331708e8f3",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

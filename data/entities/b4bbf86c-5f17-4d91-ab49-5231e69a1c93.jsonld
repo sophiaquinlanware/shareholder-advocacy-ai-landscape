@@ -16,6 +16,15 @@
  "jurisdiction": "UK",
  "relationships": [
   {
+   "@id": "urn:uuid:52cc10c9-b97a-56ff-99d9-d08460c3c5da",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/666c34da-4d1a-474d-903d-6a1d4858f5e6.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4bbf86c-5f17-4d91-ab49-5231e69a1c93.jsonld",
+   "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-launches-investigation-into-x-over-grok-sexualised-imagery"
+  },
+  {
    "@id": "urn:uuid:ba8fd7a2-bbb7-5162-81ac-2570aac15937",
    "@type": "vocab:Relationship",
    "relation": "vocab:enables",

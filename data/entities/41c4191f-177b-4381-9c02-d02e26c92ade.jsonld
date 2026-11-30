@@ -14,5 +14,15 @@
  "kind": "rule",
  "actor": "Commerce Department, Bureau of Industry and Security",
  "jurisdiction": "US federal",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:1b89e676-634d-533b-a79f-da19a7b0a17d",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/41c4191f-177b-4381-9c02-d02e26c92ade.jsonld",
+   "source": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm"
+  }
+ ]
 }

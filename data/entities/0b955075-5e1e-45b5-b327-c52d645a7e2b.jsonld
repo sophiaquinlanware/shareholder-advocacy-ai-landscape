@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:e929a98f-7f81-5025-8139-caf488c79062",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b955075-5e1e-45b5-b327-c52d645a7e2b.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/news/eu-rules-general-purpose-ai-models-start-apply-bringing-more-transparency-safety-and-accountability"
+  },
+  {
    "@id": "urn:uuid:f147b228-d182-589f-a9b8-21af5d647d05",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

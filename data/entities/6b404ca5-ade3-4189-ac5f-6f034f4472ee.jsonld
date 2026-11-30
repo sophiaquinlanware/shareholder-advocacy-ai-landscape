@@ -14,5 +14,15 @@
  "kind": "policy",
  "actor": "IMDA and AI Verify Foundation",
  "jurisdiction": "Singapore",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:eb838857-04ae-5ea9-b179-e71398d571fc",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3baeb907-5cba-47e7-8cd2-168cffdf2757.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b404ca5-ade3-4189-ac5f-6f034f4472ee.jsonld",
+   "source": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/"
+  }
+ ]
 }

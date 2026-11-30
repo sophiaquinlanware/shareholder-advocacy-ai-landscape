@@ -16,6 +16,15 @@
  "jurisdiction": "China",
  "relationships": [
   {
+   "@id": "urn:uuid:6cc6e073-d8d1-5e5a-addd-4ecb366c930a",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/85af570d-12f9-4d16-94e5-5d80bbb113c5.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11fef9ea-eaee-4477-840e-f67be48f875b.jsonld",
+   "source": "https://www.cac.gov.cn/2026-04/28/c_1779119736411711.htm"
+  },
+  {
    "@id": "urn:uuid:ddadf6a5-244a-53bb-bc80-de6ad5f4e063",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

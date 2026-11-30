@@ -14,5 +14,15 @@
  "kind": "policy",
  "actor": "Oregon Governor Tina Kotek",
  "jurisdiction": "Oregon",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:b778b803-edef-56e2-8af8-d3c30c5d9b6d",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474ce680-fcc2-4645-a659-fdb472dbc364.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb848e4b-95de-4cdc-acbc-ad78334a3e40.jsonld",
+   "source": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3546"
+  }
+ ]
 }

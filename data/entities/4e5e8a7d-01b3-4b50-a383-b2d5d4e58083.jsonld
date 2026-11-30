@@ -14,5 +14,15 @@
  "kind": "rule",
  "actor": "Rep. Yvette Clarke; Sens. Ron Wyden and Cory Booker",
  "jurisdiction": "US federal",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:2b8b3b2d-fa53-516a-b0ac-e66139253d35",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d6d68d3-3c6d-4988-a596-7310975473a4.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e5e8a7d-01b3-4b50-a383-b2d5d4e58083.jsonld",
+   "source": "https://www.govinfo.gov/content/pkg/BILLS-116hr2231ih/html/BILLS-116hr2231ih.htm"
+  }
+ ]
 }

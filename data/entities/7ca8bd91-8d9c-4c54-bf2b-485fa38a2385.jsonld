@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:0e91d743-5e14-5b6d-96a7-61343b050dcb",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ca8bd91-8d9c-4c54-bf2b-485fa38a2385.jsonld",
+   "source": "https://news.ballotpedia.org/2026/08/24/sec-makes-shareholder-proposal-no-action-pause-permanent-2/"
+  },
+  {
    "@id": "urn:uuid:67a3eca5-74fb-5878-9942-bf5d1a1e6a04",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

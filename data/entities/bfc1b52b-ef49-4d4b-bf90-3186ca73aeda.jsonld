@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:b998f363-e619-584c-b7c9-c7a7db41824c",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld",
+   "source": "https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan"
+  },
+  {
    "@id": "urn:uuid:94306003-ac79-5d5d-938c-af96673a1ebd",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

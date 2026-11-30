@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:93ec2f91-0045-5bc0-b5ae-428af453fa35",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0ea8c9-fc5b-4cdc-852b-a479f457b979.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failing-prevent-minors-under-13"
+  },
+  {
    "@id": "urn:uuid:cb3482c5-6e5e-5a46-8d2f-1aada68ea75d",
    "@type": "vocab:Relationship",
    "relation": "vocab:citedBy",

@@ -16,6 +16,15 @@
  "jurisdiction": "Global",
  "relationships": [
   {
+   "@id": "urn:uuid:7ba9c96e-e731-5f69-bb5f-c2ae77b65f0a",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0cd999e0-baa4-4faa-a164-33931b7ad938.jsonld",
+   "source": "https://digitallibrary.un.org/record/4087699"
+  },
+  {
    "@id": "urn:uuid:45909c55-6272-5377-bf9c-d390ea0a02bb",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

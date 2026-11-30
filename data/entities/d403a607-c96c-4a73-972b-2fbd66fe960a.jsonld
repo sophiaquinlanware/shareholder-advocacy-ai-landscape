@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:17b21cde-de81-5c41-9ca7-dd331360cd4d",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d403a607-c96c-4a73-972b-2fbd66fe960a.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-prohibited-ai-practices"
+  },
+  {
    "@id": "urn:uuid:c2c2f3a9-5e2b-56db-b040-7869f8a15c92",
    "@type": "vocab:Relationship",
    "relation": "vocab:enables",

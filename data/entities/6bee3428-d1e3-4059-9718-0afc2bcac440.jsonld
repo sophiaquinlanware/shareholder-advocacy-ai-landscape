@@ -14,5 +14,24 @@
  "kind": "policy",
  "actor": "State Administration for Market Regulation; Standardization Administration of China (TC260)",
  "jurisdiction": "China",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:12c88156-09d4-5be3-a542-7a5003612776",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25fa7d26-11a8-4f29-94e4-0bd9e63f1cfd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6bee3428-d1e3-4059-9718-0afc2bcac440.jsonld",
+   "source": "https://www.secrss.com/articles/78325"
+  },
+  {
+   "@id": "urn:uuid:5f0a548f-5ddc-558b-923e-f387af2355fa",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b138cef6-0929-4af9-8140-125181b1c389.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6bee3428-d1e3-4059-9718-0afc2bcac440.jsonld",
+   "source": "https://www.secrss.com/articles/78325"
+  }
+ ]
 }

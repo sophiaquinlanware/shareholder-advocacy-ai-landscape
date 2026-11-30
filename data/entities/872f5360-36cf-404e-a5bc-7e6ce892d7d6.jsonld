@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:3c52619f-3fab-5d01-be2e-a4f8feeca808",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/872f5360-36cf-404e-a5bc-7e6ce892d7d6.jsonld",
+   "source": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens"
+  },
+  {
    "@id": "urn:uuid:efa50e5e-e3fe-5373-843a-8c331708e8f3",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

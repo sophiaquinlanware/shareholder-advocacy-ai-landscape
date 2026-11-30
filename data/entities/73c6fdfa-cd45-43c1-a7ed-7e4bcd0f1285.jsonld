@@ -16,6 +16,15 @@
  "jurisdiction": "Global",
  "relationships": [
   {
+   "@id": "urn:uuid:9cc8e81a-164a-5854-a8e9-ccde12f9c3c4",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2992f264-7ddd-405d-b1e3-8d0932101e3f.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
+   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024"
+  },
+  {
    "@id": "urn:uuid:f0850ca5-086b-51ce-9eb7-65e68e8cc235",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:b2b592f4-1617-52d0-9470-f183a0a150e6",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+   "source": "https://www.sec.gov/rules/proposed/2026/34-106383.pdf"
+  },
+  {
    "@id": "urn:uuid:67a3eca5-74fb-5878-9942-bf5d1a1e6a04",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

@@ -14,5 +14,15 @@
  "kind": "policy",
  "actor": "President Donald Trump",
  "jurisdiction": "US federal",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:f6f69a51-5771-5a94-bc61-e7d9794448f8",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/02750305-108f-4b8a-b8f9-ae4716addc6d.jsonld",
+   "source": "https://www.govinfo.gov/content/pkg/FR-2019-02-14/html/2019-02544.htm"
+  }
+ ]
 }

@@ -16,6 +16,15 @@
  "jurisdiction": "UK",
  "relationships": [
   {
+   "@id": "urn:uuid:c23b737e-ecc6-5598-a7ef-1c460a456917",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e0f60c5-326c-430a-9143-22e07e57414b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
+   "source": "https://www.legislation.gov.uk/ukpga/2023/50/contents"
+  },
+  {
    "@id": "urn:uuid:77177bb0-cc89-550c-95f2-8dc02668857a",
    "@type": "vocab:Relationship",
    "relation": "vocab:enables",

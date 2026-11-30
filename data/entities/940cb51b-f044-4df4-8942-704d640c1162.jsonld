@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/940cb51b-f044-4df4-8942-704d640c1162.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "940cb51b-f044-4df4-8942-704d640c1162",
+ "siteId": "gov-us-ostp",
+ "label": "White House Office of Science and Technology Policy",
+ "source": "https://www.whitehouse.gov/ostp/",
+ "jurisdiction": "US",
+ "website": "https://www.whitehouse.gov/ostp/",
+ "relationships": [
+  {
+   "@id": "urn:uuid:ef379a61-b2a9-5b43-bf03-62d41a2979f2",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:partOf",
+   "relationLabel": "part of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/940cb51b-f044-4df4-8942-704d640c1162.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
+   "source": "https://www.whitehouse.gov/ostp/"
+  },
+  {
+   "@id": "urn:uuid:01dcf63f-940f-523b-a4b1-521b11a5d1e4",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/940cb51b-f044-4df4-8942-704d640c1162.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/92abedb1-d8cf-4cbe-931a-049af18964bf.jsonld",
+   "source": "https://bidenwhitehouse.archives.gov/ostp/news-updates/2022/10/04/blueprint-for-an-ai-bill-of-rightsa-vision-for-protecting-our-civil-rights-in-the-algorithmic-age/"
+  }
+ ]
+}

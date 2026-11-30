@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:03838952-a540-5291-8609-5851a1354dca",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/135f1d12-9927-40f2-9889-784943f23773.jsonld",
+   "source": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/html/2025-14212.htm"
+  },
+  {
    "@id": "urn:uuid:932b0473-3632-535e-9127-bc7af5fb2216",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

@@ -14,5 +14,15 @@
  "kind": "policy",
  "actor": "Brazil Ministry of Science, Technology and Innovation (MCTI)",
  "jurisdiction": "Brazil",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:a4c603ce-9ee8-5237-a6aa-db1ad9916db6",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6bf867-8e8a-4635-8f35-6704f80748aa.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c394f634-730c-4f40-a119-93dc37e35bac.jsonld",
+   "source": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/inteligencia-artificial-estrategia-repositorio"
+  }
+ ]
 }

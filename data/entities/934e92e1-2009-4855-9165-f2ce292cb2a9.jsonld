@@ -16,6 +16,15 @@
  "jurisdiction": "Australia",
  "relationships": [
   {
+   "@id": "urn:uuid:82c7b5c1-8f88-51ef-8d0d-bf0683526d4e",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff2493c6-b98d-4e12-b244-89bfbc5cef5d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/934e92e1-2009-4855-9165-f2ce292cb2a9.jsonld",
+   "source": "https://consult.industry.gov.au/ai-regulatory-guardrails"
+  },
+  {
    "@id": "urn:uuid:180d0344-455f-5605-a2a8-84a834fbe82a",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

@@ -14,5 +14,15 @@
  "kind": "rule",
  "actor": "US government (Commerce)",
  "jurisdiction": "US federal",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:45097ce3-0153-5aab-9a57-6b133e0689d0",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4059a2f-7d69-4e47-8167-6b3fa637c9cc.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8f8b4020-bf7f-49dc-ad55-5833df9937d4.jsonld",
+   "source": "https://techcrunch.com/2025/04/15/us-government-imposes-license-requirement-on-nvidia-h20-exports"
+  }
+ ]
 }

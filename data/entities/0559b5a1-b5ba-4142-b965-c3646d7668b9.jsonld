@@ -16,6 +16,15 @@
  "jurisdiction": "Global",
  "relationships": [
   {
+   "@id": "urn:uuid:1814209d-349f-555f-bb58-f3e3fd9a1653",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
+   "source": "https://legalinstruments.oecd.org/api/instruments/OECD-LEGAL-0449"
+  },
+  {
    "@id": "urn:uuid:9621733c-d193-5df2-9fc1-ebcdd72bda8d",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

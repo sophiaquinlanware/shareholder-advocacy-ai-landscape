@@ -14,5 +14,15 @@
  "kind": "policy",
  "actor": "Japan Ministry of Economy, Trade and Industry (METI)",
  "jurisdiction": "Japan",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:59373857-ae96-5c43-aa03-0a330ea66bb5",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a8a88d46-e5a6-4d71-9894-4731902e4ba8.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7316f635-4618-4d9b-b955-b6fd304bb10a.jsonld",
+   "source": "https://web.archive.org/web/20231028173640/https://www.meti.go.jp/english/press/2022/0128_003.html"
+  }
+ ]
 }

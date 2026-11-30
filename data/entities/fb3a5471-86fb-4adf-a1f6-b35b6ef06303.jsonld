@@ -14,5 +14,15 @@
  "kind": "rule",
  "actor": "Utah Legislature; Governor Spencer Cox",
  "jurisdiction": "Utah",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:cd82ea81-e0a7-51e9-a1d3-1cd375a8fd7c",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c93336f7-bfa2-4fef-afc1-8ba937bff984.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fb3a5471-86fb-4adf-a1f6-b35b6ef06303.jsonld",
+   "source": "https://le.utah.gov/~2024/bills/static/SB0149.html"
+  }
+ ]
 }

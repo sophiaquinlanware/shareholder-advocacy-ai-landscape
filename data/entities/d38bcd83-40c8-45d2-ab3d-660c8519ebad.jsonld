@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:7b804e2e-6e9c-5c1a-9354-0547964296fa",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d38bcd83-40c8-45d2-ab3d-660c8519ebad.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/faqs/ai-continent-action-plan-qa"
+  },
+  {
    "@id": "urn:uuid:94ace7fc-749b-5de1-a5bc-319dbbbfe146",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

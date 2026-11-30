@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:c17ee00c-7ac6-51a4-87a3-1b4552d7bc3e",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05518509-49f9-4ed4-8e5b-15c14af0f1e4.jsonld",
+   "source": "https://sec.gov/newsroom/speeches-statements/corpfin-statement-rule-14a-8-process-081426"
+  },
+  {
    "@id": "urn:uuid:c10d156b-4819-52c4-90b9-1ec6ebbe89e6",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

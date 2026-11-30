@@ -16,6 +16,15 @@
  "jurisdiction": "Colorado",
  "relationships": [
   {
+   "@id": "urn:uuid:c8ddc4fd-6140-574d-bbce-b61055e64278",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12bebcf-1e5c-488a-80d9-cf614322d592.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b1cef61-10b4-44e4-ab52-322611141cea.jsonld",
+   "source": "https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189"
+  },
+  {
    "@id": "urn:uuid:5e872421-3573-5677-ad38-c8c232d580a2",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

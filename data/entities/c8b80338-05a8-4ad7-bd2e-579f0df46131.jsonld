@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:6ffad6b8-007d-5e74-b189-40f9ccfcc9e6",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1920d70c-f9b6-48f4-8a9a-0438183e8e2b.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8b80338-05a8-4ad7-bd2e-579f0df46131.jsonld",
+   "source": "https://www.edpb.europa.eu/news/news/2024/edpb-opinion-ai-models-gdpr-principles-support-responsible-ai_en"
+  },
+  {
    "@id": "urn:uuid:188033f7-d3e1-5110-bd95-f0f0402b42c4",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

@@ -16,6 +16,15 @@
  "jurisdiction": "Texas",
  "relationships": [
   {
+   "@id": "urn:uuid:9f88caad-cddc-50ba-93bb-26d9af13cb8c",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3a324fc-0b6a-4cb0-9b0e-2d976f8cd66c.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/624eeb8c-9b17-482e-a04b-5caee53fc02f.jsonld",
+   "source": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB01057F.htm"
+  },
+  {
    "@id": "urn:uuid:d9e41293-e6ae-5105-b959-cae0edb9f95c",
    "@type": "vocab:Relationship",
    "relation": "vocab:citedBy",

@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d37fd49-ec48-4c3c-8660-8aa762669e5a.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "5d37fd49-ec48-4c3c-8660-8aa762669e5a",
+ "siteId": "gov-us-cfpb",
+ "label": "Consumer Financial Protection Bureau",
+ "source": "https://www.consumerfinance.gov/",
+ "jurisdiction": "US",
+ "website": "https://www.consumerfinance.gov/",
+ "relationships": [
+  {
+   "@id": "urn:uuid:f959c148-5666-5e14-8e40-a3ffe7eee37e",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d37fd49-ec48-4c3c-8660-8aa762669e5a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/64a71da8-4302-4bc4-8649-9250c95f5a3c.jsonld",
+   "source": "https://www.consumerfinance.gov/compliance/circulars/circular-2022-03-adverse-action-notification-requirements-in-connection-with-credit-decisions-based-on-complex-algorithms/"
+  },
+  {
+   "@id": "urn:uuid:c3ecf851-cbee-582b-859a-121c2300ad89",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d37fd49-ec48-4c3c-8660-8aa762669e5a.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/023558c9-cf1e-426d-9712-f3ecf91e56b9.jsonld",
+   "source": "https://www.ftc.gov/news-events/news/press-releases/2023/04/ftc-chair-khan-officials-doj-cfpb-eeoc-release-joint-statement-ai"
+  }
+ ]
+}

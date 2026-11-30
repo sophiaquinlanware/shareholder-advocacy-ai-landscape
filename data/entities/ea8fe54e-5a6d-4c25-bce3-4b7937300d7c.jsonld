@@ -16,6 +16,15 @@
  "jurisdiction": "Global",
  "relationships": [
   {
+   "@id": "urn:uuid:4dfc01f6-53ad-56ef-93ca-6875b157a5e6",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea8fe54e-5a6d-4c25-bce3-4b7937300d7c.jsonld",
+   "source": "https://web.archive.org/web/2024/https://press.un.org/en/2024/ga12641.doc.htm"
+  },
+  {
    "@id": "urn:uuid:45909c55-6272-5377-bf9c-d390ea0a02bb",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

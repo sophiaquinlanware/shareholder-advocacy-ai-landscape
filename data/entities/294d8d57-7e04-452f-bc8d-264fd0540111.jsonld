@@ -14,5 +14,15 @@
  "kind": "milestone",
  "actor": "National Institute of Standards and Technology",
  "jurisdiction": "US federal",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:5630bd4f-9b5a-5682-9b21-7f221c5fe0c6",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/010d0b85-770a-40a5-9e45-d07f6c4b1816.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/294d8d57-7e04-452f-bc8d-264fd0540111.jsonld",
+   "source": "https://www.nist.gov/news-events/news/2024/02/biden-harris-administration-announces-first-ever-consortium-dedicated-ai"
+  }
+ ]
 }

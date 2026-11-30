@@ -16,6 +16,15 @@
  "jurisdiction": "China",
  "relationships": [
   {
+   "@id": "urn:uuid:c05d54de-9926-5007-9ef7-640dd1495d98",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25fa7d26-11a8-4f29-94e4-0bd9e63f1cfd.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/86f3f9a1-f7b0-404a-8eab-3ee7b5c75cb4.jsonld",
+   "source": "https://www.samr.gov.cn/xw/zj/art/2024/art_ed4d3090401741a0894e475d35db652b.html"
+  },
+  {
    "@id": "urn:uuid:f013baa0-1064-55d6-9344-64825594cc1e",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

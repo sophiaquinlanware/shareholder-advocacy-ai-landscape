@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:e4b73dc8-99e6-5b2e-ad02-95f4628e81c6",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
+   "source": "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en"
+  },
+  {
    "@id": "urn:uuid:f147b228-d182-589f-a9b8-21af5d647d05",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

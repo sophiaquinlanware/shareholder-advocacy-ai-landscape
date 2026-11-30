@@ -16,6 +16,15 @@
  "jurisdiction": "US federal",
  "relationships": [
   {
+   "@id": "urn:uuid:55be5c72-0e6f-529f-97e7-fb2aa6785bc6",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0472c3fb-fb21-4525-974c-eb110ff2f1c2.jsonld",
+   "source": "https://www.whitehouse.gov/presidential-actions/2025/07/preventing-woke-ai-in-the-federal-government/"
+  },
+  {
    "@id": "urn:uuid:6b315050-1cbe-528b-8d32-c90527a341fa",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

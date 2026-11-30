@@ -16,6 +16,15 @@
  "jurisdiction": "EU",
  "relationships": [
   {
+   "@id": "urn:uuid:f5f9e943-c9f1-5dd9-8e24-25385d00b214",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1bafff1-1fe8-4644-a7a1-98b03e81f98d.jsonld",
+   "source": "https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada"
+  },
+  {
    "@id": "urn:uuid:94ace7fc-749b-5de1-a5bc-319dbbbfe146",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

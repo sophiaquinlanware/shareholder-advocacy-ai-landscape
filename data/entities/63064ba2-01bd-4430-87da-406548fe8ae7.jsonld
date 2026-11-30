@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63064ba2-01bd-4430-87da-406548fe8ae7.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "63064ba2-01bd-4430-87da-406548fe8ae7",
+ "siteId": "gov-african-union",
+ "label": "African Union",
+ "source": "https://au.int/",
+ "jurisdiction": "Global",
+ "website": "https://au.int/",
+ "relationships": [
+  {
+   "@id": "urn:uuid:0b36934d-75c1-596f-9c6e-88244a3c3ab8",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63064ba2-01bd-4430-87da-406548fe8ae7.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/38248b2d-0b4c-40bf-932b-135d841aa22a.jsonld",
+   "source": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy"
+  }
+ ]
+}

@@ -188,6 +188,10 @@
    "@id": "vocab:holdsSharesIn",
    "@type": "@id"
   },
+  "issued": {
+   "@id": "vocab:issued",
+   "@type": "@id"
+  },
   "joinedAnInvestorLetterTo": {
    "@id": "vocab:joinedAnInvestorLetterTo",
    "@type": "@id"
@@ -218,6 +222,10 @@
   },
   "parentCompany": {
    "@id": "vocab:parentCompany",
+   "@type": "@id"
+  },
+  "partOf": {
+   "@id": "vocab:partOf",
    "@type": "@id"
   },
   "proposalAt": {
@@ -301,6 +309,7 @@
   "fundVotes": "vocab:fundVotes",
   "fundVotesHeldBack": "vocab:fundVotesHeldBack",
   "jurisdiction": "vocab:jurisdiction",
+  "jurisdictionDetail": "vocab:jurisdictionDetail",
   "kind": "vocab:kind",
   "lane": "vocab:lane",
   "meetingDate": "vocab:meetingDate",

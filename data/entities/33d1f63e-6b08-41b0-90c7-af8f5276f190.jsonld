@@ -14,5 +14,15 @@
  "kind": "policy",
  "actor": "ISO and IEC",
  "jurisdiction": "Global",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:c8f285f5-72a8-5e7b-bd54-adb6204b3e34",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b08d43e4-f0cf-4c88-a195-8d8a65f5cf24.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33d1f63e-6b08-41b0-90c7-af8f5276f190.jsonld",
+   "source": "https://www.iso.org/standard/42001"
+  }
+ ]
 }

@@ -16,6 +16,15 @@
  "jurisdiction": "Ireland (EU)",
  "relationships": [
   {
+   "@id": "urn:uuid:6c53e384-60c1-54c2-a33b-a7c6c988fd0e",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c27af74b-93e0-44c2-81c4-9cedc04dea04.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7cff7aa4-0bf4-49bf-9aa9-3c1171c68ae6.jsonld",
+   "source": "https://www.dataprotection.ie/news-media/latest-news/dpcs-engagement-meta-ai"
+  },
+  {
    "@id": "urn:uuid:188033f7-d3e1-5110-bd95-f0f0402b42c4",
    "@type": "vocab:Relationship",
    "relation": "vocab:ledTo",

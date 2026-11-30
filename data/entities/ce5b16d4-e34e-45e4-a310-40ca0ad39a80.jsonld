@@ -14,5 +14,15 @@
  "kind": "policy",
  "actor": "Utah Legislature",
  "jurisdiction": "Utah",
- "relationships": []
+ "relationships": [
+  {
+   "@id": "urn:uuid:044ba1fc-b71b-54b1-aa3f-d8b4482b2f83",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c93336f7-bfa2-4fef-afc1-8ba937bff984.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ce5b16d4-e34e-45e4-a310-40ca0ad39a80.jsonld",
+   "source": "https://le.utah.gov/Session/2026/bills/enrolled/HB0076.pdf"
+  }
+ ]
 }

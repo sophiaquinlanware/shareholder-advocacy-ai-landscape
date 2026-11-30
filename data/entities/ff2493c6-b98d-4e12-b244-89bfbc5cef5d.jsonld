@@ -1,0 +1,53 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff2493c6-b98d-4e12-b244-89bfbc5cef5d.jsonld",
+ "@type": [
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "ff2493c6-b98d-4e12-b244-89bfbc5cef5d",
+ "siteId": "gov-au-government",
+ "label": "Australian Government",
+ "source": "https://www.australia.gov.au/",
+ "jurisdiction": "Other",
+ "jurisdictionDetail": "Australia",
+ "website": "https://www.australia.gov.au/",
+ "relationships": [
+  {
+   "@id": "urn:uuid:ca474d70-ca81-5b2a-9765-46b5c56b0ed0",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:partOf",
+   "relationLabel": "part of",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5820329-2bc8-4287-933c-92918bb9a14d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff2493c6-b98d-4e12-b244-89bfbc5cef5d.jsonld",
+   "source": "https://www.esafety.gov.au/"
+  },
+  {
+   "@id": "urn:uuid:9834f587-a411-573a-9726-1b72a7c4c722",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff2493c6-b98d-4e12-b244-89bfbc5cef5d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/145ddbce-6b6a-40dc-b350-1960f9fc26c9.jsonld",
+   "source": "https://web.archive.org/web/20251125210755/https://www.industry.gov.au/publications/australias-artificial-intelligence-ethics-principles"
+  },
+  {
+   "@id": "urn:uuid:82c7b5c1-8f88-51ef-8d0d-bf0683526d4e",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff2493c6-b98d-4e12-b244-89bfbc5cef5d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/934e92e1-2009-4855-9165-f2ce292cb2a9.jsonld",
+   "source": "https://consult.industry.gov.au/ai-regulatory-guardrails"
+  },
+  {
+   "@id": "urn:uuid:392489e2-c125-58c8-88a8-fec568fda3cc",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff2493c6-b98d-4e12-b244-89bfbc5cef5d.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1f5c45c-ce24-439b-b6f4-6b77359c4fd3.jsonld",
+   "source": "https://www.industry.gov.au/publications/national-ai-plan"
+  }
+ ]
+}
