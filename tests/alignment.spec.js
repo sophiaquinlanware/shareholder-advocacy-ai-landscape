@@ -92,6 +92,9 @@ test("Effects of AI governance coverage: least governed first, toggles recompute
   // Hovering a cell lists its instruments.
   await page.locator("#tab-topics .cv-c").last().hover();
   await expect(page.locator("#cv-tip")).toBeVisible();
+  // Rows can be the effects inside each area.
+  await page.locator('#tab-topics [data-cv-rows="effects"]').click();
+  await expect(rows).toHaveCount(41);
   // The raw tables can be downloaded.
   await expect(page.locator('#tab-topics a[href*="inventory/instruments.csv"]')).toHaveCount(1);
 });

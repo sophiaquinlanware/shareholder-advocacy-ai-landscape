@@ -180,7 +180,7 @@ def main():
     out = {
         "about": "Built by scripts/build_inventory.py from data/instruments.json and data/proposals.json; do not edit.",
         "meta": meta,
-        "source_note": inst.get("about"),
+        "source_note": "Instruments researched in November 2026, each with the source for its status and enforcement; shareholder proposals from 2023 are added from the site's proposal records.",
         "areas": [{"id": a["id"], "label": a["label"], "about": a["about"],
                    "effects": [{"id": ef["id"], "label": ef["label"]} for ef in a["effects"]]} for a in areas],
         "instruments": [{k: r.get(k) for k in ("id", "name", "jurisdictions", "jurisdiction_detail", "issuer", "instrument_type",

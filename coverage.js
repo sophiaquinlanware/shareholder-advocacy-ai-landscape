@@ -31,7 +31,7 @@
   const year = (d) => String(d || "").slice(0, 4);
 
   function draw(box) {
-    const S = { juris: "US", status: "in_force", lever: false, area: null };
+    const S = { juris: "US", status: "in_force", lever: false, area: null, rows: "areas" };
     let INV = null;
     box.innerHTML = `<p class="status-note" role="status">Loading…</p>`;
     fetch("data/inventory.json").then((r) => r.json()).then((d) => { INV = d; render(); }).catch(() => { box.innerHTML = `<p class="status-note">The governance inventory did not load.</p>`; });
@@ -41,8 +41,12 @@
     const included = (i) => (S.juris === "Any" || (i.jurisdictions || []).includes(S.juris))
       && (i.status === "in_force" || (S.status === "all" && (i.status === "adopted_not_yet_in_force" || i.status === "proposed")));
     function metrics() {
-      return INV.areas.map((a) => {
-        const list = INV.instruments.filter((i) => included(i) && (i.areas || []).some((t) => t.area === a.id));
+      // Rows are the seven areas, or the effects inside them (owner, 2026-11-30: the gaps show at the level of effects).
+      const units = S.rows === "effects"
+        ? INV.areas.flatMap((ar) => ar.effects.map((ef) => ({ id: ef.id, label: ef.label, about: ar.label, area: ar.label, match: (t) => (t.effect_ids || []).includes(ef.id) })))
+        : INV.areas.map((ar) => ({ id: ar.id, label: ar.label, about: ar.about, match: (t) => t.area === ar.id }));
+      return units.map((a) => {
+        const list = INV.instruments.filter((i) => included(i) && (i.areas || []).some(a.match));
         const by = Object.fromEntries(TYPES.map((t) => [t.id, list.filter((i) => i.instrument_type === t.id)]));
         const later = (t) => by[t].filter((i) => i.status !== "in_force").length;
         const binding = by.binding_law;
@@ -63,11 +67,11 @@
     // Binding law whose penalties are not yet recorded reads "Binding law", not "no penalties".
     const tierBadge = (m) => `<span class="cv-tier cv-t${m.tier}">${m.unconfirmed ? `Binding law<span class="cv-tier-note">penalties not yet recorded</span>` : esc(TIERS[m.tier].label)}</span>`;
     const tags = (m) => `${m.lever ? `<span class="cv-tag cv-tag-lever">Hold to commitments</span>` : ""}${m.thin ? `<span class="cv-tag">Thin evidence</span>` : ""}`;
-    const instLine = (i, area) => {
-      const t = (i.areas || []).find((x) => x.area === area);
+    const instLine = (i, unit) => {
+      const t = unit && (i.areas || []).find(unit.match);
       return `<li class="cv-inst${i.status !== "in_force" ? " cv-later" : ""}"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>
         <span class="ticker">${esc(i.issuer)}, ${esc(year(i.date))} · ${i.instrument_type === "investor_action" ? esc(i.notes || "") : `${esc(STATUS[i.status])} · ${esc(i.enforcement ? ENF[i.enforcement] : "Enforcement not recorded")}`}</span>
-        ${area && t ? `<span class="cv-prov">${esc(t.provision)}${t.coverage_note ? `: ${esc(t.coverage_note)}` : ""}</span>` : ""}
+        ${t ? `<span class="cv-prov">${esc(t.provision)}${t.coverage_note ? `: ${esc(t.coverage_note)}` : ""}</span>` : ""}
         ${i.enforcement_quote ? `<span class="cv-quote">“${esc(i.enforcement_quote)}”${i.enforcement_source ? ` <a href="${esc(i.enforcement_source)}" target="_blank" rel="noopener" class="src">source</a>` : ""}</span>` : ""}
         ${i.applies_to ? `<span class="cv-applies">Applies to: ${esc(i.applies_to)}</span>` : ""}</li>`;
     };
@@ -86,17 +90,18 @@
           <span class="cv-n">${n}</span>${later ? `<span class="cv-later-n">${later} not yet in force</span>` : ""}</td>`;
       };
       box.innerHTML = `<h3 class="cv-title">How each area of AI is governed, by type of instrument</h3>
-        <p class="status-note">Rows are the Effects of AI areas, least governed first. Each number counts the instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} in ${S.juris === "Any" ? "any jurisdiction, each counted once" : esc(jLabel)}. Select a row for every instrument behind it.</p>
+        <p class="status-note">Rows are ${S.rows === "effects" ? "the effects inside each Effects of AI area" : "the Effects of AI areas"}, least governed first. Each number counts the instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} in ${S.juris === "Any" ? "any jurisdiction, each counted once" : esc(jLabel)}. Select a row for every instrument behind it.</p>
         <p class="ticker cv-meta">Last updated ${esc(window.DATES ? window.DATES.long(meta.last_updated) : meta.last_updated)} · version ${esc(meta.version)} · ${INV.instruments.length} instruments in the inventory</p>${INV.source_note ? `<p class="note cv-meta">${esc(INV.source_note)}</p>` : ""}
         <div class="net-controls cv-controls">
+          ${seg("Rows", [["areas", "Areas"], ["effects", "Effects"]], S.rows)}
           ${seg("Jurisdiction", JURIS, S.juris)}
           ${seg("Status", [["in_force", "In force only"], ["all", "Include adopted and proposed"]], S.status)}
-          <label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only areas to hold to commitments</label>
+          <label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only ${S.rows === "effects" ? "effects" : "areas"} to hold to commitments</label>
         </div>
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table">
-          <thead><tr><th scope="col">Area</th><th scope="col" class="cv-tier-h">Strongest governance</th>${TYPES.map((t) => `<th scope="col"><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.label)}</span></th>`).join("")}</tr>
+          <thead><tr><th scope="col">${S.rows === "effects" ? "Effect" : "Area"}</th><th scope="col" class="cv-tier-h">Strongest governance</th>${TYPES.map((t) => `<th scope="col"><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.label)}</span></th>`).join("")}</tr>
           <tr class="cv-subhead"><td></td><td>Highest type present</td><td colspan="4">Shaded within each column, because commitments are far easier to make than laws. Hatched: no binding law.</td></tr></thead>
-          <tbody>${rows.map((m) => `<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button>${tags(m)}</th><td>${tierBadge(m)}</td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No area matches.</td></tr>`}</tbody>
+          <tbody>${rows.map((m) => `<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button>${m.a.area ? `<span class="ticker cv-of">${esc(m.a.area)}</span>` : ""}${tags(m)}</th><td>${tierBadge(m)}</td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No ${S.rows === "effects" ? "effect" : "area"} matches.</td></tr>`}</tbody>
         </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
         <div class="cv-tip" id="cv-tip" hidden></div>
         <section class="cv-sec"><h3 class="cv-title">Engagement priorities</h3>
@@ -149,7 +154,7 @@
       p.hidden = false;
       p.innerHTML = `<button type="button" class="net-close" data-cv-close aria-label="Close the panel">Close ×</button>
         <h4>${esc(m.a.label)}</h4><p class="status-note">${esc(m.a.about)}</p>${tierBadge(m)} ${tags(m)}
-        ${TYPES.map((t) => `<h5>${esc(t.label)} (${m.by[t.id].length})</h5>${m.by[t.id].length ? `<ul class="cv-list">${m.by[t.id].slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map((i) => instLine(i, id)).join("")}</ul>` : `<p class="note">None ${S.juris === "Any" ? "anywhere" : `in ${esc((JURIS.find((j) => j[0] === S.juris) || [])[1])}`} in this inventory.</p>`}`).join("")}`;
+        ${TYPES.map((t) => `<h5>${esc(t.label)} (${m.by[t.id].length})</h5>${m.by[t.id].length ? `<ul class="cv-list">${m.by[t.id].slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map((i) => instLine(i, m.a)).join("")}</ul>` : `<p class="note">None ${S.juris === "Any" ? "anywhere" : `in ${esc((JURIS.find((j) => j[0] === S.juris) || [])[1])}`} in this inventory.</p>`}`).join("")}`;
       box.querySelectorAll(".cv-row").forEach((r) => r.classList.toggle("on", r.dataset.cvArea === id));
     }
 
@@ -178,6 +183,7 @@
     });
     box.addEventListener("click", (e) => {
       const b = e.target.closest("button, input");
+      if (b && b.dataset.cvRows) { S.rows = b.dataset.cvRows; S.area = null; render(); return; }
       if (b && b.dataset.cvJurisdiction) { S.juris = b.dataset.cvJurisdiction; render(); return; }
       if (b && b.dataset.cvStatus) { S.status = b.dataset.cvStatus; render(); return; }
       if (b && b.id === "cv-lever") { S.lever = b.checked; render(); return; }
