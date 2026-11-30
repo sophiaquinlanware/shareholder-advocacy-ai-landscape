@@ -72,9 +72,8 @@
   const roleLabel = (c) => (window.ROLES ? window.ROLES.label(window.ROLES.roleOf(c)) : c.tier || "");
 
   // ---------- Grid: asks × companies (brainstorm) ----------
-  // In the planner (target = true) the chosen ask's row and company's column are banded and the chosen square is
-  // orange, so the target reads against how nearby squares have done (owner, 2026-11-27). The same grid, plain,
-  // is the tracker in Proposals and results.
+  // The tracker in Proposals and results draws this with target = false. The planner stopped showing it
+  // (owner, 2026-11-30); "This ask at other companies" in Where to focus carries the chosen ask's row instead.
   function grid(target = true) {
     const sel = target && S ? S : {};
     const cos = usCos();
@@ -152,6 +151,20 @@
     const trend = askYears.size
       ? `${[...askYears].map(([y, v]) => `${esc(y)}: ${pct(v)}`).join(", ")} (median support for this ask). All AI proposals: ${[...allYears].map(([y, v]) => `${esc(y)} ${pct(v)}`).join(", ")}.`
       : `No vote on this ask yet. All AI proposals: ${[...allYears].map(([y, v]) => `${esc(y)} ${pct(v)}`).join(", ")}.`;
+    // The same ask at other companies (owner, 2026-11-30: folded in from the grid that used to sit in the planner):
+    // highest support at each, leaving out filers critical of ESG; withdrawn, excluded or upcoming counted as filed.
+    const elsewhere = new Map();
+    D.proposals.filter((p) => p.ask_id === ask && p.company && p.company !== t && !idx.critical.has(p.id)).forEach((p) => {
+      const x = elsewhere.get(p.company) || { n: 0, best: null };
+      x.n += 1;
+      if (p.support_pct != null) x.best = Math.max(x.best ?? 0, p.support_pct);
+      elsewhere.set(p.company, x);
+    });
+    const coName = (tk) => (D.companies.find((x) => x.ticker === tk) || {}).name || tk;
+    const otherList = [...elsewhere].sort((a, b) => (b[1].best ?? -1) - (a[1].best ?? -1));
+    const othersLine = otherList.length
+      ? `${otherList.slice(0, 6).map(([tk, x]) => `${esc(coName(tk))} ${x.best != null ? `${Math.round(x.best)}%` : "filed, not voted"}`).join("; ")}${otherList.length > 6 ? `; and ${otherList.length - 6} more` : ""} (highest support at each). ${'<a href="#tracker">Every company</a>'}`
+      : "Not filed at any other company in this dataset.";
     const PW = D.pathways || {};
     const pc = (PW.public_companies || []).find((x) => String(x.ticker || "").split(/\s*\/\s*/).includes(t));
     const labName = (id) => ((PW.labs || []).find((l) => l.id === id) || {}).name || id;
@@ -169,6 +182,7 @@
         <div><dt>Already working on it</dt><dd>${orgs.length ? `${orgs.map((o) => esc(o.name)).join(", ")}. ${jump("pl-h-who", "All organizations")}` : "No filer on file for this ask or at this company."}</dd></div>
         <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? holders.map((h) => `${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}`).join("; ") : "None reported in this dataset."}</dd></div>
         <div><dt>Policy support</dt><dd>${cov.length ? `${plural(cov.length, "policy", "policies")} already require part of this ask${regions.length ? ` (${esc(regions.join(", "))})` : ""}. ${jump("pl-h-pol", "Details")}` : "No policy on the map requires part of this ask yet."}</dd></div>
+        <div><dt>This ask at other companies</dt><dd>${othersLine}</dd></div>
         <div><dt>Support over time</dt><dd>${trend}</dd></div>
         <div><dt>Frontier labs this company is tied to</dt><dd>${labsLine}</dd></div>
         <div><dt>Public opinion (polls)</dt><dd>${polls.length ? polls.map((p) => `<span class="pl-poll"><strong>${esc(p.result)}</strong> <span class="ticker">${esc(p.population || "")}${p.n ? `, n = ${Number(p.n).toLocaleString("en-US")}` : ""}; ${esc(p.pollster)}, fieldwork from ${esc(fmtMonth(p.fielded))}</span>${src(p.url)}${p.fit_note ? `<span class="note">${esc(p.fit_note)}</span>` : ""}</span>`).join("") : ((D.opinion && D.opinion.not_found) || {})[ask] ? esc(D.opinion.not_found[ask]) : "No sourced poll on file for this ask yet."}</dd></div>
@@ -407,7 +421,7 @@
     const c = coById(S.co);
     const out = document.getElementById("pl-out");
     const ready = c && S.ask;
-    out.innerHTML = ready ? `${focus(c, S.ask)}<p class="note pl-trk-link">Every ask at every company: <a href="#tracker">All AI proposals, each ask by company</a>.</p><div class="pl-grid">${record(c, S.ask)}${timing(c)}</div>${ideas(c, S.ask)}${organizations(c, S.ask, S.mine)}${tools(c, S.ask)}<div class="pl-grid">${yours(c, S.ask, S.mine)}${policy(S.ask)}</div>` : `<p class="pl-empty">Choose a company and an ask above, or a square in the grid, and the context for that engagement appears here.</p>${grid()}`;
+    out.innerHTML = ready ? `${focus(c, S.ask)}<p class="note pl-trk-link">Every ask at every company: <a href="#tracker">All AI proposals, each ask by company</a>.</p><div class="pl-grid">${record(c, S.ask)}${timing(c)}</div>${ideas(c, S.ask)}${organizations(c, S.ask, S.mine)}${tools(c, S.ask)}<div class="pl-grid">${yours(c, S.ask, S.mine)}${policy(S.ask)}</div>` : `<p class="pl-empty">Choose a company and an ask above, and the context for that engagement appears here.</p>`;
     out.querySelectorAll(".pl-add").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.org, n = idx.nodes.get(id), list = getList();
       const row = b.closest("tr"), record = row ? [...row.querySelectorAll(".pl-why > li > strong")].map((s) => s.textContent.replace(/:$/, "")).join("; ") : "";
@@ -453,8 +467,6 @@
       if (left < wrap.scrollLeft || right > wrap.scrollLeft + wrap.clientWidth) wrap.scrollLeft = Math.max(0, left - 40);
     }
     drawShortlist();
-    const mxBox = document.getElementById("pl-mx-box");
-    if (mxBox) mxBox.addEventListener("toggle", () => { S.gridOpen = mxBox.open; visit.set("planner-grid-open", mxBox.open); });
     if (!ready) { const docs = document.getElementById("pl-docs"); if (docs) docs.innerHTML = ""; return; }
     if (window.CAMPAIGNS) window.CAMPAIGNS.fill(out);
     if (window.PLANNER_TOOLS) window.PLANNER_TOOLS.fill(out, { coName: c.name, askLabel: askOf(S.ask).label, proposals: D.proposals, askOf, critical: idx.critical });

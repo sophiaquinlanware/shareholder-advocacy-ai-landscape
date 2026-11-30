@@ -119,10 +119,28 @@
           body += `<tr class="tp-heat-row" data-heat-ef="${esc(x.ef.id)}" tabindex="0" aria-label="${esc(x.ef.label)}: ${esc(HEAT_COLS.map((c, j) => `${c.label.join(" ").toLowerCase()} ${raw[i][j]}`).join(", "))}"><th scope="row">${esc(x.ef.label)}</th>${cells}</tr>`;
         });
       });
+      // Totals by area (owner, 2026-11-30: "a total section ... which sections have the most regulations and where they
+      // have the least"): each column summed over the area's effects, on its own count scale, plus how many effects in
+      // the area have no binding rule.
+      const tbin = (v) => (v <= 0 ? 0 : v <= 2 ? 1 : v <= 5 ? 2 : v <= 10 ? 3 : v <= 20 ? 4 : 5);
+      const totRows = areaIds.map((aid) => {
+        const ids = all.map((_, i) => i).filter((i) => all[i].a.id === aid);
+        const sums = HEAT_COLS.map((_, j) => ids.reduce((n, i) => n + raw[i][j], 0));
+        const noBinding = ids.filter((i) => raw[i][0] === 0).length;
+        return { label: all[ids[0]].a.label, sums, n: ids.length, noBinding };
+      });
+      const totCols = HEAT_COLS.map((_, j) => totRows.reduce((n, r) => n + r.sums[j], 0));
+      const totRow = (r, cls = "") => `<tr class="tp-tot-row${cls}"><th scope="row">${esc(r.label)}</th>${r.sums.map((v, j) => `<td class="tp-hc tp-hc-${cls ? 0 : tbin(v)}" title="${esc(r.label)}: ${esc(HEAT_COLS[j].unit(v))}">${v || ""}</td>`).join("")}<td class="tp-tot-gap">${r.noBinding}<span class="tp-hl-long"> of ${r.n}</span><span class="tp-hl-short">/${r.n}</span></td></tr>`;
+      const totals = `<h4 class="tp-tot-title">Totals by area</h4>
+        <table class="tp-heat-table tp-tot-table"><colgroup><col>${HEAT_COLS.map(() => `<col class="tp-hcol">`).join("")}<col class="tp-gapcol"></colgroup>
+        <thead><tr><th scope="col"><span class="visually-hidden">Area</span></th>${HEAT_COLS.map((c) => `<th scope="col"><span class="tp-hl-long">${esc(c.label[0])} ${esc(c.label[1])}</span><span class="tp-hl-short" aria-hidden="true">${esc(c.short)}</span></th>`).join("")}<th scope="col"><span class="tp-hl-long">Effects with no binding rule</span><span class="tp-hl-short">No binding rule</span></th></tr></thead>
+        <tbody>${totRows.map((r) => totRow(r)).join("")}${totRow({ label: "All areas", sums: totCols, n: all.length, noBinding: totRows.reduce((n, r) => n + r.noBinding, 0) }, " tp-tot-all")}</tbody></table>
+        <p class="tp-heat-leg">Totals scale: ${[["none", 0], ["1–2", 1], ["3–5", 2], ["6–10", 3], ["11–20", 4], ["21 or more", 5]].map(([t, n]) => `<span class="tp-heat-li"><span class="tp-k tp-hc-${n}"></span>${t}</span>`).join("")}</p>
+        <h4 class="tp-tot-title">Each effect</h4>`;
       const heads = HEAT_COLS.map((c) => `<th scope="col"><span class="tp-hl-long">${esc(c.label[0])} ${esc(c.label[1])}</span><span class="tp-hl-short" aria-hidden="true">${esc(c.short)}</span></th>`).join("");
       const legend = `<p class="tp-heat-leg">Count, one scale for every column: ${[["none", 0], ["1", 1], ["2", 2], ["3–4", 3], ["5–9", 4], ["10 or more", 5]].map(([t, n]) => `<span class="tp-heat-li"><span class="tp-k tp-hc-${n}"></span>${t}</span>`).join("")}</p>`;
       box.innerHTML = `<h3 class="tp-heat-title">How each effect of AI is being acted on (${all.length} effects)</h3>
-        <p class="status-note">Each row is an effect of AI and each column a way it is being acted on: rules, shareholder proposals and proposals that succeeded. Empty cells are where nothing has been done yet. Select a row for what has been done.</p>${legend}
+        <p class="status-note">Each row is an effect of AI and each column a way it is being acted on: rules, shareholder proposals and proposals that succeeded. Empty cells are where nothing has been done yet. Select a row for what has been done.</p>${totals}${legend}
         <table class="tp-heat-table"><colgroup><col>${HEAT_COLS.map(() => `<col class="tp-hcol">`).join("")}</colgroup><thead><tr><th scope="col"><span class="visually-hidden">Effect</span></th>${heads}</tr></thead><tbody>${body}</tbody></table>
         <p class="note">Rules and codes: the policy listed in each effect's record. Proposals filed: AI shareholder proposals under the recurring asks that cover the effect. Succeeded: won a majority of votes cast, or withdrawn after the company agreed to act; proposals lead-filed by filers critical of ESG are left out.</p>
         <div class="tp-heat-more" hidden></div>`;

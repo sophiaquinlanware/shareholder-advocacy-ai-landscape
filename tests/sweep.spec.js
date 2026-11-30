@@ -16,7 +16,7 @@ test("quick search opens a company with no ticker on its own profile", async ({ 
 
 test("a planner link with a ticker or a broken code still opens a plan", async ({ page }) => {
   await open(page, "/index.html?plan=MSFT~ask-ai-misinformation#planner");
-  await page.waitForSelector("#pl-out h3");
+  await page.waitForSelector("#pl-out h3, #pl-out .pl-empty");
   await expect(page.locator("#pl-co")).toHaveValue("microsoft");
   await expect(page.locator("#pl-ask")).toHaveValue("ask-ai-misinformation");
   await open(page, "/index.html?plan=%E0%A4%A#planner");
@@ -26,7 +26,7 @@ test("a planner link with a ticker or a broken code still opens a plan", async (
 test("copying a plan link shows a visible message", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
   await open(page, "/index.html#planner");
-  await page.waitForSelector("#pl-out h3");
+  await page.waitForSelector("#pl-out h3, #pl-out .pl-empty");
   await page.locator("#pl-copy").click();
   await expect(page.locator("#pl-copy-msg")).not.toBeEmpty();
   await expect(page.locator("#pl-copy-msg")).toBeVisible();

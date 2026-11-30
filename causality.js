@@ -114,14 +114,17 @@
     const top = 30, left = 10;
     const ev = C.events.filter(inView);
     if (!ev.length) { box.innerHTML = `<p class="status-note cz-empty">No events match these filters.</p>`; C.nodeSel = C.labelSel = C.linkSel = null; return; }
-    const W = Math.max(box.clientWidth || 900, 720, ev.length * 46);
+    // Room at the right for the latest event's label (owner, 2026-11-30: "make sure you can see the ending dot and what
+    // it says").
+    const RPAD = 280;
+    const W = Math.max(box.clientWidth || 900, 720, ev.length * 46) + RPAD;
     // Only lanes that hold events in the current view take space.
     const lanes = LANES.filter((l) => ev.some((e) => e.lane === l.key));
     const dates = ev.map((e) => new Date(e.date));
     // Time runs on a power scale (exponent 1.8) so the crowded recent months get more room than quiet years.
     const [t0, t1] = d3.extent(dates);
     const span = t1 - t0 || 1;
-    const xr = (d) => left + 20 + (W - left - 60) * ((d - t0) / span) ** 1.8;
+    const xr = (d) => left + 20 + (W - left - 40 - RPAD) * ((d - t0) / span) ** 1.8;
     // Spread events that land close together in the same lane so they don't overlap (offsets from the lane's
     // middle), then size each lane to its tallest stack, so a busy lane grows instead of spilling into the next.
     const placed = [];

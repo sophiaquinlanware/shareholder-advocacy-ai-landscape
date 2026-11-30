@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 async function open(page, query = "") {
   await page.goto(`/index.html${query}#planner`);
   await page.waitForLoadState("networkidle");
-  await page.waitForSelector("#pl-out h3");
+  await page.waitForSelector("#pl-out h3, #pl-out .pl-empty");
 }
 
 test("the planner opens blank, and a plan shows its parts", async ({ page }, info) => {
@@ -43,7 +43,7 @@ test("collaborators come with their reasons and sources, and the shortlist keeps
   await expect(page.locator("#pl-shortlist h3")).toHaveText("Your shortlist (1)");
   await expect(page.locator("#pl-export")).toBeVisible();
   await page.reload();
-  await page.waitForSelector("#pl-out h3");
+  await page.waitForSelector("#pl-out h3, #pl-out .pl-empty");
   await expect(page.locator("#pl-shortlist h3")).toHaveText("Your shortlist (1)");
 });
 
@@ -160,4 +160,13 @@ test("a new visit opens the planner blank, even if an earlier visit kept a plan"
   await open(page);
   await expect(page.locator("#pl-co")).toHaveValue("");
   await expect(page.locator("#pl-ask")).toHaveValue("");
+});
+
+test("Where to focus lists the same ask at other companies, with no grid in the planner", async ({ page }) => {
+  await page.goto("/index.html?plan=microsoft~ask-customer-due-diligence#planner");
+  await page.waitForLoadState("networkidle");
+  const focus = page.locator(".pl-focus");
+  await expect(focus).toContainText("This ask at other companies");
+  await expect(focus).toContainText("Amazon 37%");
+  await expect(page.locator("#tab-planner .pl-mx")).toHaveCount(0);
 });

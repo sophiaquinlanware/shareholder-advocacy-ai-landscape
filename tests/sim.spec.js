@@ -69,7 +69,7 @@ test("the ranking lists company-and-ask pairs and adds one to the plan", async (
 
 test("the planner hands its company and ask to the simulator", async ({ page }) => {
   await open(page, "/index.html?plan=amazon~ask-dc-climate-energy#planner");
-  await page.waitForSelector("#pl-out h3");
+  await page.waitForSelector("#pl-out h3, #pl-out .pl-empty");
   await page.locator("#pl-next").click();
   await expect(page.locator("#tab-simulate h2")).toHaveText("Scenario modelling");
   await expect(page.locator('#sim-plans select[data-f="co"]').first()).toHaveValue("AMZN");

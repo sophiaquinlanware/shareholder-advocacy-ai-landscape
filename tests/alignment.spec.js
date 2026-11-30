@@ -73,7 +73,9 @@ test("Effects of AI heatmap: one row per effect, in named groups, and a row open
   await expect(page.locator("#tab-topics .tp-heat-group").first()).toContainText(
     "AI safety and alignment of frontier models",
   );
-  await expect(page.locator("#tab-topics .tp-heat-table thead")).not.toContainText("Evidence");
+  await expect(page.locator("#tab-topics .tp-heat-table:not(.tp-tot-table) thead")).not.toContainText("Evidence");
+  // Totals by area: one row per area plus All areas.
+  await expect(page.locator("#tab-topics .tp-tot-all")).toContainText("All areas");
   await rows.first().click();
   await expect(page.locator("#tab-topics .tp-heat-more")).toContainText("What has been done");
 });

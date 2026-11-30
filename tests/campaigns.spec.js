@@ -33,7 +33,7 @@ test("Results fold under Every AI proposal: #outcomes opens it with the ladder a
 
 test("the planner shows the ladder for the chosen ask and the SEC's role in exclusions", async ({ page }) => {
   await open(page, "/index.html?plan=verisk-analytics~ask-ai-oversight-reporting#planner");
-  await page.waitForSelector("#pl-out h3");
+  await page.waitForSelector("#pl-out h3, #pl-out .pl-empty");
   await expect(page.locator("#pl-out .campaigns-slot")).toContainText("The engagement ladder here");
   const time = page.locator("#pl-h-time").locator("..");
   await expect(time).toContainText("SEC review if the company excludes your proposal");
