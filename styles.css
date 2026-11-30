@@ -1428,3 +1428,7 @@ a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
 @media (max-width: 760px) { .tp-eff { width: auto; } .tp-area th { display: block; } }
 .tp-detail td::before { display: none !important; }
 .tp-table .num + .ticker { margin-left: 4px; }
+.tp-units { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 8px; }
+.tp-unit { display: block; width: 12px; height: 12px; border-radius: 2px; }
+.tp-table thead th { position: sticky; top: var(--bar-h, 0px); background: var(--surface); z-index: 1; box-shadow: 0 1px 0 var(--line); }
+@media (min-width: 761px) { .tp-wrap { overflow: visible; } }

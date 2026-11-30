@@ -77,11 +77,12 @@
     const none = `<span class="tp-none">none</span>`;
     const row = (area, ef, flat, max) => {
       const st = stats(ef);
-      const seg = ACTIVE.filter((k) => st.rules[k]).map((k) => `<span class="tp-seg tp-seg-${k.replace(" ", "-")}" style="width:${(st.rules[k] / max.rules) * 100}%" title="${st.rules[k]} ${k}"></span>`).join("");
+      // One square per rule, by status: a count, not a share of some maximum (owner, 2026-11-29: "why is it out of three").
+      const seg = ACTIVE.flatMap((k) => Array.from({ length: st.rules[k] }, () => `<span class="tp-unit tp-seg-${k.replace(" ", "-")}" title="${k}"></span>`)).join("");
       return `<tr class="tp-row" data-area="${esc(area.id)}" data-ef="${esc(ef.id)}">
         <th scope="row" class="tp-eff"><button type="button" class="tp-ef" data-area="${esc(area.id)}" data-ef="${esc(ef.id)}" aria-expanded="false">${esc(ef.label)}</button>${flat ? `<span class="ticker tp-area-of">${esc(area.label)}</span>` : ""}</th>
         <td data-col="Evidence">${st.ev ? `<span class="num">${st.ev}</span> <span class="ticker">latest ${esc(st.latest)}</span>` : none}</td>
-        <td data-col="Rules that reach it">${st.nRules ? `<span class="tp-bar">${seg}</span><span class="num">${st.nRules}</span>` : none}</td>
+        <td data-col="Rules that reach it">${st.nRules ? `<span class="tp-units" aria-label="${st.nRules} rules">${seg}</span><span class="num">${st.nRules}</span>` : none}</td>
         <td data-col="Investor proposals filed">${st.filed ? `<span class="tp-bar"><span class="tp-seg tp-seg-filed" style="width:${(st.filed / max.filed) * 100}%"></span></span><span class="num">${st.filed}</span> <span class="ticker">${st.asks === 1 ? "1 ask" : `${st.asks} asks`}</span>` : st.asks ? `<span class="num">0</span> <span class="ticker">${st.asks === 1 ? "1 ask" : `${st.asks} asks`}, none filed</span>` : none}</td>
         <td data-col="Lab safety asks">${st.lab ? `<span class="num">${st.lab}</span>` : none}</td>
       </tr>`;
@@ -89,7 +90,7 @@
     const draw = (E) => {
       const areas = (E && E.areas) || [];
       const all = areas.flatMap((a) => (a.effects || []).map((ef) => ({ a, ef, st: stats(ef) })));
-      const max = { rules: Math.max(1, ...all.map((x) => x.st.nRules)), filed: Math.max(1, ...all.map((x) => x.st.filed)) };
+      const max = { filed: Math.max(1, ...all.map((x) => x.st.filed)) };
       let order = "area";
       const body = () => order === "area"
         ? areas.map((a) => `<tr class="tp-area"><th colspan="5" scope="colgroup">${esc(a.label)}<span class="tp-about">${esc(a.about)}</span></th></tr>${(a.effects || []).map((ef) => row(a, ef, false, max)).join("")}`).join("")
@@ -97,8 +98,8 @@
       el.innerHTML = `<h2>Effects of AI</h2>
         <div class="net-controls tp-controls"><div class="seg" role="group" aria-label="Order"><button type="button" data-order="area" aria-pressed="true">By area</button><button type="button" data-order="gaps" aria-pressed="false">Fewest asks first</button></div>
           <span class="tp-key" aria-hidden="true">Rules: <span class="tp-k tp-seg-in-force"></span>in force <span class="tp-k tp-seg-adopted"></span>adopted <span class="tp-k tp-seg-proposed"></span>proposed <span class="tp-k tp-seg-voluntary"></span>voluntary</span></div>
-        <div class="table-wrap"><table class="tp-table as-cards"><thead><tr><th scope="col">Effect</th><th scope="col">Evidence</th><th scope="col">Rules that reach it</th><th scope="col">Investor proposals filed</th><th scope="col">Lab safety asks</th></tr></thead><tbody>${body()}</tbody></table></div>
-        <p class="note">Proposals filed: AI shareholder proposals under the recurring asks that cover the effect, counted by this site; proposals lead-filed by filers critical of ESG are listed in each record. Bars share one scale per column.</p>`;
+        <div class="table-wrap tp-wrap"><table class="tp-table as-cards"><thead><tr><th scope="col">Effect</th><th scope="col">Evidence</th><th scope="col">Rules that reach it</th><th scope="col">Investor proposals filed</th><th scope="col">Lab safety asks</th></tr></thead><tbody>${body()}</tbody></table></div>
+        <p class="note">Proposals filed: AI shareholder proposals under the recurring asks that cover the effect, counted by this site; proposals lead-filed by filers critical of ESG are listed in each record. Rules: one square per rule this site found that reaches the effect, by status. Proposals filed: bars on one scale.</p>`;
       const tbody = el.querySelector(".tp-table tbody");
       el.addEventListener("click", (e) => {
         const o = e.target.closest("[data-order]");
