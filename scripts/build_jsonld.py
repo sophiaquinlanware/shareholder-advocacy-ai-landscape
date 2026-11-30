@@ -14,6 +14,7 @@ status; the entity at the other end is referred to by its UUID-based address, wh
 import json
 import re
 import shutil
+import uuid
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -56,6 +57,7 @@ def types_for(n):
 def context(relations, fields):
     ctx = {
         "@version": 1.1,
+        "@vocab": VOCAB,
         "cids": "https://ontology.commonapproach.org/cids#",
         "org": "http://www.w3.org/ns/org#",
         "prov": "http://www.w3.org/ns/prov#",
@@ -79,6 +81,7 @@ def context(relations, fields):
         "basis": "vocab:basis",
         "reviewStatus": "vocab:reviewStatus",
         "note": "rdfs:comment",
+        "proposal": {"@id": "vocab:proposal", "@type": "@id"},
     }
     for r in sorted(relations):
         ctx.setdefault(r.split(":")[-1] if ":" in r else r, {"@id": r, "@type": "@id"})
@@ -90,6 +93,9 @@ def context(relations, fields):
 def write(out):
     nodes = {n["id"]: n for n in out["nodes"]}
     url = lambda nid: ENT + nodes[nid]["uuid"] + ".jsonld"
+    # Proposals are referred to elsewhere by their graph id or their SEC record id (sec_id).
+    by_site = {nid: nid for nid, n in nodes.items() if n["type"] == "proposal"}
+    by_site.update({n["sec_id"]: nid for nid, n in nodes.items() if n["type"] == "proposal" and n.get("sec_id")})
     rel_term = {}
     for e in out["edges"]:
         rel_term.setdefault(e["type"], RELATIONS.get(e["type"], "vocab:" + camel(e["type"])))
@@ -99,10 +105,15 @@ def write(out):
     (DATA / "context.jsonld").write_text(json.dumps(ctx, indent=1, ensure_ascii=False) + "\n")
 
     touching = {nid: [] for nid in nodes}
+    seen_keys = {}
     for e in out["edges"]:
         if e["source"] not in nodes or e["target"] not in nodes:
             continue
-        st = {"@type": "vocab:Relationship", "relation": rel_term[e["type"]], "relationLabel": e["type"],
+        key = "|".join([nodes[e["source"]]["uuid"], e["type"], nodes[e["target"]]["uuid"],
+                        str(e.get("source_url") or ""), str(e.get("date") or e.get("as_of") or "")])
+        seen_keys[key] = seen_keys.get(key, 0) + 1  # edges that match on all of these get #2, #3 in build order
+        rid = uuid.uuid5(uuid.NAMESPACE_URL, key if seen_keys[key] == 1 else f"{key}|{seen_keys[key]}")
+        st = {"@id": f"urn:uuid:{rid}", "@type": "vocab:Relationship", "relation": rel_term[e["type"]], "relationLabel": e["type"],
               "subject": url(e["source"]), "object": url(e["target"])}
         if e.get("source_url"):
             st["source"] = e["source_url"]
@@ -132,6 +143,10 @@ def write(out):
         for k, v in n.items():
             if k not in SKIP and v not in (None, "", []):
                 doc[camel(k)] = v
+        for item in doc.get("voteHistory") or []:
+            target = by_site.get(item.get("proposal_id"))
+            if target:
+                item["proposal"] = url(target)
         doc["relationships"] = touching[nid]
         (folder / f"{n['uuid']}.jsonld").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
         index.append({"@id": url(nid), "uuid": n["uuid"], "siteId": nid, "label": n.get("label"), "@type": doc["@type"]})

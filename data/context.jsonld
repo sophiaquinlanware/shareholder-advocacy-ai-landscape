@@ -1,6 +1,7 @@
 {
  "@context": {
   "@version": 1.1,
+  "@vocab": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/vocab#",
   "cids": "https://ontology.commonapproach.org/cids#",
   "org": "http://www.w3.org/ns/org#",
   "prov": "http://www.w3.org/ns/prov#",
@@ -39,6 +40,10 @@
   "basis": "vocab:basis",
   "reviewStatus": "vocab:reviewStatus",
   "note": "rdfs:comment",
+  "proposal": {
+   "@id": "vocab:proposal",
+   "@type": "@id"
+  },
   "memberOf": {
    "@id": "org:memberOf",
    "@type": "@id"

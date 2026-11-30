@@ -1,13 +1,14 @@
 """Permanent UUIDs for every entity in the graph (docs/plans/2026-11-30-entity-jsonld.md).
 
 data/entity_ids.json is the registry. An entity gets a random UUID the first time the build sees its id, and keeps it
-for good: renaming its label changes nothing, and changing its id is done with scripts/rename_entity.py, which moves
-the UUID to the new id and keeps the old id as an alias. An id that disappears is marked retired; its UUID is never
-deleted and never given to anything else. The registry only grows.
+for good: renaming its label changes nothing; changing its id, or removing it, is done with scripts/rename_entity.py
+(rename, retire, revive). The build never decides these on its own: an id that disappears, or a new node that uses a
+former id, stops the build with what to do. A UUID is never deleted, changed or given to anything else.
 """
 
 import datetime as dt
 import json
+import os
 import uuid
 from pathlib import Path
 
@@ -18,10 +19,13 @@ ABOUT = ("Permanent identifiers for every entity in data/graph.json. Each UUID i
          "aliases. Retired entries stay so a UUID is never reused. Maintained by scripts/build_graph.py.")
 
 
-def load():
+def load(allow_new=False):
     if REGISTRY.exists():
         return json.loads(REGISTRY.read_text())
-    return {"about": ABOUT, "entities": {}}
+    if allow_new or os.environ.get("ENTITY_IDS_NEW") == "1":
+        return {"about": ABOUT, "entities": {}}
+    raise SystemExit("data/entity_ids.json is missing. Restore it from git; minting a new registry would give every "
+                     "entity a new UUID. (Only for a brand-new registry: set ENTITY_IDS_NEW=1.)")
 
 
 def save(reg):
@@ -31,54 +35,63 @@ def save(reg):
 
 
 def index(reg):
-    """Map every current id and every alias to its UUID; stop if two UUIDs claim the same id."""
-    by_id = {}
+    """Map every active id to its UUID; stop if two UUIDs claim the same id or alias."""
+    seen, active = {}, {}
     for u, e in reg["entities"].items():
         for i in [e["id"], *e.get("aliases", [])]:
-            if i in by_id and by_id[i] != u:
-                raise SystemExit(f"entity_ids.json: id {i} belongs to two UUIDs ({by_id[i]}, {u})")
-            by_id[i] = u
-    return by_id
+            if i in seen and seen[i] != u:
+                raise SystemExit(f"entity_ids.json: id {i} belongs to two UUIDs ({seen[i]}, {u})")
+            seen[i] = u
+        if not e.get("retired"):
+            active[e["id"]] = u
+    return active
+
+
+def former(reg):
+    """Ids that once belonged to a UUID and must not be handed to a new entity: aliases, and ids of retired entries."""
+    out = {}
+    for u, e in reg["entities"].items():
+        for a in e.get("aliases", []):
+            out[a] = u
+        if e.get("retired"):
+            out[e["id"]] = u
+    return out
 
 
 def assign(nodes, today=None):
-    """Give every node a 'uuid' field, adding new registry entries and retiring ids that are gone. Returns notes."""
+    """Give every node its permanent 'uuid'. New ids get a new UUID. Anything that could change or reuse a UUID stops
+    the build with what to do: an id that disappeared (renamed or removed?) or a new node using a former id."""
     today = today or dt.date.today().isoformat()
     reg = load()
-    before = {u: dict(e) for u, e in reg["entities"].items()}
-    by_id = index(reg)
-    notes = []
-    live = set()
+    active, old = index(reg), former(reg)
+    problems, live = [], set()
     for n in nodes.values():
-        u = by_id.get(n["id"])
+        nid = n["id"]
+        u = active.get(nid)
+        if u is None and nid in old:
+            problems.append(f"{nid} was formerly the id of UUID {old[nid]}. If it is that same entity, run "
+                            f"`python3 scripts/rename_entity.py revive {nid}`; if not, give the new entity a different id.")
+            continue
         if u is None:
             u = str(uuid.uuid4())
             while u in reg["entities"]:
                 u = str(uuid.uuid4())
-            reg["entities"][u] = {"id": n["id"], "label": n.get("label"), "type": n.get("type"), "first_seen": today}
-            by_id[n["id"]] = u
+            reg["entities"][u] = {"id": nid, "label": n.get("label"), "type": n.get("type"), "first_seen": today}
+            active[nid] = u
         if u in live:
-            raise SystemExit(f"entity_ids.json: {n['id']} and another node in the graph share UUID {u} (an id and its alias are both present)")
+            problems.append(f"{nid}: UUID {u} is already used by another node in this build")
+            continue
         e = reg["entities"][u]
-        if e["id"] != n["id"]:  # the node came back under a former id (an alias): it is still this entity
-            e.setdefault("aliases", [])
-            if e["id"] not in e["aliases"]:
-                e["aliases"].append(e["id"])
-            e["aliases"] = [a for a in e["aliases"] if a != n["id"]]
-            e["id"] = n["id"]
         e["label"], e["type"] = n.get("label"), n.get("type")
-        e.pop("retired", None)
         n["uuid"] = u
         live.add(u)
     for u, e in reg["entities"].items():
         if u not in live and not e.get("retired"):
-            e["retired"] = True
-            e["retired_on"] = today
-            notes.append(f"retired {e['id']} ({u}): no longer in the graph. If it was renamed, run scripts/rename_entity.py.")
-    # The registry only grows: no UUID from before may be missing now.
-    lost = set(before) - set(reg["entities"])
-    if lost:
-        raise SystemExit(f"entity_ids.json: UUIDs would be lost: {sorted(lost)[:5]}")
+            problems.append(f"{e['id']} (UUID {u}) is no longer in the graph. If its id changed, run "
+                            f"`python3 scripts/rename_entity.py rename {e['id']} NEW_ID`; if it was removed on purpose, "
+                            f"run `python3 scripts/rename_entity.py retire {e['id']}`.")
+    if problems:
+        raise SystemExit("Permanent UUIDs (data/entity_ids.json) need a decision; nothing was saved:\n  " + "\n  ".join(problems))
     index(reg)
     save(reg)
-    return notes
+    return []

@@ -72,3 +72,20 @@ Each file holds:
 | 1 | Registry, rename script, uuid on graph nodes | `data/entity_ids.json`, `scripts/build_graph.py`, `scripts/rename_entity.py` | Tests: rebuilding twice gives identical UUIDs; a rename keeps the UUID and records the alias; a removed id is retired, not deleted; a duplicate UUID stops the build |
 | 2 | JSON-LD export | `scripts/build_jsonld.py` (run at the end of build_graph), `data/context.jsonld`, `data/entities/` | Every file parses as JSON. A JSON-LD expansion of a sample with pyld (if available), or a structural check: each @id resolves to a file, and each relationship's other end exists |
 | 3 | Docs | SOURCES.md, DESIGN.md (data section), STATE.md | Review |
+
+## Revision 1 (after the result review: data engineering and linked data, 66 REVISE)
+
+1. **The build never changes or reuses a UUID on its own.**
+   - **Ids that disappear.** If an id is no longer in the graph, the build stops and names the command to run: `rename_entity.py rename OLD NEW` if the id changed, or `rename_entity.py retire ID` if the entity was removed on purpose.
+   - **Former ids.** A new node that uses a former id (an alias, or the id of a retired entity) also stops the build. If it is the same entity, `rename_entity.py revive ID` brings it back.
+   - **Missing registry.** If `data/entity_ids.json` is missing, the build stops instead of minting new UUIDs. Only `ENTITY_IDS_NEW=1` allows a fresh registry.
+   - **Weekly refresh.** The weekly refresh therefore fails, rather than silently minting new UUIDs, when a source id changes. A person then runs one of the three commands.
+2. **Lossless JSON-LD.**
+   - **Default vocabulary.** The context has `@vocab` set to this site's `vocab#`, so keys inside nested objects (fund votes, campaigns, sizes, steps) expand under it instead of being dropped.
+   - **Stable relationship ids.** Each relationship has a stable `@id` (`urn:uuid:`, a UUID v5 of its subject UUID, relation, object UUID, source and date, numbered when those match). Its two copies, one in each endpoint's file, therefore merge into one statement.
+   - **Vote history.** Items in a vote history carry the proposal's UUID address next to its site id.
+3. **Tests (`scripts/test_entity_jsonld.py`).**
+   - **Against the published registry.** It compares with the published registry (origin/main, else HEAD): no UUID may be lost or moved without a recorded rename.
+   - **Real commands.** On a scratch copy, it runs the real rename, retire and revive commands, and checks that a removed entity, a reused former id and a missing registry each stop the build.
+   - **Shape of the files.** It checks that every relationship has an `@id` and appears in exactly the two files it joins.
+4. **Not done.** A run through a JSON-LD processor (pyld or the npm `jsonld` package) to prove the expansion is lossless. Installing either package was blocked in this environment, so the structural test stands in for now.

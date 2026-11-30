@@ -120,10 +120,12 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 - Owner: "have each node/enties have its own jason ld ... uuid ... so that down the line if i refename cetrain nodes the uuid remains fixed". Plan: docs/plans/2026-11-30-entity-jsonld.md.
 - Every graph node has a `uuid`, held in `data/entity_ids.json`. That file only ever grows: aliases are kept, and retired entries stay.
 - `data/entities/<uuid>.jsonld` holds one file per entity: 1,258 files, about 7 MB. It also holds `index.jsonld`, and the shared context is `data/context.jsonld`. Each file lists its relationships, each with its source, quote, date and review status.
-- Renaming:
-  - Changing only a label needs nothing.
-  - To change an id, run `python3 scripts/rename_entity.py OLD NEW` before or after editing the source file.
-  - If an id disappears, the build prints "retired ..."; that is the cue to run the script.
+- Renaming a label needs nothing. The build never changes a UUID on its own:
+  - **An id disappears.** The build stops and names the command to run: `python3 scripts/rename_entity.py rename OLD NEW` (the id changed) or `... retire ID` (removed on purpose).
+  - **A new node uses a former id.** The build stops too. `... revive ID` brings it back if it is the same entity.
+  - **The registry file is missing.** The build stops.
+  - **The weekly refresh.** It fails in these cases instead of minting new UUIDs; a person runs one command and re-runs it.
+- **Relationships.** Each has a stable `urn:uuid` @id, so its two copies merge. The context has `@vocab`, so nested keys are never dropped.
 - The weekly refresh commits all of data/, so the registry is saved on every run.
 - Not done: JSON-LD expansion through a library (pyld could not be installed in this environment). The structural test stands in for it.
 14c. **Network on phones:** the PROPOSALS and AI COMPANIES, BY ROLE column headings overlap each other at 390 px. This was there before 18b388c; the UI session reported it on 2026-11-27.
