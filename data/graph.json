@@ -117,7 +117,7 @@
     "source_kind": "research firm estimate",
     "quote": "Microsoft and Google continued to post substantially higher growth rates than Amazon, while holding a 19% and 16% market share, respectively."
    },
-   "degree": 99
+   "degree": 105
   },
   {
    "id": "co-GOOGL",
@@ -282,7 +282,7 @@
     "source_kind": "research firm estimate",
     "quote": "Microsoft and Google continued to post substantially higher growth rates than Amazon, while holding a 19% and 16% market share, respectively."
    },
-   "degree": 102
+   "degree": 104
   },
   {
    "id": "co-META",
@@ -379,7 +379,7 @@
      "best_support": 17.02
     }
    ],
-   "degree": 74
+   "degree": 75
   },
   {
    "id": "co-AMZN",
@@ -477,7 +477,7 @@
     "source_kind": "research firm estimate",
     "quote": "Amazon retained the largest share of the Q3 worldwide market at 26%."
    },
-   "degree": 63
+   "degree": 69
   },
   {
    "id": "co-NVDA",
@@ -577,7 +577,7 @@
     "source_kind": "company release",
     "quote": "Full-year revenue rose 68% to a record $193.7 billion."
    },
-   "degree": 58
+   "degree": 59
   },
   {
    "id": "co-AAPL",
@@ -712,7 +712,7 @@
    "source_url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
    "next_proposal_deadline_source": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
    "next_proposal_deadline_note": "No annual meeting held yet as a public company, so no Rule 14a-8 date is set; the deadline is a reasonable time before the first proxy is sent.",
-   "degree": 2
+   "degree": 4
   },
   {
    "id": "co-SPCX",
@@ -759,7 +759,7 @@
    "basis_type": "safety commitment",
    "description": "2024: OpenAI signed the Frontier AI Safety Commitments (gov.uk Frontier AI Safety Commitments page)",
    "source_url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
-   "degree": 2
+   "degree": 4
   },
   {
    "id": "co-mistral-ai",
@@ -1134,7 +1134,7 @@
      "best_support": null
     }
    ],
-   "degree": 20
+   "degree": 21
   },
   {
    "id": "co-CRM",
@@ -2302,7 +2302,7 @@
    "tier": "labs",
    "description": "Alphabet's AI lab; builds Gemini models.",
    "source_url": "https://deepmind.google/about/",
-   "degree": 9
+   "degree": 11
   },
   {
    "id": "lab-msl",
@@ -2973,7 +2973,7 @@
    "description": "European asset manager; co-lead of WBA ethical AI coalition.",
    "website": "https://www.candriam.com",
    "source_url": "https://www.candriam.com",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "amundi",
@@ -3160,7 +3160,7 @@
    "description": null,
    "website": null,
    "source_url": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "degree": 34
+   "degree": 36
   },
   {
    "id": "calvert-research-and-management",
@@ -4667,7 +4667,7 @@
    "description": "Association of US asset owners and managers that advocates on corporate governance and shareowner rights.",
    "website": "https://www.cii.org",
    "source_url": "https://www.cii.org/staff",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "icgn",
@@ -5151,7 +5151,7 @@
    "description": "German asset manager that votes at company AGMs under its own proxy voting policy and keeps a separate engagement policy.",
    "website": "https://www.union-investment.com",
    "source_url": "https://cdn.dam.union-investment.de/601825_ProxyVotingPolicy_2024_E.pdf",
-   "degree": 5
+   "degree": 7
   },
   {
    "id": "dnb-asset-management",
@@ -17435,6 +17435,636 @@
    "degree": 1
   },
   {
+   "id": "ev-eu-gdpr-adopted",
+   "type": "policy",
+   "layer": "policy",
+   "label": "EU adopts the GDPR, with Article 22 on automated decisions",
+   "date": "2016-04-27",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "European Parliament and Council of the EU",
+   "jurisdiction": "EU",
+   "description": "Regulation (EU) 2016/679 is adopted on 27 April 2016. Article 22 gives people the right not to be subject to a decision based solely on automated processing, including profiling, that has legal or similarly significant effects.",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "degree": 2
+  },
+  {
+   "id": "ev-partnership-on-ai-founded",
+   "type": "response",
+   "layer": "policy",
+   "label": "Amazon, Google, Facebook, IBM and Microsoft form Partnership on AI",
+   "date": "2016-09-28",
+   "lane": "companies",
+   "kind": "milestone",
+   "actor": "Amazon, DeepMind/Google, Facebook, IBM, Microsoft",
+   "jurisdiction": "Global",
+   "description": "Five companies announce a non-profit, the Partnership on AI, to advance public understanding of AI and formulate best practices. It says it does not intend to lobby government or policymaking bodies.",
+   "source_url": "http://web.archive.org/web/20180531062809/https://www.partnershiponai.org/2016/09/industry-leaders-establish-partnership-on-ai-best-practices/",
+   "degree": 1
+  },
+  {
+   "id": "ev-fli-asilomar-principles",
+   "type": "public",
+   "layer": "public",
+   "label": "Future of Life Institute publishes the 23 Asilomar AI Principles",
+   "date": "2017-01-01",
+   "lane": "public",
+   "kind": "policy",
+   "actor": "Future of Life Institute",
+   "jurisdiction": "Global",
+   "description": "FLI publishes 23 AI principles developed with its Beneficial AI 2017 conference at Asilomar, covering research, ethics and values, and longer-term issues. Date is month only.",
+   "source_url": "https://futureoflife.org/open-letter/ai-principles/",
+   "degree": 0
+  },
+  {
+   "id": "ev-ca-pan-canadian-ai-strategy",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Canada's Budget 2017 funds the Pan-Canadian AI Strategy",
+   "date": "2017-03-22",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Government of Canada",
+   "jurisdiction": "Canada",
+   "description": "Budget 2017 proposes $125 million to launch a Pan-Canadian Artificial Intelligence Strategy for research and talent, delivered through CIFAR.",
+   "source_url": "https://www.budget.canada.ca/2017/docs/plan/chap-01-en.html",
+   "degree": 0
+  },
+  {
+   "id": "ev-cn-new-generation-ai-plan",
+   "type": "policy",
+   "layer": "policy",
+   "label": "China's State Council issues the New Generation AI Development Plan",
+   "date": "2017-07-08",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "State Council of China",
+   "jurisdiction": "China",
+   "description": "The State Council issues the plan (Guofa [2017] No. 35) on 8 July 2017, published 20 July 2017. Its 2025 goals include initially establishing AI laws and regulations, ethical norms and a policy system.",
+   "source_url": "https://www.gov.cn/zhengce/content/2017-07/20/content_5211996.htm",
+   "degree": 0
+  },
+  {
+   "id": "ev-eu-wp29-adm-guidelines",
+   "type": "policy",
+   "layer": "policy",
+   "label": "EU data regulators issue guidelines on automated decisions, profiling",
+   "date": "2017-10-03",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Article 29 Data Protection Working Party",
+   "jurisdiction": "EU",
+   "description": "The Article 29 Working Party adopts guidelines (WP251) on automated individual decision-making and profiling under the GDPR on 3 October 2017, revised and adopted again on 6 February 2018.",
+   "source_url": "https://ec.europa.eu/newsroom/article29/items/612053",
+   "degree": 1
+  },
+  {
+   "id": "ev-fi-age-of-ai",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Finland publishes its AI strategy report, Finland's Age of AI",
+   "date": "2017-12-18",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Finland Ministry of Economic Affairs and Employment",
+   "jurisdiction": "Finland",
+   "description": "The ministry publishes 'Finland's age of artificial intelligence', with objectives and recommended measures to make Finland a leading country in applying AI (publication 47/2017).",
+   "source_url": "https://web.archive.org/web/20201126215756/https://julkaisut.valtioneuvosto.fi/handle/10024/160391",
+   "degree": 0
+  },
+  {
+   "id": "ev-fr-ai-for-humanity",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Macron announces France's AI strategy with 1.5 billion euros",
+   "date": "2018-03-29",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "President of France",
+   "jurisdiction": "France",
+   "description": "At the Collège de France, President Macron sets out France's AI strategy under the AI for Humanity banner, with 1.5 billion euros of public funding.",
+   "source_url": "https://www.elysee.fr/emmanuel-macron/2018/03/29/discours-du-president-de-la-republique-sur-lintelligence-artificielle",
+   "degree": 0
+  },
+  {
+   "id": "ev-eu-gdpr-applies",
+   "type": "policy",
+   "layer": "policy",
+   "label": "GDPR starts to apply across the EU",
+   "date": "2018-05-25",
+   "lane": "government",
+   "kind": "milestone",
+   "actor": "European Union",
+   "jurisdiction": "EU",
+   "description": "Under Article 99, the General Data Protection Regulation applies from 25 May 2018, including its Article 22 rules on automated individual decision-making.",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+   "degree": 1
+  },
+  {
+   "id": "ev-in-niti-ai-strategy",
+   "type": "policy",
+   "layer": "policy",
+   "label": "NITI Aayog publishes India's National Strategy for AI, #AIforAll",
+   "date": "2018-06-01",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "NITI Aayog",
+   "jurisdiction": "India",
+   "description": "NITI Aayog publishes a discussion paper on a National Strategy for Artificial Intelligence under the #AIforAll brand, covering healthcare, agriculture, education, smart cities and mobility. Date is month only.",
+   "source_url": "https://www.niti.gov.in/node/708",
+   "degree": 0
+  },
+  {
+   "id": "ev-google-ai-principles-2018",
+   "type": "response",
+   "layer": "policy",
+   "label": "Google publishes its AI Principles",
+   "date": "2018-06-07",
+   "lane": "companies",
+   "kind": "policy",
+   "actor": "Google",
+   "jurisdiction": "Global",
+   "description": "Sundar Pichai publishes seven principles for Google's AI work and lists applications Google will not pursue, including weapons. Google updated the principles on 4 February 2025.",
+   "source_url": "https://blog.google/technology/ai/ai-principles/",
+   "degree": 1
+  },
+  {
+   "id": "ev-california-ccpa-signed",
+   "type": "policy",
+   "layer": "policy",
+   "label": "California enacts the Consumer Privacy Act (AB 375)",
+   "date": "2018-06-28",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "Governor of California",
+   "jurisdiction": "California",
+   "description": "The governor approves AB 375, the California Consumer Privacy Act of 2018, on 28 June 2018; it is chaptered the same day as Chapter 55, Statutes of 2018.",
+   "source_url": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=201720180AB375",
+   "degree": 0
+  },
+  {
+   "id": "ev-de-ai-strategy",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Germany's cabinet adopts a national AI strategy",
+   "date": "2018-11-15",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "German Federal Cabinet",
+   "jurisdiction": "Germany",
+   "description": "The cabinet adopts the AI strategy presented jointly by the economy, research and labour ministries, built on key points it approved on 18 July 2018.",
+   "source_url": "https://www.bundesregierung.de/breg-de/aktuelles/ki-als-markenzeichen-fuer-deutschland-1549732",
+   "degree": 0
+  },
+  {
+   "id": "ev-montreal-declaration",
+   "type": "public",
+   "layer": "public",
+   "label": "Montreal Declaration for Responsible Development of AI is launched",
+   "date": "2018-12-04",
+   "lane": "public",
+   "kind": "policy",
+   "actor": "Université de Montréal",
+   "jurisdiction": "Canada",
+   "description": "Université de Montréal academics release the Montreal Declaration, an ethical framework for AI drafted with more than 500 participants.",
+   "source_url": "http://web.archive.org/web/20181220180942/https://nouvelles.umontreal.ca/article/2018/12/04/la-declaration-de-montreal-sur-l-intelligence-artificielle-est-lancee-aujourd-hui/",
+   "degree": 0
+  },
+  {
+   "id": "ev-us-eo-13859",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Trump signs EO 13859 on American AI leadership",
+   "date": "2019-02-11",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "President Donald Trump",
+   "jurisdiction": "US federal",
+   "description": "Executive Order 13859, Maintaining American Leadership in Artificial Intelligence, set up the American AI Initiative across federal agencies.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2019-02-14/html/2019-02544.htm",
+   "degree": 0
+  },
+  {
+   "id": "ev-jp-human-centric-ai-principles",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Japan adopts the Social Principles of Human-Centric AI",
+   "date": "2019-03-29",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Japan Council for Integrated Innovation Strategy",
+   "jurisdiction": "Japan",
+   "description": "Japan's Integrated Innovation Strategy Promotion Council decides the Social Principles of Human-Centric AI on 29 March 2019.",
+   "source_url": "https://www8.cao.go.jp/cstp/ai/aigensoku.pdf",
+   "degree": 0
+  },
+  {
+   "id": "ev-ca-directive-adm",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Canada's Directive on Automated Decision-Making takes effect",
+   "date": "2019-04-01",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "Treasury Board of Canada Secretariat",
+   "jurisdiction": "Canada",
+   "description": "The federal directive on automated decision systems takes effect on 1 April 2019, with compliance required by 1 April 2020.",
+   "source_url": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592",
+   "degree": 0
+  },
+  {
+   "id": "ev-hermes-eos-ai-expectations",
+   "type": "response",
+   "layer": "policy",
+   "label": "Hermes EOS publishes investor expectations on responsible AI",
+   "date": "2019-04-01",
+   "lane": "investors",
+   "kind": "policy",
+   "actor": "Hermes EOS (Federated Hermes)",
+   "jurisdiction": "Global",
+   "description": "White paper set out principles and an engagement framework for investors on AI and data governance, treating AI as an ESG consideration; written with law firm Bryan Cave Leighton Paisner. Date is month only.",
+   "source_url": "http://web.archive.org/web/20221007124717/https://www.hermes-investment.com/uploads/2021/10/4f7c68d220b2d3e1b1c89fa0be3d9906/investors-expectations-on-responsible-artificial-intelligence-and-data-governance.pdf",
+   "degree": 1
+  },
+  {
+   "id": "ev-eu-hleg-ethics-guidelines",
+   "type": "policy",
+   "layer": "policy",
+   "label": "EU expert group presents Ethics Guidelines for Trustworthy AI",
+   "date": "2019-04-08",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "EU High-Level Expert Group on AI",
+   "jurisdiction": "EU",
+   "description": "The Commission's High-Level Expert Group on AI presents Ethics Guidelines for Trustworthy AI, after a December 2018 draft drew more than 500 comments.",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai",
+   "degree": 0
+  },
+  {
+   "id": "ev-us-aaa-2019",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Algorithmic Accountability Act of 2019 introduced in Congress",
+   "date": "2019-04-10",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "Rep. Yvette Clarke; Sens. Ron Wyden and Cory Booker",
+   "jurisdiction": "US federal",
+   "description": "H.R. 2231 and S. 1108 were introduced in the House and Senate on April 10, 2019. The bills would have required impact assessments of automated decision systems.",
+   "source_url": "https://www.govinfo.gov/content/pkg/BILLS-116hr2231ih/html/BILLS-116hr2231ih.htm",
+   "degree": 0
+  },
+  {
+   "id": "ev-sf-face-recognition-ban",
+   "type": "policy",
+   "layer": "policy",
+   "label": "San Francisco supervisors vote to ban city use of face recognition",
+   "date": "2019-05-14",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "San Francisco Board of Supervisors",
+   "jurisdiction": "San Francisco",
+   "description": "The Board passed Ordinance 103-19 (Acquisition of Surveillance Technology) on first reading on May 14, 2019 and finally on May 21; it makes it unlawful for city departments to obtain or use face recognition technology and took effect without the Mayor's signature on May 31, 2019.",
+   "source_url": "https://sfbos.archive.sf.gov/sites/default/files/o0103-19.pdf",
+   "degree": 0
+  },
+  {
+   "id": "ev-oecd-ai-principles-2019",
+   "type": "policy",
+   "layer": "policy",
+   "label": "OECD adopts its Recommendation on AI, the OECD AI Principles",
+   "date": "2019-05-22",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "OECD Council",
+   "jurisdiction": "Global",
+   "description": "The OECD Council adopts the Recommendation of the Council on Artificial Intelligence on 22 May 2019. It was last amended on 3 May 2024.",
+   "source_url": "https://legalinstruments.oecd.org/api/instruments/OECD-LEGAL-0449",
+   "degree": 2
+  },
+  {
+   "id": "ev-amazon-rekognition-votes-2019",
+   "type": "response",
+   "layer": "policy",
+   "label": "Amazon holders vote on two Rekognition facial recognition proposals",
+   "date": "2019-05-22",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Sisters of St. Joseph of Brentwood and co-filers; Harrington Investments; Amazon",
+   "jurisdiction": "US federal",
+   "description": "A proposal to halt sales of facial recognition to government agencies unless the board found no rights harms got about 2.5% of votes cast for and against; a proposal for an independent study of Rekognition's civil and human rights risks got about 28.2% (27.5% counting abstentions), per Amazon's 8-K. The Sisters of St. Joseph of Brentwood and four co-filers backed the first and Harrington Investments the second, per their SEC exempt solicitations.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872419000061/amzn-20190524x8xk.htm",
+   "degree": 2
+  },
+  {
+   "id": "ev-g20-ai-principles",
+   "type": "policy",
+   "layer": "policy",
+   "label": "G20 ministers endorse the G20 AI Principles",
+   "date": "2019-06-09",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "G20 trade and digital economy ministers",
+   "jurisdiction": "Global",
+   "description": "Meeting in Tsukuba, Japan on 8-9 June 2019, G20 ministers commit to a human-centered approach to AI guided by non-binding G20 AI Principles drawn from the OECD Recommendation on AI.",
+   "source_url": "http://www.g20.utoronto.ca/2019/2019-g20-trade.html",
+   "degree": 1
+  },
+  {
+   "id": "ev-cn-most-ai-governance-principles",
+   "type": "policy",
+   "layer": "policy",
+   "label": "China issues Governance Principles for New Generation AI",
+   "date": "2019-06-17",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "National New Generation AI Governance Expert Committee (MOST)",
+   "jurisdiction": "China",
+   "description": "The expert committee set up under the Ministry of Science and Technology releases the Governance Principles for New Generation AI: Developing Responsible AI.",
+   "source_url": "https://www.most.gov.cn/kjbgz/201906/t20190617_147107.html",
+   "degree": 0
+  },
+  {
+   "id": "ev-hermes-alphabet-ai-oversight-2019",
+   "type": "response",
+   "layer": "policy",
+   "label": "Hermes EOS asks Alphabet's board to strengthen AI oversight",
+   "date": "2019-06-19",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Hermes EOS (Federated Hermes)",
+   "jurisdiction": "US federal",
+   "description": "At Alphabet's annual meeting, Hermes EOS director Christine Chow called on the company to strengthen board oversight of its use of AI, per a notice Hermes filed with the SEC.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000108514619001758/hermes-alphabet061919.htm",
+   "degree": 1
+  },
+  {
+   "id": "ev-nl-sapai",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Netherlands sends its Strategic Action Plan for AI to parliament",
+   "date": "2019-10-08",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Netherlands Ministry of Economic Affairs and Climate Policy",
+   "jurisdiction": "Netherlands",
+   "description": "The state secretary for economic affairs sends the Strategic Action Plan for AI to the House of Representatives, together with a policy letter on AI, public values and human rights.",
+   "source_url": "https://zoek.officielebekendmakingen.nl/kst-26643-640.html",
+   "degree": 0
+  },
+  {
+   "id": "ev-au-ai-ethics-principles",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Australia publishes eight voluntary AI Ethics Principles",
+   "date": "2019-11-07",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Australian Department of Industry, Science and Resources",
+   "jurisdiction": "Australia",
+   "description": "The department publishes Australia's AI Ethics Principles on 7 November 2019. The principles are voluntary.",
+   "source_url": "https://web.archive.org/web/20251125210755/https://www.industry.gov.au/publications/australias-artificial-intelligence-ethics-principles",
+   "degree": 0
+  },
+  {
+   "id": "ev-sg-national-ai-strategy",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Singapore unveils its National AI Strategy",
+   "date": "2019-11-13",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Government of Singapore",
+   "jurisdiction": "Singapore",
+   "description": "Deputy Prime Minister Heng Swee Keat announces Singapore's National Artificial Intelligence Strategy on 13 November 2019.",
+   "source_url": "https://www.mddi.gov.sg/newsroom/national-artificial-intelligence-strategy-unveiled/",
+   "degree": 0
+  },
+  {
+   "id": "ev-kr-national-ai-strategy",
+   "type": "policy",
+   "layer": "policy",
+   "label": "South Korea announces its National Strategy for AI",
+   "date": "2019-12-17",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Government of South Korea",
+   "jurisdiction": "South Korea",
+   "description": "The government, led by the Ministry of Science and ICT with all ministries, announces the National Strategy for Artificial Intelligence on 17 December 2019.",
+   "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148868542",
+   "degree": 0
+  },
+  {
+   "id": "ev-illinois-ai-video-interview-act",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Illinois AI Video Interview Act takes effect",
+   "date": "2020-01-01",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "Illinois General Assembly",
+   "jurisdiction": "Illinois",
+   "description": "The Artificial Intelligence Video Interview Act (820 ILCS 42, P.A. 101-260) requires employers using AI analysis of video interviews to notify applicants, explain how the AI works and obtain consent.",
+   "source_url": "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=4015&ChapterID=68",
+   "degree": 0
+  },
+  {
+   "id": "ev-eu-ai-white-paper",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Commission publishes its White Paper on AI",
+   "date": "2020-02-19",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "European Commission",
+   "jurisdiction": "EU",
+   "description": "The Commission presents its data and AI strategies, and opens the White Paper on Artificial Intelligence for public consultation until 31 May 2020.",
+   "source_url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_20_273",
+   "degree": 0
+  },
+  {
+   "id": "ev-amazon-surveillance-votes-2020",
+   "type": "response",
+   "layer": "policy",
+   "label": "About 32% back Amazon surveillance tech due diligence proposals",
+   "date": "2020-05-27",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Sisters of St. Joseph of Brentwood and co-filers (Investor Advocates for Social Justice); Amazon",
+   "jurisdiction": "US federal",
+   "description": "A proposal for an independent report on customer due diligence for Amazon's surveillance and computer vision products got about 32.1% of votes cast for and against, and a repeat Rekognition study proposal about 32.0%, per Amazon's 8-K.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000015/amznx2020x05x29x8k.htm",
+   "degree": 2
+  },
+  {
+   "id": "ev-ibm-exits-facial-recognition",
+   "type": "response",
+   "layer": "policy",
+   "label": "IBM tells Congress it has exited general-purpose facial recognition",
+   "date": "2020-06-08",
+   "lane": "companies",
+   "kind": "response",
+   "actor": "IBM",
+   "jurisdiction": "US federal",
+   "description": "CEO Arvind Krishna writes to members of Congress on racial justice reform and says IBM has sunset its general-purpose facial recognition and analysis software products.",
+   "source_url": "http://web.archive.org/web/2020id_/https://www.ibm.com/blogs/policy/facial-recognition-sunset-racial-justice-reforms/",
+   "degree": 1
+  },
+  {
+   "id": "ev-amazon-rekognition-moratorium",
+   "type": "response",
+   "layer": "policy",
+   "label": "Amazon pauses police use of Rekognition for one year",
+   "date": "2020-06-10",
+   "lane": "companies",
+   "kind": "response",
+   "actor": "Amazon",
+   "jurisdiction": "US federal",
+   "description": "Amazon announces a one-year moratorium on police use of its Rekognition facial recognition technology, with exceptions for groups fighting human trafficking and finding missing children.",
+   "source_url": "https://www.aboutamazon.com/news/policy-news-views/we-are-implementing-a-one-year-moratorium-on-police-use-of-rekognition",
+   "degree": 1
+  },
+  {
+   "id": "ev-msft-no-police-face-recognition",
+   "type": "response",
+   "layer": "policy",
+   "label": "Microsoft won't sell facial recognition to US police without a law",
+   "date": "2020-06-11",
+   "lane": "companies",
+   "kind": "response",
+   "actor": "Microsoft",
+   "jurisdiction": "US federal",
+   "description": "Microsoft president Brad Smith says at a Washington Post event that Microsoft will not sell facial recognition to US police departments until there is a national law, and calls on Congress to regulate it.",
+   "source_url": "https://www.pbs.org/newshour/nation/microsoft-joins-amazon-ibm-in-pausing-face-scans-for-police",
+   "degree": 1
+  },
+  {
+   "id": "ev-gpai-launch",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Global Partnership on AI launches with 15 founding members",
+   "date": "2020-06-15",
+   "lane": "government",
+   "kind": "milestone",
+   "actor": "Founding members of GPAI",
+   "jurisdiction": "Global",
+   "description": "Founding members, including Canada, France, Japan, the UK, the US and the EU, issue a joint statement launching the Global Partnership on Artificial Intelligence.",
+   "source_url": "https://www.canada.ca/en/innovation-science-economic-development/news/2020/06/joint-statement-from-founding-members-of-the-global-partnership-on-artificial-intelligence.html",
+   "degree": 0
+  },
+  {
+   "id": "ev-ch-ai-guidelines-federal",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Swiss Federal Council adopts AI guidelines for federal administration",
+   "date": "2020-11-25",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Swiss Federal Council",
+   "jurisdiction": "Switzerland",
+   "description": "The Federal Council adopts guidelines on the use of AI by the federal administration, intended as a frame of reference.",
+   "source_url": "https://www.admin.ch/gov/de/start/dokumentation/medienmitteilungen.msg-id-81319.html",
+   "degree": 0
+  },
+  {
+   "id": "ev-de-ai-strategy-update",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Germany updates its AI strategy and raises funding to 5 billion euros",
+   "date": "2020-12-02",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "German Federal Cabinet",
+   "jurisdiction": "Germany",
+   "description": "The cabinet adopts an update to the 2018 AI strategy, raising funding to 2025 from three to five billion euros.",
+   "source_url": "https://www.bundesregierung.de/breg-de/aktuelles/fortschreibung-ki-strategie-1824340",
+   "degree": 0
+  },
+  {
+   "id": "ev-us-eo-13960",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Trump signs EO 13960 on trustworthy AI in federal government",
+   "date": "2020-12-03",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "President Donald Trump",
+   "jurisdiction": "US federal",
+   "description": "Executive Order 13960, Promoting the Use of Trustworthy Artificial Intelligence in the Federal Government, set principles for federal agencies' use of AI. OMB memo M-25-21 in April 2025 still cites it.",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2020-12-08/html/2020-27065.htm",
+   "degree": 0
+  },
+  {
+   "id": "ev-us-naiia-2020",
+   "type": "policy",
+   "layer": "policy",
+   "label": "National AI Initiative Act of 2020 becomes law in the FY2021 NDAA",
+   "date": "2021-01-01",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "US Congress",
+   "jurisdiction": "US federal",
+   "description": "Division E of the FY2021 National Defense Authorization Act (Pub. L. 116-283), the National Artificial Intelligence Initiative Act of 2020, became law on January 1, 2021.",
+   "source_url": "https://www.govinfo.gov/content/pkg/PLAW-116publ283/html/PLAW-116publ283.htm",
+   "degree": 0
+  },
+  {
+   "id": "ev-br-ebia",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Brazil institutes its national AI strategy (EBIA)",
+   "date": "2021-04-06",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Brazil Ministry of Science, Technology and Innovation (MCTI)",
+   "jurisdiction": "Brazil",
+   "description": "MCTI Portaria No. 4.617 of 6 April 2021 instituted the Brazilian Artificial Intelligence Strategy (EBIA) and its thematic axes. Portaria No. 4.979 of 13 July 2021 amended its annex.",
+   "source_url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/inteligencia-artificial-estrategia-repositorio",
+   "degree": 0
+  },
+  {
+   "id": "ev-eu-ai-act-proposal",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Commission proposes the AI Act",
+   "date": "2021-04-21",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "European Commission",
+   "jurisdiction": "EU",
+   "description": "The Commission proposed the first EU legal framework on AI, COM(2021) 206, together with a new Coordinated Plan with member states. The proposal was later adopted as Regulation (EU) 2024/1689.",
+   "source_url": "https://ec.europa.eu/commission/presscorner/detail/en/IP_21_1682",
+   "degree": 1
+  },
+  {
+   "id": "ev-amazon-surveillance-votes-2021",
+   "type": "response",
+   "layer": "policy",
+   "label": "About 35% back Amazon customer due diligence proposal",
+   "date": "2021-05-26",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Sisters of St. Joseph of Brentwood and co-filers (Investor Advocates for Social Justice); Amazon",
+   "jurisdiction": "US federal",
+   "description": "The customer due diligence proposal on surveillance and computer vision products got about 35.3% of votes cast for and against, and the Rekognition study proposal about 34.3%, per Amazon's 8-K. Robeco and Friends Fiduciary were among the co-filers.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000012/amzn-20210526.htm",
+   "degree": 1
+  },
+  {
+   "id": "ev-candriam-frt-investor-statement",
+   "type": "response",
+   "layer": "policy",
+   "label": "50 investors sign Candriam-led statement on facial recognition",
+   "date": "2021-06-08",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Candriam and 49 other investors",
+   "jurisdiction": "Global",
+   "description": "Investors with more than $4.5 trillion under management signed the Investor Statement on Facial Recognition, starting a two-year engagement with companies that develop or use the technology on human rights risks and disclosure. The PRI welcomed the initiative.",
+   "source_url": "http://web.archive.org/web/20251111044859/https://www.candriam.com/siteassets/presspage/press/pressrelease/2021/06---2021/press-release-facial-recognition-initiative_uk_final.pdf",
+   "degree": 1
+  },
+  {
    "id": "ev-cn-pipl",
    "type": "policy",
    "layer": "policy",
@@ -17447,6 +18077,20 @@
    "description": "In force from November 1, 2021, it requires any company that uses personal data for automated decisions in China to keep those decisions transparent and fair, bars unreasonable price discrimination, and requires a non-personalized option or easy opt-out for automated content pushes and marketing (Article 24). People can demand an explanation of, and refuse, decisions made solely by automated means that significantly affect them.",
    "source_url": "http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html",
    "degree": 1
+  },
+  {
+   "id": "ev-uk-national-ai-strategy",
+   "type": "policy",
+   "layer": "policy",
+   "label": "UK publishes its National AI Strategy",
+   "date": "2021-09-22",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "UK Office for Artificial Intelligence, BEIS and DCMS",
+   "jurisdiction": "UK",
+   "description": "The UK government published its National AI Strategy on 22 September 2021.",
+   "source_url": "https://www.gov.uk/government/publications/national-ai-strategy",
+   "degree": 0
   },
   {
    "id": "ev-cn-ai-ethics-norms",
@@ -17477,6 +18121,34 @@
    "degree": 0
   },
   {
+   "id": "ev-unesco-ai-ethics-rec",
+   "type": "policy",
+   "layer": "policy",
+   "label": "UNESCO adopts Recommendation on the Ethics of AI",
+   "date": "2021-11-23",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "UNESCO General Conference",
+   "jurisdiction": "Global",
+   "description": "The 41st session of the UNESCO General Conference adopted the Recommendation on the Ethics of Artificial Intelligence on 23 November 2021. Member states are to apply it on a voluntary basis.",
+   "source_url": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence",
+   "degree": 0
+  },
+  {
+   "id": "ev-msft-lobbying-ai-vote-2021",
+   "type": "response",
+   "layer": "policy",
+   "label": "38% back Microsoft proposal on lobbying and its AI principles",
+   "date": "2021-11-30",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Sisters of St. Joseph of Peace and five co-filers; Microsoft",
+   "jurisdiction": "US federal",
+   "description": "Proposal asked Microsoft to report on whether its lobbying aligns with its policies on AI, human rights and racial justice, citing facial recognition and border work; it got 38.04% of votes cast, per Microsoft's 8-K.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312521343711/d205343d8k.htm",
+   "degree": 1
+  },
+  {
    "id": "ev-cn-algorithm-provisions",
    "type": "policy",
    "layer": "policy",
@@ -17489,6 +18161,104 @@
    "description": "In force from March 1, 2022 for any company using recommendation algorithms in Chinese internet services: users must be able to switch off personalization or delete profile tags, minors must not be pushed harmful content or induced into addiction, scheduling algorithms must protect gig workers' pay and rest, and unfair algorithmic price discrimination is banned. Services with public-opinion or social-mobilization capacity must file their algorithms with the CAC within 10 working days and undergo security assessments.",
    "source_url": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
    "degree": 3
+  },
+  {
+   "id": "ev-jp-meti-ai-governance-guidelines",
+   "type": "policy",
+   "layer": "policy",
+   "label": "METI issues AI governance guidelines ver. 1.1",
+   "date": "2022-01-28",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Japan Ministry of Economy, Trade and Industry (METI)",
+   "jurisdiction": "Japan",
+   "description": "METI compiled the Governance Guidelines for Implementation of AI Principles Ver. 1.1 and announced it on 28 January 2022.",
+   "source_url": "https://web.archive.org/web/20231028173640/https://www.meti.go.jp/english/press/2022/0128_003.html",
+   "degree": 0
+  },
+  {
+   "id": "ev-us-aaa-2022",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Algorithmic Accountability Act of 2022 introduced in Congress",
+   "date": "2022-02-03",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "Sens. Ron Wyden and Cory Booker; Rep. Yvette Clarke",
+   "jurisdiction": "US federal",
+   "description": "H.R. 6580 and S. 3572 were introduced on February 3, 2022. The bills would have required companies to assess the impacts of automated decision systems.",
+   "source_url": "https://www.govinfo.gov/content/pkg/BILLS-117hr6580ih/html/BILLS-117hr6580ih.htm",
+   "degree": 0
+  },
+  {
+   "id": "ev-amazon-surveillance-votes-2022",
+   "type": "response",
+   "layer": "policy",
+   "label": "About 40% back two Amazon surveillance technology proposals",
+   "date": "2022-05-25",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Investor Advocates for Social Justice co-filers; Amazon",
+   "jurisdiction": "US federal",
+   "description": "The customer due diligence proposal got about 40.3% of votes cast for and against and the Rekognition study proposal about 40.7%, per Amazon's 8-K; the proxy shows both resolutions.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465922065872/tm2215904d1_8k.htm",
+   "degree": 1
+  },
+  {
+   "id": "ev-cfpb-circular-2022-03",
+   "type": "policy",
+   "layer": "policy",
+   "label": "CFPB says complex algorithms do not excuse adverse action reasons",
+   "date": "2022-05-26",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Consumer Financial Protection Bureau",
+   "jurisdiction": "US federal",
+   "description": "Circular 2022-03 said creditors using complex algorithms must still give specific reasons for adverse credit actions under ECOA. The CFPB withdrew it on May 12, 2025.",
+   "source_url": "https://www.consumerfinance.gov/compliance/circulars/circular-2022-03-adverse-action-notification-requirements-in-connection-with-credit-decisions-based-on-complex-algorithms/",
+   "degree": 0
+  },
+  {
+   "id": "ev-alphabet-algorithm-vote-2022",
+   "type": "response",
+   "layer": "policy",
+   "label": "Alphabet algorithm disclosure proposal gets about 20% of votes",
+   "date": "2022-06-01",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Trillium Asset Management; Alphabet",
+   "jurisdiction": "US federal",
+   "description": "Trillium's proposal asked Alphabet for more information on its algorithmic systems, such as ad targeting and error rates; it got about 19.6% of votes cast for and against, per Alphabet's 8-K.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312522167375/d294315d8k.htm",
+   "degree": 2
+  },
+  {
+   "id": "ev-ca-bill-c27-tabled",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Canada tables Bill C-27 with the AI and Data Act",
+   "date": "2022-06-16",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "Government of Canada",
+   "jurisdiction": "Canada",
+   "description": "Bill C-27, the Digital Charter Implementation Act, 2022, which would enact the Artificial Intelligence and Data Act, had first reading in the House of Commons on 16 June 2022. The bill died when Parliament was prorogued on 6 January 2025.",
+   "source_url": "https://www.parl.ca/legisinfo/en/bill/44-1/c-27",
+   "degree": 1
+  },
+  {
+   "id": "ev-msft-rai-standard-v2",
+   "type": "response",
+   "layer": "policy",
+   "label": "Microsoft publishes Responsible AI Standard v2",
+   "date": "2022-06-21",
+   "lane": "companies",
+   "kind": "policy",
+   "actor": "Microsoft",
+   "jurisdiction": "Global",
+   "description": "Microsoft releases the second version of its Responsible AI Standard and limits access to its facial recognition services, retiring Azure Face features that infer emotional states and attributes such as gender and age.",
+   "source_url": "https://blogs.microsoft.com/on-the-issues/2022/06/21/microsofts-framework-for-building-ai-systems-responsibly/",
+   "degree": 1
   },
   {
    "id": "ev-cn-algorithm-registry",
@@ -17517,6 +18287,20 @@
    "description": "64 investors with $9.8 trillion launched an effort to engage 72 large corporate water users, including Alphabet, Amazon, Apple and Microsoft, on six Corporate Expectations for Valuing Water.",
    "source_url": "https://www.ceres.org/resources/news/ceres-launches-new-investor-led-effort-to-move-corporate-water-users-and-polluters-to-value-and-act-on-water-as-a-financial-risk",
    "degree": 2
+  },
+  {
+   "id": "ev-us-ai-bill-of-rights",
+   "type": "policy",
+   "layer": "policy",
+   "label": "White House releases Blueprint for an AI Bill of Rights",
+   "date": "2022-10-04",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "White House Office of Science and Technology Policy",
+   "jurisdiction": "US federal",
+   "description": "OSTP released a framework of five principles for automated systems: safe and effective systems, algorithmic discrimination protections, data privacy, notice and explanation, and human alternatives.",
+   "source_url": "https://bidenwhitehouse.archives.gov/ostp/news-updates/2022/10/04/blueprint-for-an-ai-bill-of-rightsa-vision-for-protecting-our-civil-rights-in-the-algorithmic-age/",
+   "degree": 0
   },
   {
    "id": "ev-cn-deep-synthesis-provisions",
@@ -17561,6 +18345,104 @@
    "degree": 3
   },
   {
+   "id": "ev-nist-ai-rmf-1",
+   "type": "policy",
+   "layer": "policy",
+   "label": "NIST releases AI Risk Management Framework 1.0",
+   "date": "2023-01-26",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "National Institute of Standards and Technology",
+   "jurisdiction": "US federal",
+   "description": "NIST released the AI RMF 1.0 for voluntary use in managing AI risks. NIST says it is being revised under the White House AI Action Plan.",
+   "source_url": "https://www.nist.gov/itl/ai-risk-management-framework",
+   "degree": 0
+  },
+  {
+   "id": "ev-fli-pause-letter",
+   "type": "public",
+   "layer": "public",
+   "label": "FLI open letter calls for six-month pause on giant AI experiments",
+   "date": "2023-03-22",
+   "lane": "public",
+   "kind": "campaign",
+   "actor": "Future of Life Institute",
+   "jurisdiction": "Global",
+   "description": "An open letter asks all AI labs to pause for at least six months the training of AI systems more powerful than GPT-4, and asks governments to impose a moratorium if labs do not.",
+   "source_url": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/",
+   "degree": 0
+  },
+  {
+   "id": "ev-uk-ai-white-paper",
+   "type": "policy",
+   "layer": "policy",
+   "label": "UK publishes AI regulation white paper",
+   "date": "2023-03-29",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "UK Department for Science, Innovation and Technology and Office for AI",
+   "jurisdiction": "UK",
+   "description": "The UK government published the white paper 'A pro-innovation approach to AI regulation' with a consultation that closed on 21 June 2023.",
+   "source_url": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach",
+   "degree": 0
+  },
+  {
+   "id": "ev-it-garante-chatgpt-limit",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Italian Garante orders temporary limit on ChatGPT",
+   "date": "2023-03-30",
+   "lane": "government",
+   "kind": "ruling",
+   "actor": "Garante per la protezione dei dati personali",
+   "jurisdiction": "Italy",
+   "description": "By an order of 30 March 2023, announced on 31 March, the Italian data protection authority imposed an immediate temporary limitation on OpenAI's processing of Italian users' data and opened an investigation. It cited no information to users, no legal basis for collecting data to train the models, and no age verification.",
+   "source_url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9870847",
+   "degree": 0
+  },
+  {
+   "id": "ev-us-joint-statement-automated-systems",
+   "type": "policy",
+   "layer": "policy",
+   "label": "FTC, DOJ, CFPB and EEOC issue joint statement on AI",
+   "date": "2023-04-25",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "FTC, DOJ Civil Rights Division, CFPB, EEOC",
+   "jurisdiction": "US federal",
+   "description": "The four agencies said they would apply their existing laws to automated systems, including those marketed as AI.",
+   "source_url": "https://www.ftc.gov/news-events/news/press-releases/2023/04/ftc-chair-khan-officials-doj-cfpb-eeoc-release-joint-statement-ai",
+   "degree": 0
+  },
+  {
+   "id": "ev-br-pl-2338-introduced",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Brazil AI bill PL 2338/2023 introduced in the Senate",
+   "date": "2023-05-03",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "Senator Rodrigo Pacheco",
+   "jurisdiction": "Brazil",
+   "description": "Senate President Rodrigo Pacheco filed PL 2338/2023, the Legal Framework for Artificial Intelligence, on 3 May 2023.",
+   "source_url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
+   "degree": 1
+  },
+  {
+   "id": "ev-g7-hiroshima-ai-process-launch",
+   "type": "policy",
+   "layer": "policy",
+   "label": "G7 leaders launch the Hiroshima AI Process",
+   "date": "2023-05-20",
+   "lane": "government",
+   "kind": "milestone",
+   "actor": "G7 leaders",
+   "jurisdiction": "G7",
+   "description": "In the Hiroshima Leaders' Communique, G7 leaders tasked ministers to establish the Hiroshima AI process through a G7 working group, with the OECD and GPAI, for discussions on generative AI by the end of 2023.",
+   "source_url": "https://web.archive.org/web/2023/https://www.whitehouse.gov/briefing-room/statements-releases/2023/05/20/g7-hiroshima-leaders-communique/",
+   "degree": 1
+  },
+  {
    "id": "ev-cn-micron-review",
    "type": "policy",
    "layer": "policy",
@@ -17573,6 +18455,62 @@
    "description": "The review office found Micron products sold in China posed serious network security risks to critical information infrastructure, so operators of that infrastructure must stop buying Micron products.",
    "source_url": "https://www.cac.gov.cn/2023-05/21/c_1686348043518073.htm",
    "degree": 0
+  },
+  {
+   "id": "ev-amazon-surveillance-votes-2023",
+   "type": "response",
+   "layer": "policy",
+   "label": "Amazon surveillance technology proposals get 34% and 37.5%",
+   "date": "2023-05-24",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Investor Advocates for Social Justice co-filers; Amazon",
+   "jurisdiction": "US federal",
+   "description": "The customer due diligence proposal got about 34.2% of votes cast for and against and the Rekognition study proposal about 37.5%, per Amazon's 8-K.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465923065457/tm2315877d1_8k.htm",
+   "degree": 1
+  },
+  {
+   "id": "ev-cais-extinction-statement",
+   "type": "public",
+   "layer": "public",
+   "label": "Center for AI Safety statement on AI extinction risk",
+   "date": "2023-05-30",
+   "lane": "public",
+   "kind": "campaign",
+   "actor": "Center for AI Safety",
+   "jurisdiction": "Global",
+   "description": "AI scientists and lab leaders sign a one-sentence statement that mitigating the risk of extinction from AI should be a global priority alongside pandemics and nuclear war.",
+   "source_url": "http://web.archive.org/web/20230530165843/https://www.safe.ai/press-release",
+   "degree": 0
+  },
+  {
+   "id": "ev-axon-taser-drone-vote-2023",
+   "type": "response",
+   "layer": "policy",
+   "label": "Axon TASER drone proposal gets about 14% of votes",
+   "date": "2023-05-31",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Open MIC and co-filers; Axon",
+   "jurisdiction": "US federal",
+   "description": "Proposal asked Axon to stop developing a remotely operated TASER drone, citing concerns raised by its own AI Ethics Board; it got about 13.7% of votes cast for and against, per Axon's 8-K.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1069183/000155837023010762/axon-20230531x8k.htm",
+   "degree": 0
+  },
+  {
+   "id": "ev-alphabet-algorithm-vote-2023",
+   "type": "response",
+   "layer": "policy",
+   "label": "Alphabet algorithm disclosure proposal returns, gets 17%",
+   "date": "2023-06-02",
+   "lane": "investors",
+   "kind": "campaign",
+   "actor": "Trillium Asset Management; Alphabet",
+   "jurisdiction": "US federal",
+   "description": "Trillium refiled its request for more disclosure on Alphabet's algorithmic systems; it got about 17.0% of votes cast for and against, per Alphabet's 8-K.",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312523163590/d442583d8k.htm",
+   "degree": 2
   },
   {
    "id": "ev-oecd-mne-guidelines-2023",
@@ -17631,6 +18569,34 @@
    "degree": 3
   },
   {
+   "id": "ev-us-voluntary-commitments-1",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Seven AI companies make voluntary commitments to the White House",
+   "date": "2023-07-21",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "White House; Amazon, Anthropic, Google, Inflection, Meta, Microsoft, OpenAI",
+   "jurisdiction": "US federal",
+   "description": "The Biden administration announced voluntary AI safety, security and trust commitments from Amazon, Anthropic, Google, Inflection, Meta, Microsoft and OpenAI.",
+   "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+   "degree": 1
+  },
+  {
+   "id": "ev-frontier-model-forum",
+   "type": "response",
+   "layer": "policy",
+   "label": "Anthropic, Google, Microsoft and OpenAI launch Frontier Model Forum",
+   "date": "2023-07-26",
+   "lane": "labs",
+   "kind": "milestone",
+   "actor": "Anthropic, Google, Microsoft, OpenAI",
+   "jurisdiction": "Global",
+   "description": "Four AI developers announce the Frontier Model Forum, an industry body on the safe and responsible development of frontier AI models.",
+   "source_url": "https://openai.com/index/frontier-model-forum/",
+   "degree": 1
+  },
+  {
    "id": "ev-eu-dsa-vlop-duties",
    "type": "policy",
    "layer": "policy",
@@ -17657,6 +18623,34 @@
    "description": "In force from December 1, 2023, companies and institutions doing AI research in ethically sensitive areas must set up ethics review committees, and research on algorithm models with public-opinion mobilization capacity or highly autonomous decision systems in risky settings needs additional expert review.",
    "source_url": "https://www.gov.cn/zhengce/zhengceku/202310/content_6908045.htm",
    "degree": 0
+  },
+  {
+   "id": "ev-us-voluntary-commitments-2",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Eight more AI companies join White House voluntary commitments",
+   "date": "2023-09-12",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "White House; Adobe, Cohere, IBM, Nvidia, Palantir, Salesforce, Scale AI, Stability",
+   "jurisdiction": "US federal",
+   "description": "Adobe, Cohere, IBM, Nvidia, Palantir, Salesforce, Scale AI and Stability signed on to the voluntary AI commitments.",
+   "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+   "degree": 1
+  },
+  {
+   "id": "ev-anthropic-rsp-2023",
+   "type": "response",
+   "layer": "policy",
+   "label": "Anthropic publishes its Responsible Scaling Policy",
+   "date": "2023-09-19",
+   "lane": "labs",
+   "kind": "policy",
+   "actor": "Anthropic",
+   "jurisdiction": "Global",
+   "description": "Anthropic publishes its Responsible Scaling Policy, which sets AI Safety Levels with safety requirements that rise with a model's potential for catastrophic harm.",
+   "source_url": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy",
+   "degree": 2
   },
   {
    "id": "ev-cn-global-ai-governance-initiative",
@@ -17715,6 +18709,20 @@
    "degree": 2
   },
   {
+   "id": "ev-un-hlab-ai-created",
+   "type": "policy",
+   "layer": "policy",
+   "label": "UN Secretary-General creates High-level Advisory Body on AI",
+   "date": "2023-10-26",
+   "lane": "government",
+   "kind": "milestone",
+   "actor": "UN Secretary-General",
+   "jurisdiction": "Global",
+   "description": "The Secretary-General announced the creation of an advisory body on the risks, opportunities and international governance of AI.",
+   "source_url": "https://web.archive.org/web/2023/https://press.un.org/en/2023/sga2236.doc.htm",
+   "degree": 1
+  },
+  {
    "id": "ev-g7-hiroshima-code",
    "type": "policy",
    "layer": "policy",
@@ -17726,7 +18734,7 @@
    "jurisdiction": "Global",
    "description": "Voluntary code asking organizations that build advanced AI to manage risks across the lifecycle, publish transparency reports on capabilities and limits, disclose governance and risk policies, and use content authentication.",
    "source_url": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems",
-   "degree": 2
+   "degree": 3
   },
   {
    "id": "ev-us-eo-14110",
@@ -17740,7 +18748,7 @@
    "jurisdiction": "US federal",
    "description": "Used the Defense Production Act to make developers of large dual-use foundation models report training plans and red-team results to Commerce, and directed agency guidance on bias, privacy and watermarking.",
    "source_url": "https://www.federalregister.gov/documents/2023/11/01/2023-24283/safe-secure-and-trustworthy-development-and-use-of-artificial-intelligence",
-   "degree": 2
+   "degree": 4
   },
   {
    "id": "ev-uk-bletchley-declaration",
@@ -17755,6 +18763,20 @@
    "description": "28 countries and the EU agreed that frontier AI developers have a strong responsibility for the safety of their systems, including through testing and evaluation. It is a nonbinding statement with no company duties.",
    "source_url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023",
    "degree": 1
+  },
+  {
+   "id": "ev-us-aisi-launch",
+   "type": "policy",
+   "layer": "policy",
+   "label": "US announces the AI Safety Institute",
+   "date": "2023-11-01",
+   "lane": "government",
+   "kind": "milestone",
+   "actor": "Vice President Kamala Harris; Department of Commerce",
+   "jurisdiction": "US federal",
+   "description": "In a London speech, Vice President Harris announced that the administration had established the United States AI Safety Institute.",
+   "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2023/11/01/remarks-by-vice-president-harris-on-the-future-of-artificial-intelligence-london-united-kingdom/",
+   "degree": 0
   },
   {
    "id": "ev-uk-aisi-launch",
@@ -17785,6 +18807,34 @@
    "degree": 0
   },
   {
+   "id": "ev-il-ai-policy",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Israel publishes its first AI regulation and ethics policy",
+   "date": "2023-12-01",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Israel Ministry of Innovation, Science and Technology",
+   "jurisdiction": "Israel",
+   "description": "The ministry, with the Ministry of Justice, published Israel's first policy on AI regulation and ethics, recommending steps for responsible AI innovation in the private sector. Date is month only.",
+   "source_url": "https://www.gov.il/BlobFolder/policy/ai_2023/en/Israels%20AI%20Policy%202023.pdf",
+   "degree": 0
+  },
+  {
+   "id": "ev-sg-nais-2",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Singapore launches National AI Strategy 2.0",
+   "date": "2023-12-04",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Government of Singapore",
+   "jurisdiction": "Singapore",
+   "description": "Deputy Prime Minister Lawrence Wong launched Singapore's second National AI Strategy (NAIS 2.0) on 4 December 2023, replacing the 2019 strategy.",
+   "source_url": "https://www.mddi.gov.sg/newsroom/04122023/",
+   "degree": 0
+  },
+  {
    "id": "ev-arjuna-msft-vote-2023",
    "type": "response",
    "layer": "policy",
@@ -17799,6 +18849,62 @@
    "degree": 2
   },
   {
+   "id": "ev-cjeu-schufa-scoring",
+   "type": "policy",
+   "layer": "policy",
+   "label": "EU Court of Justice rules credit scoring can be an automated decision",
+   "date": "2023-12-07",
+   "lane": "government",
+   "kind": "ruling",
+   "actor": "Court of Justice of the EU",
+   "jurisdiction": "EU",
+   "description": "In Case C-634/21 (SCHUFA), the Court held that credit scoring is an automated individual decision prohibited in principle by the GDPR where a lender gives it a determining role in granting credit.",
+   "source_url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2023-12/cp230186en.pdf",
+   "degree": 1
+  },
+  {
+   "id": "ev-eu-ai-act-political-deal",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Council and Parliament reach political deal on the AI Act",
+   "date": "2023-12-08",
+   "lane": "government",
+   "kind": "milestone",
+   "actor": "Council of the EU and European Parliament",
+   "jurisdiction": "EU",
+   "description": "The co-legislators reached a provisional agreement on the AI Act on 8 December 2023. The Commission welcomed it in a statement dated 9 December.",
+   "source_url": "https://ec.europa.eu/commission/presscorner/detail/en/IP_23_6473",
+   "degree": 2
+  },
+  {
+   "id": "ev-openai-preparedness-beta",
+   "type": "response",
+   "layer": "policy",
+   "label": "OpenAI adopts its Preparedness Framework (Beta)",
+   "date": "2023-12-18",
+   "lane": "labs",
+   "kind": "policy",
+   "actor": "OpenAI",
+   "jurisdiction": "Global",
+   "description": "OpenAI adopts the initial version of its Preparedness Framework, describing how it tracks, evaluates, forecasts and protects against catastrophic risks from more powerful models.",
+   "source_url": "http://web.archive.org/web/20231218183330/https://openai.com/safety/preparedness",
+   "degree": 2
+  },
+  {
+   "id": "ev-us-aisic-launch",
+   "type": "policy",
+   "layer": "policy",
+   "label": "NIST launches the AI Safety Institute Consortium",
+   "date": "2024-02-08",
+   "lane": "government",
+   "kind": "milestone",
+   "actor": "National Institute of Standards and Technology",
+   "jurisdiction": "US federal",
+   "description": "The Commerce Department launched the US AI Safety Institute Consortium at NIST with more than 200 member companies and organizations.",
+   "source_url": "https://www.nist.gov/news-events/news/2024/02/biden-harris-administration-announces-first-ever-consortium-dedicated-ai",
+   "degree": 0
+  },
+  {
    "id": "ev-apple-aflcio-vote-2024",
    "type": "response",
    "layer": "policy",
@@ -17811,6 +18917,34 @@
    "description": "Proposal sought a report on Apple's AI use and ethics. Apple said it already provides AI transparency. It received 37.5% of votes cast for and against, per Apple's 8-K.",
    "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000114036124010155/ny20022580x1_8k.htm",
    "degree": 1
+  },
+  {
+   "id": "ev-utah-sb149",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Utah governor signs the Artificial Intelligence Policy Act (SB 149)",
+   "date": "2024-03-13",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "Utah Legislature; Governor Spencer Cox",
+   "jurisdiction": "Utah",
+   "description": "S.B. 149, Artificial Intelligence Amendments, was signed by the governor on March 13, 2024.",
+   "source_url": "https://le.utah.gov/~2024/bills/static/SB0149.html",
+   "degree": 0
+  },
+  {
+   "id": "ev-eu-ai-act-ep-vote",
+   "type": "policy",
+   "layer": "policy",
+   "label": "European Parliament adopts the AI Act",
+   "date": "2024-03-13",
+   "lane": "government",
+   "kind": "milestone",
+   "actor": "European Parliament",
+   "jurisdiction": "EU",
+   "description": "Parliament approved the AI Act with 523 votes in favour, 46 against and 49 abstentions.",
+   "source_url": "https://www.europarl.europa.eu/news/en/press-room/20240308IPR19015/artificial-intelligence-act-meps-adopt-landmark-law",
+   "degree": 2
   },
   {
    "id": "ev-eu-eed-dc-reporting",
@@ -17855,6 +18989,20 @@
    "degree": 1
   },
   {
+   "id": "ev-us-omb-m-24-10",
+   "type": "policy",
+   "layer": "policy",
+   "label": "OMB issues M-24-10 on agency AI governance",
+   "date": "2024-03-28",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "Office of Management and Budget",
+   "jurisdiction": "US federal",
+   "description": "Memo M-24-10 directed federal agencies on AI governance and risk management for uses affecting rights and safety. OMB memo M-25-21 rescinded and replaced it on April 3, 2025.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2024/03/M-24-10-Advancing-Governance-Innovation-and-Risk-Management-for-Agency-Use-of-Artificial-Intelligence.pdf",
+   "degree": 1
+  },
+  {
    "id": "ev-cn-genai-registry",
    "type": "policy",
    "layer": "policy",
@@ -17894,6 +19042,34 @@
    "jurisdiction": "Global",
    "description": "Revised Recommendation on AI addresses general-purpose and generative AI, adding safety, information integrity and environmental sustainability. It is addressed to governments and is not binding on companies.",
    "source_url": "https://www.oecd.org/en/about/news/press-releases/2024/05/oecd-updates-ai-principles-to-stay-abreast-of-rapid-technological-developments.html",
+   "degree": 2
+  },
+  {
+   "id": "ev-colorado-sb24-205",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Colorado governor signs SB 24-205 on consumer protections for AI",
+   "date": "2024-05-17",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "Colorado General Assembly; Governor Jared Polis",
+   "jurisdiction": "Colorado",
+   "description": "Consumer Protections for Artificial Intelligence (SB 24-205) was signed by the governor on May 17, 2024.",
+   "source_url": "https://leg.colorado.gov/bills/sb24-205",
+   "degree": 1
+  },
+  {
+   "id": "ev-gdm-frontier-safety-framework",
+   "type": "response",
+   "layer": "policy",
+   "label": "Google DeepMind introduces its Frontier Safety Framework",
+   "date": "2024-05-17",
+   "lane": "labs",
+   "kind": "policy",
+   "actor": "Google DeepMind",
+   "jurisdiction": "Global",
+   "description": "Google DeepMind sets out Critical Capability Levels in autonomy, biosecurity, cybersecurity and ML R&D, with early-warning evaluations and mitigation plans, aiming for full implementation by early 2025.",
+   "source_url": "https://deepmind.google/discover/blog/introducing-the-frontier-safety-framework/",
    "degree": 1
   },
   {
@@ -17909,6 +19085,20 @@
    "description": "Voluntary pledges by AI developers to publish safety frameworks setting risk thresholds and mitigations, and to report on how they meet them, with frameworks due before the next summit in France.",
    "source_url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
    "degree": 20
+  },
+  {
+   "id": "ev-eu-ai-act-council-approval",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Council gives final approval to the AI Act",
+   "date": "2024-05-21",
+   "lane": "government",
+   "kind": "milestone",
+   "actor": "Council of the EU",
+   "jurisdiction": "EU",
+   "description": "The Council approved the AI Act, the last step in its adoption before signature and publication.",
+   "source_url": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/",
+   "degree": 3
   },
   {
    "id": "ev-meta-genai-vote-2024",
@@ -17995,6 +19185,20 @@
    "degree": 2
   },
   {
+   "id": "ev-au-continental-ai-strategy",
+   "type": "policy",
+   "layer": "policy",
+   "label": "African Union endorses Continental AI Strategy",
+   "date": "2024-07-19",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "African Union Executive Council",
+   "jurisdiction": "African Union",
+   "description": "The AU Executive Council endorsed the Continental AI Strategy at its 45th Ordinary Session in Accra, Ghana, held 18-19 July 2024.",
+   "source_url": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy",
+   "degree": 1
+  },
+  {
    "id": "ev-cn-green-dc-action-plan",
    "type": "policy",
    "layer": "policy",
@@ -18034,7 +19238,7 @@
    "jurisdiction": "EU",
    "description": "Risk-based AI regulation takes effect, with general-purpose AI provisions applying 12 months later and most high-risk rules later still.",
    "source_url": "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "ev-illinois-hb3773",
@@ -18107,6 +19311,34 @@
    "degree": 1
   },
   {
+   "id": "ev-un-hlab-ai-final-report",
+   "type": "policy",
+   "layer": "policy",
+   "label": "UN advisory body issues 'Governing AI for Humanity' report",
+   "date": "2024-09-19",
+   "lane": "government",
+   "kind": "milestone",
+   "actor": "UN High-level Advisory Body on AI",
+   "jurisdiction": "Global",
+   "description": "The Secretary-General's High-level Advisory Body on AI released its final report, 'Governing AI for Humanity', with proposals for global AI governance.",
+   "source_url": "https://www.un.org/sites/un2.un.org/files/governing_ai_for_humanity_press_release.pdf",
+   "degree": 1
+  },
+  {
+   "id": "ev-un-global-digital-compact",
+   "type": "policy",
+   "layer": "policy",
+   "label": "UN adopts Global Digital Compact with the Pact for the Future",
+   "date": "2024-09-22",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "UN General Assembly",
+   "jurisdiction": "Global",
+   "description": "World leaders adopted the Pact for the Future, including a Global Digital Compact whose AI road map includes an International Scientific Panel and a Global Policy Dialogue on AI.",
+   "source_url": "https://web.archive.org/web/2024/https://press.un.org/en/2024/ga12641.doc.htm",
+   "degree": 1
+  },
+  {
    "id": "ev-cn-network-data-security-regs",
    "type": "policy",
    "layer": "policy",
@@ -18147,6 +19379,34 @@
    "description": "From January 1, 2026, developers of generative AI offered to Californians must post documentation on their training data, including sources, whether it holds personal information or copyrighted material, and collection dates.",
    "source_url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2013",
    "degree": 0
+  },
+  {
+   "id": "ev-anthropic-rsp-update-2024",
+   "type": "response",
+   "layer": "policy",
+   "label": "Anthropic publishes major update to its Responsible Scaling Policy",
+   "date": "2024-10-15",
+   "lane": "labs",
+   "kind": "policy",
+   "actor": "Anthropic",
+   "jurisdiction": "Global",
+   "description": "Anthropic revises its RSP with capability thresholds for autonomous AI R&D and CBRN weapons that trigger stronger safeguards, and reports instances where it fell short of the policy's letter.",
+   "source_url": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
+   "degree": 2
+  },
+  {
+   "id": "ev-us-nsm-ai",
+   "type": "policy",
+   "layer": "policy",
+   "label": "Biden issues National Security Memorandum on AI",
+   "date": "2024-10-24",
+   "lane": "government",
+   "kind": "policy",
+   "actor": "President Joe Biden",
+   "jurisdiction": "US federal",
+   "description": "The memorandum directed agencies on US AI leadership, use of AI for national security objectives, and the safety, security and trustworthiness of AI.",
+   "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2024/10/24/memorandum-on-advancing-the-united-states-leadership-in-artificial-intelligence-harnessing-artificial-intelligence-to-fulfill-national-security-objectives-and-fostering-the-safety-security/",
+   "degree": 1
   },
   {
    "id": "ev-uk-ofcom-genai-letter",
@@ -18216,7 +19476,7 @@
    "jurisdiction": "Brazil",
    "description": "Risk-based AI bill with duties for high-risk systems, generative AI and copyright remuneration; it has been in a Chamber of Deputies special committee since 2025 without a vote.",
    "source_url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
-   "degree": 0
+   "degree": 1
   },
   {
    "id": "ev-eu-edpb-opinion-ai-models",
@@ -18272,7 +19532,7 @@
    "jurisdiction": "Canada",
    "description": "Bill C-27, which held the Artificial Intelligence and Data Act and a privacy law rewrite, died on the order paper; Canada has no federal AI statute.",
    "source_url": "https://www.dlapiper.com/insights/publications/2025/01/canadian-privacy-and-ai-horizon-shifts-again",
-   "degree": 0
+   "degree": 1
   },
   {
    "id": "ev-bis-ai-diffusion-rule",
@@ -18357,6 +19617,20 @@
    "description": "Eight banned AI practices apply, including manipulative or exploitative AI, social scoring, untargeted scraping of facial images and emotion recognition at work or school, and providers and deployers must take measures for their staff's AI literacy. Commission guidelines on the bans followed on February 4, 2025; the 2026 omnibus recast the literacy duty as an obligation of means.",
    "source_url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-prohibited-ai-practices",
    "degree": 2
+  },
+  {
+   "id": "ev-meta-frontier-ai-framework",
+   "type": "response",
+   "layer": "policy",
+   "label": "Meta publishes its Frontier AI Framework",
+   "date": "2025-02-03",
+   "lane": "labs",
+   "kind": "policy",
+   "actor": "Meta",
+   "jurisdiction": "Global",
+   "description": "Meta describes how it weighs cybersecurity and chemical and biological weapons risks when deciding whether to release its most advanced models, following a 2024 Seoul Summit commitment.",
+   "source_url": "https://about.fb.com/news/2025/02/meta-approach-frontier-ai/",
+   "degree": 1
   },
   {
    "id": "ev-haip-reporting-framework",
@@ -18539,6 +19813,20 @@
    "description": "Nvidia disclosed it was told on April 9 that H20 exports to China need a license indefinitely and expected up to $5.5 billion in charges.",
    "source_url": "https://techcrunch.com/2025/04/15/us-government-imposes-license-requirement-on-nvidia-h20-exports",
    "degree": 0
+  },
+  {
+   "id": "ev-openai-preparedness-v2",
+   "type": "response",
+   "layer": "policy",
+   "label": "OpenAI publishes updated Preparedness Framework",
+   "date": "2025-04-15",
+   "lane": "labs",
+   "kind": "policy",
+   "actor": "OpenAI",
+   "jurisdiction": "Global",
+   "description": "OpenAI updates its Preparedness Framework with High and Critical capability levels, new tracked categories and Safeguards Reports, and a clause allowing adjustment if rivals release high-risk systems without comparable safeguards.",
+   "source_url": "https://openai.com/index/updating-our-preparedness-framework/",
+   "degree": 2
   },
   {
    "id": "ev-haip-first-reports",
@@ -19014,7 +20302,7 @@
    "jurisdiction": "Global",
    "description": "Resolution 79/325, adopted by consensus, sets up a 40-member scientific panel with an annual report and a Global Dialogue for governments and stakeholders. No company duties.",
    "source_url": "https://digitallibrary.un.org/record/4087699",
-   "degree": 0
+   "degree": 1
   },
   {
    "id": "ev-cn-ai-plus-opinions",
@@ -19042,7 +20330,7 @@
    "jurisdiction": "Colorado",
    "description": "Special-session bill SB 25B-004 moved the effective date from February 1, 2026. The 2026 session then repealed and replaced the act with SB 26-189 (see next event).",
    "source_url": "https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/colorado-postpones-implementation-of-colorado-ai-act-sb-24-205",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "ev-exxon-retail-voting",
@@ -35827,6 +37115,118 @@
    "source_url": "https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf"
   },
   {
+   "source": "co-MSFT",
+   "target": "ev-partnership-on-ai-founded",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "http://web.archive.org/web/20180531062809/https://www.partnershiponai.org/2016/09/industry-leaders-establish-partnership-on-ai-best-practices/"
+  },
+  {
+   "source": "union-investment",
+   "target": "ev-eu-gdpr-applies",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+  },
+  {
+   "source": "lab-gdm",
+   "target": "ev-google-ai-principles-2018",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://blog.google/technology/ai/ai-principles/"
+  },
+  {
+   "source": "federated-hermes-eos",
+   "target": "ev-hermes-eos-ai-expectations",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "http://web.archive.org/web/20221007124717/https://www.hermes-investment.com/uploads/2021/10/4f7c68d220b2d3e1b1c89fa0be3d9906/investors-expectations-on-responsible-artificial-intelligence-and-data-governance.pdf"
+  },
+  {
+   "source": "co-AMZN",
+   "target": "ev-amazon-rekognition-votes-2019",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872419000061/amzn-20190524x8xk.htm"
+  },
+  {
+   "source": "federated-hermes-eos",
+   "target": "ev-hermes-alphabet-ai-oversight-2019",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000108514619001758/hermes-alphabet061919.htm"
+  },
+  {
+   "source": "co-AMZN",
+   "target": "ev-amazon-surveillance-votes-2020",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872420000015/amznx2020x05x29x8k.htm"
+  },
+  {
+   "source": "co-IBM",
+   "target": "ev-ibm-exits-facial-recognition",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "http://web.archive.org/web/2020id_/https://www.ibm.com/blogs/policy/facial-recognition-sunset-racial-justice-reforms/"
+  },
+  {
+   "source": "co-AMZN",
+   "target": "ev-amazon-rekognition-moratorium",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.aboutamazon.com/news/policy-news-views/we-are-implementing-a-one-year-moratorium-on-police-use-of-rekognition"
+  },
+  {
+   "source": "co-MSFT",
+   "target": "ev-msft-no-police-face-recognition",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.pbs.org/newshour/nation/microsoft-joins-amazon-ibm-in-pausing-face-scans-for-police"
+  },
+  {
+   "source": "co-AMZN",
+   "target": "ev-amazon-surveillance-votes-2021",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872421000012/amzn-20210526.htm"
+  },
+  {
+   "source": "candriam",
+   "target": "ev-candriam-frt-investor-statement",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "http://web.archive.org/web/20251111044859/https://www.candriam.com/siteassets/presspage/press/pressrelease/2021/06---2021/press-release-facial-recognition-initiative_uk_final.pdf"
+  },
+  {
+   "source": "co-MSFT",
+   "target": "ev-msft-lobbying-ai-vote-2021",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312521343711/d205343d8k.htm"
+  },
+  {
+   "source": "co-AMZN",
+   "target": "ev-amazon-surveillance-votes-2022",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465922065872/tm2215904d1_8k.htm"
+  },
+  {
+   "source": "co-GOOGL",
+   "target": "ev-alphabet-algorithm-vote-2022",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312522167375/d294315d8k.htm"
+  },
+  {
+   "source": "co-MSFT",
+   "target": "ev-msft-rai-standard-v2",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://blogs.microsoft.com/on-the-issues/2022/06/21/microsofts-framework-for-building-ai-systems-responsibly/"
+  },
+  {
    "source": "ceres",
    "target": "ev-vwfi-launch",
    "type": "acted in",
@@ -35848,6 +37248,48 @@
    "source_url": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj"
   },
   {
+   "source": "co-AMZN",
+   "target": "ev-amazon-surveillance-votes-2023",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465923065457/tm2315877d1_8k.htm"
+  },
+  {
+   "source": "co-GOOGL",
+   "target": "ev-alphabet-algorithm-vote-2023",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312523163590/d442583d8k.htm"
+  },
+  {
+   "source": "co-MSFT",
+   "target": "ev-us-voluntary-commitments-1",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/"
+  },
+  {
+   "source": "co-MSFT",
+   "target": "ev-frontier-model-forum",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://openai.com/index/frontier-model-forum/"
+  },
+  {
+   "source": "co-NVDA",
+   "target": "ev-us-voluntary-commitments-2",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/"
+  },
+  {
+   "source": "co-ANT",
+   "target": "ev-anthropic-rsp-2023",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy"
+  },
+  {
    "source": "ceres",
    "target": "ev-vwfi-benchmark-2023",
    "type": "acted in",
@@ -35862,6 +37304,13 @@
    "source_url": "https://www.businesswire.com/news/home/20231207496751/en/Arjuna-Capital-Microsoft-Investors-Weigh-in-on-Generative-Artificial-Intelligences-Mis--and-Disinformation-Problem"
   },
   {
+   "source": "co-openai",
+   "target": "ev-openai-preparedness-beta",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "http://web.archive.org/web/20231218183330/https://openai.com/safety/preparedness"
+  },
+  {
    "source": "co-AAPL",
    "target": "ev-apple-aflcio-vote-2024",
    "type": "acted in",
@@ -35874,6 +37323,20 @@
    "type": "acted in",
    "layer": "policy",
    "source_url": "https://blogs.microsoft.com/on-the-issues/2024/05/01/responsible-ai-transparency-report-2024/"
+  },
+  {
+   "source": "lab-gdm",
+   "target": "ev-gdm-frontier-safety-framework",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://deepmind.google/discover/blog/introducing-the-frontier-safety-framework/"
+  },
+  {
+   "source": "cii",
+   "target": "ev-eu-ai-act-council-approval",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/"
   },
   {
    "source": "arjuna",
@@ -35898,10 +37361,31 @@
   },
   {
    "source": "union-investment",
+   "target": "ev-au-continental-ai-strategy",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy"
+  },
+  {
+   "source": "union-investment",
    "target": "ev-eu-csddd-in-force",
    "type": "acted in",
    "layer": "policy",
    "source_url": "https://eur-lex.europa.eu/eli/dir/2024/1760/oj"
+  },
+  {
+   "source": "co-ANT",
+   "target": "ev-anthropic-rsp-update-2024",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy"
+  },
+  {
+   "source": "co-META",
+   "target": "ev-meta-frontier-ai-framework",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://about.fb.com/news/2025/02/meta-approach-frontier-ai/"
   },
   {
    "source": "co-TSLA",
@@ -35916,6 +37400,13 @@
    "type": "acted in",
    "layer": "policy",
    "source_url": "https://eur-lex.europa.eu/eli/dir/2025/794/oj"
+  },
+  {
+   "source": "co-openai",
+   "target": "ev-openai-preparedness-v2",
+   "type": "acted in",
+   "layer": "policy",
+   "source_url": "https://openai.com/index/updating-our-preparedness-framework/"
   },
   {
    "source": "co-MSFT",
@@ -36880,6 +38371,166 @@
    "layer": "policy",
    "source_url": "https://cdn.climatepolicyradar.org/navigator/USA/2026/as-you-sow-v-chubb-ltd_67bef05a8839a64c5e67095d9da7c71d.pdf",
    "explanation": "A proponent sued after the company excluded its proposal on ordinary-business grounds."
+  },
+  {
+   "source": "ev-oecd-ai-principles-2019",
+   "target": "ev-g20-ai-principles",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "http://www.g20.utoronto.ca/2019/2019-g20-trade.html",
+   "explanation": "The G20 AI Principles annexed to the Tsukuba statement are drawn from the OECD Recommendation on AI."
+  },
+  {
+   "source": "ev-oecd-ai-principles-2019",
+   "target": "ev-oecd-ai-principles-2024",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://legalinstruments.oecd.org/api/instruments/OECD-LEGAL-0449",
+   "explanation": "The OECD amended its 2019 Recommendation on AI on May 3, 2024."
+  },
+  {
+   "source": "ev-eu-ai-act-proposal",
+   "target": "ev-eu-ai-act-political-deal",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://ec.europa.eu/commission/presscorner/detail/en/IP_23_6473",
+   "explanation": "Council and Parliament negotiators agreed a text based on the Commission proposal."
+  },
+  {
+   "source": "ev-eu-ai-act-political-deal",
+   "target": "ev-eu-ai-act-ep-vote",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://www.europarl.europa.eu/news/en/press-room/20240308IPR19015/artificial-intelligence-act-meps-adopt-landmark-law",
+   "explanation": "Parliament adopted the regulation agreed in the December 2023 deal."
+  },
+  {
+   "source": "ev-eu-ai-act-ep-vote",
+   "target": "ev-eu-ai-act-council-approval",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/",
+   "explanation": "The Council gave final approval after the Parliament vote."
+  },
+  {
+   "source": "ev-eu-ai-act-council-approval",
+   "target": "ev-eu-ai-act-in-force",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/",
+   "explanation": "After Council approval the act was signed, published and entered into force on August 1, 2024."
+  },
+  {
+   "source": "ev-eu-gdpr-adopted",
+   "target": "ev-eu-wp29-adm-guidelines",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://ec.europa.eu/newsroom/article29/items/612053",
+   "explanation": "The guidelines interpret the GDPR's rules on automated decisions and profiling, including Article 22."
+  },
+  {
+   "source": "ev-eu-gdpr-adopted",
+   "target": "ev-cjeu-schufa-scoring",
+   "type": "cited by",
+   "layer": "policy",
+   "source_url": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2023-12/cp230186en.pdf",
+   "explanation": "The Court interpreted GDPR Article 22 on automated individual decisions."
+  },
+  {
+   "source": "ev-ca-bill-c27-tabled",
+   "target": "ev-ca-aida-dies",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://www.dlapiper.com/insights/publications/2025/01/canadian-privacy-and-ai-horizon-shifts-again",
+   "explanation": "AIDA, part of Bill C-27, died when Parliament was prorogued."
+  },
+  {
+   "source": "ev-br-pl-2338-introduced",
+   "target": "ev-br-ai-bill-senate",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
+   "explanation": "The Senate passed PL 2338/2023 in December 2024."
+  },
+  {
+   "source": "ev-colorado-sb24-205",
+   "target": "ev-colorado-ai-delay",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/colorado-postpones-implementation-of-colorado-ai-act-sb-24-205",
+   "explanation": "The 2025 special session delayed SB 24-205's effective date to June 30, 2026."
+  },
+  {
+   "source": "ev-g7-hiroshima-ai-process-launch",
+   "target": "ev-g7-hiroshima-code",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems",
+   "explanation": "The Hiroshima AI Process launched in May 2023 produced the October 2023 Code of Conduct."
+  },
+  {
+   "source": "ev-un-hlab-ai-created",
+   "target": "ev-un-hlab-ai-final-report",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://www.un.org/sites/un2.un.org/files/governing_ai_for_humanity_press_release.pdf",
+   "explanation": "The advisory body created in October 2023 issued its final report in September 2024."
+  },
+  {
+   "source": "ev-un-global-digital-compact",
+   "target": "ev-un-ai-panel-dialogue",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://web.archive.org/web/2024/https://press.un.org/en/2024/ga12641.doc.htm",
+   "explanation": "The Global Digital Compact committed member states to establish a scientific panel on AI and a global dialogue on AI governance."
+  },
+  {
+   "source": "ev-us-eo-14110",
+   "target": "ev-us-omb-m-24-10",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2024/03/M-24-10-Advancing-Governance-Innovation-and-Risk-Management-for-Agency-Use-of-Artificial-Intelligence.pdf",
+   "explanation": "OMB issued M-24-10 as directed by EO 14110."
+  },
+  {
+   "source": "ev-us-eo-14110",
+   "target": "ev-us-nsm-ai",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2024/10/24/memorandum-on-advancing-the-united-states-leadership-in-artificial-intelligence-harnessing-artificial-intelligence-to-fulfill-national-security-objectives-and-fostering-the-safety-security/",
+   "explanation": "The National Security Memorandum was issued under EO 14110."
+  },
+  {
+   "source": "ev-anthropic-rsp-2023",
+   "target": "ev-anthropic-rsp-update-2024",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
+   "explanation": "Anthropic published a major revision of its 2023 policy."
+  },
+  {
+   "source": "ev-openai-preparedness-beta",
+   "target": "ev-openai-preparedness-v2",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://openai.com/index/updating-our-preparedness-framework/",
+   "explanation": "OpenAI updated its 2023 beta framework."
+  },
+  {
+   "source": "ev-amazon-rekognition-votes-2019",
+   "target": "ev-amazon-surveillance-votes-2020",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000119312520108422/d897711ddef14a.htm",
+   "explanation": "A Rekognition study proposal was resubmitted in 2020 alongside a new customer due diligence proposal."
+  },
+  {
+   "source": "ev-alphabet-algorithm-vote-2022",
+   "target": "ev-alphabet-algorithm-vote-2023",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923006504/r54230px14a6g.htm",
+   "explanation": "Trillium refiled the algorithm disclosure proposal for the 2023 meeting."
   },
   {
    "source": "googl-2025-7",
