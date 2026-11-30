@@ -125,7 +125,9 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
   - **A new node uses a former id.** The build stops too. `... revive ID` brings it back if it is the same entity.
   - **The registry file is missing.** The build stops.
   - **The weekly refresh.** It fails in these cases instead of minting new UUIDs; a person runs one command and re-runs it.
-- **Relationships.** Each has a stable `urn:uuid` @id, so its two copies merge. The context has `@vocab`, so nested keys are never dropped.
+- **Relationships.** Each has a `urn:uuid` @id taken from its full content, so its two copies merge. That id is not permanent: correcting a relationship's source or date gives it a new id. Only entity UUIDs are permanent.
+- **Nested keys.** The context has `@vocab`, so nested keys are never dropped.
+- **Weekly refresh.** refresh.yml runs `scripts/test_entity_jsonld.py` right after build_graph. If a UUID would be lost or moved, or the build stops for a decision, that week's data commit and deploy are skipped until a person runs the named command.
 - The weekly refresh commits all of data/, so the registry is saved on every run.
 - Not done: JSON-LD expansion through a library (pyld could not be installed in this environment). The structural test stands in for it.
 14c. **Network on phones:** the PROPOSALS and AI COMPANIES, BY ROLE column headings overlap each other at 390 px. This was there before 18b388c; the UI session reported it on 2026-11-27.

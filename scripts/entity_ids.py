@@ -21,7 +21,11 @@ ABOUT = ("Permanent identifiers for every entity in data/graph.json. Each UUID i
 
 def load(allow_new=False):
     if REGISTRY.exists():
-        return json.loads(REGISTRY.read_text())
+        reg = json.loads(REGISTRY.read_text())
+        if not reg.get("entities") and not (allow_new or os.environ.get("ENTITY_IDS_NEW") == "1"):
+            raise SystemExit("data/entity_ids.json has no entities. Restore it from git; an empty registry would give "
+                             "every entity a new UUID. (Only for a brand-new registry: set ENTITY_IDS_NEW=1.)")
+        return reg
     if allow_new or os.environ.get("ENTITY_IDS_NEW") == "1":
         return {"about": ABOUT, "entities": {}}
     raise SystemExit("data/entity_ids.json is missing. Restore it from git; minting a new registry would give every "

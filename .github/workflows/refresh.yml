@@ -51,6 +51,7 @@ jobs:
           python scripts/sec_leads.py || echo "SEC leads skipped"
           python scripts/build_proposal_links.py
           python scripts/build_graph.py
+          python scripts/test_entity_jsonld.py  # permanent UUIDs: stop before committing if any would be lost or moved
           python scripts/build_value_chain.py
           python scripts/build_leverage.py
           python scripts/build_sim_params.py

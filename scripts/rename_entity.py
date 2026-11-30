@@ -24,10 +24,12 @@ def find(reg, i):
     return None
 
 
-def rename(reg, old, new):
+def rename(reg, old, new, allow_alias=False):
     u = find(reg, old)
     if u is None:
         raise SystemExit(f"{old} is not in data/entity_ids.json")
+    if reg["entities"][u]["id"] != old and not allow_alias:
+        raise SystemExit(f"{old} is a former id; the entity's current id is {reg['entities'][u]['id']}. Rename that instead.")
     other = find(reg, new)
     if other not in (None, u):
         raise SystemExit(f"{new} already belongs to another entity ({other})")
@@ -56,7 +58,7 @@ def revive(reg, i):
         raise SystemExit(f"{i} is not in data/entity_ids.json")
     e = reg["entities"][u]
     if e["id"] != i:  # a former id is back for the same entity: rename back to it
-        return rename(reg, e["id"], i)
+        return rename(reg, e["id"], i, allow_alias=True)
     e.pop("retired", None)
     e.pop("retired_on", None)
     return f"{i}: UUID {u} active again"

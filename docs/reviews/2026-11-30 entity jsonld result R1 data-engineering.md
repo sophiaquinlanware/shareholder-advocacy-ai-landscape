@@ -20,3 +20,16 @@
 ## What was done
 
 Revision 1 of the plan addresses each failure; see its section "Revision 1". Not done: a run through a JSON-LD processor, because installing pyld was blocked here.
+
+## Round 2: 82, PASS
+
+The reviewer re-ran the test, and data/entity_ids.json was unchanged afterwards. It also tried the alias cases by hand:
+- A new node reusing an alias stops the build.
+- `revive` of an alias works.
+- Renaming onto a retired id is refused.
+- Nothing is dropped under `@vocab`.
+
+Fixed after round 2:
+- **Empty registry:** an empty registry now stops the build, like a missing one. The weekly refresh runs `scripts/test_entity_jsonld.py` before it commits.
+- **Former ids:** `rename` refuses a former id as OLD and names the current id. Only `revive` may rename back through an alias.
+- **Relationship ids:** these now follow the relationship's full content, not build order, so they are deterministic. They are not permanent, and STATE.md says so.

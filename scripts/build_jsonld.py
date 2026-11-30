@@ -109,9 +109,12 @@ def write(out):
     for e in out["edges"]:
         if e["source"] not in nodes or e["target"] not in nodes:
             continue
-        key = "|".join([nodes[e["source"]]["uuid"], e["type"], nodes[e["target"]]["uuid"],
-                        str(e.get("source_url") or ""), str(e.get("date") or e.get("as_of") or "")])
-        seen_keys[key] = seen_keys.get(key, 0) + 1  # edges that match on all of these get #2, #3 in build order
+        # The id follows the relationship's full content (ends by UUID, type and every field), so it does not depend
+        # on build order; it changes if the relationship itself changes (for example a corrected source). Edges that
+        # are identical in every field are numbered, which is order-free because they are indistinguishable.
+        key = json.dumps({**{k: v for k, v in e.items() if k not in ("source", "target")},
+                          "s": nodes[e["source"]]["uuid"], "t": nodes[e["target"]]["uuid"]}, sort_keys=True, ensure_ascii=False)
+        seen_keys[key] = seen_keys.get(key, 0) + 1
         rid = uuid.uuid5(uuid.NAMESPACE_URL, key if seen_keys[key] == 1 else f"{key}|{seen_keys[key]}")
         st = {"@id": f"urn:uuid:{rid}", "@type": "vocab:Relationship", "relation": rel_term[e["type"]], "relationLabel": e["type"],
               "subject": url(e["source"]), "object": url(e["target"])}
