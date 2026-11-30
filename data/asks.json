@@ -8,7 +8,7 @@
    "match": [
     "water"
    ],
-   "category": "data-centers"
+   "category": "physical-footprint"
   },
   {
    "id": "ask-dc-siting-rights",
@@ -19,7 +19,7 @@
     "data center siting",
     "siting"
    ],
-   "category": "data-centers"
+   "category": "physical-footprint"
   },
   {
    "id": "ask-ai-fossil-fuels",
@@ -28,7 +28,7 @@
    "match": [
     "oil and gas"
    ],
-   "category": "downstream-use"
+   "category": "customer-use"
   },
   {
    "id": "ask-dc-climate-energy",
@@ -44,7 +44,7 @@
     "datacenter",
     "electricity"
    ],
-   "category": "data-centers"
+   "category": "physical-footprint"
   },
   {
    "id": "ask-child-safety",
@@ -55,7 +55,7 @@
     "csam",
     "deepfake"
    ],
-   "category": "users"
+   "category": "people-using-ai"
   },
   {
    "id": "ask-targeted-ads-rights",
@@ -65,7 +65,7 @@
     "targeted ad",
     "targeted advertising"
    ],
-   "category": "users"
+   "category": "people-using-ai"
   },
   {
    "id": "ask-customer-due-diligence",
@@ -84,7 +84,7 @@
     "taser",
     "dhs"
    ],
-   "category": "downstream-use"
+   "category": "customer-use"
   },
   {
    "id": "ask-ai-misinformation",
@@ -94,7 +94,7 @@
     "misinformation",
     "disinformation"
    ],
-   "category": "users"
+   "category": "information-democracy"
   },
   {
    "id": "ask-ai-bias",
@@ -105,7 +105,7 @@
     "discrimination",
     "censorship"
    ],
-   "category": "users"
+   "category": "people-using-ai"
   },
   {
    "id": "ask-ai-training-data",
@@ -119,7 +119,7 @@
     "data protection",
     "training data"
    ],
-   "category": "users"
+   "category": "people-using-ai"
   },
   {
    "id": "ask-ai-workforce",
@@ -129,7 +129,7 @@
     "worker",
     "workforce"
    ],
-   "category": "downstream-use"
+   "category": "work-economy"
   },
   {
    "id": "ask-ai-oversight-reporting",
@@ -148,35 +148,50 @@
     "ai principles",
     "ai board"
    ],
-   "category": "governance-safety"
+   "category": "governance-accountability"
   }
  ],
  "categories": [
   {
-   "id": "governance-safety",
-   "label": "AI governance and safety",
-   "about": "How the board oversees AI, the company's AI principles and transparency, and investments in AI labs."
+   "id": "frontier-safety",
+   "label": "AI safety and alignment of frontier models",
+   "about": "Risks from the most capable general-purpose models: what they can be used for, whether they behave as their developers intend, and how labs test, secure and govern them."
   },
   {
-   "id": "data-centers",
-   "label": "Data center externalities",
-   "about": "Effects of building and running data centers: climate and energy, water, local communities and human rights where they are sited, and costs passed to others."
+   "id": "physical-footprint",
+   "label": "Data centers and the physical footprint",
+   "about": "Effects of building and running the data centers, chips and power supply that AI depends on."
   },
   {
-   "id": "users",
-   "label": "Harms to people using AI products",
-   "about": "Effects on the people who use the products: misinformation, child safety, privacy and training data, bias, and AI-driven ads."
+   "id": "people-using-ai",
+   "label": "User harms and misuse",
+   "about": "Effects on the people who use chatbots, assistants and AI features, and on people whose images or data the products use."
   },
   {
-   "id": "downstream-use",
-   "label": "Harms from how customers use AI",
-   "about": "Effects of who the AI is sold to and what they do with it: militaries and immigration enforcement, surveillance, oil and gas, and workers."
+   "id": "customer-use",
+   "label": "High-risk deployment: military, surveillance and fossil fuels",
+   "about": "Effects that depend on who AI and cloud companies sell to, and what those buyers do with it."
+  },
+  {
+   "id": "work-economy",
+   "label": "Work and the economy",
+   "about": "Effects on jobs, working conditions and competition."
+  },
+  {
+   "id": "information-democracy",
+   "label": "Information ecosystem and democracy",
+   "about": "Effects on what people can know and trust, on news, and on elections."
+  },
+  {
+   "id": "governance-accountability",
+   "label": "Corporate governance at AI developers and deployers",
+   "about": "How boards at companies that build or use AI oversee it, what they disclose about it, and how incidents are tracked."
   }
  ],
- "categories_note": "Each proposal is sorted by what it asks about, in four groups set by this site: AI governance and safety; data center externalities; harms to people using AI products; and harms from how customers use AI (militaries, surveillance, oil and gas, workers).",
+ "categories_note": "Each proposal is sorted by what it asks about, in the same areas as Effects of AI (owner, 2026-11-30). An ask that covers effects in several areas takes the one it mainly asks about.",
  "proposal_category_overrides": {
-  "tsla-2025-7": "governance-safety",
-  "googl-2025-15(floor)": "users",
-  "meta-2023-community-standards": "users"
+  "tsla-2025-7": "governance-accountability",
+  "googl-2025-15(floor)": "people-using-ai",
+  "meta-2023-community-standards": "people-using-ai"
  }
 }

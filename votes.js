@@ -174,7 +174,7 @@
       </details>
       <div class="net-controls">
         <label class="sr-label">Company <select id="fv-company">${opt("", "All companies")}${companies.map((c) => opt(c, NAMES[c] || c, c === V.company)).join("")}</select></label>
-        <label class="sr-label">Topic <select id="fv-topic">${opt("", "All topics")}${topics.map((t) => opt(t, t)).join("")}</select></label>
+        <label class="sr-label">Effects of AI area <select id="fv-topic">${opt("", "All areas")}${topics.map((t) => opt(t, t)).join("")}</select></label>
         <label class="sr-label">Fund family <select id="fv-family">${opt("", "All fund families")}${families.map((f) => opt(f, f)).join("")}</select></label>
       </div>
       <div id="fv-table" class="table-wrap" role="region" aria-label="How funds voted, table" tabindex="0"></div>

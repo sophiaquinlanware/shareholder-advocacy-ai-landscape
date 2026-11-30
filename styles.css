@@ -201,16 +201,20 @@ tr.hit td { background: var(--accent-soft); }
 .chart-scroll svg { display: block; }
 .chart-key { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 12px; margin-top: 4px; }
 .chart-key .note { flex-basis: 100%; }
-/* Topics: three blues plus a shape each (circle, square, triangle). */
-:root { --tp-dc: var(--blue-1); --tp-se: var(--blue-2); --tp-gov: var(--blue-3); --tp-other: var(--ink-soft); }
+/* Effects of AI areas on proposals: one blue (grey for high-risk deployment) and a shape each. */
+:root { --tp-dc: var(--blue-1); --tp-se: var(--blue-2); --tp-gov: var(--blue-3); --tp-other: var(--ink-soft); --tp-wk: var(--blue); --tp-info: var(--blue); --tp-safe: var(--blue); }
 .dot.tp-dc { background: var(--tp-dc); }
 .dot.tp-se { background: var(--tp-se); }
 .dot.tp-gov { background: var(--tp-gov); }
 .dot.tp-other { background: var(--tp-other); }
+.dot.tp-wk { background: var(--tp-wk); } .dot.tp-info { background: var(--tp-info); } .dot.tp-safe { background: var(--tp-safe); }
 /* Topic tags use the plot's shapes, since every topic is now the one blue. */
 .topic-tag .dot.tp-se { border-radius: 0; width: 9px; height: 9px; }
 .topic-tag .dot.tp-gov { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 11px; height: 10px; }
 .topic-tag .dot.tp-other { border-radius: 0; transform: rotate(45deg); width: 8px; height: 8px; }
+.topic-tag .dot.tp-wk { border-radius: 0; width: 10px; height: 10px; clip-path: polygon(35% 0, 65% 0, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0 65%, 0 35%, 35% 35%); }
+.topic-tag .dot.tp-info { border-radius: 0; width: 11px; height: 11px; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.topic-tag .dot.tp-safe { border-radius: 0; width: 11px; height: 11px; clip-path: polygon(40% 0, 60% 0, 60% 45%, 100% 80%, 88% 95%, 50% 62%, 12% 95%, 0 80%, 40% 45%); }
 
 /* Co-filer network: one saturated, distinct colour per node type (owner, 2026-11-25: "more saturated
    colors … distinctly different from each other, so it's easy to identify different nodes in the key").

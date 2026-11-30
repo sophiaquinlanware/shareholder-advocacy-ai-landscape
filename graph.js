@@ -553,7 +553,7 @@
       <p class="intro" id="net-intro"></p>
       <div class="net-controls">
         <input type="search" id="net-search" placeholder="Search an organization or company" aria-label="Search the network">
-        <select id="net-topic" aria-label="Topic"><option value="">All topics</option></select>
+        <select id="net-topic" aria-label="Area of AI's effects"><option value="">All Effects of AI areas</option></select>
         <select id="net-year" aria-label="Filter by year"><option value="">All years</option></select>
         <div class="seg" role="group" aria-label="View">
           <button type="button" data-view="graph" aria-pressed="true">Graph</button>
@@ -727,7 +727,7 @@
         <h4>${esc(it.company)}</h4>
         <p class="feed-sum">${esc(it.summary)}${it.summarySource ? ` <a class="src" href="${esc(it.summarySource)}" target="_blank" rel="noopener">[source<span class="visually-hidden">, ${esc(ctxName(it))}</span>]</a>` : ""}</p>
         <p><time datetime="${esc(it.date)}">Annual meeting ${esc(longDate(it.date))}</time>${it.note ? `. Proxy note: “${esc(it.note)}”` : ""}</p>
-        <p>${it.proxy ? `<a class="src" href="${esc(it.proxy)}" target="_blank" rel="noopener">Read the proxy statement<span class="visually-hidden"> for ${esc(ctxName(it))}</span></a>` : `Proxy statement: <span class="unverified">source pending</span>`} ${term("proxy statement", "What's a proxy statement?", d, ctxName(it))}${it.topic ? ` · Topic: ${esc(it.topic)}` : ""}</p>${d.join("")}
+        <p>${it.proxy ? `<a class="src" href="${esc(it.proxy)}" target="_blank" rel="noopener">Read the proxy statement<span class="visually-hidden"> for ${esc(ctxName(it))}</span></a>` : `Proxy statement: <span class="unverified">source pending</span>`} ${term("proxy statement", "What's a proxy statement?", d, ctxName(it))}${it.topic ? ` · Effects of AI area: ${esc(it.topic)}` : ""}</p>${d.join("")}
         ${fundHtml(it)}
       </li>`; }).join("");
     const ql = quiet.map((q) => `<li class="feed-item feed-quiet"><h4>${esc(q.name)}</h4><p>No upcoming AI proposals in this tracker for ${esc(q.name)}.</p>${q.deadline ? `<p>${esc(q.deadline)}${q.source ? ` <a class="src" href="${esc(q.source)}" target="_blank" rel="noopener">[source<span class="visually-hidden">, ${esc(q.name)} proxy statement</span>]</a>` : ` <span class="unverified">source pending</span>`}</p>` : ""}</li>`).join("");
@@ -1023,7 +1023,7 @@
     let facts = "";
     if (n.kind === "proposal") {
       facts = `<p><strong>Status:</strong> ${esc(n.status)}${n.support_pct != null ? ` · <strong>Support:</strong> ${esc(n.support_pct)}%` : ""}</p>
-               <p><strong>Topic:</strong> ${esc(n.topic)} ${link(n.source_url, "filing")}</p>`;
+               <p><strong>Effects of AI area:</strong> ${esc(n.topic)} ${link(n.source_url, "filing")}</p>`;
     } else if (n.kind === "person") {
       facts = `<p>${esc(n.title)}, ${esc(n.org_name)}</p>${n.ai_focus ? `<p><strong>AI work:</strong> ${esc(n.ai_focus)}</p>` : ""}<p>${link(n.profile_url, "public profile")}</p>`;
     } else if (["policy", "response", "public", "lab"].includes(n.kind)) {

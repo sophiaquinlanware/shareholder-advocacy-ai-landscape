@@ -37,15 +37,18 @@ window.yearSpan = (isos) => {
 const STATUS_LABEL = { open: "Still open", narrowing: "Narrowing", closed: "Closed", pending: "Being verified" };
 const PROPOSAL_STATUS = { voted: "Voted", upcoming: "Upcoming", withdrawn: "Withdrawn", excluded: "Excluded" };
 
-// "topic" on proposals carries what the proposal asks about: the four categories in data/asks.json
-// (owner, 2026-11-26). One spelling per category across files.
+// "topic" on proposals carries what the proposal asks about: the Effects of AI areas, as categories in
+// data/asks.json (owner, 2026-11-30: the topic filter matches the Effects of AI sections). One spelling across files.
 const normTopic = (t) => String(t || "");
 // Category marks: colour token and shape. Shapes keep categories apart without relying on hue.
 const TOPIC_STYLE = {
-  "AI governance and safety": { cls: "tp-gov", shape: "triangle" },
-  "Data center externalities": { cls: "tp-dc", shape: "circle" },
-  "Harms to people using AI products": { cls: "tp-se", shape: "square" },
-  "Harms from how customers use AI": { cls: "tp-other", shape: "diamond" },
+  "Corporate governance at AI developers and deployers": { cls: "tp-gov", shape: "triangle" },
+  "Data centers and the physical footprint": { cls: "tp-dc", shape: "circle" },
+  "User harms and misuse": { cls: "tp-se", shape: "square" },
+  "High-risk deployment: military, surveillance and fossil fuels": { cls: "tp-other", shape: "diamond" },
+  "Work and the economy": { cls: "tp-wk", shape: "cross" },
+  "Information ecosystem and democracy": { cls: "tp-info", shape: "star" },
+  "AI safety and alignment of frontier models": { cls: "tp-safe", shape: "wye" },
 };
 const topicStyle = (t) => TOPIC_STYLE[normTopic(t)] || { cls: "tp-other", shape: "diamond" };
 const cssVar = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
@@ -361,7 +364,7 @@ function renderFeed() {
     <div class="status-filter" role="group" aria-label="Filter by status" id="feed-status"></div>
     <div class="net-controls">
       <select id="feed-co" aria-label="Company"><option value="">All companies</option>${companies.map((c) => `<option value="${esc(c)}">${esc(companyName(c))}</option>`).join("")}</select>
-      <select id="feed-topic" aria-label="Topic"><option value="">All topics</option>${topics.map((t) => `<option value="${esc(t)}">${esc(t)} (${all.filter((p) => normTopic(p.topic) === t).length})</option>`).join("")}</select>
+      <select id="feed-topic" aria-label="Area of AI's effects"><option value="">All Effects of AI areas</option>${topics.map((t) => `<option value="${esc(t)}">${esc(t)} (${all.filter((p) => normTopic(p.topic) === t).length})</option>`).join("")}</select>
       <select id="feed-year" aria-label="Meeting year"><option value="">All years</option>${years.map((y) => `<option>${y}</option>`).join("")}</select>
       <button type="button" class="chip" id="feed-clear" hidden>Clear filters</button>
     </div>
@@ -603,7 +606,7 @@ function renderFeed() {
   new MutationObserver(once).observe(el, { attributes: true, attributeFilter: ["hidden"] });
   once();
 }
-const symbolName = (shape) => ({ circle: "symbolCircle", square: "symbolSquare", triangle: "symbolTriangle", diamond: "symbolDiamond" })[shape];
+const symbolName = (shape) => ({ circle: "symbolCircle", square: "symbolSquare", triangle: "symbolTriangle", diamond: "symbolDiamond", cross: "symbolCross", star: "symbolStar", wye: "symbolWye" })[shape];
 
 // ---------- Rights map ----------
 // "Why included" (data: engagement_basis + basis_type), with its source, any source note,

@@ -566,8 +566,8 @@
      "direct": false,
      "levers": [
       {
-       "type": "chip supplier",
-       "description": "Named strategic infrastructure partner in Series H (terms undisclosed).",
+       "type": "revenue share/commercial agreement",
+       "description": "Named a strategic infrastructure partner in the Series H announcement (terms undisclosed).",
        "strength": 1,
        "strength_label": "weak",
        "strength_reason": "Undisclosed terms.",
@@ -596,8 +596,8 @@
      "direct": false,
      "levers": [
       {
-       "type": "chip supplier",
-       "description": "Named strategic infrastructure partner in Series H (terms undisclosed).",
+       "type": "revenue share/commercial agreement",
+       "description": "Named a strategic infrastructure partner in the Series H announcement (terms undisclosed).",
        "strength": 1,
        "strength_label": "weak",
        "strength_reason": "Undisclosed terms.",
@@ -855,73 +855,6 @@
      ]
     },
     {
-     "ticker": "AMD",
-     "name": "AMD",
-     "route": "open",
-     "route_reason": "Any record holder can still give notice of a proposal for the meeting floor, there is no controlling shareholder, and directors face majority voting.",
-     "shareholder_route": "US proxy rules apply",
-     "next_deadline": "2026-11-27",
-     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
-     "next_deadline_status": "open",
-     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. The proposer or a representative must attend the meeting.",
-     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-bylawsnov2026amendment.htm",
-     "threshold": "None beyond being a shareholder of record",
-     "control": "One class of stock, one vote per share. No controlling holder; Vanguard (8.8%) and BlackRock (7.7%) are the largest.",
-     "control_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
-     "ai_proposals_filed": 0,
-     "holders": [
-      {
-       "id": "fidelity",
-       "name": "FMR LLC",
-       "value_usd": 32600802547.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
-      },
-      {
-       "id": "nbim",
-       "name": "Norges Bank Investment Management",
-       "value_usd": 12356895031,
-       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
-      },
-      {
-       "id": "legal-general",
-       "name": "Legal & General Group",
-       "value_usd": 6789022504.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
-      },
-      {
-       "id": "calpers",
-       "name": "California Public Employees Retirement System",
-       "value_usd": 1979797900.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
-      },
-      {
-       "id": "calstrs",
-       "name": "California State Teachers Retirement System",
-       "value_usd": 1494462998.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
-      },
-      {
-       "id": "nys-common-retirement-fund",
-       "name": "New York State Common Retirement Fund",
-       "value_usd": 1131297180.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
-      }
-     ],
-     "holders_count": 19,
-     "direct": false,
-     "levers": [
-      {
-       "type": "chip supplier",
-       "description": "6 GW of AMD Instinct GPUs; OpenAI got a warrant for up to 160M AMD shares.",
-       "strength": 3,
-       "strength_label": "strong",
-       "strength_reason": "Multi-generation supply deal plus cross-equity.",
-       "as_of": "2025-10",
-       "source_url": "https://openai.com/index/openai-amd-strategic-partnership/"
-      }
-     ]
-    },
-    {
      "ticker": "ORCL",
      "name": "Oracle",
      "route": "narrowing",
@@ -1015,6 +948,73 @@
        "strength_reason": "Second-largest outside shareholder; co-led 2026 round.",
        "as_of": "2026-10",
        "source_url": "https://group.softbank/en/news/press/20260227"
+      }
+     ]
+    },
+    {
+     "ticker": "AMD",
+     "name": "AMD",
+     "route": "open",
+     "route_reason": "Any record holder can still give notice of a proposal for the meeting floor, there is no controlling shareholder, and directors face majority voting.",
+     "shareholder_route": "US proxy rules apply",
+     "next_deadline": "2026-11-27",
+     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
+     "next_deadline_status": "passed",
+     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. The proposer or a representative must attend the meeting.",
+     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-bylawsnov2026amendment.htm",
+     "threshold": "None beyond being a shareholder of record",
+     "control": "One class of stock, one vote per share. No controlling holder; Vanguard (8.8%) and BlackRock (7.7%) are the largest.",
+     "control_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
+     "ai_proposals_filed": 0,
+     "holders": [
+      {
+       "id": "fidelity",
+       "name": "FMR LLC",
+       "value_usd": 32600802547.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+      },
+      {
+       "id": "nbim",
+       "name": "Norges Bank Investment Management",
+       "value_usd": 12356895031,
+       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
+      },
+      {
+       "id": "legal-general",
+       "name": "Legal & General Group",
+       "value_usd": 6789022504.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+      },
+      {
+       "id": "calpers",
+       "name": "California Public Employees Retirement System",
+       "value_usd": 1979797900.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
+      },
+      {
+       "id": "calstrs",
+       "name": "California State Teachers Retirement System",
+       "value_usd": 1494462998.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
+      },
+      {
+       "id": "nys-common-retirement-fund",
+       "name": "New York State Common Retirement Fund",
+       "value_usd": 1131297180.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
+      }
+     ],
+     "holders_count": 19,
+     "direct": false,
+     "levers": [
+      {
+       "type": "chip supplier",
+       "description": "6 GW of AMD Instinct GPUs; OpenAI got a warrant for up to 160M AMD shares.",
+       "strength": 3,
+       "strength_label": "strong",
+       "strength_reason": "Multi-generation supply deal plus cross-equity.",
+       "as_of": "2025-10",
+       "source_url": "https://openai.com/index/openai-amd-strategic-partnership/"
       }
      ]
     },
@@ -2182,73 +2182,6 @@
      ]
     },
     {
-     "ticker": "AMD",
-     "name": "AMD",
-     "route": "open",
-     "route_reason": "Any record holder can still give notice of a proposal for the meeting floor, there is no controlling shareholder, and directors face majority voting.",
-     "shareholder_route": "US proxy rules apply",
-     "next_deadline": "2026-11-27",
-     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
-     "next_deadline_status": "open",
-     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. The proposer or a representative must attend the meeting.",
-     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-bylawsnov2026amendment.htm",
-     "threshold": "None beyond being a shareholder of record",
-     "control": "One class of stock, one vote per share. No controlling holder; Vanguard (8.8%) and BlackRock (7.7%) are the largest.",
-     "control_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
-     "ai_proposals_filed": 0,
-     "holders": [
-      {
-       "id": "fidelity",
-       "name": "FMR LLC",
-       "value_usd": 32600802547.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
-      },
-      {
-       "id": "nbim",
-       "name": "Norges Bank Investment Management",
-       "value_usd": 12356895031,
-       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
-      },
-      {
-       "id": "legal-general",
-       "name": "Legal & General Group",
-       "value_usd": 6789022504.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
-      },
-      {
-       "id": "calpers",
-       "name": "California Public Employees Retirement System",
-       "value_usd": 1979797900.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
-      },
-      {
-       "id": "calstrs",
-       "name": "California State Teachers Retirement System",
-       "value_usd": 1494462998.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
-      },
-      {
-       "id": "nys-common-retirement-fund",
-       "name": "New York State Common Retirement Fund",
-       "value_usd": 1131297180.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
-      }
-     ],
-     "holders_count": 19,
-     "direct": false,
-     "levers": [
-      {
-       "type": "chip supplier",
-       "description": "Multiyear deal for up to 6 GW of AMD Instinct GPUs for Meta (reported).",
-       "strength": 2,
-       "strength_label": "medium",
-       "strength_reason": "Large second-source accelerator supply.",
-       "as_of": "2026-03",
-       "source_url": "https://www.techrepublic.com/article/news-meta-27b-ai-infrastructure-deal-nebius/"
-      }
-     ]
-    },
-    {
      "ticker": "CRWV",
      "name": "CoreWeave",
      "route": "narrowing",
@@ -2407,6 +2340,73 @@
        "strength": 2,
        "strength_label": "medium",
        "strength_reason": "Large external compute for Meta AI.",
+       "as_of": "2026-03",
+       "source_url": "https://www.techrepublic.com/article/news-meta-27b-ai-infrastructure-deal-nebius/"
+      }
+     ]
+    },
+    {
+     "ticker": "AMD",
+     "name": "AMD",
+     "route": "open",
+     "route_reason": "Any record holder can still give notice of a proposal for the meeting floor, there is no controlling shareholder, and directors face majority voting.",
+     "shareholder_route": "US proxy rules apply",
+     "next_deadline": "2026-11-27",
+     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
+     "next_deadline_status": "passed",
+     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. The proposer or a representative must attend the meeting.",
+     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-bylawsnov2026amendment.htm",
+     "threshold": "None beyond being a shareholder of record",
+     "control": "One class of stock, one vote per share. No controlling holder; Vanguard (8.8%) and BlackRock (7.7%) are the largest.",
+     "control_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
+     "ai_proposals_filed": 0,
+     "holders": [
+      {
+       "id": "fidelity",
+       "name": "FMR LLC",
+       "value_usd": 32600802547.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+      },
+      {
+       "id": "nbim",
+       "name": "Norges Bank Investment Management",
+       "value_usd": 12356895031,
+       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
+      },
+      {
+       "id": "legal-general",
+       "name": "Legal & General Group",
+       "value_usd": 6789022504.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+      },
+      {
+       "id": "calpers",
+       "name": "California Public Employees Retirement System",
+       "value_usd": 1979797900.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
+      },
+      {
+       "id": "calstrs",
+       "name": "California State Teachers Retirement System",
+       "value_usd": 1494462998.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
+      },
+      {
+       "id": "nys-common-retirement-fund",
+       "name": "New York State Common Retirement Fund",
+       "value_usd": 1131297180.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
+      }
+     ],
+     "holders_count": 19,
+     "direct": false,
+     "levers": [
+      {
+       "type": "chip supplier",
+       "description": "Multiyear deal for up to 6 GW of AMD Instinct GPUs for Meta (reported).",
+       "strength": 2,
+       "strength_label": "medium",
+       "strength_reason": "Large second-source accelerator supply.",
        "as_of": "2026-03",
        "source_url": "https://www.techrepublic.com/article/news-meta-27b-ai-infrastructure-deal-nebius/"
       }
@@ -2676,73 +2676,6 @@
      ]
     },
     {
-     "ticker": "AMD",
-     "name": "AMD",
-     "route": "open",
-     "route_reason": "Any record holder can still give notice of a proposal for the meeting floor, there is no controlling shareholder, and directors face majority voting.",
-     "shareholder_route": "US proxy rules apply",
-     "next_deadline": "2026-11-27",
-     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
-     "next_deadline_status": "open",
-     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. The proposer or a representative must attend the meeting.",
-     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-bylawsnov2026amendment.htm",
-     "threshold": "None beyond being a shareholder of record",
-     "control": "One class of stock, one vote per share. No controlling holder; Vanguard (8.8%) and BlackRock (7.7%) are the largest.",
-     "control_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
-     "ai_proposals_filed": 0,
-     "holders": [
-      {
-       "id": "fidelity",
-       "name": "FMR LLC",
-       "value_usd": 32600802547.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
-      },
-      {
-       "id": "nbim",
-       "name": "Norges Bank Investment Management",
-       "value_usd": 12356895031,
-       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
-      },
-      {
-       "id": "legal-general",
-       "name": "Legal & General Group",
-       "value_usd": 6789022504.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
-      },
-      {
-       "id": "calpers",
-       "name": "California Public Employees Retirement System",
-       "value_usd": 1979797900.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
-      },
-      {
-       "id": "calstrs",
-       "name": "California State Teachers Retirement System",
-       "value_usd": 1494462998.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
-      },
-      {
-       "id": "nys-common-retirement-fund",
-       "name": "New York State Common Retirement Fund",
-       "value_usd": 1131297180.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
-      }
-     ],
-     "holders_count": 19,
-     "direct": false,
-     "levers": [
-      {
-       "type": "equity stake",
-       "description": "Participated in $2B seed (Jul 2025).",
-       "strength": 1,
-       "strength_label": "weak",
-       "strength_reason": "Minority seed stake.",
-       "as_of": "2025-07",
-       "source_url": "https://techcrunch.com/2025/07/15/mira-muratis-thinking-machines-lab-is-worth-12b-in-seed-round/"
-      }
-     ]
-    },
-    {
      "ticker": "CSCO",
      "name": "Cisco Systems",
      "route": "open",
@@ -2796,6 +2729,73 @@
       }
      ],
      "holders_count": 15,
+     "direct": false,
+     "levers": [
+      {
+       "type": "equity stake",
+       "description": "Participated in $2B seed (Jul 2025).",
+       "strength": 1,
+       "strength_label": "weak",
+       "strength_reason": "Minority seed stake.",
+       "as_of": "2025-07",
+       "source_url": "https://techcrunch.com/2025/07/15/mira-muratis-thinking-machines-lab-is-worth-12b-in-seed-round/"
+      }
+     ]
+    },
+    {
+     "ticker": "AMD",
+     "name": "AMD",
+     "route": "open",
+     "route_reason": "Any record holder can still give notice of a proposal for the meeting floor, there is no controlling shareholder, and directors face majority voting.",
+     "shareholder_route": "US proxy rules apply",
+     "next_deadline": "2026-11-27",
+     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
+     "next_deadline_status": "passed",
+     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. The proposer or a representative must attend the meeting.",
+     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-bylawsnov2026amendment.htm",
+     "threshold": "None beyond being a shareholder of record",
+     "control": "One class of stock, one vote per share. No controlling holder; Vanguard (8.8%) and BlackRock (7.7%) are the largest.",
+     "control_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
+     "ai_proposals_filed": 0,
+     "holders": [
+      {
+       "id": "fidelity",
+       "name": "FMR LLC",
+       "value_usd": 32600802547.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+      },
+      {
+       "id": "nbim",
+       "name": "Norges Bank Investment Management",
+       "value_usd": 12356895031,
+       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
+      },
+      {
+       "id": "legal-general",
+       "name": "Legal & General Group",
+       "value_usd": 6789022504.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+      },
+      {
+       "id": "calpers",
+       "name": "California Public Employees Retirement System",
+       "value_usd": 1979797900.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
+      },
+      {
+       "id": "calstrs",
+       "name": "California State Teachers Retirement System",
+       "value_usd": 1494462998.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
+      },
+      {
+       "id": "nys-common-retirement-fund",
+       "name": "New York State Common Retirement Fund",
+       "value_usd": 1131297180.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
+      }
+     ],
+     "holders_count": 19,
      "direct": false,
      "levers": [
       {
@@ -2888,73 +2888,6 @@
      ]
     },
     {
-     "ticker": "AMD",
-     "name": "AMD",
-     "route": "open",
-     "route_reason": "Any record holder can still give notice of a proposal for the meeting floor, there is no controlling shareholder, and directors face majority voting.",
-     "shareholder_route": "US proxy rules apply",
-     "next_deadline": "2026-11-27",
-     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
-     "next_deadline_status": "open",
-     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. The proposer or a representative must attend the meeting.",
-     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-bylawsnov2026amendment.htm",
-     "threshold": "None beyond being a shareholder of record",
-     "control": "One class of stock, one vote per share. No controlling holder; Vanguard (8.8%) and BlackRock (7.7%) are the largest.",
-     "control_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
-     "ai_proposals_filed": 0,
-     "holders": [
-      {
-       "id": "fidelity",
-       "name": "FMR LLC",
-       "value_usd": 32600802547.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
-      },
-      {
-       "id": "nbim",
-       "name": "Norges Bank Investment Management",
-       "value_usd": 12356895031,
-       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
-      },
-      {
-       "id": "legal-general",
-       "name": "Legal & General Group",
-       "value_usd": 6789022504.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
-      },
-      {
-       "id": "calpers",
-       "name": "California Public Employees Retirement System",
-       "value_usd": 1979797900.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
-      },
-      {
-       "id": "calstrs",
-       "name": "California State Teachers Retirement System",
-       "value_usd": 1494462998.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
-      },
-      {
-       "id": "nys-common-retirement-fund",
-       "name": "New York State Common Retirement Fund",
-       "value_usd": 1131297180.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
-      }
-     ],
-     "holders_count": 19,
-     "direct": false,
-     "levers": [
-      {
-       "type": "equity stake",
-       "description": "AMD Ventures invested in 2025 round at $6.8B valuation.",
-       "strength": 1,
-       "strength_label": "weak",
-       "strength_reason": "Minority stake.",
-       "as_of": "2025-08",
-       "source_url": "https://techcrunch.com/2025/08/14/cohere-hits-a-6-8b-valuation-as-investors-amd-nvidia-and-salesforce-double-down"
-      }
-     ]
-    },
-    {
      "ticker": "CRM",
      "name": "Salesforce",
      "route": "open",
@@ -3013,6 +2946,73 @@
       {
        "type": "equity stake",
        "description": "Salesforce Ventures investor in 2025 round.",
+       "strength": 1,
+       "strength_label": "weak",
+       "strength_reason": "Minority stake.",
+       "as_of": "2025-08",
+       "source_url": "https://techcrunch.com/2025/08/14/cohere-hits-a-6-8b-valuation-as-investors-amd-nvidia-and-salesforce-double-down"
+      }
+     ]
+    },
+    {
+     "ticker": "AMD",
+     "name": "AMD",
+     "route": "open",
+     "route_reason": "Any record holder can still give notice of a proposal for the meeting floor, there is no controlling shareholder, and directors face majority voting.",
+     "shareholder_route": "US proxy rules apply",
+     "next_deadline": "2026-11-27",
+     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
+     "next_deadline_status": "passed",
+     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. The proposer or a representative must attend the meeting.",
+     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/2488/000000248826000218/amd-bylawsnov2026amendment.htm",
+     "threshold": "None beyond being a shareholder of record",
+     "control": "One class of stock, one vote per share. No controlling holder; Vanguard (8.8%) and BlackRock (7.7%) are the largest.",
+     "control_source": "https://www.sec.gov/Archives/edgar/data/2488/000119312526129057/d85856ddef14a.htm",
+     "ai_proposals_filed": 0,
+     "holders": [
+      {
+       "id": "fidelity",
+       "name": "FMR LLC",
+       "value_usd": 32600802547.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+      },
+      {
+       "id": "nbim",
+       "name": "Norges Bank Investment Management",
+       "value_usd": 12356895031,
+       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
+      },
+      {
+       "id": "legal-general",
+       "name": "Legal & General Group",
+       "value_usd": 6789022504.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+      },
+      {
+       "id": "calpers",
+       "name": "California Public Employees Retirement System",
+       "value_usd": 1979797900.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
+      },
+      {
+       "id": "calstrs",
+       "name": "California State Teachers Retirement System",
+       "value_usd": 1494462998.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
+      },
+      {
+       "id": "nys-common-retirement-fund",
+       "name": "New York State Common Retirement Fund",
+       "value_usd": 1131297180.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
+      }
+     ],
+     "holders_count": 19,
+     "direct": false,
+     "levers": [
+      {
+       "type": "equity stake",
+       "description": "AMD Ventures invested in 2025 round at $6.8B valuation.",
        "strength": 1,
        "strength_label": "weak",
        "strength_reason": "Minority stake.",
