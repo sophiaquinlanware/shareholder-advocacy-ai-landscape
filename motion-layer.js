@@ -90,7 +90,7 @@
   // ---------- Stage 10: stacked cards on phones ----------
   // Tables that already have their own phone layout, or whose columns must line up (the heatmap, fund votes),
   // stay as tables.
-  const KEEP_TABLE = ".vc-heat, #fv-table, .pw-routes-t, .net-list table";
+  const KEEP_TABLE = ".vc-heat, .tp-heat-table, #fv-table, .pw-routes-t, .net-list table";
   function cardify(table) {
     if (table.matches(KEEP_TABLE) || table.closest("#fv-table")) return;
     const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.replace(/[↑↓↕]/g, "").trim());

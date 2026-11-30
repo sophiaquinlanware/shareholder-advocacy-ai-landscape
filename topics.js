@@ -87,64 +87,54 @@
         <td data-col="Safety asks for labs">${st.lab ? `${st.lab} ${st.lab === 1 ? "ask" : "asks"}<span class="ticker tp-sub">${esc((ef.alignment_ask_ids || []).map((id) => id.replace(/-/g, " ")).join("; "))}</span>` : none}</td>
       </tr>`;
     };
-    // Clustered heatmap (owner, 2026-11-29: "those heat maps where it's all connected ... a clear way to see what is
-    // being engaged with and what is not"): one row per effect, one column per kind of engagement, shaded from none
-    // (white) to the most in that column (dark blue). Rows are ordered by average-linkage clustering of their profiles,
-    // with the tree drawn at the left, so effects covered the same way sit together.
+    // Engagement heatmap (owner, 2026-11-29, revised 2026-11-30: "the evidence axis doesn't make sense" and "these
+    // groupings are not clear"). Columns are only the ways people act on an effect: rules (binding or proposed),
+    // voluntary codes, shareholder proposals and safety asks put to labs. Evidence is context, not engagement, so it
+    // stays in each record. Rows fall into named groups by which of those channels reach them, in place of an unlabelled
+    // clustering tree, and each cell prints its count.
     const HEAT_COLS = [
-      { key: "ev", label: "Evidence", get: (st) => st.ev, unit: (n) => `${n} ${n === 1 ? "source" : "sources"}` },
-      { key: "force", label: "Rules in force", get: (st) => st.rules["in force"], unit: (n) => `${n} in force` },
-      { key: "adopted", label: "Rules adopted", get: (st) => st.rules.adopted, unit: (n) => `${n} adopted` },
-      { key: "proposed", label: "Rules proposed", get: (st) => st.rules.proposed, unit: (n) => `${n} proposed` },
-      { key: "voluntary", label: "Voluntary codes", get: (st) => st.rules.voluntary, unit: (n) => `${n} voluntary` },
-      { key: "filed", label: "Shareholder proposals", get: (st) => st.filed, unit: (n) => `${n} ${n === 1 ? "proposal" : "proposals"}` },
-      { key: "lab", label: "Safety asks for labs", get: (st) => st.lab, unit: (n) => `${n} ${n === 1 ? "ask" : "asks"}` },
+      { label: ["Binding", "rules"], short: "Binding", get: (st) => st.rules["in force"] + st.rules.adopted, unit: (n) => `${n} binding ${n === 1 ? "rule" : "rules"} (in force or adopted)` },
+      { label: ["Proposed", "rules"], short: "Proposed", get: (st) => st.rules.proposed, unit: (n) => `${n} proposed ${n === 1 ? "rule" : "rules"}` },
+      { label: ["Voluntary", "codes"], short: "Codes", get: (st) => st.rules.voluntary, unit: (n) => `${n} voluntary ${n === 1 ? "code" : "codes"}` },
+      { label: ["Shareholder", "proposals"], short: "Proposals", get: (st) => st.filed, unit: (n) => `${n} shareholder ${n === 1 ? "proposal" : "proposals"} filed` },
+      { label: ["Lab safety", "asks"], short: "Lab asks", get: (st) => st.lab, unit: (n) => `${n} safety ${n === 1 ? "ask" : "asks"} for labs` },
     ];
-    function cluster(vecs) {
-      // Average linkage on Euclidean distance; returns the leaf order and the merge tree for drawing.
-      const d = (a, b) => Math.sqrt(a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0));
-      let nodes = vecs.map((v, i) => ({ leaves: [i], h: 0, id: i }));
-      const dist = (A, B) => { let t = 0; A.leaves.forEach((i) => B.leaves.forEach((j) => { t += d(vecs[i], vecs[j]); })); return t / (A.leaves.length * B.leaves.length); };
-      while (nodes.length > 1) {
-        let best = null;
-        for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) { const x = dist(nodes[i], nodes[j]); if (!best || x < best.x) best = { i, j, x }; }
-        const A = nodes[best.i], B = nodes[best.j];
-        const m = { leaves: [...A.leaves, ...B.leaves], h: best.x, kids: [A, B] };
-        nodes = nodes.filter((_, k) => k !== best.i && k !== best.j).concat(m);
-      }
-      return nodes[0];
-    }
+    const HEAT_GROUPS = [
+      { label: "Shareholder proposals and lab safety asks", test: (r) => r[3] > 0 && r[4] > 0 },
+      { label: "Shareholder proposals, no lab safety asks", test: (r) => r[3] > 0 },
+      { label: "Lab safety asks, no shareholder proposals", test: (r) => r[4] > 0 },
+      { label: "Rules or codes only", test: (r) => r[0] + r[1] + r[2] > 0 },
+      { label: "No engagement recorded", test: () => true },
+    ];
     function drawHeat(box, all) {
       const raw = all.map((x) => HEAT_COLS.map((c) => c.get(x.st)));
       // One count scale for every column, so one rule never looks like 25 proposals: none, 1, 2, 3-4, 5-9, 10+.
       const bin = (v) => (v <= 0 ? 0 : v === 1 ? 1 : v === 2 ? 2 : v <= 4 ? 3 : v <= 9 ? 4 : 5);
-      const norm = raw.map((r) => r.map((v) => bin(v) / 5));
-      const root = cluster(norm);
-      const order = root.leaves;
-      const cell = 30, rowH = 20, treeW = 90, labelW = 330, top = 120, W = treeW + labelW + HEAT_COLS.length * cell + 110, H = top + order.length * rowH + 10;
-      const yOf = new Map(order.map((i, k) => [i, top + k * rowH + rowH / 2]));
-      const maxH = root.h || 1;
-      const xOfH = (h) => treeW - 6 - (h / maxH) * (treeW - 12);
-      let tree = "";
-      const walk = (n) => {
-        if (!n.kids) return { y: yOf.get(n.leaves[0]), x: treeW - 6 };
-        const a = walk(n.kids[0]), b = walk(n.kids[1]), x = xOfH(n.h);
-        tree += `<path d="M${a.x},${a.y}H${x}V${b.y}H${b.x}" fill="none" stroke="var(--control-edge)" stroke-width="1"/>`;
-        return { y: (a.y + b.y) / 2, x };
-      };
-      walk(root);
-      const shade = (t) => (t <= 0 ? "var(--surface)" : `var(--heat-${Math.round(t * 5)})`);
-      const heads = HEAT_COLS.map((c, j) => `<text transform="translate(${treeW + labelW + j * cell + cell / 2},${top - 8}) rotate(-50)" font-size="12" fill="var(--ink-soft)">${esc(c.label)}</text>`).join("");
-      const rows = order.map((i, k) => {
-        const x = all[i], y = top + k * rowH;
-        const cells = HEAT_COLS.map((c, j) => { const v = raw[i][j]; return `<rect x="${treeW + labelW + j * cell + 1}" y="${y + 1}" width="${cell - 2}" height="${rowH - 2}" rx="2" fill="${shade(norm[i][j])}" stroke="${v ? "none" : "var(--line)"}"><title>${esc(x.ef.label)}: ${esc(v ? c.unit(v) : "none")}</title></rect>`; }).join("");
-        return `<g class="tp-heat-row" data-heat-ef="${esc(x.ef.id)}" tabindex="0" role="button" aria-label="${esc(x.ef.label)}: ${esc(HEAT_COLS.map((c, j) => `${c.label} ${raw[i][j]}`).join(", "))}">
-          <rect class="tp-heat-hit" x="${treeW}" y="${y}" width="${labelW + HEAT_COLS.length * cell}" height="${rowH}" fill="transparent"/>
-          <text x="${treeW + 6}" y="${y + rowH / 2 + 4}" font-size="13" fill="var(--ink)">${esc(x.ef.label.length > 44 ? x.ef.label.slice(0, 43) + "…" : x.ef.label)}</text>${cells}</g>`;
-      }).join("");
-      const legend = `<span class="tp-heat-leg">Count: <span class="tp-k" style="background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)"></span>none ${["1", "2", "3–4", "5–9", "10 or more"].map((t, n) => `<span class="tp-k" style="background:var(--heat-${n + 1})"></span>${t}`).join(" ")}</span>`;
-      box.innerHTML = `<p class="status-note">Each row is an effect; each column a kind of engagement, shaded by count on one scale for every column. The tree groups effects that are engaged the same way, so the pale block is what nobody is working on yet. Select a row for its record.</p>${legend}
-        <div class="table-wrap"><svg class="tp-heat-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Heatmap of engagement by effect">${tree}${heads}${rows}</svg></div>
+      const groupOf = raw.map((r) => HEAT_GROUPS.findIndex((g) => g.test(r)));
+      // Within a group: most shareholder proposals, then lab asks, then rules, then codes.
+      const weight = (r) => [r[3], r[4], r[0] + r[1], r[2]];
+      const cmp = (i, j) => { const x = weight(raw[i]), y = weight(raw[j]); for (let k = 0; k < x.length; k++) if (y[k] !== x[k]) return y[k] - x[k]; return all[i].ef.label.localeCompare(all[j].ef.label); };
+      // An HTML table rather than SVG, so long effect names wrap on a phone and the five columns stay on screen.
+      let body = "";
+      HEAT_GROUPS.forEach((g, gi) => {
+        const ids = raw.map((_, i) => i).filter((i) => groupOf[i] === gi).sort(cmp);
+        if (!ids.length) return;
+        body += `<tr class="tp-heat-gh"><th colspan="${HEAT_COLS.length + 1}" scope="colgroup" class="tp-heat-group">${esc(g.label)} <span class="tp-heat-n">(${ids.length})</span></th></tr>`;
+        ids.forEach((i) => {
+          const x = all[i];
+          const cells = HEAT_COLS.map((c, j) => {
+            const v = raw[i][j], b = bin(v);
+            return `<td class="tp-hc tp-hc-${b}" title="${esc(v ? c.unit(v) : `No ${c.label.join(" ").toLowerCase()}`)}">${v || ""}</td>`;
+          }).join("");
+          body += `<tr class="tp-heat-row" data-heat-ef="${esc(x.ef.id)}" tabindex="0" aria-label="${esc(x.ef.label)}: ${esc(HEAT_COLS.map((c, j) => `${c.label.join(" ").toLowerCase()} ${raw[i][j]}`).join(", "))}"><th scope="row">${esc(x.ef.label)}</th>${cells}</tr>`;
+        });
+      });
+      const heads = HEAT_COLS.map((c) => `<th scope="col"><span class="tp-hl-long">${esc(c.label[0])} ${esc(c.label[1])}</span><span class="tp-hl-short" aria-hidden="true">${esc(c.short)}</span></th>`).join("");
+      const legend = `<p class="tp-heat-leg">Count, one scale for every column: ${[["none", 0], ["1", 1], ["2", 2], ["3–4", 3], ["5–9", 4], ["10 or more", 5]].map(([t, n]) => `<span class="tp-heat-li"><span class="tp-k tp-hc-${n}"></span>${t}</span>`).join("")}</p>`;
+      box.innerHTML = `<h3 class="tp-heat-title">How each effect of AI is being acted on (${all.length} effects)</h3>
+        <p class="status-note">Each row is an effect and each column a way of acting on it. Rows are grouped by which of these reach them, so the lower groups are where nobody has acted yet. Select a row for its record and evidence.</p>${legend}
+        <table class="tp-heat-table"><colgroup><col>${HEAT_COLS.map(() => `<col class="tp-hcol">`).join("")}</colgroup><thead><tr><th scope="col"><span class="visually-hidden">Effect</span></th>${heads}</tr></thead><tbody>${body}</tbody></table>
+        <p class="note">Rules and codes: the policy listed in each effect's record. Shareholder proposals: AI proposals filed under the recurring asks that cover the effect, counted by this site. Lab safety asks: the asks on this site's safety asks list.</p>
         <div class="tp-heat-more" hidden></div>`;
       box.addEventListener("keydown", (e) => { const g = e.target.closest("[data-heat-ef]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
     }
