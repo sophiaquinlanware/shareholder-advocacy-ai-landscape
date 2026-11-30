@@ -1,0 +1,196 @@
+// Governance coverage by area (owner, 2026-11-30: "an interactive data visualization for institutional investors
+// showing which areas of responsible AI are least governed"). Every number and colour is computed here from
+// data/inventory.json (built by scripts/build_inventory.py from data/instruments.json and data/proposals.json);
+// nothing is scored by hand. Three views: the coverage heatmap, engagement priorities, and the timeline.
+(() => {
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const TYPES = [
+    { id: "binding_law", label: "Binding law", short: "Binding" },
+    { id: "soft_law", label: "Soft law", short: "Soft law" },
+    { id: "voluntary_commitment", label: "Voluntary commitments", short: "Voluntary" },
+    { id: "investor_action", label: "Investor action", short: "Investor" },
+  ];
+  const TYPE_NOTE = {
+    binding_law: "Statutes, regulations, binding orders and rulings.",
+    soft_law: "Non-binding government or intergovernmental texts: strategies, principles, guidance, codes.",
+    voluntary_commitment: "A company's or lab's own published commitment or policy.",
+    investor_action: "Shareholder proposals and investor statements.",
+  };
+  const TIERS = [
+    null,
+    { label: "No instruments", angle: "Governance vacuum: request new policies and disclosure" },
+    { label: "Investor action only", angle: "Governance vacuum: request new policies and disclosure" },
+    { label: "Voluntary commitments", angle: "Ask companies to report against existing commitments" },
+    { label: "Soft law", angle: "Ask companies to adopt the framework formally" },
+    { label: "Binding law, no penalties", angle: "Ask for compliance disclosure and board oversight" },
+    { label: "Binding law with regulator penalties", angle: "Ask for compliance disclosure and board oversight" },
+  ];
+  const ENF = { none: "No enforcement", self_reported: "Self-reported", third_party_audit: "Third-party audit", regulator_with_penalties: "Regulator with penalties" };
+  const STATUS = { in_force: "In force", adopted_not_yet_in_force: "Adopted, not yet in force", proposed: "Proposed", withdrawn: "Withdrawn" };
+  const JURIS = [["US", "US"], ["EU", "EU"], ["UK", "UK"], ["China", "China"], ["Global", "Global"], ["Any", "Any jurisdiction"]];
+  const year = (d) => String(d || "").slice(0, 4);
+
+  function draw(box) {
+    const S = { juris: "US", status: "in_force", lever: false, area: null };
+    let INV = null;
+    box.innerHTML = `<p class="status-note" role="status">Loading…</p>`;
+    fetch("data/inventory.json").then((r) => r.json()).then((d) => { INV = d; render(); }).catch(() => { box.innerHTML = `<p class="status-note">The governance inventory did not load.</p>`; });
+
+    // Instruments that count under the current controls: the chosen jurisdiction (never summed across them, except
+    // under "Any jurisdiction", where each instrument counts once) and status (in force, or also adopted and proposed).
+    const included = (i) => (S.juris === "Any" || (i.jurisdictions || []).includes(S.juris))
+      && (i.status === "in_force" || (S.status === "all" && (i.status === "adopted_not_yet_in_force" || i.status === "proposed")));
+    function metrics() {
+      return INV.areas.map((a) => {
+        const list = INV.instruments.filter((i) => included(i) && (i.areas || []).some((t) => t.area === a.id));
+        const by = Object.fromEntries(TYPES.map((t) => [t.id, list.filter((i) => i.instrument_type === t.id)]));
+        const later = (t) => by[t].filter((i) => i.status !== "in_force").length;
+        const binding = by.binding_law;
+        const tier = binding.some((i) => i.enforcement === "regulator_with_penalties") ? 6 : binding.length ? 5
+          : by.soft_law.length ? 4 : by.voluntary_commitment.length ? 3 : by.investor_action.length ? 2 : 1;
+        const govTier = binding.length ? (tier >= 5 ? tier : 5) : by.soft_law.length ? 4 : 1;
+        return {
+          a, list, by, later, tier,
+          unconfirmed: tier === 5 && binding.some((i) => !i.enforcement),
+          lever: govTier <= 4 && by.voluntary_commitment.length >= 2,
+          gap: !binding.length,
+          thin: list.length < 2,
+        };
+      }).sort((x, y) => x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
+    }
+    // Each column on its own sequential scale: 0 is white, the column's largest count is the darkest of five steps.
+    const shade = (n, max) => (n <= 0 ? 0 : Math.min(5, 1 + Math.floor((4 * (n - 1)) / Math.max(1, max - 1))));
+    // Binding law whose penalties are not yet recorded reads "Binding law", not "no penalties".
+    const tierBadge = (m) => `<span class="cv-tier cv-t${m.tier}">${m.unconfirmed ? `Binding law<span class="cv-tier-note">penalties not yet recorded</span>` : esc(TIERS[m.tier].label)}</span>`;
+    const tags = (m) => `${m.lever ? `<span class="cv-tag cv-tag-lever">Hold to commitments</span>` : ""}${m.thin ? `<span class="cv-tag">Thin evidence</span>` : ""}`;
+    const instLine = (i, area) => {
+      const t = (i.areas || []).find((x) => x.area === area);
+      return `<li class="cv-inst${i.status !== "in_force" ? " cv-later" : ""}"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>
+        <span class="ticker">${esc(i.issuer)}, ${esc(year(i.date))} · ${i.instrument_type === "investor_action" ? esc(i.notes || "") : `${esc(STATUS[i.status])} · ${esc(i.enforcement ? ENF[i.enforcement] : "Enforcement not recorded")}`}</span>
+        ${area && t ? `<span class="cv-prov">${esc(t.provision)}${t.coverage_note ? `: ${esc(t.coverage_note)}` : ""}</span>` : ""}
+        ${i.enforcement_quote ? `<span class="cv-quote">“${esc(i.enforcement_quote)}”${i.enforcement_source ? ` <a href="${esc(i.enforcement_source)}" target="_blank" rel="noopener" class="src">source</a>` : ""}</span>` : ""}
+        ${i.applies_to ? `<span class="cv-applies">Applies to: ${esc(i.applies_to)}</span>` : ""}</li>`;
+    };
+
+    function render() {
+      const M = metrics();
+      const rows = M.filter((m) => !S.lever || m.lever);
+      const max = Object.fromEntries(TYPES.map((t) => [t.id, Math.max(1, ...M.map((m) => m.by[t.id].length))]));
+      const jLabel = (JURIS.find((j) => j[0] === S.juris) || [])[1];
+      const meta = INV.meta || {};
+      const seg = (name, opts, cur) => `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v, l]) => `<button type="button" data-cv-${esc(name.toLowerCase())}="${esc(v)}" aria-pressed="${v === cur}">${esc(l)}</button>`).join("")}</div>`;
+      const cell = (m, t) => {
+        const n = m.by[t.id].length, later = m.later(t.id);
+        const zeroLaw = t.id === "binding_law" && n === 0;
+        return `<td class="cv-c cv-s${shade(n, max[t.id])}${zeroLaw ? " cv-hatch" : ""}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" aria-label="${esc(m.a.label)}, ${esc(t.label)}: ${n}">
+          <span class="cv-n">${n}</span>${later ? `<span class="cv-later-n">${later} not yet in force</span>` : ""}</td>`;
+      };
+      box.innerHTML = `<h3 class="cv-title">How each area of AI is governed, by type of instrument</h3>
+        <p class="status-note">Rows are the Effects of AI areas, least governed first. Each number counts the instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} in ${S.juris === "Any" ? "any jurisdiction, each counted once" : esc(jLabel)}. Select a row for every instrument behind it.</p>
+        <p class="ticker cv-meta">Last updated ${esc(window.DATES ? window.DATES.long(meta.last_updated) : meta.last_updated)} · version ${esc(meta.version)} · ${INV.instruments.length} instruments in the inventory</p>${INV.source_note ? `<p class="note cv-meta">${esc(INV.source_note)}</p>` : ""}
+        <div class="net-controls cv-controls">
+          ${seg("Jurisdiction", JURIS, S.juris)}
+          ${seg("Status", [["in_force", "In force only"], ["all", "Include adopted and proposed"]], S.status)}
+          <label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only areas to hold to commitments</label>
+        </div>
+        <div class="cv-wrap"><div class="table-wrap"><table class="cv-table">
+          <thead><tr><th scope="col">Area</th><th scope="col" class="cv-tier-h">Strongest governance</th>${TYPES.map((t) => `<th scope="col"><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.label)}</span></th>`).join("")}</tr>
+          <tr class="cv-subhead"><td></td><td>Highest type present</td><td colspan="4">Shaded within each column, because commitments are far easier to make than laws. Hatched: no binding law.</td></tr></thead>
+          <tbody>${rows.map((m) => `<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button>${tags(m)}</th><td>${tierBadge(m)}</td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No area matches.</td></tr>`}</tbody>
+        </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
+        <div class="cv-tip" id="cv-tip" hidden></div>
+        <section class="cv-sec"><h3 class="cv-title">Engagement priorities</h3>
+          <p class="status-note">The same order: least governed first, then by how many shareholder proposals investors have filed in the area. The angle follows from the strongest governance present.</p>
+          <ol class="cv-prio">${rows.map((m) => `<li><span class="cv-prio-name">${esc(m.a.label)}</span>${tierBadge(m)}
+            <span class="cv-prio-facts">${m.by.investor_action.length} shareholder ${m.by.investor_action.length === 1 ? "action" : "actions"} · ${m.by.voluntary_commitment.length} voluntary ${m.by.voluntary_commitment.length === 1 ? "commitment" : "commitments"}</span>${tags(m)}
+            <span class="cv-angle">${esc(m.lever ? TIERS[3].angle : TIERS[m.tier].angle)}</span></li>`).join("")}</ol></section>
+        <section class="cv-sec"><h3 class="cv-title">Instruments over time, by area</h3>
+          <p class="status-note">Cumulative count of the instruments counted above, by the year each took effect or was announced, stacked by type.</p>
+          <p class="cv-key">${TYPES.map((t) => `<span class="cv-key-i"><span class="cv-sw cv-ty-${t.id}"></span>${esc(t.label)}</span>`).join("")}</p>
+          <div class="cv-multiples">${rows.map((m) => spark(m)).join("")}</div></section>
+        ${method()}`;
+      if (S.area) openPanel(S.area);
+    }
+
+    // Small multiple: cumulative instruments by year, stacked by type, drawn as steps.
+    function spark(m) {
+      const y0 = 2016, y1 = new Date().getFullYear(), W = 240, H = 90, pad = 18;
+      const years = []; for (let y = y0; y <= y1; y++) years.push(y);
+      const cum = years.map((y) => TYPES.map((t) => m.by[t.id].filter((i) => Number(year(i.date)) <= y).length));
+      const top = Math.max(1, ...cum.map((c) => c.reduce((s, v) => s + v, 0)));
+      const x = (k) => pad + ((W - pad - 4) * k) / (years.length - 1), yv = (v) => H - 14 - ((H - 24) * v) / top;
+      const layers = TYPES.map((t, ti) => {
+        const lo = cum.map((c) => c.slice(0, ti).reduce((s, v) => s + v, 0)), hi = cum.map((c, k) => lo[k] + c[ti]);
+        const upper = years.map((_, k) => `${x(k)},${yv(hi[k])}`).join(" "), lower = years.map((_, k) => `${x(k)},${yv(lo[k])}`).reverse().join(" ");
+        return `<polygon class="cv-ty-${t.id}" points="${upper} ${lower}"/>`;
+      }).join("");
+      return `<figure class="cv-mult"><figcaption>${esc(m.a.label)} <span class="ticker">${m.list.length}</span></figcaption>
+        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.a.label)}: ${m.list.length} instruments by ${y1}">${layers}
+        <line x1="${pad}" x2="${W - 4}" y1="${H - 14}" y2="${H - 14}" class="cv-axis"/><text x="${pad}" y="${H - 2}" class="cv-tick">${y0}</text><text x="${W - 4}" y="${H - 2}" class="cv-tick" text-anchor="end">${y1}</text><text x="${pad - 4}" y="${yv(top) + 4}" class="cv-tick" text-anchor="end">${top}</text></svg></figure>`;
+    }
+
+    function method() {
+      const v = INV.validation || {};
+      return `<details class="fold cv-method"><summary>Methodology and data</summary><div class="cv-method-body">
+        <h4>What counts as one instrument</h4>
+        <p>One distinct legal instrument or published commitment, not each clause. Steps of one law (proposal, adoption, entry into force) are one instrument with its current status. An instrument is counted in an area only when a specific provision addresses it; the provision is listed with it. Every AI shareholder proposal is one investor action, counted in the areas its recurring ask covers; proposals lead-filed by filers critical of ESG are left out (${(v.left_out_critical_of_esg || []).length}).</p>
+        <h4>Types</h4><ul>${TYPES.map((t) => `<li><strong>${esc(t.label)}:</strong> ${esc(TYPE_NOTE[t.id])}</li>`).join("")}</ul>
+        <h4>Enforcement</h4><ul>${Object.entries(ENF).map(([k, l]) => `<li><strong>${esc(l)}</strong>${k === "regulator_with_penalties" ? ": a regulator can impose fines or sanctions for breach" : k === "third_party_audit" ? ": the instrument requires an outside audit or assessment" : k === "self_reported" ? ": the party reports on its own compliance" : ": no mechanism"}</li>`).join("")}</ul>
+        <p>Each enforcement value is backed by a quote from the instrument, shown with it.</p>
+        <h4>Strongest governance</h4><p>The highest type present in the area and jurisdiction: ${TIERS.slice(1).map((t, k) => `${k + 1}. ${esc(t.label)}`).join("; ")}. "Hold to commitments" marks an area where government action is soft law or less and at least two voluntary commitments exist, so companies have promised more than the law requires.</p>
+        <h4>Known limits</h4><p>The inventory is not exhaustive. Counts reflect activity, not quality, which is why colour is scaled within each column and the strongest-governance column leads. ${(v.enforcement_not_recorded || []).length ? `Enforcement is not yet recorded for ${(v.enforcement_not_recorded || []).length} instruments; binding law among them shows "penalties not recorded".` : ""} ${(v.thin_evidence_areas || []).length ? `Areas with fewer than two instruments: ${esc(v.thin_evidence_areas.join(", "))}.` : ""}</p>
+        <h4>Download the data</h4><p><a href="data/inventory/instruments.csv" download>instruments.csv</a> · <a href="data/inventory/instrument_areas.csv" download>instrument_areas.csv</a> · <a href="data/inventory/areas.csv" download>areas.csv</a> · <a href="data/inventory/meta.json" download>meta.json</a></p>
+      </div></details>`;
+    }
+
+    function openPanel(id) {
+      const m = metrics().find((x) => x.a.id === id), p = box.querySelector("#cv-panel");
+      if (!m || !p) return;
+      p.hidden = false;
+      p.innerHTML = `<button type="button" class="net-close" data-cv-close aria-label="Close the panel">Close ×</button>
+        <h4>${esc(m.a.label)}</h4><p class="status-note">${esc(m.a.about)}</p>${tierBadge(m)} ${tags(m)}
+        ${TYPES.map((t) => `<h5>${esc(t.label)} (${m.by[t.id].length})</h5>${m.by[t.id].length ? `<ul class="cv-list">${m.by[t.id].slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map((i) => instLine(i, id)).join("")}</ul>` : `<p class="note">None ${S.juris === "Any" ? "anywhere" : `in ${esc((JURIS.find((j) => j[0] === S.juris) || [])[1])}`} in this inventory.</p>`}`).join("")}`;
+      box.querySelectorAll(".cv-row").forEach((r) => r.classList.toggle("on", r.dataset.cvArea === id));
+    }
+
+    // Hovering or focusing a cell lists its instruments, with links; the list stays while the pointer is over it.
+    let hideT;
+    function showTip(td) {
+      const [area, type] = td.dataset.cvCell.split("|");
+      const m = metrics().find((x) => x.a.id === area), tip = box.querySelector("#cv-tip");
+      const list = m.by[type];
+      clearTimeout(hideT);
+      tip.innerHTML = `<strong>${esc(m.a.label)}: ${esc(TYPES.find((t) => t.id === type).label)}</strong>${list.length ? `<ul>${list.slice(0, 8).map((i) => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a> <span class="ticker">${esc(i.issuer)}, ${esc(year(i.date))}${type !== "investor_action" ? `, ${esc(i.enforcement ? ENF[i.enforcement] : "enforcement not recorded")}` : ""}</span></li>`).join("")}</ul>${list.length > 8 ? `<p class="ticker">and ${list.length - 8} more; select the row for all</p>` : ""}` : `<p class="ticker">None.</p>`}`;
+      tip.hidden = false;
+      const r = td.getBoundingClientRect(), bw = box.getBoundingClientRect();
+      tip.style.left = `${Math.max(0, Math.min(r.left - bw.left, bw.width - 340))}px`;
+      tip.style.top = `${r.bottom - bw.top + 6}px`;
+    }
+    const hideTip = () => { hideT = setTimeout(() => { const t = box.querySelector("#cv-tip"); if (t) t.hidden = true; }, 180); };
+    box.addEventListener("mouseover", (e) => { const td = e.target.closest("[data-cv-cell]"); if (td) showTip(td); else if (e.target.closest("#cv-tip")) clearTimeout(hideT); });
+    box.addEventListener("mouseout", (e) => { if (e.target.closest("[data-cv-cell], #cv-tip")) hideTip(); });
+    box.addEventListener("focusin", (e) => { const td = e.target.closest("[data-cv-cell]"); if (td) showTip(td); });
+    box.addEventListener("focusout", (e) => { if (e.target.closest("[data-cv-cell]")) hideTip(); });
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { const t = box.querySelector("#cv-tip"); if (t) t.hidden = true; }
+      const td = e.target.closest("[data-cv-cell]");
+      if (td && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); S.area = td.dataset.cvCell.split("|")[0]; openPanel(S.area); }
+    });
+    box.addEventListener("click", (e) => {
+      const b = e.target.closest("button, input");
+      if (b && b.dataset.cvJurisdiction) { S.juris = b.dataset.cvJurisdiction; render(); return; }
+      if (b && b.dataset.cvStatus) { S.status = b.dataset.cvStatus; render(); return; }
+      if (b && b.id === "cv-lever") { S.lever = b.checked; render(); return; }
+      if (e.target.closest("[data-cv-close]")) { S.area = null; box.querySelector("#cv-panel").hidden = true; box.querySelectorAll(".cv-row.on").forEach((r) => r.classList.remove("on")); return; }
+      if (e.target.closest("a")) return;
+      const row = e.target.closest("[data-cv-area]");
+      if (row) {
+        S.area = row.dataset.cvArea;
+        openPanel(S.area);
+        const p = box.querySelector("#cv-panel");
+        if (p && window.matchMedia("(max-width: 1099px)").matches) window.MOTION.glide(p, { block: "start" });
+      }
+    });
+  }
+  window.COVERAGE = { draw };
+})();

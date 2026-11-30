@@ -48,3 +48,7 @@ Selection rule, as applied. A company is included when a source shows one of the
 ## Every site cited
 
 `scripts/build_sources.py` lists every outside site cited anywhere in `data/` in `data/sources.json`, with the number of its pages cited; it runs in the weekly job and is shown under About. Overview pages used only to find records (such as published timelines of AI policy) are kept by hand in `data/discovery_sources.json`; each record found through them cites its own source.
+
+## Governance inventory
+
+`data/instruments.json` lists laws, soft law and voluntary commitments, each with its status, enforcement (with the quote that supports it), who it applies to, and the areas it covers with the provision that does so. `scripts/build_inventory.py` adds every AI shareholder proposal as an investor action, validates the rows and writes `data/inventory.json` and the CSVs in `data/inventory/`. Reviewed by hand; rebuilt weekly.

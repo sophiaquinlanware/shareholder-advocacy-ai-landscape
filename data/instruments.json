@@ -1,0 +1,1344 @@
+{
+ "generated": "2026-11-30",
+ "instruments": [
+  {
+   "id": "eu-gpai-obligations",
+   "name": "EU AI Act obligations for general-purpose models apply",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-08-02",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "cyber-misuse",
+      "weights-and-compute"
+     ],
+     "provision": "EU AI Act Article 55",
+     "coverage_note": "EU AI Act Article 55: providers of general-purpose models with systemic risk must evaluate models, including adversarial testing, assess and mitigate systemic r"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "EU AI Act",
+     "coverage_note": "EU AI Act: general-purpose model providers keep a copyright policy and publish a summary of training content."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "incident-tracking"
+     ],
+     "provision": "EU AI Act",
+     "coverage_note": "EU AI Act: serious incident reporting for providers of high-risk systems (Article 73) and of general-purpose models with systemic risk (Article 55)."
+    }
+   ]
+  },
+  {
+   "id": "ca-sb53-signed",
+   "name": "Newsom signs SB 53, Transparency in Frontier AI Act",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "California",
+   "issuer": "California Governor Gavin Newsom",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-09-29",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "bio-chem-misuse",
+      "cyber-misuse",
+      "deceptive-behaviour",
+      "loss-of-control",
+      "safety-framework-gaps",
+      "insider-warnings"
+     ],
+     "provision": "California SB 53 (Transparency in Frontier AI Act)",
+     "coverage_note": "California SB 53 (Transparency in Frontier AI Act): large frontier developers publish a frontier AI framework and transparency reports at each new model release"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "disclosure-accuracy",
+      "incident-tracking"
+     ],
+     "provision": "California SB 53",
+     "coverage_note": "California SB 53: civil penalties for false or misleading statements by frontier developers about catastrophic risk or compliance with their framework."
+    }
+   ]
+  },
+  {
+   "id": "eu-gpai-code",
+   "name": "EU publishes General-Purpose AI Code of Practice",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission AI Office",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-07-10",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "bio-chem-misuse",
+      "deceptive-behaviour",
+      "safety-framework-gaps",
+      "insider-warnings"
+     ],
+     "provision": "EU General-Purpose AI Code of Practice, Safety and Security chapter",
+     "coverage_note": "EU General-Purpose AI Code of Practice, Safety and Security chapter: signatories identify and analyse systemic risks, including CBRN, and set risk tiers with ma"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight"
+     ],
+     "provision": "EU General-Purpose AI Code of Practice Measure 8.1",
+     "coverage_note": "EU General-Purpose AI Code of Practice Measure 8.1: oversight of systemic risk by a board committee or independent body."
+    }
+   ]
+  },
+  {
+   "id": "seoul-frontier-commitments",
+   "name": "Companies sign Frontier AI Safety Commitments at the Seoul AI Summit",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "16 AI companies (Seoul AI Summit)",
+   "instrument_type": "voluntary_commitment",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-05-21",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "bio-chem-misuse"
+     ],
+     "provision": "Seoul Frontier AI Safety Commitments",
+     "coverage_note": "Seoul Frontier AI Safety Commitments: signatories set thresholds for severe risks and commit not to develop or deploy a model if risks cannot be kept below them"
+    }
+   ]
+  },
+  {
+   "id": "ny-raise-amended",
+   "name": "New York amends RAISE Act to mirror California SB 53",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "New York",
+   "issuer": "New York Legislature; Governor Hochul",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2026-03-27",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "cyber-misuse",
+      "safety-framework-gaps"
+     ],
+     "provision": "New York RAISE Act, amended to mirror SB 53",
+     "coverage_note": "New York RAISE Act, amended to mirror SB 53: frontier developers report safety incidents within 72 hours."
+    }
+   ]
+  },
+  {
+   "id": "uk-bletchley-declaration",
+   "name": "Bletchley Declaration on frontier AI safety",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "UK",
+   "issuer": "UK Government (AI Safety Summit)",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-11-01",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "loss-of-control"
+     ],
+     "provision": "Bletchley Declaration",
+     "coverage_note": "Bletchley Declaration: 28 countries and the EU recognised potential for serious harm from loss of control over frontier AI."
+    }
+   ]
+  },
+  {
+   "id": "bis-diffusion-rescission",
+   "name": "BIS rescinds the AI Diffusion Rule and issues chip guidance",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "US federal",
+   "issuer": "Commerce Department, Bureau of Industry and Security",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-05-13",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.wilmerhale.com/en/insights/client-alerts/20261117-us-government-restricts-remote-access-to-advanced-ai-chips-and-formally-rescinds-the-ai-diffusion-rule",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "BIS interim final rule on remote access to advanced AI chips, which also formall",
+     "coverage_note": "BIS interim final rule on remote access to advanced AI chips, which also formally removes most of the January 2025 AI Diffusion Rule, including its model weight"
+    }
+   ]
+  },
+  {
+   "id": "bis-h200-case-by-case",
+   "name": "BIS moves H200-class chip exports to China to case-by-case review",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "US federal",
+   "issuer": "Commerce Department, Bureau of Industry and Security",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-01-15",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "BIS moved exports of H200-class chips to China to case-by-case review.",
+     "coverage_note": "BIS moved exports of H200-class chips to China to case-by-case review."
+    }
+   ]
+  },
+  {
+   "id": "eu-eed-dc-reporting",
+   "name": "EU requires data centers to report energy and water use",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-03-14",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "water"
+     ],
+     "provision": "EU Energy Efficiency Directive",
+     "coverage_note": "EU Energy Efficiency Directive: data centers of 500 kW or more report energy and water performance to an EU database."
+    }
+   ]
+  },
+  {
+   "id": "eu-dc-rating-scheme",
+   "name": "Commission sets out EU sustainability rating scheme for data centers",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "proposed",
+   "date": "2026-09-21",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://commission.europa.eu/news-and-media/news/making-data-centres-energy-efficient-thanks-new-eu-rating-system-2026-09-21_en",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand"
+     ],
+     "provision": "EU sustainability rating scheme for data centers, set out by the Commission.",
+     "coverage_note": "EU sustainability rating scheme for data centers, set out by the Commission."
+    }
+   ]
+  },
+  {
+   "id": "texas-sb6-large-loads",
+   "name": "Texas SB 6 sets rules for large loads such as data centers",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Texas",
+   "issuer": "Texas Governor Greg Abbott",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-20",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB6",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand"
+     ],
+     "provision": "Texas SB 6",
+     "coverage_note": "Texas SB 6: rules for large loads such as data centers, including interconnection standards and curtailment in grid emergencies."
+    }
+   ]
+  },
+  {
+   "id": "eu-csrd-in-force",
+   "name": "EU Corporate Sustainability Reporting Directive enters into force",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Union",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-01-05",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "emissions"
+     ],
+     "provision": "EU Corporate Sustainability Reporting Directive",
+     "coverage_note": "EU Corporate Sustainability Reporting Directive: in-scope companies report climate impacts including value-chain emissions; scope narrowed by Omnibus I in 2026."
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "fossil-fuel-extraction"
+     ],
+     "provision": "EU Corporate Sustainability Reporting Directive",
+     "coverage_note": "EU Corporate Sustainability Reporting Directive: climate disclosures include value-chain emissions, which can cover customers' use of sold products."
+    }
+   ]
+  },
+  {
+   "id": "cn-green-dc-action-plan",
+   "name": "China issues the Special Action Plan for Green and Low-Carbon Data Centers",
+   "jurisdictions": [
+    "China"
+   ],
+   "jurisdiction_detail": "China",
+   "issuer": "NDRC; MIIT; National Energy Administration; National Data Administration",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-07-23",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "emissions"
+     ],
+     "provision": "China special action plan for green and low-carbon data centers sets efficiency ",
+     "coverage_note": "China special action plan for green and low-carbon data centers sets efficiency and renewable targets."
+    }
+   ]
+  },
+  {
+   "id": "ca-ab2619",
+   "name": "California requires data centers to report annual water use",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "California",
+   "issuer": "California Governor Gavin Newsom",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2026-09-21",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.hklaw.com/en/insights/publications/2026/10/californias-2026-data-center-laws-what-you-need-to-know",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "water"
+     ],
+     "provision": "California AB 2619",
+     "coverage_note": "California AB 2619: data centers report annual water use."
+    }
+   ]
+  },
+  {
+   "id": "utah-hb76",
+   "name": "Utah data center water reporting law takes effect",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Utah",
+   "issuer": "Utah Legislature",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-07-01",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0076.pdf",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "water"
+     ],
+     "provision": "Utah HB 76",
+     "coverage_note": "Utah HB 76: data center water use reporting."
+    }
+   ]
+  },
+  {
+   "id": "oregon-power-act",
+   "name": "Oregon POWER Act (HB 3546) creates a rate class for large energy users",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Oregon",
+   "issuer": "Oregon Governor Tina Kotek",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-16",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3546",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "grid-costs"
+     ],
+     "provision": "Oregon POWER Act (HB 3546)",
+     "coverage_note": "Oregon POWER Act (HB 3546): a separate rate class for very large energy users so others do not bear their costs."
+    }
+   ]
+  },
+  {
+   "id": "georgia-psc-large-load",
+   "name": "Georgia regulators approve data center billing rule",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Georgia",
+   "issuer": "Georgia Public Service Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-01-23",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://psc.ga.gov/site/assets/files/8617/media_advisory_data_centers_rule_1-23-2025.pdf",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "grid-costs"
+     ],
+     "provision": "Georgia Public Service Commission rule letting Georgia Power charge large new lo",
+     "coverage_note": "Georgia Public Service Commission rule letting Georgia Power charge large new loads such as data centers for the costs they cause."
+    }
+   ]
+  },
+  {
+   "id": "un-guiding-principles",
+   "name": "UN Human Rights Council endorses the Guiding Principles on Business and Human Rights",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "UN Human Rights Council",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2011-06-16",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "local-communities"
+     ],
+     "provision": "UN Guiding Principles on Business and Human Rights",
+     "coverage_note": "UN Guiding Principles on Business and Human Rights: companies carry out human rights due diligence on impacts they cause or contribute to, including at their si"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons"
+     ],
+     "provision": "UN Guiding Principles",
+     "coverage_note": "UN Guiding Principles: human rights due diligence covers impacts linked to a company's products through business relationships, including customers."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "data-workers"
+     ],
+     "provision": "UN Guiding Principles",
+     "coverage_note": "UN Guiding Principles: due diligence on suppliers' labour conditions."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "UN Guiding Principles on Business and Human Rights",
+     "coverage_note": "UN Guiding Principles on Business and Human Rights: due diligence on impacts caused, contributed to or linked through business relationships."
+    }
+   ]
+  },
+  {
+   "id": "us-eo-14318",
+   "name": "EO 14318 speeds federal permitting for data centers",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "US federal",
+   "issuer": "President Trump",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-07-23",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/html/2025-14212.htm",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "local-communities"
+     ],
+     "provision": "US Executive Order 14318 speeds federal permitting for data centers and related ",
+     "coverage_note": "US Executive Order 14318 speeds federal permitting for data centers and related power projects."
+    }
+   ]
+  },
+  {
+   "id": "cn-gallium-germanium-controls",
+   "name": "China puts gallium and germanium items under export control",
+   "jurisdictions": [
+    "China"
+   ],
+   "jurisdiction_detail": "China",
+   "issuer": "Ministry of Commerce; General Administration of Customs",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-07-03",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.mofcom.gov.cn/zcfb/dwmygl/art/2023/art_52b9a321087f402bb3d310d18b07967e.html",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "minerals-supply-chain"
+     ],
+     "provision": "China export controls on gallium and germanium items.",
+     "coverage_note": "China export controls on gallium and germanium items."
+    }
+   ]
+  },
+  {
+   "id": "oecd-mne-guidelines-2023",
+   "name": "OECD updates Guidelines for Multinational Enterprises, adding technology due diligence",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "OECD",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-06-08",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.oecd.org/en/publications/oecd-guidelines-for-multinational-enterprises-on-responsible-business-conduct_81f92357-en.html",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "minerals-supply-chain"
+     ],
+     "provision": "OECD Guidelines for Multinational Enterprises (2023)",
+     "coverage_note": "OECD Guidelines for Multinational Enterprises (2023): due diligence on supply chain impacts, including minerals and technology."
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons"
+     ],
+     "provision": "OECD Guidelines for Multinational Enterprises (2023)",
+     "coverage_note": "OECD Guidelines for Multinational Enterprises (2023): due diligence on how technology products are used downstream."
+    }
+   ]
+  },
+  {
+   "id": "ftc-take-it-down-enforcement",
+   "name": "FTC begins enforcing TAKE IT DOWN Act platform duties",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "US federal",
+   "issuer": "Federal Trade Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-19",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material"
+     ],
+     "provision": "US TAKE IT DOWN Act",
+     "coverage_note": "US TAKE IT DOWN Act: platforms remove non-consensual intimate images, including AI-generated ones, within 48 hours of a valid request; FTC enforces."
+    }
+   ]
+  },
+  {
+   "id": "uk-crime-policing-act-ai",
+   "name": "UK Crime and Policing Act 2026 adds AI child abuse and chatbot powers",
+   "jurisdictions": [
+    "UK"
+   ],
+   "jurisdiction_detail": "UK",
+   "issuer": "UK Parliament",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2026-04-29",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.legislation.gov.uk/ukpga/2026/20/section/248",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material"
+     ],
+     "provision": "UK Crime and Policing Act 2026 adds offences and powers covering AI tools made t",
+     "coverage_note": "UK Crime and Policing Act 2026 adds offences and powers covering AI tools made to generate child abuse images."
+    }
+   ]
+  },
+  {
+   "id": "ca-sb243",
+   "name": "California enacts SB 243 on companion chatbots",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "California",
+   "issuer": "California Governor Gavin Newsom",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-10-13",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "companions-mental-health"
+     ],
+     "provision": "California SB 243",
+     "coverage_note": "California SB 243: companion chatbot operators disclose that users are talking to AI, follow suicide and self-harm protocols, and report on them."
+    }
+   ]
+  },
+  {
+   "id": "au-esafety-codes-ai-companions",
+   "name": "Australian online safety codes apply to AI companion chatbots",
+   "jurisdictions": [
+    "Other"
+   ],
+   "jurisdiction_detail": "Australia",
+   "issuer": "eSafety Commissioner",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-03-09",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.esafety.gov.au/newsroom/media-releases/new-industry-codes-seek-to-take-on-ai-chatbots-that-encourage-suicide-and-engage-in-sexually-explicit-conversations-with-aussie-kids",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "companions-mental-health"
+     ],
+     "provision": "Australian online safety codes apply to AI companion chatbots, including age ass",
+     "coverage_note": "Australian online safety codes apply to AI companion chatbots, including age assurance for sexual and self-harm content."
+    }
+   ]
+  },
+  {
+   "id": "eu-ai-act-prohibitions-literacy",
+   "name": "EU AI Act bans and AI literacy duty apply",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-02-02",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-prohibited-ai-practices",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "sycophancy-manipulation"
+     ],
+     "provision": "EU AI Act Article 5 bans AI that uses manipulative or deceptive techniques, or e",
+     "coverage_note": "EU AI Act Article 5 bans AI that uses manipulative or deceptive techniques, or exploits age or vulnerability, to distort behaviour in ways that cause significan"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "EU AI Act Article 5 bans untargeted scraping of facial images, social scoring an",
+     "coverage_note": "EU AI Act Article 5 bans untargeted scraping of facial images, social scoring and most real-time remote biometric identification in public by police."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "worker-monitoring"
+     ],
+     "provision": "EU AI Act Article 5 bans emotion recognition in the workplace except for medical",
+     "coverage_note": "EU AI Act Article 5 bans emotion recognition in the workplace except for medical or safety reasons."
+    }
+   ]
+  },
+  {
+   "id": "cn-anthropomorphic-ai-measures",
+   "name": "China publishes Interim Measures for anthropomorphic AI interaction services",
+   "jurisdictions": [
+    "China"
+   ],
+   "jurisdiction_detail": "China",
+   "issuer": "Cyberspace Administration of China; NDRC; MIIT; Ministry of Public Security; SAMR",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-04-10",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "sycophancy-manipulation"
+     ],
+     "provision": "China interim measures for anthropomorphic (human-like) AI interaction services.",
+     "coverage_note": "China interim measures for anthropomorphic (human-like) AI interaction services."
+    }
+   ]
+  },
+  {
+   "id": "eu-edpb-opinion-ai-models",
+   "name": "EDPB opinion on personal data in AI models",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Data Protection Board",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-12-18",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.edpb.europa.eu/news/news/2024/edpb-opinion-ai-models-gdpr-principles-support-responsible-ai_en",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "EDPB opinion on when AI models trained on personal data comply with the GDPR, in",
+     "coverage_note": "EDPB opinion on when AI models trained on personal data comply with the GDPR, including anonymity and legitimate interest tests."
+    }
+   ]
+  },
+  {
+   "id": "ca-ab2013",
+   "name": "California enacts AB 2013 on generative AI training data transparency",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "California",
+   "issuer": "California Governor Gavin Newsom",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-09-28",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2013",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "California AB 2013",
+     "coverage_note": "California AB 2013: developers of generative AI publish a summary of their training data, including whether it contains personal information."
+    }
+   ]
+  },
+  {
+   "id": "nyc-ll144",
+   "name": "NYC begins enforcing Local Law 144 on automated hiring tools",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "New York City",
+   "issuer": "NYC Department of Consumer and Worker Protection",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-07-05",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "New York City Local Law 144",
+     "coverage_note": "New York City Local Law 144: bias audits and notice for automated employment decision tools."
+    }
+   ]
+  },
+  {
+   "id": "illinois-hb3773",
+   "name": "Illinois amends Human Rights Act to cover AI in employment",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Illinois",
+   "issuer": "Illinois Governor J.B. Pritzker",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-08-09",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3773&GAID=17&GA=103&DocTypeID=HB&SessionID=112",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Illinois HB 3773",
+     "coverage_note": "Illinois HB 3773: the Human Rights Act covers discriminatory use of AI in employment decisions."
+    }
+   ]
+  },
+  {
+   "id": "colorado-sb26-189",
+   "name": "Colorado repeals and replaces its AI Act with SB 26-189",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Colorado",
+   "issuer": "Colorado Governor Jared Polis",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2026-05-14",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Colorado SB 26-189 repeals and replaces the Colorado AI Act's rules for high-ris",
+     "coverage_note": "Colorado SB 26-189 repeals and replaces the Colorado AI Act's rules for high-risk automated decisions."
+    }
+   ]
+  },
+  {
+   "id": "coe-ai-convention-eu-ratifies",
+   "name": "EU ratifies the Council of Europe AI Convention",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "European Union",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2026-05-15",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "state-surveillance"
+     ],
+     "provision": "Council of Europe Framework Convention on AI and human rights, democracy and the",
+     "coverage_note": "Council of Europe Framework Convention on AI and human rights, democracy and the rule of law; the EU ratified it in May 2026."
+    }
+   ]
+  },
+  {
+   "id": "eu-ai-act-in-force",
+   "name": "EU AI Act enters into force",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-08-01",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "immigration-policing"
+     ],
+     "provision": "EU AI Act lists AI used in migration, border control and law enforcement as high",
+     "coverage_note": "EU AI Act lists AI used in migration, border control and law enforcement as high-risk, with risk management and human oversight duties."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "EU AI Act lists AI used for hiring, promotion and dismissal as high-risk, with d",
+     "coverage_note": "EU AI Act lists AI used for hiring, promotion and dismissal as high-risk, with duties to inform workers."
+    }
+   ]
+  },
+  {
+   "id": "eu-csddd-in-force",
+   "name": "EU Corporate Sustainability Due Diligence Directive enters into force",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Union",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2024-07-25",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://eur-lex.europa.eu/eli/dir/2024/1760/oj",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "data-workers"
+     ],
+     "provision": "EU Corporate Sustainability Due Diligence Directive",
+     "coverage_note": "EU Corporate Sustainability Due Diligence Directive: large companies identify and address human rights harms in their chains of activities; application delayed "
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "EU Corporate Sustainability Due Diligence Directive, narrowed by Omnibus I.",
+     "coverage_note": "EU Corporate Sustainability Due Diligence Directive, narrowed by Omnibus I."
+    }
+   ]
+  },
+  {
+   "id": "eu-cada-proposal",
+   "name": "Commission proposes Cloud and AI Development Act",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "proposed",
+   "date": "2026-06-03",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "market-concentration"
+     ],
+     "provision": "EU Cloud and AI Development Act, proposed by the Commission.",
+     "coverage_note": "EU Cloud and AI Development Act, proposed by the Commission."
+    }
+   ]
+  },
+  {
+   "id": "uk-copyright-ai-report",
+   "name": "UK government publishes report on copyright and AI",
+   "jurisdictions": [
+    "UK"
+   ],
+   "jurisdiction_detail": "UK",
+   "issuer": "UK Government (DSIT, IPO)",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-03-18",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "UK government report on copyright and AI; no legislation yet.",
+     "coverage_note": "UK government report on copyright and AI; no legislation yet."
+    }
+   ]
+  },
+  {
+   "id": "eu-dsa-election-guidelines",
+   "name": "Commission election guidelines for very large platforms cover generative AI",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-03-26",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-providers-vlops-and-vloses-mitigation-systemic-risks-electoral-processes",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation",
+      "election-deepfakes"
+     ],
+     "provision": "EU Digital Services Act",
+     "coverage_note": "EU Digital Services Act: very large platforms and search engines assess and reduce systemic risks, including from generative AI."
+    }
+   ]
+  },
+  {
+   "id": "cn-labeling-measures",
+   "name": "China publishes the Measures for Labeling AI-Generated and Synthetic Content",
+   "jurisdictions": [
+    "China"
+   ],
+   "jurisdiction_detail": "China",
+   "issuer": "Cyberspace Administration of China; MIIT; Ministry of Public Security; NRTA",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-03-14",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "election-deepfakes"
+     ],
+     "provision": "China measures requiring labels on AI-generated and synthetic content.",
+     "coverage_note": "China measures requiring labels on AI-generated and synthetic content."
+    }
+   ]
+  },
+  {
+   "id": "ca-sb942",
+   "name": "California enacts SB 942, the AI Transparency Act",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "California",
+   "issuer": "California Governor Gavin Newsom",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-09-19",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB942",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "election-deepfakes"
+     ],
+     "provision": "California AI Transparency Act (SB 942)",
+     "coverage_note": "California AI Transparency Act (SB 942): large generative AI providers offer detection tools and embed provenance data; delayed and expanded by AB 853."
+    }
+   ]
+  },
+  {
+   "id": "iso-iec-42001",
+   "name": "ISO/IEC 42001 AI management system standard published",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "ISO and IEC",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-12",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.iso.org/standard/42001",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight"
+     ],
+     "provision": "ISO/IEC 42001",
+     "coverage_note": "ISO/IEC 42001: an AI management system standard covering leadership roles and accountability."
+    }
+   ]
+  },
+  {
+   "id": "haip-reporting-framework",
+   "name": "OECD launches the Hiroshima AI Process reporting framework",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "OECD",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-02-07",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://oecd.org/en/about/news/press-releases/2025/02/oecd-launches-global-framework-to-monitor-application-of-g7-hiroshima-ai-code-of-conduct.html",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "disclosure-accuracy"
+     ],
+     "provision": "OECD Hiroshima AI Process reporting framework",
+     "coverage_note": "OECD Hiroshima AI Process reporting framework: voluntary public reports by AI developers on risk management and governance."
+    }
+   ]
+  }
+ ],
+ "about": "Provisional: the instruments already tagged to Effects of AI effects, with status and jurisdiction from data/causality.json. Enforcement, scope and further instruments are being researched."
+}

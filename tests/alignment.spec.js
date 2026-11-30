@@ -64,20 +64,36 @@ test("profiles filter by what each works on within responsible AI", async ({ pag
   await expect(page.locator("#tab-investors .pf-topic option").nth(1)).toBeAttached();
 });
 
-test("Effects of AI heatmap: one row per effect, in named groups, and a row opens its record", async ({ page }) => {
+test("Effects of AI governance coverage: least governed first, toggles recompute, a row opens its instruments", async ({
+  page,
+}) => {
   await page.goto("/index.html#topics");
   await page.waitForLoadState("networkidle");
   await page.locator('#tab-topics [data-view="heat"]').click();
-  const rows = page.locator("#tab-topics .tp-heat-row");
-  expect(await rows.count()).toBeGreaterThan(30);
-  await expect(page.locator("#tab-topics .tp-heat-group").first()).toContainText(
-    "AI safety and alignment of frontier models",
+  const rows = page.locator("#tab-topics .cv-row");
+  await expect(rows).toHaveCount(7);
+  // Tiers never rise down the table (least governed first).
+  const tiers = await rows.evaluateAll((rs) =>
+    rs.map((r) => Number((r.querySelector(".cv-tier").className.match(/cv-t(\d)/) || [])[1])),
   );
-  await expect(page.locator("#tab-topics .tp-heat-table thead")).not.toContainText("Evidence");
-  // Totals by area: one row per area plus All areas.
-  await expect(page.locator("#tab-topics .tp-cov-all")).toContainText("All areas");
-  await rows.first().click();
-  await expect(page.locator("#tab-topics .tp-heat-more")).toContainText("What has been done");
+  expect(tiers).toEqual([...tiers].sort((a, b) => a - b));
+  // The jurisdiction and status toggles recompute the counts.
+  const before = await page.locator("#tab-topics .cv-n").allInnerTexts();
+  await page.locator('#tab-topics [data-cv-jurisdiction="Any"]').click();
+  await expect(page.locator('#tab-topics [data-cv-jurisdiction="Any"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator('#tab-topics [data-cv-status="all"]').click();
+  const after = await page.locator("#tab-topics .cv-n").allInnerTexts();
+  expect(after).not.toEqual(before);
+  // A row opens every instrument behind it, grouped by type, with links.
+  await page.locator("#tab-topics .cv-row th").first().click();
+  const panel = page.locator("#cv-panel");
+  await expect(panel).toBeVisible();
+  await expect(panel.locator("h5")).toHaveCount(4);
+  // Hovering a cell lists its instruments.
+  await page.locator("#tab-topics .cv-c").last().hover();
+  await expect(page.locator("#cv-tip")).toBeVisible();
+  // The raw tables can be downloaded.
+  await expect(page.locator('#tab-topics a[href*="inventory/instruments.csv"]')).toHaveCount(1);
 });
 
 test("About lists every site the data cites, and the overview pages used to find records", async ({ page }) => {
@@ -92,9 +108,7 @@ test("About lists every site the data cites, and the overview pages used to find
 test("an effect's rule opens its event in AI governance", async ({ page }) => {
   await page.goto("/index.html#topics");
   await page.waitForLoadState("networkidle");
-  await page.locator('#tab-topics [data-view="heat"]').click();
-  await page.locator("#tab-topics .tp-heat-row").first().click();
-  await page.waitForFunction(() => !window.MOTION?.gliding?.());
+  await page.locator("#tab-topics .tp-chip").first().click();
   await page.locator("#tab-topics .tp-czlink").first().click();
   await expect(page).toHaveURL(/#causality/);
   await expect(page.locator("#cz-panel h3")).toBeVisible();

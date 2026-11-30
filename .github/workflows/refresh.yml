@@ -57,6 +57,7 @@ jobs:
           python scripts/build_campaigns.py
           python scripts/build_forecast.py
           python scripts/build_freshness.py
+          python scripts/build_inventory.py
           python scripts/build_sources.py
       - name: Save any changes
         run: |

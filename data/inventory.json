@@ -1,0 +1,4349 @@
+{
+ "about": "Built by scripts/build_inventory.py from data/instruments.json and data/proposals.json; do not edit.",
+ "meta": {
+  "last_updated": "2026-11-30",
+  "version": "dc8abff5",
+  "changelog": [
+   {
+    "date": "2026-11-30",
+    "version": "dc8abff5",
+    "note": "119 instruments, 178 instrument-area rows"
+   },
+   {
+    "date": "2026-11-30",
+    "version": "18f80b7a",
+    "note": "122 instruments, 181 instrument-area rows"
+   }
+  ]
+ },
+ "source_note": "Provisional: the instruments already tagged to Effects of AI effects, with status and jurisdiction from data/causality.json. Enforcement, scope and further instruments are being researched.",
+ "areas": [
+  {
+   "id": "frontier-safety",
+   "label": "AI safety and alignment of frontier models",
+   "about": "Risks from the most capable general-purpose models: what they can be used for, whether they behave as their developers intend, and how labs test, secure and govern them.",
+   "effects": [
+    {
+     "id": "capability-growth",
+     "label": "Rapid capability growth and agentic autonomy"
+    },
+    {
+     "id": "superintelligence",
+     "label": "Superintelligence"
+    },
+    {
+     "id": "bio-chem-misuse",
+     "label": "CBRN misuse uplift"
+    },
+    {
+     "id": "cyber-misuse",
+     "label": "Offensive cyber capabilities"
+    },
+    {
+     "id": "deceptive-behaviour",
+     "label": "Scheming and deceptive alignment"
+    },
+    {
+     "id": "reward-hacking",
+     "label": "Reward hacking and specification gaming"
+    },
+    {
+     "id": "sandbagging-eval-awareness",
+     "label": "Sandbagging and evaluation awareness"
+    },
+    {
+     "id": "loss-of-control",
+     "label": "Loss of control"
+    },
+    {
+     "id": "gradual-disempowerment",
+     "label": "Gradual disempowerment"
+    },
+    {
+     "id": "power-concentration",
+     "label": "AI-enabled power concentration and coups"
+    },
+    {
+     "id": "safety-framework-gaps",
+     "label": "Frontier safety frameworks (RSPs) and third-party evaluations"
+    },
+    {
+     "id": "weights-and-compute",
+     "label": "Model weight security and compute governance"
+    },
+    {
+     "id": "insider-warnings",
+     "label": "Whistleblower protections at AI labs"
+    }
+   ]
+  },
+  {
+   "id": "physical-footprint",
+   "label": "Data centers and the physical footprint",
+   "about": "Effects of building and running the data centers, chips and power supply that AI depends on.",
+   "effects": [
+    {
+     "id": "electricity-demand",
+     "label": "Electricity demand"
+    },
+    {
+     "id": "emissions",
+     "label": "Greenhouse gas emissions"
+    },
+    {
+     "id": "water",
+     "label": "Water use"
+    },
+    {
+     "id": "grid-costs",
+     "label": "Power bills and grid costs passed to others"
+    },
+    {
+     "id": "local-communities",
+     "label": "Local communities where data centers are built"
+    },
+    {
+     "id": "minerals-supply-chain",
+     "label": "Minerals and the hardware supply chain"
+    }
+   ]
+  },
+  {
+   "id": "people-using-ai",
+   "label": "User harms and misuse",
+   "about": "Effects on the people who use chatbots, assistants and AI features, and on people whose images or data the products use.",
+   "effects": [
+    {
+     "id": "child-sexual-abuse-material",
+     "label": "AI-generated CSAM and non-consensual intimate imagery (NCII)"
+    },
+    {
+     "id": "companions-mental-health",
+     "label": "AI companions and mental health"
+    },
+    {
+     "id": "sycophancy-manipulation",
+     "label": "Sycophancy and manipulative design"
+    },
+    {
+     "id": "privacy-training-data",
+     "label": "Privacy and training data"
+    },
+    {
+     "id": "bias-discrimination",
+     "label": "Algorithmic bias and discrimination"
+    }
+   ]
+  },
+  {
+   "id": "customer-use",
+   "label": "High-risk deployment: military, surveillance and fossil fuels",
+   "about": "Effects that depend on who AI and cloud companies sell to, and what those buyers do with it.",
+   "effects": [
+    {
+     "id": "military-weapons",
+     "label": "Military use and weapons"
+    },
+    {
+     "id": "state-surveillance",
+     "label": "Mass surveillance by governments"
+    },
+    {
+     "id": "immigration-policing",
+     "label": "Immigration enforcement, policing and facial recognition"
+    },
+    {
+     "id": "fossil-fuel-extraction",
+     "label": "AI sold to expand oil and gas production"
+    }
+   ]
+  },
+  {
+   "id": "work-economy",
+   "label": "Work and the economy",
+   "about": "Effects on jobs, working conditions and competition.",
+   "effects": [
+    {
+     "id": "job-displacement",
+     "label": "Job loss and fewer entry-level jobs"
+    },
+    {
+     "id": "worker-monitoring",
+     "label": "Worker monitoring and algorithmic management"
+    },
+    {
+     "id": "data-workers",
+     "label": "Conditions of data labellers and content moderators"
+    },
+    {
+     "id": "market-concentration",
+     "label": "Market concentration and antitrust: chips, cloud and frontier models"
+    },
+    {
+     "id": "creators-copyright",
+     "label": "Creators' work used for training"
+    }
+   ]
+  },
+  {
+   "id": "information-democracy",
+   "label": "Information ecosystem and democracy",
+   "about": "Effects on what people can know and trust, on news, and on elections.",
+   "effects": [
+    {
+     "id": "chatbot-misinformation",
+     "label": "False information from chatbots"
+    },
+    {
+     "id": "election-deepfakes",
+     "label": "Deepfakes in elections and politics"
+    },
+    {
+     "id": "news-traffic",
+     "label": "Loss of traffic and revenue for news"
+    },
+    {
+     "id": "fraud-scams",
+     "label": "AI-enabled fraud and scams"
+    }
+   ]
+  },
+  {
+   "id": "governance-accountability",
+   "label": "Corporate governance at AI developers and deployers",
+   "about": "How boards at companies that build or use AI oversee it, what they disclose about it, and how incidents are tracked.",
+   "effects": [
+    {
+     "id": "board-oversight",
+     "label": "Board oversight of AI"
+    },
+    {
+     "id": "disclosure-accuracy",
+     "label": "Accuracy of what companies say about AI"
+    },
+    {
+     "id": "incident-tracking",
+     "label": "Tracking and reporting AI incidents"
+    },
+    {
+     "id": "value-chain-due-diligence",
+     "label": "Human rights due diligence across the AI value chain"
+    }
+   ]
+  }
+ ],
+ "instruments": [
+  {
+   "id": "eu-gpai-obligations",
+   "name": "EU AI Act obligations for general-purpose models apply",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-08-02",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "cyber-misuse",
+      "weights-and-compute"
+     ],
+     "provision": "EU AI Act Article 55",
+     "coverage_note": "EU AI Act Article 55: providers of general-purpose models with systemic risk must evaluate models, including adversarial testing, assess and mitigate systemic r"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "EU AI Act",
+     "coverage_note": "EU AI Act: general-purpose model providers keep a copyright policy and publish a summary of training content."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "incident-tracking"
+     ],
+     "provision": "EU AI Act",
+     "coverage_note": "EU AI Act: serious incident reporting for providers of high-risk systems (Article 73) and of general-purpose models with systemic risk (Article 55)."
+    }
+   ]
+  },
+  {
+   "id": "ca-sb53-signed",
+   "name": "Newsom signs SB 53, Transparency in Frontier AI Act",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "California",
+   "issuer": "California Governor Gavin Newsom",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-09-29",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "bio-chem-misuse",
+      "cyber-misuse",
+      "deceptive-behaviour",
+      "loss-of-control",
+      "safety-framework-gaps",
+      "insider-warnings"
+     ],
+     "provision": "California SB 53 (Transparency in Frontier AI Act)",
+     "coverage_note": "California SB 53 (Transparency in Frontier AI Act): large frontier developers publish a frontier AI framework and transparency reports at each new model release"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "disclosure-accuracy",
+      "incident-tracking"
+     ],
+     "provision": "California SB 53",
+     "coverage_note": "California SB 53: civil penalties for false or misleading statements by frontier developers about catastrophic risk or compliance with their framework."
+    }
+   ]
+  },
+  {
+   "id": "eu-gpai-code",
+   "name": "EU publishes General-Purpose AI Code of Practice",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission AI Office",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-07-10",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "bio-chem-misuse",
+      "deceptive-behaviour",
+      "safety-framework-gaps",
+      "insider-warnings"
+     ],
+     "provision": "EU General-Purpose AI Code of Practice, Safety and Security chapter",
+     "coverage_note": "EU General-Purpose AI Code of Practice, Safety and Security chapter: signatories identify and analyse systemic risks, including CBRN, and set risk tiers with ma"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight"
+     ],
+     "provision": "EU General-Purpose AI Code of Practice Measure 8.1",
+     "coverage_note": "EU General-Purpose AI Code of Practice Measure 8.1: oversight of systemic risk by a board committee or independent body."
+    }
+   ]
+  },
+  {
+   "id": "seoul-frontier-commitments",
+   "name": "Companies sign Frontier AI Safety Commitments at the Seoul AI Summit",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "16 AI companies (Seoul AI Summit)",
+   "instrument_type": "voluntary_commitment",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-05-21",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "bio-chem-misuse"
+     ],
+     "provision": "Seoul Frontier AI Safety Commitments",
+     "coverage_note": "Seoul Frontier AI Safety Commitments: signatories set thresholds for severe risks and commit not to develop or deploy a model if risks cannot be kept below them"
+    }
+   ]
+  },
+  {
+   "id": "ny-raise-amended",
+   "name": "New York amends RAISE Act to mirror California SB 53",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "New York",
+   "issuer": "New York Legislature; Governor Hochul",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2026-03-27",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "cyber-misuse",
+      "safety-framework-gaps"
+     ],
+     "provision": "New York RAISE Act, amended to mirror SB 53",
+     "coverage_note": "New York RAISE Act, amended to mirror SB 53: frontier developers report safety incidents within 72 hours."
+    }
+   ]
+  },
+  {
+   "id": "uk-bletchley-declaration",
+   "name": "Bletchley Declaration on frontier AI safety",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "UK",
+   "issuer": "UK Government (AI Safety Summit)",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-11-01",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration/the-bletchley-declaration-by-countries-attending-the-ai-safety-summit-1-2-november-2023",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "loss-of-control"
+     ],
+     "provision": "Bletchley Declaration",
+     "coverage_note": "Bletchley Declaration: 28 countries and the EU recognised potential for serious harm from loss of control over frontier AI."
+    }
+   ]
+  },
+  {
+   "id": "bis-diffusion-rescission",
+   "name": "BIS rescinds the AI Diffusion Rule and issues chip guidance",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "US federal",
+   "issuer": "Commerce Department, Bureau of Industry and Security",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-05-13",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.wilmerhale.com/en/insights/client-alerts/20261117-us-government-restricts-remote-access-to-advanced-ai-chips-and-formally-rescinds-the-ai-diffusion-rule",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "BIS interim final rule on remote access to advanced AI chips, which also formall",
+     "coverage_note": "BIS interim final rule on remote access to advanced AI chips, which also formally removes most of the January 2025 AI Diffusion Rule, including its model weight"
+    }
+   ]
+  },
+  {
+   "id": "bis-h200-case-by-case",
+   "name": "BIS moves H200-class chip exports to China to case-by-case review",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "US federal",
+   "issuer": "Commerce Department, Bureau of Industry and Security",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-01-15",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "BIS moved exports of H200-class chips to China to case-by-case review.",
+     "coverage_note": "BIS moved exports of H200-class chips to China to case-by-case review."
+    }
+   ]
+  },
+  {
+   "id": "eu-eed-dc-reporting",
+   "name": "EU requires data centers to report energy and water use",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-03-14",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "water"
+     ],
+     "provision": "EU Energy Efficiency Directive",
+     "coverage_note": "EU Energy Efficiency Directive: data centers of 500 kW or more report energy and water performance to an EU database."
+    }
+   ]
+  },
+  {
+   "id": "eu-dc-rating-scheme",
+   "name": "Commission sets out EU sustainability rating scheme for data centers",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "proposed",
+   "date": "2026-09-21",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://commission.europa.eu/news-and-media/news/making-data-centres-energy-efficient-thanks-new-eu-rating-system-2026-09-21_en",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand"
+     ],
+     "provision": "EU sustainability rating scheme for data centers, set out by the Commission.",
+     "coverage_note": "EU sustainability rating scheme for data centers, set out by the Commission."
+    }
+   ]
+  },
+  {
+   "id": "texas-sb6-large-loads",
+   "name": "Texas SB 6 sets rules for large loads such as data centers",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Texas",
+   "issuer": "Texas Governor Greg Abbott",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-20",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB6",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand"
+     ],
+     "provision": "Texas SB 6",
+     "coverage_note": "Texas SB 6: rules for large loads such as data centers, including interconnection standards and curtailment in grid emergencies."
+    }
+   ]
+  },
+  {
+   "id": "eu-csrd-in-force",
+   "name": "EU Corporate Sustainability Reporting Directive enters into force",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Union",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-01-05",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "emissions"
+     ],
+     "provision": "EU Corporate Sustainability Reporting Directive",
+     "coverage_note": "EU Corporate Sustainability Reporting Directive: in-scope companies report climate impacts including value-chain emissions; scope narrowed by Omnibus I in 2026."
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "fossil-fuel-extraction"
+     ],
+     "provision": "EU Corporate Sustainability Reporting Directive",
+     "coverage_note": "EU Corporate Sustainability Reporting Directive: climate disclosures include value-chain emissions, which can cover customers' use of sold products."
+    }
+   ]
+  },
+  {
+   "id": "cn-green-dc-action-plan",
+   "name": "China issues the Special Action Plan for Green and Low-Carbon Data Centers",
+   "jurisdictions": [
+    "China"
+   ],
+   "jurisdiction_detail": "China",
+   "issuer": "NDRC; MIIT; National Energy Administration; National Data Administration",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-07-23",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "emissions"
+     ],
+     "provision": "China special action plan for green and low-carbon data centers sets efficiency ",
+     "coverage_note": "China special action plan for green and low-carbon data centers sets efficiency and renewable targets."
+    }
+   ]
+  },
+  {
+   "id": "ca-ab2619",
+   "name": "California requires data centers to report annual water use",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "California",
+   "issuer": "California Governor Gavin Newsom",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2026-09-21",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.hklaw.com/en/insights/publications/2026/10/californias-2026-data-center-laws-what-you-need-to-know",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "water"
+     ],
+     "provision": "California AB 2619",
+     "coverage_note": "California AB 2619: data centers report annual water use."
+    }
+   ]
+  },
+  {
+   "id": "utah-hb76",
+   "name": "Utah data center water reporting law takes effect",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Utah",
+   "issuer": "Utah Legislature",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-07-01",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://le.utah.gov/Session/2026/bills/enrolled/HB0076.pdf",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "water"
+     ],
+     "provision": "Utah HB 76",
+     "coverage_note": "Utah HB 76: data center water use reporting."
+    }
+   ]
+  },
+  {
+   "id": "oregon-power-act",
+   "name": "Oregon POWER Act (HB 3546) creates a rate class for large energy users",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Oregon",
+   "issuer": "Oregon Governor Tina Kotek",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-16",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3546",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "grid-costs"
+     ],
+     "provision": "Oregon POWER Act (HB 3546)",
+     "coverage_note": "Oregon POWER Act (HB 3546): a separate rate class for very large energy users so others do not bear their costs."
+    }
+   ]
+  },
+  {
+   "id": "georgia-psc-large-load",
+   "name": "Georgia regulators approve data center billing rule",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Georgia",
+   "issuer": "Georgia Public Service Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-01-23",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://psc.ga.gov/site/assets/files/8617/media_advisory_data_centers_rule_1-23-2025.pdf",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "grid-costs"
+     ],
+     "provision": "Georgia Public Service Commission rule letting Georgia Power charge large new lo",
+     "coverage_note": "Georgia Public Service Commission rule letting Georgia Power charge large new loads such as data centers for the costs they cause."
+    }
+   ]
+  },
+  {
+   "id": "un-guiding-principles",
+   "name": "UN Human Rights Council endorses the Guiding Principles on Business and Human Rights",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "UN Human Rights Council",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2011-06-16",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "local-communities"
+     ],
+     "provision": "UN Guiding Principles on Business and Human Rights",
+     "coverage_note": "UN Guiding Principles on Business and Human Rights: companies carry out human rights due diligence on impacts they cause or contribute to, including at their si"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons"
+     ],
+     "provision": "UN Guiding Principles",
+     "coverage_note": "UN Guiding Principles: human rights due diligence covers impacts linked to a company's products through business relationships, including customers."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "data-workers"
+     ],
+     "provision": "UN Guiding Principles",
+     "coverage_note": "UN Guiding Principles: due diligence on suppliers' labour conditions."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "UN Guiding Principles on Business and Human Rights",
+     "coverage_note": "UN Guiding Principles on Business and Human Rights: due diligence on impacts caused, contributed to or linked through business relationships."
+    }
+   ]
+  },
+  {
+   "id": "us-eo-14318",
+   "name": "EO 14318 speeds federal permitting for data centers",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "US federal",
+   "issuer": "President Trump",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-07-23",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/html/2025-14212.htm",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "local-communities"
+     ],
+     "provision": "US Executive Order 14318 speeds federal permitting for data centers and related ",
+     "coverage_note": "US Executive Order 14318 speeds federal permitting for data centers and related power projects."
+    }
+   ]
+  },
+  {
+   "id": "cn-gallium-germanium-controls",
+   "name": "China puts gallium and germanium items under export control",
+   "jurisdictions": [
+    "China"
+   ],
+   "jurisdiction_detail": "China",
+   "issuer": "Ministry of Commerce; General Administration of Customs",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-07-03",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.mofcom.gov.cn/zcfb/dwmygl/art/2023/art_52b9a321087f402bb3d310d18b07967e.html",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "minerals-supply-chain"
+     ],
+     "provision": "China export controls on gallium and germanium items.",
+     "coverage_note": "China export controls on gallium and germanium items."
+    }
+   ]
+  },
+  {
+   "id": "oecd-mne-guidelines-2023",
+   "name": "OECD updates Guidelines for Multinational Enterprises, adding technology due diligence",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "OECD",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-06-08",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.oecd.org/en/publications/oecd-guidelines-for-multinational-enterprises-on-responsible-business-conduct_81f92357-en.html",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "minerals-supply-chain"
+     ],
+     "provision": "OECD Guidelines for Multinational Enterprises (2023)",
+     "coverage_note": "OECD Guidelines for Multinational Enterprises (2023): due diligence on supply chain impacts, including minerals and technology."
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons"
+     ],
+     "provision": "OECD Guidelines for Multinational Enterprises (2023)",
+     "coverage_note": "OECD Guidelines for Multinational Enterprises (2023): due diligence on how technology products are used downstream."
+    }
+   ]
+  },
+  {
+   "id": "ftc-take-it-down-enforcement",
+   "name": "FTC begins enforcing TAKE IT DOWN Act platform duties",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "US federal",
+   "issuer": "Federal Trade Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-19",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material"
+     ],
+     "provision": "US TAKE IT DOWN Act",
+     "coverage_note": "US TAKE IT DOWN Act: platforms remove non-consensual intimate images, including AI-generated ones, within 48 hours of a valid request; FTC enforces."
+    }
+   ]
+  },
+  {
+   "id": "uk-crime-policing-act-ai",
+   "name": "UK Crime and Policing Act 2026 adds AI child abuse and chatbot powers",
+   "jurisdictions": [
+    "UK"
+   ],
+   "jurisdiction_detail": "UK",
+   "issuer": "UK Parliament",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2026-04-29",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.legislation.gov.uk/ukpga/2026/20/section/248",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material"
+     ],
+     "provision": "UK Crime and Policing Act 2026 adds offences and powers covering AI tools made t",
+     "coverage_note": "UK Crime and Policing Act 2026 adds offences and powers covering AI tools made to generate child abuse images."
+    }
+   ]
+  },
+  {
+   "id": "ca-sb243",
+   "name": "California enacts SB 243 on companion chatbots",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "California",
+   "issuer": "California Governor Gavin Newsom",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-10-13",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "companions-mental-health"
+     ],
+     "provision": "California SB 243",
+     "coverage_note": "California SB 243: companion chatbot operators disclose that users are talking to AI, follow suicide and self-harm protocols, and report on them."
+    }
+   ]
+  },
+  {
+   "id": "au-esafety-codes-ai-companions",
+   "name": "Australian online safety codes apply to AI companion chatbots",
+   "jurisdictions": [
+    "Other"
+   ],
+   "jurisdiction_detail": "Australia",
+   "issuer": "eSafety Commissioner",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-03-09",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.esafety.gov.au/newsroom/media-releases/new-industry-codes-seek-to-take-on-ai-chatbots-that-encourage-suicide-and-engage-in-sexually-explicit-conversations-with-aussie-kids",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "companions-mental-health"
+     ],
+     "provision": "Australian online safety codes apply to AI companion chatbots, including age ass",
+     "coverage_note": "Australian online safety codes apply to AI companion chatbots, including age assurance for sexual and self-harm content."
+    }
+   ]
+  },
+  {
+   "id": "eu-ai-act-prohibitions-literacy",
+   "name": "EU AI Act bans and AI literacy duty apply",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-02-02",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-prohibited-ai-practices",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "sycophancy-manipulation"
+     ],
+     "provision": "EU AI Act Article 5 bans AI that uses manipulative or deceptive techniques, or e",
+     "coverage_note": "EU AI Act Article 5 bans AI that uses manipulative or deceptive techniques, or exploits age or vulnerability, to distort behaviour in ways that cause significan"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "EU AI Act Article 5 bans untargeted scraping of facial images, social scoring an",
+     "coverage_note": "EU AI Act Article 5 bans untargeted scraping of facial images, social scoring and most real-time remote biometric identification in public by police."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "worker-monitoring"
+     ],
+     "provision": "EU AI Act Article 5 bans emotion recognition in the workplace except for medical",
+     "coverage_note": "EU AI Act Article 5 bans emotion recognition in the workplace except for medical or safety reasons."
+    }
+   ]
+  },
+  {
+   "id": "cn-anthropomorphic-ai-measures",
+   "name": "China publishes Interim Measures for anthropomorphic AI interaction services",
+   "jurisdictions": [
+    "China"
+   ],
+   "jurisdiction_detail": "China",
+   "issuer": "Cyberspace Administration of China; NDRC; MIIT; Ministry of Public Security; SAMR",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-04-10",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "sycophancy-manipulation"
+     ],
+     "provision": "China interim measures for anthropomorphic (human-like) AI interaction services.",
+     "coverage_note": "China interim measures for anthropomorphic (human-like) AI interaction services."
+    }
+   ]
+  },
+  {
+   "id": "eu-edpb-opinion-ai-models",
+   "name": "EDPB opinion on personal data in AI models",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Data Protection Board",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-12-18",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.edpb.europa.eu/news/news/2024/edpb-opinion-ai-models-gdpr-principles-support-responsible-ai_en",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "EDPB opinion on when AI models trained on personal data comply with the GDPR, in",
+     "coverage_note": "EDPB opinion on when AI models trained on personal data comply with the GDPR, including anonymity and legitimate interest tests."
+    }
+   ]
+  },
+  {
+   "id": "ca-ab2013",
+   "name": "California enacts AB 2013 on generative AI training data transparency",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "California",
+   "issuer": "California Governor Gavin Newsom",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-09-28",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2013",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "California AB 2013",
+     "coverage_note": "California AB 2013: developers of generative AI publish a summary of their training data, including whether it contains personal information."
+    }
+   ]
+  },
+  {
+   "id": "nyc-ll144",
+   "name": "NYC begins enforcing Local Law 144 on automated hiring tools",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "New York City",
+   "issuer": "NYC Department of Consumer and Worker Protection",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-07-05",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "New York City Local Law 144",
+     "coverage_note": "New York City Local Law 144: bias audits and notice for automated employment decision tools."
+    }
+   ]
+  },
+  {
+   "id": "illinois-hb3773",
+   "name": "Illinois amends Human Rights Act to cover AI in employment",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Illinois",
+   "issuer": "Illinois Governor J.B. Pritzker",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-08-09",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3773&GAID=17&GA=103&DocTypeID=HB&SessionID=112",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Illinois HB 3773",
+     "coverage_note": "Illinois HB 3773: the Human Rights Act covers discriminatory use of AI in employment decisions."
+    }
+   ]
+  },
+  {
+   "id": "colorado-sb26-189",
+   "name": "Colorado repeals and replaces its AI Act with SB 26-189",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "Colorado",
+   "issuer": "Colorado Governor Jared Polis",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2026-05-14",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Colorado SB 26-189 repeals and replaces the Colorado AI Act's rules for high-ris",
+     "coverage_note": "Colorado SB 26-189 repeals and replaces the Colorado AI Act's rules for high-risk automated decisions."
+    }
+   ]
+  },
+  {
+   "id": "coe-ai-convention-eu-ratifies",
+   "name": "EU ratifies the Council of Europe AI Convention",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "European Union",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2026-05-15",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "state-surveillance"
+     ],
+     "provision": "Council of Europe Framework Convention on AI and human rights, democracy and the",
+     "coverage_note": "Council of Europe Framework Convention on AI and human rights, democracy and the rule of law; the EU ratified it in May 2026."
+    }
+   ]
+  },
+  {
+   "id": "eu-ai-act-in-force",
+   "name": "EU AI Act enters into force",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-08-01",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "immigration-policing"
+     ],
+     "provision": "EU AI Act lists AI used in migration, border control and law enforcement as high",
+     "coverage_note": "EU AI Act lists AI used in migration, border control and law enforcement as high-risk, with risk management and human oversight duties."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "EU AI Act lists AI used for hiring, promotion and dismissal as high-risk, with d",
+     "coverage_note": "EU AI Act lists AI used for hiring, promotion and dismissal as high-risk, with duties to inform workers."
+    }
+   ]
+  },
+  {
+   "id": "eu-csddd-in-force",
+   "name": "EU Corporate Sustainability Due Diligence Directive enters into force",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Union",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "adopted_not_yet_in_force",
+   "date": "2024-07-25",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://eur-lex.europa.eu/eli/dir/2024/1760/oj",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "data-workers"
+     ],
+     "provision": "EU Corporate Sustainability Due Diligence Directive",
+     "coverage_note": "EU Corporate Sustainability Due Diligence Directive: large companies identify and address human rights harms in their chains of activities; application delayed "
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "EU Corporate Sustainability Due Diligence Directive, narrowed by Omnibus I.",
+     "coverage_note": "EU Corporate Sustainability Due Diligence Directive, narrowed by Omnibus I."
+    }
+   ]
+  },
+  {
+   "id": "eu-cada-proposal",
+   "name": "Commission proposes Cloud and AI Development Act",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "proposed",
+   "date": "2026-06-03",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "market-concentration"
+     ],
+     "provision": "EU Cloud and AI Development Act, proposed by the Commission.",
+     "coverage_note": "EU Cloud and AI Development Act, proposed by the Commission."
+    }
+   ]
+  },
+  {
+   "id": "uk-copyright-ai-report",
+   "name": "UK government publishes report on copyright and AI",
+   "jurisdictions": [
+    "UK"
+   ],
+   "jurisdiction_detail": "UK",
+   "issuer": "UK Government (DSIT, IPO)",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-03-18",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "UK government report on copyright and AI; no legislation yet.",
+     "coverage_note": "UK government report on copyright and AI; no legislation yet."
+    }
+   ]
+  },
+  {
+   "id": "eu-dsa-election-guidelines",
+   "name": "Commission election guidelines for very large platforms cover generative AI",
+   "jurisdictions": [
+    "EU"
+   ],
+   "jurisdiction_detail": "EU",
+   "issuer": "European Commission",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-03-26",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://digital-strategy.ec.europa.eu/en/library/guidelines-providers-vlops-and-vloses-mitigation-systemic-risks-electoral-processes",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation",
+      "election-deepfakes"
+     ],
+     "provision": "EU Digital Services Act",
+     "coverage_note": "EU Digital Services Act: very large platforms and search engines assess and reduce systemic risks, including from generative AI."
+    }
+   ]
+  },
+  {
+   "id": "cn-labeling-measures",
+   "name": "China publishes the Measures for Labeling AI-Generated and Synthetic Content",
+   "jurisdictions": [
+    "China"
+   ],
+   "jurisdiction_detail": "China",
+   "issuer": "Cyberspace Administration of China; MIIT; Ministry of Public Security; NRTA",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-03-14",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "election-deepfakes"
+     ],
+     "provision": "China measures requiring labels on AI-generated and synthetic content.",
+     "coverage_note": "China measures requiring labels on AI-generated and synthetic content."
+    }
+   ]
+  },
+  {
+   "id": "ca-sb942",
+   "name": "California enacts SB 942, the AI Transparency Act",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "California",
+   "issuer": "California Governor Gavin Newsom",
+   "instrument_type": "binding_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-09-19",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB942",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "election-deepfakes"
+     ],
+     "provision": "California AI Transparency Act (SB 942)",
+     "coverage_note": "California AI Transparency Act (SB 942): large generative AI providers offer detection tools and embed provenance data; delayed and expanded by AB 853."
+    }
+   ]
+  },
+  {
+   "id": "iso-iec-42001",
+   "name": "ISO/IEC 42001 AI management system standard published",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "ISO and IEC",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-12",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://www.iso.org/standard/42001",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight"
+     ],
+     "provision": "ISO/IEC 42001",
+     "coverage_note": "ISO/IEC 42001: an AI management system standard covering leadership roles and accountability."
+    }
+   ]
+  },
+  {
+   "id": "haip-reporting-framework",
+   "name": "OECD launches the Hiroshima AI Process reporting framework",
+   "jurisdictions": [
+    "Global"
+   ],
+   "jurisdiction_detail": "Global",
+   "issuer": "OECD",
+   "instrument_type": "soft_law",
+   "enforcement": null,
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-02-07",
+   "date_kind": "announced",
+   "applies_to": null,
+   "url": "https://oecd.org/en/about/news/press-releases/2025/02/oecd-launches-global-framework-to-monitor-application-of-g7-hiroshima-ai-code-of-conduct.html",
+   "notes": "From the rules already tagged to effects in data/ai_effects.json; enforcement and scope not yet researched.",
+   "areas": [
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "disclosure-accuracy"
+     ],
+     "provision": "OECD Hiroshima AI Process reporting framework",
+     "coverage_note": "OECD Hiroshima AI Process reporting framework: voluntary public reports by AI developers on risk management and governance."
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2023-11",
+   "name": "Microsoft 2023: Report on Data Operations in Human Rights Hotspots",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Eko and a co-filer",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-12-07",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312523259247/d356108ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 33.58% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "local-communities"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Human rights in data center siting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2023-13",
+   "name": "Microsoft 2023: Report on AI Misinformation and Disinformation",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Arjuna Capital and a co-filer",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-12-07",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312523259247/d356108ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 21.17% of for + against",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation",
+      "election-deepfakes",
+      "fraud-scams"
+     ],
+     "provision": "Resolved clause, item 13",
+     "coverage_note": "Asks for: AI misinformation and disinformation"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2024-6",
+   "name": "Microsoft 2024: Report on Data Operations in Human Rights Hotspots",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Individual shareholder Olga Bell Greenbaum D'Angelo and a co-filer",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-12-10",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312524242883/d858775ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 32.03% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "local-communities"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: Human rights in data center siting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2024-7",
+   "name": "Microsoft 2024: Report on AI and Machine Learning Tools for Oil and Gas Development and Production",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "As You Sow and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-12-10",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312524242883/d858775ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 9.71% of for + against",
+   "areas": [
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "fossil-fuel-extraction"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: AI services for oil and gas extraction"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2024-8",
+   "name": "Microsoft 2024: Report on AI Misinformation and Disinformation",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Arjuna Capital and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-12-10",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312524242883/d858775ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 18.67% of for + against",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation",
+      "election-deepfakes",
+      "fraud-scams"
+     ],
+     "provision": "Resolved clause, item 8",
+     "coverage_note": "Asks for: AI misinformation and disinformation"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2024-9",
+   "name": "Microsoft 2024: Report on AI Data Sourcing Accountability",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "National Legal and Policy Center",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-12-10",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312524242883/d858775ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 36.19% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2025-6",
+   "name": "Microsoft 2025: Report on Risks of Censorship in Generative Artificial Intelligence",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Ridgeline Research LLC, on behalf of American Conservative Values ETF",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-12-05",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 0.69% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: AI bias, discrimination and viewpoint"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2025-7",
+   "name": "Microsoft 2025: Report on AI Data Usage Oversight",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "National Legal and Policy Center",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-12-05",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 13.36% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2025-8",
+   "name": "Microsoft 2025: Report on Data Operations in Human Rights Hotspots",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Mari Mennel-Bell, on behalf of individual shareholder Olga Bell Greenbaum D'Angelo",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-12-05",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 27.48% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "local-communities"
+     ],
+     "provision": "Resolved clause, item 8",
+     "coverage_note": "Asks for: Human rights in data center siting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2025-9",
+   "name": "Microsoft 2025: Report on Human Rights Due Diligence",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Religious of the Sacred Heart of Mary and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-12-05",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 26.34% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2025-10",
+   "name": "Microsoft 2025: Report on AI and Machine Learning Tools for Oil and Gas Development and Production",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "As You Sow and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-12-05",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 8.75% of for + against",
+   "areas": [
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "fossil-fuel-extraction"
+     ],
+     "provision": "Resolved clause, item 10",
+     "coverage_note": "Asks for: AI services for oil and gas extraction"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2023-5",
+   "name": "Meta 2023: Human Rights Impact Assessment of Targeted Advertising",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Mercy Investment Services, Inc. (lead) and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-05-31",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000050/meta-20230414.htm",
+   "notes": "Shareholder proposal (voted); support 17.02% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Human rights of AI-driven targeted ads"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2024-6",
+   "name": "Meta 2024: Report on Generative AI Misinformation and Disinformation Risks",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Arjuna Capital on behalf of John B. Alexander (lead); co-filers Open MIC and Mary Hawkins",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-05-29",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm",
+   "notes": "Shareholder proposal (voted); support 16.73% of for + against",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation",
+      "election-deepfakes",
+      "fraud-scams"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: AI misinformation and disinformation"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2024-10",
+   "name": "Meta 2024: Human Rights Impact Assessment on AI Systems Driving Targeted Advertising",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Mercy Investment Services, Inc. (lead) and NEI Investments",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-05-29",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm",
+   "notes": "Shareholder proposal (voted); support 14.45% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 10",
+     "coverage_note": "Asks for: Human rights of AI-driven targeted ads"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2025-10",
+   "name": "Meta 2025: Report on Risks of Deepfakes in Online Child Exploitation",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Bowyer Research, Inc. on behalf of an anonymous shareholder",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-05-28",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm",
+   "notes": "Shareholder proposal (voted); support 6.45% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material",
+      "companions-mental-health"
+     ],
+     "provision": "Resolved clause, item 10",
+     "coverage_note": "Asks for: Child safety and AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2025-11",
+   "name": "Meta 2025: Report on AI Data Usage Oversight",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "National Legal and Policy Center",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-05-28",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm",
+   "notes": "Shareholder proposal (voted); support 9.93% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2025-12",
+   "name": "Meta 2025: GHG Emissions Reduction Actions",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "As You Sow on behalf of Myra K. Young and James McRitchie",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-05-28",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm",
+   "notes": "Shareholder proposal (voted); support 3.25% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item 12",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2026-3",
+   "name": "Meta 2026: Report on AI Data Usage Oversight",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "National Legal and Policy Center",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-27",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+   "notes": "Shareholder proposal (voted); support 10.17% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 3",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Resolved clause, item 3",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2026-9",
+   "name": "Meta 2026: Report on Climate Change-Related Commitments",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "As You Sow and Presbyterian Church (U.S.A.) (co-leads) and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-27",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+   "notes": "Shareholder proposal (voted); support 6.91% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2026-11",
+   "name": "Meta 2026: Data Protection Impact Assessment on Generative AI Chatbots",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Mercy Investment Services, Inc. (lead); co-filers Storebrand Asset Management and Dana Investment Advisors",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-27",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+   "notes": "Shareholder proposal (voted); support 6.61% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2023-10",
+   "name": "Alphabet 2023: Human Rights Assessment of Data Center Siting",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "SumOfUs on behalf of Mari Mennel-Bell (lead); Missionary Oblates of Mary Immaculate-US Province and others (co-filers)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-06-02",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817923000736/lgoog2023_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 13.11% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "local-communities"
+     ],
+     "provision": "Resolved clause, item 10",
+     "coverage_note": "Asks for: Human rights in data center siting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2023-11",
+   "name": "Alphabet 2023: Human Rights Assessment of Targeted Ad Policies and Practices",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "The Shareholder Association for Research & Education (SHARE), on behalf of the United Church of Canada Pension Plan",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-06-02",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817923000736/lgoog2023_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 18.02% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Human rights of AI-driven targeted ads"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2023-12",
+   "name": "Alphabet 2023: Algorithm Disclosures",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Trillium Asset Management, on behalf of the John Hancock ESG Large Cap Core Fund (lead), and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-06-02",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817923000736/lgoog2023_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 17.02% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item 12",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 12",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2024-11",
+   "name": "Alphabet 2024: AI Principles and Board Oversight",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Trillium ESG Global Equity Fund (lead); co-filers Benedictine Sisters of Baltimore, Benedictine Sisters of Mount St. Scholastica and others",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-06-07",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 7.4% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2024-12",
+   "name": "Alphabet 2024: Report on Generative AI Misinformation and Disinformation Risks",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Arjuna Capital, on behalf of Stephen Schewel (lead), and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-06-07",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 17.61% of for + against",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation",
+      "election-deepfakes",
+      "fraud-scams"
+     ],
+     "provision": "Resolved clause, item 12",
+     "coverage_note": "Asks for: AI misinformation and disinformation"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2024-13",
+   "name": "Alphabet 2024: Human Rights Assessment of AI-Driven Targeted Ad Policies",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "SHARE, on behalf of the United Church of Canada Pension Plan, and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-06-07",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 18.56% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 13",
+     "coverage_note": "Asks for: Human rights of AI-driven targeted ads"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2025-7",
+   "name": "Alphabet 2025: Enhanced Disclosure on Climate Goals",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Trillium ESG Global Equity Fund (lead) and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-06",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
+   "notes": "Shareholder proposal (voted); support 8.21% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2025-9",
+   "name": "Alphabet 2025: Report on Due Diligence Process to Assess Human Rights Risks in CAHRA",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Zevin Asset Management, on behalf of Denise Bergman and Pamela Rogers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-06",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
+   "notes": "Shareholder proposal (voted); support 4.51% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2025-10",
+   "name": "Alphabet 2025: Report on Risks of Discrimination in GenAI",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Inspire Investing, LLC, on behalf of William C. Cunningham",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-06",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
+   "notes": "Shareholder proposal (voted); support 0.46% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Resolved clause, item 10",
+     "coverage_note": "Asks for: AI bias, discrimination and viewpoint"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2025-11",
+   "name": "Alphabet 2025: Report on AI Data Usage Oversight",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "National Legal and Policy Center",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-06",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
+   "notes": "Shareholder proposal (voted); support 12.38% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2025-12",
+   "name": "Alphabet 2025: Human Rights Impact Assessment of AI-Driven Targeted Ad Policies",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "SHARE, on behalf of the United Church of Canada Pension Plan (lead), and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-06",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
+   "notes": "Shareholder proposal (voted); support 14.29% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 12",
+     "coverage_note": "Asks for: Human rights of AI-driven targeted ads"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2025-15(floor)",
+   "name": "Alphabet 2025: Report on implementing AI app preload capabilities into Android OS (presented at the meeting; not in the proxy)",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "UNVERIFIED (the 8-K does not name the proponent)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-06",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
+   "notes": "Shareholder proposal (voted)",
+   "areas": []
+  },
+  {
+   "id": "proposal-googl-2026-5",
+   "name": "Alphabet 2026: Enhanced Disclosure on Climate Goals",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Trillium ESG Global Equity Fund (lead) and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-06-05",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+   "notes": "Shareholder proposal (voted); support 7.35% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2026-6",
+   "name": "Alphabet 2026: Report on Water Usage and AI Development",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Inspire Investing, LLC, on behalf of its client",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-06-05",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+   "notes": "Shareholder proposal (voted); support 1.5% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "water"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: Data center water use"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2026-11",
+   "name": "Alphabet 2026: Report on Data Privacy",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Zevin Asset Management, on behalf of Denise and Gerald Bergman (lead), and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-06-05",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+   "notes": "Shareholder proposal (voted); support 6.03% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2026-12",
+   "name": "Alphabet 2026: AI Board Oversight",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "SHARE, on behalf of the Pension Plan of The United Church of Canada (lead), and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-06-05",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+   "notes": "Shareholder proposal (voted); support 3.74% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item 12",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 12",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2026-13",
+   "name": "Alphabet 2026: Report on AI-Generated Misinformation",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Vancity Investment Management",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-06-05",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+   "notes": "Shareholder proposal (voted); support 9.3% of for + against",
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation",
+      "election-deepfakes",
+      "fraud-scams"
+     ],
+     "provision": "Resolved clause, item 13",
+     "coverage_note": "Asks for: AI misinformation and disinformation"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2026-14",
+   "name": "Alphabet 2026: Report on AI Data Usage Oversight",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "National Legal and Policy Center",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-06-05",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+   "notes": "Shareholder proposal (voted); support 12.26% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 14",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Resolved clause, item 14",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2023-7",
+   "name": "Amazon 2023: Report on Customer Due Diligence",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "American Baptist Home Mission Society (as reported by Amazon's DEFA14A shareholder-engagement presentation, May 2023)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-05-24",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465923044708/tm233694d2_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 34.18% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2023-23",
+   "name": "Amazon 2023: Report on Customer Use of Certain Technologies (Rekognition facial recognition)",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "John Harrington (as reported by Amazon's DEFA14A shareholder-engagement presentation, May 2023)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-05-24",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465923044708/tm233694d2_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 37.48% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 23",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 23",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 23",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2024-6",
+   "name": "Amazon 2024: Report on Customer Due Diligence",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "American Baptist Home Mission Society (as reported by Amazon's DEFA14A shareholder-engagement presentation, May 2024)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-05-22",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924045910/tm2329302d4_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 16.79% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2024-14",
+   "name": "Amazon 2024: Report on Customer Use of Certain Technologies (Rekognition)",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "John Harrington (as reported by Amazon's DEFA14A shareholder-engagement presentation, May 2024)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-05-22",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924045910/tm2329302d4_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 19.08% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 14",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 14",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 14",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2024-16",
+   "name": "Amazon 2024: Additional Board Committee to Oversee Artificial Intelligence",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "AFL-CIO Equity Index Funds, represented by Segal Marco Advisors (as reported by Amazon's DEFA14A shareholder-engagement presentation, May 2024)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-05-22",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924045910/tm2329302d4_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 9.7% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item 16",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 16",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2025-7",
+   "name": "Amazon 2025: Additional Reporting on Impact of Data Centers on Climate Commitments",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Emily Cunningham (as reported by Amazon's DEFA14A shareholder-engagement presentation, May 2025)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-05-21",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925033442/tm252295-1_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 20.11% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2025-8",
+   "name": "Amazon 2025: Assessment of Board Structure for Oversight of AI",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "AFL-CIO Equity Index Funds, represented by Segal Marco Advisors (as reported by Amazon's DEFA14A shareholder-engagement presentation, May 2025)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-05-21",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925033442/tm252295-1_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 10.27% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item 8",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 8",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2025-11",
+   "name": "Amazon 2025: Report on Data Usage Oversight in AI Offerings",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "National Legal and Policy Center (per its PX14A6G; not named in proxy)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-05-21",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925033442/tm252295-1_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 10.79% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Resolved clause, item 11",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2026-5",
+   "name": "Amazon 2026: Additional Reporting on Impact of Data Centers on Climate Commitments",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Brian Kariger, represented by As You Sow, and Mercy Investment Services, Inc. (as reported by Amazon's DEFA14A shareholder-engagement presentation, May 2026)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-20",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 18.39% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2026-floor",
+   "name": "Amazon 2026: Establish and maintain a worker-oriented AI advisory council (presented at the meeting under the bylaws; not in the proxy)",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "United for Respect Education Fund (submitted by its Co-Executive Director, Bianca Agustin, per the memo in support)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-20",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+   "notes": "Shareholder proposal (voted)",
+   "areas": [
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement",
+      "worker-monitoring",
+      "data-workers"
+     ],
+     "provision": "Resolved clause, item floor",
+     "coverage_note": "Asks for: AI and workers"
+    }
+   ]
+  },
+  {
+   "id": "proposal-aapl-2024-7",
+   "name": "Apple 2024: Report on Use of AI",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "AFL-CIO Equity Index Funds, represented by Segal Marco Advisors",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-02-28",
+   "date_kind": "announced",
+   "applies_to": "Apple",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000130817924000010/laapl2024_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 37.53% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-aapl-2025-4",
+   "name": "Apple 2025: Report on Ethical AI Data Acquisition and Usage",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "National Legal and Policy Center",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-02-25",
+   "date_kind": "announced",
+   "applies_to": "Apple",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000130817925000008/aapl4359751-def14a.htm",
+   "notes": "Shareholder proposal (voted); support 11.57% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Resolved clause, item 4",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Resolved clause, item 4",
+     "coverage_note": "Asks for: Training data and user data in AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-aapl-2025-5",
+   "name": "Apple 2025: Report on Costs and Benefits of Child Sex Abuse Material-Identifying Software & User Privacy",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "American Family Association, represented by Bowyer Research",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-02-25",
+   "date_kind": "announced",
+   "applies_to": "Apple",
+   "url": "https://www.sec.gov/Archives/edgar/data/320193/000130817925000008/aapl4359751-def14a.htm",
+   "notes": "Shareholder proposal (voted); support 8.91% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material",
+      "companions-mental-health"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Child safety and AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-tsla-2025-7",
+   "name": "Tesla 2025: Board Authorization of an Investment in xAI",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Stephen Hawk",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-11-06",
+   "date_kind": "announced",
+   "applies_to": "Tesla",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465925090866/tm252289-12_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 53.61% of for + against",
+   "areas": []
+  },
+  {
+   "id": "proposal-nvda-2026-7",
+   "name": "Nvidia 2026: Greenhouse Gas Emissions Disclosure (GHG from use of sold products)",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Green Century Capital Management (Green Century Equity Fund), lead filer, with co-filer Mercy Investment Services, as reported by Green Century's press release of June 30, 2026",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-06-24",
+   "date_kind": "announced",
+   "applies_to": "Nvidia",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000036/nvda-20260512.htm",
+   "notes": "Shareholder proposal (voted); support 17.57% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item 7",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2026-4",
+   "name": "Microsoft 2026: Additional Disclosures Meeting Climate Commitments",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Trillium Asset Management and a co-filer",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "proposed",
+   "date": "2026-12-08",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm",
+   "notes": "Shareholder proposal (upcoming)",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item 4",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2026-5",
+   "name": "Microsoft 2026: Report on Human Rights Due Diligence",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Religious of the Sacred Heart of Mary and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "proposed",
+   "date": "2026-12-08",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm",
+   "notes": "Shareholder proposal (upcoming)",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-msft-2026-6",
+   "name": "Microsoft 2026: Report on Data Operations in Human Rights and Conflict Hotspots",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Azzad Asset Management, Inc.",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "proposed",
+   "date": "2026-12-08",
+   "date_kind": "announced",
+   "applies_to": "Microsoft",
+   "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm",
+   "notes": "Shareholder proposal (upcoming)",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "local-communities"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: Human rights in data center siting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2023-audit-committee-review",
+   "name": "Alphabet 2023: Performance Review of the Audit and Compliance Committee",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Harrington Investments, Inc. (lead filer) and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-06-02",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817923000736/lgoog2023_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 8.36% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item 15",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 15",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-googl-2024-child-online-safety",
+   "name": "Alphabet 2024: Report on Online Safety for Children",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Boston Common Asset Management",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-06-07",
+   "date_kind": "announced",
+   "applies_to": "Alphabet",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.htm",
+   "notes": "Shareholder proposal (voted); support 14.24% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material",
+      "companions-mental-health"
+     ],
+     "provision": "Resolved clause, item 14",
+     "coverage_note": "Asks for: Child safety and AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2023-community-standards",
+   "name": "Meta 2023: Report on Enforcement of Community Standards",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "As You Sow on behalf of Meyer Memorial Trust (lead filer), with co-filers As You Sow on behalf of the Remmer Family Foundation and Thomas Van Dyck",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-05-31",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680123000050/meta-20230414.htm",
+   "notes": "Shareholder proposal (voted); support 7.16% of for + against",
+   "areas": []
+  },
+  {
+   "id": "proposal-meta-2025-child-safety",
+   "name": "Meta 2025: Report on Child Safety Impacts and Harm Reduction",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Proxy Impact on behalf of the Hyde Cragmont 2015 Trust and the Linda C. Wisnewski Trust (lead filer) and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-05-28",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm",
+   "notes": "Shareholder proposal (voted); support 13.43% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material",
+      "companions-mental-health"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Child safety and AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-meta-2026-child-safety-pay",
+   "name": "Meta 2026: Integrate Child Safety into Executive Compensation",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Proxy Impact on behalf of the Hyde Cragmont 2015 Trust, the Linda C. Wisnewski Trust and Broz Family Investments LLC (lead filer) and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-27",
+   "date_kind": "announced",
+   "applies_to": "Meta",
+   "url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm",
+   "notes": "Shareholder proposal (voted); support 3.42% of for + against",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material",
+      "companions-mental-health"
+     ],
+     "provision": "Resolved clause, item 10",
+     "coverage_note": "Asks for: Child safety and AI"
+    }
+   ]
+  },
+  {
+   "id": "proposal-amzn-2026-responsible-ai-sales",
+   "name": "Amazon 2026: Responsible AI policies vs sales of AI/cloud to militaries and DHS",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "American Baptist Home Mission Society",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "withdrawn",
+   "date": "2026-05-20",
+   "date_kind": "announced",
+   "applies_to": "Amazon",
+   "url": "https://news.bloomberglaw.com/esg/amazon-to-block-investor-vote-on-ai-services-for-israel-dhs",
+   "notes": "Shareholder proposal (excluded)",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-aapl-2026-ai-energy",
+   "name": "Apple 2026: AI and Data Center Use in Energy Strategy",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Tulipshare",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-02-24",
+   "date_kind": "announced",
+   "applies_to": "Apple",
+   "url": "https://www.minerva.info/post/apple-shareholders-stunted-proposals-plummet-as-sec-shift-bites",
+   "notes": "Shareholder proposal (withdrawn)",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
+  },
+  {
+   "id": "proposal-nvda-2026-military-ai",
+   "name": "Nvidia 2026: Rationale for Military Sales (AI-enabled capabilities)",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "TTT Investments LLC, represented by Open MIC",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "withdrawn",
+   "date": "2026-06-24",
+   "date_kind": "announced",
+   "applies_to": "Nvidia",
+   "url": "https://www.sec.gov/files/corpfin/no-action/14a-8/tttnvidia31026.pdf",
+   "notes": "Shareholder proposal (excluded)",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-axon-2023-6",
+   "name": "Axon Enterprise 2023: Shareholder Proposal to Discontinue the Development of a Non-Lethal TASER Drone System",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "the Jubitz Foundation",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2023-05-31",
+   "date_kind": "announced",
+   "applies_to": "Axon Enterprise",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm",
+   "notes": "Shareholder proposal (voted); support 13.67% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 6",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-pltr-2026-4",
+   "name": "Palantir Technologies 2026: Independent Report on Due Diligence Process",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "The Presbyterian Church (U.S.A.), as lead filer",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-06-03",
+   "date_kind": "announced",
+   "applies_to": "Palantir Technologies",
+   "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm",
+   "notes": "Shareholder proposal (voted); support 8.28% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 4",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 4",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 4",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-pltr-2026-5",
+   "name": "Palantir Technologies 2026: Human Rights Impact Assessment",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Sisters of St. Joseph of Peace, as lead filer",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-06-03",
+   "date_kind": "announced",
+   "applies_to": "Palantir Technologies",
+   "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm",
+   "notes": "Shareholder proposal (voted); support 12.47% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-nflx-2024-4",
+   "name": "Netflix 2024: Report on Netflix's Use of Artificial Intelligence",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "AFL-CIO Equity Index Funds and co-filers (represented by Segal Marco Advisors)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-06-06",
+   "date_kind": "announced",
+   "applies_to": "Netflix",
+   "url": "https://www.sec.gov/Archives/edgar/data/1065280/000119312524100913/d521836ddef14a.htm",
+   "notes": "Shareholder proposal (voted); support 43.29% of for + against",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item 4",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 4",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-dis-2024-afl-ai",
+   "name": "Walt Disney 2024: AI transparency report (AFL-CIO Equity Index Funds)",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "AFL-CIO Equity Index Funds and co-filers",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-04-03",
+   "date_kind": "announced",
+   "applies_to": "Walt Disney",
+   "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448924000073/dis-20240201.htm",
+   "notes": "Shareholder proposal (withdrawn)",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-cmcsa-2024-afl-ai",
+   "name": "Comcast 2024: AI Transparency Report",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "AFL-CIO",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-06-10",
+   "date_kind": "announced",
+   "applies_to": "Comcast",
+   "url": "https://www.sec.gov/Archives/edgar/data/1166691/000130817924000600/cmcsa4226581-def14a.htm",
+   "notes": "Shareholder proposal (withdrawn)",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-so-2026-9",
+   "name": "Southern Company 2026: Report on Data Center Costs",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "As You Sow, on behalf of the As You Sow Foundation Fund",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-13",
+   "date_kind": "announced",
+   "applies_to": "Southern Company",
+   "url": "https://www.sec.gov/Archives/edgar/data/92122/000009212226000028/so-20260402.htm",
+   "notes": "Shareholder proposal (voted); support 9.74% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item 9",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
+  },
+  {
+   "id": "proposal-dlr-2026-4",
+   "name": "Digital Realty Trust 2026: Stockholder Proposal Regarding Enhanced Water Risk Disclosure",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "The NorthStar Asset Management, Inc. Funded Pension Plan and Proxy Impact, on behalf of Broz Family Investments LLC",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-29",
+   "date_kind": "announced",
+   "applies_to": "Digital Realty Trust",
+   "url": "https://www.sec.gov/Archives/edgar/data/1297996/000130817926000296/dlr015307-def14a.htm",
+   "notes": "Shareholder proposal (voted); support 22.47% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "water"
+     ],
+     "provision": "Resolved clause, item 4",
+     "coverage_note": "Asks for: Data center water use"
+    }
+   ]
+  },
+  {
+   "id": "proposal-dlr-2025-5",
+   "name": "Digital Realty Trust 2025: Stockholder Proposal Regarding Human Right to Water",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "The NorthStar Asset Management, Inc. Funded Pension Plan",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2025-06-06",
+   "date_kind": "announced",
+   "applies_to": "Digital Realty Trust",
+   "url": "https://www.sec.gov/Archives/edgar/data/1297996/000130817925000509/dlr000000-def14a.htm",
+   "notes": "Shareholder proposal (voted); support 10.37% of for + against",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "water"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Data center water use"
+    }
+   ]
+  },
+  {
+   "id": "proposal-csco-2026-5",
+   "name": "Cisco Systems 2026: Human rights impact assessment of high-risk customers and end uses",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Azzad Asset Management (lead filer)",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "proposed",
+   "date": "2026-12-15",
+   "date_kind": "announced",
+   "applies_to": "Cisco Systems",
+   "url": "https://www.sec.gov/Archives/edgar/data/858877/000130817926000439/csco-20261029.htm",
+   "notes": "Shareholder proposal (upcoming)",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item 5",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-crm-2026-ai-human-rights",
+   "name": "Salesforce 2026: AI-Related Human Rights Risks",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "NorthStar Asset Management",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2026-05-28",
+   "date_kind": "announced",
+   "applies_to": "Salesforce",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm",
+   "notes": "Shareholder proposal (withdrawn)",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "capability-growth",
+      "safety-framework-gaps"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "disclosure-accuracy",
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Board oversight and AI transparency reporting"
+    }
+   ]
+  },
+  {
+   "id": "proposal-crm-2026-dual-use-defense",
+   "name": "Salesforce 2026: Dual-use and Defense Technologies",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Open MIC, on behalf of Emily Scott",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "withdrawn",
+   "date": "2026-05-28",
+   "date_kind": "announced",
+   "applies_to": "Salesforce",
+   "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm",
+   "notes": "Shareholder proposal (excluded)",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons",
+      "state-surveillance",
+      "immigration-policing"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Customer and end-use due diligence (surveillance, military, facial recognition)"
+    }
+   ]
+  },
+  {
+   "id": "proposal-vrsk-2024-responsible-ai",
+   "name": "Verisk Analytics 2024: Responsible AI disclosure (Parnassus)",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Parnassus Investments",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "in_force",
+   "date": "2024-01-01",
+   "date_kind": "announced",
+   "applies_to": "Verisk Analytics",
+   "url": "https://www.sec.gov/Archives/edgar/data/1442145/000119312524087955/d653310ddef14a.htm",
+   "notes": "Shareholder proposal (withdrawn)",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: AI bias, discrimination and viewpoint"
+    }
+   ]
+  }
+ ],
+ "validation": {
+  "missing_url": [],
+  "enforcement_not_recorded": [
+   "eu-gpai-obligations",
+   "ca-sb53-signed",
+   "eu-gpai-code",
+   "seoul-frontier-commitments",
+   "ny-raise-amended",
+   "uk-bletchley-declaration",
+   "bis-diffusion-rescission",
+   "bis-h200-case-by-case",
+   "eu-eed-dc-reporting",
+   "eu-dc-rating-scheme",
+   "texas-sb6-large-loads",
+   "eu-csrd-in-force",
+   "cn-green-dc-action-plan",
+   "ca-ab2619",
+   "utah-hb76",
+   "oregon-power-act",
+   "georgia-psc-large-load",
+   "un-guiding-principles",
+   "us-eo-14318",
+   "cn-gallium-germanium-controls",
+   "oecd-mne-guidelines-2023",
+   "ftc-take-it-down-enforcement",
+   "uk-crime-policing-act-ai",
+   "ca-sb243",
+   "au-esafety-codes-ai-companions",
+   "eu-ai-act-prohibitions-literacy",
+   "cn-anthropomorphic-ai-measures",
+   "eu-edpb-opinion-ai-models",
+   "ca-ab2013",
+   "nyc-ll144",
+   "illinois-hb3773",
+   "colorado-sb26-189",
+   "coe-ai-convention-eu-ratifies",
+   "eu-ai-act-in-force",
+   "eu-csddd-in-force",
+   "eu-cada-proposal",
+   "uk-copyright-ai-report",
+   "eu-dsa-election-guidelines",
+   "cn-labeling-measures",
+   "ca-sb942",
+   "iso-iec-42001",
+   "haip-reporting-framework"
+  ],
+  "no_provision": [],
+  "not_tagged_to_an_area": [
+   "proposal-googl-2025-15(floor)",
+   "proposal-tsla-2025-7",
+   "proposal-meta-2023-community-standards"
+  ],
+  "thin_evidence_areas": [],
+  "instruments_by_area": {
+   "frontier-safety": 33,
+   "physical-footprint": 31,
+   "people-using-ai": 34,
+   "customer-use": 22,
+   "work-economy": 18,
+   "information-democracy": 8,
+   "governance-accountability": 32
+  },
+  "left_out_critical_of_esg": [
+   "amzn-2026-climate-cost",
+   "ibm-2026-7"
+  ]
+ }
+}
