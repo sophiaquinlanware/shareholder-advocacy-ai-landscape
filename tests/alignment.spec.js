@@ -66,3 +66,13 @@ test("profiles filter by what each works on within responsible AI", async ({ pag
   await page.waitForLoadState("networkidle");
   await expect(page.locator("#tab-investors .pf-topic option").nth(1)).toBeAttached();
 });
+
+test("Effects of AI heatmap: one row per effect, clustered, and a row opens its record", async ({ page }) => {
+  await page.goto("/index.html#topics");
+  await page.waitForLoadState("networkidle");
+  await page.locator('#tab-topics [data-view="heat"]').click();
+  const rows = page.locator("#tab-topics .tp-heat-row");
+  expect(await rows.count()).toBeGreaterThan(30);
+  await rows.first().click();
+  await expect(page.locator("#tab-topics .tp-heat-more")).toContainText("Evidence");
+});

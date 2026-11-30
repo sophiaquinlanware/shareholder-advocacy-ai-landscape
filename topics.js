@@ -87,21 +87,109 @@
         <td data-col="Safety asks for labs">${st.lab ? `${st.lab} ${st.lab === 1 ? "ask" : "asks"}<span class="ticker tp-sub">${esc((ef.alignment_ask_ids || []).map((id) => id.replace(/-/g, " ")).join("; "))}</span>` : none}</td>
       </tr>`;
     };
+    // Clustered heatmap (owner, 2026-11-29: "those heat maps where it's all connected ... a clear way to see what is
+    // being engaged with and what is not"): one row per effect, one column per kind of engagement, shaded from none
+    // (white) to the most in that column (dark blue). Rows are ordered by average-linkage clustering of their profiles,
+    // with the tree drawn at the left, so effects covered the same way sit together.
+    const HEAT_COLS = [
+      { key: "ev", label: "Evidence", get: (st) => st.ev, unit: (n) => `${n} ${n === 1 ? "source" : "sources"}` },
+      { key: "force", label: "Rules in force", get: (st) => st.rules["in force"], unit: (n) => `${n} in force` },
+      { key: "adopted", label: "Rules adopted", get: (st) => st.rules.adopted, unit: (n) => `${n} adopted` },
+      { key: "proposed", label: "Rules proposed", get: (st) => st.rules.proposed, unit: (n) => `${n} proposed` },
+      { key: "voluntary", label: "Voluntary codes", get: (st) => st.rules.voluntary, unit: (n) => `${n} voluntary` },
+      { key: "filed", label: "Shareholder proposals", get: (st) => st.filed, unit: (n) => `${n} ${n === 1 ? "proposal" : "proposals"}` },
+      { key: "lab", label: "Safety asks for labs", get: (st) => st.lab, unit: (n) => `${n} ${n === 1 ? "ask" : "asks"}` },
+    ];
+    function cluster(vecs) {
+      // Average linkage on Euclidean distance; returns the leaf order and the merge tree for drawing.
+      const d = (a, b) => Math.sqrt(a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0));
+      let nodes = vecs.map((v, i) => ({ leaves: [i], h: 0, id: i }));
+      const dist = (A, B) => { let t = 0; A.leaves.forEach((i) => B.leaves.forEach((j) => { t += d(vecs[i], vecs[j]); })); return t / (A.leaves.length * B.leaves.length); };
+      while (nodes.length > 1) {
+        let best = null;
+        for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) { const x = dist(nodes[i], nodes[j]); if (!best || x < best.x) best = { i, j, x }; }
+        const A = nodes[best.i], B = nodes[best.j];
+        const m = { leaves: [...A.leaves, ...B.leaves], h: best.x, kids: [A, B] };
+        nodes = nodes.filter((_, k) => k !== best.i && k !== best.j).concat(m);
+      }
+      return nodes[0];
+    }
+    function drawHeat(box, all) {
+      const raw = all.map((x) => HEAT_COLS.map((c) => c.get(x.st)));
+      // One count scale for every column, so one rule never looks like 25 proposals: none, 1, 2, 3-4, 5-9, 10+.
+      const bin = (v) => (v <= 0 ? 0 : v === 1 ? 1 : v === 2 ? 2 : v <= 4 ? 3 : v <= 9 ? 4 : 5);
+      const norm = raw.map((r) => r.map((v) => bin(v) / 5));
+      const root = cluster(norm);
+      const order = root.leaves;
+      const cell = 30, rowH = 20, treeW = 90, labelW = 330, top = 120, W = treeW + labelW + HEAT_COLS.length * cell + 110, H = top + order.length * rowH + 10;
+      const yOf = new Map(order.map((i, k) => [i, top + k * rowH + rowH / 2]));
+      const maxH = root.h || 1;
+      const xOfH = (h) => treeW - 6 - (h / maxH) * (treeW - 12);
+      let tree = "";
+      const walk = (n) => {
+        if (!n.kids) return { y: yOf.get(n.leaves[0]), x: treeW - 6 };
+        const a = walk(n.kids[0]), b = walk(n.kids[1]), x = xOfH(n.h);
+        tree += `<path d="M${a.x},${a.y}H${x}V${b.y}H${b.x}" fill="none" stroke="var(--control-edge)" stroke-width="1"/>`;
+        return { y: (a.y + b.y) / 2, x };
+      };
+      walk(root);
+      const shade = (t) => (t <= 0 ? "var(--surface)" : `var(--heat-${Math.round(t * 5)})`);
+      const heads = HEAT_COLS.map((c, j) => `<text transform="translate(${treeW + labelW + j * cell + cell / 2},${top - 8}) rotate(-50)" font-size="12" fill="var(--ink-soft)">${esc(c.label)}</text>`).join("");
+      const rows = order.map((i, k) => {
+        const x = all[i], y = top + k * rowH;
+        const cells = HEAT_COLS.map((c, j) => { const v = raw[i][j]; return `<rect x="${treeW + labelW + j * cell + 1}" y="${y + 1}" width="${cell - 2}" height="${rowH - 2}" rx="2" fill="${shade(norm[i][j])}" stroke="${v ? "none" : "var(--line)"}"><title>${esc(x.ef.label)}: ${esc(v ? c.unit(v) : "none")}</title></rect>`; }).join("");
+        return `<g class="tp-heat-row" data-heat-ef="${esc(x.ef.id)}" tabindex="0" role="button" aria-label="${esc(x.ef.label)}: ${esc(HEAT_COLS.map((c, j) => `${c.label} ${raw[i][j]}`).join(", "))}">
+          <rect class="tp-heat-hit" x="${treeW}" y="${y}" width="${labelW + HEAT_COLS.length * cell}" height="${rowH}" fill="transparent"/>
+          <text x="${treeW + 6}" y="${y + rowH / 2 + 4}" font-size="13" fill="var(--ink)">${esc(x.ef.label.length > 44 ? x.ef.label.slice(0, 43) + "…" : x.ef.label)}</text>${cells}</g>`;
+      }).join("");
+      const legend = `<span class="tp-heat-leg">Count: <span class="tp-k" style="background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)"></span>none ${["1", "2", "3–4", "5–9", "10 or more"].map((t, n) => `<span class="tp-k" style="background:var(--heat-${n + 1})"></span>${t}`).join(" ")}</span>`;
+      box.innerHTML = `<p class="status-note">Each row is an effect; each column a kind of engagement, shaded by count on one scale for every column. The tree groups effects that are engaged the same way, so the pale block is what nobody is working on yet. Select a row for its record.</p>${legend}
+        <div class="table-wrap"><svg class="tp-heat-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Heatmap of engagement by effect">${tree}${heads}${rows}</svg></div>
+        <div class="tp-heat-more" hidden></div>`;
+      box.addEventListener("keydown", (e) => { const g = e.target.closest("[data-heat-ef]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); } });
+    }
     const draw = (E) => {
       const areas = (E && E.areas) || [];
       const all = areas.flatMap((a) => (a.effects || []).map((ef) => ({ a, ef, st: stats(ef) })));
       const max = { filed: Math.max(1, ...all.map((x) => x.st.filed)) };
-      let order = "area";
+      let order = "area", view = "table";
+      // Most engaged first within each area (owner, 2026-11-29): shareholder proposals filed, then lab safety asks,
+      // then rules.
+      const engaged = (st) => [st.filed, st.lab, st.nRules, st.ev];
+      const byEngaged = (a, b) => { const x = engaged(stats(a)), y = engaged(stats(b)); for (let i = 0; i < x.length; i++) if (y[i] !== x[i]) return y[i] - x[i]; return 0; };
       const body = () => order === "area"
-        ? areas.map((a) => `<tr class="tp-area"><th colspan="5" scope="colgroup">${esc(a.label)}<span class="tp-about">${esc(a.about)}</span></th></tr>${(a.effects || []).map((ef) => row(a, ef, false, max)).join("")}`).join("")
+        ? areas.map((a) => `<tr class="tp-area"><th colspan="5" scope="colgroup">${esc(a.label)}<span class="tp-about">${esc(a.about)}</span></th></tr>${(a.effects || []).slice().sort(byEngaged).map((ef) => row(a, ef, false, max)).join("")}`).join("")
         : all.slice().sort((x, y) => (x.st.asks + x.st.lab) - (y.st.asks + y.st.lab) || x.st.filed - y.st.filed || x.st.nRules - y.st.nRules).map((x) => row(x.a, x.ef, true, max)).join("");
       el.innerHTML = `<h2>Effects of AI</h2>
-        <div class="net-controls tp-controls"><div class="seg" role="group" aria-label="Order"><button type="button" data-order="area" aria-pressed="true">By area</button><button type="button" data-order="gaps" aria-pressed="false">Fewest asks first</button></div>
+        <div class="net-controls tp-controls"><div class="seg" role="group" aria-label="View"><button type="button" data-view="table" aria-pressed="true">Table</button><button type="button" data-view="heat" aria-pressed="false">Heatmap</button></div><div class="seg tp-order" role="group" aria-label="Order"><button type="button" data-order="area" aria-pressed="true">By area</button><button type="button" data-order="gaps" aria-pressed="false">Fewest asks first</button></div>
           <span class="tp-key" aria-hidden="true">Rules: <span class="tp-k tp-seg-in-force"></span>in force <span class="tp-k tp-seg-adopted"></span>adopted <span class="tp-k tp-seg-proposed"></span>proposed <span class="tp-k tp-seg-voluntary"></span>voluntary</span></div>
+        <div class="tp-heat" hidden></div>
         <div class="table-wrap tp-wrap"><table class="tp-table as-cards"><thead><tr><th scope="col">Effect</th><th scope="col">Evidence</th><th scope="col">Rules that reach it</th><th scope="col">Shareholder proposals filed</th><th scope="col">Safety asks for labs</th></tr></thead><tbody>${body()}</tbody></table></div>
         <p class="note">Evidence: dated sources in this site's record. Rules: laws, rules and voluntary codes found that reach the effect, one square each, by status. Shareholder proposals filed: AI proposals under the recurring shareholder asks that cover the effect, with those asks named; bars share one scale. Safety asks for labs: practices a shareholder could ask of a frontier lab, listed under AI safety asks below. Open a row for the sources.</p>`;
       const tbody = el.querySelector(".tp-table tbody");
+      const heatBox = el.querySelector(".tp-heat"), tableBox = el.querySelector(".tp-wrap");
       el.addEventListener("click", (e) => {
+        const v = e.target.closest("[data-view]");
+        if (v) {
+          view = v.dataset.view;
+          el.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === v)));
+          heatBox.hidden = view !== "heat";
+          tableBox.hidden = view === "heat";
+          el.querySelector(".tp-order").hidden = view === "heat";
+          el.querySelector(".tp-key").hidden = view === "heat";
+          if (view === "heat" && !heatBox.dataset.built) { heatBox.dataset.built = "1"; drawHeat(heatBox, all); }
+          return;
+        }
+        const hr = e.target.closest("[data-heat-ef]");
+        if (hr) {
+          const x = all.find((y) => y.ef.id === hr.dataset.heatEf);
+          const box = heatBox.querySelector(".tp-heat-more");
+          heatBox.querySelectorAll("[data-heat-ef]").forEach((y) => y.classList.toggle("on", y === hr));
+          box.innerHTML = `<div class="tp-more">${panel(x.a, x.ef)}</div>`;
+          box.hidden = false;
+          window.MOTION.glide(box, { block: "nearest" });
+          return;
+        }
         const o = e.target.closest("[data-order]");
         if (o) {
           order = o.dataset.order;
