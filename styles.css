@@ -223,7 +223,7 @@ tr.hit td { background: var(--accent-soft); }
   --n-company: var(--blue); --n-lab: #6d28d9; --n-proposal: var(--blue);
   --n-manager: #059669; --n-research: #7c3aed; --n-nonprofit: #e11d48; --n-faith: #c026d3; --n-pension: #ea580c;
   --n-labor: #b45309; --n-foundation: #4d7c0f; --n-coalition: #0f766e; --n-other: #64748b;
-  --n-person: #4f46e5; --n-policy: #334155; --n-response: #0e7490; --n-public: #be185d;
+  --n-person: #4f46e5; --n-policy: #334155; --n-response: #0e7490; --n-public: #be185d; --n-regulator: #1e293b;
   /* Value-chain tiers (companies by primary tier). */
   --n-tier-chips: var(--blue); --n-tier-datacenters: #155e75; --n-tier-compute: var(--blue);
   --n-tier-labs: #6d28d9; --n-tier-capital: #a16207; --n-tier-deployers: #374151;
@@ -245,11 +245,11 @@ tr.hit td { background: var(--accent-soft); }
      policy neutral. Every colour is 3:1 or more on --g-bg; shades within a family differ in lightness or hue. */
   --gn-ask: #fef08a;
   /* Proposal categories (asks.json), used when "Colour proposals by what they ask about" is on. */
-  --gn-cat-governance-safety: #fde047; --gn-cat-data-centers: #eab308; --gn-cat-users: #fef3c7; --gn-cat-downstream-use: #ca8a04;
+  --gn-cat-governance-accountability: #fde047; --gn-cat-physical-footprint: #eab308; --gn-cat-people-using-ai: #fef3c7; --gn-cat-customer-use: #ca8a04; --gn-cat-work-economy: #a3e635; --gn-cat-information-democracy: #fdba74; --gn-cat-frontier-safety: #f0abfc;
   --gn-company: #fda4af; --gn-lab: #f87171; --gn-proposal: #ffff1a; /* neon yellow (owner, 2026-11-27: "brighter, more neon … to differentiate it from the orange") */
   --gn-manager: #38bdf8; --gn-nonprofit: #bfdbfe; --gn-faith: #3b82f6; --gn-pension: #a5b4fc;
   --gn-labor: #22d3ee; --gn-foundation: #e0e7ff; --gn-coalition: #4ade80; --gn-other: #94a3b8;
-  --gn-person: #d4d4d8; --gn-research: #c084fc; --gn-policy: #ffffff; --gn-response: #a8a29e; --gn-public: #c8b89a;
+  --gn-person: #d4d4d8; --gn-research: #c084fc; --gn-policy: #ffffff; --gn-response: #a8a29e; --gn-public: #c8b89a; --gn-regulator: #5eead4;
   --gn-tier-chips: #fbcfe8; --gn-tier-datacenters: #f472b6; --gn-tier-compute: #db2777;
   --gn-tier-labs: #f87171; --gn-tier-capital: #c2410c; --gn-tier-deployers: #fda4af;
   /* Company roles (roles.js): cloud and model platforms, consumer products, business and government products. */

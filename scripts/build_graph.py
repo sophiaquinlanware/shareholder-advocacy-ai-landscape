@@ -199,6 +199,29 @@ def main():
         who = next((n for n in actors if similar(n["label"], ev.get("actor") or "", 0.6)), None)
         if who:
             edge(who["id"], "ev-" + ev["id"], "acted in", "policy", ev.get("source_url"))
+    # Government bodies (data/regulators.json): nodes in the Connections view, each tied to the body it sits under,
+    # and to the events it issued, which show in the Proposals view (owner, 2026-11-30).
+    import re as _re
+    regs = load("regulators.json").get("bodies", [])
+    def alias_re(m):
+        # Acronyms match as whole words and in capitals (so "SEC" is not "cybersecurity"); names match anywhere.
+        return _re.compile(r"\b" + _re.escape(m) + r"\b") if m.isupper() or len(m) <= 5 else _re.compile(_re.escape(m), _re.I)
+    reg_res = [(b, [alias_re(m) for m in b.get("matches", [])]) for b in regs]
+    parent = {b["id"]: b.get("part_of") for b in regs}
+    for b in regs:
+        node("gov-" + b["id"], type="regulator", layer="government", label=b["name"], jurisdiction=b.get("jurisdiction"),
+             jurisdiction_detail=b.get("detail"), website=b.get("url"), source_url=b.get("url"))
+    for b in regs:
+        if b.get("part_of"):
+            edge("gov-" + b["id"], "gov-" + b["part_of"], "part of", "government", b.get("url"))
+    for ev in cz.get("events", []):
+        if ev.get("lane") != "government":
+            continue
+        hits = {b["id"] for b, res in reg_res if any(r.search(ev.get("actor") or "") for r in res)}
+        # The most specific body wins: a match on a department drops its parent (DSIT, not also the UK Government).
+        hits = {h for h in hits if not any(parent.get(o) == h for o in hits)}
+        for h in sorted(hits):
+            edge("gov-" + h, "ev-" + ev["id"], "issued", "proposals", ev.get("source_url"))
     for l in cz.get("links", []):
         a, b = "ev-" + l["from"], "ev-" + l["to"]
         if a in nodes and b in nodes:

@@ -32,6 +32,7 @@
     policy: "Policy or rule",
     response: "Company or investor response",
     public: "Public engagement",
+    regulator: "Government body",
     gap: "Topic not filed (this dataset)",
     ask: "Recurring ask",
   };
@@ -53,6 +54,7 @@
     policy: "--n-policy",
     response: "--n-response",
     public: "--n-public",
+    regulator: "--n-regulator",
     gap: "--n-gap",
     ask: "--n-ask",
   };
@@ -190,6 +192,7 @@
     { x: 0.73, label: "AI value chain companies, by stage", kinds: ["company", ...TIERS.filter((t) => t.id !== "labs").map((t) => "tier-" + t.id)] },
     { x: 0.92, label: "Frontier labs", kinds: ["lab", "tier-labs"] },
     { x: 0.98, label: "Research and advocacy", kinds: ["research"] },
+    { x: 0.99, label: "Governments and regulators", kinds: ["regulator"] },
   ];
   const TOP_BAND = ["policy", "response", "public"];
   // Columns whose node types are all hidden give up their space; the rest spread across the width.
@@ -1031,6 +1034,9 @@
       facts = `<p>${esc(n.title)}, ${esc(n.org_name)}</p>${n.ai_focus ? `<p><strong>AI work:</strong> ${esc(n.ai_focus)}</p>` : ""}<p>${link(n.profile_url, "public profile")}</p>`;
     } else if (["policy", "response", "public", "lab"].includes(n.kind)) {
       facts = `${n.date ? `<p class="ticker">${esc(window.DATES.long(n.date))}${n.actor ? " · " + esc(n.actor) : ""}</p>` : ""}<p>${esc(n.description || "")} ${link(n.source_url)}</p>`;
+    } else if (n.kind === "regulator") {
+      const out = state.data.links.filter((l) => l.relation === "issued" && (typeof l.source === "object" ? l.source.id : l.source) === n.id).length;
+      facts = `<p>${esc(n.jurisdiction_detail || n.jurisdiction || "")}${out ? ` · ${out} ${out === 1 ? "law, rule or policy" : "laws, rules and policies"} on the AI governance map, shown in the Proposals view` : ""}</p>${n.website ? `<p><a href="${esc(n.website)}" target="_blank" rel="noopener">Website</a></p>` : ""}`;
     } else if (n.kind === "company") {
       facts = `<p>${esc(n.degree)} ${n.degree === 1 ? "connection" : "connections"} in this map.</p>`;
     } else if (n.kind === "ask") {
@@ -1160,9 +1166,10 @@
   // then the next tab on the graph you switch to is active proposals/past"). docs/plans/2026-11-26-network-views.md.
   // Connections: sourced relationships (no proposals). Proposals: filers → proposals → companies, active or past.
   const MODES = {
-    connections: { label: "Connections", eyebrow: "Relationships among investors, companies and labs", hides: () => new Set(["proposal", "ask", "gap"]) },
-    // Policy and responses stay in Proposals for the Policymaker lens, whose asks link to them.
-    proposals: { label: "Proposals", eyebrow: "Proposals: filers to companies", hides: () => new Set(["lab", "tier-labs", ...(state.lens === "policy" ? [] : ["policy", "public"])]) },
+    // Connections shows who holds power, including the government bodies that set AI policy; what those bodies
+    // issued (laws, rules, guidance) and the responses to it show in Proposals, beside the filings (owner, 2026-11-30).
+    connections: { label: "Connections", eyebrow: "Relationships among investors, companies, labs and government bodies", hides: () => new Set(["proposal", "ask", "gap", "policy", "response", "public"]) },
+    proposals: { label: "Proposals", eyebrow: "Proposals, and the rules government bodies issued", hides: () => new Set(["lab", "tier-labs"]) },
   };
   // Built once per view and lens: visibility tests call this for every node.
   let modeMemo = null, modeMemoKey = "";
@@ -1215,6 +1222,8 @@
       const f = filerOrgs(), id = (e) => (typeof e === "object" ? e.id : e);
       return f.has(id(l.target)) || (f.has(id(l.source)) && state.byId.get(id(l.target)) && /coalition|investor/.test(state.byId.get(id(l.target)).kind || ""));
     }
+    // Laws, rules and responses, and what led to what, show beside the proposals.
+    if (l.layer === "policy") return true;
     if (!prop) return false;
     if (/^exempt solicitation/.test(l.relation || "") && filtering()) {
       const t = typeof l.target === "object" ? l.target : state.byId.get(l.target);
@@ -1230,7 +1239,7 @@
     return ["all", "active", "past"].map((k) => `<button type="button" data-pstatus="${k}" aria-pressed="${(state.pstatus || "all") === k}">${lab[k]} (${n[k]})</button>`).join("");
   }
   const MODE_NOTE = {
-    connections: "Sourced relationships: shareholdings, coalition memberships, co-filings, employment, company–lab ownership and supply ties, and policy events. Proposals appear in the Proposals view.",
+    connections: "Sourced relationships: shareholdings, coalition memberships, co-filings, employment, company–lab ownership and supply ties, and the government bodies that set AI policy, each tied to the body it sits under. Proposals, and the laws and rules those bodies issued, appear in the Proposals view.",
     proposals: "AI shareholder proposals by company, with lead filers, co-filers and exempt solicitations for or against. Active: on a ballot not yet held. Past: voted, withdrawn or excluded. A past proposal's line to its company is green if the company committed to act (and the proposal was withdrawn) or it won a majority, and red if it was voted on and not adopted (under 50% support).",
   };
   // Switch the graph between its two views; the layout is rebuilt so it only uses that view's links.

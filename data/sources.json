@@ -3,7 +3,7 @@
  "sites": [
   {
    "site": "sec.gov",
-   "pages": 543,
+   "pages": 546,
    "files": [
     "ai_effects",
     "alignment_asks",
@@ -19,6 +19,7 @@
     "fund_votes",
     "graph",
     "holdings",
+    "instruments",
     "inventory",
     "lab_leverage",
     "network",
@@ -26,6 +27,7 @@
     "people",
     "proposal_deadlines",
     "proposals",
+    "regulators",
     "scorecard",
     "sec_leads",
     "sim_params",
@@ -56,6 +58,7 @@
     "ai_effects",
     "causality",
     "graph",
+    "instruments",
     "lab_leverage",
     "pathways",
     "scorecard",
@@ -76,6 +79,20 @@
    ]
   },
   {
+   "site": "cac.gov.cn",
+   "pages": 19,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators",
+    "sim_params"
+   ]
+  },
+  {
    "site": "openai.com",
    "pages": 19,
    "files": [
@@ -91,16 +108,31 @@
    ]
   },
   {
-   "site": "cac.gov.cn",
-   "pages": 16,
+   "site": "digital-strategy.ec.europa.eu",
+   "pages": 18,
    "files": [
     "ai_effects",
+    "alignment_asks",
     "causality",
+    "companies",
     "coverage",
     "graph",
     "instruments",
     "inventory",
-    "sim_params"
+    "regulators",
+    "sim_params",
+    "stakeholders"
+   ]
+  },
+  {
+   "site": "web.archive.org",
+   "pages": 18,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "network"
    ]
   },
   {
@@ -116,17 +148,8 @@
    ]
   },
   {
-   "site": "web.archive.org",
+   "site": "gov.uk",
    "pages": 15,
-   "files": [
-    "causality",
-    "graph",
-    "network"
-   ]
-  },
-  {
-   "site": "digital-strategy.ec.europa.eu",
-   "pages": 14,
    "files": [
     "ai_effects",
     "alignment_asks",
@@ -136,8 +159,23 @@
     "graph",
     "instruments",
     "inventory",
+    "regulators",
     "sim_params",
     "stakeholders"
+   ]
+  },
+  {
+   "site": "govinfo.gov",
+   "pages": 14,
+   "files": [
+    "ai_effects",
+    "alignment_asks",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "sim_params"
    ]
   },
   {
@@ -147,6 +185,23 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "blogs.microsoft.com",
+   "pages": 13,
+   "files": [
+    "alignment_asks",
+    "causality",
+    "companies",
+    "graph",
+    "instruments",
+    "inventory",
+    "lab_leverage",
+    "pathways",
+    "stakeholders",
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -165,8 +220,49 @@
     "ai_effects",
     "causality",
     "graph",
+    "instruments",
+    "inventory",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "eur-lex.europa.eu",
+   "pages": 13,
+   "files": [
+    "ai_effects",
+    "alignment_asks",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "sim_params"
+   ]
+  },
+  {
+   "site": "federalregister.gov",
+   "pages": 12,
+   "files": [
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "sim_params"
+   ]
+  },
+  {
+   "site": "whitehouse.gov",
+   "pages": 12,
+   "files": [
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators",
+    "sim_params"
    ]
   },
   {
@@ -180,6 +276,18 @@
    ]
   },
   {
+   "site": "ec.europa.eu",
+   "pages": 11,
+   "files": [
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "sim_params"
+   ]
+  },
+  {
    "site": "openmic.org",
    "pages": 11,
    "files": [
@@ -187,21 +295,6 @@
     "graph",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "blogs.microsoft.com",
-   "pages": 10,
-   "files": [
-    "alignment_asks",
-    "causality",
-    "companies",
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "stakeholders",
-    "value_chain",
-    "value_chain_ties"
    ]
   },
   {
@@ -217,22 +310,6 @@
     "network",
     "proposals",
     "value_chain"
-   ]
-  },
-  {
-   "site": "gov.uk",
-   "pages": 10,
-   "files": [
-    "ai_effects",
-    "alignment_asks",
-    "causality",
-    "companies",
-    "coverage",
-    "graph",
-    "instruments",
-    "inventory",
-    "sim_params",
-    "stakeholders"
    ]
   },
   {
@@ -257,16 +334,66 @@
    ]
   },
   {
-   "site": "govinfo.gov",
+   "site": "gov.cn",
    "pages": 9,
    "files": [
     "ai_effects",
-    "alignment_asks",
     "causality",
     "coverage",
     "graph",
     "instruments",
     "inventory",
+    "sim_params"
+   ]
+  },
+  {
+   "site": "leginfo.legislature.ca.gov",
+   "pages": 9,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "sim_params"
+   ]
+  },
+  {
+   "site": "nist.gov",
+   "pages": 9,
+   "files": [
+    "ai_effects",
+    "causality",
+    "graph",
+    "instruments",
+    "regulators",
+    "stakeholders"
+   ]
+  },
+  {
+   "site": "bidenwhitehouse.archives.gov",
+   "pages": 8,
+   "files": [
+    "causality",
+    "companies",
+    "graph",
+    "instruments",
+    "inventory",
+    "stakeholders"
+   ]
+  },
+  {
+   "site": "ftc.gov",
+   "pages": 8,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators",
     "sim_params"
    ]
   },
@@ -277,16 +404,7 @@
     "ai_effects",
     "alignment_asks",
     "graph",
-    "stakeholders"
-   ]
-  },
-  {
-   "site": "nist.gov",
-   "pages": 8,
-   "files": [
-    "ai_effects",
-    "causality",
-    "graph",
+    "instruments",
     "stakeholders"
    ]
   },
@@ -309,6 +427,19 @@
    ]
   },
   {
+   "site": "capitol.texas.gov",
+   "pages": 7,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "sim_params"
+   ]
+  },
+  {
    "site": "domini.com",
    "pages": 7,
    "files": [
@@ -320,20 +451,6 @@
    ]
   },
   {
-   "site": "eur-lex.europa.eu",
-   "pages": 7,
-   "files": [
-    "ai_effects",
-    "alignment_asks",
-    "causality",
-    "coverage",
-    "graph",
-    "instruments",
-    "inventory",
-    "sim_params"
-   ]
-  },
-  {
    "site": "futureoflife.org",
    "pages": 7,
    "files": [
@@ -341,32 +458,6 @@
     "causality",
     "graph",
     "stakeholders"
-   ]
-  },
-  {
-   "site": "gov.cn",
-   "pages": 7,
-   "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
-    "instruments",
-    "inventory",
-    "sim_params"
-   ]
-  },
-  {
-   "site": "leginfo.legislature.ca.gov",
-   "pages": 7,
-   "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
-    "instruments",
-    "inventory",
-    "sim_params"
    ]
   },
   {
@@ -381,12 +472,49 @@
    ]
   },
   {
+   "site": "oecd.org",
+   "pages": 7,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators",
+    "sim_params"
+   ]
+  },
+  {
    "site": "arxiv.org",
    "pages": 6,
    "files": [
     "ai_effects",
     "graph",
     "stakeholders"
+   ]
+  },
+  {
+   "site": "canada.ca",
+   "pages": 6,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators"
+   ]
+  },
+  {
+   "site": "commission.europa.eu",
+   "pages": 6,
+   "files": [
+    "ai_effects",
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators"
    ]
   },
   {
@@ -399,6 +527,8 @@
     "forecast-curated",
     "forecast-questions",
     "graph",
+    "instruments",
+    "inventory",
     "network",
     "people",
     "proposals",
@@ -407,17 +537,21 @@
    ]
   },
   {
-   "site": "ec.europa.eu",
+   "site": "deepmind.google",
    "pages": 6,
    "files": [
+    "ai_effects",
     "causality",
-    "coverage",
     "graph",
-    "sim_params"
+    "instruments",
+    "lab_leverage",
+    "pathways",
+    "stakeholders",
+    "value_chain"
    ]
   },
   {
-   "site": "ftc.gov",
+   "site": "edpb.europa.eu",
    "pages": 6,
    "files": [
     "ai_effects",
@@ -426,6 +560,7 @@
     "graph",
     "instruments",
     "inventory",
+    "regulators",
     "sim_params"
    ]
   },
@@ -441,12 +576,26 @@
    ]
   },
   {
+   "site": "oecd.ai",
+   "pages": 6,
+   "files": [
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "sim_params"
+   ]
+  },
+  {
    "site": "parnassus.com",
    "pages": 6,
    "files": [
     "causality",
     "fund_votes",
     "graph",
+    "instruments",
+    "inventory",
     "network",
     "pass_through_voting",
     "people",
@@ -463,30 +612,10 @@
    ]
   },
   {
-   "site": "whitehouse.gov",
-   "pages": 6,
-   "files": [
-    "causality",
-    "coverage",
-    "graph",
-    "sim_params"
-   ]
-  },
-  {
    "site": "aisi.gov.uk",
    "pages": 5,
    "files": [
     "ai_effects",
-    "graph",
-    "stakeholders"
-   ]
-  },
-  {
-   "site": "bidenwhitehouse.archives.gov",
-   "pages": 5,
-   "files": [
-    "causality",
-    "companies",
     "graph",
     "stakeholders"
    ]
@@ -501,6 +630,18 @@
    ]
   },
   {
+   "site": "candriam.com",
+   "pages": 5,
+   "files": [
+    "companies",
+    "graph",
+    "instruments",
+    "inventory",
+    "network",
+    "people"
+   ]
+  },
+  {
    "site": "citizen.org",
    "pages": 5,
    "files": [
@@ -509,16 +650,36 @@
    ]
   },
   {
-   "site": "deepmind.google",
+   "site": "data.consilium.europa.eu",
+   "pages": 5,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "esafety.gov.au",
    "pages": 5,
    "files": [
     "ai_effects",
     "causality",
+    "coverage",
     "graph",
-    "lab_leverage",
-    "pathways",
-    "stakeholders",
-    "value_chain"
+    "instruments",
+    "inventory",
+    "regulators",
+    "sim_params"
+   ]
+  },
+  {
+   "site": "hermes-investment.com",
+   "pages": 5,
+   "files": [
+    "graph",
+    "instruments",
+    "inventory",
+    "network",
+    "people"
    ]
   },
   {
@@ -527,6 +688,19 @@
    "files": [
     "graph",
     "people"
+   ]
+  },
+  {
+   "site": "images.nvidia.com",
+   "pages": 5,
+   "files": [
+    "campaigns",
+    "commitments",
+    "graph",
+    "instruments",
+    "inventory",
+    "scorecard",
+    "value_chain"
    ]
   },
   {
@@ -540,6 +714,19 @@
    ]
   },
   {
+   "site": "legislation.gov.uk",
+   "pages": 5,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "sim_params"
+   ]
+  },
+  {
    "site": "news.bloomberglaw.com",
    "pages": 5,
    "files": [
@@ -550,19 +737,6 @@
     "network",
     "proposals",
     "value_chain"
-   ]
-  },
-  {
-   "site": "oecd.org",
-   "pages": 5,
-   "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
-    "instruments",
-    "inventory",
-    "sim_params"
    ]
   },
   {
@@ -627,20 +801,29 @@
    ]
   },
   {
+   "site": "aws.amazon.com",
+   "pages": 4,
+   "files": [
+    "graph",
+    "instruments",
+    "inventory",
+    "scorecard",
+    "stakeholders"
+   ]
+  },
+  {
+   "site": "california.public.law",
+   "pages": 4,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "calpers.ca.gov",
    "pages": 4,
    "files": [
     "graph",
-    "people"
-   ]
-  },
-  {
-   "site": "candriam.com",
-   "pages": 4,
-   "files": [
-    "companies",
-    "graph",
-    "network",
     "people"
    ]
   },
@@ -663,6 +846,18 @@
    ]
   },
   {
+   "site": "coe.int",
+   "pages": 4,
+   "files": [
+    "ai_effects",
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators"
+   ]
+  },
+  {
    "site": "corporate.vanguard.com",
    "pages": 4,
    "files": [
@@ -680,20 +875,23 @@
    "pages": 4,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "euronews.com",
+   "pages": 4,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
    "site": "frenchsif.org",
-   "pages": 4,
-   "files": [
-    "graph",
-    "network",
-    "people"
-   ]
-  },
-  {
-   "site": "hermes-investment.com",
    "pages": 4,
    "files": [
     "graph",
@@ -720,14 +918,16 @@
    ]
   },
   {
-   "site": "images.nvidia.com",
+   "site": "le.utah.gov",
    "pages": 4,
    "files": [
-    "campaigns",
-    "commitments",
+    "ai_effects",
+    "causality",
+    "coverage",
     "graph",
-    "scorecard",
-    "value_chain"
+    "instruments",
+    "inventory",
+    "sim_params"
    ]
   },
   {
@@ -737,6 +937,52 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "npc.gov.cn",
+   "pages": 4,
+   "files": [
+    "causality",
+    "coverage",
+    "graph",
+    "regulators",
+    "sim_params"
+   ]
+  },
+  {
+   "site": "ofcom.org.uk",
+   "pages": 4,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators",
+    "sim_params"
+   ]
+  },
+  {
+   "site": "osc.ny.gov",
+   "pages": 4,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "people"
+   ]
+  },
+  {
+   "site": "parl.ca",
+   "pages": 4,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -757,6 +1003,16 @@
     "stakeholders",
     "value_chain",
     "value_chain_ties"
+   ]
+  },
+  {
+   "site": "samr.gov.cn",
+   "pages": 4,
+   "files": [
+    "ai_effects",
+    "causality",
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -784,6 +1040,16 @@
    "files": [
     "graph",
     "people"
+   ]
+  },
+  {
+   "site": "www8.cao.go.jp",
+   "pages": 4,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -834,6 +1100,8 @@
    "pages": 3,
    "files": [
     "graph",
+    "instruments",
+    "inventory",
     "scorecard",
     "stakeholders"
    ]
@@ -857,21 +1125,23 @@
    ]
   },
   {
+   "site": "au.int",
+   "pages": 3,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators"
+   ]
+  },
+  {
    "site": "avivainvestors.com",
    "pages": 3,
    "files": [
     "graph",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "aws.amazon.com",
-   "pages": 3,
-   "files": [
-    "graph",
-    "scorecard",
-    "stakeholders"
    ]
   },
   {
@@ -917,24 +1187,14 @@
    ]
   },
   {
-   "site": "canada.ca",
+   "site": "bundesregierung.de",
    "pages": 3,
    "files": [
     "causality",
-    "graph"
-   ]
-  },
-  {
-   "site": "capitol.texas.gov",
-   "pages": 3,
-   "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
     "graph",
     "instruments",
     "inventory",
-    "sim_params"
+    "regulators"
    ]
   },
   {
@@ -960,6 +1220,8 @@
    "pages": 3,
    "files": [
     "graph",
+    "instruments",
+    "inventory",
     "scorecard",
     "stakeholders"
    ]
@@ -1023,12 +1285,33 @@
    ]
   },
   {
+   "site": "dataprotection.ie",
+   "pages": 3,
+   "files": [
+    "causality",
+    "coverage",
+    "graph",
+    "regulators",
+    "sim_params"
+   ]
+  },
+  {
    "site": "desjardins.com",
    "pages": 3,
    "files": [
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "dlapiper.com",
+   "pages": 3,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -1048,21 +1331,14 @@
    ]
   },
   {
-   "site": "euronews.com",
+   "site": "elysee.fr",
    "pages": 3,
    "files": [
     "causality",
-    "graph"
-   ]
-  },
-  {
-   "site": "federalregister.gov",
-   "pages": 3,
-   "files": [
-    "causality",
-    "coverage",
     "graph",
-    "sim_params"
+    "instruments",
+    "inventory",
+    "regulators"
    ]
   },
   {
@@ -1091,6 +1367,16 @@
    "files": [
     "graph",
     "stakeholders"
+   ]
+  },
+  {
+   "site": "garanteprivacy.it",
+   "pages": 3,
+   "files": [
+    "ai_effects",
+    "causality",
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -1176,16 +1462,13 @@
    ]
   },
   {
-   "site": "legislation.gov.uk",
+   "site": "law.cornell.edu",
    "pages": 3,
    "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
+    "companies",
     "instruments",
     "inventory",
-    "sim_params"
+    "site"
    ]
   },
   {
@@ -1213,6 +1496,25 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "meti.go.jp",
+   "pages": 3,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "most.gov.cn",
+   "pages": 3,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators"
    ]
   },
   {
@@ -1278,16 +1580,6 @@
    ]
   },
   {
-   "site": "npc.gov.cn",
-   "pages": 3,
-   "files": [
-    "causality",
-    "coverage",
-    "graph",
-    "sim_params"
-   ]
-  },
-  {
    "site": "nuveen.com",
    "pages": 3,
    "files": [
@@ -1303,27 +1595,17 @@
    "files": [
     "campaigns",
     "commitments",
+    "instruments",
+    "inventory",
     "scorecard"
    ]
   },
   {
-   "site": "ofcom.org.uk",
+   "site": "openstd.samr.gov.cn",
    "pages": 3,
    "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
-    "sim_params"
-   ]
-  },
-  {
-   "site": "osc.ny.gov",
-   "pages": 3,
-   "files": [
-    "causality",
-    "graph",
-    "people"
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -1378,15 +1660,6 @@
    ]
   },
   {
-   "site": "samr.gov.cn",
-   "pages": 3,
-   "files": [
-    "ai_effects",
-    "causality",
-    "graph"
-   ]
-  },
-  {
    "site": "selc.org",
    "pages": 3,
    "files": [
@@ -1435,6 +1708,17 @@
    "files": [
     "graph",
     "stakeholders"
+   ]
+  },
+  {
+   "site": "un.org",
+   "pages": 3,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators"
    ]
   },
   {
@@ -1525,6 +1809,17 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "admin.ch",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators"
    ]
   },
   {
@@ -1650,6 +1945,15 @@
    ]
   },
   {
+   "site": "bis.gov",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "blogs.nvidia.com",
    "pages": 2,
    "files": [
@@ -1696,14 +2000,6 @@
    ]
   },
   {
-   "site": "bundesregierung.de",
-   "pages": 2,
-   "files": [
-    "causality",
-    "graph"
-   ]
-  },
-  {
    "site": "calstrs.com",
    "pages": 2,
    "files": [
@@ -1721,11 +2017,30 @@
    ]
   },
   {
+   "site": "camara.leg.br",
+   "pages": 2,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "capitalgroup.com",
    "pages": 2,
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "carnegieendowment.org",
+   "pages": 2,
+   "files": [
+    "causality",
+    "companies",
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -1752,6 +2067,16 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "cdn.openai.com",
+   "pages": 2,
+   "files": [
+    "graph",
+    "instruments",
+    "inventory",
+    "stakeholders"
    ]
   },
   {
@@ -1808,17 +2133,6 @@
    ]
   },
   {
-   "site": "coe.int",
-   "pages": 2,
-   "files": [
-    "ai_effects",
-    "causality",
-    "graph",
-    "instruments",
-    "inventory"
-   ]
-  },
-  {
    "site": "colorofchange.org",
    "pages": 2,
    "files": [
@@ -1828,14 +2142,14 @@
    ]
   },
   {
-   "site": "commission.europa.eu",
+   "site": "consumerfinance.gov",
    "pages": 2,
    "files": [
-    "ai_effects",
     "causality",
     "graph",
     "instruments",
-    "inventory"
+    "inventory",
+    "regulators"
    ]
   },
   {
@@ -1875,16 +2189,6 @@
    ]
   },
   {
-   "site": "dataprotection.ie",
-   "pages": 2,
-   "files": [
-    "causality",
-    "coverage",
-    "graph",
-    "sim_params"
-   ]
-  },
-  {
    "site": "datasociety.net",
    "pages": 2,
    "files": [
@@ -1911,19 +2215,6 @@
    ]
   },
   {
-   "site": "edpb.europa.eu",
-   "pages": 2,
-   "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
-    "instruments",
-    "inventory",
-    "sim_params"
-   ]
-  },
-  {
    "site": "eko.org",
    "pages": 2,
    "files": [
@@ -1938,14 +2229,6 @@
    "files": [
     "graph",
     "network"
-   ]
-  },
-  {
-   "site": "elysee.fr",
-   "pages": 2,
-   "files": [
-    "causality",
-    "graph"
    ]
   },
   {
@@ -1982,19 +2265,6 @@
    ]
   },
   {
-   "site": "esafety.gov.au",
-   "pages": 2,
-   "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
-    "instruments",
-    "inventory",
-    "sim_params"
-   ]
-  },
-  {
    "site": "ethosfund.ch",
    "pages": 2,
    "files": [
@@ -2027,6 +2297,24 @@
    ]
   },
   {
+   "site": "europarl.europa.eu",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "regulators"
+   ]
+  },
+  {
+   "site": "eweek.com",
+   "pages": 2,
+   "files": [
+    "companies",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "fairr.org",
    "pages": 2,
    "files": [
@@ -2052,21 +2340,29 @@
    ]
   },
   {
+   "site": "finance.ec.europa.eu",
+   "pages": 2,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "foley.com",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "instruments"
+   ]
+  },
+  {
    "site": "franklintempleton.com",
    "pages": 2,
    "files": [
     "graph",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "garanteprivacy.it",
-   "pages": 2,
-   "files": [
-    "ai_effects",
-    "causality",
-    "graph"
    ]
   },
   {
@@ -2103,6 +2399,46 @@
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "goodwinlaw.com",
+   "pages": 2,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "gov.br",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators"
+   ]
+  },
+  {
+   "site": "gov.ca.gov",
+   "pages": 2,
+   "files": [
+    "ai_effects",
+    "causality",
+    "graph",
+    "instruments"
+   ]
+  },
+  {
+   "site": "gov.il",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators"
    ]
   },
   {
@@ -2214,6 +2550,16 @@
    ]
   },
   {
+   "site": "industry.gov.au",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "inspireinvesting.com",
    "pages": 2,
    "files": [
@@ -2235,7 +2581,9 @@
    "pages": 2,
    "files": [
     "campaigns",
-    "commitments"
+    "commitments",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -2271,6 +2619,30 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "iso.org",
+   "pages": 2,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators",
+    "sim_params"
+   ]
+  },
+  {
+   "site": "ithome.com",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -2317,25 +2689,24 @@
    ]
   },
   {
-   "site": "le.utah.gov",
-   "pages": 2,
-   "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
-    "instruments",
-    "inventory",
-    "sim_params"
-   ]
-  },
-  {
    "site": "leg.colorado.gov",
    "pages": 2,
    "files": [
     "causality",
     "coverage",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "legalinstruments.oecd.org",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -2369,7 +2740,9 @@
    "pages": 2,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -2384,20 +2757,25 @@
    ]
   },
   {
+   "site": "mofo.com",
+   "pages": 2,
+   "files": [
+    "ai_effects",
+    "alignment_asks",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "sim_params"
+   ]
+  },
+  {
    "site": "morganstanley.com",
    "pages": 2,
    "files": [
     "graph",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "most.gov.cn",
-   "pages": 2,
-   "files": [
-    "causality",
-    "graph"
    ]
   },
   {
@@ -2454,6 +2832,16 @@
    ]
   },
   {
+   "site": "news.cn",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "news.gallup.com",
    "pages": 2,
    "files": [
@@ -2478,6 +2866,16 @@
     "graph",
     "value_chain",
     "value_chain_ties"
+   ]
+  },
+  {
+   "site": "niti.gov.in",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -2527,22 +2925,34 @@
    ]
   },
   {
+   "site": "nyc.gov",
+   "pages": 2,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators",
+    "sim_params"
+   ]
+  },
+  {
+   "site": "nysenate.gov",
+   "pages": 2,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "nzsuperfund.nz",
    "pages": 2,
    "files": [
     "graph",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "oecd.ai",
-   "pages": 2,
-   "files": [
-    "causality",
-    "coverage",
-    "graph",
-    "sim_params"
    ]
   },
   {
@@ -2629,6 +3039,20 @@
    ]
   },
   {
+   "site": "psc.ga.gov",
+   "pages": 2,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators",
+    "sim_params"
+   ]
+  },
+  {
    "site": "ran.org",
    "pages": 2,
    "files": [
@@ -2675,6 +3099,14 @@
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "sbfi.admin.ch",
+   "pages": 2,
+   "files": [
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -2790,6 +3222,17 @@
    ]
   },
   {
+   "site": "unesco.org",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "regulators"
+   ]
+  },
+  {
    "site": "united4respect.org",
    "pages": 2,
    "files": [
@@ -2827,7 +3270,9 @@
    "pages": 2,
    "files": [
     "campaigns",
-    "commitments"
+    "commitments",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -2846,14 +3291,6 @@
     "graph",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "www8.cao.go.jp",
-   "pages": 2,
-   "files": [
-    "causality",
-    "graph"
    ]
   },
   {
@@ -2904,6 +3341,14 @@
    ]
   },
   {
+   "site": "aclunorcal.org",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "acvetfs.com",
    "pages": 1,
    "files": [
@@ -2925,14 +3370,6 @@
    "files": [
     "graph",
     "network"
-   ]
-  },
-  {
-   "site": "admin.ch",
-   "pages": 1,
-   "files": [
-    "causality",
-    "graph"
    ]
   },
   {
@@ -3002,7 +3439,9 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -3150,6 +3589,13 @@
    ]
   },
   {
+   "site": "asil.org",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "asml.com",
    "pages": 1,
    "files": [
@@ -3184,11 +3630,26 @@
    ]
   },
   {
+   "site": "assets.vde-verlag.de",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "athenaforall.org",
    "pages": 1,
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "atlantanewsfirst.com",
+   "pages": 1,
+   "files": [
+    "instruments"
    ]
   },
   {
@@ -3200,19 +3661,19 @@
    ]
   },
   {
-   "site": "au.int",
-   "pages": 1,
-   "files": [
-    "causality",
-    "graph"
-   ]
-  },
-  {
    "site": "aurisgestion.com",
    "pages": 1,
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "australia.gov.au",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -3280,11 +3741,11 @@
    ]
   },
   {
-   "site": "bis.gov",
+   "site": "biometricupdate.com",
    "pages": 1,
    "files": [
-    "causality",
-    "graph"
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -3369,6 +3830,14 @@
    ]
   },
   {
+   "site": "ca.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "calvert.com",
    "pages": 1,
    "files": [
@@ -3377,20 +3846,18 @@
    ]
   },
   {
-   "site": "carnegieendowment.org",
-   "pages": 1,
-   "files": [
-    "causality",
-    "companies",
-    "graph"
-   ]
-  },
-  {
    "site": "caseygrants.org",
    "pages": 1,
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "casrai.org",
+   "pages": 1,
+   "files": [
+    "instruments"
    ]
   },
   {
@@ -3405,6 +3872,8 @@
    "site": "cdn.amazon.science",
    "pages": 1,
    "files": [
+    "instruments",
+    "inventory",
     "scorecard"
    ]
   },
@@ -3425,11 +3894,11 @@
    ]
   },
   {
-   "site": "cdn.openai.com",
+   "site": "cdn.sanity.io",
    "pages": 1,
    "files": [
-    "graph",
-    "stakeholders"
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -3459,6 +3928,13 @@
    ]
   },
   {
+   "site": "cms.law",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "cnbc.com",
    "pages": 1,
    "files": [
@@ -3476,6 +3952,13 @@
    ]
   },
   {
+   "site": "codelibrary.amlegal.com",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "cohenmilstein.com",
    "pages": 1,
    "files": [
@@ -3484,11 +3967,35 @@
    ]
   },
   {
+   "site": "cointelegraph.com",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "colorado.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "columbiathreadneedle.com",
    "pages": 1,
    "files": [
     "graph",
     "people"
+   ]
+  },
+  {
+   "site": "commerce.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -3517,19 +4024,29 @@
    ]
   },
   {
+   "site": "congress.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
+   "site": "consilium.europa.eu",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "consult.industry.gov.au",
    "pages": 1,
    "files": [
     "causality",
-    "graph"
-   ]
-  },
-  {
-   "site": "consumerfinance.gov",
-   "pages": 1,
-   "files": [
-    "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -3564,7 +4081,16 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "cppa.ca.gov",
+   "pages": 1,
+   "files": [
+    "instruments"
    ]
   },
   {
@@ -3589,7 +4115,9 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -3631,6 +4159,13 @@
    ]
   },
   {
+   "site": "dceo.illinois.gov",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "dealroom.co",
    "pages": 1,
    "files": [
@@ -3638,6 +4173,21 @@
     "lab_leverage",
     "pathways",
     "value_chain"
+   ]
+  },
+  {
+   "site": "debevoise.com",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
+   "site": "delaware.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -3670,6 +4220,13 @@
    ]
   },
   {
+   "site": "digitalpolicyalert.org",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "digitimes.com",
    "pages": 1,
    "files": [
@@ -3682,14 +4239,6 @@
    "files": [
     "graph",
     "people"
-   ]
-  },
-  {
-   "site": "dlapiper.com",
-   "pages": 1,
-   "files": [
-    "causality",
-    "graph"
    ]
   },
   {
@@ -3741,11 +4290,42 @@
    ]
   },
   {
+   "site": "ecfr.gov",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
+   "site": "eeoc.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "efts.sec.gov",
    "pages": 1,
    "files": [
     "forecast-curated",
     "forecast-questions"
+   ]
+  },
+  {
+   "site": "elaw.klri.re.kr",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "en.ndrc.gov.cn",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -3757,7 +4337,6 @@
     "coverage",
     "graph",
     "instruments",
-    "inventory",
     "sim_params"
    ]
   },
@@ -3777,11 +4356,34 @@
    ]
   },
   {
+   "site": "engineeringnews.co.za",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "english.adnkronos.com",
    "pages": 1,
    "files": [
     "causality",
     "graph"
+   ]
+  },
+  {
+   "site": "english.mofcom.gov.cn",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
+   "site": "english.www.gov.cn",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -3823,6 +4425,14 @@
    ]
   },
   {
+   "site": "eu-digital-services-act.com",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "eu.sumitrust-am.com",
    "pages": 1,
    "files": [
@@ -3831,18 +4441,11 @@
    ]
   },
   {
-   "site": "europarl.europa.eu",
+   "site": "european-union.europa.eu",
    "pages": 1,
    "files": [
-    "causality",
-    "graph"
-   ]
-  },
-  {
-   "site": "eweek.com",
-   "pages": 1,
-   "files": [
-    "companies"
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -3855,11 +4458,25 @@
    ]
   },
   {
+   "site": "exteriores.gob.es",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "fidelityinternational.com",
    "pages": 1,
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "finance.eastmoney.com",
+   "pages": 1,
+   "files": [
+    "instruments"
    ]
   },
   {
@@ -3871,11 +4488,11 @@
    ]
   },
   {
-   "site": "foley.com",
+   "site": "fmprc.gov.cn",
    "pages": 1,
    "files": [
-    "causality",
-    "graph"
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -3891,6 +4508,14 @@
    "pages": 1,
    "files": [
     "ai_effects"
+   ]
+  },
+  {
+   "site": "freepressjournal.in",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -3910,11 +4535,29 @@
    ]
   },
   {
+   "site": "g20.org",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "g20.utoronto.ca",
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "g7italy.it",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -3949,30 +4592,11 @@
    ]
   },
   {
-   "site": "gov.br",
+   "site": "gov.sg",
    "pages": 1,
    "files": [
-    "causality",
-    "graph"
-   ]
-  },
-  {
-   "site": "gov.ca.gov",
-   "pages": 1,
-   "files": [
-    "ai_effects",
-    "causality",
     "graph",
-    "instruments",
-    "inventory"
-   ]
-  },
-  {
-   "site": "gov.il",
-   "pages": 1,
-   "files": [
-    "causality",
-    "graph"
+    "regulators"
    ]
   },
   {
@@ -3989,6 +4613,14 @@
    "files": [
     "causality",
     "graph"
+   ]
+  },
+  {
+   "site": "government.nl",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -4095,6 +4727,13 @@
    ]
   },
   {
+   "site": "ico.org.uk",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "iehn.org",
    "pages": 1,
    "files": [
@@ -4108,6 +4747,14 @@
    "files": [
     "graph",
     "people"
+   ]
+  },
+  {
+   "site": "illinois.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -4130,15 +4777,24 @@
    "pages": 1,
    "files": [
     "campaigns",
-    "commitments"
+    "commitments",
+    "instruments",
+    "inventory"
    ]
   },
   {
-   "site": "industry.gov.au",
+   "site": "india.gov.in",
    "pages": 1,
    "files": [
-    "causality",
-    "graph"
+    "graph",
+    "regulators"
+   ]
+  },
+  {
+   "site": "info.gouv.fr",
+   "pages": 1,
+   "files": [
+    "instruments"
    ]
   },
   {
@@ -4147,6 +4803,21 @@
    "files": [
     "causality",
     "graph"
+   ]
+  },
+  {
+   "site": "international.gc.ca",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
+   "site": "interoperable-europe.ec.europa.eu",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -4231,24 +4902,11 @@
    ]
   },
   {
-   "site": "iso.org",
+   "site": "ised-isde.canada.ca",
    "pages": 1,
    "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
     "instruments",
-    "inventory",
-    "sim_params"
-   ]
-  },
-  {
-   "site": "ithome.com",
-   "pages": 1,
-   "files": [
-    "causality",
-    "graph"
+    "inventory"
    ]
   },
   {
@@ -4259,11 +4917,21 @@
    ]
   },
   {
+   "site": "japan.go.jp",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "japaneselawtranslation.go.jp",
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -4282,6 +4950,14 @@
    ]
   },
   {
+   "site": "julkaisut.valtioneuvosto.fi",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "jurist.org",
    "pages": 1,
    "files": [
@@ -4289,11 +4965,37 @@
    ]
   },
   {
+   "site": "justice.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
+   "site": "knowledge-for-policy.ec.europa.eu",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "korea.kr",
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "korea.net",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -4319,11 +5021,11 @@
    ]
   },
   {
-   "site": "law.cornell.edu",
+   "site": "law.lis.virginia.gov",
    "pages": 1,
    "files": [
-    "companies",
-    "site"
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -4335,11 +5037,26 @@
    ]
   },
   {
-   "site": "legalinstruments.oecd.org",
+   "site": "legiscan.com",
    "pages": 1,
    "files": [
-    "causality",
-    "graph"
+    "instruments"
+   ]
+  },
+  {
+   "site": "legislation.gov.au",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "lexblog.com",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -4421,6 +5138,14 @@
    ]
   },
   {
+   "site": "malaysia.un.org",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "mandg.com",
    "pages": 1,
    "files": [
@@ -4477,6 +5202,22 @@
    ]
   },
   {
+   "site": "media.x.ai",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "meity.gov.in",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "meta.com",
    "pages": 1,
    "files": [
@@ -4488,7 +5229,9 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -4518,6 +5261,14 @@
    ]
   },
   {
+   "site": "miit.gov.cn",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "mmt.org",
    "pages": 1,
    "files": [
@@ -4531,18 +5282,6 @@
    "files": [
     "graph",
     "network"
-   ]
-  },
-  {
-   "site": "mofo.com",
-   "pages": 1,
-   "files": [
-    "ai_effects",
-    "alignment_asks",
-    "causality",
-    "coverage",
-    "graph",
-    "sim_params"
    ]
   },
   {
@@ -4578,6 +5317,14 @@
    ]
   },
   {
+   "site": "msblogs.thesourcemediaassets.com",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "myupp.ca",
    "pages": 1,
    "files": [
@@ -4589,7 +5336,8 @@
    "site": "natlawreview.com",
    "pages": 1,
    "files": [
-    "alignment_asks"
+    "alignment_asks",
+    "instruments"
    ]
   },
   {
@@ -4608,21 +5356,51 @@
    ]
   },
   {
+   "site": "ncsti.gov.cn",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
+   "site": "ndrc.gov.cn",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "nea.gov.cn",
    "pages": 1,
    "files": [
     "causality",
     "coverage",
     "graph",
+    "instruments",
+    "inventory",
     "sim_params"
    ]
   },
   {
-   "site": "news.cn",
+   "site": "news.delaware.gov",
    "pages": 1,
    "files": [
-    "causality",
-    "graph"
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "news.metal.com",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
+   "site": "news.un.org",
+   "pages": 1,
+   "files": [
+    "instruments"
    ]
   },
   {
@@ -4637,7 +5415,9 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -4667,10 +5447,25 @@
    ]
   },
   {
+   "site": "nfra.gov.cn",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "ng.investing.com",
    "pages": 1,
    "files": [
     "value_chain_amounts"
+   ]
+  },
+  {
+   "site": "nhimg.org",
+   "pages": 1,
+   "files": [
+    "instruments"
    ]
   },
   {
@@ -4687,14 +5482,6 @@
    "files": [
     "graph",
     "network"
-   ]
-  },
-  {
-   "site": "niti.gov.in",
-   "pages": 1,
-   "files": [
-    "causality",
-    "graph"
    ]
   },
   {
@@ -4722,16 +5509,19 @@
    ]
   },
   {
-   "site": "nyc.gov",
+   "site": "nvlpubs.nist.gov",
    "pages": 1,
    "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
     "instruments",
-    "inventory",
-    "sim_params"
+    "inventory"
+   ]
+  },
+  {
+   "site": "ny.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -4802,12 +5592,27 @@
    ]
   },
   {
+   "site": "open.pluralpolicy.com",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "oracle.com",
    "pages": 1,
    "files": [
     "graph",
     "value_chain",
     "value_chain_ties"
+   ]
+  },
+  {
+   "site": "oregon.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -4853,11 +5658,11 @@
    ]
   },
   {
-   "site": "parl.ca",
+   "site": "parliament.uk",
    "pages": 1,
    "files": [
-    "causality",
-    "graph"
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -4899,6 +5704,21 @@
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "pib.gov.in",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "pinsentmasons.com",
+   "pages": 1,
+   "files": [
+    "instruments"
    ]
   },
   {
@@ -4991,19 +5811,6 @@
    ]
   },
   {
-   "site": "psc.ga.gov",
-   "pages": 1,
-   "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
-    "instruments",
-    "inventory",
-    "sim_params"
-   ]
-  },
-  {
    "site": "qic.com",
    "pages": 1,
    "files": [
@@ -5019,9 +5826,18 @@
    ]
   },
   {
+   "site": "regulations.ai",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "research.meta.ai",
    "pages": 1,
    "files": [
+    "instruments",
+    "inventory",
     "scorecard"
    ]
   },
@@ -5204,7 +6020,17 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "sfbos.org",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -5230,6 +6056,14 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "shrm.org",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -5306,11 +6140,26 @@
    ]
   },
   {
+   "site": "staten-generaal.nl",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "stepstonegroup.com",
    "pages": 1,
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "storage.googleapis.com",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -5368,6 +6217,13 @@
    ]
   },
   {
+   "site": "taftlaw.com",
+   "pages": 1,
+   "files": [
+    "instruments"
+   ]
+  },
+  {
    "site": "tarahealthfoundation.org",
    "pages": 1,
    "files": [
@@ -5380,7 +6236,17 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
+   "site": "tc260.org.cn",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -5418,10 +6284,26 @@
    ]
   },
   {
+   "site": "tem.fi",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "tencent.com",
    "pages": 1,
    "files": [
     "companies"
+   ]
+  },
+  {
+   "site": "texas.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -5480,7 +6362,16 @@
     "causality",
     "coverage",
     "graph",
+    "instruments",
     "sim_params"
+   ]
+  },
+  {
+   "site": "trahan.house.gov",
+   "pages": 1,
+   "files": [
+    "instruments",
+    "inventory"
    ]
   },
   {
@@ -5530,22 +6421,6 @@
    ]
   },
   {
-   "site": "un.org",
-   "pages": 1,
-   "files": [
-    "causality",
-    "graph"
-   ]
-  },
-  {
-   "site": "unesco.org",
-   "pages": 1,
-   "files": [
-    "causality",
-    "graph"
-   ]
-  },
-  {
    "site": "union-investment.com",
    "pages": 1,
    "files": [
@@ -5578,6 +6453,14 @@
    ]
   },
   {
+   "site": "utah.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "utilitydive.com",
    "pages": 1,
    "files": [
@@ -5601,6 +6484,14 @@
    ]
   },
   {
+   "site": "virginia.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "wageindicator.org",
    "pages": 1,
    "files": [
@@ -5621,6 +6512,13 @@
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "webstore.iec.ch",
+   "pages": 1,
+   "files": [
+    "instruments"
    ]
   },
   {
@@ -5648,9 +6546,7 @@
    "pages": 1,
    "files": [
     "ai_effects",
-    "alignment_asks",
-    "instruments",
-    "inventory"
+    "alignment_asks"
    ]
   },
   {
@@ -5713,11 +6609,13 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "instruments",
+    "inventory"
    ]
   }
  ],
- "total_pages": 1971,
+ "total_pages": 2223,
  "discovery": [
   {
    "name": "Timeline of AI policy (Timelines Wiki)",

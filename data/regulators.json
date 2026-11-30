@@ -1,0 +1,701 @@
+{
+ "about": "Government departments, regulators, legislatures and international bodies that issue AI rules and policy, as nodes in the Stakeholder network (owner, 2026-11-30: the departments in charge of AI in the Connections view, their output in the Proposals view). Each body's events in data/causality.json are matched by the names in 'matches' (case-insensitive, any part of the event's actor). 'part_of' is the body it sits under. Courts are left out: they rule on cases rather than set AI policy.",
+ "bodies": [
+  {
+   "id": "us-white-house",
+   "name": "White House (Executive Office of the President)",
+   "jurisdiction": "US",
+   "url": "https://www.whitehouse.gov/",
+   "matches": [
+    "White House",
+    "President Trump",
+    "President Donald Trump",
+    "President Biden",
+    "President Joe Biden",
+    "Vice President Kamala Harris"
+   ]
+  },
+  {
+   "id": "us-omb",
+   "name": "Office of Management and Budget",
+   "jurisdiction": "US",
+   "part_of": "us-white-house",
+   "url": "https://www.whitehouse.gov/omb/",
+   "matches": [
+    "Office of Management and Budget"
+   ]
+  },
+  {
+   "id": "us-ostp",
+   "name": "White House Office of Science and Technology Policy",
+   "jurisdiction": "US",
+   "part_of": "us-white-house",
+   "url": "https://www.whitehouse.gov/ostp/",
+   "matches": [
+    "Office of Science and Technology Policy"
+   ]
+  },
+  {
+   "id": "us-commerce",
+   "name": "US Department of Commerce",
+   "jurisdiction": "US",
+   "url": "https://www.commerce.gov/",
+   "matches": [
+    "Department of Commerce",
+    "US government (Commerce)"
+   ]
+  },
+  {
+   "id": "us-bis",
+   "name": "Bureau of Industry and Security",
+   "jurisdiction": "US",
+   "part_of": "us-commerce",
+   "url": "https://www.bis.gov/",
+   "matches": [
+    "Bureau of Industry and Security"
+   ]
+  },
+  {
+   "id": "us-nist",
+   "name": "National Institute of Standards and Technology",
+   "jurisdiction": "US",
+   "part_of": "us-commerce",
+   "url": "https://www.nist.gov/",
+   "matches": [
+    "National Institute of Standards and Technology",
+    "NIST"
+   ]
+  },
+  {
+   "id": "us-sec",
+   "name": "US Securities and Exchange Commission",
+   "jurisdiction": "US",
+   "url": "https://www.sec.gov/",
+   "matches": [
+    "SEC"
+   ]
+  },
+  {
+   "id": "us-ftc",
+   "name": "Federal Trade Commission",
+   "jurisdiction": "US",
+   "url": "https://www.ftc.gov/",
+   "matches": [
+    "Federal Trade Commission",
+    "FTC"
+   ]
+  },
+  {
+   "id": "us-cfpb",
+   "name": "Consumer Financial Protection Bureau",
+   "jurisdiction": "US",
+   "url": "https://www.consumerfinance.gov/",
+   "matches": [
+    "Consumer Financial Protection Bureau",
+    "CFPB"
+   ]
+  },
+  {
+   "id": "us-eeoc",
+   "name": "Equal Employment Opportunity Commission",
+   "jurisdiction": "US",
+   "url": "https://www.eeoc.gov/",
+   "matches": [
+    "EEOC"
+   ]
+  },
+  {
+   "id": "us-doj",
+   "name": "US Department of Justice",
+   "jurisdiction": "US",
+   "url": "https://www.justice.gov/",
+   "matches": [
+    "DOJ"
+   ]
+  },
+  {
+   "id": "us-congress",
+   "name": "US Congress",
+   "jurisdiction": "US",
+   "url": "https://www.congress.gov/",
+   "matches": [
+    "US Congress",
+    "US Senate",
+    "Sens. Ron Wyden",
+    "Rep. Yvette Clarke",
+    "Reps. Jay Obernolte"
+   ]
+  },
+  {
+   "id": "us-ca",
+   "name": "State of California (Governor and Legislature)",
+   "jurisdiction": "US",
+   "url": "https://www.ca.gov/",
+   "matches": [
+    "California Governor",
+    "Governor of California"
+   ]
+  },
+  {
+   "id": "us-tx",
+   "name": "State of Texas (Governor and Legislature)",
+   "jurisdiction": "US",
+   "url": "https://www.texas.gov/",
+   "matches": [
+    "Texas Governor",
+    "Texas Legislature"
+   ]
+  },
+  {
+   "id": "us-co",
+   "name": "State of Colorado (Governor and General Assembly)",
+   "jurisdiction": "US",
+   "url": "https://www.colorado.gov/",
+   "matches": [
+    "Colorado Governor",
+    "Colorado General Assembly"
+   ]
+  },
+  {
+   "id": "us-ny",
+   "name": "State of New York (Governor and Legislature)",
+   "jurisdiction": "US",
+   "url": "https://www.ny.gov/",
+   "matches": [
+    "New York Governor",
+    "New York Legislature"
+   ]
+  },
+  {
+   "id": "us-il",
+   "name": "State of Illinois (Governor and General Assembly)",
+   "jurisdiction": "US",
+   "url": "https://www.illinois.gov/",
+   "matches": [
+    "Illinois General Assembly",
+    "Illinois Governor"
+   ]
+  },
+  {
+   "id": "us-ut",
+   "name": "State of Utah (Governor and Legislature)",
+   "jurisdiction": "US",
+   "url": "https://www.utah.gov/",
+   "matches": [
+    "Utah Legislature"
+   ]
+  },
+  {
+   "id": "us-va",
+   "name": "Commonwealth of Virginia (Governor and General Assembly)",
+   "jurisdiction": "US",
+   "url": "https://www.virginia.gov/",
+   "matches": [
+    "Virginia General Assembly"
+   ]
+  },
+  {
+   "id": "us-de",
+   "name": "State of Delaware (Governor)",
+   "jurisdiction": "US",
+   "url": "https://delaware.gov/",
+   "matches": [
+    "Delaware Governor"
+   ]
+  },
+  {
+   "id": "us-or",
+   "name": "State of Oregon (Governor)",
+   "jurisdiction": "US",
+   "url": "https://www.oregon.gov/",
+   "matches": [
+    "Oregon Governor"
+   ]
+  },
+  {
+   "id": "us-ga-psc",
+   "name": "Georgia Public Service Commission",
+   "jurisdiction": "US",
+   "url": "https://psc.ga.gov/",
+   "matches": [
+    "Georgia Public Service Commission"
+   ]
+  },
+  {
+   "id": "us-nyc-dcwp",
+   "name": "NYC Department of Consumer and Worker Protection",
+   "jurisdiction": "US",
+   "url": "https://www.nyc.gov/site/dca/index.page",
+   "matches": [
+    "NYC Department of Consumer and Worker Protection"
+   ]
+  },
+  {
+   "id": "us-sf",
+   "name": "San Francisco Board of Supervisors",
+   "jurisdiction": "US",
+   "url": "https://sfbos.org/",
+   "matches": [
+    "San Francisco Board of Supervisors"
+   ]
+  },
+  {
+   "id": "eu",
+   "name": "European Union",
+   "jurisdiction": "EU",
+   "url": "https://european-union.europa.eu/",
+   "matches": [
+    "European Union"
+   ]
+  },
+  {
+   "id": "eu-commission",
+   "name": "European Commission",
+   "jurisdiction": "EU",
+   "part_of": "eu",
+   "url": "https://commission.europa.eu/",
+   "matches": [
+    "European Commission",
+    "EU High-Level Expert Group on AI"
+   ]
+  },
+  {
+   "id": "eu-ai-office",
+   "name": "European AI Office",
+   "jurisdiction": "EU",
+   "part_of": "eu-commission",
+   "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-office",
+   "matches": [
+    "AI Office"
+   ]
+  },
+  {
+   "id": "eu-parliament",
+   "name": "European Parliament",
+   "jurisdiction": "EU",
+   "part_of": "eu",
+   "url": "https://www.europarl.europa.eu/",
+   "matches": [
+    "European Parliament"
+   ]
+  },
+  {
+   "id": "eu-council",
+   "name": "Council of the EU",
+   "jurisdiction": "EU",
+   "part_of": "eu",
+   "url": "https://www.consilium.europa.eu/",
+   "matches": [
+    "Council of the EU"
+   ]
+  },
+  {
+   "id": "eu-edpb",
+   "name": "European Data Protection Board (formerly the Article 29 Working Party)",
+   "jurisdiction": "EU",
+   "part_of": "eu",
+   "url": "https://www.edpb.europa.eu/",
+   "matches": [
+    "European Data Protection Board",
+    "Article 29 Data Protection Working Party"
+   ]
+  },
+  {
+   "id": "ie-dpc",
+   "name": "Irish Data Protection Commission",
+   "jurisdiction": "EU",
+   "url": "https://www.dataprotection.ie/",
+   "matches": [
+    "Irish Data Protection Commission"
+   ]
+  },
+  {
+   "id": "it-garante",
+   "name": "Italian Data Protection Authority (Garante)",
+   "jurisdiction": "EU",
+   "url": "https://www.garanteprivacy.it/",
+   "matches": [
+    "Garante per la protezione dei dati personali"
+   ]
+  },
+  {
+   "id": "de-government",
+   "name": "German Federal Government",
+   "jurisdiction": "EU",
+   "url": "https://www.bundesregierung.de/",
+   "matches": [
+    "German Federal Cabinet"
+   ]
+  },
+  {
+   "id": "fr-presidency",
+   "name": "President of France",
+   "jurisdiction": "EU",
+   "url": "https://www.elysee.fr/",
+   "matches": [
+    "President of France"
+   ]
+  },
+  {
+   "id": "fi-tem",
+   "name": "Finland Ministry of Economic Affairs and Employment",
+   "jurisdiction": "EU",
+   "url": "https://tem.fi/en/",
+   "matches": [
+    "Finland Ministry of Economic Affairs"
+   ]
+  },
+  {
+   "id": "nl-ezk",
+   "name": "Netherlands Ministry of Economic Affairs",
+   "jurisdiction": "EU",
+   "url": "https://www.government.nl/ministries/ministry-of-economic-affairs",
+   "matches": [
+    "Netherlands Ministry of Economic Affairs"
+   ]
+  },
+  {
+   "id": "uk-government",
+   "name": "UK Government",
+   "jurisdiction": "UK",
+   "url": "https://www.gov.uk/",
+   "matches": [
+    "UK Government",
+    "UK and Republic of Korea governments"
+   ]
+  },
+  {
+   "id": "uk-dsit",
+   "name": "Department for Science, Innovation and Technology",
+   "jurisdiction": "UK",
+   "part_of": "uk-government",
+   "url": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology",
+   "matches": [
+    "DSIT",
+    "Department for Science, Innovation and Technology",
+    "UK Office for Artificial Intelligence"
+   ]
+  },
+  {
+   "id": "uk-parliament",
+   "name": "UK Parliament",
+   "jurisdiction": "UK",
+   "url": "https://www.parliament.uk/",
+   "matches": [
+    "UK Parliament"
+   ]
+  },
+  {
+   "id": "uk-ofcom",
+   "name": "Ofcom",
+   "jurisdiction": "UK",
+   "url": "https://www.ofcom.org.uk/",
+   "matches": [
+    "Ofcom"
+   ]
+  },
+  {
+   "id": "cn-state-council",
+   "name": "State Council of China",
+   "jurisdiction": "China",
+   "url": "https://english.www.gov.cn/",
+   "matches": [
+    "State Council",
+    "Government of China"
+   ]
+  },
+  {
+   "id": "cn-npc",
+   "name": "National People's Congress (and its Standing Committee)",
+   "jurisdiction": "China",
+   "url": "http://www.npc.gov.cn/englishnpc/",
+   "matches": [
+    "National People's Congress"
+   ]
+  },
+  {
+   "id": "cn-cac",
+   "name": "Cyberspace Administration of China",
+   "jurisdiction": "China",
+   "part_of": "cn-state-council",
+   "url": "https://www.cac.gov.cn/",
+   "matches": [
+    "Cyberspace Administration of China",
+    "CNCERT/CC under CAC"
+   ]
+  },
+  {
+   "id": "cn-miit",
+   "name": "Ministry of Industry and Information Technology",
+   "jurisdiction": "China",
+   "part_of": "cn-state-council",
+   "url": "https://www.miit.gov.cn/",
+   "matches": [
+    "MIIT"
+   ]
+  },
+  {
+   "id": "cn-mofcom",
+   "name": "Ministry of Commerce of China",
+   "jurisdiction": "China",
+   "part_of": "cn-state-council",
+   "url": "http://english.mofcom.gov.cn/",
+   "matches": [
+    "Ministry of Commerce"
+   ]
+  },
+  {
+   "id": "cn-samr",
+   "name": "State Administration for Market Regulation",
+   "jurisdiction": "China",
+   "part_of": "cn-state-council",
+   "url": "https://www.samr.gov.cn/",
+   "matches": [
+    "State Administration for Market Regulation",
+    "SAMR"
+   ]
+  },
+  {
+   "id": "cn-ndrc",
+   "name": "National Development and Reform Commission",
+   "jurisdiction": "China",
+   "part_of": "cn-state-council",
+   "url": "https://en.ndrc.gov.cn/",
+   "matches": [
+    "NDRC"
+   ]
+  },
+  {
+   "id": "cn-most",
+   "name": "Ministry of Science and Technology of China",
+   "jurisdiction": "China",
+   "part_of": "cn-state-council",
+   "url": "https://www.most.gov.cn/",
+   "matches": [
+    "Ministry of Science and Technology",
+    "MOST",
+    "National New Generation AI Governance Expert Committee"
+   ]
+  },
+  {
+   "id": "cn-nfra",
+   "name": "National Financial Regulatory Administration",
+   "jurisdiction": "China",
+   "part_of": "cn-state-council",
+   "url": "https://www.nfra.gov.cn/",
+   "matches": [
+    "National Financial Regulatory Administration"
+   ]
+  },
+  {
+   "id": "cn-tc260",
+   "name": "National Cybersecurity Standardization Technical Committee (TC260)",
+   "jurisdiction": "China",
+   "url": "https://www.tc260.org.cn/",
+   "matches": [
+    "TC260"
+   ]
+  },
+  {
+   "id": "cn-mfa",
+   "name": "Ministry of Foreign Affairs of China",
+   "jurisdiction": "China",
+   "part_of": "cn-state-council",
+   "url": "https://www.fmprc.gov.cn/eng/",
+   "matches": [
+    "Ministry of Foreign Affairs of China"
+   ]
+  },
+  {
+   "id": "un",
+   "name": "United Nations",
+   "jurisdiction": "Global",
+   "url": "https://www.un.org/",
+   "matches": [
+    "UN General Assembly",
+    "UN Secretary-General",
+    "UN High-level Advisory Body on AI",
+    "UN Human Rights Council"
+   ]
+  },
+  {
+   "id": "unesco",
+   "name": "UNESCO",
+   "jurisdiction": "Global",
+   "part_of": "un",
+   "url": "https://www.unesco.org/",
+   "matches": [
+    "UNESCO"
+   ]
+  },
+  {
+   "id": "oecd",
+   "name": "OECD",
+   "jurisdiction": "Global",
+   "url": "https://www.oecd.org/",
+   "matches": [
+    "OECD",
+    "Founding members of GPAI"
+   ]
+  },
+  {
+   "id": "g7",
+   "name": "G7",
+   "jurisdiction": "Global",
+   "url": "https://www.g7italy.it/en/",
+   "matches": [
+    "G7 leaders"
+   ]
+  },
+  {
+   "id": "g20",
+   "name": "G20",
+   "jurisdiction": "Global",
+   "url": "https://www.g20.org/",
+   "matches": [
+    "G20"
+   ]
+  },
+  {
+   "id": "coe",
+   "name": "Council of Europe",
+   "jurisdiction": "Global",
+   "url": "https://www.coe.int/",
+   "matches": [
+    "Council of Europe"
+   ]
+  },
+  {
+   "id": "african-union",
+   "name": "African Union",
+   "jurisdiction": "Global",
+   "url": "https://au.int/",
+   "matches": [
+    "African Union"
+   ]
+  },
+  {
+   "id": "iso-iec",
+   "name": "ISO and IEC",
+   "jurisdiction": "Global",
+   "url": "https://www.iso.org/",
+   "matches": [
+    "ISO and IEC"
+   ]
+  },
+  {
+   "id": "ca-government",
+   "name": "Government of Canada",
+   "jurisdiction": "Other",
+   "detail": "Canada",
+   "url": "https://www.canada.ca/",
+   "matches": [
+    "Government of Canada",
+    "Treasury Board of Canada",
+    "Parliament of Canada"
+   ]
+  },
+  {
+   "id": "jp-government",
+   "name": "Government of Japan",
+   "jurisdiction": "Other",
+   "detail": "Japan",
+   "url": "https://www.japan.go.jp/",
+   "matches": [
+    "Cabinet of Japan",
+    "Japan Council for Integrated Innovation Strategy",
+    "Japan Ministry of Economy, Trade and Industry",
+    "National Diet of Japan"
+   ]
+  },
+  {
+   "id": "kr-government",
+   "name": "Government of South Korea",
+   "jurisdiction": "Other",
+   "detail": "South Korea",
+   "url": "https://www.korea.net/",
+   "matches": [
+    "Government of South Korea",
+    "Ministry of Science and ICT",
+    "National Assembly of Korea"
+   ]
+  },
+  {
+   "id": "sg-government",
+   "name": "Government of Singapore",
+   "jurisdiction": "Other",
+   "detail": "Singapore",
+   "url": "https://www.gov.sg/",
+   "matches": [
+    "Government of Singapore",
+    "IMDA"
+   ]
+  },
+  {
+   "id": "in-government",
+   "name": "Government of India",
+   "jurisdiction": "Other",
+   "detail": "India",
+   "url": "https://www.india.gov.in/",
+   "matches": [
+    "Government of India",
+    "MeitY",
+    "NITI Aayog"
+   ]
+  },
+  {
+   "id": "au-government",
+   "name": "Australian Government",
+   "jurisdiction": "Other",
+   "detail": "Australia",
+   "url": "https://www.australia.gov.au/",
+   "matches": [
+    "Australian Government",
+    "Department of Industry, Science and Resources"
+   ]
+  },
+  {
+   "id": "au-esafety",
+   "name": "eSafety Commissioner",
+   "jurisdiction": "Other",
+   "detail": "Australia",
+   "part_of": "au-government",
+   "url": "https://www.esafety.gov.au/",
+   "matches": [
+    "eSafety Commissioner"
+   ]
+  },
+  {
+   "id": "br-government",
+   "name": "Government of Brazil",
+   "jurisdiction": "Other",
+   "detail": "Brazil",
+   "url": "https://www.gov.br/",
+   "matches": [
+    "Brazil Ministry of Science",
+    "Federal Senate of Brazil",
+    "Senator Rodrigo Pacheco"
+   ]
+  },
+  {
+   "id": "ch-federal-council",
+   "name": "Swiss Federal Council",
+   "jurisdiction": "Other",
+   "detail": "Switzerland",
+   "url": "https://www.admin.ch/",
+   "matches": [
+    "Swiss Federal Council"
+   ]
+  },
+  {
+   "id": "il-government",
+   "name": "Israel Ministry of Innovation, Science and Technology",
+   "jurisdiction": "Other",
+   "detail": "Israel",
+   "url": "https://www.gov.il/en/departments/ministry_of_science_and_technology",
+   "matches": [
+    "Israel Ministry of Innovation"
+   ]
+  }
+ ]
+}
