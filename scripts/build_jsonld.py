@@ -23,11 +23,23 @@ import re
 import shutil
 from pathlib import Path
 
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import linked_data_config as cfg  # noqa: E402
+
 DATA = Path(__file__).resolve().parent.parent / "data"
-SITE = "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/"
-ENT = SITE + "data/entities/"
-RELS = SITE + "data/relationships/"
-VOCAB = SITE + "data/vocab/#"
+SITE = cfg.SITE
+# Where each file lives (always GitHub Pages) and what identifies the thing it describes. Until w3id.org is live,
+# the identifier is the file's own address; afterwards it is a permanent w3id.org address that redirects to the file.
+ENT_FILE, REL_FILE = SITE + "data/entities/", SITE + "data/relationships/"
+if cfg.USE_W3ID:
+    if not cfg.W3ID_NAME:
+        raise SystemExit("linked_data_config.py: USE_W3ID is True but W3ID_NAME is not set")
+    W3ID = f"https://w3id.org/{cfg.W3ID_NAME}/"
+    ENT, RELS, VOCAB, ID_SUFFIX = W3ID + "entity/", W3ID + "relationship/", W3ID + "vocab#", ""
+else:
+    ENT, RELS, VOCAB, ID_SUFFIX = ENT_FILE, REL_FILE, SITE + "data/vocab/#", ".jsonld"
 
 # Entity type -> classes. The first class is used for schema:domainIncludes / rangeIncludes in the vocabulary.
 TYPES = {
@@ -141,6 +153,7 @@ def context(fields):
         "evidence": {"@id": "vocab:evidence", "@container": "@set"},
         "quote": "vocab:quote", "date": "dcterms:date", "basis": "vocab:basis", "reviewStatus": "vocab:reviewStatus",
         "note": "rdfs:comment", "proposal": {"@id": "vocab:proposal", "@type": "@id"},
+        "subjectOf": {"@id": "schema:subjectOf", "@type": "@id"},
     }
     for f in sorted(fields):
         ctx.setdefault(camel(f), "vocab:" + camel(f))
@@ -182,8 +195,8 @@ def dump(path, obj):
 
 def write(out, rel):
     nodes = {n["id"]: n for n in out["nodes"]}
-    eurl = lambda nid: ENT + nodes[nid]["uuid"] + ".jsonld"
-    rurl = lambda u: RELS + u + ".jsonld"
+    eurl = lambda nid: ENT + nodes[nid]["uuid"] + ID_SUFFIX
+    rurl = lambda u: RELS + u + ID_SUFFIX
     by_site = {nid: nid for nid, n in nodes.items() if n["type"] == "proposal"}
     by_site.update({n["sec_id"]: nid for nid, n in nodes.items() if n["type"] == "proposal" and n.get("sec_id")})
 
@@ -242,12 +255,15 @@ def write(out, rel):
         qualified[s].setdefault("has" + cls, []).append(d["@id"])
         if o != s:
             qualified[o].setdefault("objectOf" + cls, []).append(d["@id"])
-        dump(DATA / "relationships" / f"{u}.jsonld", {"@context": "../context.jsonld", **d})
+        dump(DATA / "relationships" / f"{u}.jsonld", {"@context": "../context.jsonld", **d,
+             **({"subjectOf": REL_FILE + u + ".jsonld"} if cfg.USE_W3ID else {})})
 
     everything, index = [], []
     for nid, n in nodes.items():
         doc = {"@context": "../context.jsonld", "@id": eurl(nid), "@type": types_for(n), "uuid": n["uuid"],
                "siteId": nid, "label": n.get("label")}
+        if cfg.USE_W3ID:  # the thing and the document about it have different addresses
+            doc["subjectOf"] = ENT_FILE + n["uuid"] + ".jsonld"
         if n.get("description"):
             doc["description"] = n["description"]
         if n.get("source_url"):

@@ -27,7 +27,9 @@ import relations  # noqa: E402
 import relationship_ids  # noqa: E402
 import rename_entity  # noqa: E402
 
-ENT = "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/"
+import build_jsonld  # noqa: E402
+
+ENT, SUFFIX = build_jsonld.ENT, build_jsonld.ID_SUFFIX
 
 
 def fail(msg):
@@ -90,7 +92,7 @@ def main():
             if p.isalpha() and p.islower() and p not in prefixes and " " not in v and len(p) <= 8:
                 fail(f"{where}: prefix '{p}' in '{v}' is not defined")
 
-    RELS = ENT.replace("/entities/", "/relationships/")
+    RELS = build_jsonld.RELS
     rfiles = {p.stem: p for p in (DATA / "relationships").glob("*.jsonld")}
     edge_rel = {e["rel_uuid"] for e in g["edges"]}
     if set(rfiles) != edge_rel:
@@ -112,7 +114,7 @@ def main():
     linked = Counter()
     for u, p in files.items():
         d = json.loads(p.read_text())
-        if d["@id"] != ENT + u + ".jsonld" or d.get("uuid") != u or not d.get("siteId"):
+        if d["@id"] != ENT + u + SUFFIX or d.get("uuid") != u or not d.get("siteId"):
             fail(f"{p.name}: @id, uuid or siteId is wrong")
         for t in d["@type"]:
             prefixed_ok(t, p.name)
@@ -121,17 +123,17 @@ def main():
                 if "vocab:" + k not in defined:
                     fail(f"{p.name}: link property {k} is not in the vocabulary")
                 for link in v:
-                    if not link["@id"].startswith(RELS) or link["@id"][len(RELS):-7] not in rfiles:
+                    if not link["@id"].startswith(RELS) or link["@id"][len(RELS):len(link["@id"]) - len(SUFFIX)] not in rfiles:
                         fail(f"{p.name}: {k} points at a missing relationship file")
                     linked[link["@id"]] += 1
     for u, p in rfiles.items():
         d = json.loads(p.read_text())
-        if d["@id"] != RELS + u + ".jsonld" or d.get("uuid") != u:
+        if d["@id"] != RELS + u + SUFFIX or d.get("uuid") != u:
             fail(f"{p.name}: @id or uuid is wrong")
         if d["relation"] not in defined or d["@type"][0] not in defined:
             fail(f"{p.name}: relation {d['relation']} or class {d['@type'][0]} is not in the vocabulary")
         for end in (d["subject"], d["object"]):
-            if not end.startswith(ENT) or end[len(ENT):-len(".jsonld")] not in files:
+            if not end.startswith(ENT) or end[len(ENT):len(end) - len(SUFFIX)] not in files:
                 fail(f"{p.name}: end {end} has no entity file")
         if not d.get("evidence"):
             fail(f"{p.name}: no evidence")
