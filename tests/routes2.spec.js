@@ -12,3 +12,18 @@ test("Lab pathways: two-step routes and holders of the route companies, each sou
     await expect(holders.first()).toContainText("$");
   }
 });
+
+test("Shared owners: each lab owner's share held by the three largest managers, with the chosen lab's owners marked", async ({
+  page,
+}) => {
+  await page.goto("/index.html#pathways");
+  const fig = page.locator(".pw-so");
+  await expect(fig).toBeVisible();
+  await expect(fig.locator(".fig-title")).toHaveText(
+    "Share of each lab owner held by BlackRock, Vanguard and State Street",
+  );
+  await expect(fig.locator(".pw-so-row").first()).toContainText("%");
+  await expect(fig.locator(".pw-so-row.mine").first()).toBeVisible();
+  await expect(fig.locator("a.src").first()).toBeVisible();
+  await expect(fig.locator(".fig-src")).toContainText("SEC Form 13F");
+});

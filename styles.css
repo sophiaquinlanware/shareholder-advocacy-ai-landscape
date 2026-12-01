@@ -1539,3 +1539,19 @@ p.bd-oneline { max-width: none; }
 .cv-method-body h4 { margin: 14px 0 4px; font-size: 14px; }
 .cv-of { display: block; font-size: 12px; }
 .sim-rp-brief { white-space: pre-wrap; font: 13px/1.5 var(--sans); background: var(--surface); padding: 10px 12px; border-radius: 6px; max-width: 80ch; }
+
+/* Shared owners (pathways.js sharedOwners): stacked bars of the three largest managers' share of each lab owner. */
+.pw-so-rows { list-style: none; margin: 8px 0 0; padding: 0; }
+.pw-so-row, .pw-so-axis { display: grid; grid-template-columns: minmax(140px, 34%) 1fr 52px; gap: 10px; align-items: center; }
+.pw-so-row { padding: 4px 0; border-top: 1px solid var(--line, #e3e6ea); }
+.pw-so-name { font-size: 13px; line-height: 1.3; }
+.pw-so-name .ticker { display: block; font-size: 11px; }
+.pw-so-row.mine .pw-so-name { font-weight: 600; box-shadow: inset 3px 0 0 #e8590c; padding-left: 8px; }
+.pw-so-track { position: relative; height: 16px; background: var(--accent-soft); border-radius: 2px; }
+.pw-so-seg { position: absolute; top: 0; bottom: 0; }
+.pw-so-n { font-size: 13px; text-align: right; }
+.pw-so-ticks { position: relative; height: 16px; font-size: 11px; color: var(--ink-soft); }
+.pw-so-ticks > span { position: absolute; transform: translateX(-50%); }
+.pw-so-sw { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; border-radius: 2px; }
+.pw-so-sw-mine { background: none; box-shadow: inset 3px 0 0 #e8590c; }
+@media (max-width: 640px) { .pw-so-row, .pw-so-axis { grid-template-columns: 38% 1fr 44px; gap: 6px; } .pw-so-ticks > span:nth-child(even) { display: none; } }

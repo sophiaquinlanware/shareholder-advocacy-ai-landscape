@@ -110,6 +110,7 @@
       <div class="table-wrap pw-routes" id="pw-routes" tabindex="0" role="region" aria-labelledby="pw-routes-h"></div>
       <p class="note pw-note">Tie groups, strength and related asks are this site's reading, not disclosed figures or advice. Owner: parent company. Major shareholder: an equity stake rated strength 3. Board seat or observer: a board seat or observer role. Compute: cloud or compute provider. Chips: chip supplier. Co-investor: an equity stake rated 1–2. Customer: distribution partner or commercial agreement. A company with several ties is sorted by its strongest. Related asks are the recurring asks (All proposals) grouped with each tie type; the count is AI proposals already filed at that company under each.</p>
       <div id="pw-findings"></div>
+      <div id="pw-shared"></div>
       <div id="pw-twostep"></div>
       <div id="pw-holders"></div>
       <!-- Module audit (2026-11-27): the "Labs reached, by company" chart and the companies → labs map were cut; both
@@ -303,6 +304,67 @@
       </tbody></table></div>`;
   }
 
+  // Common ownership (data/holdings.json, data/pathways.json): the companies that own stakes in frontier labs, and the
+  // share of each that the three largest index managers hold, from their latest Form 13F over the company's shares
+  // outstanding. Owners of the chosen lab are marked. Holdings of record, not voting control or influence.
+  const BIG3 = [["blackrock", "BlackRock", "var(--blue)"], ["vanguard", "Vanguard", "var(--blue-mid)"], ["state-street", "State Street", "var(--blue-light)"]];
+  const OWN_TIES = new Set(["equity stake", "parent company"]);
+  function sharedOwners(lab) {
+    const box = document.getElementById("pw-shared");
+    const H = S.holdings;
+    if (!box) return;
+    if (!H || !H.holdings) { box.innerHTML = ""; return; }
+    const inv = new Map((H.investors || []).map((i) => [i.id, i]));
+    const have = BIG3.filter(([id]) => H.holdings.some((h) => h.investor === id && h.ownership_pct != null));
+    const labName = (id) => ((S.data.labs.find((l) => l.id === id) || {}).name || id).replace(/\s*\(.*\)/, "");
+    const owners = new Map();
+    S.data.ties.filter((t) => OWN_TIES.has(t.type)).forEach((t) => {
+      const pc = S.data.public_companies.find((c) => c.id === t.from);
+      if (!pc) return;
+      if (!owners.has(pc.id)) owners.set(pc.id, { pc, labs: new Set() });
+      owners.get(pc.id).labs.add(t.to);
+    });
+    const rows = [...owners.values()].map((o) => {
+      const tic = tickersOf(o.pc);
+      const seg = have.map(([id, name, col]) => {
+        const h = H.holdings.find((x) => x.investor === id && tic.includes(x.company) && x.ownership_pct != null);
+        return { id, name, col, pct: h ? h.ownership_pct : 0, h };
+      });
+      return { ...o, seg, total: seg.reduce((t, x) => t + x.pct, 0), mine: o.labs.has(lab.id) };
+    }).filter((r) => r.total > 0).sort((a, b) => b.total - a.total);
+    if (!rows.length || !have.length) { box.innerHTML = ""; return; }
+    const max = Math.max(5, Math.ceil(Math.max(...rows.map((r) => r.total)) / 5) * 5);
+    const periods = [...new Set(have.map(([id]) => (inv.get(id) || {}).report_period).filter(Boolean))].sort();
+    const when = periods.length ? periods.map((p) => window.DATES ? window.DATES.long(p) : p).join(" and ") : "the latest filing";
+    const nMine = rows.filter((r) => r.mine).length;
+    const ticks = Array.from({ length: max / 5 + 1 }, (_, i) => i * 5);
+    const bar = (r) => {
+      let x = 0;
+      return r.seg.map((g) => {
+        const w = (g.pct / max) * 100;
+        const out = `<span class="pw-so-seg" style="left:${x}%;width:${w}%;background:${g.col}" title="${esc(g.name)}: ${g.pct}% of ${esc(r.pc.name)}"></span>`;
+        x += w;
+        return out;
+      }).join("");
+    };
+    box.innerHTML = `
+      <figure class="fig pw-so" aria-labelledby="pw-so-t">
+        <div class="fig-head"><p class="fig-title" id="pw-so-t">Share of each lab owner held by BlackRock, Vanguard and State Street</p>
+        <p class="fig-sub">${rows.length} listed companies with an equity stake in, or parent of, a frontier lab; ${nMine} own part of ${esc(labName(lab.id))} (marked in orange). Percent of shares outstanding, from 13F filings for ${esc(when)}.</p></div>
+        <p class="chart-key">${have.map(([, name, col]) => `<span><span class="pw-so-sw" style="background:${col}"></span>${esc(name)}</span>`).join("")}<span><span class="pw-so-sw pw-so-sw-mine"></span>Owns part of ${esc(labName(lab.id))}</span></p>
+        <ol class="pw-so-rows">
+          ${rows.map((r) => `<li class="pw-so-row${r.mine ? " mine" : ""}">
+            <span class="pw-so-name">${esc(r.pc.name)}<span class="ticker"> ${[...r.labs].map(labName).map(esc).join(", ")}</span></span>
+            <span class="pw-so-track">${bar(r)}</span>
+            <span class="pw-so-n num">${r.total.toFixed(1)}%</span>
+          </li>`).join("")}
+        </ol>
+        <div class="pw-so-axis" aria-hidden="true"><span></span><span class="pw-so-ticks">${ticks.map((t) => `<span style="left:${(t / max) * 100}%">${t}%</span>`).join("")}</span><span></span></div>
+        <p class="note">The grey text after each name lists the labs it owns part of. Shares in each manager's 13F over the shares outstanding on the company's latest 10-K or 10-Q cover, all share classes added together. For companies with dual-class shares (Alphabet, Meta), voting power differs from this share. Vanguard's figure adds up the two advisers that have filed its 13F since 2026. ${have.map(([id, name]) => { const i = inv.get(id) || {}; const us = i.filing_urls || [i.filing_url]; return us.map((u, k) => link(u, `${name} filing${us.length > 1 ? " " + (k + 1) : ""}`)).join(" "); }).join(" ")}</p>
+        ${window.figSource ? window.figSource("SEC Form 13F filings and company 10-K/10-Q cover pages; lab ownership from this site's lab ties,") : ""}
+      </figure>`;
+  }
+
   function labsReached() {
     if (!document.getElementById("pw-bars")) return;
     const counts = S.data.public_companies.map((c) => ({ c, labs: new Set(S.data.ties.filter((t) => t.from === c.id).map((t) => t.to)) }))
@@ -471,6 +533,7 @@
     const rows = routesTable();
     const f = findings(rows, lab);
     twoStep(rows, lab);
+    sharedOwners(lab);
     holders(rows, lab);
     S.summary = `${rows.length} compan${rows.length === 1 ? "y" : "ies"} tied to ${lab.name}: ${f.open.length} with an open filing deadline, ${f.none.length} with no AI proposals filed yet.`;
     const c = COLS.find((x) => x.key === sortState.key);
