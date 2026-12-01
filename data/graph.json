@@ -20581,7 +20581,7 @@
    "jurisdiction": "US federal",
    "description": "Interim final rule set worldwide license requirements and country tiers for advanced AI chips and controlled some frontier model weights, with compliance due May 15, 2025.",
    "source_url": "https://www.federalregister.gov/documents/2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion",
-   "degree": 2,
+   "degree": 3,
    "uuid": "aa50b6b7-3484-4558-afb0-c65a6e3b0055"
   },
   {
@@ -22625,6 +22625,21 @@
    "uuid": "e118a80b-d5bc-4c6e-9098-d3039d06e8f1"
   },
   {
+   "id": "ev-bis-remote-access-rule",
+   "type": "policy",
+   "layer": "policy",
+   "label": "BIS rule restricts remote access to advanced AI chips",
+   "date": "2026-11-19",
+   "lane": "government",
+   "kind": "rule",
+   "actor": "Commerce Department, Bureau of Industry and Security",
+   "jurisdiction": "US federal",
+   "description": "An interim final rule (91 FR 74970) requires a license, and customer due diligence, for exports to overseas data centers that remotely supply significant compute to companies headquartered in Country Group D:5 or Macau, and formally removes most of the January 2025 AI Diffusion Rule, including its model weight controls. Effective on publication; comments due January 19, 2027.",
+   "source_url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
+   "degree": 2,
+   "uuid": "89fc1739-6bfb-43e8-bc6b-8f7c84339ab4"
+  },
+  {
    "id": "ev-s7-2026-32-comment-count",
    "type": "public",
    "layer": "public",
@@ -22696,7 +22711,7 @@
    "jurisdiction_detail": null,
    "website": "https://www.bis.gov/",
    "source_url": "https://www.bis.gov/",
-   "degree": 4,
+   "degree": 5,
    "uuid": "cb502fdb-7abd-494f-942e-9b7e2d5a2aed"
   },
   {
@@ -41462,6 +41477,13 @@
    "source_url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_05e2643a8ca04eb9adf9dd0542991fe4.html"
   },
   {
+   "source": "gov-us-bis",
+   "target": "ev-bis-remote-access-rule",
+   "type": "issued",
+   "layer": "proposals",
+   "source_url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors"
+  },
+  {
    "source": "ev-sec-slb-14m",
    "target": "ev-crenshaw-dissent-14m",
    "type": "led to",
@@ -42388,6 +42410,14 @@
    "layer": "policy",
    "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923006504/r54230px14a6g.htm",
    "explanation": "Trillium refiled the algorithm disclosure proposal for the 2023 meeting."
+  },
+  {
+   "source": "ev-bis-ai-diffusion-rule",
+   "target": "ev-bis-remote-access-rule",
+   "type": "led to",
+   "layer": "policy",
+   "source_url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
+   "explanation": "The November 2026 rule formally removes most of the AI Diffusion Rule, including its model weight controls."
   },
   {
    "source": "googl-2025-7",

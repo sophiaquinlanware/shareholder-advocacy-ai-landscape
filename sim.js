@@ -330,6 +330,11 @@
         <div class="seg sim-seats" role="group" aria-label="Actor">${SEATS.map((s, i) => `<button type="button" data-seat="${s.id}" aria-pressed="${i === 0}">${esc(s.label)}</button>`).join("")}</div>
         <div id="sim-seat" aria-live="polite"></div>
         <details><summary>Game clock: the next filing deadlines</summary><div id="sim-clock"></div></details></section>
+      <section class="pl-card pl-wide" aria-labelledby="sim-h-roleplay"><h3 id="sim-h-roleplay">Role-play Plan A with independent agents</h3>
+        <p>The model above draws outcomes from base rates. To have each actor reason on its own, open Plan A's first company and ask in Claude as a role-play: the brief gives every actor its moves and this site's facts, and asks Claude to mark anything beyond them as an assumption.</p>
+        <p><button type="button" class="chip" id="sim-rp-open">Open the role-play in Claude</button> <button type="button" class="chip" id="sim-rp-copy">Copy the brief</button> <span class="ticker" id="sim-rp-status" role="status"></span></p>
+        <p class="note">Opens claude.ai in a new tab with the brief filled in; you send it from there. Claude's answer is not part of this site and is not checked by it.</p>
+        <details><summary>Read the brief</summary><pre class="sim-rp-brief" id="sim-rp-brief"></pre></details></section>
       <div id="sim-plans"></div>
       <details class="sim-settings"><summary>Assumptions</summary><div id="sim-settings"></div></details>
       <p><button type="button" class="chip" id="sim-run">Run the scenarios</button> <span id="sim-status" class="ticker" role="status"></span></p>
@@ -342,6 +347,7 @@
     drawSettings();
     drawMethod();
     drawSeat(SEATS[0].id);
+    wireRoleplay();
     drawClock();
     el.querySelectorAll(".sim-seats [data-seat]").forEach((b) => b.addEventListener("click", () => {
       el.querySelectorAll(".sim-seats [data-seat]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -428,6 +434,49 @@
       { m: "Pass laws that cover an ask", model: "No: policy coverage by ask is on AI governance and in the planner" },
     ] },
   ];
+  // Role-play brief (owner, 2026-11-30: "the idea is to have many agents that act independently to role play the
+  // actors in your proposal's scenario"; owner left the choice to the site: a hand-off to Claude, so no model output
+  // is published here). Built from this site's records for Plan A's first company and ask.
+  function roleplayBrief() {
+    const p = S.plans[0], t = p.targets[0], E = P.estimates;
+    const co = P.companies.find((c) => c.ticker === t.co) || { name: t.co };
+    const ask = D.asks.find((a) => a.id === t.ask) || { label: t.ask };
+    const cell = (P.cells || []).find((x) => x.company === t.co && x.ask === t.ask);
+    const hist = cell ? Object.entries(cell.seasons).map(([y, list]) => `${y}: ${list.map((x) => (x.support != null ? `${x.support}% support` : x.status)).join(", ")}`).join("; ") : "no earlier filing of this ask at this company in the site's records";
+    const r = (e) => `${e.k} of ${e.n}`;
+    const seats = SEATS.map((st) => `- ${st.label}${st.about ? ` (${st.about.replace(/\.$/, "")})` : ""}. Possible moves: ${st.moves.map((m) => m.m).join("; ")}.`).join("\n");
+    return `Role-play an AI shareholder engagement as independent agents. Each agent acts only on its own interests and the facts below; mark anything beyond these facts as an assumption. Do not give investment advice or recommend a vote.
+
+Scenario: ${p.lead ? "an investor leading a coalition of co-filers" : "an investor"} files the ask "${ask.label}" at ${co.name} (${t.co}) for the ${p.from} proxy season.${ask.about ? ` The ask: ${ask.about}` : ""}
+
+Facts from "Shareholder advocacy towards responsible AI" (https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/), as of ${DL(window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10))}:
+- This ask at ${co.name} so far: ${hist}.
+- ${co.name}'s next proposal filing deadline: ${co.next_deadline ? DL(co.next_deadline) : "not recorded"}.
+- Across AI shareholder proposals (${P.seasons_observed[0]} to ${P.seasons_observed[P.seasons_observed.length - 1]}), counted per company, ask and season: companies committed and the proposal was withdrawn in ${r(E.commitment)} (first filings ${r(E.commitment_first)}, refiles ${r(E.commitment_refile)}); proposals were excluded in ${r(E.exclusion)} (${r(E.exclusion_latest)} in ${E.exclusion_latest.season}, when SEC staff stopped reviewing most exclusions); filers refiled in ${r(E.refile)}.
+- SEC Rule 14a-8(i)(12) lets a company exclude a refile on the same subject if the last vote was under 5%, 15% or 25% (first, second, third attempt).
+
+Agents and their possible moves:
+${seats}
+
+Play one season turn by turn: the proponent files or not; the company engages, opposes or excludes; fund families and proxy advisors decide; the policymaker's rules apply; and the frontier lab reached responds or not. For each turn, give the agent's move and a two-sentence reason tied to the facts. End with the range of outcomes and which facts drove them.`;
+  }
+  function wireRoleplay() {
+    const st = el.querySelector("#sim-rp-status"), pre = el.querySelector("#sim-rp-brief");
+    const fill = () => { pre.textContent = roleplayBrief(); };
+    fill();
+    el.querySelector("details:has(#sim-rp-brief)")?.addEventListener("toggle", fill);
+    el.querySelector("#sim-rp-open").addEventListener("click", () => {
+      const b = roleplayBrief();
+      pre.textContent = b;
+      window.open(`https://claude.ai/new?q=${encodeURIComponent(b)}`, "_blank", "noopener");
+      st.textContent = "Opened in a new tab.";
+    });
+    el.querySelector("#sim-rp-copy").addEventListener("click", async () => {
+      const b = roleplayBrief();
+      pre.textContent = b;
+      try { await navigator.clipboard.writeText(b); st.textContent = "Brief copied."; } catch (e) { st.textContent = "Copy did not work; open Read the brief and select the text."; }
+    });
+  }
   function drawSeat(id) {
     const s = SEATS.find((x) => x.id === id);
     const fams = s.moves.some((m) => m.family) ? famTotals() : "";

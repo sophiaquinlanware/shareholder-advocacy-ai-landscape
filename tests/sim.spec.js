@@ -37,8 +37,13 @@ test("a plan from the planner runs as a scenario with labelled results", async (
   );
   await expect(page.locator("#sim-chart svg.sim-svg")).toBeVisible();
   // "One run" and "The field" are closed by default (module audit, 2026-11-27); open them to check.
-  await page.locator("summary", { hasText: "One run, step by step" }).click();
-  await expect(page.locator(".sim-log li").first()).toBeVisible();
+  // The results can redraw once more just after a run (the planner's plan arriving), which closes the fold, so open
+  // it until it stays open.
+  const runFold = page.locator("details.sim-more", { has: page.locator("#sim-h-log") });
+  await expect(async () => {
+    if (!(await runFold.evaluate((d) => d.open))) await runFold.locator("summary").click();
+    await expect(page.locator(".sim-log li").first()).toBeVisible({ timeout: 1000 });
+  }).toPass({ timeout: 10000 });
   await page.locator("#sim-field-box > summary").click();
   // The field moves back to a recorded season.
   await page.locator("#sim-season").fill("2024");
@@ -99,4 +104,19 @@ test("running the same plans again says so, and a changed plan takes the reader 
   await page.locator("#sim-run").click();
   await expect(page.locator("#sim-status")).toContainText("Results updated below");
   await expect(page.locator("#sim-out h3").first()).toBeFocused();
+});
+
+test("the role-play brief names the plan's company, ask, facts and every actor, and opens in Claude", async ({
+  page,
+}) => {
+  await page.goto("/index.html?plan=microsoft~ask-ai-oversight-reporting#simulate");
+  await page.waitForLoadState("networkidle");
+  const brief = page.locator("#sim-rp-brief");
+  await expect(brief).toContainText("Microsoft (MSFT)");
+  await expect(brief).toContainText("Board oversight and AI transparency reporting");
+  await expect(brief).toContainText("Frontier lab reached");
+  await expect(brief).toContainText("Do not give investment advice");
+  const [popup] = await Promise.all([page.waitForEvent("popup"), page.locator("#sim-rp-open").click()]);
+  expect(popup.url()).toContain("claude.ai/new?q=");
+  await popup.close();
 });

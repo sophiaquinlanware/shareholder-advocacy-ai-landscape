@@ -2,8 +2,18 @@
  "about": "Built by scripts/build_inventory.py from data/instruments.json and data/proposals.json; do not edit.",
  "meta": {
   "last_updated": "2026-11-30",
-  "version": "fe9742e6",
+  "version": "466153e8",
   "changelog": [
+   {
+    "date": "2026-11-30",
+    "version": "466153e8",
+    "note": "263 instruments, 457 instrument-area rows"
+   },
+   {
+    "date": "2026-11-30",
+    "version": "57a5f1e8",
+    "note": "263 instruments, 395 instrument-area rows"
+   },
    {
     "date": "2026-11-30",
     "version": "fe9742e6",
@@ -256,7 +266,16 @@
    "applies_to": "Alphabet",
    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312522167375/d294315d8k.htm",
    "notes": "Completed vote; status null. 2022-06-01 meeting, Proposal 15 (Trillium ESG Global Equity Fund and co-filers, per web search of the 2022 proxy): For 117,998,457, Against 483,701,300 (19.6%; Alphabet totals include 10-vote Class B shares). The resolved clause was not fetched (proxy text truncated); search results describe it as asking for more quantitative and qualitative information on algorithmic systems. Areas empty: no listed effect clearly matches without the clause text. Status: a vote, statement or engagement that took place counts as in force.",
-   "areas": []
+   "areas": [
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "disclosure-accuracy"
+     ],
+     "provision": "Proposal 15 resolved clause (2022 DEF 14A)",
+     "coverage_note": "Asks Alphabet to go beyond existing disclosures with more quantitative and qualitative information on its algorithmic systems, such as ad targeting and delivery, error rates and effects on user speech and experience."
+    }
+   ]
   },
   {
    "id": "amazon-customer-due-diligence-proposal-2021",
@@ -561,7 +580,72 @@
    "applies_to": "AU Member States",
    "url": "https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy",
    "notes": "Adopted by the AU Executive Council at its 45th Ordinary Session, 18-19 July 2024, Accra; published on au.int 9 August 2024. Date uses the last day of the session. The strategy lists risks (bias, disinformation, election manipulation, job displacement) and asks Member States to consider gaps such as labour protections for gig and platform workers, but sets no specific requirement per effect, so areas are empty. Jurisdiction 'Other' per caller instruction although the AU is an intergovernmental body.",
-   "areas": []
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation"
+     ],
+     "provision": "Sec. 2.4.3.4 (Information Integrity, Media and Information Literacy), High-Level Recommendations and Proposed Actions",
+     "coverage_note": "Strategies against AI-driven misinformation, disinformation and hate speech, a legal framework to regulate digital platforms, and media and information literacy policies."
+    },
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "election-deepfakes"
+     ],
+     "provision": "Sec. 2.4.4.2 (Addressing AI Safety and Security), Associated Actions",
+     "coverage_note": "Names synthetic media eroding democratic engagement; designates a centre of excellence to analyse AI risks to political systems and democratic institutions."
+    },
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material"
+     ],
+     "provision": "Sec. 2.4.4.2, High-Level Recommendations",
+     "coverage_note": "Re-align child online safety laws to integrate AI risks (the section names AI child sexual abuse images) and build skills of child protection enforcement bodies."
+    },
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Sec. 2.4.4.1 (Gender Equality, Inclusion and Diversity in AI), Associated Actions; Action area 10(d)",
+     "coverage_note": "Ex-ante and ex-post impact assessments to identify and mitigate adverse impacts of AI systems on women and vulnerable groups; responsible and unbiased use of AI."
+    },
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Sec. 2.4.1 (AI Governance and Regulation), High-Level Recommendations",
+     "coverage_note": "Apply and amend personal data protection laws for AI; protect personal data and apply privacy by design and by default in AI products."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "Sec. 2.4.3.2 (AI Skills and Talent), Associated Actions; Action area 8",
+     "coverage_note": "Assess AI's effect on the African labour market and develop national policy for labour transformations; upskilling and reskilling for jobs at risk."
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons"
+     ],
+     "provision": "Sec. 2.4.4.2, High-Level Recommendations and Associated Actions",
+     "coverage_note": "Expert group to assess AI's impact on peace and security, including autonomous weapon systems and AI in warfare."
+    },
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "cyber-misuse"
+     ],
+     "provision": "Sec. 2.4.4.2, Associated Actions",
+     "coverage_note": "Review and upgrade national cybersecurity capabilities and strategies in line with risks posed by AI, including AI-enabled cyber-attacks."
+    }
+   ]
   },
   {
    "id": "au-esafety-phase2-industry-codes",
@@ -609,7 +693,7 @@
    "date_kind": "announced",
    "applies_to": "developers and deployers of AI in high-risk settings (proposed)",
    "url": "https://consult.industry.gov.au/ai-regulatory-guardrails",
-   "notes": "Proposals paper for mandatory rules (never legislated), classed binding_law as the proposed instrument. Consultation opened 5 September 2024 and closed 4 October 2024. Withdrawn: the consultation page states the government 'will not proceed at this time with previous proposals to introduce mandatory guardrails' and that feedback informed the National AI Plan (2 December 2025). Enforcement null: the paper set out options for mandating the guardrails but no enforcement mechanism was adopted. Guardrail wording from a MinterEllison summary; the paper text itself was not fetched.",
+   "notes": "Proposals paper for mandatory rules (never legislated), classed binding_law as the proposed instrument. Consultation opened 5 September 2024 and closed 4 October 2024. Withdrawn: the consultation page states the government 'will not proceed at this time with previous proposals to introduce mandatory guardrails' and that feedback informed the National AI Plan (2 December 2025). Enforcement null: the paper set out options for mandating the guardrails but no enforcement mechanism was adopted. Guardrail wording from a MinterEllison summary; the paper text itself was not fetched. Enforcement left blank: the proposals paper set out options, including an independent AI regulator, but chose none and set no penalties.",
    "areas": [
     {
      "area": "governance-accountability",
@@ -668,7 +752,7 @@
    "date_kind": "effective",
    "applies_to": "providers of age-restricted social media platforms (under-16 accounts)",
    "url": "https://legislation.gov.au/C2024A00127/asmade/2024-12-10/text/original/epub/OEBPS/document_1/document_1.html",
-   "notes": "s. 63D: providers must take reasonable steps to prevent age-restricted users (under 16) having accounts; s. 63E lets the Minister set the start day (no later than 12 months after commencement). Start date 10 December 2025 from the government age-assurance fact sheet via search and the event source; Pinsent Masons (7 July 2026) reports the law in force and eSafety investigating five platforms. Body-corporate maximum reported as A$49.5 million (150,000 units) by some sources; not verified against the Regulatory Powers Act. Areas empty: the obligation concerns social media accounts, not an AI-specific provision.",
+   "notes": "s. 63D: providers must take reasonable steps to prevent age-restricted users (under 16) having accounts; s. 63E lets the Minister set the start day (no later than 12 months after commencement). Start date 10 December 2025 from the government age-assurance fact sheet via search and the event source; Pinsent Masons (7 July 2026) reports the law in force and eSafety investigating five platforms. Body-corporate maximum reported as A$49.5 million (150,000 units) by some sources; not verified against the Regulatory Powers Act. Areas empty: the obligation concerns social media accounts, not an AI-specific provision. No area: Ss. 63B-63DA require age-restricted social media platforms to take reasonable steps to keep under-16s off accounts and limit data collection for that purpose; no provision mentions or addresses AI.",
    "areas": []
   },
   {
@@ -746,7 +830,7 @@
    "date_kind": "effective",
    "applies_to": "overseas data centers, foundries and chip exporters supplying compute to companies headquartered in Country Group D:5 or Macau; exports to Indonesia, Malaysia, Singapore, Thailand and Brazil",
    "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
-   "notes": "No causality event in this slice; added because data/ai_effects.json (weights-and-compute policy list) already describes this rule under causality_id 'bis-diffusion-rescission'. That tag points at the May 2025 rescission announcement, which this inventory groups under bis-ai-diffusion-rule; reviewer should retag the ai_effects entry to this id or drop this record. Comments due 2027-01-19.",
+   "notes": "Interim final rule; comments due 2027-01-19. Linked to its event on the AI governance map (added 2026-11-30).",
    "areas": [
     {
      "area": "frontier-safety",
@@ -815,16 +899,41 @@
    "jurisdiction_detail": "Brazil",
    "issuer": "Ministry of Science, Technology and Innovation (MCTI)",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "Institui a Estratégia Brasileira de Inteligência Artificial e seus eixos temáticos.",
+   "enforcement_source": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/inteligencia-artificial-estrategia-repositorio",
    "status": "in_force",
    "date": "2021-04-06",
    "date_kind": "effective",
    "applies_to": "Brazilian federal AI policy",
    "url": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/inteligencia-artificial-estrategia-repositorio",
-   "notes": "Instituted by Portaria MCTI 4.617 of 6 April 2021; annex amended by Portaria 4.979 of 13 July 2021. No source found that the portaria was revoked; a Senate document says EBIA 'serviu como base' for the Plano Brasileiro de Inteligência Artificial (PBIA 2024-2028), which suggests the plan builds on rather than repeals it. Enforcement null: government strategy with no company duties; no text found stating legal status. Areas empty: thematic axes not verified from fetched text.",
-   "areas": []
+   "notes": "Instituted by Portaria MCTI 4.617 of 6 April 2021; annex amended by Portaria 4.979 of 13 July 2021. No source found that the portaria was revoked; a Senate document says EBIA 'serviu como base' for the Plano Brasileiro de Inteligência Artificial (PBIA 2024-2028), which suggests the plan builds on rather than repeals it. Enforcement null: government strategy with no company duties; no text found stating legal status. Areas empty: thematic axes not verified from fetched text. Enforcement: Gloss: 'Establishes the Brazilian AI Strategy and its thematic axes' (Portaria 4.617 description on MCTI page); government strategy followed only by a governance group and monitoring reports ('Relatório de Acompanhamento'), no sanctions.",
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Eixo 1 (Legislação, regulação e uso ético), Ações Estratégicas, p. 21; Eixo 2 (Governança de IA), Ações Estratégicas, p. 25",
+     "coverage_note": "Calls for techniques to identify and treat algorithmic bias, funding for fairness research, representative training datasets and open-source tools to detect discriminatory tendencies in data and models."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "Eixo 5 (Força de trabalho e capacitação), pp. 31-33 and Ações Estratégicas, p. 33",
+     "coverage_note": "Axis on jobs at risk from automation; actions on public policy for retraining given new labour-market realities, continuous workforce training and lifelong learning."
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "state-surveillance"
+     ],
+     "provision": "Eixo 9 (Segurança pública), Ações Estratégicas, pp. 47-48",
+     "coverage_note": "Calls for oversight mechanisms for AI in public security, data protection impact reports before AI monitoring, remedies for people under surveillance, a data protection law for public security and published statistics."
+    }
+   ]
   },
   {
    "id": "br-pl-2338-2023",
@@ -1048,15 +1157,15 @@
    "jurisdiction_detail": "Canada",
    "issuer": "Government of Canada (ISED; administered with CIFAR)",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "to strengthen Canada's leadership in AI research and expand the country's pool of skilled experts.",
+   "enforcement_source": "https://ised-isde.canada.ca/site/ai-strategy/en",
    "status": "in_force",
    "date": "2017-03-22",
    "date_kind": "effective",
    "applies_to": "AI research, talent and commercialization funding programs",
    "url": "https://ised-isde.canada.ca/site/ai-strategy/en",
-   "notes": "Funding strategy: Budget 2017 proposed $125 million 'to launch a Pan-Canadian Artificial Intelligence Strategy for research and talent' (budget.canada.ca chap. 1). Phase I 2017-2022; Phase II 2021-2031 ($443.8M Budget 2021, $174M 2024 Fall Economic Statement) per ISED page last modified July 2026. Enforcement null: a funding program with no duties on companies; no text found stating its legal status. Areas empty: no provision addressing an effect. Date: Budget 2017 chapter page 'Date modified: 2017-03-22'.",
+   "notes": "Funding strategy: Budget 2017 proposed $125 million 'to launch a Pan-Canadian Artificial Intelligence Strategy for research and talent' (budget.canada.ca chap. 1). Phase I 2017-2022; Phase II 2021-2031 ($443.8M Budget 2021, $174M 2024 Fall Economic Statement) per ISED page last modified July 2026. Enforcement null: a funding program with no duties on companies; no text found stating its legal status. Areas empty: no provision addressing an effect. Date: Budget 2017 chapter page 'Date modified: 2017-03-22'. Enforcement: Funding programme for research, talent, commercialization and standards (ISED page); places no duties on companies and has no sanctions. No area: Funding programme: Phase II pillars are Commercialization, Standards (Standards Council of Canada) and Talent and Research; none is devoted to a listed effect (ISED strategy page read; CAISI is listed as a separate initiative, not part of the strategy).",
    "areas": []
   },
   {
@@ -1421,15 +1530,15 @@
    "jurisdiction_detail": "China",
    "issuer": "National People's Congress",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "开展规划实施情况动态监测、中期评估和总结评估，加强形势跟踪和风险研判",
+   "enforcement_source": "https://www.gov.cn/yaowen/liebiao/202603/content_7062633.htm",
    "status": "in_force",
    "date": "2026-03-12",
    "date_kind": "effective",
    "applies_to": "government bodies (national development plan 2026-2030)",
    "url": "https://www.gov.cn/yaowen/liebiao/202603/content_7062633.htm",
-   "notes": "Approved by the NPC on 2026-03-12; full text published 2026-03-13 on gov.cn (Xinhua). Ch. 14 s. 2 also calls for improving AI laws and ethics. A national plan, so soft_law; enforcement null as it states no legal force for companies.",
+   "notes": "Approved by the NPC on 2026-03-12; full text published 2026-03-13 on gov.cn (Xinhua). Ch. 14 s. 2 also calls for improving AI laws and ethics. A national plan, so soft_law; enforcement null as it states no legal force for companies. Enforcement: National plan; Part 18 provides only monitoring, mid-term and final evaluation and audit/discipline oversight of implementation, no sanctions on companies (gloss: 'carry out dynamic monitoring, mid-term and summary evaluation of plan implementation'); quote from the plan itself.",
    "areas": [
     {
      "area": "information-democracy",
@@ -1466,15 +1575,15 @@
    "jurisdiction_detail": "China",
    "issuer": "Cyberspace Administration of China; NDRC; MIIT",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "建立并完善智能体发展评价指标体系，加强智能体规范应用与创新发展的监测评估、滚动实施和动态调整。",
+   "enforcement_source": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm",
    "status": "in_force",
    "date": "2026-05-08",
    "date_kind": "effective",
    "applies_to": "developers, providers and users of AI agents in China",
    "url": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm",
-   "notes": "Chinese title 《智能体规范应用与创新发展实施意见》. The page does not name issuers in a header; Section 6 names CAC, NDRC and MIIT as leads. It states it implements the State Council AI Plus opinions. Enforcement null: the text does not state legal force.",
+   "notes": "Chinese title 《智能体规范应用与创新发展实施意见》. The page does not name issuers in a header; Section 6 names CAC, NDRC and MIIT as leads. It states it implements the State Council AI Plus opinions. Enforcement null: the text does not state legal force. Enforcement: Implementation opinions; safeguards section names only coordination by CAC/NDRC/MIIT and monitoring/evaluation (gloss: 'build an evaluation indicator system, strengthen monitoring and evaluation'); s.14 mentions credit sanctions 'per law' but creates none; quote from the instrument.",
    "areas": [
     {
      "area": "frontier-safety",
@@ -1533,15 +1642,15 @@
    "jurisdiction_detail": "China",
    "issuer": "NDRC; National Energy Administration; MIIT; National Data Administration",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "开展行动方案实施情况动态监测",
+   "enforcement_source": "https://www.nea.gov.cn/20260508/4dae97ca01d348e4871bb8654be34b3a/c.html",
    "status": "in_force",
    "date": "2026-04-08",
    "date_kind": "effective",
    "applies_to": "new and expanded computing facilities and the energy sector in China",
    "url": "https://www.nea.gov.cn/20260508/4dae97ca01d348e4871bb8654be34b3a/c.html",
-   "notes": "Chinese title 《关于促进人工智能与能源双向赋能的行动方案》. Grid cost allocation is not addressed. Enforcement null: no statement of legal force or penalties in the fetched text.",
+   "notes": "Chinese title 《关于促进人工智能与能源双向赋能的行动方案》. Grid cost allocation is not addressed. Enforcement null: no statement of legal force or penalties in the fetched text. Enforcement: Action plan; implementation section (Sec. 10) provides NEA-led organisation and dynamic monitoring only, no penalties (gloss: 'carry out dynamic monitoring of the action plan's implementation'); quote from the instrument.",
    "areas": [
     {
      "area": "physical-footprint",
@@ -1610,15 +1719,15 @@
    "jurisdiction_detail": "China",
    "issuer": "National New Generation AI Governance Expert Committee (Ministry of Science and Technology)",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "提出了人工智能治理的框架和行动指南",
+   "enforcement_source": "https://www.most.gov.cn/kjbgz/201906/t20190617_147107.html",
    "status": "in_force",
    "date": "2019-06-17",
    "date_kind": "effective",
    "applies_to": "all parties involved in AI development",
    "url": "https://www.most.gov.cn/kjbgz/201906/t20190617_147107.html",
-   "notes": "Chinese title 《新一代人工智能治理原则——发展负责任的人工智能》. Eight principles. Enforcement null: no statement of legal force in the text; no penalties. No withdrawal found.",
+   "notes": "Chinese title 《新一代人工智能治理原则——发展负责任的人工智能》. Eight principles. Enforcement null: no statement of legal force in the text; no penalties. No withdrawal found. Enforcement: Expert-committee principles describing themselves as a governance framework and action guide, no penalties or enforcement body (gloss: 'puts forward a framework and action guidelines for AI governance'); quote from the instrument.",
    "areas": [
     {
      "area": "people-using-ai",
@@ -1648,15 +1757,15 @@
    "jurisdiction_detail": "China",
    "issuer": "State Council",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "国家发展改革委要加强统筹协调，推动形成工作合力。",
+   "enforcement_source": "https://www.gov.cn/zhengce/content/202508/content_7037861.htm",
    "status": "in_force",
    "date": "2025-08-26",
    "date_kind": "effective",
    "applies_to": "government bodies (national AI adoption policy)",
    "url": "https://www.gov.cn/zhengce/content/202508/content_7037861.htm",
-   "notes": "Chinese short title 《关于深入实施\"人工智能+\"行动的意见》; dated 2025-08-21, published 2025-08-26. Targets above 70% uptake of new smart devices and agents by 2027 and above 90% by 2030. Enforcement null: an industrial policy with no statement of legal force or penalties.",
+   "notes": "Chinese short title 《关于深入实施\"人工智能+\"行动的意见》; dated 2025-08-21, published 2025-08-26. Targets above 70% uptake of new smart devices and agents by 2027 and above 90% by 2030. Enforcement null: an industrial policy with no statement of legal force or penalties. Enforcement: State Council policy opinions; the 组织实施 section only assigns NDRC coordination and local implementation, no penalties (gloss: 'NDRC shall strengthen overall coordination'); quote from the instrument.",
    "areas": [
     {
      "area": "work-economy",
@@ -1753,15 +1862,15 @@
    "jurisdiction_detail": "China",
    "issuer": "Ministry of Commerce; Ministry of Science and Technology",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "regulator_with_penalties",
+   "enforcement_quote": "未经许可擅自进口或者出口属于限制进出口的技术 … 处违法所得1倍以上5倍以下的罚款",
+   "enforcement_source": "https://www.ncsti.gov.cn/zcfg/flfg/202104/t20210416_29980.html",
    "status": "proposed",
    "date": "2026-10-16",
    "date_kind": "announced",
    "applies_to": "exporters of listed AI technologies (large models, agents, computing clusters, information processing) from China",
    "url": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_05e2643a8ca04eb9adf9dd0542991fe4.html",
-   "notes": "Public comment ran 2026-10-16 to 2026-11-15; no final catalogue was found as of 2026-11-30 (single search). The interim registration duty applies from publication. instrument_type reflects the catalogue once adopted. Enforcement null: the announcement contains no penalty language.",
+   "notes": "Public comment ran 2026-10-16 to 2026-11-15; no final catalogue was found as of 2026-11-30 (single search). The interim registration duty applies from publication. instrument_type reflects the catalogue once adopted. Enforcement null: the announcement contains no penalty language. Enforcement: Draft catalogue made under the Foreign Trade Law and the Regulations on Technology Import and Export Administration (announcement's own legal basis); quote is Art. 43 of those Regulations (2020 rev., reproduced on ncsti.gov.cn): MOFCOM warning, confiscation, fine of 1-5x illegal gains, criminal offence (smuggling) for serious cases; announcement itself has no penalty text.",
    "areas": [
     {
      "area": "frontier-safety",
@@ -1782,15 +1891,15 @@
    "jurisdiction_detail": "China",
    "issuer": "17 Chinese AI companies including DeepSeek, convened by the AI Industry Alliance (AIIA) and CAICT",
    "instrument_type": "voluntary_commitment",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "self_reported",
+   "enforcement_quote": "Proactively disclose safety and security governance measures and improve transparency for all stakeholders.",
+   "enforcement_source": "https://agora.eto.tech/instrument/1831",
    "status": "in_force",
    "date": null,
    "date_kind": "announced",
    "applies_to": "signatory Chinese AI companies",
    "url": "https://carnegieendowment.org/research/2025/01/deepseek-and-other-chinese-firms-converge-with-western-companies-on-ai-promises",
-   "notes": "Chinese title 《人工智能安全承诺》. Official text is on a WeChat page that blocked automated access; URL and content are from Carnegie's January 2025 analysis. Date null: sources give only 'December 2024'. Signatory count (DeepSeek plus 16 others) from Carnegie, which also says 'sixteen new' companies elsewhere. Enforcement null: no source states whether signatories report or undergo review. Status: still current per the July 2025 framework, which says it builds on these commitments; no withdrawal found.",
+   "notes": "Chinese title 《人工智能安全承诺》. Official text is on a WeChat page that blocked automated access; URL and content are from Carnegie's January 2025 analysis. Date null: sources give only 'December 2024'. Signatory count (DeepSeek plus 16 others) from Carnegie, which also says 'sixteen new' companies elsewhere. Enforcement null: no source states whether signatories report or undergo review. Status: still current per the July 2025 framework, which says it builds on these commitments; no withdrawal found. Enforcement: Voluntary industry self-regulation; signatories commit to disclose their own safety governance measures (Commitment V), no enforcement body or external review; quote is from the commitment text as reproduced in English by ETO AGORA (official WeChat original not fetched).",
    "areas": [
     {
      "area": "frontier-safety",
@@ -1905,7 +2014,7 @@
    "date_kind": "effective",
    "applies_to": "network operators in China; Art. 20 sets state duties on AI",
    "url": "https://www.news.cn/politics/20251029/2ec381412f8a4b2381f350ba5d664f30/c.html",
-   "notes": "Chinese short title 《网络安全法》. Record covers the Cybersecurity Law as amended by the Decision of 2025-10-28, effective 2026-01-01 (confirmed in the Xinhua republication of the amended text). New Art. 20 commits the state to AI research, training data and compute infrastructure, AI ethics norms, and risk monitoring, assessment and safety supervision; it sets no company duty on a specific effect, so areas is empty. Penalty quote is amended Art. 61 (fines up to 10 million yuan for especially serious harm). npc.gov.cn failed TLS from this session; the official text was read on news.cn (Xinhua). Status source: CAC interpretation article of 2026-01-02 (search result; not fetched in full).",
+   "notes": "Chinese short title 《网络安全法》. Record covers the Cybersecurity Law as amended by the Decision of 2025-10-28, effective 2026-01-01 (confirmed in the Xinhua republication of the amended text). New Art. 20 commits the state to AI research, training data and compute infrastructure, AI ethics norms, and risk monitoring, assessment and safety supervision; it sets no company duty on a specific effect, so areas is empty. Penalty quote is amended Art. 61 (fines up to 10 million yuan for especially serious harm). npc.gov.cn failed TLS from this session; the official text was read on news.cn (Xinhua). Status source: CAC interpretation article of 2026-01-02 (search result; not fetched in full). No area: New Art. 20 is a general state commitment to AI R&D, training data and compute infrastructure, ethics norms and 'risk monitoring, assessment and safety supervision' without naming any specific effect; other amendments (Art. 3, Art. 42 para. 2 on personal information, Art. 61 penalties) are not AI-specific.",
    "areas": []
   },
   {
@@ -1984,15 +2093,15 @@
    "jurisdiction_detail": "China",
    "issuer": "State Administration for Market Regulation; Standardization Administration of China",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "regulator_with_penalties",
+   "enforcement_quote": "生产、销售、进口产品或者提供服务不符合强制性标准的 … 构成犯罪的，依法追究刑事责任",
+   "enforcement_source": "https://www.cnipa.gov.cn/art/2019/7/29/art_104_67809.html",
    "status": "in_force",
    "date": "2022-11-01",
    "date_kind": "effective",
    "applies_to": "new, rebuilt and expanded data centers in China (edge data centers excluded)",
    "url": "https://openstd.samr.gov.cn/bzgk/gb/std_list?p.p1=0&p.p2=GB%2040879-2021",
-   "notes": "Chinese title 《数据中心能效限定值及能效等级》. The national standards platform lists it as mandatory (强制性), current (现行), published 2021-10-11, implemented 2022-11-01. Enforcement is null: the standard text could not be fetched (chinesestandard.net returned 403) and no penalty clause was sourced; penalties for mandatory standards come from other laws not checked here. The clause number for the limit values and the scope wording are from search summaries of the English translation, not the fetched text.",
+   "notes": "Chinese title 《数据中心能效限定值及能效等级》. The national standards platform lists it as mandatory (强制性), current (现行), published 2021-10-11, implemented 2022-11-01. Enforcement is null: the standard text could not be fetched (chinesestandard.net returned 403) and no penalty clause was sourced; penalties for mandatory standards come from other laws not checked here. The clause number for the limit values and the scope wording are from search summaries of the English translation, not the fetched text. Enforcement: Mandatory national standard; breach is enforced under the Standardization Law (2017 rev.) Art. 37, which routes cases to product-quality/consumer laws for penalties, credit-record disclosure and criminal liability; quote from that law (reproduced on cnipa.gov.cn), not from the standard.",
    "areas": [
     {
      "area": "physical-footprint",
@@ -2089,15 +2198,15 @@
    "jurisdiction_detail": "China",
    "issuer": "Government of China (published by the Ministry of Foreign Affairs)",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "we hereby put forward the Global AI Governance Action Plan, calling on all parties to take concrete and effective actions in advancing global AI development and governance",
+   "enforcement_source": "https://www.mfa.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html",
    "status": "in_force",
    "date": "2025-07-26",
    "date_kind": "effective",
    "applies_to": "states and international partners (diplomatic plan)",
    "url": "https://www.mfa.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html",
-   "notes": "13-point plan released at the 2025 World AI Conference. Enforcement null: no statement of legal force and no company duties. Labour and frontier/catastrophic risk are not addressed per the fetched text.",
+   "notes": "13-point plan released at the 2025 World AI Conference. Enforcement null: no statement of legal force and no company duties. Labour and frontier/catastrophic risk are not addressed per the fetched text. Enforcement: Instrument itself: a diplomatic action plan that calls on parties to act; no duties, sanctions or enforcement body.",
    "areas": [
     {
      "area": "physical-footprint",
@@ -2136,15 +2245,15 @@
    "jurisdiction_detail": "China",
    "issuer": "Government of China",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "我们欢迎各国政府、国际组织、企业、科研院校、民间机构和公民个人等各主体秉持共商共建共享的理念，协力共同促进人工智能治理。",
+   "enforcement_source": "https://www.cac.gov.cn/2023-10/18/c_1699291032884978.htm",
    "status": "in_force",
    "date": "2023-10-18",
    "date_kind": "effective",
    "applies_to": "states (diplomatic statement)",
    "url": "https://www.cac.gov.cn/2023-10/18/c_1699291032884978.htm",
-   "notes": "Chinese title 《全球人工智能治理倡议》. The text is unnumbered, so provisions name the paragraph topic. Enforcement null: a diplomatic initiative with no statement of legal force and no duties on companies.",
+   "notes": "Chinese title 《全球人工智能治理倡议》. The text is unnumbered, so provisions name the paragraph topic. Enforcement null: a diplomatic initiative with no statement of legal force and no duties on companies. Enforcement: Instrument itself (倡议, initiative): 'we welcome all actors ... to jointly promote AI governance'; an invitation to cooperate with no sanctions or enforcement body.",
    "areas": [
     {
      "area": "customer-use",
@@ -2190,15 +2299,15 @@
    "jurisdiction_detail": "China",
    "issuer": "NDRC; MIIT; National Energy Administration; National Data Administration",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "为推动数据中心绿色低碳发展，加快节能降碳改造和用能设备更新，支撑完成“十四五”能耗强度降低约束性指标，制定本行动计划。",
+   "enforcement_source": "https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf",
    "status": "in_force",
    "date": "2024-07-23",
    "date_kind": "effective",
    "applies_to": "data centers in China, especially new and expanded large data centers",
    "url": "https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf",
-   "notes": "Chinese title 《数据中心绿色低碳发展专项行动计划》. The gov.cn PDF could not be parsed in this session; provisions come from the NDRC commentary of 2024-07-30 (attributing measures to the plan) and search summaries (PUE 1.5, renewable growth). The PUE 1.25/1.2 figures in the input event were not confirmed; one search summary said 1.25 does not appear. Targets run to end-2025; the plan has not been reported withdrawn. Enforcement null: no statement of legal force sourced.",
+   "notes": "Chinese title 《数据中心绿色低碳发展专项行动计划》. The gov.cn PDF could not be parsed in this session; provisions come from the NDRC commentary of 2024-07-30 (attributing measures to the plan) and search summaries (PUE 1.5, renewable growth). The PUE 1.25/1.2 figures in the input event were not confirmed; one search summary said 1.25 does not appear. Targets run to end-2025; the plan has not been reported withdrawn. Enforcement null: no statement of legal force sourced. Enforcement: Instrument itself ('this action plan is formulated'); sets no penalties. Its 组织实施 section (point 4(3)) tells energy-saving authorities to step up inspection and 依法依规严肃处理 violations, i.e. under existing energy-conservation law, which the plan does not name and was not fetched.",
    "areas": [
     {
      "area": "physical-footprint",
@@ -2280,15 +2389,15 @@
    "jurisdiction_detail": "China",
    "issuer": "State Council",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "建立年度评估、中期评估等规划实施情况的监测评估机制。",
+   "enforcement_source": "https://www.gov.cn/zhengce/content/2017-07/20/content_5211996.htm",
    "status": "in_force",
    "date": "2017-07-08",
    "date_kind": "effective",
    "applies_to": "government bodies (national AI development policy)",
    "url": "https://www.gov.cn/zhengce/content/2017-07/20/content_5211996.htm",
-   "notes": "Chinese short title 《新一代人工智能发展规划》; dated 2017-07-08, published 2017-07-20. Its 2025 goal is to initially establish AI laws, ethical norms and policy and AI safety assessment capacity. Enforcement null: the text has no statement on legal force; it is a State Council plan with no company duties or penalties. No withdrawal found.",
+   "notes": "Chinese short title 《新一代人工智能发展规划》; dated 2017-07-08, published 2017-07-20. Its 2025 goal is to initially establish AI laws, ethical norms and policy and AI safety assessment capacity. Enforcement null: the text has no statement on legal force; it is a State Council plan with no company duties or penalties. No withdrawal found. Enforcement: Instrument itself, 组织实施 section: 'establish annual and mid-term monitoring and evaluation of plan implementation'; a State Council plan with monitoring only, no penalties of its own.",
    "areas": [
     {
      "area": "work-economy",
@@ -2317,15 +2426,15 @@
    "jurisdiction_detail": "China",
    "issuer": "National Financial Regulatory Administration",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "对政策落实不到位、执行走偏等问题及时予以纠正，对违规行为严肃查处。",
+   "enforcement_source": "https://www.hunan.gov.cn/zqt/zcsd/202606/t20260622_34008933.html",
    "status": "in_force",
    "date": "2026-06-18",
    "date_kind": "effective",
    "applies_to": "banks and insurers in China using AI",
    "url": "https://www.news.cn/tech/20260618/52e251c6c92a4059bae3936266172a6e/c.html",
-   "notes": "Chinese title 《关于银行业保险业人工智能安全开发应用的指导意见》. URL is the Xinhua report; the NFRA original and document number were not fetched. Point numbers not available. The report says regulators will strengthen guidance and supervision and 'seriously investigate violations', but the guidance's legal force is not stated, so enforcement is null and it is classed as soft_law (regulatory guidance).",
+   "notes": "Chinese title 《关于银行业保险业人工智能安全开发应用的指导意见》. URL is the Xinhua report; the NFRA original and document number were not fetched. Point numbers not available. The report says regulators will strengthen guidance and supervision and 'seriously investigate violations', but the guidance's legal force is not stated, so enforcement is null and it is classed as soft_law (regulatory guidance). Enforcement: Instrument itself (Jinfa [2026] No. 8, Art. 27; Hunan government reproduction of full text, NFRA page did not render): says violations will be 'seriously investigated' but sets no penalty and names no statute; sanctions would come separately from NFRA powers under banking/insurance law (not fetched). Art. 29 also requires reporting public/high-risk GenAI use to NFRA.",
    "areas": [
     {
      "area": "governance-accountability",
@@ -2376,15 +2485,15 @@
    "jurisdiction_detail": "China",
    "issuer": "Ministry of Commerce",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "regulator_with_penalties",
+   "enforcement_quote": "出口经营者有下列行为之一的，责令停止违法行为，没收违法所得，违法经营额五十万元以上的，并处违法经营额五倍以上十倍以下罚款",
+   "enforcement_source": "https://www.mofcom.gov.cn/zfxxgk/gkml/art/2020/art_76b5fa416a4c42afa8af295eefffdffc.html",
    "status": "adopted_not_yet_in_force",
    "date": "2025-10-09",
    "date_kind": "announced",
    "applies_to": "foreign exporters of items containing or made with Chinese-origin rare earths or rare earth technology",
    "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2025/art_7fc9bff0fb4546ecb02f66ee77d0e5f6.html",
-   "notes": "Part 1(3) took effect on publication (2025-10-09) and parts 1(1)-(2) were due 2025-12-01. MOFCOM/GAC Announcement 2025 No. 70 suspended it from 2025-11-07 to 2026-11-10, and MOFCOM/GAC Announcement 2026 No. 58 extends the suspension from 2026-11-11 to 2027-01-10 (per SMM news report; MOFCOM page for No. 58 not fetched). Status set to adopted_not_yet_in_force because the measure is adopted but suspended and not applying as of November 2026; it is not withdrawn. Enforcement null: the announcement has no liability clause (it relies on the Export Control Law, not quoted here).",
+   "notes": "Part 1(3) took effect on publication (2025-10-09) and parts 1(1)-(2) were due 2025-12-01. MOFCOM/GAC Announcement 2025 No. 70 suspended it from 2025-11-07 to 2026-11-10, and MOFCOM/GAC Announcement 2026 No. 58 extends the suspension from 2026-11-11 to 2027-01-10 (per SMM news report; MOFCOM page for No. 58 not fetched). Status set to adopted_not_yet_in_force because the measure is adopted but suspended and not applying as of November 2026; it is not withdrawn. Enforcement null: the announcement has no liability clause (it relies on the Export Control Law, not quoted here). Enforcement: Quote from the PRC Export Control Law Art. 34 (MOFCOM full text), the law Announcement No. 61 of 2025 cites as its basis ('根据《中华人民共和国出口管制法》'); fines 5-10x turnover, licence revocation; Art. 44 covers overseas organisations. The announcement itself has no liability clause.",
    "areas": [
     {
      "area": "physical-footprint",
@@ -2421,15 +2530,15 @@
    "jurisdiction_detail": "China",
    "issuer": "Supreme People's Court",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "指导各级人民法院依法审理涉人工智能纠纷案件",
+   "enforcement_source": "https://www.court.gov.cn/zixun/xiangqing/511101.html",
    "status": "in_force",
    "date": "2026-09-07",
    "date_kind": "effective",
    "applies_to": "people's courts hearing AI-related disputes",
    "url": "https://www.court.gov.cn/zixun/xiangqing/511101.html",
-   "notes": "Chinese title 《最高人民法院关于依法审理涉人工智能纠纷案件的意见》, 24 articles. Classed as soft_law: it is an SPC opinion (judicial policy document) guiding courts, not a formal judicial interpretation or a ruling; the text does not state its binding force. The reviewer may prefer binding_law. Art. 4 covers voice and image cloning without consent (personality rights; not tagged). Enforcement null for that reason.",
+   "notes": "Chinese title 《最高人民法院关于依法审理涉人工智能纠纷案件的意见》, 24 articles. Classed as soft_law: it is an SPC opinion (judicial policy document) guiding courts, not a formal judicial interpretation or a ruling; the text does not state its binding force. The reviewer may prefer binding_law. Art. 4 covers voice and image cloning without consent (personality rights; not tagged). Enforcement null for that reason. Enforcement: Instrument itself: judicial policy 'guiding courts at all levels in hearing AI dispute cases'; creates no new sanctions; liability applied by courts under existing laws (Art. 19 points to court fines for evidence fabrication under procedure law).",
    "areas": [
     {
      "area": "people-using-ai",
@@ -2579,15 +2688,15 @@
    "jurisdiction_detail": "Colorado",
    "issuer": "Colorado General Assembly; Governor of Colorado",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "regulator_with_penalties",
+   "enforcement_quote": "NOTWITHSTANDING SECTION 6-1-103, THE ATTORNEY GENERAL HAS EXCLUSIVE AUTHORITY TO ENFORCE THIS PART 17.",
+   "enforcement_source": "https://leg.colorado.gov/bill_files/47770/download",
    "status": "withdrawn",
    "date": "2024-05-17",
    "date_kind": "announced",
    "applies_to": "developers and deployers of high-risk AI systems used in consequential decisions in Colorado",
    "url": "https://leg.colorado.gov/bills/sb24-205",
-   "notes": "Signed 17 May 2024. SB 25B-004 (signed 28 Aug 2025) delayed its requirements to 30 Jun 2026. Repealed and reenacted by SB 26-189, signed 14 May 2026, before the requirements applied; it never took effect. Withdrawal date 14 May 2026. Enforcement left null because the act was withdrawn before applying and its penalty text was not fetched (sources say AG-only enforcement). Section numbers not fetched; provision describes duties as summarised by Holland & Knight and EPIC.",
+   "notes": "Signed 17 May 2024. SB 25B-004 (signed 28 Aug 2025) delayed its requirements to 30 Jun 2026. Repealed and reenacted by SB 26-189, signed 14 May 2026, before the requirements applied; it never took effect. Withdrawal date 14 May 2026. Enforcement left null because the act was withdrawn before applying and its penalty text was not fetched (sources say AG-only enforcement). Section numbers not fetched; provision describes duties as summarised by Holland & Knight and EPIC. Enforcement: Quote from the signed act itself (C.R.S. 6-1-1706); Attorney General enforces exclusively and a violation is an unfair trade practice under the Colorado Consumer Protection Act (s. 6-1-105(1)(hhhh)); act was repealed and reenacted by SB 26-189 before it applied.",
    "areas": [
     {
      "area": "people-using-ai",
@@ -2675,7 +2784,42 @@
    "applies_to": "federal government research, funding and policy measures",
    "url": "https://www.bundesregierung.de/breg-de/aktuelles/ki-als-markenzeichen-fuer-deutschland-1549732",
    "notes": "One instrument: the 2 December 2020 cabinet decision is a 'Fortschreibung' (update) of the 2018 strategy that raised funding to 2025 from three to five billion euros. Enforcement quote shows it is a federal spending plan; no binding duties found. Areas empty: the pages read describe funding, research, skills and a framework for trustworthy AI, with no provision addressing a listed effect; the strategy PDF was not read. Status: not found to be withdrawn; since 30 July 2025 the Hightech Agenda Deutschland names AI as a key technology, and the EFI commission (2026) called for the AI strategy to be revised (search results), so it may be dormant.",
-   "areas": []
+   "areas": [
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "2018 strategy, Handlungsfeld 3.5 (Arbeitswelt und Arbeitsmarkt: Strukturwandel gestalten), pp. 25-28",
+     "coverage_note": "Sets up an AI observatory on labour-market effects and a national further-training strategy, including retraining support for workers whose tasks can be replaced by AI."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "2018 strategy, Handlungsfeld 3.9 (Ordnungsrahmen anpassen), measure on text and data mining, p. 40",
+     "coverage_note": "Commits to adapting copyright law to allow text and data mining for machine learning while balancing rights holders' interests, with remuneration claims where licensing fails."
+    },
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination",
+      "privacy-training-data"
+     ],
+     "provision": "2018 strategy, Handlungsfeld 3.9 (Ordnungsrahmen anpassen), measures on the legal framework for data use and on transparency against discrimination, pp. 38-40",
+     "coverage_note": "Commits to reviewing data protection law for gaps on algorithms and AI, and to examining transparency, auditing and oversight bodies to protect against bias and discrimination in algorithmic decision systems."
+    },
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions"
+     ],
+     "provision": "2020 Fortschreibung, Forschung chapter, measure 'KI umweltverträglich gestalten', p. 17",
+     "coverage_note": "Funds energy- and resource-efficient AI hardware and commits to a concept for environmental impact assessment of AI, including CO2 effects and rebound effects."
+    }
+   ]
   },
   {
    "id": "delaware-sb21",
@@ -2686,15 +2830,15 @@
    "jurisdiction_detail": "Delaware",
    "issuer": "Delaware General Assembly; Governor of Delaware",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "A controlling stockholder transaction (other than any going private transaction) may not be the subject of equitable relief",
+   "enforcement_source": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentSessionLaw?sessionLawId=141930&docTypeId=13&sessionLawName=chp6",
    "status": "in_force",
    "date": "2025-03-25",
    "date_kind": "effective",
    "applies_to": "Delaware corporations, their directors, officers and controlling stockholders",
    "url": "https://news.delaware.gov/2025/03/26/governor-meyer-signs-sb21-strengthening-delaware-corporate-law/",
-   "notes": "Empty areas: corporate law on conflict-transaction safe harbors, controlling stockholder liability (s. 144) and books-and-records inspection (s. 220); no provision addresses an AI effect. Signed 25 Mar 2025 per LegiScan (Governor's release dated 26 Mar says 'tonight'); immediately effective per Harvard Forum summary. Delaware Supreme Court upheld it on 27 Feb 2026 (Rutledge v. Clearway Energy Group). Enforcement null: enforced through private litigation in Delaware courts; no regulator and no quotable statement. url is the Governor's official release; the legis.delaware.gov bill page was not fetched; status source seen in search results.",
+   "notes": "Empty areas: corporate law on conflict-transaction safe harbors, controlling stockholder liability (s. 144) and books-and-records inspection (s. 220); no provision addresses an AI effect. Signed 25 Mar 2025 per LegiScan (Governor's release dated 26 Mar says 'tonight'); immediately effective per Harvard Forum summary. Delaware Supreme Court upheld it on 27 Feb 2026 (Rutledge v. Clearway Energy Group). Enforcement null: enforced through private litigation in Delaware courts; no regulator and no quotable statement. url is the Governor's official release; the legis.delaware.gov bill page was not fetched; status source seen in search results. Enforcement: No regulator or penalty; enforced by private suit in court (Court of Chancery), the act limiting judicial remedies; quote from the act itself (85 Del. Laws c. 6, SS 1 for SB 21, amended DGCL s. 144(b)). Not tagged to an area: a shareholder-process or amending rule, not about AI, or already counted through the instruments it amends.",
    "areas": []
   },
   {
@@ -2706,15 +2850,15 @@
    "jurisdiction_detail": "Global (company policy)",
    "issuer": "The Walt Disney Company",
    "instrument_type": "voluntary_commitment",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "The central review process, described above, is led by an interdisciplinary team of business executives, who also are responsible for providing appropriate updates to executive management and the Board.",
+   "enforcement_source": "https://impact.disney.com/app/uploads/2025/05/Responsible-AI-Use-Topic-Brief.pdf",
    "status": "in_force",
    "date": null,
    "date_kind": "announced",
    "applies_to": "Disney's use of AI",
    "url": "https://impact.disney.com/app/uploads/2025/05/Responsible-AI-Use-Topic-Brief.pdf",
-   "notes": "From data/commitments.json dis-2024-afl-ai-disclosure. The commitment was reported second-hand: FTI Consulting on the Harvard Law School Forum (2024-09-29), citing Responsible Investor, says AFL-CIO withdrew its 2024 proposal after Disney committed to enhance AI disclosure. Terms and date not public (date null). The topic brief is marked 'As of 5/22/26'. Enforcement null: terms not public, and no reporting or review mechanism is stated in the brief.",
+   "notes": "From data/commitments.json dis-2024-afl-ai-disclosure. The commitment was reported second-hand: FTI Consulting on the Harvard Law School Forum (2024-09-29), citing Responsible Investor, says AFL-CIO withdrew its 2024 proposal after Disney committed to enhance AI disclosure. Terms and date not public (date null). The topic brief is marked 'As of 5/22/26'. Enforcement null: terms not public, and no reporting or review mechanism is stated in the brief. Enforcement: Company text itself: internal review with updates to management and the Board only; no commitment to publish or report externally, no outside audit.",
    "areas": [
     {
      "area": "people-using-ai",
@@ -2844,7 +2988,18 @@
    "applies_to": "EU institutions and Member States (plan for compute, data, skills and AI adoption)",
    "url": "https://digital-strategy.ec.europa.eu/en/library/ai-continent-action-plan",
    "notes": "Commission Communication dated 9 Apr 2025; sets out actions and announces the Cloud and AI Development Act and Water Resilience Strategy, but places no requirements on companies, so no areas tagged. The quote shows it is a statement of planned actions; it does not use the word non-binding. No withdrawal found.",
-   "areas": []
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "water",
+      "emissions"
+     ],
+     "provision": "Sec. 1.3 (Establish the support framework for boosting EU cloud and data centre capacity) and Key Commission actions; Sec. 1.2",
+     "coverage_note": "Data centres and AI Gigafactories to meet energy and water efficiency requirements; an energy-sector roadmap on integrating data centres into the grid given impacts on consumption, other users and decarbonisation; Water Resilience Strategy to cut their water footprint."
+    }
+   ]
   },
   {
    "id": "eu-ai-omnibus",
@@ -3386,7 +3541,7 @@
    "date_kind": "effective",
    "applies_to": "companies under the CSRD and the CSDDD",
    "url": "https://data.consilium.europa.eu/doc/document/ST-16159-2025-REV-1/en/pdf",
-   "notes": "Amends Directives 2006/43/EC, 2013/34/EU, (EU) 2022/2464 and (EU) 2024/1760. Published OJ 26 February 2026, in force 18 March 2026 (Commission CSDDD page). Raises CSRD scope to over 1,000 employees and EUR 450 million turnover; CSDDD to 5,000 employees and EUR 1.5 billion; deletes CSDDD Art. 22 transition plan duty; removes the harmonised civil liability regime; sets the CSDDD fine cap at 3% of net worldwide turnover (down from a minimum maximum of 5%, per Latham & Watkins). url is the Council final compromise text (ST 16159/1/25 REV 1, 9 December 2025) because the EUR-Lex OJ text could not be fetched; the OJ text would be at https://eur-lex.europa.eu/eli/dir/2026/470/oj (not opened). Areas empty to avoid double-counting: the changed provisions are tagged in eu-csrd and eu-csddd.",
+   "notes": "Amends Directives 2006/43/EC, 2013/34/EU, (EU) 2022/2464 and (EU) 2024/1760. Published OJ 26 February 2026, in force 18 March 2026 (Commission CSDDD page). Raises CSRD scope to over 1,000 employees and EUR 450 million turnover; CSDDD to 5,000 employees and EUR 1.5 billion; deletes CSDDD Art. 22 transition plan duty; removes the harmonised civil liability regime; sets the CSDDD fine cap at 3% of net worldwide turnover (down from a minimum maximum of 5%, per Latham & Watkins). url is the Council final compromise text (ST 16159/1/25 REV 1, 9 December 2025) because the EUR-Lex OJ text could not be fetched; the OJ text would be at https://eur-lex.europa.eu/eli/dir/2026/470/oj (not opened). Areas empty to avoid double-counting: the changed provisions are tagged in eu-csrd and eu-csddd. Not tagged to an area: a shareholder-process or amending rule, not about AI, or already counted through the instruments it amends.",
    "areas": []
   },
   {
@@ -3398,15 +3553,15 @@
    "jurisdiction_detail": "EU",
    "issuer": "European Parliament and Council of the EU",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "amending Directives (EU) 2022/2464 and (EU) 2024/1760 as regards the dates from which Member States are to apply certain corporate sustainability reporting and due diligence requirements",
+   "enforcement_source": "https://www.efta.int/eea-lex/32025l0794",
    "status": "in_force",
    "date": "2025-04-17",
    "date_kind": "effective",
    "applies_to": "companies in the CSRD second and third reporting waves and companies under the CSDDD",
    "url": "https://eur-lex.europa.eu/eli/dir/2025/794/oj",
-   "notes": "Amending act: postpones CSRD reporting for companies due to report for financial years 2025 or 2026 (Commission CSRD page) and moved CSDDD transposition to 26 July 2027 and first application to 26 July 2028 (later changed again by Omnibus I). Published OJ 16 April 2025, in force 17 April 2025, transposition by 31 December 2025 (law-firm reports). Enforcement null: the act sets dates only; enforcement sits in the amended CSRD and CSDDD. Areas empty: no provision of its own addresses an effect; see eu-csrd and eu-csddd.",
+   "notes": "Amending act: postpones CSRD reporting for companies due to report for financial years 2025 or 2026 (Commission CSRD page) and moved CSDDD transposition to 26 July 2027 and first application to 26 July 2028 (later changed again by Omnibus I). Published OJ 16 April 2025, in force 17 April 2025, transposition by 31 December 2025 (law-firm reports). Enforcement null: the act sets dates only; enforcement sits in the amended CSRD and CSDDD. Areas empty: no provision of its own addresses an effect; see eu-csrd and eu-csddd. Enforcement: Quote is the directive's own title (EFTA EEA-Lex; eur-lex returned empty to the fetcher; Council PE-CONS text also fetched, no penalty article). Amends dates only; enforcement sits in CSRD and CSDDD (Art. 27 penalties). No area: Arts. 1-2 only postpone CSRD reporting dates and CSDDD transposition and application dates; no provision addresses the content of due diligence, disclosure or any effect (read OJ text on EUR-Lex).",
    "areas": []
   },
   {
@@ -3456,7 +3611,16 @@
    "applies_to": "Finnish government AI policy measures",
    "url": "https://julkaisut.valtioneuvosto.fi/handle/10024/160391",
    "notes": "Publication date conflict: the report's description sheet (via search) gives 18 December 2017; the EU AI Watch country report says October 2017. Part of Finland's AI Programme, followed by 'Work in the Age of AI' (2018) and the final report 'Leading the way into the age of AI' (2019). Quote is from the EU AI Watch report, not the original. Areas empty: recommendations on competitiveness, public services and open data; no provision addressing a listed effect was found. Status: no withdrawal found; the AI Watch report (2019) is the latest status source read, so current status is not confirmed as of November 2026. The original page could not be fetched (julkaisut.valtioneuvosto.fi returned 403, archive.org unavailable).",
-   "areas": []
+   "areas": [
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "Chapter 3, follow-up topics 'The labour market and unemployment security in the age of artificial intelligence' and 'The age of artificial intelligence will bridge from work to work', pp. 58-59",
+     "coverage_note": "Addresses job transformation from AI and social and unemployment security for diversified careers, and launches a study on making training for the working-age population more flexible."
+    }
+   ]
   },
   {
    "id": "fr-ai-for-humanity",
@@ -3476,7 +3640,16 @@
    "applies_to": "French public AI funding and research policy",
    "url": "https://www.elysee.fr/emmanuel-macron/2018/03/29/discours-du-president-de-la-republique-sur-lintelligence-artificielle",
    "notes": "Announced in a presidential speech at the Collège de France; the speech names four pillars including data and ethics and mentions non-discrimination commitments in ethical codes, but sets no provision, so areas are empty. Enforcement quote shows it is a public spending commitment. Status: a third phase of the national AI strategy was launched on 6 February 2025, financed through France 2030 (search result snippet of info.gouv.fr; the page itself returned 403).",
-   "areas": []
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Fourth pillar (ethical and political issues of AI), speech of 29 March 2018",
+     "coverage_note": "Commits to public transparency of algorithms, tracking their biases, non-discrimination commitments (social, ethnic, sexual) in ethical codes, and publishing the code of algorithms the state uses."
+    }
+   ]
   },
   {
    "id": "g20-ai-principles",
@@ -3496,7 +3669,25 @@
    "applies_to": "G20 governments; principles addressed to AI actors",
    "url": "http://www.g20.utoronto.ca/2019/2019-g20-trade.html",
    "notes": "Paragraph 19 of the ministerial statement; Annex lists principles 1.1-1.5 and recommendations 2.1-2.5 (headings only fetched). Areas left empty: only headings were verified, and the text is drawn from the 2019 OECD Recommendation, which carries the area tags. Date is the second day of the 8-9 June 2019 Tsukuba meeting as given in the event; the fetched page was not asked to confirm the exact date. Source is the University of Toronto G20 Information Centre, not a government site. No withdrawal found.",
-   "areas": []
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data",
+      "bias-discrimination"
+     ],
+     "provision": "Annex, Principles 1.2(a), 1.4(c)",
+     "coverage_note": "AI actors respect privacy and data protection and non-discrimination across the lifecycle; systematic risk management covers privacy and bias."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "Annex, Recommendation 2.4(b)",
+     "coverage_note": "Governments ensure a fair transition for workers as AI is deployed, with lifelong training and support for those affected by displacement."
+    }
+   ]
   },
   {
    "id": "g7-hiroshima-code-of-conduct",
@@ -3582,15 +3773,15 @@
    "jurisdiction_detail": "Georgia",
    "issuer": "Georgia Public Service Commission",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "regulator_with_penalties",
+   "enforcement_quote": "which fails, neglects, or refuses to comply with any order after notice thereof, shall be liable to a penalty not to exceed $15,000.00 for such violation",
+   "enforcement_source": "https://law.onecle.com/georgia/title-46/46-2-91.html",
    "status": "in_force",
    "date": "2025-01-23",
    "date_kind": "announced",
    "applies_to": "new Georgia Power customers with loads above 100 MW, such as data centers",
    "url": "https://psc.ga.gov/site/assets/files/8617/media_advisory_data_centers_rule_1-23-2025.pdf",
-   "notes": "Date is the PSC vote approving the rule; the rule's own effective date was not found, so date_kind is 'announced'. Enforcement null: the PSC reviews contracts but no penalty provision was found. Rule number and docket not confirmed (press release ties it to the 2024 IRP docket). Status source is a March 2026 news report describing the 15-year contract terms in operation (seen in search results, not fetched).",
+   "notes": "Date is the PSC vote approving the rule; the rule's own effective date was not found, so date_kind is 'announced'. Enforcement null: the PSC reviews contracts but no penalty provision was found. Rule number and docket not confirmed (press release ties it to the 2024 IRP docket). Status source is a March 2026 news report describing the 15-year contract terms in operation (seen in search results, not fetched). Enforcement: PSC-approved Georgia Power rule (contracts over 100 MW must be filed for PSC review); quote is from the law it sits under, O.C.G.A. 46-2-91 (PSC penalties on utilities), via the Onecle reproduction, which may predate the 2020 amendment to that section.",
    "areas": [
     {
      "area": "physical-footprint",
@@ -3611,15 +3802,15 @@
    "jurisdiction_detail": "Global (company policy)",
    "issuer": "Google",
    "instrument_type": "voluntary_commitment",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "Guided by our AI Principles, our AI governance is operationalized through a comprehensive and multi-layered approach that spans the entire model lifecycle",
+   "enforcement_source": "https://ai.google/principles/",
    "status": "in_force",
    "date": "2018-06-07",
    "date_kind": "effective",
    "applies_to": "Google's AI research, products and deployments",
    "url": "https://ai.google/principles/",
-   "notes": "Published 2018-06-07 with a list of applications Google would not pursue, including weapons and surveillance. Updated 2025-02-04 (Manyika/Hassabis blog) to three tenets; the 'will not pursue' list was removed (2018 blog now says 'We've made updates to our AI Principles'). Enforcement null: Google publishes annual Responsible AI Progress Reports (2019-2026 linked from the principles page) but the principles page states no reporting commitment.",
+   "notes": "Published 2018-06-07 with a list of applications Google would not pursue, including weapons and surveillance. Updated 2025-02-04 (Manyika/Hassabis blog) to three tenets; the 'will not pursue' list was removed (2018 blog now says 'We've made updates to our AI Principles'). Enforcement null: Google publishes annual Responsible AI Progress Reports (2019-2026 linked from the principles page) but the principles page states no reporting commitment. Enforcement: Company text itself: internal governance only; the page links past AI Progress reports (2019-2026) but contains no commitment to keep reporting, so not self_reported.",
    "areas": [
     {
      "area": "customer-use",
@@ -3837,7 +4028,28 @@
    "applies_to": "companies engaged by Hermes EOS",
    "url": "https://www.hermes-investment.com/uploads/2021/10/4f7c68d220b2d3e1b1c89fa0be3d9906/investors-expectations-on-responsible-artificial-intelligence-and-data-governance.pdf",
    "notes": "Could not read the text: the hermes-investment.com URL redirects to federatedhermes.com, which returned 404; web.archive.org cannot be fetched. Web search results describe it as an April 2019 whitepaper (with BCLP) proposing an engagement approach on six core principles; the day is not confirmed (2019-04-01 used as month precision). Areas empty and enforcement null because the principles and wording could not be fetched; status null because current availability could not be confirmed. Status: a vote, statement or engagement that took place counts as in force.",
-   "areas": []
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data",
+      "bias-discrimination",
+      "sycophancy-manipulation"
+     ],
+     "provision": "Responsible AI and data governance principles: Trust, Action, Integrity (p. 8); Framework 2.1-2.3 (input, process and outcome bias)",
+     "coverage_note": "Companies should give users control and consent over use of their data, make reasonable efforts to avoid data and process bias that leads to discrimination, and avoid user manipulation including design that encourages addiction."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight",
+      "value-chain-due-diligence",
+      "disclosure-accuracy"
+     ],
+     "provision": "Principles: Transparency, Accountability (p. 8); Framework 1.2 and 2.5 (Oversight) (pp. 10-11)",
+     "coverage_note": "Expects board-level oversight of responsible AI with internal governance to support it, due diligence on supply chains, data brokers and third-party access, and disclosure of how the company measures data governance and fair, safe AI use."
+    }
+   ]
   },
   {
    "id": "il-ai-regulation-ethics-policy",
@@ -3907,15 +4119,15 @@
    "jurisdiction_detail": "Illinois",
    "issuer": "Illinois General Assembly; Governor of Illinois",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "regulator_with_penalties",
+   "enforcement_quote": "Pay actual damages, as reasonably determined by the Commission, for injury or loss suffered by the complainant.",
+   "enforcement_source": "https://codes.findlaw.com/il/chapter-775-human-rights/il-st-sect-775-5-8a-104/",
    "status": "in_force",
    "date": "2026-01-01",
    "date_kind": "effective",
    "applies_to": "employers in Illinois using AI in recruitment, hiring, promotion, discharge and other employment decisions",
    "url": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3773&GAID=17&GA=103&DocTypeID=HB&SessionID=112",
-   "notes": "Enforcement left null: the amendment sits in the Illinois Human Rights Act, enforced through IDHR charges, the Human Rights Commission and private suits; sources differ on whether civil penalties apply and no quote was found. IDHR proposed notice rules (56 Ill. Adm. Code 2520) on 15 May 2026 and withdrew them on 2 Jun 2026; no re-proposal found. Signed 9 Aug 2024. ilga.gov failed TLS verification in this session; statutory text not read directly.",
+   "notes": "Enforcement left null: the amendment sits in the Illinois Human Rights Act, enforced through IDHR charges, the Human Rights Commission and private suits; sources differ on whether civil penalties apply and no quote was found. IDHR proposed notice rules (56 Ill. Adm. Code 2520) on 15 May 2026 and withdrew them on 2 Jun 2026; no re-proposal found. Signed 9 Aug 2024. ilga.gov failed TLS verification in this session; statutory text not read directly. Enforcement: Quote is from the law the amendment sits in, Illinois Human Rights Act 775 ILCS 5/8A-104 (Relief; Penalties): on an IDHR charge the Human Rights Commission orders relief incl. cease and desist and damages; FindLaw reproduction; no fixed civil fine found.",
    "areas": [
     {
      "area": "people-using-ai",
@@ -4108,16 +4320,68 @@
    "jurisdiction_detail": "Japan",
    "issuer": "Cabinet of Japan (AI Strategic Headquarters)",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "The Headquarters will grasp the implementation status of the AI Basic Plan and conduct follow-up. We will set appropriate benchmarks and conduct monitoring",
+   "enforcement_source": "https://www8.cao.go.jp/cstp/ai/ai_plan/aiplan_eng_20260714.pdf",
    "status": "in_force",
    "date": "2025-12-23",
    "date_kind": "effective",
    "applies_to": "Japanese government AI measures",
    "url": "https://www8.cao.go.jp/cstp/ai/ai_plan/ai_plan.html",
-   "notes": "First plan adopted by Cabinet decision 23 December 2025 under Art. 18 of the AI Promotion Act; revised (Phase II) by Cabinet decision 14 July 2026, which is now the current plan (Cabinet Office page lists the 2025 plan as past). Treated as one instrument revised annually. Contents per news report: reliable AI, more staff for the Japan AI Safety Institute, faster government and domestic model use. Enforcement null: government plan with no company duties; no text found stating legal status. Areas empty: plan text not fetched for provisions.",
-   "areas": []
+   "notes": "First plan adopted by Cabinet decision 23 December 2025 under Art. 18 of the AI Promotion Act; revised (Phase II) by Cabinet decision 14 July 2026, which is now the current plan (Cabinet Office page lists the 2025 plan as past). Treated as one instrument revised annually. Contents per news report: reliable AI, more staff for the Japan AI Safety Institute, faster government and domestic model use. Enforcement null: government plan with no company duties; no text found stating legal status. Areas empty: plan text not fetched for provisions. Enforcement: Second AI Basic Plan (Cabinet decision 14 July 2026, official English translation), a government plan under Art. 18(1) of the AI Act; implementation by monitoring and follow-up only, no sanctions.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "cyber-misuse",
+      "bio-chem-misuse"
+     ],
+     "provision": "Second AI Basic Plan (14 July 2026), Ch. 3, Sec. 3 (Leading AI Governance), Specific Initiatives (1)(iv)-(vi)",
+     "coverage_note": "Responds to cyberattacks that use AI and to terrorism including CBRNE terrorism, with frontier-AI vulnerability assessments and AISI evaluation of models' cyber capabilities."
+    },
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation",
+      "fraud-scams"
+     ],
+     "provision": "Ch. 3, Sec. 3, Specific Initiatives (1)(iv) and (1)(viii)",
+     "coverage_note": "Supports technology to identify AI-generated content (e.g. watermarks) against dis/misinformation from generative AI, and responds to AI-enabled fraud."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "incident-tracking"
+     ],
+     "provision": "Ch. 3, Sec. 3, Specific Initiatives (1)(iii)",
+     "coverage_note": "Aggregates information on AI risk incidents and related matters at the AI Strategic Headquarters to drive review of rules and guidelines."
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "military-weapons"
+     ],
+     "provision": "Ch. 3, Sec. 3, Specific Initiatives (2)(iv)",
+     "coverage_note": "Commits Japan to engage in international discussions on AI in the military domain, weighing humanitarian and security considerations."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement",
+      "creators-copyright"
+     ],
+     "provision": "Ch. 3, Sec. 4 (Building an AI-powered Society), Specific Initiatives (1)(iii) and (2)(iii)",
+     "coverage_note": "Surveys AI's effect on employment (substitution and complementarity) with comprehensive measures based on results; promotes compensation to content holders and consultation on IP infringement by generative AI."
+    },
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand"
+     ],
+     "provision": "Ch. 3, Sec. 2, Specific Initiatives (1)(i) and (1)(vi)",
+     "coverage_note": "Calls for efficient power infrastructure for data centres ('Watt-Bit Collaboration'), regular review of electricity demand forecasts and stable power supply."
+    }
+   ]
   },
   {
    "id": "jp-ai-promotion-act",
@@ -4166,7 +4430,33 @@
    "applies_to": "AI business operators in Japan",
    "url": "https://www.meti.go.jp/english/press/2022/0128_003.html",
    "notes": "Compiled 28 January 2022. Superseded: on 19 April 2024 METI and MIC 'integrated and updated' three guidelines, including these Governance Guidelines Ver. 1.1, into the AI Guidelines for Business Ver1.0 (METI press release, read via Internet Archive; v1.1 of the Business Guidelines followed March 2025). Withdrawal date 2024-04-19. Enforcement quote is from a 2021 METI document on the guidelines, seen in a search result snippet; METI PDFs returned 403 to direct fetch. Areas empty: guideline text could not be fetched to cite provisions.",
-   "areas": []
+   "areas": [
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "disclosure-accuracy"
+     ],
+     "provision": "Action Goal 4-3 (C.4(3)), p. 43",
+     "coverage_note": "Companies developing or operating AI should consider disclosing AI governance goals and management systems as non-financial information under the Corporate Governance Code, or be able to explain why not."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "board-oversight"
+     ],
+     "provision": "Action Goals 3-1 and 5-1 (C.3(1), C.5(1)), pp. 19, 45",
+     "coverage_note": "Under top management's leadership, companies should build a process to assess deviations from AI governance goals, with people not involved in development taking part, and have independent persons verify the AI management system."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "incident-tracking",
+      "value-chain-due-diligence"
+     ],
+     "provision": "Action Goals 3-3, 3-3-2 and 3-4 (C.3(3)-(4)), pp. 29-37",
+     "coverage_note": "AI developers, operators and data providers should share information needed to manage risks across companies, routinely collect incident information, and prepare incident prevention and response, allocating the burden among the parties."
+    }
+   ]
   },
   {
    "id": "jp-social-principles-human-centric-ai",
@@ -4253,15 +4543,15 @@
    "jurisdiction_detail": "South Korea",
    "issuer": "Government of South Korea (led by the Ministry of Science and ICT)",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "전 부처가 참여해서 마련한 ‘인공지능(AI) 국가전략’을 발표했다.",
+   "enforcement_source": "https://www.korea.kr/news/policyNewsView.do?newsId=148868542",
    "status": "in_force",
    "date": "2019-12-17",
    "date_kind": "effective",
    "applies_to": "Korean government AI policy",
    "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148868542",
-   "notes": "Announced 17 December 2019: 3 areas, 9 tasks, incl. AI ethics standards by 2020 and phased 'negative' deregulation. Status in_force means published and no withdrawal found; whether later Korean AI strategies supersede it was not verified. Enforcement null: government strategy with no company duties; no text found stating legal status.",
+   "notes": "Announced 17 December 2019: 3 areas, 9 tasks, incl. AI ethics standards by 2020 and phased 'negative' deregulation. Status in_force means published and no withdrawal found; whether later Korean AI strategies supersede it was not verified. Enforcement null: government strategy with no company duties; no text found stating legal status. Enforcement: Gloss: '[the government] announced the National AI Strategy prepared with all ministries'; a government strategy (3 areas, 9 strategies) with no duties or sanctions on companies.",
    "areas": [
     {
      "area": "work-economy",
@@ -4414,7 +4704,16 @@
    "applies_to": "Microsoft",
    "url": "https://www.sec.gov/Archives/edgar/data/789019/000119312521343711/d205343d8k.htm",
    "notes": "Completed vote; status null. 2021-11-30 meeting: For 1,970,895,447, Against 3,209,652,916 (38.0%). Filed by the Congregation of the Sisters of St. Joseph of Peace and five co-filers; their exempt solicitation (PX14A6G) says it asks for a report on whether lobbying aligns with policies on 'artificial intelligence, public policy, human rights, and racial justice' and cites facial recognition lobbying. The same meeting rejected a proposal to prohibit facial recognition sales to government entities (4.05%), not part of this event. Areas empty: the ask concerns lobbying alignment, which no listed effect covers. Status: a vote, statement or engagement that took place counts as in force.",
-   "areas": []
+   "areas": [
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "disclosure-accuracy"
+     ],
+     "provision": "Shareholder Proposal 5 resolved clause (2021 DEF 14A)",
+     "coverage_note": "Asks the board to oversee an evaluation and publish a report on whether Microsoft's direct and indirect lobbying aligns with its stated AI, public policy, human rights and racial justice principles, and how it will mitigate any misalignment."
+    }
+   ]
   },
   {
    "id": "microsoft-responsible-ai-standard",
@@ -4578,7 +4877,34 @@
    "applies_to": "Dutch government AI policy measures",
    "url": "https://zoek.officielebekendmakingen.nl/kst-26643-640.html",
    "notes": "Sent to the House of Representatives on 8 October 2019 (Kamerstuk 26643, nr. 640), with three tracks; track 3 names privacy, non-discrimination and autonomy as rights to protect but sets no specific measure, so areas are empty. Status: a November 2025 government note still cites it (search snippet). On 6 November 2026 the cabinet approved a new 'Kabinetsvisie op Artificial Intelligence' (rijksoverheid.nl); that page does not say whether it replaces the SAPAI, so status 'in_force' may be outdated.",
-   "areas": []
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data",
+      "bias-discrimination"
+     ],
+     "provision": "SAPAI annex, Spoor 3, 'Publieke waarden en mensenrechten blijven beschermd', pp. 41-42 (actions; box 'AI inzetten tegen discriminatie')",
+     "coverage_note": "Actions on privacy risks of AI (horizontal privacy measures, research on facial recognition privacy risks) and on discrimination, including Labour Inspectorate oversight of algorithmic recruitment and selection."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "market-concentration",
+      "creators-copyright"
+     ],
+     "provision": "SAPAI annex, Spoor 3, 'Markten zijn open, competitief en bieden consumenten goede bescherming', pp. 47-49 (actions listed in Bijlage 1, p. 59)",
+     "coverage_note": "Argues for ex ante obligations on gatekeeper platforms and lower EU merger-notification thresholds for digital deals; implements the EU copyright directive's text and data mining exception."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "SAPAI annex, Spoor 2, 'Iedereen heeft meer en betere bijscholingsmogelijkheden voor AI-gerelateerde kennis en vaardigheden', pp. 30-31",
+     "coverage_note": "Addresses AI changing the tasks in jobs and sets out upskilling and retraining measures (e.g. STAP budget) so the whole workforce can adapt."
+    }
+   ]
   },
   {
    "id": "nvidia-frontier-ai-risk-assessment",
@@ -4945,15 +5271,15 @@
    "jurisdiction_detail": "Oregon",
    "issuer": "Oregon Legislative Assembly; Governor of Oregon",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "regulator_with_penalties",
+   "enforcement_quote": "any public utility, telecommunications utility or other person subject to the jurisdiction of the Public Utility Commission shall forfeit a sum of not less than $100 nor more than $10,000",
+   "enforcement_source": "https://oregon.public.law/statutes/ors_756.990",
    "status": "in_force",
    "date": "2025-06-16",
    "date_kind": "effective",
    "applies_to": "electric companies serving facilities that use 20 MW or more and are primarily data processing or hosting (NAICS 518210)",
    "url": "https://olis.oregonlegislature.gov/liz/2025R1/Measures/Overview/HB3546",
-   "notes": "Emergency clause: effective on passage; signed 16 Jun 2025 per the legislative tracker and a Lewis & Clark summary (search results). Sunsets 2 Jan 2035. Enforcement null: implemented through PUC tariff and contract approval; no penalty provision found.",
+   "notes": "Emergency clause: effective on passage; signed 16 Jun 2025 per the legislative tracker and a Lewis & Clark summary (search results). Sunsets 2 Jan 2035. Enforcement null: implemented through PUC tariff and contract approval; no penalty provision found. Enforcement: HB 3546 sections are added to ORS chapter 757 and bind electric companies via PUC tariffs and contracts; quote is from the law it sits under, ORS 756.990(2) (forfeiture for violating statutes administered by the PUC), reproduction on oregon.public.law.",
    "areas": [
     {
      "area": "physical-footprint",
@@ -5057,7 +5383,7 @@
    "date_kind": "effective",
    "applies_to": "companies excluding shareholder proposals under Rule 14a-8",
    "url": "https://sec.gov/newsroom/speeches-statements/corpfin-statement-rule-14a-8-process-081426",
-   "notes": "Grouped as one instrument: the 14 Aug 2026 text calls itself an 'Updated Statement' and extends the Nov 2025 position. Nov 2025: no responses except under Rule 14a-8(i)(1) for 1 Oct 2025-30 Sep 2026, with will-not-object letters on an unqualified representation. Aug 2026: no responses to any no-action request and no will-not-object letters, 'effective immediately, unless and until the Division announces otherwise'; 14a-8(j) notices still required via the online form. Empty areas: shareholder-process position with no AI provision. A suit by ICCR and As You Sow (filed 19 Mar 2026) challenging the policy was reported pending in Aug 2026 (Ballotpedia).",
+   "notes": "Grouped as one instrument: the 14 Aug 2026 text calls itself an 'Updated Statement' and extends the Nov 2025 position. Nov 2025: no responses except under Rule 14a-8(i)(1) for 1 Oct 2025-30 Sep 2026, with will-not-object letters on an unqualified representation. Aug 2026: no responses to any no-action request and no will-not-object letters, 'effective immediately, unless and until the Division announces otherwise'; 14a-8(j) notices still required via the online form. Empty areas: shareholder-process position with no AI provision. A suit by ICCR and As You Sow (filed 19 Mar 2026) challenging the policy was reported pending in Aug 2026 (Ballotpedia). No area: Changes only whether staff respond to no-action requests and Rule 14a-8(j) notices; it does not change who may submit proposals or the grounds for exclusion, and has no AI provision (read the 14 Aug 2026 updated statement, which restates the Nov 2025 position).",
    "areas": []
   },
   {
@@ -5069,15 +5395,15 @@
    "jurisdiction_detail": "US federal",
    "issuer": "Securities and Exchange Commission",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "State courts are the proper venue to resolve any disputes that may arise directly based on State law and the terms of corporate governance documents",
+   "enforcement_source": "https://www.sec.gov/rules/proposed/2026/34-106383.pdf",
    "status": "proposed",
    "date": "2026-09-16",
    "date_kind": "announced",
    "applies_to": "public companies subject to the federal proxy rules and their shareholders",
    "url": "https://www.sec.gov/rules/proposed/2026/34-106383.pdf",
-   "notes": "Empty areas: would remove the federal shareholder proposal rule and expand discretionary voting authority under Rule 14a-4(c); no AI provision. Published in the Federal Register 21 Sep 2026; comments due 20 Nov 2026; SEC page lists it as a proposed rule and no final rule was found. Enforcement null: a rescission removes a requirement and has no enforcement mechanism. The OIRA submission step is grouped here per the input event; the Ballotpedia page cited by that event did not mention OIRA when fetched, so that step is unverified.",
+   "notes": "Empty areas: would remove the federal shareholder proposal rule and expand discretionary voting authority under Rule 14a-4(c); no AI provision. Published in the Federal Register 21 Sep 2026; comments due 20 Nov 2026; SEC page lists it as a proposed rule and no final rule was found. Enforcement null: a rescission removes a requirement and has no enforcement mechanism. The OIRA submission step is grouped here per the input event; the Ballotpedia page cited by that event did not mention OIRA when fetched, so that step is unverified. Enforcement: Quote from the proposing release itself (pp. 54-55): rescission ends SEC enforcement of Rule 14a-8 and leaves shareholder-proposal disputes to State law and private suit in State courts. Not tagged to an area: a shareholder-process or amending rule, not about AI, or already counted through the instruments it amends.",
    "areas": []
   },
   {
@@ -5097,7 +5423,7 @@
    "date_kind": "effective",
    "applies_to": "companies and shareholder proponents using Rule 14a-8",
    "url": "https://www.sec.gov/about/shareholder-proposals-staff-legal-bulletin-no-14m-cf",
-   "notes": "Empty areas: staff guidance on the Rule 14a-8(i)(5) economic relevance and (i)(7) ordinary business exclusions; no provision addresses an AI effect. Rescinded SLB 14L and reinstated parts of SLB 14J and 14K. Page shows no superseding notice (last updated 12 Feb 2025); since Nov 2025 staff no longer respond to most no-action requests, and Rule 14a-8 itself is proposed for rescission (Sep 2026).",
+   "notes": "Empty areas: staff guidance on the Rule 14a-8(i)(5) economic relevance and (i)(7) ordinary business exclusions; no provision addresses an AI effect. Rescinded SLB 14L and reinstated parts of SLB 14J and 14K. Page shows no superseding notice (last updated 12 Feb 2025); since Nov 2025 staff no longer respond to most no-action requests, and Rule 14a-8 itself is proposed for rescission (Sep 2026). Not tagged to an area: a shareholder-process or amending rule, not about AI, or already counted through the instruments it amends.",
    "areas": []
   },
   {
@@ -5213,16 +5539,42 @@
    "jurisdiction_detail": "Singapore",
    "issuer": "Government of Singapore (Ministry of Digital Development and Information / Smart Nation)",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "outlines 15 Actions that Singapore will undertake",
+   "enforcement_source": "https://www.mddi.gov.sg/newsroom/04122023/",
    "status": "in_force",
    "date": "2019-11-13",
    "date_kind": "effective",
    "applies_to": "Singapore government AI programmes",
    "url": "https://www.mddi.gov.sg/newsroom/04122023/",
-   "notes": "Grouped as one instrument: MDDI describes the 2019 document as Singapore's 'first National AI Strategy' and NAIS 2.0 (launched 4 December 2023 by DPM Lawrence Wong) as the 'updated' strategy, not a separate instrument; the release does not say it supersedes the 2019 text. NAIS 2019 announced 13 November 2019 by DPM Heng Swee Keat. Current version is NAIS 2.0 (three systems, 10 enablers, 15 actions). Enforcement null: government strategy with no company duties; no text found stating legal status. Areas empty: no provision addressing a specific effect identified.",
-   "areas": []
+   "notes": "Grouped as one instrument: MDDI describes the 2019 document as Singapore's 'first National AI Strategy' and NAIS 2.0 (launched 4 December 2023 by DPM Lawrence Wong) as the 'updated' strategy, not a separate instrument; the release does not say it supersedes the 2019 text. NAIS 2019 announced 13 November 2019 by DPM Heng Swee Keat. Current version is NAIS 2.0 (three systems, 10 enablers, 15 actions). Enforcement null: government strategy with no company duties; no text found stating legal status. Areas empty: no provision addressing a specific effect identified. Enforcement: NAIS 2.0 is a government strategy listing actions the government will take (MDDI release); no duties or sanctions on companies.",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions"
+     ],
+     "provision": "NAIS 2.0 (2023), Enabler 7 (Compute), Action 10, p. 49",
+     "coverage_note": "Allocates carbon budget and power to AI data centres in the near term and charts a roadmap to net-zero, renewable-powered data centres."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "NAIS 2.0, Enabler 5, Action 8, p. 40",
+     "coverage_note": "Sector leads size AI's impact on their workforce using Jobs Transformation Maps and develop AI upskilling and reskilling programmes."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "NAIS 2.0, Enabler 9 (Trusted Environment), Action 13, p. 56",
+     "coverage_note": "Updates AI governance frameworks to set clear responsibilities for actors across the AI supply chain."
+    }
+   ]
   },
   {
    "id": "texas-sb1057",
@@ -5233,15 +5585,15 @@
    "jurisdiction_detail": "Texas",
    "issuer": "Texas Legislature; Governor of Texas",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "Except as provided by Subsection (f) and subject to the corporation's governing documents",
+   "enforcement_source": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB01057F.htm",
    "status": "in_force",
    "date": "2025-09-01",
    "date_kind": "effective",
    "applies_to": "nationally listed corporations with principal office in Texas (or listed on a Texas exchange) that opt in",
    "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB01057F.htm",
-   "notes": "Empty areas: lets opted-in companies require proponents to hold $1 million or 3% of voting shares for six months and solicit holders of 67% of the voting power; no provision addresses an AI effect. Signed 19 May 2025. Enforcement null: enrolled text has no penalty or enforcement provision. The SEC's Sep 2026 Rule 14a-8 rescission release notes Texas as the only state with a shareholder proposal law (per input link).",
+   "notes": "Empty areas: lets opted-in companies require proponents to hold $1 million or 3% of voting shares for six months and solicit holders of 67% of the voting power; no provision addresses an AI effect. Signed 19 May 2025. Enforcement null: enrolled text has no penalty or enforcement provision. The SEC's Sep 2026 Rule 14a-8 rescission release notes Texas as the only state with a shareholder proposal law (per input link). Enforcement: Enrolled text has no regulator, penalty or enforcement clause; thresholds apply through the company's governing documents and are enforced by private suit in court; quote from the act itself (BOC s. 21.373(e)). Not tagged to an area: a shareholder-process or amending rule, not about AI, or already counted through the instruments it amends.",
    "areas": []
   },
   {
@@ -5253,15 +5605,15 @@
    "jurisdiction_detail": "Texas",
    "issuer": "Texas Legislature; Governor of Texas",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "that any internal entity claims shall be brought only in a court in this state",
+   "enforcement_source": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00029F.htm",
    "status": "in_force",
    "date": "2025-05-14",
    "date_kind": "effective",
    "applies_to": "Texas corporations with listed voting shares or that opt in",
    "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00029F.htm",
-   "notes": "Empty areas: codifies business judgment presumptions (BOC s. 21.419), lets listed companies set a derivative suit ownership threshold up to 3% (s. 21.552(a)(3)), limits books-and-records demands (s. 21.218), and permits exclusive Texas forum (s. 2.115) and jury waivers (s. 2.116); no provision addresses an AI effect. Signed and effective 14 May 2025. Enforcement null: no penalty or enforcement provision in the enrolled text; operates through private litigation.",
+   "notes": "Empty areas: codifies business judgment presumptions (BOC s. 21.419), lets listed companies set a derivative suit ownership threshold up to 3% (s. 21.552(a)(3)), limits books-and-records demands (s. 21.218), and permits exclusive Texas forum (s. 2.115) and jury waivers (s. 2.116); no provision addresses an AI effect. Signed and effective 14 May 2025. Enforcement null: no penalty or enforcement provision in the enrolled text; operates through private litigation. Enforcement: No regulator or penalty; enforced by private suit in court (derivative and internal entity claims); quote from the act itself (BOC s. 2.115(b)(1)). Not tagged to an area: a shareholder-process or amending rule, not about AI, or already counted through the instruments it amends.",
    "areas": []
   },
   {
@@ -5273,15 +5625,15 @@
    "jurisdiction_detail": "Texas",
    "issuer": "Texas Legislature; Governor of Texas",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "regulator_with_penalties",
+   "enforcement_quote": "The commission may impose an administrative penalty against a person regulated under this title who violates this title or a rule or order adopted under this title.",
+   "enforcement_source": "https://texas.public.law/statutes/tex._util._code_section_15.023",
    "status": "in_force",
    "date": "2025-06-20",
    "date_kind": "effective",
    "applies_to": "loads of 75 MW or more connecting in the ERCOT region, utilities and ERCOT",
    "url": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00006F.htm",
-   "notes": "Signed and effective 20 Jun 2025. Enforcement null: PUC and ERCOT implement by rule; no penalty provision in the enrolled text.",
+   "notes": "Signed and effective 20 Jun 2025. Enforcement null: PUC and ERCOT implement by rule; no penalty provision in the enrolled text. Enforcement: SB 6 amends PURA (Utilities Code Title 2) and binds utilities and large loads; quote is from the law it sits in, Utilities Code s. 15.023 (up to $25,000 per day), which reaches persons regulated under PURA such as utilities, not clearly large-load customers; reproduction on texas.public.law.",
    "areas": [
     {
      "area": "physical-footprint",
@@ -5371,15 +5723,15 @@
    "jurisdiction_detail": "United Kingdom (s. 72: England and Wales)",
    "issuer": "UK Parliament",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "regulator_with_penalties",
+   "enforcement_quote": "to imprisonment for a term not exceeding 5 years or a fine (or both).",
+   "enforcement_source": "https://www.legislation.gov.uk/ukpga/2026/20/section/72",
    "status": "adopted_not_yet_in_force",
    "date": "2026-04-29",
    "date_kind": "announced",
    "applies_to": "any person making, adapting, possessing or supplying CSA image-generators; AI services (if regulations are made under s. 248)",
    "url": "https://www.legislation.gov.uk/ukpga/2026/20/section/72",
-   "notes": "Royal Assent 29 April 2026 (Open University news). s. 72 is prospective (not in force at Royal Assent; no commencement order listed on legislation.gov.uk). s. 248 in force at Royal Assent; no regulations under it found (Stephenson Harwood/search results). Status set to adopted_not_yet_in_force because the AI offence is not commenced. Enforcement null: s. 72 is a criminal offence prosecuted in the courts (imprisonment and fines), not a regulator penalty, and the schema has no category for this; s. 248 is an enabling power only.",
+   "notes": "Royal Assent 29 April 2026 (Open University news). s. 72 is prospective (not in force at Royal Assent; no commencement order listed on legislation.gov.uk). s. 248 in force at Royal Assent; no regulations under it found (Stephenson Harwood/search results). Status set to adopted_not_yet_in_force because the AI offence is not commenced. Enforcement null: s. 72 is a criminal offence prosecuted in the courts (imprisonment and fines), not a regulator penalty, and the schema has no category for this; s. 248 is an enabling power only. Enforcement: Criminal offence: s. 72 inserts s. 46A Sexual Offences Act 2003 (CSA image-generators), penalty on indictment in new s. 46A(5); prosecuted in court; s. 72 prospective. s. 248 is only an enabling power to extend the Online Safety Act (Ofcom penalties).",
    "areas": [
     {
      "area": "people-using-ai",
@@ -5429,16 +5781,42 @@
    "jurisdiction_detail": "United Kingdom",
    "issuer": "UK Government (Office for AI, BEIS, DCMS)",
    "instrument_type": "soft_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "represents the start of a step-change for AI in the UK",
+   "enforcement_source": "https://www.gov.uk/government/publications/national-ai-strategy",
    "status": "in_force",
    "date": "2021-09-22",
    "date_kind": "effective",
    "applies_to": "UK government policy",
    "url": "https://www.gov.uk/government/publications/national-ai-strategy",
-   "notes": "Government strategy; places no duties on companies. Enforcement null: no sourced quote stating its non-binding nature was found. gov.uk page shows no withdrawal notice; last updated 18 December 2022 (2022 achievements infographic). Areas empty: strategy text not reviewed for company-facing provisions.",
-   "areas": []
+   "notes": "Government strategy; places no duties on companies. Enforcement null: no sourced quote stating its non-binding nature was found. gov.uk page shows no withdrawal notice; last updated 18 December 2022 (2022 achievements infographic). Areas empty: strategy text not reviewed for company-facing provisions. Enforcement: Government strategy (gov.uk publication page: 'The National AI Strategy builds on the UK's strengths'); places no duties on companies, no sanctions.",
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "loss-of-control"
+     ],
+     "provision": "Pillar 3 (Governing AI effectively), section 'AI risk, safety, and long-term development' and Pillar 3 actions",
+     "coverage_note": "Takes the long-term risk of non-aligned AGI seriously; the Office for AI will coordinate assessment of long-term AI safety and risks and work with national security to anticipate and prevent catastrophic risks."
+    },
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination",
+      "privacy-training-data"
+     ],
+     "provision": "Pillar 1, 'Data foundations and use in AI systems'; Pillar 3, 'Supporting innovation and adoption while protecting the public and building trust' (box: Data Protection Framework and AI)",
+     "coverage_note": "Would permit processing of sensitive characteristics data to monitor and mitigate bias in AI, and consults on data protection rules for using personal data in AI development, fairness and automated decision-making (UK GDPR Art. 22)."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Pillar 2, 'Creating and protecting Intellectual Property'",
+     "coverage_note": "Commits to consult on copyright for AI-generated works and on making it easier to use copyright-protected material (text and data mining) in AI development."
+    }
+   ]
   },
   {
    "id": "uk-online-safety-act-2023",
@@ -5496,7 +5874,73 @@
    "applies_to": "UN member states; calls on technology companies",
    "url": "https://www.un.org/global-digital-compact/en",
    "notes": "Adopted 22 September 2024 as Annex I to resolution 79/1. Euronews reports it asks technology companies for transparency and accountability, action on mis- and disinformation, and AI content labelling and watermarking, but un.org pages returned 403, so paragraph numbers could not be verified and areas are left empty. Its AI objective led to resolution 79/325 (Scientific Panel and Global Dialogue).",
-   "areas": []
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation",
+      "election-deepfakes"
+     ],
+     "provision": "Paras 34, 35(a)-(e), 36(b)-(c)",
+     "coverage_note": "Commitments to counter misinformation and disinformation and protect the integrity of democratic processes; calls on companies to identify AI-generated material through authenticity certification, labelling and watermarking."
+    },
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Paras 36(a), 37, 39(a)-(d)",
+     "coverage_note": "Data governance commitments: consent to and control over use of personal data, legally mandated privacy protections, and transparency on platforms' handling of personal data."
+    },
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Para 42(a)",
+     "coverage_note": "Develop data and metadata standards to prevent and address bias and discrimination, including through regular data auditing."
+    },
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "child-sexual-abuse-material"
+     ],
+     "provision": "Paras 30, 31(b), 31(f)",
+     "coverage_note": "Monitor and review platform policies on child sexual exploitation and abuse, including distribution of child sexual abuse material; national online child safety standards."
+    },
+    {
+     "area": "customer-use",
+     "effect_ids": [
+      "state-surveillance"
+     ],
+     "provision": "Para 31(d)",
+     "coverage_note": "Ensure laws and regulations on the use of technology for surveillance and encryption comply with international law."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "Para 13(f)",
+     "coverage_note": "Develop vocational, upskilling and reskilling training for workers in occupations affected by digitalization and automation."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Paras 22, 23(b), 25(a)-(b)",
+     "coverage_note": "Calls on technology companies and developers to apply the UN Guiding Principles, with human rights due diligence and impact assessments across the technology life cycle and access to remedy."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "disclosure-accuracy"
+     ],
+     "provision": "Para 32(b)",
+     "coverage_note": "Calls on technology companies to co-develop industry accountability frameworks that increase transparency of their systems and commit to auditable public reports."
+    }
+   ]
   },
   {
    "id": "un-guiding-principles-business-human-rights",
@@ -5642,7 +6086,73 @@
    "applies_to": "UN member states; urges private sector and others",
    "url": "https://digitallibrary.un.org/record/4043244",
    "notes": "Adopted without a vote, 21 March 2024. UN document sites (digitallibrary, docs.un.org, press.un.org) returned 403, so operative paragraph numbers could not be verified and areas are left empty. UN News reports it urges states and the private sector to develop governance approaches and calls on states to refrain from AI uses that cannot comply with human rights law. Enforcement quote is a general statement about GA resolutions from Cointelegraph.",
-   "areas": []
+   "areas": [
+    {
+     "area": "information-democracy",
+     "effect_ids": [
+      "chatbot-misinformation",
+      "election-deepfakes"
+     ],
+     "provision": "Operative para. 6(g)",
+     "coverage_note": "Encourages content authentication and provenance tools such as watermarking or labelling so users can identify information manipulation and AI-generated or manipulated content."
+    },
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "privacy-training-data"
+     ],
+     "provision": "Operative paras. 6(e), 6(j)",
+     "coverage_note": "Personal data protection and privacy policies across the AI lifecycle, including when testing and evaluating systems."
+    },
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Operative para. 6(h)",
+     "coverage_note": "Training and testing frameworks to protect people from discrimination and bias, including mitigating bias in datasets and combating algorithmic discrimination."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "creators-copyright"
+     ],
+     "provision": "Operative para. 6(i)",
+     "coverage_note": "Safeguards to respect intellectual property rights, including copyright-protected content."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "job-displacement"
+     ],
+     "provision": "Operative para. 6(q)",
+     "coverage_note": "Measures to assess AI's impact on labour markets and support mitigation of negative consequences for workforces."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "market-concentration"
+     ],
+     "provision": "Operative para. 9",
+     "coverage_note": "Encourages Member States to develop policies and regulations to promote competition and enable fair competition in the AI marketplace."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "incident-tracking"
+     ],
+     "provision": "Operative para. 6(c)",
+     "coverage_note": "Feedback mechanisms for end-users and third parties to discover and report vulnerabilities, misuses and AI incidents after deployment."
+    },
+    {
+     "area": "governance-accountability",
+     "effect_ids": [
+      "value-chain-due-diligence"
+     ],
+     "provision": "Operative paras. 6(l), 9",
+     "coverage_note": "Encourages the private sector to act in line with the UN Guiding Principles on Business and Human Rights; human rights risk and impact assessments across the AI lifecycle."
+    }
+   ]
   },
   {
    "id": "unga-res-78-311",
@@ -5662,7 +6172,24 @@
    "applies_to": "UN member states",
    "url": "https://digitallibrary.un.org/record/4054005",
    "notes": "Adopted without a vote on 1 July 2024 (date and title from search results citing the UN digital library; ASIL article dated 10 July 2024). Capacity-building for developing countries; no company duties, so no areas. Enforcement quote is a general statement about GA resolutions from Cointelegraph (written about 78/265). UN document sites returned 403.",
-   "areas": []
+   "areas": [
+    {
+     "area": "people-using-ai",
+     "effect_ids": [
+      "bias-discrimination"
+     ],
+     "provision": "Operative para. 7",
+     "coverage_note": "Encourages Member States to adopt proactive measures to counteract racism, discrimination and other forms of algorithmic bias."
+    },
+    {
+     "area": "work-economy",
+     "effect_ids": [
+      "market-concentration"
+     ],
+     "provision": "Operative para. 7",
+     "coverage_note": "Encourages Member States to enable fair competition in the AI marketplace."
+    }
+   ]
   },
   {
    "id": "unga-res-79-325",
@@ -5681,7 +6208,7 @@
    "date_kind": "effective",
    "applies_to": "UN member states",
    "url": "https://digitallibrary.un.org/record/4087699",
-   "notes": "Adopted by consensus 26 August 2025; sets up a 40-member scientific panel with an annual report and a Global Dialogue. Mainly creates bodies; kept as an instrument per the slice guidance because it is a GA resolution with terms of reference. No company duties, so no areas. Search results report the UN FAQ says the Dialogue is not a regulatory or enforcement body (FAQ page returned 403). Enforcement quote is a general statement about GA resolutions from Cointelegraph.",
+   "notes": "Adopted by consensus 26 August 2025; sets up a 40-member scientific panel with an annual report and a Global Dialogue. Mainly creates bodies; kept as an instrument per the slice guidance because it is a GA resolution with terms of reference. No company duties, so no areas. Search results report the UN FAQ says the Dialogue is not a regulatory or enforcement body (FAQ page returned 403). Enforcement quote is a general statement about GA resolutions from Cointelegraph. No area: Operative paras 1-12 only set up the Scientific Panel and Global Dialogue (membership, reporting, agenda topics); no provision addresses a specific effect.",
    "areas": []
   },
   {
@@ -5848,7 +6375,16 @@
    "applies_to": "federal agencies",
    "url": "https://www.federalregister.gov/documents/2019/02/14/2019-02544/maintaining-american-leadership-in-artificial-intelligence",
    "notes": "Directs agencies (American AI Initiative: R&D, data and compute access, regulatory guidance, workforce programs, protection of US AI advantage). Binding on agencies only; no penalties. Areas left empty: no provision addresses a listed effect directly (Sec. 7 covers fellowships and training, not displacement). Status: Federal Register executive order disposition data (fetched 2026-11-30) lists no revocation.",
-   "areas": []
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Sec. 8 (Action Plan for Protection of the United States Advantage in AI Technologies); see also Sec. 2(f)",
+     "coverage_note": "Directs the National Security Advisor to organise an action plan, under the NSPM of the same date, to protect US AI technology critical to economic and national security against acquisition by strategic competitors and adversarial nations, to be implemented by all recipient agencies."
+    }
+   ]
   },
   {
    "id": "us-eo-13960",
@@ -5867,7 +6403,7 @@
    "date_kind": "effective",
    "applies_to": "federal agencies using AI",
    "url": "https://www.federalregister.gov/documents/2020/12/08/2020-27065/promoting-the-use-of-trustworthy-artificial-intelligence-in-the-federal-government",
-   "notes": "Sets principles for agencies' own design, acquisition and use of AI (Sec. 3) and annual public inventories of agency AI use cases (Sec. 5). Binding on agencies only; no penalties. Areas left empty: it governs agency use, not company conduct; Sec. 3(a) refers generally to privacy and civil rights law. Status: Federal Register disposition data lists no revocation; OMB M-25-21 (April 3, 2025) and EO 14319 (July 2025) both cite it as current.",
+   "notes": "Sets principles for agencies' own design, acquisition and use of AI (Sec. 3) and annual public inventories of agency AI use cases (Sec. 5). Binding on agencies only; no penalties. Areas left empty: it governs agency use, not company conduct; Sec. 3(a) refers generally to privacy and civil rights law. Status: Federal Register disposition data lists no revocation; OMB M-25-21 (April 3, 2025) and EO 14319 (July 2025) both cite it as current. No area: Governs federal agencies' own use of AI (Sec. 3 principles, Sec. 5 public inventories of agency use cases); Sec. 3(a) refers only generally to privacy and civil-rights law, and no section addresses a listed effect of company conduct.",
    "areas": []
   },
   {
@@ -5949,7 +6485,7 @@
    "date_kind": "effective",
    "applies_to": "federal agencies",
    "url": "https://www.federalregister.gov/documents/2025/01/28/2025-01901/initial-rescissions-of-harmful-executive-orders-and-actions",
-   "notes": "Revokes 78 prior orders and memoranda, including EO 14110 (Sec. 2). Areas left empty: its AI effect is the revocation of EO 14110, recorded on that instrument. Federal Register disposition data shows no revocation of EO 14148.",
+   "notes": "Revokes 78 prior orders and memoranda, including EO 14110 (Sec. 2). Areas left empty: its AI effect is the revocation of EO 14110, recorded on that instrument. Federal Register disposition data shows no revocation of EO 14148. No area: Sec. 2(ggg) revokes EO 14110 in a list of 78 rescissions; a revocation removes provisions rather than addressing an effect, and the order has no other AI provision.",
    "areas": []
   },
   {
@@ -5969,7 +6505,7 @@
    "date_kind": "effective",
    "applies_to": "federal agencies",
    "url": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence",
-   "notes": "Directs an AI Action Plan within 180 days (Sec. 4), review and suspension or rescission of actions taken under revoked EO 14110 (Sec. 5(a)), and revision of OMB memos M-24-10 and M-24-18 within 60 days (Sec. 5(b)). Revokes no order itself. Areas left empty: no provision addresses a listed effect. Federal Register disposition data shows no revocation; EO 14365 cites it.",
+   "notes": "Directs an AI Action Plan within 180 days (Sec. 4), review and suspension or rescission of actions taken under revoked EO 14110 (Sec. 5(a)), and revision of OMB memos M-24-10 and M-24-18 within 60 days (Sec. 5(b)). Revokes no order itself. Areas left empty: no provision addresses a listed effect. Federal Register disposition data shows no revocation; EO 14365 cites it. No area: Operative sections only direct an AI Action Plan (Sec. 4) and review/rescission of EO 14110 actions and OMB memos M-24-10 and M-24-18 (Sec. 5); none addresses a listed effect.",
    "areas": []
   },
   {
@@ -6049,7 +6585,16 @@
    "applies_to": "federal agencies; industry consortia proposing full-stack AI export packages",
    "url": "https://www.federalregister.gov/documents/2025/07/28/2025-14218/promoting-the-export-of-the-american-ai-technology-stack",
    "notes": "Creates the American AI Exports Program (Sec. 3) and directs federal financing tools (Sec. 4). No duties on companies. Areas left empty: no provision addresses a listed effect. Federal Register disposition data shows no revocation.",
-   "areas": []
+   "areas": [
+    {
+     "area": "frontier-safety",
+     "effect_ids": [
+      "weights-and-compute"
+     ],
+     "provision": "Sec. 3(b)(i)(D) and 3(b)(v)",
+     "coverage_note": "AI export packages (chips, data centres, models) admitted to the American AI Exports Program must include measures to secure AI models and comply with US export controls, outbound investment rules and end-user policies."
+    }
+   ]
   },
   {
    "id": "us-eo-14365",
@@ -6068,7 +6613,7 @@
    "date_kind": "effective",
    "applies_to": "federal agencies; indirectly, states with AI laws",
    "url": "https://www.federalregister.gov/documents/2025/12/16/2025-23092/ensuring-a-national-policy-framework-for-artificial-intelligence",
-   "notes": "Creates a DOJ AI Litigation Task Force to challenge state AI laws (Sec. 3), a Commerce evaluation of state laws (Sec. 4), conditions on BEAD and discretionary grants (Sec. 5), an FCC proceeding on a preemptive federal disclosure standard (Sec. 6), an FTC policy statement (Sec. 7), and a legislative recommendation that would not preempt state child safety, data center infrastructure or state procurement laws (Sec. 8(b)). Areas left empty: it adds no requirement addressing a listed effect. Federal Register disposition data shows no revocation.",
+   "notes": "Creates a DOJ AI Litigation Task Force to challenge state AI laws (Sec. 3), a Commerce evaluation of state laws (Sec. 4), conditions on BEAD and discretionary grants (Sec. 5), an FCC proceeding on a preemptive federal disclosure standard (Sec. 6), an FTC policy statement (Sec. 7), and a legislative recommendation that would not preempt state child safety, data center infrastructure or state procurement laws (Sec. 8(b)). Areas left empty: it adds no requirement addressing a listed effect. Federal Register disposition data shows no revocation. No area: Operative sections target state AI laws (DOJ task force, Commerce evaluation, grant conditions, FCC proceeding on whether to adopt a preemptive disclosure standard, FTC policy statement); Sec. 8(b) only limits what a legislative recommendation may propose to preempt (child safety, compute and data-centre infrastructure, state procurement) and sets no measure on those effects.",
    "areas": []
   },
   {
@@ -6390,15 +6935,15 @@
    "jurisdiction_detail": "Virginia",
    "issuer": "Virginia General Assembly; Governor of Virginia",
    "instrument_type": "binding_law",
-   "enforcement": null,
-   "enforcement_quote": null,
-   "enforcement_source": null,
+   "enforcement": "none",
+   "enforcement_quote": "§ 1. In at least one biennial review proceeding or other appropriate proceeding for a Phase I or Phase II Utility,",
+   "enforcement_source": "https://law.lis.virginia.gov/uncodifiedacts/2025/session1/chapter395/",
    "status": "in_force",
    "date": "2025-07-01",
    "date_kind": "effective",
    "applies_to": "State Corporation Commission, in Dominion Energy and Appalachian Power rate proceedings filed from 1 Jan 2025 to 1 Jul 2027",
    "url": "https://law.lis.virginia.gov/uncodifiedacts/2025/session1/chapter395/",
-   "notes": "Approved by the Governor 24 Mar 2025, effective 1 Jul 2025 (search results from Plural Policy). The enacted text does not mention data centers; explicit data center language was removed before passage per the input event. Enforcement null: a directive to the regulator with no penalty provision (checked text); no quotable statement on enforcement.",
+   "notes": "Approved by the Governor 24 Mar 2025, effective 1 Jul 2025 (search results from Plural Policy). The enacted text does not mention data centers; explicit data center language was removed before passage per the input event. Enforcement null: a directive to the regulator with no penalty provision (checked text); no quotable statement on enforcement. Enforcement: Quote from the act itself: a one-section directive to the SCC to review customer classifications 'under its existing authority'; no duty or penalty on companies.",
    "areas": [
     {
      "area": "physical-footprint",
@@ -9171,80 +9716,25 @@
   "missing_url": [],
   "enforcement_not_recorded": [
    "au-mandatory-guardrails-proposal",
-   "br-ebia",
-   "ca-pan-canadian-ai-strategy",
-   "cn-15th-five-year-plan-outline",
-   "cn-ai-agents-implementation-opinions",
-   "cn-ai-energy-action-plan",
-   "cn-ai-governance-principles",
-   "cn-ai-plus-opinions",
-   "cn-ai-technology-export-catalogue-revision",
-   "cn-aiia-ai-safety-commitments",
-   "cn-gb-40879-2021-data-center-energy",
-   "cn-global-ai-governance-action-plan",
-   "cn-global-ai-governance-initiative",
-   "cn-green-low-carbon-data-center-action-plan",
-   "cn-new-generation-ai-development-plan",
-   "cn-nfra-ai-banking-insurance-guidance",
-   "cn-rare-earth-extraterritorial-controls",
-   "cn-spc-ai-disputes-opinions",
-   "colorado-sb24-205",
-   "comcast-ai-disclosure-commitment",
-   "delaware-sb21",
-   "disney-ai-disclosure-commitment",
-   "eu-stop-the-clock-directive",
-   "georgia-psc-large-load-rule",
-   "google-ai-principles",
-   "illinois-hb3773",
-   "jp-ai-basic-plan",
-   "kr-national-ai-strategy",
-   "oregon-power-act",
-   "sec-rule-14a8-rescission",
-   "sg-national-ai-strategy",
-   "texas-sb1057",
-   "texas-sb29",
-   "texas-sb6-large-loads",
-   "uk-crime-and-policing-act-2026-ai",
-   "uk-national-ai-strategy",
-   "virginia-hb2084"
+   "comcast-ai-disclosure-commitment"
   ],
   "no_provision": [],
   "not_tagged_to_an_area": [
-   "alphabet-algorithm-disclosures-proposal-2022",
-   "au-continental-ai-strategy",
    "au-social-media-minimum-age",
-   "br-ebia",
    "ca-pan-canadian-ai-strategy",
    "cn-cybersecurity-law-2025-amendment",
-   "de-ai-strategy",
    "delaware-sb21",
-   "eu-ai-continent-action-plan",
    "eu-omnibus-i-directive",
    "eu-stop-the-clock-directive",
-   "fi-age-of-ai",
-   "fr-ai-for-humanity",
-   "g20-ai-principles",
-   "hermes-eos-responsible-ai-expectations",
-   "jp-ai-basic-plan",
-   "jp-meti-ai-governance-guidelines",
-   "microsoft-lobbying-ai-alignment-proposal-2021",
-   "nl-sapai",
    "sec-14a8-no-action-statement",
    "sec-rule-14a8-rescission",
    "sec-slb-14m",
-   "sg-national-ai-strategy",
    "texas-sb1057",
    "texas-sb29",
-   "uk-national-ai-strategy",
-   "un-global-digital-compact",
-   "unga-res-78-265",
-   "unga-res-78-311",
    "unga-res-79-325",
-   "us-eo-13859",
    "us-eo-13960",
    "us-eo-14148",
    "us-eo-14179",
-   "us-eo-14320",
    "us-eo-14365",
    "proposal-googl-2025-15(floor)",
    "proposal-tsla-2025-7",
@@ -9252,13 +9742,13 @@
   ],
   "thin_evidence_areas": [],
   "instruments_by_area": {
-   "frontier-safety": 62,
-   "physical-footprint": 52,
-   "people-using-ai": 99,
-   "customer-use": 37,
-   "work-economy": 40,
-   "information-democracy": 33,
-   "governance-accountability": 72
+   "frontier-safety": 67,
+   "physical-footprint": 56,
+   "people-using-ai": 110,
+   "customer-use": 41,
+   "work-economy": 52,
+   "information-democracy": 37,
+   "governance-accountability": 80
   },
   "left_out_critical_of_esg": [
    "amzn-2026-climate-cost",

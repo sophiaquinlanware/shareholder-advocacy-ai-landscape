@@ -1,0 +1,38 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/89fc1739-6bfb-43e8-bc6b-8f7c84339ab4.jsonld",
+ "@type": [
+  "vocab:PolicyEvent"
+ ],
+ "uuid": "89fc1739-6bfb-43e8-bc6b-8f7c84339ab4",
+ "siteId": "ev-bis-remote-access-rule",
+ "label": "BIS rule restricts remote access to advanced AI chips",
+ "description": "An interim final rule (91 FR 74970) requires a license, and customer due diligence, for exports to overseas data centers that remotely supply significant compute to companies headquartered in Country Group D:5 or Macau, and formally removes most of the January 2025 AI Diffusion Rule, including its model weight controls. Effective on publication; comments due January 19, 2027.",
+ "source": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
+ "date": "2026-11-19",
+ "lane": "government",
+ "kind": "rule",
+ "actor": "Commerce Department, Bureau of Industry and Security",
+ "jurisdiction": "US federal",
+ "relationships": [
+  {
+   "@id": "urn:uuid:7b2a7909-301a-5772-9b41-e351ebdbe4f6",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:issued",
+   "relationLabel": "issued",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/89fc1739-6bfb-43e8-bc6b-8f7c84339ab4.jsonld",
+   "source": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors"
+  },
+  {
+   "@id": "urn:uuid:6e1ced9c-a976-57ff-87c7-c142d7f2e63c",
+   "@type": "vocab:Relationship",
+   "relation": "vocab:ledTo",
+   "relationLabel": "led to",
+   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
+   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/89fc1739-6bfb-43e8-bc6b-8f7c84339ab4.jsonld",
+   "source": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
+   "explanation": "The November 2026 rule formally removes most of the AI Diffusion Rule, including its model weight controls."
+  }
+ ]
+}
