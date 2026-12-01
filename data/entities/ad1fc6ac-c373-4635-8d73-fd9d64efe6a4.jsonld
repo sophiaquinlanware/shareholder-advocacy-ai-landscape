@@ -11,42 +11,36 @@
  "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
  "orgType": "faith-based investor",
  "website": "https://www.episcopalchurch.org",
- "relationships": [
+ "coFiler": [
   {
-   "@id": "urn:uuid:89153386-10a5-526d-9617-5f6b87551515",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad1fc6ac-c373-4635-8d73-fd9d64efe6a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a904ef77-ae92-4cc6-a041-ac05fd51053c.jsonld"
   },
   {
-   "@id": "urn:uuid:39582f41-5933-5227-bcad-4a34b8a765c5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad1fc6ac-c373-4635-8d73-fd9d64efe6a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a904ef77-ae92-4cc6-a041-ac05fd51053c.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d1cc935-c69a-496b-8efa-f15c04f8ccbc.jsonld"
   },
   {
-   "@id": "urn:uuid:f8c86488-71aa-5e48-b189-96da432e2e2a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad1fc6ac-c373-4635-8d73-fd9d64efe6a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d1cc935-c69a-496b-8efa-f15c04f8ccbc.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e0790d-6476-40fb-adb2-5944ed949768.jsonld"
+  }
+ ],
+ "memberOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6748ace0-f1ff-4156-8008-8cd78b947f5a.jsonld"
   },
   {
-   "@id": "urn:uuid:b65bed60-925b-5114-84c8-420e3e1f5bc7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad1fc6ac-c373-4635-8d73-fd9d64efe6a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e0790d-6476-40fb-adb2-5944ed949768.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c7a975a5-0306-4cc5-9180-a4a9618ba45a.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d8e18f7a-706f-437a-b978-d32f23f9701a.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/705631a2-0e04-4ad4-a4a3-6a1ba518b553.jsonld"
   }
  ]
 }

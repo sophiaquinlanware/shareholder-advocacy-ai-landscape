@@ -13,15 +13,14 @@
  "orgName": "Council of Institutional Investors (CII)",
  "aiFocus": "General shareholder advocacy; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:ffee3e88-162a-5eb6-baa2-7ceb9e29e8a0",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/285b5548-d4e1-4f4f-9cf7-2271fafb309b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/107f5c58-5a2b-4e40-a771-0911c982294e.jsonld",
-   "source": "https://www.cii.org/staff"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/107f5c58-5a2b-4e40-a771-0911c982294e.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/74b7fd14-9f0a-4ca0-a666-797819b4cb39.jsonld"
   }
  ]
 }

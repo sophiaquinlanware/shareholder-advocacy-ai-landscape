@@ -14,32 +14,19 @@
  "actors": [
   "co-CRM"
  ],
- "relationships": [
+ "addressesSameIssueAs": [
   {
-   "@id": "urn:uuid:b6de84f1-30f1-5d12-849f-431f32e5f5c1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d74ba6e-d145-4a7e-94b1-094b79953e17.jsonld",
-   "source": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/reports/salesforce-trusted-ai-and-agents-impact-report.pdf",
-   "quote": "In this first-ever Trusted AI Impact Report, we aim to reinforce that commitment and provide a comprehensive overview of our efforts and learnings on this topic.",
-   "date": "2025-02",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld"
+  }
+ ],
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:48edb176-4abe-5961-8663-2a987f83c334",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:addressesTheSameIssueAs",
-   "relationLabel": "addresses the same issue as",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d74ba6e-d145-4a7e-94b1-094b79953e17.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
-   "source": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/reports/salesforce-trusted-ai-and-agents-impact-report.pdf",
-   "quote": "In this first-ever Trusted AI Impact Report, we aim to reinforce that commitment and provide a comprehensive overview of our efforts and learnings on this topic.",
-   "basis": "site topical link",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "linked by this site by topic; the source does not say it answers this"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a09b680f-6549-497a-a1ba-3a2cb11651da.jsonld"
+  }
+ ],
+ "hasTopicalLink": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f644d9a0-8af8-4ddb-a7df-6fa0ee5d1785.jsonld"
   }
  ]
 }

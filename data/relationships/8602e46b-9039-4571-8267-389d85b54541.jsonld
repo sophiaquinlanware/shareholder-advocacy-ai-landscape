@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8602e46b-9039-4571-8267-389d85b54541.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "8602e46b-9039-4571-8267-389d85b54541",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/rules/proposed/2026/34-106383.pdf"
+  }
+ ]
+}

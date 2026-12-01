@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5bcc1647-82ad-407d-8e98-7e7fb982b978.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "5bcc1647-82ad-407d-8e98-7e7fb982b978",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/55778ef7-a0f1-4d09-b9db-b9c67efe9cf9.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://oecd.org/en/about/news/press-releases/2025/02/oecd-launches-global-framework-to-monitor-application-of-g7-hiroshima-ai-code-of-conduct.html"
+  }
+ ]
+}

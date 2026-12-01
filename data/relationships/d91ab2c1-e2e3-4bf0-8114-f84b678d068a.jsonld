@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d91ab2c1-e2e3-4bf0-8114-f84b678d068a.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "d91ab2c1-e2e3-4bf0-8114-f84b678d068a",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/07b54a2e-a850-48f0-8644-6464b764824b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4af97eed-c437-4478-8179-0278658f18e5.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/who-we-are/pressroom/press-release-vanguard-investor-choice-participation-grows-more-than-sixfold-surpassing-half-a-million-investors-092926.html",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

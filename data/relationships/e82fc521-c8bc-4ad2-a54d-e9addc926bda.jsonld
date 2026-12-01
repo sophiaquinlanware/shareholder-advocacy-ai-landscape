@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e82fc521-c8bc-4ad2-a54d-e9addc926bda.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "e82fc521-c8bc-4ad2-a54d-e9addc926bda",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05518509-49f9-4ed4-8e5b-15c14af0f1e4.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://sec.gov/newsroom/speeches-statements/corpfin-statement-rule-14a-8-process-081426"
+  }
+ ]
+}

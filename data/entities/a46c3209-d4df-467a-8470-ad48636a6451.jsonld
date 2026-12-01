@@ -13,15 +13,14 @@
  "orgName": "Miller/Howard Investments",
  "aiFocus": "general shareholder advocacy",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:ac9408dc-1dac-524a-814d-be3d7c9a6ea1",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a46c3209-d4df-467a-8470-ad48636a6451.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610a0017-465c-4ea2-9986-0a363bbea8d5.jsonld",
-   "source": "https://mhinvest.com/people"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610a0017-465c-4ea2-9986-0a363bbea8d5.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f6603f8e-c1d7-4271-977b-30586cf226ba.jsonld"
   }
  ]
 }

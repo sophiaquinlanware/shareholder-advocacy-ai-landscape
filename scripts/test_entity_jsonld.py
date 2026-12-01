@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 import entity_ids  # noqa: E402
+import relations  # noqa: E402
+import relationship_ids  # noqa: E402
 import rename_entity  # noqa: E402
 
 ENT = "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/"
@@ -38,6 +40,14 @@ def published_registry():
         if r.returncode == 0:
             return ref, json.loads(r.stdout)["entities"]
     return None, {}
+
+
+def published_relationships():
+    for ref in ("origin/main", "HEAD"):
+        r = subprocess.run(["git", "show", f"{ref}:data/relationship_ids.json"], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode == 0:
+            return ref, json.loads(r.stdout)["relationships"]
+    return "nothing yet", {}
 
 
 def stops(fn):
@@ -80,26 +90,55 @@ def main():
             if p.isalpha() and p.islower() and p not in prefixes and " " not in v and len(p) <= 8:
                 fail(f"{where}: prefix '{p}' in '{v}' is not defined")
 
-    rel_count = Counter()
+    RELS = ENT.replace("/entities/", "/relationships/")
+    rfiles = {p.stem: p for p in (DATA / "relationships").glob("*.jsonld")}
+    edge_rel = {e["rel_uuid"] for e in g["edges"]}
+    if set(rfiles) != edge_rel:
+        fail(f"relationship files and graph relationships differ: {len(rfiles)} files, {len(edge_rel)} relationships")
+    vocab = json.loads((DATA / "vocab" / "vocab.jsonld").read_text())["@graph"]
+    defined = {d["@id"] for d in vocab}
+    registry_rel, _alias = relations.load()
+    for e in g["edges"]:
+        if e.get("relation") not in registry_rel or registry_rel[e["relation"]].get("abstract"):
+            fail(f"edge {e['source']} -> {e['target']} has no concrete registry relation")
+    rreg = json.loads((DATA / "relationship_ids.json").read_text())["relationships"]
+    rref, rpub = published_relationships()
+    for u, r in rpub.items():
+        if u not in rreg or rreg[u]["key"] != r["key"]:
+            fail(f"relationship UUID {u} from {rref} is missing or now names a different fact")
+    if len({r["key"] for r in rreg.values()}) != len(rreg):
+        fail("two relationship UUIDs share one identity")
+
+    linked = Counter()
     for u, p in files.items():
         d = json.loads(p.read_text())
         if d["@id"] != ENT + u + ".jsonld" or d.get("uuid") != u or not d.get("siteId"):
             fail(f"{p.name}: @id, uuid or siteId is wrong")
         for t in d["@type"]:
             prefixed_ok(t, p.name)
-        for st in d.get("relationships", []):
-            if not st.get("@id", "").startswith("urn:uuid:"):
-                fail(f"{p.name}: a relationship has no stable @id")
-            prefixed_ok(st["relation"], p.name)
-            rel_count[st["@id"]] += 1
-            for end in (st["subject"], st["object"]):
-                if not end.startswith(ENT) or end[len(ENT):-len(".jsonld")] not in files:
-                    fail(f"{p.name}: relationship end {end} has no entity file")
-            if d["@id"] not in (st["subject"], st["object"]):
-                fail(f"{p.name}: lists a relationship it is not part of")
-    odd = [i for i, c in rel_count.items() if c != 2]
-    if odd:
-        fail(f"{len(odd)} relationships are not in exactly the two files they join, e.g. {odd[0]}")
+        for k, v in d.items():
+            if k.startswith("has") and isinstance(v, list) and v and isinstance(v[0], dict):
+                if "vocab:" + k not in defined:
+                    fail(f"{p.name}: link property {k} is not in the vocabulary")
+                for link in v:
+                    if not link["@id"].startswith(RELS) or link["@id"][len(RELS):-7] not in rfiles:
+                        fail(f"{p.name}: {k} points at a missing relationship file")
+                    linked[link["@id"]] += 1
+    for u, p in rfiles.items():
+        d = json.loads(p.read_text())
+        if d["@id"] != RELS + u + ".jsonld" or d.get("uuid") != u:
+            fail(f"{p.name}: @id or uuid is wrong")
+        if d["relation"] not in defined or d["@type"][0] not in defined:
+            fail(f"{p.name}: relation {d['relation']} or class {d['@type'][0]} is not in the vocabulary")
+        for end in (d["subject"], d["object"]):
+            if not end.startswith(ENT) or end[len(ENT):-len(".jsonld")] not in files:
+                fail(f"{p.name}: end {end} has no entity file")
+        if not d.get("evidence"):
+            fail(f"{p.name}: no evidence")
+        want = 1 if d["subject"] == d["object"] else 2
+        if linked[d["@id"]] != want:
+            fail(f"{p.name}: linked from {linked[d['@id']]} entity files, expected {want}")
+    rel_count = rfiles
 
     with tempfile.TemporaryDirectory() as tmp:
         entity_ids.REGISTRY = Path(tmp) / "entity_ids.json"
@@ -132,13 +171,25 @@ def main():
         entity_ids.assign(ns)
         if moved.get("uuid") != u or some not in entity_ids.load()["entities"][u].get("aliases", []):
             fail("a renamed entity did not keep its UUID with the old id as an alias")
+        # Relationships: one that disappears is retired, and the same fact returning gets its old UUID back.
+        relationship_ids.REGISTRY = Path(tmp) / "relationship_ids.json"
+        shutil.copy(DATA / "relationship_ids.json", relationship_ids.REGISTRY)
+        live = [r["key"] for r in json.loads(relationship_ids.REGISTRY.read_text())["relationships"].values() if not r.get("retired")]
+        first, _ = relationship_ids.assign(live)
+        gone = live[0]
+        _, retired = relationship_ids.assign(live[1:])
+        if retired != 1:
+            fail("a relationship that disappeared was not retired")
+        back, _ = relationship_ids.assign(live)
+        if back[gone] != first[gone]:
+            fail("a relationship that came back did not get its old UUID")
         # Without the registry file, the build stops instead of minting new UUIDs.
         entity_ids.REGISTRY.unlink()
         if not stops(lambda: entity_ids.assign(nodes())):
             fail("a missing registry did not stop the build")
 
     print(f"ok: {len(files)} entity files, {len(set(uuids))} unique UUIDs, none lost since {ref}, "
-          f"{len(rel_count)} relationships each in both their files, rename/retire/revive keep UUIDs")
+          f"{len(rel_count)} relationship files linked from both ends, none lost; rename/retire/revive and relationship retire/revive keep UUIDs")
 
 
 if __name__ == "__main__":

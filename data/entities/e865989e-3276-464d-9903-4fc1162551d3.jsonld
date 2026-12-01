@@ -13,15 +13,14 @@
  "orgName": "New York State Common Retirement Fund",
  "aiFocus": "Named as the Fund's contact in its September 2026 letter to Anthropic on founder voting control and board accountability ahead of the IPO",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:622859b6-553c-537b-b279-6fdf28a0022b",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e865989e-3276-464d-9903-4fc1162551d3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld",
-   "source": "https://www.osc.ny.gov/files/common-retirement-fund/corporate-governance/pdf/anthropic-pbc-amodei-dario-091526.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2e3446ad-ce46-4b7e-9af7-325586db0b46.jsonld"
   }
  ]
 }

@@ -14,25 +14,14 @@
  "kind": "rule",
  "actor": "Cyberspace Administration of China",
  "jurisdiction": "China",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:6c40baf2-185b-50d0-ab63-8f2003878391",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/85af570d-12f9-4d16-94e5-5d80bbb113c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6e4a382-2e17-4ed3-8d1f-977c227ab8a8.jsonld",
-   "source": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/86ec78c9-a0e0-4c62-93e6-755298d8c207.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:ed5a3e29-c1c8-5929-bf14-bd0941bb76d4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6e4a382-2e17-4ed3-8d1f-977c227ab8a8.jsonld",
-   "source": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
-   "explanation": "The CAC said it runs generative AI filing as required by the Interim Measures."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e59dc0eb-99f0-4297-9e21-09e2f53fd2f1.jsonld"
   }
  ]
 }

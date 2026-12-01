@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9cad3bdc-ea1c-4a52-be6c-656f32b248a0.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "9cad3bdc-ea1c-4a52-be6c-656f32b248a0",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8bee71ca-5431-45d5-86de-e0de3e78cce3.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec971309-785b-46e5-9ea0-f554032ee04a.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.fairr.org/about/our-team"
+  }
+ ]
+}

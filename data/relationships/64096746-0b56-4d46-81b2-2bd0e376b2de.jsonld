@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/64096746-0b56-4d46-81b2-2bd0e376b2de.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "64096746-0b56-4d46-81b2-2bd0e376b2de",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d5c07af8-1ff4-46ca-b716-8249898a3adb.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://bostoncommonasset.com/active-shareowner-update/active-shareowner-update-2026-q3/"
+  }
+ ]
+}

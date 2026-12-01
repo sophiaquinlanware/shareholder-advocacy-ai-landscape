@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2099f578-b3ea-49da-94a0-ea3652c4a2b3.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "2099f578-b3ea-49da-94a0-ea3652c4a2b3",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25bfdaa3-0e08-4d2e-9407-a404570b7c42.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.cuatrecasas.com/en/global/intellectual-property/art/council-eu-approves-digital-omnibus-ai",
+   "explanation": "Commission proposal was approved by Council with postponed high-risk dates."
+  }
+ ]
+}

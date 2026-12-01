@@ -12,28 +12,22 @@
  "ticker": "ASML",
  "exchange": "Euronext Amsterdam / Nasdaq",
  "country": "Netherlands",
- "relationships": [
+ "boardSeatOrObserver": [
   {
-   "@id": "urn:uuid:2bf69b5c-f2c7-5d89-bce3-143db2220442",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:equityStake",
-   "relationLabel": "equity stake",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/31c3db0b-ecb6-40cc-95f9-9bc47dc01b95.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
-   "source": "https://www.asml.com/en/news/press-releases/2025/asml-mistral-ai-enter-strategic-partnership",
-   "date": "2025-09",
-   "description": "Led Series C with €1.3B for about 11% fully diluted stake; became largest shareholder."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld"
+  }
+ ],
+ "equityStake": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8d5ffa52-5b1a-43e2-9119-dd71b3e77852.jsonld"
   },
   {
-   "@id": "urn:uuid:050fbac1-788c-5c01-abfc-b2bbcef7d0ab",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:boardSeatOrObserver",
-   "relationLabel": "board seat or observer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/31c3db0b-ecb6-40cc-95f9-9bc47dc01b95.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
-   "source": "https://www.asml.com/en/news/press-releases/2025/asml-mistral-ai-enter-strategic-partnership",
-   "date": "2025-09",
-   "description": "ASML CFO Roger Dassen sits on Mistral's Strategic Committee (advisory)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a6d80926-045d-4b12-a01c-a31216f4deb8.jsonld"
   }
  ]
 }

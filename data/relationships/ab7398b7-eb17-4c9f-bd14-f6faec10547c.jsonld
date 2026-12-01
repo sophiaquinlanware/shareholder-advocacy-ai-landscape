@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ab7398b7-eb17-4c9f-bd14-f6faec10547c.jsonld",
+ "@type": [
+  "vocab:PositionStatement",
+  "vocab:Relationship"
+ ],
+ "uuid": "ab7398b7-eb17-4c9f-bd14-f6faec10547c",
+ "relation": "vocab:publiclySupported",
+ "relationLabel": "publicly supported",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0efb525b-02ae-4a6e-bcc9-b314ed0ab45b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://advocacy.consumerreports.org/press_release/consumer-reports-backs-senate-vote-upholding-states-role-over-ai-regulation/",
+   "quote": "We are pleased with the bipartisan vote to reject the 10-year moratorium on states regulating AI.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": "2025-07-01"
+}

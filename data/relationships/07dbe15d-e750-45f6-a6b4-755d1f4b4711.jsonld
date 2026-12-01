@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/07dbe15d-e750-45f6-a6b4-755d1f4b4711.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "07dbe15d-e750-45f6-a6b4-755d1f4b4711",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d887c77-3136-4891-9ef9-529389dbb5b0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ce592d6-c05b-43f9-84c5-1ccca2b15722.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://group.mandg.com/~/media/Files/M/mandg-corp/corp/documents/sustainability/responsible-investing/mandg-investments/mg-investments-annual-stewardship-report-2024.pdf"
+  }
+ ]
+}

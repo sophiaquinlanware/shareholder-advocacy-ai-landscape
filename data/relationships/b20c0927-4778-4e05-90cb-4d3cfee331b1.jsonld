@@ -1,0 +1,21 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b20c0927-4778-4e05-90cb-4d3cfee331b1.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "b20c0927-4778-4e05-90cb-4d3cfee331b1",
+ "relation": "vocab:suppliesChips",
+ "relationLabel": "supplies chips",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f112255-dffa-429a-872a-3b4505b80168.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://blogs.microsoft.com/blog/2026/07/20/microsoft-expands-azure-ai-and-hpc-infrastructure-with-amd/",
+   "description": "Microsoft is bringing AMD's Helios AI platform and EPYC CPUs to Azure, including ND MI455X v7 VMs."
+  }
+ ],
+ "date": "2026-07"
+}

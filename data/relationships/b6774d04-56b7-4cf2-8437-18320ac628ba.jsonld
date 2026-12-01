@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b6774d04-56b7-4cf2-8437-18320ac628ba.jsonld",
+ "@type": [
+  "vocab:Membership",
+  "vocab:Relationship"
+ ],
+ "uuid": "b6774d04-56b7-4cf2-8437-18320ac628ba",
+ "relation": "vocab:memberOf",
+ "relationLabel": "member of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5440160e-f44f-4887-8a74-564e7849b873.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d478caab-af5f-477d-88fd-cce9fa86a70f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.unpri.org/initiatives/advance",
+   "note": "Advance is a PRI-led initiative"
+  }
+ ]
+}

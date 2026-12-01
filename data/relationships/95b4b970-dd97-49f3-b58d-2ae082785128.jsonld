@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/95b4b970-dd97-49f3-b58d-2ae082785128.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "95b4b970-dd97-49f3-b58d-2ae082785128",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6bf867-8e8a-4635-8f35-6704f80748aa.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b35dd5a-0165-4bf1-869b-314a4fb56c6e.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233"
+  }
+ ]
+}

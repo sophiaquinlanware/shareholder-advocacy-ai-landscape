@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,60 +12,44 @@
  "source": "https://www.oecd.org/",
  "jurisdiction": "Global",
  "website": "https://www.oecd.org/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:1814209d-349f-555f-bb58-f3e3fd9a1653",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
-   "source": "https://legalinstruments.oecd.org/api/instruments/OECD-LEGAL-0449"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld"
   },
   {
-   "@id": "urn:uuid:c1635620-fe64-5f9f-bf38-53b7805dfb4f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/400ef847-944b-414c-8baa-0309a37e8595.jsonld",
-   "source": "https://www.canada.ca/en/innovation-science-economic-development/news/2020/06/joint-statement-from-founding-members-of-the-global-partnership-on-artificial-intelligence.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/400ef847-944b-414c-8baa-0309a37e8595.jsonld"
   },
   {
-   "@id": "urn:uuid:b513dd26-cf9d-5701-9ac7-02a16bef1570",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301469fd-f9c6-4acd-971d-ecd2a78ca3bf.jsonld",
-   "source": "https://www.oecd.org/en/publications/oecd-guidelines-for-multinational-enterprises-on-responsible-business-conduct_81f92357-en.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301469fd-f9c6-4acd-971d-ecd2a78ca3bf.jsonld"
   },
   {
-   "@id": "urn:uuid:19efed5a-8f75-5e28-9740-45e9217526fa",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
-   "source": "https://www.oecd.org/en/about/news/press-releases/2024/05/oecd-updates-ai-principles-to-stay-abreast-of-rapid-technological-developments.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld"
   },
   {
-   "@id": "urn:uuid:724c9a6b-44ea-512f-9e2d-1cf3faacbef4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/55778ef7-a0f1-4d09-b9db-b9c67efe9cf9.jsonld",
-   "source": "https://oecd.org/en/about/news/press-releases/2025/02/oecd-launches-global-framework-to-monitor-application-of-g7-hiroshima-ai-code-of-conduct.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/55778ef7-a0f1-4d09-b9db-b9c67efe9cf9.jsonld"
   },
   {
-   "@id": "urn:uuid:c6bcec22-cfd5-5e90-82ab-374101967f39",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69421323-c06e-4965-bffd-211f72f3803b.jsonld",
-   "source": "https://oecd.ai/en/wonk/initial-submissions-g7-hiroshima-ai-process-reporting-framework"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69421323-c06e-4965-bffd-211f72f3803b.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/403b2170-93d3-4cb3-84e5-4d981b46fb31.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5bcc1647-82ad-407d-8e98-7e7fb982b978.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8bc47afc-1f2d-4d7c-8109-4abd32cd7c6c.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c8e8d7aa-adba-4779-ae66-f9311fb5e79b.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d45fb4a2-377e-4109-b37c-13a00f8a13e3.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/df2c4539-3e44-47c6-929c-d4558cc1cf4e.jsonld"
   }
  ]
 }

@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/25337325-08d1-4746-9efa-2c2a74c6ed84.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "25337325-08d1-4746-9efa-2c2a74c6ed84",
+ "relation": "vocab:focusCompanyOf",
+ "relationLabel": "focus company of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://assets.ceres.org/files/vwfi-benchmark-tech-2025-(1).pdf",
+   "context": "On the VWFI focus list (high-tech); assessed in the 2023 and 2025 benchmarks. 2025 benchmark says Apple is the only tech company with a supplier water target (50% average supplier water reuse by 2030) and aims to certify its own data centers to the Alliance for Water Stewardship Standard.",
+   "activity": "coalition campaign",
+   "topic": "water"
+  }
+ ],
+ "date": "2025-10"
+}

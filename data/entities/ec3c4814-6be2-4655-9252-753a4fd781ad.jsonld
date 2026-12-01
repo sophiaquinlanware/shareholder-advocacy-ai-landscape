@@ -13,15 +13,14 @@
  "orgName": "Robeco",
  "aiFocus": "General stewardship; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:fb25626e-844e-5949-8f9c-bbc9ac531bcd",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec3c4814-6be2-4655-9252-753a4fd781ad.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0493c185-fa90-4e51-8707-81d277871dce.jsonld",
-   "source": "https://www.robeco.com/files/docm/docu-202604-robeco-active-ownership-report-2025.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0493c185-fa90-4e51-8707-81d277871dce.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1695f980-f160-4978-a55b-ec7994be3f00.jsonld"
   }
  ]
 }

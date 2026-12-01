@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4c31042e-3487-4aaf-a033-779133203202.jsonld",
+ "@type": [
+  "vocab:Filing",
+  "vocab:Relationship"
+ ],
+ "uuid": "4c31042e-3487-4aaf-a033-779133203202",
+ "relation": "vocab:leadFiler",
+ "relationLabel": "lead filer",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99781697-0d31-4141-8749-e612dc6d0634.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1996c9db-09f2-4e5b-851a-045c1c7f44f1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.asyousow.org/press-releases/2026/5/13/investor-concernsnbspmount-as-big-techsnbspai-power-racenbspthreatens-credibility-on-climatenbsp"
+  }
+ ]
+}

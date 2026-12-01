@@ -1,15 +1,17 @@
 {
  "@context": {
   "@version": 1.1,
-  "@vocab": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/vocab#",
+  "@vocab": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/vocab/#",
   "cids": "https://ontology.commonapproach.org/cids#",
   "org": "http://www.w3.org/ns/org#",
   "prov": "http://www.w3.org/ns/prov#",
   "schema": "https://schema.org/",
   "dcterms": "http://purl.org/dc/terms/",
   "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "owl": "http://www.w3.org/2002/07/owl#",
   "xsd": "http://www.w3.org/2001/XMLSchema#",
-  "vocab": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/vocab#",
+  "vocab": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/vocab/#",
   "uuid": "dcterms:identifier",
   "siteId": "vocab:siteId",
   "label": "rdfs:label",
@@ -17,10 +19,6 @@
   "source": {
    "@id": "prov:wasDerivedFrom",
    "@type": "@id"
-  },
-  "relationships": {
-   "@id": "vocab:relationship",
-   "@container": "@set"
   },
   "relation": {
    "@id": "vocab:relation",
@@ -35,6 +33,10 @@
    "@id": "vocab:object",
    "@type": "@id"
   },
+  "evidence": {
+   "@id": "vocab:evidence",
+   "@container": "@set"
+  },
   "quote": "vocab:quote",
   "date": "dcterms:date",
   "basis": "vocab:basis",
@@ -44,250 +46,7 @@
    "@id": "vocab:proposal",
    "@type": "@id"
   },
-  "memberOf": {
-   "@id": "org:memberOf",
-   "@type": "@id"
-  },
-  "worksFor": {
-   "@id": "schema:worksFor",
-   "@type": "@id"
-  },
-  "actedIn": {
-   "@id": "vocab:actedIn",
-   "@type": "@id"
-  },
-  "addressesTheSameIssueAs": {
-   "@id": "vocab:addressesTheSameIssueAs",
-   "@type": "@id"
-  },
-  "announcedAPartnershipWith": {
-   "@id": "vocab:announcedAPartnershipWith",
-   "@type": "@id"
-  },
-  "announcedMemberFilingsAt": {
-   "@id": "vocab:announcedMemberFilingsAt",
-   "@type": "@id"
-  },
-  "boardSeatOrObserver": {
-   "@id": "vocab:boardSeatOrObserver",
-   "@type": "@id"
-  },
-  "chipSupplier": {
-   "@id": "vocab:chipSupplier",
-   "@type": "@id"
-  },
-  "citedBy": {
-   "@id": "vocab:citedBy",
-   "@type": "@id"
-  },
-  "cloudComputeProvider": {
-   "@id": "vocab:cloudComputeProvider",
-   "@type": "@id"
-  },
-  "coAuthored": {
-   "@id": "vocab:coAuthored",
-   "@type": "@id"
-  },
-  "coFiledWith": {
-   "@id": "vocab:coFiledWith",
-   "@type": "@id"
-  },
-  "coFiler": {
-   "@id": "vocab:coFiler",
-   "@type": "@id"
-  },
-  "coPresented": {
-   "@id": "vocab:coPresented",
-   "@type": "@id"
-  },
-  "coalitionRole": {
-   "@id": "vocab:coalitionRole",
-   "@type": "@id"
-  },
-  "colleague": {
-   "@id": "vocab:colleague",
-   "@type": "@id"
-  },
-  "coordinatedBy": {
-   "@id": "vocab:coordinatedBy",
-   "@type": "@id"
-  },
-  "distributesModels": {
-   "@id": "vocab:distributesModels",
-   "@type": "@id"
-  },
-  "distributionPartner": {
-   "@id": "vocab:distributionPartner",
-   "@type": "@id"
-  },
-  "enables": {
-   "@id": "vocab:enables",
-   "@type": "@id"
-  },
-  "engagedDirectly": {
-   "@id": "vocab:engagedDirectly",
-   "@type": "@id"
-  },
-  "equityStake": {
-   "@id": "vocab:equityStake",
-   "@type": "@id"
-  },
-  "evaluated": {
-   "@id": "vocab:evaluated",
-   "@type": "@id"
-  },
-  "exemptSolicitation": {
-   "@id": "vocab:exemptSolicitation",
-   "@type": "@id"
-  },
-  "exemptSolicitationAgainst": {
-   "@id": "vocab:exemptSolicitationAgainst",
-   "@type": "@id"
-  },
-  "exemptSolicitationFor": {
-   "@id": "vocab:exemptSolicitationFor",
-   "@type": "@id"
-  },
-  "exemptSolicitationForMemoHeadedVoteYesProposal12": {
-   "@id": "vocab:exemptSolicitationForMemoHeadedVoteYesProposal12",
-   "@type": "@id"
-  },
-  "exemptSolicitationSupport": {
-   "@id": "vocab:exemptSolicitationSupport",
-   "@type": "@id"
-  },
-  "exemptSolicitationSupportInvestorBriefing": {
-   "@id": "vocab:exemptSolicitationSupportInvestorBriefing",
-   "@type": "@id"
-  },
-  "exemptSolicitationSupportPreProxy": {
-   "@id": "vocab:exemptSolicitationSupportPreProxy",
-   "@type": "@id"
-  },
-  "exemptSolicitationSupportPreProxyPressRelease": {
-   "@id": "vocab:exemptSolicitationSupportPreProxyPressRelease",
-   "@type": "@id"
-  },
-  "exemptSolicitationSupportPreProxyStatement": {
-   "@id": "vocab:exemptSolicitationSupportPreProxyStatement",
-   "@type": "@id"
-  },
-  "filedNamedInProxy": {
-   "@id": "vocab:filedNamedInProxy",
-   "@type": "@id"
-  },
-  "filingRepresentative": {
-   "@id": "vocab:filingRepresentative",
-   "@type": "@id"
-  },
-  "focusCompanyOf": {
-   "@id": "vocab:focusCompanyOf",
-   "@type": "@id"
-  },
-  "holdsSharesIn": {
-   "@id": "vocab:holdsSharesIn",
-   "@type": "@id"
-  },
-  "issued": {
-   "@id": "vocab:issued",
-   "@type": "@id"
-  },
-  "joinedAnInvestorLetterTo": {
-   "@id": "vocab:joinedAnInvestorLetterTo",
-   "@type": "@id"
-  },
-  "leadFiler": {
-   "@id": "vocab:leadFiler",
-   "@type": "@id"
-  },
-  "leasesCapacityTo": {
-   "@id": "vocab:leasesCapacityTo",
-   "@type": "@id"
-  },
-  "ledTo": {
-   "@id": "vocab:ledTo",
-   "@type": "@id"
-  },
-  "listsAMemberFilingAt": {
-   "@id": "vocab:listsAMemberFilingAt",
-   "@type": "@id"
-  },
-  "madeTheCaseAt": {
-   "@id": "vocab:madeTheCaseAt",
-   "@type": "@id"
-  },
-  "manufacturesFor": {
-   "@id": "vocab:manufacturesFor",
-   "@type": "@id"
-  },
-  "parentCompany": {
-   "@id": "vocab:parentCompany",
-   "@type": "@id"
-  },
-  "partOf": {
-   "@id": "vocab:partOf",
-   "@type": "@id"
-  },
-  "proposalAt": {
-   "@id": "vocab:proposalAt",
-   "@type": "@id"
-  },
-  "providesComputeTo": {
-   "@id": "vocab:providesComputeTo",
-   "@type": "@id"
-  },
-  "publiclySupported": {
-   "@id": "vocab:publiclySupported",
-   "@type": "@id"
-  },
-  "published": {
-   "@id": "vocab:published",
-   "@type": "@id"
-  },
-  "publishedACritiqueOf": {
-   "@id": "vocab:publishedACritiqueOf",
-   "@type": "@id"
-  },
-  "respondedTo": {
-   "@id": "vocab:respondedTo",
-   "@type": "@id"
-  },
-  "restricts": {
-   "@id": "vocab:restricts",
-   "@type": "@id"
-  },
-  "revenueShareCommercialAgreement": {
-   "@id": "vocab:revenueShareCommercialAgreement",
-   "@type": "@id"
-  },
-  "signed": {
-   "@id": "vocab:signed",
-   "@type": "@id"
-  },
-  "soughtEngagement": {
-   "@id": "vocab:soughtEngagement",
-   "@type": "@id"
-  },
-  "submittedCommentsOn": {
-   "@id": "vocab:submittedCommentsOn",
-   "@type": "@id"
-  },
-  "suppliesChips": {
-   "@id": "vocab:suppliesChips",
-   "@type": "@id"
-  },
-  "suppliesPowerTo": {
-   "@id": "vocab:suppliesPowerTo",
-   "@type": "@id"
-  },
-  "supportedBy": {
-   "@id": "vocab:supportedBy",
-   "@type": "@id"
-  },
-  "wroteTo": {
-   "@id": "vocab:wroteTo",
-   "@type": "@id"
-  },
+  "activity": "vocab:activity",
   "actor": "vocab:actor",
   "actors": "vocab:actors",
   "aiFocus": "vocab:aiFocus",
@@ -301,6 +60,7 @@
   "context": "vocab:context",
   "country": "vocab:country",
   "deal": "vocab:deal",
+  "derived": "vocab:derived",
   "exchange": "vocab:exchange",
   "explanation": "vocab:explanation",
   "filingDeadline": "vocab:filingDeadline",
@@ -313,6 +73,7 @@
   "kind": "vocab:kind",
   "lane": "vocab:lane",
   "meetingDate": "vocab:meetingDate",
+  "membersNamed": "vocab:membersNamed",
   "nextProposalDeadline": "vocab:nextProposalDeadline",
   "nextProposalDeadlineNote": "vocab:nextProposalDeadlineNote",
   "nextProposalDeadlineQuote": "vocab:nextProposalDeadlineQuote",
@@ -320,11 +81,14 @@
   "nextProposalDeadlineStatus": "vocab:nextProposalDeadlineStatus",
   "orgName": "vocab:orgName",
   "orgType": "vocab:orgType",
+  "pctOfPortfolio": "vocab:pctOfPortfolio",
   "plainSummary": "vocab:plainSummary",
   "plainSummaryNote": "vocab:plainSummaryNote",
   "plainSummarySource": "vocab:plainSummarySource",
   "proponent": "vocab:proponent",
+  "proposalIds": "vocab:proposalIds",
   "proposals": "vocab:proposals",
+  "reportedBy": "vocab:reportedBy",
   "resultsNote": "vocab:resultsNote",
   "resultsUrl": "vocab:resultsUrl",
   "revenueShare": "vocab:revenueShare",
@@ -337,6 +101,7 @@
   "statusReason": "vocab:statusReason",
   "statusSourceUrl": "vocab:statusSourceUrl",
   "steps": "vocab:steps",
+  "strength": "vocab:strength",
   "subtopic": "vocab:subtopic",
   "supportNote": "vocab:supportNote",
   "supportPct": "vocab:supportPct",
@@ -345,6 +110,7 @@
   "tiers": "vocab:tiers",
   "title": "vocab:title",
   "topic": "vocab:topic",
+  "valueUsd": "vocab:valueUsd",
   "verified": "vocab:verified",
   "voteHistory": "vocab:voteHistory",
   "website": "vocab:website",

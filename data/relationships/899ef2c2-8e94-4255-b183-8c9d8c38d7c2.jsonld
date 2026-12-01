@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/899ef2c2-8e94-4255-b183-8c9d8c38d7c2.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "899ef2c2-8e94-4255-b183-8c9d8c38d7c2",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7f21aca-31b2-4124-bd12-c1ab202504bc.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.coreweave.com/news/coreweave-expands-agreement-with-openai-by-up-to-6-5b",
+   "note": "Recorded in the source data as \"cloud/compute provider\".",
+   "description": "Contracts expanded by up to $6.5B, totaling about $22.4B (Sept 2025).",
+   "strength": 2
+  }
+ ],
+ "date": "2025-09"
+}

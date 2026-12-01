@@ -13,15 +13,14 @@
  "orgName": "World Benchmarking Alliance",
  "aiFocus": "Leads the World Benchmarking Alliance, which convenes the Collective Impact Coalition for Ethical AI with investors and civil society",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:7931f96c-fd37-5c8d-a75d-28888b68df70",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10d344a5-e3ec-4dd4-84b3-b1fd283c7c7d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/about-us/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6a6674bb-11b3-4070-8392-603ac32fee7a.jsonld"
   }
  ]
 }

@@ -11,25 +11,24 @@
  "source": "https://www.sec.gov/Archives/edgar/data/37996/000110465925029100/tm2416981-6_def14a.htm",
  "orgType": "faith-based investor",
  "website": "https://bsmhealth.org",
- "relationships": [
+ "coFiler": [
   {
-   "@id": "urn:uuid:1bb0670c-5fa0-5223-aa5b-f6744b05e246",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd9cd847-b9de-4e2d-aaec-b755616bcbf6.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7db4f330-c742-40f9-9679-9fb0a1950710.jsonld"
+  }
+ ],
+ "memberOf": [
   {
-   "@id": "urn:uuid:a614597c-5d3e-5854-90aa-b3a3d756eba6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd9cd847-b9de-4e2d-aaec-b755616bcbf6.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7db4f330-c742-40f9-9679-9fb0a1950710.jsonld",
-   "source": "https://collaborate.unpri.org/group/15921/home",
-   "note": "Listed by PRI under its former name, Bon Secours Health System"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/455ffb22-fc39-41c9-b9b7-95e817a89eb1.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/10c4d5a8-f085-47ed-859c-213ed94e1637.jsonld"
   }
  ]
 }

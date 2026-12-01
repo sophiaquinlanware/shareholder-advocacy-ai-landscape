@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cb6d7b1c-af8d-4cd6-92b6-7b08149fae16.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "cb6d7b1c-af8d-4cd6-92b6-7b08149fae16",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc9204d3-e467-46fa-876a-2264c94b2f10.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/923e9a7d-0e1e-4b50-ab3a-180532b959c6.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://portal.ct.gov/-/media/ott/pension-funds/investment-advisory-council/090426iacmeetingmaterials-septexecsess.pdf"
+  }
+ ]
+}

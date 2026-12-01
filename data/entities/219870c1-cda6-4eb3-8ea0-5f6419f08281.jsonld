@@ -138,60 +138,33 @@
   }
  ],
  "campaignId": "MSFT|ask-ai-misinformation",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:462822d4-eace-5654-a565-7b39bdd489b3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/219870c1-cda6-4eb3-8ea0-5f6419f08281.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312523259247/d356108ddef14a1.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0f4ac52e-d7a7-4e51-b702-5678ff0757f5.jsonld"
   },
   {
-   "@id": "urn:uuid:4504e268-7d68-545e-ac85-2fb7f061f6ed",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/219870c1-cda6-4eb3-8ea0-5f6419f08281.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312523259247/d356108ddef14a1.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/12a2e857-b5e6-4209-a091-0adbb99e8fc0.jsonld"
   },
   {
-   "@id": "urn:uuid:0fe3050c-1a0e-596a-8b76-4a3b649d4632",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/219870c1-cda6-4eb3-8ea0-5f6419f08281.jsonld",
-   "source": "https://www.openmic.org/news/shareholders-demand-transparency-from-microsoft-on-material-risks-of-ai-powered-disinformation"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/24cea97d-bf6c-4a60-973e-45ae9c6a4e97.jsonld"
   },
   {
-   "@id": "urn:uuid:af35353a-1795-5cdf-b58d-97a0f0126cbf",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/219870c1-cda6-4eb3-8ea0-5f6419f08281.jsonld",
-   "source": "https://www.openmic.org/news/shareholders-demand-transparency-from-microsoft-on-material-risks-of-ai-powered-disinformation"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4548f2eb-c75f-4a52-b052-799a6c545bf8.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:f20857ae-0df6-536c-94b6-e5309e42c26f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b46515a0-fa57-4100-b524-b527a4c3fa39.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/219870c1-cda6-4eb3-8ea0-5f6419f08281.jsonld",
-   "source": "https://www.openmic.org/news/shareholders-demand-transparency-from-microsoft-on-material-risks-of-ai-powered-disinformation"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/84bc60c6-9d37-40b8-a686-ae256588d47d.jsonld"
+  }
+ ],
+ "hasSolicitation": [
   {
-   "@id": "urn:uuid:e3a43ad3-2faf-5967-a81c-4ecb493a06f1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/219870c1-cda6-4eb3-8ea0-5f6419f08281.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465923014650/o117232px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0926976e-fc48-47dc-b0b6-e670b416a572.jsonld"
   }
  ]
 }

@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b2e1458-7160-4725-8168-5f6dcf15857c.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,24 +12,24 @@
  "source": "https://www.fmprc.gov.cn/eng/",
  "jurisdiction": "China",
  "website": "https://www.fmprc.gov.cn/eng/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:fe24cd7d-60f5-541e-b26c-ea0d763f01e3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b2e1458-7160-4725-8168-5f6dcf15857c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f0bf7d1d-30be-4749-b7ef-25029e26cf65.jsonld",
-   "source": "https://www.fmprc.gov.cn/eng/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d100dc7-e652-40ca-9410-263bf642a2c9.jsonld"
+  }
+ ],
+ "partOf": [
   {
-   "@id": "urn:uuid:a760ef91-e215-5078-b472-6a645144a8ba",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b2e1458-7160-4725-8168-5f6dcf15857c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d100dc7-e652-40ca-9410-263bf642a2c9.jsonld",
-   "source": "https://www.mfa.gov.cn/eng/xw/zyxw/202507/t20250729_11679232.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f0bf7d1d-30be-4749-b7ef-25029e26cf65.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/28b5dd6e-c2f7-4d6c-a858-6e39bc12f68f.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/97b1f0e9-0e88-40f6-b9c2-81de79b2cfeb.jsonld"
   }
  ]
 }

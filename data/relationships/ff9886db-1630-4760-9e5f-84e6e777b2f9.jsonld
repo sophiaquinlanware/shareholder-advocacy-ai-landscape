@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ff9886db-1630-4760-9e5f-84e6e777b2f9.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "ff9886db-1630-4760-9e5f-84e6e777b2f9",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/148cf601-8f63-41c3-8196-77aec61929d8.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/710b2804-5694-4e47-9881-2a57f2377c12.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.brownadvisory.com/sites/default/files/2026-07/Sustainable_Investing_at_Brown_Advisory_Platform_Overview.pdf"
+  }
+ ]
+}

@@ -14,43 +14,20 @@
  "kind": "policy",
  "actor": "Cyberspace Administration of China; NDRC; MIIT",
  "jurisdiction": "China",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:2876e57a-11c1-5b7e-8603-e0ed6090de41",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/85af570d-12f9-4d16-94e5-5d80bbb113c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dbb9e84a-0fad-4ae5-97f0-ec117d7ab322.jsonld",
-   "source": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8962cdf6-bbfe-4675-b6c4-f866fb45a67f.jsonld"
   },
   {
-   "@id": "urn:uuid:b409ff2b-4c12-5fe4-a1e4-67d41921844a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8dd3431b-b4dc-4092-b9fd-298da7ae20e2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dbb9e84a-0fad-4ae5-97f0-ec117d7ab322.jsonld",
-   "source": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a70106b3-7a57-43aa-8206-df694a468270.jsonld"
   },
   {
-   "@id": "urn:uuid:ea6455e2-1353-597b-8571-3131a0c1e78a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/db3d0adc-4a9f-41b7-864d-91b0843c2335.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dbb9e84a-0fad-4ae5-97f0-ec117d7ab322.jsonld",
-   "source": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cb6d15c3-ceec-47fa-9580-c65062ecce37.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:93fe5117-622d-5efc-8011-5bc99815545c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54a8310-f7f4-4ffa-bf09-59a46d40bb57.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dbb9e84a-0fad-4ae5-97f0-ec117d7ab322.jsonld",
-   "source": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm",
-   "explanation": "The agent opinions state they were made to implement the State Council AI Plus opinions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/203d5835-4d00-4830-b231-0064e1df48e0.jsonld"
   }
  ]
 }

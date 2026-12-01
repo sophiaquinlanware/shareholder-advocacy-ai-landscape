@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/29d0da39-8408-4707-b26c-4b26f2c705aa.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "29d0da39-8408-4707-b26c-4b26f2c705aa",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.trilliuminvest.com/newsroom/q2-2026-shareholder-advocacy-impact-report",
+   "steps": [
+    {
+     "title": "Reports it had previously engaged Alphabet on responsible growth and the environmental impacts of AI-related data center expansion, alongside concerns on data governance and consumer protection (engagement date not given)",
+     "source_url": "https://www.trilliuminvest.com/newsroom/q2-2026-shareholder-advocacy-impact-report"
+    }
+   ],
+   "reportedBy": "Trillium Asset Management"
+  }
+ ]
+}

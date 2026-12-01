@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ed6334d0-b058-4a10-9e10-81d4304279a4.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "ed6334d0-b058-4a10-9e10-81d4304279a4",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/db3d0adc-4a9f-41b7-864d-91b0843c2335.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d68697a-28fa-43d5-ac17-341455c488c1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.gov.cn/zhengce/zhengceku/202407/P020240724272072479001.pdf"
+  }
+ ]
+}

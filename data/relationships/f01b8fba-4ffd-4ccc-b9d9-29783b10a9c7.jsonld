@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f01b8fba-4ffd-4ccc-b9d9-29783b10a9c7.jsonld",
+ "@type": [
+  "vocab:Membership",
+  "vocab:Relationship"
+ ],
+ "uuid": "f01b8fba-4ffd-4ccc-b9d9-29783b10a9c7",
+ "relation": "vocab:memberOf",
+ "relationLabel": "member of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa2ad8ba-3a57-4481-96de-d2cb407d0f0d.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+  }
+ ]
+}

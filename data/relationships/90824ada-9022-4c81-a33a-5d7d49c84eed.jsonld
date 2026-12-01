@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/90824ada-9022-4c81-a33a-5d7d49c84eed.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "90824ada-9022-4c81-a33a-5d7d49c84eed",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2f49e455-1924-43f3-866e-a566449f83ce.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6335338-0fd3-4bf8-aeb7-53f866586c53.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://akademikerpension.dk/media/jc3ballu/rapport-om-ansvarlige-investeringer-2025.pdf"
+  }
+ ]
+}

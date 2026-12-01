@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9fcf4093-b4e7-4a33-bbab-7849757a675a.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,15 +12,14 @@
  "source": "https://sfbos.org/",
  "jurisdiction": "US",
  "website": "https://sfbos.org/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:098cbdff-cbbb-5ca2-89ee-f24761bd8b2c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9fcf4093-b4e7-4a33-bbab-7849757a675a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53d4e4d0-660c-4868-a921-2a57ea22bdbb.jsonld",
-   "source": "https://sfbos.archive.sf.gov/sites/default/files/o0103-19.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53d4e4d0-660c-4868-a921-2a57ea22bdbb.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/416ef5c3-a2d6-49e4-bff6-b12b6007f68b.jsonld"
   }
  ]
 }

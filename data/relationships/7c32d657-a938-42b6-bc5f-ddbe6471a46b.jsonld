@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7c32d657-a938-42b6-bc5f-ddbe6471a46b.jsonld",
+ "@type": [
+  "vocab:Collaboration",
+  "vocab:Relationship"
+ ],
+ "uuid": "7c32d657-a938-42b6-bc5f-ddbe6471a46b",
+ "relation": "vocab:coFiledWith",
+ "relationLabel": "co-filed with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e3ef14-e9d2-4940-bfa1-8d7b577d9564.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "proposals": [
+    "meta-2023-targeted-ads-hr",
+    "meta-2024-ai-targeted-ads-hr"
+   ],
+   "weight": 2,
+   "derived": true,
+   "basis": "derived by this site from shared filings"
+  }
+ ]
+}

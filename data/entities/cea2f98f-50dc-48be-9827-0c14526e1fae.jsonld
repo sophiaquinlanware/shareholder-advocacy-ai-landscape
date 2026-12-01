@@ -13,15 +13,14 @@
  "orgName": "United Church Funds",
  "aiFocus": "General shareholder advocacy; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:41f80316-f014-599b-9051-661d8a3b3181",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cea2f98f-50dc-48be-9827-0c14526e1fae.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ebfd5a89-73c3-4095-80d3-ab8be95c2524.jsonld",
-   "source": "https://www.iccr.org/board-of-directors/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ebfd5a89-73c3-4095-80d3-ab8be95c2524.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6c2bddc1-a91c-41ff-baf8-e19ed66e5a50.jsonld"
   }
  ]
 }

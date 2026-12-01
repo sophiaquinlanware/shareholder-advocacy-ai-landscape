@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8bc47afc-1f2d-4d7c-8109-4abd32cd7c6c.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "8bc47afc-1f2d-4d7c-8109-4abd32cd7c6c",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69421323-c06e-4965-bffd-211f72f3803b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://oecd.ai/en/wonk/initial-submissions-g7-hiroshima-ai-process-reporting-framework"
+  }
+ ]
+}

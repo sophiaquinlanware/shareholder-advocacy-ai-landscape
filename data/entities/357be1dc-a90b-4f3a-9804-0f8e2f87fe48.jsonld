@@ -22,39 +22,23 @@
  "basisType": "compute agreement",
  "exchange": "Tokyo Stock Exchange",
  "country": "Japan",
- "relationships": [
+ "equityStake": [
   {
-   "@id": "urn:uuid:be06712c-ce28-539e-baac-760edcf5ef38",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:equityStake",
-   "relationLabel": "equity stake",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/357be1dc-a90b-4f3a-9804-0f8e2f87fe48.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://group.softbank/en/news/press/20260227",
-   "date": "2026-10",
-   "description": "about $64.6B cumulative invested, about 13% stake after $30B follow-on completed Oct 2026 (stake % press-reported)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
   },
   {
-   "@id": "urn:uuid:ccc46953-c9d9-531a-a3d2-5ecde99056d7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:equityStake",
-   "relationLabel": "equity stake",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/357be1dc-a90b-4f3a-9804-0f8e2f87fe48.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/696c61e8-7d41-41b6-95ea-a014bcf54b83.jsonld",
-   "source": "https://siliconangle.com/2026/08/24/nvidia-reportedly-eyes-another-investment-in-perplexity-ai-at-a-30b-valuation/",
-   "date": "2026-08",
-   "description": "Existing investor (via Vision Fund); amount undisclosed."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/696c61e8-7d41-41b6-95ea-a014bcf54b83.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/19da0b9a-1fe9-4c56-af0e-fb2b953f7ee1.jsonld"
   },
   {
-   "@id": "urn:uuid:1ef7594c-7047-5833-ad53-025893d18e25",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:suppliesChips",
-   "relationLabel": "supplies chips",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/357be1dc-a90b-4f3a-9804-0f8e2f87fe48.jsonld",
-   "source": "https://www.softbank.jp/en/corp/news/press/sbkk/2025/20250723_01/",
-   "date": "2025-07",
-   "description": "SoftBank Corp., a SoftBank Group unit, deployed a DGX SuperPOD with over 4,000 Nvidia Blackwell GPUs."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7ebbae61-8101-42c5-98f0-7e9edfff5861.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e1887cfb-def1-42fb-a758-5784cc25639d.jsonld"
   }
  ]
 }

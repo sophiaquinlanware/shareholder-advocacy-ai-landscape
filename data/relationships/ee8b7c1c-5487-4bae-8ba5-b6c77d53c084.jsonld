@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ee8b7c1c-5487-4bae-8ba5-b6c77d53c084.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "ee8b7c1c-5487-4bae-8ba5-b6c77d53c084",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c93336f7-bfa2-4fef-afc1-8ba937bff984.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ce5b16d4-e34e-45e4-a310-40ca0ad39a80.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://le.utah.gov/Session/2026/bills/enrolled/HB0076.pdf"
+  }
+ ]
+}

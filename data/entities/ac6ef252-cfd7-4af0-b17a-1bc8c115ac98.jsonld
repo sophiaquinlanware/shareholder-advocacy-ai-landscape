@@ -13,15 +13,14 @@
  "orgName": "Boston Trust Walden",
  "aiFocus": "General stewardship; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:8a697271-3d6e-576e-a388-e296f72057c5",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ac6ef252-cfd7-4af0-b17a-1bc8c115ac98.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
-   "source": "https://www.bostontrustwalden.com/team-member/kristen-lang/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ffcabf99-581f-43b1-b2f9-7ef777268f8a.jsonld"
   }
  ]
 }

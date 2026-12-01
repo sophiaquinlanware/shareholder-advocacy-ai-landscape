@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b3e15ca5-b0c0-4825-9c6c-d4ecc26cf021.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "b3e15ca5-b0c0-4825-9c6c-d4ecc26cf021",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5884247-39c9-42bf-bf9d-d5204579feb8.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.ciodive.com/news/Google-european-union-AI-act-code-signatory/756343/",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

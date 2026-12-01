@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a77d0dc5-cbda-49ad-bc45-1da5a945848f.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "a77d0dc5-cbda-49ad-bc45-1da5a945848f",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e3d2e4c-84ff-41a9-a714-8811214b80d8.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

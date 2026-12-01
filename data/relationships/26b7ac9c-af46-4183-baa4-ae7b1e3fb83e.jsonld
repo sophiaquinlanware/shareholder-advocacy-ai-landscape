@@ -1,0 +1,22 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/26b7ac9c-af46-4183-baa4-ae7b1e3fb83e.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "26b7ac9c-af46-4183-baa4-ae7b1e3fb83e",
+ "relation": "vocab:revenueShareAgreement",
+ "relationLabel": "revenue share/commercial agreement",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/46393465-870f-4893-881e-35b9b68ed55e.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.snowflake.com/en/news/press-releases/snowflake-and-anthropic-announce-200-million-partnership-to-bring-agentic-ai-to-global-enterprises/",
+   "description": "Multi-year $200M partnership; Claude powers Snowflake Intelligence.",
+   "strength": 1
+  }
+ ],
+ "date": "2025-12"
+}

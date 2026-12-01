@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ed5f0552-d77d-4b53-a2ee-3ab661f09f06.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "ed5f0552-d77d-4b53-a2ee-3ab661f09f06",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://share.ca/blog/alphabet-urged-to-address-ai-related-risks-of-targeted-ads/",
+   "steps": [
+    {
+     "date": "2021",
+     "title": "SHARE and other investors have been engaging Alphabet since 2021 on the AI-related risks of its targeted advertising (stated June 4, 2025)",
+     "source_url": "https://share.ca/blog/alphabet-urged-to-address-ai-related-risks-of-targeted-ads/"
+    }
+   ],
+   "reportedBy": "SHARE (Shareholder Association for Research and Education)"
+  }
+ ]
+}

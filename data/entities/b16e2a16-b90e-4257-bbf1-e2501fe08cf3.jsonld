@@ -14,44 +14,27 @@
  "kind": "milestone",
  "actor": "Council of the EU",
  "jurisdiction": "EU",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:9b8c1f40-bc56-55f5-8875-b6b151257af3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/107f5c58-5a2b-4e40-a771-0911c982294e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b16e2a16-b90e-4257-bbf1-e2501fe08cf3.jsonld",
-   "source": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/82567f89-014d-42bb-8d12-0a268f532f7e.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2cf68d7f-8eab-4a8b-ae2b-0a32b601717a.jsonld"
   },
   {
-   "@id": "urn:uuid:14a5ef20-fce8-55bc-89d3-28b3ab0342b9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b16e2a16-b90e-4257-bbf1-e2501fe08cf3.jsonld",
-   "source": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/35cb02fa-aa42-4e95-bb85-066bb1746383.jsonld"
+  }
+ ],
+ "hasParticipation": [
   {
-   "@id": "urn:uuid:a22a34af-7516-5ac9-a5e4-8017f1f8d3a7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2dbef9ce-9464-4089-ba2b-ca1c95ce319d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b16e2a16-b90e-4257-bbf1-e2501fe08cf3.jsonld",
-   "source": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/",
-   "explanation": "The Council gave final approval after the Parliament vote."
-  },
-  {
-   "@id": "urn:uuid:f19a5dc6-8f30-5783-b140-bc33e3df701b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b16e2a16-b90e-4257-bbf1-e2501fe08cf3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
-   "source": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/",
-   "explanation": "After Council approval the act was signed, published and entered into force on August 1, 2024."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3cb62403-0d74-4d0d-a08c-1d5e35396f1e.jsonld"
   }
  ]
 }

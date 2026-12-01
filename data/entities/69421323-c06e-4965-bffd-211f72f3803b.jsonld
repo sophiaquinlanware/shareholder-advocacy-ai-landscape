@@ -14,25 +14,14 @@
  "kind": "milestone",
  "actor": "OECD; reporting companies",
  "jurisdiction": "Global",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:c6bcec22-cfd5-5e90-82ab-374101967f39",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69421323-c06e-4965-bffd-211f72f3803b.jsonld",
-   "source": "https://oecd.ai/en/wonk/initial-submissions-g7-hiroshima-ai-process-reporting-framework"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8bc47afc-1f2d-4d7c-8109-4abd32cd7c6c.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:5d274fee-5c92-52ca-9b22-c2830711924e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/55778ef7-a0f1-4d09-b9db-b9c67efe9cf9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69421323-c06e-4965-bffd-211f72f3803b.jsonld",
-   "source": "https://oecd.ai/en/wonk/initial-submissions-g7-hiroshima-ai-process-reporting-framework",
-   "explanation": "First reports under the framework were published in April 2025."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5b7fe47a-73f0-4241-bc65-a84d595b2b64.jsonld"
   }
  ]
 }

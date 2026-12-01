@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/250a4a66-896e-41f4-bfdd-1a528a77f6fd.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "250a4a66-896e-41f4-bfdd-1a528a77f6fd",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5c87784e-aeea-4f37-8bbf-79f07ad7d361.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/5c7316b6-715c-48e6-be26-80717ef81499/Parnassus%20Investments_Stewardship%20Report%202024.pdf",
+   "steps": [
+    {
+     "date": "2023",
+     "title": "Verisk agrees to publish responsible AI disclosures",
+     "source_url": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/5c7316b6-715c-48e6-be26-80717ef81499/Parnassus%20Investments_Stewardship%20Report%202024.pdf",
+     "source_page": "14, 21"
+    },
+    {
+     "date": "2025-H1",
+     "title": "Responsible AI engagement continues",
+     "source_url": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/91360fd7-d84f-4f28-bc04-01cf1e43bcae/Parnassus%20Investments_Stewardship%20Report_2025_Web.pdf",
+     "source_page": "21"
+    }
+   ],
+   "reportedBy": "Parnassus"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/898cecb8-a776-4646-ac60-a2cf2bc4de02.jsonld",
+ "@type": [
+  "vocab:ProfessionalTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "898cecb8-a776-4646-ac60-a2cf2bc4de02",
+ "relation": "vocab:colleague",
+ "relationLabel": "colleague",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe1f9526-a516-4365-b721-5f6bf16c8caf.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://bostoncommonasset.com/team",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

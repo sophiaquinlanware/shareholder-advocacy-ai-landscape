@@ -25,46 +25,27 @@
  "askId": "ask-ai-oversight-reporting",
  "category": "governance-accountability",
  "campaignId": "CRM|ask-ai-oversight-reporting",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:f9a66b6a-7cff-5426-baec-600f82012819",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/234c0ae5-e28d-4d85-bf6e-ac19db250455.jsonld"
   },
   {
-   "@id": "urn:uuid:833107d4-be8c-5aa3-bee3-8df2956498b5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:filedNamedInProxy",
-   "relationLabel": "filed (named in proxy)",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e6f8f5df-a0c2-474b-8bce-a0a38c7ef8ea.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:e740f2ca-a88d-52b3-b985-1c22e82f8b6f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5e9983d9-c890-409e-8d32-70f44472da5a.jsonld"
+  }
+ ],
+ "hasTopicalLink": [
   {
-   "@id": "urn:uuid:48edb176-4abe-5961-8663-2a987f83c334",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:addressesTheSameIssueAs",
-   "relationLabel": "addresses the same issue as",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d74ba6e-d145-4a7e-94b1-094b79953e17.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
-   "source": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/reports/salesforce-trusted-ai-and-agents-impact-report.pdf",
-   "quote": "In this first-ever Trusted AI Impact Report, we aim to reinforce that commitment and provide a comprehensive overview of our efforts and learnings on this topic.",
-   "basis": "site topical link",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "linked by this site by topic; the source does not say it answers this"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f644d9a0-8af8-4ddb-a7df-6fa0ee5d1785.jsonld"
   }
  ]
 }

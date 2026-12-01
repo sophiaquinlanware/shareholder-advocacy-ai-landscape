@@ -12,25 +12,19 @@
  "title": "Senior Director of Shareholder Advocacy",
  "orgName": "Mercy Investment Services",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:b0e6cb4c-67de-5fb5-92e3-fd1eaaa588ab",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b6a9a2aa-ca51-4189-8ad9-5d86513a84ff.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
-   "source": "https://mercyinvestmentservices.org/our-people/staff/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld"
+  }
+ ],
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:b11382f3-c92f-5c63-974f-3fafbe2aeefa",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/336789ee-41aa-4aad-aa7b-6ba220cdee22.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b6a9a2aa-ca51-4189-8ad9-5d86513a84ff.jsonld",
-   "source": "https://mercyinvestmentservices.org/our-people/staff/",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/70abe7fe-6fc1-426f-a727-c5b388b63f00.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dccbd249-944e-45d7-8094-3c0f76502e40.jsonld"
   }
  ]
 }

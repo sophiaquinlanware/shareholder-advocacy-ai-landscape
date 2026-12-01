@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/73f77ee2-9f1c-414b-a471-9e0387d92f60.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "73f77ee2-9f1c-414b-a471-9e0387d92f60",
+ "relation": "vocab:respondedTo",
+ "relationLabel": "responded to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1abeac34-1842-43a0-ba13-6447e4a366b4.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.euronews.com/2025/08/01/some-26-tech-companies-sign-up-to-eu-commissions-ai-code",
+   "explanation": "xAI signed only the Safety and Security chapter."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a1a85898-a150-4444-8ea2-d088cbd9d099.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "a1a85898-a150-4444-8ea2-d088cbd9d099",
+ "relation": "vocab:published",
+ "relationLabel": "published",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/50856353-8787-4da3-81b8-e98aecaace16.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://ai.meta.com/static-resource/Meta_Advanced-AI-Scaling-Framework-v2",
+   "quote": "Renamed from “Frontier AI Framework” to “Advanced AI Scaling Framework”.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": "2026-04-07"
+}

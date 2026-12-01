@@ -10,15 +10,14 @@
  "description": "Family foundation that filed the Axon 2023 proposal to stop development of a TASER drone system.",
  "source": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm",
  "orgType": "foundation/endowment",
- "relationships": [
+ "leadFiler": [
   {
-   "@id": "urn:uuid:896ff7ab-409a-5399-9b9e-8cd72c5d41a9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a609c28c-e5d4-485c-8f37-d1937bd0f6aa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/171793ce-a3e4-4cf4-9f43-ffbbce275542.jsonld"
   }
  ]
 }

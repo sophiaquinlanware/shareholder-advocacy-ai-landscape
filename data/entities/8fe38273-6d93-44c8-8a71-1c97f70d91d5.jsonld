@@ -14,25 +14,19 @@
  "kind": "campaign",
  "actor": "Trillium Asset Management; Alphabet",
  "jurisdiction": "US federal",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:1071b599-9e83-5a37-ae30-7657bf9a7a9d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fe38273-6d93-44c8-8a71-1c97f70d91d5.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000119312522167375/d294315d8k.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/870b06bc-de89-476b-9ae3-edb37fa00ec2.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:412af6b7-b285-5e69-99ad-0f35e1a61459",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fe38273-6d93-44c8-8a71-1c97f70d91d5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/870b06bc-de89-476b-9ae3-edb37fa00ec2.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923006504/r54230px14a6g.htm",
-   "explanation": "Trillium refiled the algorithm disclosure proposal for the 2023 meeting."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b15e2820-a28a-4bbb-bf8f-b4df6f1d6fcd.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4be0df29-8e5a-443e-85d4-d76cc3a85127.jsonld"
   }
  ]
 }

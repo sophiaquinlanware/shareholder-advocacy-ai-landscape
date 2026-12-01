@@ -13,15 +13,14 @@
  "orgName": "National Legal and Policy Center",
  "aiFocus": "Contact on NLPC's exempt solicitation for its AI data usage oversight proposal at Microsoft (2025)",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:c27422e0-129b-55d8-b334-bc891c122843",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8e39f3d-8420-49eb-a9dc-63ce77289c7c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4ac7144c-4e46-401d-a232-eb7361f21270.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1958085/000109690625001784/nlpc_px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4ac7144c-4e46-401d-a232-eb7361f21270.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fdf2cfa2-dc14-4437-9c41-56d17528da1f.jsonld"
   }
  ]
 }

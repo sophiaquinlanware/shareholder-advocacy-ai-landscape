@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69139b13-be5a-4624-b70f-85331118a141.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,15 +12,14 @@
  "source": "https://delaware.gov/",
  "jurisdiction": "US",
  "website": "https://delaware.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:bf2c571b-295d-5486-8a77-fc7b4deead27",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69139b13-be5a-4624-b70f-85331118a141.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld",
-   "source": "https://corpgov.law.harvard.edu/2025/04/06/delaware-revamps-its-general-corporation-law-will-it-stop-companies-from-leaving"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f905f78a-767f-4aec-9eb6-dede89e59852.jsonld"
   }
  ]
 }

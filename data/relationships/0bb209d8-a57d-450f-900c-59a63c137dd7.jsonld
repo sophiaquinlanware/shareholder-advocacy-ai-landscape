@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0bb209d8-a57d-450f-900c-59a63c137dd7.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "0bb209d8-a57d-450f-900c-59a63c137dd7",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/56a34656-7e5a-42a0-84dc-217398f80ef0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fcc2c866-cf61-4aa0-b817-f1c8f1a4db85.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.parnassus.com/updates/article/the_new_imperative_of_responsible_ai",
+   "explanation": "Parnassus says Intuit published AI governance disclosure following its engagement."
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ce87a777-daa8-45bc-a90b-5d622309d98b.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "ce87a777-daa8-45bc-a90b-5d622309d98b",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4633cd1-f1e1-4885-9131-cdd5865a2415.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/237d42b4-0ba0-4f8f-be19-c5ea915a1c5d.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+   "explanation": "The anthropomorphic AI measures name the minors online protection regulations as a legal basis."
+  }
+ ]
+}

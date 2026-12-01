@@ -14,25 +14,14 @@
  "kind": "campaign",
  "actor": "Open MIC; Arjuna Capital; Eko",
  "jurisdiction": "US federal",
- "relationships": [
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:09f51242-3428-5523-ad2b-47f87c1f9ec2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d508e40c-18a4-4000-8dbd-88aec3f152f0.jsonld",
-   "source": "https://www.openmic.org/news/2024/7/16/open-mic-refiles-shareholder-proposal-at-microsoft-calling-for-annual-report-on-mitigation-of-ai-risks"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0111add8-9a9c-4ad6-a484-13e2491b4c64.jsonld"
+  }
+ ],
+ "hasParticipation": [
   {
-   "@id": "urn:uuid:eed47803-f17f-5740-8566-ee117e047100",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03d59caa-7a7a-4492-974c-0a296dd96956.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d508e40c-18a4-4000-8dbd-88aec3f152f0.jsonld",
-   "source": "https://www.openmic.org/news/2024/7/16/open-mic-refiles-shareholder-proposal-at-microsoft-calling-for-annual-report-on-mitigation-of-ai-risks",
-   "explanation": "Filers refiled, saying the report lacked risk detail and metrics."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ba3c4bde-9b1d-4a8a-aa83-6c3161bf463e.jsonld"
   }
  ]
 }

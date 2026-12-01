@@ -1,0 +1,21 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6af20fb5-2af9-4aa0-a4d9-a6fbbbd416c8.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "6af20fb5-2af9-4aa0-a4d9-a6fbbbd416c8",
+ "relation": "vocab:suppliesChips",
+ "relationLabel": "supplies chips",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f112255-dffa-429a-872a-3b4505b80168.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/973c49db-0997-471d-b097-012f687f3e45.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://newsroom.amd.com/news/oracle-and-amd-expand-partnership-to-help-customers-ach/",
+   "description": "Oracle Cloud to offer a public AI supercluster of 50,000 AMD Instinct MI450 GPUs from Q3 2026."
+  }
+ ],
+ "date": "2025-10"
+}

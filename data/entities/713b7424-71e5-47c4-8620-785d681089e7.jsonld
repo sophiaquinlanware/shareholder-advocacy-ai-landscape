@@ -10,25 +10,24 @@
  "description": "Investment adviser that signed a 2026 investor statement on Amazon directors.",
  "source": "https://www.sec.gov/Archives/edgar/data/1018724/000121465926006345/amz515260px14a6g.htm",
  "orgType": "impact/ESG asset manager",
- "relationships": [
+ "exemptSolicitation": [
   {
-   "@id": "urn:uuid:d63f16c0-f23f-5b43-9d10-9cb5b76cc267",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/713b7424-71e5-47c4-8620-785d681089e7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000121465926006345/amz515260px14a6g.htm",
-   "note": "Signatory of the IASJ exempt solicitation (filed by Investor Advocates for Social Justice) announcing votes AGAINST four Amazon directors over the company's exclusion of this proposal; the letter does not solicit votes on the proposal itself, which was excluded from the ballot"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld"
+  }
+ ],
+ "supported": [
   {
-   "@id": "urn:uuid:9a70cb4d-a49d-5a7c-9085-c0689e3342f5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/713b7424-71e5-47c4-8620-785d681089e7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4535ab9a-3205-4640-9ceb-0dac6b0e6efb.jsonld"
+  }
+ ],
+ "hasSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a10b5afc-de63-4b02-b5bb-f6ff8b4483dd.jsonld"
   }
  ]
 }

@@ -14,52 +14,27 @@
  "kind": "milestone",
  "actor": "US Senate",
  "jurisdiction": "US federal",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:39266a95-5639-530a-bfd2-f3f0d4edce89",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d6d68d3-3c6d-4988-a596-7310975473a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
-   "source": "https://www.ncsl.org/press-room/details/partnership-not-preemption-state-legislators-stand-against-federal-ai-overreach"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7d6f2225-401b-42e8-bed8-0aa92ab5d5e0.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/daa7835b-3b6e-41dc-bfac-60a7f1af89e1.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a6d13018-2152-45b9-ae5e-134e6d398b9c.jsonld"
   },
   {
-   "@id": "urn:uuid:01a80bd6-573d-59a4-8cb0-c221d12eecf8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://news.bloomberglaw.com/bloomberg-government-news/trump-signs-order-seeking-to-limit-state-level-ai-regulation",
-   "explanation": "Bloomberg Law reports the order came after the Senate rejected a comparable moratorium 99-1 and a later attempt to add preemption to the defense bill failed."
-  },
-  {
-   "@id": "urn:uuid:4ed283b5-9474-5db4-ad8d-137a43203519",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publiclySupported",
-   "relationLabel": "publicly supported",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0efb525b-02ae-4a6e-bcc9-b314ed0ab45b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
-   "source": "https://advocacy.consumerreports.org/press_release/consumer-reports-backs-senate-vote-upholding-states-role-over-ai-regulation/",
-   "quote": "We are pleased with the bipartisan vote to reject the 10-year moratorium on states regulating AI.",
-   "date": "2025-07-01",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
-  },
-  {
-   "@id": "urn:uuid:4074a5d6-bc64-5e2d-9b5f-fc5f7fafddda",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publiclySupported",
-   "relationLabel": "publicly supported",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558ad36b-2a7a-429e-83e1-3760baad808a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
-   "source": "https://consumerfed.org/news/press-releases/cfa-statement-on-resounding-rebuke-of-ai-regulation-moratorium-in-the-senate/",
-   "quote": "The tech lobby attempted to manipulate the legislative process, but they were soundly defeated",
-   "date": "2025-07-01",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Quote is attributed in the statement to Ben Winters, CFA's Director of AI and Privacy."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ab7398b7-eb17-4c9f-bd14-f6faec10547c.jsonld"
   }
  ]
 }

@@ -11,24 +11,19 @@
  "source": "https://www.buildingbridges.org/speaker/camille-bisconte-de-st-julien/",
  "orgType": "impact/ESG asset manager",
  "website": "https://www.lbpam.com",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:e0b054e5-e40e-56d0-a376-3fd526861a32",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19600b8b-6688-4854-a2f8-3dc5a97726bd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:2893c40a-6998-5e5b-91e5-e27b8d3d8efc",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba96b829-af8c-40a3-9e0c-3ecd2c0dbbe0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19600b8b-6688-4854-a2f8-3dc5a97726bd.jsonld",
-   "source": "https://www.buildingbridges.org/speaker/camille-bisconte-de-st-julien/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9ebed63f-b8a8-4bf7-85b2-dc136806ebc0.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7d199299-8438-42c7-992b-c1f9a528c493.jsonld"
   }
  ]
 }

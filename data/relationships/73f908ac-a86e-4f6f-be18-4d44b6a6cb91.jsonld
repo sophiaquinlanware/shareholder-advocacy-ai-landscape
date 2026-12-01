@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/73f908ac-a86e-4f6f-be18-4d44b6a6cb91.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "73f908ac-a86e-4f6f-be18-4d44b6a6cb91",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9042ebc5-b1c7-4828-912f-96788cec838c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9e91046-412e-45d1-baa6-a4c0250efdfa.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://investorsforhumanrights.org/events/investor-webinar-governance-artificial-intelligence-what-does-data-tell-us"
+  }
+ ]
+}

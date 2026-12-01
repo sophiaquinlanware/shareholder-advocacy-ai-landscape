@@ -13,15 +13,14 @@
  "orgName": "NYC Comptroller's Office (Bureau of Asset Management)",
  "aiFocus": "Signed the October 2026 letter urging Anthropic to pause its planned IPO until it addresses AI safety, governance and development-pace concerns",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:a9c63c23-b1e4-5573-bad8-96b054389b5b",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0afe1e27-6d2c-48e2-9e57-557ec182356e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld",
-   "source": "https://comptroller.nyc.gov/reports/letter-to-anthropic-re-planned-initial-public-offering/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/809ae371-81ee-472e-b291-cb0894106038.jsonld"
   }
  ]
 }

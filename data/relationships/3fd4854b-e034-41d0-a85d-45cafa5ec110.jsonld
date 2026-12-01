@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3fd4854b-e034-41d0-a85d-45cafa5ec110.jsonld",
+ "@type": [
+  "vocab:ProposalSupport",
+  "vocab:Relationship"
+ ],
+ "uuid": "3fd4854b-e034-41d0-a85d-45cafa5ec110",
+ "relation": "vocab:supported",
+ "relationLabel": "supported",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6042243c-2b45-49cc-8787-d3aa9642ecdd.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a904ef77-ae92-4cc6-a041-ac05fd51053c.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://fortune.com/2026/06/04/worlds-largest-sovereign-wealth-fund-backs-push-for-google-oversight-on-government-ai-contracts/",
+   "note": "Recorded in the source data as \"supported by\"."
+  }
+ ]
+}

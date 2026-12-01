@@ -114,42 +114,25 @@
   }
  ],
  "campaignId": "META|ask-ai-training-data",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:adcbbafe-9d99-51e2-926d-35363b97af8c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc9c170e-85ab-47cf-a43b-b7df68e6e59b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/96341d3d-4b6b-418f-a434-70e27a8a0dc7.jsonld"
   },
   {
-   "@id": "urn:uuid:0cc7b64f-299a-5bff-9434-039f2ba92fbd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc9c170e-85ab-47cf-a43b-b7df68e6e59b.jsonld",
-   "source": "https://collaborate.unpri.org/group/39201/home"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b72d0168-bf1f-4a35-a2c6-bda62ea29715.jsonld"
   },
   {
-   "@id": "urn:uuid:0b0683cd-9e34-56e9-a55f-15a240bc7b1d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3f68ed18-2146-4983-bca6-d287accc0f61.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc9c170e-85ab-47cf-a43b-b7df68e6e59b.jsonld",
-   "source": "https://www.boardroomalpha.com/meetings/meta-2026-annual-meeting"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bbc109cc-064e-4353-becb-0de79621f622.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:fe6b317e-b6f0-537b-80ad-cfa459b6c2f7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d145e32e-2403-4187-aa33-7060f8503d7a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc9c170e-85ab-47cf-a43b-b7df68e6e59b.jsonld",
-   "source": "https://www.boardroomalpha.com/meetings/meta-2026-annual-meeting"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/378f2fa5-d344-4a5b-b0bb-b619830dd0c1.jsonld"
   }
  ]
 }

@@ -14,25 +14,19 @@
  "kind": "rule",
  "actor": "Commerce Department, Bureau of Industry and Security",
  "jurisdiction": "US federal",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:5c8c2124-b48d-5891-a23f-a45c695a590c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
-   "source": "https://www.federalregister.gov/documents/2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/872f5360-36cf-404e-a5bc-7e6ce892d7d6.jsonld"
+  }
+ ],
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:efa50e5e-e3fe-5373-843a-8c331708e8f3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/872f5360-36cf-404e-a5bc-7e6ce892d7d6.jsonld",
-   "source": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
-   "explanation": "Commerce rescinded the rule before its May 15, 2025 compliance date and promised a replacement."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b31f3284-8f02-4e6f-a1c0-8b352ac72675.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7491979d-d89d-4a33-b056-d6e5b88c3138.jsonld"
   }
  ]
 }

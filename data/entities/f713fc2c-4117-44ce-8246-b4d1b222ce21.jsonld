@@ -14,25 +14,19 @@
  "kind": "policy",
  "actor": "President Trump",
  "jurisdiction": "US federal",
- "relationships": [
+ "restricts": [
   {
-   "@id": "urn:uuid:d13fbca3-98fd-5e99-8d11-0b222797a222",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f713fc2c-4117-44ce-8246-b4d1b222ce21.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/01/initial-rescissions-of-harmful-executive-orders-and-actions/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld"
+  }
+ ],
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:9512be08-e7b9-5961-ad54-102ea0cd5545",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:restricts",
-   "relationLabel": "restricts",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f713fc2c-4117-44ce-8246-b4d1b222ce21.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/01/initial-rescissions-of-harmful-executive-orders-and-actions/",
-   "explanation": "EO 14148 revoked EO 14110 on January 20, 2025."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/49a76266-2cdb-437f-a9d3-87e36dac5a1f.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0c38205c-6d01-405e-b8de-9e8ac49dd490.jsonld"
   }
  ]
 }

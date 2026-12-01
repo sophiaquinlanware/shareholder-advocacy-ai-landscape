@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2cd8a030-6483-4a58-a896-49a51a086340.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "2cd8a030-6483-4a58-a896-49a51a086340",
+ "relation": "vocab:focusCompanyOf",
+ "relationLabel": "focus company of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71ed7db5-8319-4aae-adf2-166d3f2afd57.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://investorsforhumanrights.org/sites/default/files/attachments/2025-12/List%20of%20RDR%20engagement%20companies%20Dec%202025.pdf",
+   "context": "Tencent is on the Investor Alliance for Human Rights' list of technology companies it engages, based on the 2025 Ranking Digital Rights Big Tech Score Card.",
+   "activity": "coalition campaign",
+   "topic": "digital rights engagement (Ranking Digital Rights Big Tech Scorecard)"
+  }
+ ],
+ "date": "2025-12"
+}

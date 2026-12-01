@@ -14,34 +14,22 @@
  "kind": "rule",
  "actor": "Cyberspace Administration of China; MIIT; Ministry of Public Security",
  "jurisdiction": "China",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:fc6e74f1-10a7-5d91-a860-8ba24d9f22c0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/85af570d-12f9-4d16-94e5-5d80bbb113c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e98a0200-2435-4820-8c9f-a3223f48ae8e.jsonld",
-   "source": "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0d1d9fe7-5510-49ce-86be-618aee61cb25.jsonld"
   },
   {
-   "@id": "urn:uuid:341c8008-1a81-578c-be90-0d4574777c67",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8dd3431b-b4dc-4092-b9fd-298da7ae20e2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e98a0200-2435-4820-8c9f-a3223f48ae8e.jsonld",
-   "source": "https://www.cac.gov.cn/2022-12/11/c_1672221949354811.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0ebabd00-c2a0-420b-977c-3f74ccbf9d07.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:fb398c0b-1012-5e60-94ce-8d162f803584",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e98a0200-2435-4820-8c9f-a3223f48ae8e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
-   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
-   "explanation": "The labeling measures name the Deep Synthesis Provisions as a basis and implement their Articles 16 and 17."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c3e6a8e1-578f-402e-b4dc-d9a3a8318880.jsonld"
   }
  ]
 }

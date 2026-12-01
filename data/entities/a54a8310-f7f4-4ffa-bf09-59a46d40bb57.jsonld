@@ -14,35 +14,25 @@
  "kind": "policy",
  "actor": "State Council",
  "jurisdiction": "China",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:fc5c858a-f038-5e32-82ec-99391f8a3267",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f0bf7d1d-30be-4749-b7ef-25029e26cf65.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54a8310-f7f4-4ffa-bf09-59a46d40bb57.jsonld",
-   "source": "https://www.gov.cn/zhengce/content/202508/content_7037861.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dbb9e84a-0fad-4ae5-97f0-ec117d7ab322.jsonld"
   },
   {
-   "@id": "urn:uuid:93fe5117-622d-5efc-8011-5bc99815545c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54a8310-f7f4-4ffa-bf09-59a46d40bb57.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dbb9e84a-0fad-4ae5-97f0-ec117d7ab322.jsonld",
-   "source": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm",
-   "explanation": "The agent opinions state they were made to implement the State Council AI Plus opinions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/297e37d3-44ab-4bd5-a1bd-9264293e5087.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a878c63f-e594-476b-b104-79f6f6dc558d.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/203d5835-4d00-4830-b231-0064e1df48e0.jsonld"
   },
   {
-   "@id": "urn:uuid:f31b1e05-9e24-59e9-ad40-4651495059b7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54a8310-f7f4-4ffa-bf09-59a46d40bb57.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/297e37d3-44ab-4bd5-a1bd-9264293e5087.jsonld",
-   "source": "https://www.nea.gov.cn/20260508/4dae97ca01d348e4871bb8654be34b3a/c.html",
-   "explanation": "The AI and energy action plan says it implements the AI Plus opinions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a67e5f29-5860-400c-810b-8f95ae184cce.jsonld"
   }
  ]
 }

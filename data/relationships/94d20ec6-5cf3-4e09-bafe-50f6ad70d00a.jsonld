@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/94d20ec6-5cf3-4e09-bafe-50f6ad70d00a.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "94d20ec6-5cf3-4e09-bafe-50f6ad70d00a",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4cf118d1-0424-4f73-aeb9-0e2c68f027e0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03d59caa-7a7a-4492-974c-0a296dd96956.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://news.bloomberglaw.com/business-and-practice/meta-apple-microsoft-move-to-fend-off-mounting-ai-concerns",
+   "explanation": "Microsoft's opposition cited the planned report; press framed release as response to shareholder pressure."
+  }
+ ]
+}

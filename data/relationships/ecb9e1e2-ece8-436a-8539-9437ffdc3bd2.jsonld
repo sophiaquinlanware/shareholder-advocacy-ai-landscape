@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ecb9e1e2-ece8-436a-8539-9437ffdc3bd2.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "ecb9e1e2-ece8-436a-8539-9437ffdc3bd2",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.reuters.com/business/retail-consumer/openai-taps-google-unprecedented-cloud-deal-despite-ai-rivalry-sources-say-2025-06-10/",
+   "note": "Recorded in the source data as \"cloud/compute provider\".",
+   "description": "Google Cloud added as an OpenAI compute supplier (reported June 2025).",
+   "strength": 1
+  }
+ ],
+ "date": "2025-06"
+}

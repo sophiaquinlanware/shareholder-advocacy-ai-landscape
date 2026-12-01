@@ -78,78 +78,39 @@
   }
  ],
  "campaignId": "PLTR|ask-customer-due-diligence",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:e0be53fc-2fac-546e-9dfb-10c01f7ad86a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1cb184f6-e903-435a-94cf-f11787a19a42.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1cb184f6-e903-435a-94cf-f11787a19a42.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5850e974-7fad-4dbd-b175-a8f5e344c80b.jsonld"
   },
   {
-   "@id": "urn:uuid:ed1b9877-c9b9-5fbe-866f-d0c3b592c3bf",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:filedNamedInProxy",
-   "relationLabel": "filed (named in proxy)",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16be214f-6624-4439-baf6-bde0d8c142a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8e4bb5fa-11db-4467-b3e8-ed2eae2b50c0.jsonld"
   },
   {
-   "@id": "urn:uuid:1ecd88da-9ed3-5d9f-8411-7aea7c42d58a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16be214f-6624-4439-baf6-bde0d8c142a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000019/pltr-20260423.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b0069106-fa6c-4eb7-baae-886510d86e3e.jsonld"
   },
   {
-   "@id": "urn:uuid:8e1ca2bb-3299-5e80-b6c9-344423b50156",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16be214f-6624-4439-baf6-bde0d8c142a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926005220/o429261px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/da1fd4e4-c152-4861-9fbd-774fb8aa9452.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4ef504d7-30fc-41e4-b624-b1bfa3c844e9.jsonld"
+  }
+ ],
+ "hasSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4ed5af74-0fa0-49ea-9c1d-c7d3a75507da.jsonld"
   },
   {
-   "@id": "urn:uuid:8705393d-027d-539e-9d54-0899fb0c841a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15c784eb-d649-438a-b03f-63e1de1e9443.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926005220/o429261px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bd008615-b5bc-4f3a-a0b2-90c8002f077b.jsonld"
   },
   {
-   "@id": "urn:uuid:5161a6bc-b8b6-5508-8d57-252f325a51c4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15c784eb-d649-438a-b03f-63e1de1e9443.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926005220/o429261px14a6g.htm"
-  },
-  {
-   "@id": "urn:uuid:7abf9aa2-960b-52b0-b19f-80b4789d4e6b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926005220/o429261px14a6g.htm"
-  },
-  {
-   "@id": "urn:uuid:13b2604b-1820-5180-ab3b-164cf7d59c2b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/778bb404-97f1-481d-963b-fd0f12fba15f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926005220/o429261px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d054bb98-152a-4815-91a8-39e45f0e9c64.jsonld"
   }
  ]
 }

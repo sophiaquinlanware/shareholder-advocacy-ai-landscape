@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d4d35318-8881-4685-819d-8231783cd8d3.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "d4d35318-8881-4685-819d-8231783cd8d3",
+ "relation": "vocab:respondedTo",
+ "relationLabel": "responded to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d4ec35d-2e28-4a95-a036-aaf17439b010.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bcb1c150-99e1-48fc-88bf-6faef38572cf.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://governancebeat.cooley.com/wp-content/uploads/2026/04/BJ-Order.pdf",
+   "explanation": "A proponent sued after the company excluded its proposal without SEC staff review."
+  }
+ ]
+}

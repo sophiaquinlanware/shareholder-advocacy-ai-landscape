@@ -1,0 +1,64 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0cb266f5-621d-4b97-bfe0-60a2f84d0869.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "0cb266f5-621d-4b97-bfe0-60a2f84d0869",
+ "relation": "vocab:listsMemberFilingAt",
+ "relationLabel": "lists a member filing at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
+   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"AI Principles and Board Oversight\" at Alphabet as filed by ICCR members, naming Trillium Asset Management as lead sponsor and 4 co-filers in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "AI principles and board oversight",
+   "membersNamed": [
+    "trillium",
+    "benedictine-baltimore",
+    "benedictine-mt-scholastica",
+    "bon-secours-mercy-health",
+    "congregation-of-st-joseph-oh"
+   ],
+   "proposalIds": [
+    "googl-2024-ai-principles-oversight"
+   ]
+  },
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
+   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"Report on Generative Artificial Intelligence Misinformation and Disinformation Risks\" at Alphabet as filed by ICCR members, naming Arjuna Capital as lead sponsor and 2 co-filers in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "generative AI misinformation",
+   "membersNamed": [
+    "arjuna",
+    "eko",
+    "open-mic"
+   ],
+   "proposalIds": [
+    "googl-2024-genai-misinfo"
+   ]
+  },
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
+   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"Report on Human Rights Impact of AI Driven Advertising Practices\" at Alphabet as filed by ICCR members, naming SHARE as lead sponsor and 3 co-filers in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "human rights impact of AI-driven ads",
+   "membersNamed": [
+    "share",
+    "adrian-dominican",
+    "commonspirit",
+    "mercy"
+   ],
+   "proposalIds": [
+    "googl-2024-ai-targeted-ads-hr"
+   ]
+  }
+ ],
+ "date": "2024-02"
+}

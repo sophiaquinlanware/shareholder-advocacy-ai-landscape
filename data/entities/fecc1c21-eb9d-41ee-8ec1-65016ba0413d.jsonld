@@ -11,33 +11,22 @@
  "source": "https://www.franklintempleton.com/forms-literature/download/Franklin-Templeton-Stewardship-Report%20Summary",
  "orgType": "investor",
  "website": "https://www.franklintempleton.com",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:5e204357-7334-5658-aac3-d4b748f16702",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fecc1c21-eb9d-41ee-8ec1-65016ba0413d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/40e47b6a-437a-4760-837e-bdfc6af94ab2.jsonld"
   },
   {
-   "@id": "urn:uuid:764b241f-3554-5ca7-99f3-66b9a85abcad",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/04fce2b7-4a5e-496a-9f05-f91e93df2726.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fecc1c21-eb9d-41ee-8ec1-65016ba0413d.jsonld",
-   "source": "https://www.franklintempleton.com/forms-literature/download/Franklin-Templeton-Stewardship-Report%20Summary"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ef4135ef-0506-484f-a90e-df2614caacfc.jsonld"
+  }
+ ],
+ "hasMembership": [
   {
-   "@id": "urn:uuid:0d460d18-1794-5974-a2f5-581445d7df08",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60692276-5907-4d91-9bc2-b5766e0d0ddb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fecc1c21-eb9d-41ee-8ec1-65016ba0413d.jsonld",
-   "source": "https://www.ussif.org/events-and-networking/us-sif-ny-climate-week-event-stewarding-the-ai-transition-governance-innovation-and-long-term-value"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/05db0c90-58c1-4372-9502-e1dc006f3577.jsonld"
   }
  ]
 }

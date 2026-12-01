@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5e94f613-a849-4431-b44c-ba7bcda02ed8.jsonld",
+ "@type": [
+  "vocab:PositionStatement",
+  "vocab:Relationship"
+ ],
+ "uuid": "5e94f613-a849-4431-b44c-ba7bcda02ed8",
+ "relation": "vocab:publiclySupported",
+ "relationLabel": "publicly supported",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0efb525b-02ae-4a6e-bcc9-b314ed0ab45b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c86deb1-20fa-46bc-91c8-12b6e7b398c4.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://advocacy.consumerreports.org/research/consumer-reports-urges-gov-newsom-to-sign-california-ai-transparency-act-ab-853/",
+   "note": "Support for AB 853 before signature, as published by Consumer Reports.",
+   "quote": "Consumer Reports sent a letter to California Governor Gavin Newsom requesting that he sign the California AI Transparency Act (AB 853).",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": "2025-10-10"
+}

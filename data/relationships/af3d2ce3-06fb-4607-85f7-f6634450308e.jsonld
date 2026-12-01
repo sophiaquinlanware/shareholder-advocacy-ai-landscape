@@ -1,0 +1,21 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/af3d2ce3-06fb-4607-85f7-f6634450308e.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "af3d2ce3-06fb-4607-85f7-f6634450308e",
+ "relation": "vocab:distributesModels",
+ "relationLabel": "distributes models",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-and-OpenAI-collaborate-to-deepen-and-accelerate-enterprise-AI-outcomes/default.aspx",
+   "description": "Enhanced collaboration gives ServiceNow customers direct access to OpenAI frontier models, including GPT-5.2."
+  }
+ ],
+ "date": "2026-01"
+}

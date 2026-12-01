@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6570c732-4eea-4719-881d-6435c0c1af59.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "6570c732-4eea-4719-881d-6435c0c1af59",
+ "relation": "vocab:citedBy",
+ "relationLabel": "cited by",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a169a82-151e-4eee-93ec-51fbb330ddba.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://corpgov.law.harvard.edu/2026/08/31/2026-proxy-season-shareholder-proposals/",
+   "explanation": "D.F. King says that, in light of the SEC's updated no-action process, most companies made conservative exclusion decisions, so more proposals reached ballots than first estimated."
+  }
+ ]
+}

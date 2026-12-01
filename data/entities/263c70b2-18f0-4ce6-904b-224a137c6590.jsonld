@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,521 +13,172 @@
  "source": "https://www.ceres.org/water/valuing-water-finance-initiative",
  "orgType": "coalition",
  "website": "https://www.ceres.org/water/valuing-water-finance-initiative",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:edb66f04-544b-5a55-ae1d-1ebccfdd1e6e",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6dd14ace-1a40-4b0f-a26f-78a069957ebb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld"
+  }
+ ],
+ "hasCoalitionActivity": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/25337325-08d1-4746-9efa-2c2a74c6ed84.jsonld"
   },
   {
-   "@id": "urn:uuid:c26aa2df-81ff-5d2a-b8d5-646862a69b3f",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3dd6d691-9698-44a1-9886-835de3e348bd.jsonld"
   },
   {
-   "@id": "urn:uuid:bd783e93-043e-5929-bb6c-ccb8ac781100",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b3572c0-f08c-46e3-869a-75820c5ad32e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6beb41aa-ff87-4f49-9ed0-54039d2b5f8b.jsonld"
   },
   {
-   "@id": "urn:uuid:e9f03aba-5b90-50c3-bced-dd9a58dc8e87",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bb893426-790b-4828-b215-98653ce8ed25.jsonld"
   },
   {
-   "@id": "urn:uuid:b52f856b-21ff-5749-b573-543fc993e1f6",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/995b3520-8e09-480a-95eb-d2a807b4b936.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e05d74ad-e77c-4b56-82b3-6eabee8e4225.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/05db0c90-58c1-4372-9502-e1dc006f3577.jsonld"
   },
   {
-   "@id": "urn:uuid:297a8047-9a5e-5892-bb05-7fbab9535af0",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d06cce8b-fbf4-4d43-b11d-63d5a0bb83ca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/095a7dd7-5278-4353-8c12-28fa91841b26.jsonld"
   },
   {
-   "@id": "urn:uuid:f647fdba-ec1e-5753-acfe-509194be438b",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/387532b9-8a3f-43e4-9a85-1e30d8729c3b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/10c4d5a8-f085-47ed-859c-213ed94e1637.jsonld"
   },
   {
-   "@id": "urn:uuid:c700d594-9654-54fb-8302-3701c135230e",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d145e32e-2403-4187-aa33-7060f8503d7a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/11f4bb18-749f-4b14-adfd-83f1201649c2.jsonld"
   },
   {
-   "@id": "urn:uuid:9235963d-b3b1-5f62-a431-a33fe29e517f",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dd97ec5e-c0d1-4fb9-9669-3e6374cb8928.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/214d2831-979f-4ebf-8cc0-618fb9479cff.jsonld"
   },
   {
-   "@id": "urn:uuid:74504f36-0b40-56d8-8e02-a58bf4fe23c6",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4a119363-e33a-4d5a-b086-86cc9b6ced5b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/23cffaeb-955a-4fa5-ac6d-22ac0cc9daf4.jsonld"
   },
   {
-   "@id": "urn:uuid:865a4f94-8241-515f-8f5f-f7f70d3a7318",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4fbf560a-e935-4df1-afeb-fda17ca0c3f0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/24729c45-021d-4242-bb95-c08a0c88c59e.jsonld"
   },
   {
-   "@id": "urn:uuid:e2e70dfa-24ee-5913-b9b4-eab718cb9578",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c690b903-bb47-4eec-8df4-11b71dd03d67.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2ddd7a86-a7c9-43a0-91c3-4dc987cf37ed.jsonld"
   },
   {
-   "@id": "urn:uuid:cedc2110-73a3-5f1b-bd6c-f2c88706237b",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3ac05b2c-f1e0-4108-bb18-ac0fe24c7679.jsonld"
   },
   {
-   "@id": "urn:uuid:8af3cf2f-f08b-586d-b481-63f213a987ac",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e3ef14-e9d2-4940-bfa1-8d7b577d9564.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4121a9e6-63f6-42cd-803c-da32c6f28e83.jsonld"
   },
   {
-   "@id": "urn:uuid:a7d0bfd4-9e6f-56aa-8323-b188ca0042a9",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/471fef7d-a39d-4313-aa10-35b2e5036537.jsonld"
   },
   {
-   "@id": "urn:uuid:b0569a51-e58a-5591-b628-078b05dea07f",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4f39621d-d554-4223-998f-1f220b20f9cb.jsonld"
   },
   {
-   "@id": "urn:uuid:5a73651d-1fde-5a02-9ee0-c923ee9f8876",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/521c75d5-be47-4be9-aa78-2864568bc6bb.jsonld"
   },
   {
-   "@id": "urn:uuid:3141005f-4a2c-57fe-8592-64a615fbe036",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a31fb5a7-881a-437b-bc6e-65e92f3d2660.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/562293fa-f15b-475c-9d60-e9b5d74c9daf.jsonld"
   },
   {
-   "@id": "urn:uuid:22f343d1-c11d-582b-91c3-925c515fa4fa",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4b4e93-178c-4264-bb8f-b59bbd01422f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/56bd575c-d0c4-43e6-9d72-410419ab9c6b.jsonld"
   },
   {
-   "@id": "urn:uuid:b5bdae16-2330-503e-8120-851ba67ab72f",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dee2c0e6-eeef-4e82-950d-61deb98c0982.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05",
-   "note": "Listed as Aberdeen Standard Investments"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/57794393-7764-4b50-9310-f167ad285d59.jsonld"
   },
   {
-   "@id": "urn:uuid:67c890fb-a6ee-5433-9891-eb167d848977",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a0e70a77-5637-4e5f-87e7-a011148eceae.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05",
-   "note": "Listed as Federated Hermes / Federated Hermes Limited"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/59f9d83c-2b70-4fa6-a4ce-3b9d0c8d14ae.jsonld"
   },
   {
-   "@id": "urn:uuid:64d8a66f-84b1-57d8-961d-0f1e41bbe831",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d06cce8b-fbf4-4d43-b11d-63d5a0bb83ca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://www.ceres.org/water/valuing-water-finance-initiative",
-   "date": "2026-11"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5b58ca3f-fc61-4a0b-b4ad-9b0c3cc8c077.jsonld"
   },
   {
-   "@id": "urn:uuid:1db8589e-b25e-5398-a556-664231802f90",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4b4e93-178c-4264-bb8f-b59bbd01422f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://www.ceres.org/water/valuing-water-finance-initiative",
-   "date": "2026-11"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/60151699-1789-4474-8399-6569d2891c1f.jsonld"
   },
   {
-   "@id": "urn:uuid:225f2877-f416-5bc2-977f-be7a862924f9",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "source": "https://www.ceres.org/water/valuing-water-finance-initiative",
-   "note": "VWFI is an initiative of Ceres"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6689677a-622c-4d92-94bb-9eff26772ccc.jsonld"
   },
   {
-   "@id": "urn:uuid:42039deb-4d9a-53bf-8cc6-645cec2ee32c",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/98a6f185-030f-4bfc-a590-3dbe85a9a0d2/Parnassus%20Investments%20Stewardship%20Report%202026.pdf",
-   "note": "Parnassus 2026 Annual Sustainability & Stewardship Report, p. 8: \"Parnassus is a member of the Valuing Water Finance Initiative\""
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6d4bc9c3-8f28-44a6-b48c-fbd112e8a9e7.jsonld"
   },
   {
-   "@id": "urn:uuid:aabc2d17-99ec-57be-9d6c-e7182a9ea982",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6ba9b8ae-3f7f-45ca-a952-747b8e6d3812.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/705631a2-0e04-4ad4-a4a3-6a1ba518b553.jsonld"
   },
   {
-   "@id": "urn:uuid:09bdde4c-4fa7-5da7-96d4-2475cdbe3e0e",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3951c716-2f91-473c-b80b-f103bfdcd216.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/740d015d-7d62-4952-a176-dbd4bf60876d.jsonld"
   },
   {
-   "@id": "urn:uuid:1bb0670c-5fa0-5223-aa5b-f6744b05e246",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd9cd847-b9de-4e2d-aaec-b755616bcbf6.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/757f65b9-52d5-482b-890a-fbfbc0f59659.jsonld"
   },
   {
-   "@id": "urn:uuid:6f079ca1-0dd7-5111-8f84-6db05d170015",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbf21794-83cf-4526-8322-109cf253af98.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7c1ecd42-38fe-4d39-9ec6-fea5a563b6c4.jsonld"
   },
   {
-   "@id": "urn:uuid:3adfe0be-8291-5199-a875-55a4ffd5b46c",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3512431c-a345-47e7-affd-978e613e8058.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7c2c943d-0309-4639-b7c2-fc48a03ee1a6.jsonld"
   },
   {
-   "@id": "urn:uuid:b30f447a-302c-5de0-9bc4-ab5acc4b6e29",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ceecf24f-38e2-46d7-9c6c-c2a416f5cdbe.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7d199299-8438-42c7-992b-c1f9a528c493.jsonld"
   },
   {
-   "@id": "urn:uuid:89153386-10a5-526d-9617-5f6b87551515",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad1fc6ac-c373-4635-8d73-fd9d64efe6a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/830da0f1-1747-4306-9d8f-8fc428ff513d.jsonld"
   },
   {
-   "@id": "urn:uuid:410b6d45-b579-52b5-80cb-7c2e6201c378",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2ecb42f8-8d50-445e-a19e-e1028579b114.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8d6253ad-39ee-4efb-a83d-432ee506c82c.jsonld"
   },
   {
-   "@id": "urn:uuid:5e204357-7334-5658-aac3-d4b748f16702",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fecc1c21-eb9d-41ee-8ec1-65016ba0413d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8e57ce11-b756-4cfc-aaae-9584ebb30cd8.jsonld"
   },
   {
-   "@id": "urn:uuid:176982a4-c834-5dab-b932-b325bad61878",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5443244-1040-4cc5-80d3-8099c40d8ee3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9c337104-6a0d-4101-90df-b551fcafe9e0.jsonld"
   },
   {
-   "@id": "urn:uuid:edf39dd0-fd64-5986-a6c9-5ab85dbadc69",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e2421-bde6-44c5-9358-8ce54f596468.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a2224c4c-6f99-4cea-95bb-d9ae6b4d053d.jsonld"
   },
   {
-   "@id": "urn:uuid:e0b054e5-e40e-56d0-a376-3fd526861a32",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19600b8b-6688-4854-a2f8-3dc5a97726bd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a25be661-c521-4633-80aa-7ef2c07defe4.jsonld"
   },
   {
-   "@id": "urn:uuid:9dec52ca-d8ac-5312-bd90-90642bdd5fda",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78f9e647-09b6-437c-ad2d-9933e46d83b2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b8738416-7200-4b1a-bb5e-edbc61db84fe.jsonld"
   },
   {
-   "@id": "urn:uuid:ee0965d9-3212-59f3-945b-3d49daa361d1",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/025f81f5-168d-4566-bc61-db8be19ea471.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b8e79ae8-47cc-4eb5-8da7-ddadddb618f5.jsonld"
   },
   {
-   "@id": "urn:uuid:d52d54e0-9f58-5fca-a1a4-3a7f5ebb1504",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a3b8348-288e-4865-a34b-d0183da6ce54.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/be14462f-e506-4689-8156-9667d43649d1.jsonld"
   },
   {
-   "@id": "urn:uuid:88908c8a-48bf-523c-8673-f1d31d1c9740",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9a20e9b8-0abe-406c-afe2-ad894f96d494.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c2137373-4f50-46aa-bc65-50d8a7d6a0f0.jsonld"
   },
   {
-   "@id": "urn:uuid:cc2738a5-cabe-520a-bdfd-a9365d265454",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/010c42d0-e132-4369-bd1d-5fcfb2b81c07.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c7112ad8-df64-4d5c-9619-0b4b2db1b47c.jsonld"
   },
   {
-   "@id": "urn:uuid:a2dcd7fb-5082-584d-889e-9921e83bb504",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0e55b7b5-763c-422c-8630-2fbf139a26f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ca26ccc0-9356-4617-a3ab-4f80d876d7eb.jsonld"
   },
   {
-   "@id": "urn:uuid:86469f50-a424-5e3c-9486-de973b3b0296",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8a656ff7-ef14-4db8-88c6-f5d636603463.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cd9c68cb-cab7-4bae-94e6-8bba3ba82608.jsonld"
   },
   {
-   "@id": "urn:uuid:33c0491f-d9cd-5ecb-92ec-3c3a42dc3722",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4b506bcd-5ef0-458a-add0-a1a20d900201.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cfb12f3d-d0aa-4779-ac54-3f0e060b074b.jsonld"
   },
   {
-   "@id": "urn:uuid:33cd36fd-bf3d-554b-8a8c-fde92dd69c98",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6042a17a-080c-4d7d-8d7e-20ba7e76cf7c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d881bdee-b0cb-499c-b81c-47d5ad310f0a.jsonld"
   },
   {
-   "@id": "urn:uuid:385becee-a758-519a-a6cc-43c47a2f83d7",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa2ad8ba-3a57-4481-96de-d2cb407d0f0d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f01b8fba-4ffd-4ccc-b9d9-29783b10a9c7.jsonld"
   },
   {
-   "@id": "urn:uuid:f470530b-a929-58c3-8aa0-3549a15668ed",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96656bd0-5f8d-476e-9636-9f005e7ff802.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "note": "Listed on the UN page as \"Vermont Pension Investment Committee\", the body's earlier name."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f24065eb-10b5-43a6-ad5e-65b99c6f6701.jsonld"
   },
   {
-   "@id": "urn:uuid:e094e00d-9f3d-5df2-928c-b409a1c628f7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:focusCompanyOf",
-   "relationLabel": "focus company of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://assets.ceres.org/files/vwfi-benchmark-tech-2025-(1).pdf",
-   "date": "2025-10",
-   "context": "On the VWFI focus list (high-tech); assessed in the 2023 and 2025 benchmarks. 2025 benchmark notes Google's target to replenish 120% of freshwater it consumes across offices and data centers by 2030 and its watershed risk framework for siting and cooling choices at data centers."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f3b01ca1-eae0-4c9e-a28e-957762ee5342.jsonld"
   },
   {
-   "@id": "urn:uuid:1f18f427-8c9c-512a-83d1-22be047d55a8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:focusCompanyOf",
-   "relationLabel": "focus company of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://assets.ceres.org/files/vwfi-benchmark-tech-2025-(1).pdf",
-   "date": "2025-10",
-   "context": "On the VWFI focus list (high-tech); assessed in the 2023 and 2025 benchmarks. 2025 benchmark says Amazon again had the lowest relative overall score of the five tech companies, and describes its outside-air cooling and on-site water recycling at data centers."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fc272b90-4a22-49ff-a448-fe82d0e9e4f7.jsonld"
   },
   {
-   "@id": "urn:uuid:73ff670b-c476-5f79-a0b7-5236f7981eb7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:focusCompanyOf",
-   "relationLabel": "focus company of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://assets.ceres.org/files/vwfi-benchmark-tech-2025-(1).pdf",
-   "date": "2025-10",
-   "context": "On the VWFI focus list (high-tech); assessed in the 2023 and 2025 benchmarks. 2025 benchmark says Apple is the only tech company with a supplier water target (50% average supplier water reuse by 2030) and aims to certify its own data centers to the Alliance for Water Stewardship Standard."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fd0fad59-b816-46e0-87d5-ed8d1afa970b.jsonld"
   },
   {
-   "@id": "urn:uuid:00fbdb35-4e30-5cf1-8cc5-c6c1b9356888",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:focusCompanyOf",
-   "relationLabel": "focus company of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://assets.ceres.org/files/vwfi-benchmark-tech-2025-(1).pdf",
-   "date": "2025-10",
-   "context": "On the VWFI focus list (high-tech); assessed in the 2023 and 2025 benchmarks. 2025 benchmark says Microsoft had the highest individual score among the five tech companies and cites its water-positive-by-2030 goal, 40% data center water use efficiency target and move to chip-level cooling so AI operations use zero water for cooling."
-  },
-  {
-   "@id": "urn:uuid:29a9b274-6222-5a6a-b926-5372938b8d88",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:focusCompanyOf",
-   "relationLabel": "focus company of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/98a6f185-030f-4bfc-a590-3dbe85a9a0d2/Parnassus%20Investments%20Stewardship%20Report%202026.pdf",
-   "date": "2026",
-   "context": "Parnassus's 2026 stewardship report says it is a member of the Valuing Water Finance Initiative and has engaged sustainability leaders at Microsoft through it for several years."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ff6663a0-b69f-4e67-b308-fccbc8e81e1f.jsonld"
   }
  ]
 }

@@ -13,25 +13,19 @@
  "orgName": "Open MIC",
  "aiFocus": "Led AI misinformation proposals at Alphabet, Meta, Microsoft (2023-24)",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:180ba410-da71-5363-81d8-27382ccd02dc",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3552f91b-f944-4786-95c0-9ac3bbfd3fcc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
-   "source": "https://www.openmic.org/staff"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld"
+  }
+ ],
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:fcb97da0-ed9b-5459-b4aa-d6b8056cb681",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/791f1840-eb4d-4dba-a081-0c4adcb984a1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3552f91b-f944-4786-95c0-9ac3bbfd3fcc.jsonld",
-   "source": "https://www.openmic.org/staff",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/75a20c89-4a9e-4fa7-8a55-4ed626aaf125.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dcebdc01-f481-49b4-9b26-7518ebb68c3e.jsonld"
   }
  ]
 }

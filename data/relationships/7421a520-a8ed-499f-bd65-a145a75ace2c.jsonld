@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7421a520-a8ed-499f-bd65-a145a75ace2c.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "7421a520-a8ed-499f-bd65-a145a75ace2c",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c7ea4c5a-5a6b-4d0f-9218-2e8fba8441c0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5348e90c-9a22-4e8e-b771-9fc5c21fc075.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.csiro.au/en/news/All/News/2024/April/Alphinity-and-CSIRO-release-responsible-AI-framework-for-financial-services"
+  }
+ ]
+}

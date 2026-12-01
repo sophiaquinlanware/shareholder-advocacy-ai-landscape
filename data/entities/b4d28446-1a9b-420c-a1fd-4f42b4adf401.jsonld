@@ -13,35 +13,22 @@
  "orgName": "World Benchmarking Alliance",
  "aiFocus": "Facilitated 2025 Ethical AI CIC progress report launch",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:11722f51-7648-567d-84e1-e5ea2fba42e4",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4d28446-1a9b-420c-a1fd-4f42b4adf401.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/about-us/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/49878bd1-d7d1-49b1-820b-5dbde601c7eb.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a48eb732-c572-4737-bc95-e9026e5781f0.jsonld"
   },
   {
-   "@id": "urn:uuid:2d1d8573-bda9-593e-8511-8a0d31cd7f63",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coPresented",
-   "relationLabel": "co-presented",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ab444887-9533-426a-8ae3-7241fc1fca99.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4d28446-1a9b-420c-a1fd-4f42b4adf401.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/news/launch-of-the-2025-collective-impact-coalition-for-ethical-ai-progress-report/",
-   "context": "Speaker and facilitator, WBA Ethical AI CIC 2025 progress report launch"
-  },
-  {
-   "@id": "urn:uuid:ad41c1ff-595e-505a-ac4c-3ced5c2dfce1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/faf94234-804c-4c0b-8381-d3b279c69661.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4d28446-1a9b-420c-a1fd-4f42b4adf401.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/news/launch-of-the-2025-collective-impact-coalition-for-ethical-ai-progress-report/",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c9e77478-b848-4608-b933-11f9db723a59.jsonld"
   }
  ]
 }

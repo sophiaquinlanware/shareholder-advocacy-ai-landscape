@@ -14,35 +14,22 @@
  "kind": "milestone",
  "actor": "Ceres",
  "jurisdiction": "Global",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:10a031d0-60fc-5c02-ae20-a62cdc9945db",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc12041-bce9-40ad-a769-1bd6852d3eca.jsonld",
-   "source": "https://www.ceres.org/resources/news/companies-are-making-progress-on-water-management-but-new-report-calls-for-greater-action-to-ensure-sustainable-water-supplies"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3497846-e648-44ad-880b-fbb973b00982.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4d488402-4a9a-4ba3-8a64-8aab439dd518.jsonld"
   },
   {
-   "@id": "urn:uuid:377d6494-8601-5cd8-9fd7-7552e3ea5a2d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80285359-e984-4817-9ec6-467e662d6c97.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc12041-bce9-40ad-a769-1bd6852d3eca.jsonld",
-   "source": "https://www.ceres.org/resources/news/companies-are-making-progress-on-water-management-but-new-report-calls-for-greater-action-to-ensure-sustainable-water-supplies",
-   "explanation": "Ceres benchmarks the focus companies the initiative engages every two years."
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f273bbe3-708b-4458-9a91-96f944be53c9.jsonld"
+  }
+ ],
+ "hasParticipation": [
   {
-   "@id": "urn:uuid:caa80bac-de49-5cc5-b770-4608cf7cfe26",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc12041-bce9-40ad-a769-1bd6852d3eca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3497846-e648-44ad-880b-fbb973b00982.jsonld",
-   "source": "https://www.ceres.org/resources/news/companies-are-stepping-up-on-water-stewardship-but-ceres-latest-benchmark-urges-faster-action-as-water-risks-deepen",
-   "explanation": "Second biennial benchmark of the same focus companies, with a high-tech analysis of data center and chip water use."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f5d00853-78c4-4eec-b689-7a0018276f2b.jsonld"
   }
  ]
 }

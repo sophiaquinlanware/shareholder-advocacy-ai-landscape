@@ -9,80 +9,44 @@
  "label": "Aberdeen Investments (formerly abrdn)",
  "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
  "orgType": "investor",
- "relationships": [
+ "engagedDirectly": [
   {
-   "@id": "urn:uuid:b5bdae16-2330-503e-8120-851ba67ab72f",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dee2c0e6-eeef-4e82-950d-61deb98c0982.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05",
-   "note": "Listed as Aberdeen Standard Investments"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld"
   },
   {
-   "@id": "urn:uuid:226fa641-f62d-5e96-810f-21bc44435a20",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dee2c0e6-eeef-4e82-950d-61deb98c0982.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://www.aberdeenplc.com/en-gb/news-and-insights/responsible-ai-what-role-can-an-investor-play",
-   "steps": [
-    {
-     "title": "Met Meta and discussed how it uses AI in targeted advertising; says it remained concerned Meta is insufficiently prepared for AI-generated third-party content (article published 24 Jul 2024; engagement date not stated)",
-     "source_url": "https://www.aberdeenplc.com/en-gb/news-and-insights/responsible-ai-what-role-can-an-investor-play"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
   },
   {
-   "@id": "urn:uuid:22f4f0fb-0837-58fd-be54-9c2aaa1611da",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dee2c0e6-eeef-4e82-950d-61deb98c0982.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://www.aberdeenplc.com/en-gb/news-and-insights/responsible-ai-what-role-can-an-investor-play",
-   "steps": [
-    {
-     "title": "Gave Microsoft feedback on how its Responsible AI Transparency Report could evolve, after discussing AI transparency with several companies (article published 24 Jul 2024; engagement date not stated)",
-     "source_url": "https://www.aberdeenplc.com/en-gb/news-and-insights/responsible-ai-what-role-can-an-investor-play"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld"
+  }
+ ],
+ "memberOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/24c27066-87e9-4cb0-b320-e2a5ff813f87.jsonld"
   },
   {
-   "@id": "urn:uuid:78b8377e-8491-5dbb-8dc6-5fe438db5bcc",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dee2c0e6-eeef-4e82-950d-61deb98c0982.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
-   "source": "https://www.aberdeenplc.com/en-gb/news-and-insights/responsible-ai-what-role-can-an-investor-play",
-   "steps": [
-    {
-     "title": "Met Apple and the resolution proponent around Apple's February 2024 annual meeting, where it voted for an AI resolution (article published 24 Jul 2024; exact meeting date not stated)",
-     "source_url": "https://www.aberdeenplc.com/en-gb/news-and-insights/responsible-ai-what-role-can-an-investor-play"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7292465e-cd90-4b67-9453-9c7064131a5f.jsonld"
+  }
+ ],
+ "hasEngagement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/36fc6042-2e02-4067-95ae-5756a5ac2396.jsonld"
   },
   {
-   "@id": "urn:uuid:02af6293-2313-5e0b-87a4-3fff4e5da6a7",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a520e791-478e-4723-9686-18089de293bf.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dee2c0e6-eeef-4e82-950d-61deb98c0982.jsonld",
-   "source": "https://www.aberdeeninvestments.com/en-au/institutional/insights-and-research/stewardship-outcomes-why-investors-should-look-beyond-engagement-numbers"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/895c1efb-f2a1-45e0-a90d-510140c14b19.jsonld"
   },
   {
-   "@id": "urn:uuid:064019ee-5854-5736-95fa-c4b30a5c6a71",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/48f1e741-092e-4211-b092-a5553687fce6.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dee2c0e6-eeef-4e82-950d-61deb98c0982.jsonld",
-   "source": "https://www.scottishfinancialnews.com/articles/sustainability-evolving-not-fading-as-governance-set-to-lead-esg-by-2030-says-aberdeen"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/94239f82-9ea6-4f21-95b6-47561b8fab87.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b8738416-7200-4b1a-bb5e-edbc61db84fe.jsonld"
   }
  ]
 }

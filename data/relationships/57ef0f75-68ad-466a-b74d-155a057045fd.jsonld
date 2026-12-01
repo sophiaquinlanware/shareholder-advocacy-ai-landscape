@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/57ef0f75-68ad-466a-b74d-155a057045fd.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "57ef0f75-68ad-466a-b74d-155a057045fd",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a0e70a77-5637-4e5f-87e7-a011148eceae.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.hermes-investment.com/uploads/2025/10/5d7d02e7a7efed3add8e4ba47df1c8da/eos-ai-per-q3-2025.pdf",
+   "steps": [
+    {
+     "date": "2025",
+     "title": "Spoke with Alphabet about supply chain best practices to manage security of supply and resilience as its energy demands grow with AI datacentres, including methane leak management (EOS says it deepened engagement with tech companies on AI-driven power demand in 2024 and 2025)",
+     "source_url": "https://www.hermes-investment.com/uploads/2025/10/5d7d02e7a7efed3add8e4ba47df1c8da/eos-ai-per-q3-2025.pdf",
+     "source_page": "3"
+    }
+   ],
+   "reportedBy": "Federated Hermes EOS"
+  }
+ ]
+}

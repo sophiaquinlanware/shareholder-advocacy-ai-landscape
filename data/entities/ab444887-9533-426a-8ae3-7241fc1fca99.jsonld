@@ -13,35 +13,34 @@
  "orgName": "Candriam",
  "aiFocus": "Candriam co-leads WBA Ethical AI coalition; writes on AI governance",
  "verified": "2026-11",
- "relationships": [
+ "coPresented": [
   {
-   "@id": "urn:uuid:c3b753ce-8464-55e1-a1d2-85901b6541c2",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ab444887-9533-426a-8ae3-7241fc1fca99.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36377dfb-32ad-4d2e-8b90-72a4f3642287.jsonld",
-   "source": "https://www.candriam.com/nl-be/professional/insights/topics/esg/why-we-cant-ignore-ai-governance/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4d28446-1a9b-420c-a1fd-4f42b4adf401.jsonld"
+  }
+ ],
+ "coalitionRole": [
   {
-   "@id": "urn:uuid:e2dc1d85-9957-5139-ae8d-ecfd550e6d02",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coalitionRole",
-   "relationLabel": "coalition role",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ab444887-9533-426a-8ae3-7241fc1fca99.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
-   "source": "https://www.candriam.com/nl-be/professional/insights/topics/esg/why-we-cant-ignore-ai-governance/",
-   "context": "Candriam co-leads WBA Collective Impact Coalition for Ethical AI"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld"
+  }
+ ],
+ "worksAt": [
   {
-   "@id": "urn:uuid:2d1d8573-bda9-593e-8511-8a0d31cd7f63",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coPresented",
-   "relationLabel": "co-presented",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ab444887-9533-426a-8ae3-7241fc1fca99.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4d28446-1a9b-420c-a1fd-4f42b4adf401.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/news/launch-of-the-2025-collective-impact-coalition-for-ethical-ai-progress-report/",
-   "context": "Speaker and facilitator, WBA Ethical AI CIC 2025 progress report launch"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36377dfb-32ad-4d2e-8b90-72a4f3642287.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/aab18828-3d4a-41ca-9423-d84d73c0b739.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4efa31ac-5873-481b-a133-c4422eb20f3d.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c9e77478-b848-4608-b933-11f9db723a59.jsonld"
   }
  ]
 }

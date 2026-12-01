@@ -19,19 +19,14 @@
   "labs"
  ],
  "basisType": "safety commitment",
- "relationships": [
+ "signed": [
   {
-   "@id": "urn:uuid:e64fd34b-83c3-5106-988a-8e1b7841ca2d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:signed",
-   "relationLabel": "signed",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5be0cbf1-21a4-4086-a31d-0f79bc515227.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
-   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
-   "quote": "The following organisations have been added to the existing list:",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "On the UK government's list of organisations added later; the page gives no date for the additions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld"
+  }
+ ],
+ "hasSignature": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1a556686-8b29-4b33-ba1a-d5afa16704c2.jsonld"
   }
  ]
 }

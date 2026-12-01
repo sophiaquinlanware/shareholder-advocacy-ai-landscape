@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3304955f-f785-40ae-b98f-f29ff13c0c66.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "3304955f-f785-40ae-b98f-f29ff13c0c66",
+ "relation": "vocab:madeTheCaseAt",
+ "relationLabel": "made the case at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/vote-your-proxies-see-2026s-proxy-memos-and-exempt-solicitations/",
+   "context": "ICCR's \"Vote Your Proxies\" page for 2026 lists an exempt solicitation on the Microsoft Human Rights Due Diligence / AI proposal for the 8 December 2026 meeting, posted 23 September 2026. The page names no filers.",
+   "activity": "making the case",
+   "topic": "human rights due diligence and misuse of AI and cloud",
+   "proposalIds": [
+    "msft-2026-hrdd-ai-misuse"
+   ]
+  }
+ ],
+ "date": "2026-09"
+}

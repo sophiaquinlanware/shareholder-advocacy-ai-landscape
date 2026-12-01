@@ -1,0 +1,31 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8aaa29d9-e3a8-4451-986b-303fff15d29f.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "8aaa29d9-e3a8-4451-986b-303fff15d29f",
+ "relation": "vocab:leasesCapacityTo",
+ "relationLabel": "leases capacity to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
+   "revenueShare": {
+    "measure": "share of supplier revenue",
+    "value": 1.6,
+    "unit": "%",
+    "as_of": "2025-12",
+    "fiscal_basis": "annualized recurring revenue as of December 31, 2025",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
+    "source_kind": "company filing",
+    "quote": "Meta Platforms, Inc. 49 73,494 1.6 % 2.8"
+   },
+   "description": "Meta Platforms is Digital Realty's eighth-largest customer, 1.6% of annualized recurring revenue across 49 locations."
+  }
+ ],
+ "date": "2026-02"
+}

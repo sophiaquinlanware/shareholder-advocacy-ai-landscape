@@ -1,0 +1,22 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/709f5b44-5e47-4786-9a15-43fec0f1580a.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "709f5b44-5e47-4786-9a15-43fec0f1580a",
+ "relation": "vocab:equityStake",
+ "relationLabel": "equity stake",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/",
+   "description": "about 27% diluted stake (about $135B) after Oct 2025 recapitalization; joined 2026 round; current % after dilution UNVERIFIED.",
+   "strength": 3
+  }
+ ],
+ "date": "2025-10"
+}

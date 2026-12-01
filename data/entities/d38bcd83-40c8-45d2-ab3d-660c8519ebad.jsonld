@@ -14,25 +14,19 @@
  "kind": "policy",
  "actor": "European Commission",
  "jurisdiction": "EU",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:7b804e2e-6e9c-5c1a-9354-0547964296fa",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d38bcd83-40c8-45d2-ab3d-660c8519ebad.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/faqs/ai-continent-action-plan-qa"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1bafff1-1fe8-4644-a7a1-98b03e81f98d.jsonld"
+  }
+ ],
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:94ace7fc-749b-5de1-a5bc-319dbbbfe146",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d38bcd83-40c8-45d2-ab3d-660c8519ebad.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1bafff1-1fe8-4644-a7a1-98b03e81f98d.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada",
-   "explanation": "The Cloud and AI Development Act is part of the AI Continent Action Plan."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c5a6b301-4224-4ba5-986c-b55f14c49f89.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/952c02f4-73f3-4957-941b-e1526fe95595.jsonld"
   }
  ]
 }

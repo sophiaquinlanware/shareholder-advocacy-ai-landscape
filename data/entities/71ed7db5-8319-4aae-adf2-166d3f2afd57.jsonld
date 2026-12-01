@@ -23,50 +23,22 @@
   "labs"
  ],
  "basisType": "safety commitment",
- "relationships": [
+ "focusCompanyOf": [
   {
-   "@id": "urn:uuid:fbcd96c8-6555-53bb-9290-5aa928bd6f90",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71ed7db5-8319-4aae-adf2-166d3f2afd57.jsonld",
-   "source": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-   "steps": [
-    {
-     "date": "2025",
-     "title": "Spoke with Tencent about international investor expectations for responsible AI governance; shared Microsoft's AI Transparency Report as a best-practice example",
-     "source_url": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-     "source_page": "61"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld"
+  }
+ ],
+ "hasCoalitionActivity": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2cd8a030-6483-4a58-a896-49a51a086340.jsonld"
+  }
+ ],
+ "hasEngagement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/003e3476-5b79-40a2-abaf-20bcd1e24654.jsonld"
   },
   {
-   "@id": "urn:uuid:2a7d2919-bbfe-5cb7-98d8-c3046f825796",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71ed7db5-8319-4aae-adf2-166d3f2afd57.jsonld",
-   "source": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/",
-   "steps": [
-    {
-     "date": "2025",
-     "title": "Discussed investor expectations on AI governance at annual meetings with Tencent, and in 2025 urged it to develop AI human rights due diligence and impact assessment",
-     "source_url": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/"
-    }
-   ]
-  },
-  {
-   "@id": "urn:uuid:2f84ba82-8ac0-56b5-af39-e9ea7e1313c4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:focusCompanyOf",
-   "relationLabel": "focus company of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71ed7db5-8319-4aae-adf2-166d3f2afd57.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
-   "source": "https://investorsforhumanrights.org/sites/default/files/attachments/2025-12/List%20of%20RDR%20engagement%20companies%20Dec%202025.pdf",
-   "date": "2025-12",
-   "context": "Tencent is on the Investor Alliance for Human Rights' list of technology companies it engages, based on the 2025 Ranking Digital Rights Big Tech Score Card."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2c3cc787-1483-4609-88dc-fc10e2d5563e.jsonld"
   }
  ]
 }

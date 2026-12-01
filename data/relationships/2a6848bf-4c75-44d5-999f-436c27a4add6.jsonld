@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2a6848bf-4c75-44d5-999f-436c27a4add6.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "2a6848bf-4c75-44d5-999f-436c27a4add6",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f267e73a-d323-430d-b1a2-e0a3b0ca3018.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://siliconangle.com/2026/02/26/google-meta-reportedly-strike-new-multibillion-dollar-ai-chip-deal/",
+   "note": "Recorded in the source data as \"cloud/compute provider\".",
+   "description": "Multi-year deal for Meta to rent Google TPUs (reported Feb 2026); $10B+ cloud deal Aug 2025.",
+   "strength": 2
+  }
+ ],
+ "date": "2026-02"
+}

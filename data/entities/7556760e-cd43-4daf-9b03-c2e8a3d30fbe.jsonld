@@ -13,15 +13,14 @@
  "orgName": "ShareAction",
  "aiFocus": "General shareholder advocacy; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:e8f42227-05ba-570f-9bae-7adc384eb611",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7556760e-cd43-4daf-9b03-c2e8a3d30fbe.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/019e9524-ec74-4bee-ac0c-d1a068dfb176.jsonld",
-   "source": "https://shareaction.org/about-us/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/019e9524-ec74-4bee-ac0c-d1a068dfb176.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/54caa40d-5df3-4bb9-982d-e3127dbc5303.jsonld"
   }
  ]
 }

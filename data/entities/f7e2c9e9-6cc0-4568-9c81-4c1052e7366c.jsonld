@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "Article 29 Data Protection Working Party",
  "jurisdiction": "EU",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:d7f02694-bc9f-5dae-b978-a3c479458c05",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1920d70c-f9b6-48f4-8a9a-0438183e8e2b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e2c9e9-6cc0-4568-9c81-4c1052e7366c.jsonld",
-   "source": "https://ec.europa.eu/newsroom/article29/items/612053"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/26bcc300-c86c-4a98-90ea-9977e40b0e72.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:4c79f58e-925f-5f0e-9070-62f0ccd5f6d5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e2c9e9-6cc0-4568-9c81-4c1052e7366c.jsonld",
-   "source": "https://ec.europa.eu/newsroom/article29/items/612053",
-   "explanation": "The guidelines interpret the GDPR's rules on automated decisions and profiling, including Article 22."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0102b3d7-bafb-4bd5-93cc-6078f7beac7c.jsonld"
   }
  ]
 }

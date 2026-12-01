@@ -25,33 +25,22 @@
  "askId": "ask-ai-oversight-reporting",
  "category": "governance-accountability",
  "campaignId": "CMCSA|ask-ai-oversight-reporting",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:5db2167b-2556-5a7e-ab7a-4e5b62a73763",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03edd493-f464-4ab9-a70c-82d680c1fc3c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60101ad1-ccaf-44c3-b86d-62ee7b49f673.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1166691/000130817924000600/cmcsa4226581-def14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60101ad1-ccaf-44c3-b86d-62ee7b49f673.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/86aed009-1a2a-4f45-8f32-c31b0aba0dc1.jsonld"
   },
   {
-   "@id": "urn:uuid:b0bc5860-6c40-5a47-9ec3-4413f7bf9a12",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bad7df5-7cc1-4e1e-b314-624ce47038ed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03edd493-f464-4ab9-a70c-82d680c1fc3c.jsonld",
-   "source": "https://share.ca/blog/shareholder-engagement-for-ai-oversight/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9d59e7bf-2f99-4566-bd8e-d841c2092e4a.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:d298e1b3-7b97-5fc6-8ee7-21d36afe2fdb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35ca0c9-bb30-4c8b-b549-08316a89c5ae.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03edd493-f464-4ab9-a70c-82d680c1fc3c.jsonld",
-   "source": "https://collaborate.unpri.org/group/23611/home"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/26820a01-3ecf-4034-a6bf-63e49125ca55.jsonld"
   }
  ]
 }

@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,60 +12,44 @@
  "source": "https://www.sec.gov/",
  "jurisdiction": "US",
  "website": "https://www.sec.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:d8363ce5-6b99-52da-b4d7-7797e0c4509a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65b0a1c5-d22a-495c-b764-8f3b7dfd6b11.jsonld",
-   "source": "https://www.sec.gov/about/shareholder-proposals-staff-legal-bulletin-no-14m-cf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65b0a1c5-d22a-495c-b764-8f3b7dfd6b11.jsonld"
   },
   {
-   "@id": "urn:uuid:201519e2-2724-51f5-9fc6-a24bc1fbe660",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1ee0534c-85bf-432a-ad7e-284d15db7a1f.jsonld",
-   "source": "https://www.sec.gov/newsroom/speeches-statements/crenshaw-statement-staff-legal-bulletin-14m-021225"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1ee0534c-85bf-432a-ad7e-284d15db7a1f.jsonld"
   },
   {
-   "@id": "urn:uuid:4c3cb4f2-da21-58c8-83b8-6af8ac15ef88",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
-   "source": "https://www.sec.gov/newsroom/speeches-statements/statement-regarding-division-corporation-finances-role-exchange-act-rule-14a-8-process-current-proxy-season"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld"
   },
   {
-   "@id": "urn:uuid:c17ee00c-7ac6-51a4-87a3-1b4552d7bc3e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05518509-49f9-4ed4-8e5b-15c14af0f1e4.jsonld",
-   "source": "https://sec.gov/newsroom/speeches-statements/corpfin-statement-rule-14a-8-process-081426"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05518509-49f9-4ed4-8e5b-15c14af0f1e4.jsonld"
   },
   {
-   "@id": "urn:uuid:0e91d743-5e14-5b6d-96a7-61343b050dcb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ca8bd91-8d9c-4c54-bf2b-485fa38a2385.jsonld",
-   "source": "https://news.ballotpedia.org/2026/08/24/sec-makes-shareholder-proposal-no-action-pause-permanent-2/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ca8bd91-8d9c-4c54-bf2b-485fa38a2385.jsonld"
   },
   {
-   "@id": "urn:uuid:b2b592f4-1617-52d0-9470-f183a0a150e6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
-   "source": "https://www.sec.gov/rules/proposed/2026/34-106383.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/28f7857d-56d2-4804-8e34-4fefd4170708.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/389e965d-cb2d-49be-95a5-ad88c8e705b0.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8602e46b-9039-4571-8267-389d85b54541.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9df3ee8c-cb8f-4bdb-af9a-21ca2bc62008.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a577fd2e-ea09-4c12-bd9f-67f1387c14a7.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e82fc521-c8bc-4ad2-a54d-e9addc926bda.jsonld"
   }
  ]
 }

@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22793511-f78d-4dc7-bf62-6f2227e65df3.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "22793511-f78d-4dc7-bf62-6f2227e65df3",
  "siteId": "org-nclc",
@@ -17,20 +17,14 @@
   "civil rights and bias"
  ],
  "website": "https://www.nclc.org/",
- "relationships": [
+ "publishedCritiqueOf": [
   {
-   "@id": "urn:uuid:20b39829-0ce2-56db-be9b-e5ed080a987e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22793511-f78d-4dc7-bf62-6f2227e65df3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://www.nclc.org/trump-ai-order-seeks-to-block-states-from-protecting-people-from-big-tech-risks/",
-   "quote": "The actions that President Trump is directing federal agencies to take to block states from protecting people from current and future AI dangers are reckless, unlawful, and will not stand up to challenge",
-   "date": "2025-12-12",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Statement issued the day after the order, quoting NCLC advocates."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/93cb0008-6672-4a72-96bb-2621d1a659df.jsonld"
   }
  ]
 }

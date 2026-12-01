@@ -13,15 +13,14 @@
  "orgName": "Invesco",
  "aiFocus": "Signs Invesco UK's 2025 Stewardship Report, which lists artificial intelligence among the systemic risks its stewardship team researches",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:bbf1f2d9-9b56-5f85-8e91-3da4c8a84595",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dda0bac5-73bd-4c79-a552-91743eb05da7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7f8015e-4918-4963-aa21-87bb78e70f6a.jsonld",
-   "source": "https://www.invesco.com/content/dam/invesco/uk/en/pdf/invesco-uk-stewardship-code-report-2025_en-uk.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7f8015e-4918-4963-aa21-87bb78e70f6a.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/556fa3fc-f1c3-4fba-a817-c2e872aec2a8.jsonld"
   }
  ]
 }

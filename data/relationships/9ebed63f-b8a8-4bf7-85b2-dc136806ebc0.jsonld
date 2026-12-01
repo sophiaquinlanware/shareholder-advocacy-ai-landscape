@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9ebed63f-b8a8-4bf7-85b2-dc136806ebc0.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "9ebed63f-b8a8-4bf7-85b2-dc136806ebc0",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba96b829-af8c-40a3-9e0c-3ecd2c0dbbe0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19600b8b-6688-4854-a2f8-3dc5a97726bd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.buildingbridges.org/speaker/camille-bisconte-de-st-julien/"
+  }
+ ]
+}

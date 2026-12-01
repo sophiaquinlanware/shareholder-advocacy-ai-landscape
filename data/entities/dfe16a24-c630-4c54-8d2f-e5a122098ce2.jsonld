@@ -11,16 +11,14 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1652044/000109690625000830/insp_px14a6g.htm",
  "orgType": "advocacy nonprofit",
  "website": "https://sfof.com",
- "relationships": [
+ "supported": [
   {
-   "@id": "urn:uuid:e6e55022-dda0-5f13-bee8-3faa1060a6d5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dfe16a24-c630-4c54-8d2f-e5a122098ce2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000109690625000830/insp_px14a6g.htm",
-   "note": "Signatory of the Inspire Investing exempt solicitation urging a YES vote on Proposal 10"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a85b3469-7761-4634-928f-d12eb288155a.jsonld"
   }
  ]
 }

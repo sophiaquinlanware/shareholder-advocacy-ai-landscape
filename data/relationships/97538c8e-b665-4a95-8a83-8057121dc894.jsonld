@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/97538c8e-b665-4a95-8a83-8057121dc894.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "97538c8e-b665-4a95-8a83-8057121dc894",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8b80338-05a8-4ad7-bd2e-579f0df46131.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6d0ed70-f75b-4413-b4ec-28874532aba3.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.dataprotection.ie/news-media/latest-news/dpc-statement-meta-ai",
+   "explanation": "After the EDPB opinion, Meta reassessed its plan and gave the DPC updated documents before resuming training."
+  }
+ ]
+}

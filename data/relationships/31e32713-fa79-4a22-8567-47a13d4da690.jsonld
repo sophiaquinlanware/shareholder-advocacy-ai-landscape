@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/31e32713-fa79-4a22-8567-47a13d4da690.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "31e32713-fa79-4a22-8567-47a13d4da690",
+ "relation": "vocab:suppliesChips",
+ "relationLabel": "supplies chips",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10260cc3-7102-4e80-a469-7a8f931ee810.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/",
+   "note": "Recorded in the source data as \"chip supplier\".",
+   "description": "Co-developing 10 GW of OpenAI-designed custom accelerators, deploying 2026-2029.",
+   "strength": 3
+  }
+ ],
+ "date": "2025-10"
+}

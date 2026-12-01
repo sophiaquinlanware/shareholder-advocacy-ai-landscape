@@ -11,52 +11,34 @@
  "source": "https://www.fidelityinternational.com",
  "orgType": "other",
  "website": "https://www.fidelityinternational.com",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:7030d9db-bdf0-5958-a169-41ece8438003",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4a119363-e33a-4d5a-b086-86cc9b6ced5b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
-   "source": "https://investorsforhumanrights.org/members"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld"
   },
   {
-   "@id": "urn:uuid:be70785e-9c0e-540d-bf4c-65329c52fcf9",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4a119363-e33a-4d5a-b086-86cc9b6ced5b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/latest/2026-cic-ethical-ai-investor-statement"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld"
   },
   {
-   "@id": "urn:uuid:74504f36-0b40-56d8-8e02-a58bf4fe23c6",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4a119363-e33a-4d5a-b086-86cc9b6ced5b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2b23ece3-a2ee-4345-9dbd-86a20c84e8fb.jsonld"
   },
   {
-   "@id": "urn:uuid:62dfdf50-64b2-5c85-b9db-146f5be691b8",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0354d13e-c206-48fd-aafa-9b293fc8a0bc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4a119363-e33a-4d5a-b086-86cc9b6ced5b.jsonld",
-   "source": "https://adviserservices.fidelity.co.uk/media/fnw/guides/sustainability-and-stewardship-report.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a9159324-7cea-4591-95c0-207ee6606532.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/095a7dd7-5278-4353-8c12-28fa91841b26.jsonld"
   },
   {
-   "@id": "urn:uuid:c8d1b7c6-e6b4-5bd3-933f-0a955d98199e",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e375ab5-b68e-4341-9a81-00451956111d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4a119363-e33a-4d5a-b086-86cc9b6ced5b.jsonld",
-   "source": "https://www.climateaction100.org/about/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2189d7ef-d60c-46c0-b9bf-871e5c8daee6.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f69701d8-9926-426a-bd05-a3a9f304124c.jsonld"
   }
  ]
 }

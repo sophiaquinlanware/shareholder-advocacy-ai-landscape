@@ -14,19 +14,9 @@
  "actors": [
   "lab-anthropic"
  ],
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:a72f0de4-5103-50fb-a147-47c33049449f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5c6f176d-7df4-4a1b-84d7-01722ed6b36e.jsonld",
-   "source": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
-   "quote": "Today we are publishing a significant update to our Responsible Scaling Policy (RSP)",
-   "date": "2024-10-15",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/25ded881-e7ff-4e25-9c6e-be2efeca2423.jsonld"
   }
  ]
 }

@@ -13,35 +13,34 @@
  "orgName": "Boston Common Asset Management",
  "aiFocus": "Firm co-leads WBA Collective Impact Coalition for Ethical AI",
  "verified": "2026-11",
- "relationships": [
+ "coalitionRole": [
   {
-   "@id": "urn:uuid:5bcf4beb-9ab1-5876-842a-0476805b9861",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
-   "source": "https://bostoncommonasset.com/team/lauren-compere/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld"
+  }
+ ],
+ "colleague": [
   {
-   "@id": "urn:uuid:0c82e888-6a12-57d3-babe-c4ee19fbfb82",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coalitionRole",
-   "relationLabel": "coalition role",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/latest/wba-wins-recognition-pri-awards-2025",
-   "context": "Boston Common co-leads WBA Ethical AI coalition (firm-level role)"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe1f9526-a516-4365-b721-5f6bf16c8caf.jsonld"
+  }
+ ],
+ "worksAt": [
   {
-   "@id": "urn:uuid:49f3a129-5dec-5d0a-aac3-8fd355922ffb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe1f9526-a516-4365-b721-5f6bf16c8caf.jsonld",
-   "source": "https://bostoncommonasset.com/team",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9ec78af0-89d0-4051-9364-96b9b641e069.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4ff85e1d-287b-4c04-a590-56ea6965a50d.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/898cecb8-a776-4646-ac60-a2cf2bc4de02.jsonld"
   }
  ]
 }

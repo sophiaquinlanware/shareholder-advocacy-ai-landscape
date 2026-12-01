@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/59e873f6-54d4-4866-934b-81634f7e090d.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,42 +12,32 @@
  "source": "https://www.ftc.gov/",
  "jurisdiction": "US",
  "website": "https://www.ftc.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:b2ab6737-0f40-591d-b8fe-63e882566fbb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/59e873f6-54d4-4866-934b-81634f7e090d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/023558c9-cf1e-426d-9712-f3ecf91e56b9.jsonld",
-   "source": "https://www.ftc.gov/news-events/news/press-releases/2023/04/ftc-chair-khan-officials-doj-cfpb-eeoc-release-joint-statement-ai"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/023558c9-cf1e-426d-9712-f3ecf91e56b9.jsonld"
   },
   {
-   "@id": "urn:uuid:8604638c-10ba-5d5a-84f0-e5941a58e663",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/59e873f6-54d4-4866-934b-81634f7e090d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/038fa1e8-b81f-4052-94d6-54e1ca5f55fd.jsonld",
-   "source": "https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/038fa1e8-b81f-4052-94d6-54e1ca5f55fd.jsonld"
   },
   {
-   "@id": "urn:uuid:56ec39bd-06b2-502c-9fc2-7bd51360fd51",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/59e873f6-54d4-4866-934b-81634f7e090d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbd12cf8-39ae-419e-893c-cd837005c5c1.jsonld",
-   "source": "https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-launches-inquiry-ai-chatbots-acting-companions"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbd12cf8-39ae-419e-893c-cd837005c5c1.jsonld"
   },
   {
-   "@id": "urn:uuid:351b88af-b495-5990-8f78-bb6cc867ff04",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/59e873f6-54d4-4866-934b-81634f7e090d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1025ad9-861c-4ed4-a048-bf8b5d8c23e8.jsonld",
-   "source": "https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-sends-warning-letters-companies-about-compliance-take-it-down-act"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1025ad9-861c-4ed4-a048-bf8b5d8c23e8.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/13346a77-3a4f-46c9-8b14-16dd3312bd0c.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/35ed38ba-6bc7-43f1-bf8e-198a084e7ee4.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b03ca512-1c9a-44c2-9f68-e9d38ce58ff7.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e27ecab6-1d2e-4c58-bcd9-3acd479f39f7.jsonld"
   }
  ]
 }

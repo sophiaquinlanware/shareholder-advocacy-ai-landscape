@@ -11,51 +11,35 @@
  "source": "https://www.csjp.org/news/2026/2/25/pltr",
  "orgType": "asset owner",
  "website": "https://illinoistreasurer.gov",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:176982a4-c834-5dab-b932-b325bad61878",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5443244-1040-4cc5-80d3-8099c40d8ee3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "supported": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/005531bc-4e4a-4eba-9b12-dccc94794ea6.jsonld"
   },
   {
-   "@id": "urn:uuid:34ea822b-427f-56d4-bab3-ed99ae9185fa",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7f896e92-6460-4675-a5df-4f5b7475bf5b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5443244-1040-4cc5-80d3-8099c40d8ee3.jsonld",
-   "source": "https://illinoistreasurer.gov/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6d2c6ab3-8da3-4c7f-a3fe-229d65e79ae3.jsonld"
   },
   {
-   "@id": "urn:uuid:35d16547-02eb-5f61-b582-0164e038737e",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/50fd7449-6f64-4df2-a935-e1ce4b57b7d3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5443244-1040-4cc5-80d3-8099c40d8ee3.jsonld",
-   "source": "https://illinoistreasurer.gov/wp-content/uploads/2025/12/2025-Sustainability-Annual-Report_FINAL.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9aad0e40-570a-4801-9c18-f42ba91ca04e.jsonld"
+  }
+ ],
+ "hasMembership": [
   {
-   "@id": "urn:uuid:899cc8d0-be0d-589c-816a-ae5ada10ca23",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3845df32-ea91-44d5-8ea6-75819466ca91.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5443244-1040-4cc5-80d3-8099c40d8ee3.jsonld",
-   "source": "https://illinoistreasurer.gov/wp-content/uploads/2025/12/2025-Sustainability-Annual-Report_FINAL.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7c1ecd42-38fe-4d39-9ec6-fea5a563b6c4.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
   {
-   "@id": "urn:uuid:9b53a797-d072-53f9-a55f-7ad13d92f026",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5443244-1040-4cc5-80d3-8099c40d8ee3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
-   "source": "https://www.csjp.org/news/2026/2/25/pltr"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f895c165-437a-4205-a2ea-6fb684b88a8d.jsonld"
   }
  ]
 }

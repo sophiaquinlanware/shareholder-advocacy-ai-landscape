@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6bf867-8e8a-4635-8f35-6704f80748aa.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -12,33 +13,26 @@
  "jurisdiction": "Other",
  "jurisdictionDetail": "Brazil",
  "website": "https://www.gov.br/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:a4c603ce-9ee8-5237-a6aa-db1ad9916db6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6bf867-8e8a-4635-8f35-6704f80748aa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c394f634-730c-4f40-a119-93dc37e35bac.jsonld",
-   "source": "https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/transformacaodigital/inteligencia-artificial-estrategia-repositorio"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c394f634-730c-4f40-a119-93dc37e35bac.jsonld"
   },
   {
-   "@id": "urn:uuid:86d0ff45-8386-54c0-8aa3-168b60c3cbc5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6bf867-8e8a-4635-8f35-6704f80748aa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3767d5c5-146a-40e0-a040-289c5a837ef4.jsonld",
-   "source": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3767d5c5-146a-40e0-a040-289c5a837ef4.jsonld"
   },
   {
-   "@id": "urn:uuid:782f919f-f956-5d65-8dcd-17f9e090267f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6bf867-8e8a-4635-8f35-6704f80748aa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b35dd5a-0165-4bf1-869b-314a4fb56c6e.jsonld",
-   "source": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b35dd5a-0165-4bf1-869b-314a4fb56c6e.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/95b4b970-dd97-49f3-b58d-2ae082785128.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a932bd6b-8f27-4a7a-912c-5b33e396d456.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dc3f947b-d1b3-4d1a-bae7-f95b41ac77bb.jsonld"
   }
  ]
 }

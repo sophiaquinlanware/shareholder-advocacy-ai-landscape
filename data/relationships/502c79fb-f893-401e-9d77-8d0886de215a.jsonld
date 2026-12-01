@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/502c79fb-f893-401e-9d77-8d0886de215a.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "502c79fb-f893-401e-9d77-8d0886de215a",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10260cc3-7102-4e80-a469-7a8f931ee810.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/",
+   "steps": [
+    {
+     "date": "2024",
+     "title": "Held a dialogue with Broadcom on its AI governance and oversight; Boston Common says it has not adopted substantive policies or disclosures at this stage",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/"
+    }
+   ],
+   "reportedBy": "Boston Common Asset Management"
+  }
+ ]
+}

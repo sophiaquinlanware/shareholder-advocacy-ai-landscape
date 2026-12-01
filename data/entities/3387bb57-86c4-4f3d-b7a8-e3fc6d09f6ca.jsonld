@@ -12,25 +12,19 @@
  "title": "Director of Investor Engagement",
  "orgName": "The Shareholder Commons",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:49ccd13e-d774-58ac-ac69-1279240a56a3",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3387bb57-86c4-4f3d-b7a8-e3fc6d09f6ca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ac06c19-0673-4c29-88d4-21aa9ab02e99.jsonld",
-   "source": "https://theshareholdercommons.com/about/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ac06c19-0673-4c29-88d4-21aa9ab02e99.jsonld"
+  }
+ ],
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:0c1bf1c2-bba1-51db-bd94-cbef048ea5ee",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a754e367-be39-4061-b2d4-e492bfea8607.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3387bb57-86c4-4f3d-b7a8-e3fc6d09f6ca.jsonld",
-   "source": "https://theshareholdercommons.com/about/",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b7fd8f23-e10c-4907-84ec-cbb946992596.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/710b3a6b-8a39-4dc2-8336-eacbcefe0192.jsonld"
   }
  ]
 }

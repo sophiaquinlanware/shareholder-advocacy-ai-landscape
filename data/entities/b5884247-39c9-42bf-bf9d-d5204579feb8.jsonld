@@ -14,25 +14,19 @@
  "kind": "response",
  "actor": "Microsoft",
  "jurisdiction": "EU",
- "relationships": [
+ "respondedTo": [
   {
-   "@id": "urn:uuid:267ac50f-ac7d-503f-a196-1b4d9fb82e59",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5884247-39c9-42bf-bf9d-d5204579feb8.jsonld",
-   "source": "https://www.ciodive.com/news/Google-european-union-AI-act-code-signatory/756343/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:ed53c0c7-d3a9-5b1e-9a34-c2189bd31a3c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5884247-39c9-42bf-bf9d-d5204579feb8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
-   "source": "https://www.ciodive.com/news/Google-european-union-AI-act-code-signatory/756343/",
-   "explanation": "Microsoft confirmed it would become a signatory."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/14be5ccf-146a-4260-a179-6723962bf5a0.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b3e15ca5-b0c0-4825-9c6c-d4ecc26cf021.jsonld"
   }
  ]
 }

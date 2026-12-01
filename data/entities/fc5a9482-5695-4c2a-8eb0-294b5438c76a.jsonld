@@ -13,15 +13,14 @@
  "orgName": "Connecticut Retirement Plans and Trust Funds (Office of the Treasurer)",
  "aiFocus": "General shareholder advocacy; no AI work found (the Treasurer is the fiduciary whose office runs the CRPTF corporate governance program)",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:8a895608-29ac-51ab-9c84-ed234886b007",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc5a9482-5695-4c2a-8eb0-294b5438c76a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/923e9a7d-0e1e-4b50-ab3a-180532b959c6.jsonld",
-   "source": "https://portal.ct.gov/ott/pension-funds/corporate-governance/overview"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/923e9a7d-0e1e-4b50-ab3a-180532b959c6.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a5babd9e-d6bd-45bc-a34a-5a738aeb58a5.jsonld"
   }
  ]
 }

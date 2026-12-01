@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0e6a506a-57e4-4964-ad08-13c96638369f.jsonld",
+ "@type": [
+  "vocab:Signature",
+  "vocab:Relationship"
+ ],
+ "uuid": "0e6a506a-57e4-4964-ad08-13c96638369f",
+ "relation": "vocab:signed",
+ "relationLabel": "signed",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ac0cb9a7-7747-420c-8260-9eddae72dbd2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/98ee83c7-b197-4c91-8455-353e734f308f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
+   "note": "Named among the eight companies in the White House fact sheet.",
+   "quote": "Today, these eight leading AI companies commit to:",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": "2023-09-12"
+}

@@ -14,24 +14,14 @@
  "kind": "policy",
  "actor": "UN Human Rights Council",
  "jurisdiction": "Global",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:93a6b6b9-ac64-5368-a672-56d3d0db5dc5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08bc6a9d-1f61-4342-abf6-64a6f1d0e20b.jsonld",
-   "source": "https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8405db6d-b34a-42d5-a7e6-a9114db4b5f0.jsonld"
+  }
+ ],
+ "hasParticipation": [
   {
-   "@id": "urn:uuid:23192ed4-ef47-5dd7-b698-b5c4a50be6e1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08bc6a9d-1f61-4342-abf6-64a6f1d0e20b.jsonld",
-   "source": "https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0542431d-ea77-4551-ab54-218cd538be57.jsonld"
   }
  ]
 }

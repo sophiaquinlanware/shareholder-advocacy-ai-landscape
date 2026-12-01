@@ -14,55 +14,33 @@
  "kind": "policy",
  "actor": "Colorado Governor Jared Polis",
  "jurisdiction": "Colorado",
- "relationships": [
+ "citedBy": [
   {
-   "@id": "urn:uuid:77be1c3a-a42f-5407-a0ab-501fffa05979",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12bebcf-1e5c-488a-80d9-cf614322d592.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld",
-   "source": "https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/colorado-postpones-implementation-of-colorado-ai-act-sb-24-205"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld"
+  }
+ ],
+ "ledTo": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b1cef61-10b4-44e4-ab52-322611141cea.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d10349b1-7f15-43a3-b79e-adfbf6b56b7b.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/11036081-05a3-4f8a-b4f2-49ea949cb431.jsonld"
   },
   {
-   "@id": "urn:uuid:c9cf11e1-33a0-5921-98d2-4b75a0eada91",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:restricts",
-   "relationLabel": "restricts",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence/",
-   "explanation": "Order targets state AI laws like Colorado's, threatening litigation and funding conditions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/23f92052-8d2d-4116-afc9-10658e270148.jsonld"
   },
   {
-   "@id": "urn:uuid:5e872421-3573-5677-ad38-c8c232d580a2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b1cef61-10b4-44e4-ab52-322611141cea.jsonld",
-   "source": "https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189",
-   "explanation": "In its next regular session Colorado repealed and replaced the delayed act. The source gives the federal executive order and a federal lawsuit by a large AI developer as the background."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/628b18f9-e1ba-45d5-88dd-a7bb5a8e1356.jsonld"
   },
   {
-   "@id": "urn:uuid:619ee979-aa62-5e0e-a2a8-b648a4e9cf6c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence/",
-   "explanation": "EO 14365 names Colorado's law banning algorithmic discrimination as an example of state overreach."
-  },
-  {
-   "@id": "urn:uuid:d4c1f8b2-18ed-5fb2-910d-0fd7a64a4e96",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90884c1a-2ebc-43cf-b3e2-4a65ffc2a1d1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld",
-   "source": "https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/colorado-postpones-implementation-of-colorado-ai-act-sb-24-205",
-   "explanation": "The 2025 special session delayed SB 24-205's effective date to June 30, 2026."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/77a0d318-6419-4c6e-b25f-751834903976.jsonld"
   }
  ]
 }

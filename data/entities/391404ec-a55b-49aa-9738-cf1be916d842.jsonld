@@ -147,24 +147,19 @@
   }
  ],
  "campaignId": "GOOGL|ask-dc-water",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:2208fec2-5fac-5fc5-9e2c-818b55d9b9ce",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/391404ec-a55b-49aa-9738-cf1be916d842.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog2025_courtesy-pdf.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "hasFiling": [
   {
-   "@id": "urn:uuid:59a9f00d-a44e-5879-b109-5d46aa8a30d3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53caebec-83a3-45e7-bc87-16e1c4f898b3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/391404ec-a55b-49aa-9738-cf1be916d842.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog2025_courtesy-pdf.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/63bbf79b-fbd1-4fb9-9d7a-d70b8f40ec39.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7898dacd-65c4-45fb-8362-1b5d9a6ce73a.jsonld"
   }
  ]
 }

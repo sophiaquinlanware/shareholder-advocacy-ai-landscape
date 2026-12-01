@@ -14,72 +14,37 @@
  "kind": "rule",
  "actor": "Cyberspace Administration of China; NDRC; Ministry of Education; MOST; MIIT; Ministry of Public Security; NRTA",
  "jurisdiction": "China",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:92ed051a-7500-5115-9eb7-396253cf0220",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/85af570d-12f9-4d16-94e5-5d80bbb113c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
-   "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6e4a382-2e17-4ed3-8d1f-977c227ab8a8.jsonld"
   },
   {
-   "@id": "urn:uuid:0ed6ff2b-ac14-5715-90e7-5447c2fb51c7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8dd3431b-b4dc-4092-b9fd-298da7ae20e2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
-   "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2c3355d9-207f-4937-8d50-34d8e4f25d0c.jsonld"
   },
   {
-   "@id": "urn:uuid:0329ebbe-6b3e-5927-af92-8c9610521d1c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb086c48-fc88-4cc8-9753-08ff529f7e6f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
-   "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5f0162bc-f330-46aa-b9b5-a085f2474da9.jsonld"
   },
   {
-   "@id": "urn:uuid:50d52332-2e71-5854-b997-61267817f7ae",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/db3d0adc-4a9f-41b7-864d-91b0843c2335.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
-   "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/825cc09b-08b4-4ec8-9005-1498086fdd33.jsonld"
   },
   {
-   "@id": "urn:uuid:ed5a3e29-c1c8-5929-bf14-bd0941bb76d4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6e4a382-2e17-4ed3-8d1f-977c227ab8a8.jsonld",
-   "source": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
-   "explanation": "The CAC said it runs generative AI filing as required by the Interim Measures."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/86301f67-9199-49ea-9edf-d022c797b6a4.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/61e121cb-8b53-4db3-8273-218eb08c8989.jsonld"
   },
   {
-   "@id": "urn:uuid:7763fa9b-07b4-5178-99dd-d97aebc7a8a9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
-   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
-   "explanation": "The labeling measures name the generative AI Interim Measures as a legal basis."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/99536c32-1b5a-460f-81ae-e2673176b886.jsonld"
   },
   {
-   "@id": "urn:uuid:6d7f7f7e-f187-56c8-868b-106fe3efac88",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:enables",
-   "relationLabel": "enables",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53287640-de85-498c-a68d-f60f1b14079d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
-   "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
-   "explanation": "The Interim Measures were made under the Personal Information Protection Law, among other laws."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e59dc0eb-99f0-4297-9e21-09e2f53fd2f1.jsonld"
   }
  ]
 }

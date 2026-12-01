@@ -13,15 +13,14 @@
  "orgName": "The Shareholder Commons",
  "aiFocus": "General shareholder advocacy; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:f326fb50-4a1a-51c3-9ade-cc33a4d225d0",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/700377e2-8571-4738-bc92-edac1cf0dafe.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ac06c19-0673-4c29-88d4-21aa9ab02e99.jsonld",
-   "source": "https://theshareholdercommons.com/about-us/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5ac06c19-0673-4c29-88d4-21aa9ab02e99.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/12243c99-61ce-4e40-aae4-cfdb288765e3.jsonld"
   }
  ]
 }

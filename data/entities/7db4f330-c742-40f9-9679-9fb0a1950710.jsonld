@@ -25,52 +25,28 @@
  "askId": "ask-customer-due-diligence",
  "category": "customer-use",
  "campaignId": "AMZN|ask-customer-due-diligence",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:f0fa91af-9b5d-5178-9e96-e44287f61509",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7db4f330-c742-40f9-9679-9fb0a1950710.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465923055145/tm2314311d1_defa14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2808ea04-e715-44c2-9e3e-d45e1e445bf3.jsonld"
   },
   {
-   "@id": "urn:uuid:ec3b1cf9-b425-5a64-b15a-4a4de93c2943",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7db4f330-c742-40f9-9679-9fb0a1950710.jsonld",
-   "source": "https://collaborate.unpri.org/group/15921/home"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/455ffb22-fc39-41c9-b9b7-95e817a89eb1.jsonld"
   },
   {
-   "@id": "urn:uuid:a614597c-5d3e-5854-90aa-b3a3d756eba6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd9cd847-b9de-4e2d-aaec-b755616bcbf6.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7db4f330-c742-40f9-9679-9fb0a1950710.jsonld",
-   "source": "https://collaborate.unpri.org/group/15921/home",
-   "note": "Listed by PRI under its former name, Bon Secours Health System"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d2adb6e0-27a5-43a4-a562-e7b5a2146bc1.jsonld"
   },
   {
-   "@id": "urn:uuid:72b972e8-0f8e-5ae9-a325-ce278fa57ee0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7db4f330-c742-40f9-9679-9fb0a1950710.jsonld",
-   "source": "https://collaborate.unpri.org/group/15921/home"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f4e75488-dd31-4052-9111-5fafb5aede9b.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:92ea79ea-14da-5410-be1a-f12ea567d387",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/387532b9-8a3f-43e4-9a85-1e30d8729c3b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7db4f330-c742-40f9-9679-9fb0a1950710.jsonld",
-   "source": "https://collaborate.unpri.org/group/15921/home"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/837a4e29-56d4-4ef5-8a6a-3a9cf7bcbc5f.jsonld"
   }
  ]
 }

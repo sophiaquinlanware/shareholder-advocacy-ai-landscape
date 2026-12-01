@@ -32,59 +32,33 @@
   "source_kind": "research firm estimate",
   "quote": "Its 2Q26 revenue increased 37.9% QoQ to $38.59 billion, while market share edged down to 24.9%."
  },
- "relationships": [
+ "revenueShareAgreement": [
   {
-   "@id": "urn:uuid:3ac3bad4-8efc-531e-8d82-69db10f8ab3c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:chipSupplier",
-   "relationLabel": "chip supplier",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/samsung-and-sk-join-stargate/",
-   "date": "2025-10",
-   "description": "Stargate partner; LOI to supply HBM/DRAM."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld"
+  }
+ ],
+ "suppliesChips": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
   },
   {
-   "@id": "urn:uuid:d7a9e8bf-e2b4-532e-8039-b2c061da715c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:revenueShareCommercialAgreement",
-   "relationLabel": "revenue share/commercial agreement",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
-   "source": "https://www.anthropic.com/news/series-h",
-   "date": "2026-05",
-   "description": "Named a strategic infrastructure partner in the Series H announcement (terms undisclosed)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld"
+  }
+ ],
+ "hasEngagement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/00969ccd-68eb-4bca-88fe-1f1c1a6c2b87.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2781e93b-6dc5-4a24-96f7-bdeeca534826.jsonld"
   },
   {
-   "@id": "urn:uuid:f7852ad7-5530-5a0f-b842-764c6bcc0e1c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
-   "source": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/",
-   "steps": [
-    {
-     "date": "2022",
-     "title": "Introduced core investor AI expectations in Seoul in 2022 and continues to advocate that SK hynix adopt a public Responsible AI policy (Jan 2026 post)",
-     "source_url": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/"
-    },
-    {
-     "title": "Recommended company-wide product efficiency and absolute emissions-reduction targets and a PFAS elimination timeline, and asked about water reuse at Cheongju, in an engagement on AI infrastructure (post published 2026-10-02; engagement date not stated)",
-     "source_url": "https://bostoncommonasset.com/stewardship-engagement/the-ai-buildout/"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/53d4a54d-7464-4606-bc10-fac52a17dce0.jsonld"
   },
   {
-   "@id": "urn:uuid:deae7cad-5de7-55e2-9889-614e72c4b980",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:suppliesChips",
-   "relationLabel": "supplies chips",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
-   "date": "2026-01",
-   "description": "Nvidia's 10-K names SK hynix as one of its memory suppliers."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9e54dfea-915e-4f97-9bba-f8163959a441.jsonld"
   }
  ]
 }

@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c27af74b-93e0-44c2-81c4-9cedc04dea04.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,24 +12,20 @@
  "source": "https://www.dataprotection.ie/",
  "jurisdiction": "EU",
  "website": "https://www.dataprotection.ie/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:6c53e384-60c1-54c2-a33b-a7c6c988fd0e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c27af74b-93e0-44c2-81c4-9cedc04dea04.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7cff7aa4-0bf4-49bf-9aa9-3c1171c68ae6.jsonld",
-   "source": "https://www.dataprotection.ie/news-media/latest-news/dpcs-engagement-meta-ai"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7cff7aa4-0bf4-49bf-9aa9-3c1171c68ae6.jsonld"
   },
   {
-   "@id": "urn:uuid:66eb9745-f099-5524-bdb6-893e7646cecd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c27af74b-93e0-44c2-81c4-9cedc04dea04.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6d0ed70-f75b-4413-b4ec-28874532aba3.jsonld",
-   "source": "https://www.dataprotection.ie/news-media/latest-news/dpc-statement-meta-ai"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6d0ed70-f75b-4413-b4ec-28874532aba3.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2e988ee1-ea8a-4fcb-858a-726a6ee77e5c.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/952339ae-bcfb-4ae3-adec-6ab191f2d3a6.jsonld"
   }
  ]
 }

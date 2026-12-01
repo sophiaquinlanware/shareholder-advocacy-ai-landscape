@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/307b80f6-8cab-4735-8b3a-49e7561f4b98.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "307b80f6-8cab-4735-8b3a-49e7561f4b98",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/84b2a368-c325-4b5c-9598-13c8f8dbd421.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/66bc1498-a080-479f-860f-e2053a060e79.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.frenchsif.org/isr_esg/forum-pour-l-investissement-responsable-fir/equipe/"
+  }
+ ]
+}

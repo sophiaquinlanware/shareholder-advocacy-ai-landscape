@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/09557ae7-d0a0-477d-b5d6-61a3bede7919.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "09557ae7-d0a0-477d-b5d6-61a3bede7919",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9b0fbc8e-88f8-4c78-8f51-83d61173ef1b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/34cb1060-1a14-4ed2-b547-583a0393917d.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.rlam.com/en-au/our-views/2026/company-engagement-priorities-for-2026-2028/"
+  }
+ ]
+}

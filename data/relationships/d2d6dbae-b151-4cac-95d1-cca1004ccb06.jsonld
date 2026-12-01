@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d2d6dbae-b151-4cac-95d1-cca1004ccb06.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "d2d6dbae-b151-4cac-95d1-cca1004ccb06",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/41c4191f-177b-4381-9c02-d02e26c92ade.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d64e291d-cf94-488c-99bd-5c0e4ca5e96f.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "d64e291d-cf94-488c-99bd-5c0e4ca5e96f",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd34ef53-5652-42db-a2aa-5d732a382052.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11197918-72ba-4285-828d-810dbf63d1ab.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://accesstomedicinefoundation.org/who-we-are/our-team"
+  }
+ ]
+}

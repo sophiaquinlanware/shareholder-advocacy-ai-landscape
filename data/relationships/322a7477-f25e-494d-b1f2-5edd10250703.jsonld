@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/322a7477-f25e-494d-b1f2-5edd10250703.jsonld",
+ "@type": [
+  "vocab:Evaluation",
+  "vocab:Relationship"
+ ],
+ "uuid": "322a7477-f25e-494d-b1f2-5edd10250703",
+ "relation": "vocab:evaluated",
+ "relationLabel": "evaluated",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99184bcf-f328-4495-8d13-3e11f68a5a61.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://metr.org/evaluations/openai-o3-report/",
+   "note": "Preliminary evaluation of o3 and o4-mini, published by METR.",
+   "quote": "METR received access to earlier checkpoints of o3 and o4-mini from OpenAI three weeks prior to model release.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": "2025-04-16"
+}

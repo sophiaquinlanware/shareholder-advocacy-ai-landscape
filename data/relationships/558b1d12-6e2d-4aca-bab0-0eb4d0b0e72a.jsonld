@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/558b1d12-6e2d-4aca-bab0-0eb4d0b0e72a.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "558b1d12-6e2d-4aca-bab0-0eb4d0b0e72a",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/37ac62ba-42ff-4c02-9553-5dafd97a6022.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9b9b949-a9bb-466f-a8ef-6c73f144e2bb.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://accr.org.au/team"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a370ce50-1682-4b12-a965-13a2289141c6.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "a370ce50-1682-4b12-a965-13a2289141c6",
+ "relation": "vocab:leasesCapacityTo",
+ "relationLabel": "leases capacity to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
+   "revenueShare": {
+    "measure": "share of supplier revenue",
+    "value": 1.6,
+    "unit": "%",
+    "as_of": "2025-12",
+    "fiscal_basis": "annualized recurring revenue as of December 31, 2025",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
+    "source_kind": "company filing",
+    "quote": "LinkedIn Corporation 8 77,088 1.6 %",
+    "via_parent": "LinkedIn Corporation, a Microsoft subsidiary (the filing names LinkedIn)"
+   },
+   "description": "LinkedIn, a Microsoft subsidiary, is Digital Realty's seventh-largest customer by annualized recurring revenue."
+  }
+ ],
+ "date": "2026-02"
+}

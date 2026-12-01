@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0cc9e8e4-428b-4eee-8281-522fc7b17d79.jsonld",
+ "@type": [
+  "vocab:Evaluation",
+  "vocab:Relationship"
+ ],
+ "uuid": "0cc9e8e4-428b-4eee-8281-522fc7b17d79",
+ "relation": "vocab:evaluated",
+ "relationLabel": "evaluated",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f03df4a5-5499-4951-a10b-8afa63a4d793.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/70ab001d-9c37-48d2-ac74-bfffa227cc9b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities",
+   "note": "The quote is the page's sentence on what CAISI evaluated; the page names Z.ai (formerly Zhipu AI) as the developer of GLM-5.3.",
+   "quote": "CAISI evaluated GLM-5.3’s performance on four benchmarks covering vulnerability discovery and exploit development",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": "2026-09-17"
+}

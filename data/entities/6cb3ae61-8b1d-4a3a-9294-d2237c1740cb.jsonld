@@ -14,25 +14,19 @@
  "kind": "response",
  "actor": "Anthropic",
  "jurisdiction": "EU",
- "relationships": [
+ "respondedTo": [
   {
-   "@id": "urn:uuid:737e3608-d337-5acd-8f0d-dc041eb5fd40",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6cb3ae61-8b1d-4a3a-9294-d2237c1740cb.jsonld",
-   "source": "https://www.anthropic.com/news/eu-code-practice"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:26bbbc56-b0c2-55d5-869d-3776c736b5ee",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6cb3ae61-8b1d-4a3a-9294-d2237c1740cb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
-   "source": "https://www.anthropic.com/news/eu-code-practice",
-   "explanation": "Anthropic announced intent to sign the code."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fd4742be-d46c-42a6-af96-22fcbba0e394.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4f4c17aa-c99a-4f9c-aaf0-a3603dce0bc0.jsonld"
   }
  ]
 }

@@ -1,0 +1,22 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1e882291-0a36-4224-8fff-a285cf8b485d.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "1e882291-0a36-4224-8fff-a285cf8b485d",
+ "relation": "vocab:parentCompany",
+ "relationLabel": "parent company",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbb29790-f100-4662-badb-92aeb57340f8.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://microsoft.ai/news/towards-humanist-superintelligence/",
+   "description": "Microsoft AI is a wholly owned division of Microsoft.",
+   "strength": 3
+  }
+ ],
+ "date": "2025-11"
+}

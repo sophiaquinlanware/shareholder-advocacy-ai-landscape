@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/04671094-c84a-4557-ab12-c8c09318c135.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "04671094-c84a-4557-ab12-c8c09318c135",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/82a31ccf-c49a-42ae-9980-cac53d2b0bef.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d478caab-af5f-477d-88fd-cce9fa86a70f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.unpri.org/blog?id=ai-investment-risks-and-opportunities-what-investors-can-do-now"
+  }
+ ]
+}

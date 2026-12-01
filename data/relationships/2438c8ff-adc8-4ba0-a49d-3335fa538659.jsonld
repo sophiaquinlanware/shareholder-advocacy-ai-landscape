@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2438c8ff-adc8-4ba0-a49d-3335fa538659.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "2438c8ff-adc8-4ba0-a49d-3335fa538659",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36377dfb-32ad-4d2e-8b90-72a4f3642287.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/98a78f83-0f45-49dc-a629-a5632ff65afc.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "http://web.archive.org/web/20251111044859/https://www.candriam.com/siteassets/presspage/press/pressrelease/2021/06---2021/press-release-facial-recognition-initiative_uk_final.pdf",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

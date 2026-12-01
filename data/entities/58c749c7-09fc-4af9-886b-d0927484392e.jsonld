@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58c749c7-09fc-4af9-886b-d0927484392e.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,15 +12,14 @@
  "source": "https://www.eeoc.gov/",
  "jurisdiction": "US",
  "website": "https://www.eeoc.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:1fd471c4-c2d4-5baf-8780-a3411d6335ee",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58c749c7-09fc-4af9-886b-d0927484392e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/023558c9-cf1e-426d-9712-f3ecf91e56b9.jsonld",
-   "source": "https://www.ftc.gov/news-events/news/press-releases/2023/04/ftc-chair-khan-officials-doj-cfpb-eeoc-release-joint-statement-ai"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/023558c9-cf1e-426d-9712-f3ecf91e56b9.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f878d4bf-8154-4b52-8fe5-4813ba75598d.jsonld"
   }
  ]
 }

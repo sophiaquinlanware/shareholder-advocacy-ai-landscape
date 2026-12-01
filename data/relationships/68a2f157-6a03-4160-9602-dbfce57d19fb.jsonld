@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/68a2f157-6a03-4160-9602-dbfce57d19fb.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "68a2f157-6a03-4160-9602-dbfce57d19fb",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cfa35b15-2533-4e5a-9afa-736f68b59df2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35c52d9-c850-40cf-8628-41b73bd0958a.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.cazenovecapital.com/en-gb/uk/charity/what-we-offer/sustainability/engagement-report/"
+  }
+ ]
+}

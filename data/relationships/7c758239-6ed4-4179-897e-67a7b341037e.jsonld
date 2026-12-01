@@ -1,0 +1,21 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7c758239-6ed4-4179-897e-67a7b341037e.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "7c758239-6ed4-4179-897e-67a7b341037e",
+ "relation": "vocab:manufacturesFor",
+ "relationLabel": "manufactures for",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae3b8b0a-f4fa-4f91-b142-b759fc12340f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10260cc3-7102-4e80-a469-7a8f931ee810.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm",
+   "description": "About 95% of wafers made by Broadcom's contract manufacturers in fiscal 2025 were produced by TSMC."
+  }
+ ],
+ "date": "2025-12"
+}

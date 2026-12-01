@@ -13,15 +13,14 @@
  "orgName": "Local Authority Pension Fund Forum (LAPFF)",
  "aiFocus": "General shareholder advocacy; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:d4d68cf5-4ee3-58c0-8af2-e06cba87699a",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c790f968-630a-47f7-bc0c-8ea1ead835c8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e2421-bde6-44c5-9358-8ce54f596468.jsonld",
-   "source": "https://www.lapfforum.org/about/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d1e2421-bde6-44c5-9358-8ce54f596468.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8a68ecda-8e58-4023-9a4a-617d2102218f.jsonld"
   }
  ]
 }

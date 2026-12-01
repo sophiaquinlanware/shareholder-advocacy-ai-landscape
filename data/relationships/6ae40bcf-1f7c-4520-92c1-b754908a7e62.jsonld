@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6ae40bcf-1f7c-4520-92c1-b754908a7e62.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "6ae40bcf-1f7c-4520-92c1-b754908a7e62",
+ "relation": "vocab:focusCompanyOf",
+ "relationLabel": "focus company of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.worldbenchmarkingalliance.org/sites/default/files/2026-01/2025_AI_CIC_Progress_Report_v2%20(1).pdf",
+   "context": "The Collective Impact Coalition for Ethical AI 2025 progress report lists Alphabet among the companies investors attempted to engage on ethical AI, and says Alphabet and the other large US cloud companies did not engage beyond a cursory acknowledgment.",
+   "activity": "coalition campaign",
+   "topic": "engagement on ethical AI"
+  }
+ ],
+ "date": "2026-01"
+}

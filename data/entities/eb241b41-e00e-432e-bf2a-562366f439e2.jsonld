@@ -14,16 +14,9 @@
  "kind": "ruling",
  "actor": "Court of Justice of the EU",
  "jurisdiction": "EU",
- "relationships": [
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:97766400-8ecd-5f9c-a9de-85f33adac80d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eb241b41-e00e-432e-bf2a-562366f439e2.jsonld",
-   "source": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2023-12/cp230186en.pdf",
-   "explanation": "The Court interpreted GDPR Article 22 on automated individual decisions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/20c3e6bc-7bb1-45b2-8464-db45de60df56.jsonld"
   }
  ]
 }

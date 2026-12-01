@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b960da5c-b187-45bc-96d4-2565b6e26b01.jsonld",
  "@type": [
-  "cids:Organization",
-  "vocab:FrontierLab"
+  "vocab:FrontierLab",
+  "cids:Organization"
  ],
  "uuid": "b960da5c-b187-45bc-96d4-2565b6e26b01",
  "siteId": "lab-thinking-machines",
@@ -12,61 +12,21 @@
  "source": "https://techcrunch.com/2026/03/10/thinking-machines-lab-inks-massive-compute-deal-with-nvidia",
  "status": "private",
  "tier": "labs",
- "relationships": [
+ "hasValueChainTie": [
   {
-   "@id": "urn:uuid:bbcee0b2-e58f-53f7-804f-e1b34d9f9a8a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b960da5c-b187-45bc-96d4-2565b6e26b01.jsonld",
-   "source": "https://techcrunch.com/2026/04/22/exclusive-google-deepens-thinking-machines-lab-ties-with-new-multi-billion-dollar-deal/",
-   "date": "2026-04",
-   "description": "First cloud deal, reportedly single-digit billions, non-exclusive."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4a12bff7-a9db-437e-aad7-1e3c82d6e8a0.jsonld"
   },
   {
-   "@id": "urn:uuid:41fe7b12-7f2c-5c04-9cbb-a4dc6c452139",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:equityStake",
-   "relationLabel": "equity stake",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b960da5c-b187-45bc-96d4-2565b6e26b01.jsonld",
-   "source": "https://techcrunch.com/2026/03/10/thinking-machines-lab-inks-massive-compute-deal-with-nvidia",
-   "date": "2026-03",
-   "description": "Seed investor (Jul 2025) plus separate investment with Mar 2026 deal (amount undisclosed)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6a4632c0-0fbb-4416-aba8-66f52286bfeb.jsonld"
   },
   {
-   "@id": "urn:uuid:2dde2478-1a13-5528-b612-e920623a6452",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:chipSupplier",
-   "relationLabel": "chip supplier",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b960da5c-b187-45bc-96d4-2565b6e26b01.jsonld",
-   "source": "https://techcrunch.com/2026/03/10/thinking-machines-lab-inks-massive-compute-deal-with-nvidia",
-   "date": "2026-03",
-   "description": "Multi-year deal to deploy at least 1 GW of Vera Rubin systems."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/950f7402-6020-430a-94df-da1a12d250d7.jsonld"
   },
   {
-   "@id": "urn:uuid:caf7094a-4dec-56e1-bf24-6d033311dbd2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:equityStake",
-   "relationLabel": "equity stake",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f112255-dffa-429a-872a-3b4505b80168.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b960da5c-b187-45bc-96d4-2565b6e26b01.jsonld",
-   "source": "https://techcrunch.com/2025/07/15/mira-muratis-thinking-machines-lab-is-worth-12b-in-seed-round/",
-   "date": "2025-07",
-   "description": "Participated in $2B seed (Jul 2025)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bfc17b78-2d5d-42e5-b7fa-cdb68b321c59.jsonld"
   },
   {
-   "@id": "urn:uuid:39eadd83-09d6-53c7-88c9-4137cc576c2c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:equityStake",
-   "relationLabel": "equity stake",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b960da5c-b187-45bc-96d4-2565b6e26b01.jsonld",
-   "source": "https://techcrunch.com/2025/07/15/mira-muratis-thinking-machines-lab-is-worth-12b-in-seed-round/",
-   "date": "2025-07",
-   "description": "Participated in $2B seed (Jul 2025)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f8a2d1e3-eb95-4d38-8314-c0672ff1438b.jsonld"
   }
  ]
 }

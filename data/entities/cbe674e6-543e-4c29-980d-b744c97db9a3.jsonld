@@ -14,44 +14,30 @@
  "kind": "rule",
  "actor": "European Parliament and Council of the EU",
  "jurisdiction": "EU",
- "relationships": [
+ "citedBy": [
   {
-   "@id": "urn:uuid:52bd82bb-959f-59ec-a429-1b825faa8fdd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
-   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eb241b41-e00e-432e-bf2a-562366f439e2.jsonld"
+  }
+ ],
+ "ledTo": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e2c9e9-6cc0-4568-9c81-4c1052e7366c.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4b57d329-3699-4d1a-81a1-bfe3b6b99e56.jsonld"
   },
   {
-   "@id": "urn:uuid:fefcd501-d043-558b-9221-e41e2a2be682",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54af3da-2ffb-47a2-9f53-3feca0d12d90.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
-   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6ea7fa38-4ffe-46f3-81b0-0be1ad11fafb.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0102b3d7-bafb-4bd5-93cc-6078f7beac7c.jsonld"
   },
   {
-   "@id": "urn:uuid:4c79f58e-925f-5f0e-9070-62f0ccd5f6d5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7e2c9e9-6cc0-4568-9c81-4c1052e7366c.jsonld",
-   "source": "https://ec.europa.eu/newsroom/article29/items/612053",
-   "explanation": "The guidelines interpret the GDPR's rules on automated decisions and profiling, including Article 22."
-  },
-  {
-   "@id": "urn:uuid:97766400-8ecd-5f9c-a9de-85f33adac80d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eb241b41-e00e-432e-bf2a-562366f439e2.jsonld",
-   "source": "https://curia.europa.eu/jcms/upload/docs/application/pdf/2023-12/cp230186en.pdf",
-   "explanation": "The Court interpreted GDPR Article 22 on automated individual decisions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/20c3e6bc-7bb1-45b2-8464-db45de60df56.jsonld"
   }
  ]
 }

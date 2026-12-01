@@ -25,24 +25,19 @@
  "askId": "ask-customer-due-diligence",
  "category": "customer-use",
  "campaignId": "CRM|ask-customer-due-diligence",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:54d3ac00-2abf-5dac-847e-d8b379d841e3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/664e0a2e-dad8-4ba1-a811-4b42236106b2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld"
+  }
+ ],
+ "hasFiling": [
   {
-   "@id": "urn:uuid:9e7cd9b8-c47e-58b8-a911-3bd251e266ca",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/664e0a2e-dad8-4ba1-a811-4b42236106b2.jsonld",
-   "source": "https://www.sec.gov/files/corpfin/no-action/14a-8/scottsalesforce21026.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9a7ea9ac-3ef2-4fe0-8c35-d38be2a9e67a.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2d6f9cf4-61bd-40ac-8fc4-8bff6baf55d7.jsonld"
   }
  ]
 }

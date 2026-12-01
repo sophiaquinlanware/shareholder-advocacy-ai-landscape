@@ -1,0 +1,22 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/735343d0-f6a0-4fe0-ae58-c4aa5424c595.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "735343d0-f6a0-4fe0-ae58-c4aa5424c595",
+ "relation": "vocab:equityStake",
+ "relationLabel": "equity stake",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://x.ai/news/series-e",
+   "description": "Cisco Investments named strategic investor in $20B Series E.",
+   "strength": 1
+  }
+ ],
+ "date": "2026-01"
+}

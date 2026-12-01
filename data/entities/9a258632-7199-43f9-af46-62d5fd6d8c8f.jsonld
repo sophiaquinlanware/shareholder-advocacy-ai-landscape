@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9a258632-7199-43f9-af46-62d5fd6d8c8f.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "9a258632-7199-43f9-af46-62d5fd6d8c8f",
  "siteId": "org-encode-ai",
@@ -17,33 +17,20 @@
   "safety and alignment"
  ],
  "website": "https://encodeai.org/",
- "relationships": [
+ "publiclySupported": [
   {
-   "@id": "urn:uuid:cfc3df64-4c49-54cb-b5c4-482f2530043b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publiclySupported",
-   "relationLabel": "publicly supported",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9a258632-7199-43f9-af46-62d5fd6d8c8f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
-   "source": "https://encodeai.org/wp-content/uploads/2025/08/SB-53_Support_AFC_8.7.pdf",
-   "quote": "On behalf of the organizations signed below, we write to you today in support of SB 53 (Wiener), as amended on July 17th, 2025.",
-   "date": "2025-08-07",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Supported SB 53 as amended on July 17, 2025, in a coalition letter of 2025-08-07, before later amendments; the letter is signed by named individuals \"on behalf of the organizations signed below\"."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld"
   },
   {
-   "@id": "urn:uuid:42638fac-1f1a-573b-a50f-cb7ed39e821c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publiclySupported",
-   "relationLabel": "publicly supported",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9a258632-7199-43f9-af46-62d5fd6d8c8f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fee5a725-68f2-448a-bffc-f1206440999c.jsonld",
-   "source": "https://encodeai.org/",
-   "quote": "We helped pass the nation’s second landmark AI law",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Encode's home page, read through WebFetch (direct fetch was blocked by Cloudflare); the page describes this law as the New York RAISE Act."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fee5a725-68f2-448a-bffc-f1206440999c.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/36f63bbf-abb6-4fd4-8d58-3bdbe69e41a2.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c58eb2f9-1608-427c-905b-db7ee1dcec11.jsonld"
   }
  ]
 }

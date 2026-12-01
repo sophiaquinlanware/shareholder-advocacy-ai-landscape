@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3baeb907-5cba-47e7-8cd2-168cffdf2757.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -12,33 +13,26 @@
  "jurisdiction": "Other",
  "jurisdictionDetail": "Singapore",
  "website": "https://www.gov.sg/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:f78158be-11ef-5079-a550-a3f324202477",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3baeb907-5cba-47e7-8cd2-168cffdf2757.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/acd78a9c-aaf5-41a9-9c91-c594980ff365.jsonld",
-   "source": "https://www.mddi.gov.sg/newsroom/national-artificial-intelligence-strategy-unveiled/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/acd78a9c-aaf5-41a9-9c91-c594980ff365.jsonld"
   },
   {
-   "@id": "urn:uuid:a91f841d-c34f-5114-8304-122fabcb25db",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3baeb907-5cba-47e7-8cd2-168cffdf2757.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49b265c3-2519-412e-b1c2-1ed996f912d7.jsonld",
-   "source": "https://www.mddi.gov.sg/newsroom/04122023/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49b265c3-2519-412e-b1c2-1ed996f912d7.jsonld"
   },
   {
-   "@id": "urn:uuid:eb838857-04ae-5ea9-b179-e71398d571fc",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3baeb907-5cba-47e7-8cd2-168cffdf2757.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b404ca5-ade3-4189-ac5f-6f034f4472ee.jsonld",
-   "source": "https://aiverifyfoundation.sg/resources/mgf-gen-ai/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b404ca5-ade3-4189-ac5f-6f034f4472ee.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ab39827e-f582-43aa-8adf-7814b1afa963.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c6dbc91f-b65f-4e9e-847b-f6a8e5b7f0fa.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cb558bee-499d-47b6-8071-e537221892fd.jsonld"
   }
  ]
 }

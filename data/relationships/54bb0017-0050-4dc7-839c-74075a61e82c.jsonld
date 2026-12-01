@@ -1,0 +1,48 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/54bb0017-0050-4dc7-839c-74075a61e82c.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "54bb0017-0050-4dc7-839c-74075a61e82c",
+ "relation": "vocab:listsMemberFilingAt",
+ "relationLabel": "lists a member filing at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2025/03/2025_ICCR_Proxy_Resolutions_and_Voting_Guide_Final_03.17.25.pdf",
+   "context": "ICCR's 2025 Proxy Resolutions and Voting Guide lists the resolution \"Report on Human Rights Impact of AI Driven Advertising Practices\" at Alphabet as filed by ICCR members, naming SHARE as lead sponsor and 6 co-filers in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "human rights impact of AI-driven ads",
+   "membersNamed": [
+    "share",
+    "benedictine-baltimore",
+    "benedictine-mt-scholastica",
+    "benedictine-cullman",
+    "commonspirit",
+    "omi-us",
+    "scl"
+   ],
+   "proposalIds": [
+    "googl-2025-ai-targeted-ads-hr"
+   ]
+  },
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2025/03/2025_ICCR_Proxy_Resolutions_and_Voting_Guide_Final_03.17.25.pdf",
+   "context": "ICCR's 2025 Proxy Resolutions and Voting Guide lists the resolution \"Report on Human Rights Risks in Conflict-Affected and High-Risk Areas\" at Alphabet as filed by ICCR members, naming Zevin Asset Management as lead sponsor in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "human rights due diligence in conflict-affected areas",
+   "membersNamed": [
+    "zevin"
+   ],
+   "proposalIds": [
+    "googl-2025-cahra-hrdd"
+   ]
+  }
+ ],
+ "date": "2025-02"
+}

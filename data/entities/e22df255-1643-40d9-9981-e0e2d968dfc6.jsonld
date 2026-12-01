@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e22df255-1643-40d9-9981-e0e2d968dfc6.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "e22df255-1643-40d9-9981-e0e2d968dfc6",
  "siteId": "org-color-of-change",
@@ -17,20 +17,14 @@
   "consumer protection"
  ],
  "website": "https://colorofchange.org/",
- "relationships": [
+ "publishedCritiqueOf": [
   {
-   "@id": "urn:uuid:c500f5ce-2a2d-5ffe-afb2-9c49de910ba7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e22df255-1643-40d9-9981-e0e2d968dfc6.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
-   "source": "https://www.citizen.org/wp-content/uploads/Public_Citizen_OMB_8.28.25.pdf",
-   "quote": "Allowing Grok into federal systems would likely invite chaos, controversy, and deeply compromised governance",
-   "date": "2025-08-28",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Joint letter to OMB; the organization is on the letter's own signature list (Public Citizen and Color of Change are listed first among the signers)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fa6352c5-9f69-47ce-942b-8b78d69ab7cf.jsonld"
   }
  ]
 }

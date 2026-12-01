@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a779f5dc-d906-490d-9a53-51774135d625.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "a779f5dc-d906-490d-9a53-51774135d625",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/934e92e1-2009-4855-9165-f2ce292cb2a9.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1f5c45c-ce24-439b-b6f4-6b77359c4fd3.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://consult.industry.gov.au/ai-regulatory-guardrails",
+   "explanation": "The government says feedback on the guardrails paper informed the National AI Plan and it will not proceed with mandatory guardrails at this time."
+  }
+ ]
+}

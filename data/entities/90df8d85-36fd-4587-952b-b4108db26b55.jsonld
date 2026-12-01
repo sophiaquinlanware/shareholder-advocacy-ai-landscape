@@ -14,44 +14,22 @@
  "kind": "rule",
  "actor": "European Union",
  "jurisdiction": "EU",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:259f1953-4241-5f0a-a140-e7714e461f95",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
-   "source": "https://eur-lex.europa.eu/eli/dir/2024/1760/oj"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4fdef6e6-2178-43c2-a54d-e478e6393056.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/209dcca8-ed4e-4876-bdf3-2b04bcab6c67.jsonld"
   },
   {
-   "@id": "urn:uuid:76650d75-30dc-56d9-9248-356b1b0fa26d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8f17845-fac5-49f8-a680-16a962bae99a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
-   "source": "https://eur-lex.europa.eu/eli/dir/2024/1760/oj"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8e8ffbb1-3fc5-45db-9c9d-44208f64b06d.jsonld"
+  }
+ ],
+ "hasParticipation": [
   {
-   "@id": "urn:uuid:d5599b8f-232c-545b-969c-0e9925004cdd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:restricts",
-   "relationLabel": "restricts",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c099d28-bf8a-431b-94d6-3d978789039b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
-   "source": "https://eur-lex.europa.eu/eli/dir/2025/794/oj",
-   "explanation": "Postponed CSDDD transposition and first application by one year."
-  },
-  {
-   "@id": "urn:uuid:db9097fb-e902-5957-9386-4505341ec21f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:restricts",
-   "relationLabel": "restricts",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
-   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal",
-   "explanation": "Narrowed CSDDD scope, removed the climate transition plan duty and set application for July 2029."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b73cb36b-a290-490b-95ad-ed0fd065c918.jsonld"
   }
  ]
 }

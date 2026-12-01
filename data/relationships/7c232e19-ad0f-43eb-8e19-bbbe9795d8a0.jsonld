@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7c232e19-ad0f-43eb-8e19-bbbe9795d8a0.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "7c232e19-ad0f-43eb-8e19-bbbe9795d8a0",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/76a5bf4d-3c59-432f-95d3-af48c6a3df3a.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c388d6a4-9d6d-4560-9f08-ba363f09d47c.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.responsibleinvestment.org/events-news/conference/speaker/chris-newton"
+  }
+ ]
+}

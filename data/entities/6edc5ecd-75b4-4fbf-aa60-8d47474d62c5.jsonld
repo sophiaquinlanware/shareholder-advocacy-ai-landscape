@@ -13,15 +13,14 @@
  "orgName": "University Pension Plan (UPP)",
  "aiFocus": "General shareholder advocacy; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:7e2ebf5b-d4d4-54e8-8aa8-33e2e73868e6",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6edc5ecd-75b4-4fbf-aa60-8d47474d62c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a8e89835-f3bd-47d0-8f3a-9f91cedf43cd.jsonld",
-   "source": "https://climateengagement.ca/governance/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a8e89835-f3bd-47d0-8f3a-9f91cedf43cd.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c582606e-50fb-4349-8611-20d8b16c9e8b.jsonld"
   }
  ]
 }

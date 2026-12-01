@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fa92bdad-da8b-4682-ab69-c83822c491d9.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "fa92bdad-da8b-4682-ab69-c83822c491d9",
  "siteId": "org-aflcio-technology-institute",
@@ -16,20 +16,14 @@
   "labour"
  ],
  "website": "https://aflcio.org",
- "relationships": [
+ "announcedPartnershipWith": [
   {
-   "@id": "urn:uuid:e2050931-c2af-5500-a31b-658d80b7e4a9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:announcedAPartnershipWith",
-   "relationLabel": "announced a partnership with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fa92bdad-da8b-4682-ab69-c83822c491d9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://news.microsoft.com/source/2023/12/11/afl-cio-and-microsoft-announce-new-tech-labor-partnership-on-ai-and-the-future-of-the-workforce/",
-   "quote": "Microsoft and the AFL-CIO's Technology Institute will jointly develop and implement new content",
-   "date": "2023-12-11",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Announced by Microsoft and the AFL-CIO; the page opened is Microsoft's. AFL-CIO's own page returned 403."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
+  }
+ ],
+ "hasPartnership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5d7daf7c-849d-4662-8dba-39db4cba3dfe.jsonld"
   }
  ]
 }

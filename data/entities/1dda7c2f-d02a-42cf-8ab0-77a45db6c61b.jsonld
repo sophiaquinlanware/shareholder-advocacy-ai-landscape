@@ -12,34 +12,19 @@
  "ticker": "MU",
  "exchange": "Nasdaq",
  "country": "US",
- "relationships": [
+ "revenueShareAgreement": [
   {
-   "@id": "urn:uuid:357fc488-2db4-54ba-9f63-989f85507332",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:revenueShareCommercialAgreement",
-   "relationLabel": "revenue share/commercial agreement",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1dda7c2f-d02a-42cf-8ab0-77a45db6c61b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
-   "source": "https://www.anthropic.com/news/series-h",
-   "date": "2026-05",
-   "description": "Named a strategic infrastructure partner in the Series H announcement (terms undisclosed)."
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld"
+  }
+ ],
+ "hasEngagement": [
   {
-   "@id": "urn:uuid:fb8504c4-bb65-5a21-9c46-9dd8188be1a9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1dda7c2f-d02a-42cf-8ab0-77a45db6c61b.jsonld",
-   "source": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/91360fd7-d84f-4f28-bc04-01cf1e43bcae/Parnassus%20Investments_Stewardship%20Report_2025_Web.pdf",
-   "steps": [
-    {
-     "date": "2025-H1",
-     "title": "Water risk engagement",
-     "source_url": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/91360fd7-d84f-4f28-bc04-01cf1e43bcae/Parnassus%20Investments_Stewardship%20Report_2025_Web.pdf",
-     "source_page": "11, 25"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/15804167-2299-4e92-9c81-8846e47eeb46.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c86b65db-c1d7-41be-b7c7-7ff26eaf8145.jsonld"
   }
  ]
 }

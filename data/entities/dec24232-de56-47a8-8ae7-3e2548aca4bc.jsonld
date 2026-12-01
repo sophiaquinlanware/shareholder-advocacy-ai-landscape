@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dec24232-de56-47a8-8ae7-3e2548aca4bc.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "dec24232-de56-47a8-8ae7-3e2548aca4bc",
  "siteId": "org-fli",
@@ -17,61 +17,40 @@
   "governance"
  ],
  "website": "https://futureoflife.org",
- "relationships": [
+ "evaluated": [
   {
-   "@id": "urn:uuid:7fdabb18-e6de-5efe-9a10-0d3f813a27b3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dec24232-de56-47a8-8ae7-3e2548aca4bc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/44fd4722-94f6-4924-925e-73826cb7574b.jsonld",
-   "source": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/",
-   "quote": "We call on all AI labs to immediately pause for at least 6 months the training of AI systems more powerful than GPT-4.",
-   "date": "2023-03-22",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld"
   },
   {
-   "@id": "urn:uuid:1b96d974-d1a1-5a16-80be-b9cd8702714e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dec24232-de56-47a8-8ae7-3e2548aca4bc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
-   "source": "https://futureoflife.org/ai-safety-index-summer-2025/",
-   "quote": "Anthropic gets the best overall grade (C+)",
-   "date": "2025-07-17",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "FLI AI Safety Index, Summer 2025: grades by an expert panel FLI convened."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
+  }
+ ],
+ "publiclySupported": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld"
+  }
+ ],
+ "published": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/44fd4722-94f6-4924-925e-73826cb7574b.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/acdd56a8-341e-4ff5-a254-b60a24e30f2f.jsonld"
+  }
+ ],
+ "hasEvaluation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/32fc947f-a67c-408b-960e-7780c0da5fd9.jsonld"
   },
   {
-   "@id": "urn:uuid:7e1c26fd-a1eb-52a0-88f0-9378f8fb402a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dec24232-de56-47a8-8ae7-3e2548aca4bc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://futureoflife.org/ai-safety-index-summer-2025/",
-   "quote": "OpenAI secured second place ahead of Google DeepMind",
-   "date": "2025-07-17",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "FLI AI Safety Index, Summer 2025."
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e609cd1b-30e0-4962-a224-59b62d610129.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
   {
-   "@id": "urn:uuid:27bd9e38-edd7-5592-b1eb-2f7e65d812fd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publiclySupported",
-   "relationLabel": "publicly supported",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dec24232-de56-47a8-8ae7-3e2548aca4bc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
-   "source": "https://futureoflife.org/ai-policy/michael-kleinman-reacts-to-breakthrough-ai-safety-legislation/",
-   "quote": "We applaud Governor Newsom for signing this vital legislation.",
-   "date": "2025-10-03",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Statement by FLI's Head of US Policy, published by FLI."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/909029f3-33c5-4705-acf7-a325018952bf.jsonld"
   }
  ]
 }

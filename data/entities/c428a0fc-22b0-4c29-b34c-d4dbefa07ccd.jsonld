@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
  "@type": [
-  "cids:Organization",
-  "vocab:FrontierLab"
+  "vocab:FrontierLab",
+  "cids:Organization"
  ],
  "uuid": "c428a0fc-22b0-4c29-b34c-d4dbefa07ccd",
  "siteId": "lab-openai",
@@ -12,497 +12,162 @@
  "source": "https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentially-for-ipo/",
  "status": "private",
  "tier": "labs",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:01c3ebed-7078-50e0-949e-ba81346af4f9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:equityStake",
-   "relationLabel": "equity stake",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://blogs.microsoft.com/blog/2025/10/28/the-next-chapter-of-the-microsoft-openai-partnership/",
-   "date": "2025-10",
-   "description": "about 27% diluted stake (about $135B) after Oct 2025 recapitalization; joined 2026 round; current % after dilution UNVERIFIED."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld"
   },
   {
-   "@id": "urn:uuid:e61df216-4e48-54ca-80b1-4756df7327b4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://blogs.microsoft.com/blog/2026/04/27/the-next-phase-of-the-microsoft-openai-partnership/",
-   "date": "2026-04",
-   "description": "Primary cloud partner; Azure-first launches, but exclusivity ended Apr 2026; OpenAI committed incremental $250B Azure (Oct 2025)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/01f5d7d5-35a2-44f6-af28-82294d16529c.jsonld"
+  }
+ ],
+ "published": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/212b1e4a-1aaa-409d-beff-57a7afdd9800.jsonld"
   },
   {
-   "@id": "urn:uuid:25bb4f33-6880-5494-9cde-6ea68faf430c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:revenueShareCommercialAgreement",
-   "relationLabel": "revenue share/commercial agreement",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/next-phase-of-microsoft-partnership",
-   "date": "2026-04",
-   "description": "Non-exclusive IP license to 2032; OpenAI pays Microsoft revenue share through 2030, now capped; Microsoft stopped paying share back."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9adf16e5-cbfc-4338-ae29-d6103bbf3a6e.jsonld"
+  }
+ ],
+ "signed": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7fe4b6ee-81b4-486d-a04f-8aa54635f9ac.jsonld"
   },
   {
-   "@id": "urn:uuid:4ad40023-3d01-5d51-8fd7-4721ab5ffefd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://www.reuters.com/business/retail-consumer/openai-taps-google-unprecedented-cloud-deal-despite-ai-rivalry-sources-say-2025-06-10/",
-   "date": "2025-06",
-   "description": "Google Cloud added as an OpenAI compute supplier (reported June 2025)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/56d9d897-1cb5-4a21-a661-923770b66d00.jsonld"
   },
   {
-   "@id": "urn:uuid:0ed0145b-ebd6-5104-9333-99c2b80ef042",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:equityStake",
-   "relationLabel": "equity stake",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/scaling-ai-for-everyone/",
-   "date": "2026-02",
-   "description": "$50B commitment in 2026 round: $15B upfront, $35B on preset conditions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/031af3ef-60c5-4aee-92b0-38d6ea8a9db8.jsonld"
   },
   {
-   "@id": "urn:uuid:e294f8c9-50d9-51d4-aa1b-cb9d2b5ea423",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://siliconangle.com/2026/02/27/openai-raises-110b-730b-valuation-expands-aws-nvidia-partnerships/",
-   "date": "2026-02",
-   "description": "$38B AWS deal (Nov 2025); 2 GW of Trainium capacity added Feb 2026."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2cd87a45-d4b0-4678-ac6f-2fd3b19f8507.jsonld"
+  }
+ ],
+ "hasEvaluation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2bfbf43c-3da6-4e2b-8aaa-cd9b27653bf9.jsonld"
   },
   {
-   "@id": "urn:uuid:a7b233d5-b44f-588b-b5f3-586a044c4ef0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:equityStake",
-   "relationLabel": "equity stake",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/scaling-ai-for-everyone/",
-   "date": "2026-02",
-   "description": "$30B in Feb 2026 round; earlier 'up to $100B' Sept 2025 LOI never made definitive."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/322a7477-f25e-494d-b1f2-5edd10250703.jsonld"
   },
   {
-   "@id": "urn:uuid:34d1e183-52ae-587a-afe8-b1972c69c592",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:chipSupplier",
-   "relationLabel": "chip supplier",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/scaling-ai-for-everyone/",
-   "date": "2026-02",
-   "description": "3 GW inference + 2 GW training on Vera Rubin (Feb 2026); runs across Microsoft, OCI, CoreWeave."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/32fc947f-a67c-408b-960e-7780c0da5fd9.jsonld"
   },
   {
-   "@id": "urn:uuid:c94db321-bec9-5114-9ec7-268ff6c6ae6b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:distributionPartner",
-   "relationLabel": "distribution partner",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/openai-and-apple-announce-partnership/",
-   "date": "2024-06",
-   "description": "ChatGPT integrated into Siri and Apple Intelligence; reportedly unchanged after Gemini deal."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/474ccead-7b02-4a1c-b39f-9d7ed402069e.jsonld"
   },
   {
-   "@id": "urn:uuid:e039c02b-939d-5520-a387-1227d2a7441c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/973c49db-0997-471d-b097-012f687f3e45.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/stargate-advances-with-partnership-with-oracle/",
-   "date": "2025-07",
-   "description": "Stargate partner: 4.5 GW of US capacity (Jul 2025); about $300B five-year deal reported."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/57aa6bba-d49c-4d8b-a113-1072ddddd280.jsonld"
   },
   {
-   "@id": "urn:uuid:b54da34e-4da2-556b-8221-e6bae95fcb98",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7f21aca-31b2-4124-bd12-c1ab202504bc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://www.coreweave.com/news/coreweave-expands-agreement-with-openai-by-up-to-6-5b",
-   "date": "2025-09",
-   "description": "Contracts expanded by up to $6.5B, totaling about $22.4B (Sept 2025)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e52da792-e787-48e5-af32-f90e8dc18f69.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/211be3a9-652c-4548-8917-dafbd1bd23a7.jsonld"
   },
   {
-   "@id": "urn:uuid:be06712c-ce28-539e-baac-760edcf5ef38",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:equityStake",
-   "relationLabel": "equity stake",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/357be1dc-a90b-4f3a-9804-0f8e2f87fe48.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://group.softbank/en/news/press/20260227",
-   "date": "2026-10",
-   "description": "about $64.6B cumulative invested, about 13% stake after $30B follow-on completed Oct 2026 (stake % press-reported)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9492b37f-215b-4ad2-b97d-c9bf7a88d4e4.jsonld"
+  }
+ ],
+ "hasPartnership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1eb6836b-6025-40d5-b0ed-7804e41a3a05.jsonld"
   },
   {
-   "@id": "urn:uuid:814e5cba-548b-506e-906c-62e3c30d26a9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:chipSupplier",
-   "relationLabel": "chip supplier",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f112255-dffa-429a-872a-3b4505b80168.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/openai-amd-strategic-partnership/",
-   "date": "2025-10",
-   "description": "6 GW of AMD Instinct GPUs; OpenAI got a warrant for up to 160M AMD shares."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3657cb34-8b7c-42fa-83d0-0e126eb792e4.jsonld"
   },
   {
-   "@id": "urn:uuid:7e33d68f-b099-596e-8663-3e15091a0bb9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:chipSupplier",
-   "relationLabel": "chip supplier",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10260cc3-7102-4e80-a469-7a8f931ee810.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/",
-   "date": "2025-10",
-   "description": "Co-developing 10 GW of OpenAI-designed custom accelerators, deploying 2026-2029."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/501a7163-ec85-4692-865d-cd4990e1b249.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0d7bbade-4594-4bbf-a81b-59ca457a8c55.jsonld"
   },
   {
-   "@id": "urn:uuid:248f9ab1-833c-5a1f-967a-fdaf52ac20a6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:chipSupplier",
-   "relationLabel": "chip supplier",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/samsung-and-sk-join-stargate/",
-   "date": "2025-10",
-   "description": "Stargate partner; LOI to supply memory (DRAM) for OpenAI data centers."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/10560536-d944-41d4-a9fb-186b505f58b8.jsonld"
   },
   {
-   "@id": "urn:uuid:3ac3bad4-8efc-531e-8d82-69db10f8ab3c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:chipSupplier",
-   "relationLabel": "chip supplier",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://openai.com/index/samsung-and-sk-join-stargate/",
-   "date": "2025-10",
-   "description": "Stargate partner; LOI to supply HBM/DRAM."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/738543c2-4d3e-4d79-af5f-7a249c6473bc.jsonld"
   },
   {
-   "@id": "urn:uuid:0bfe146a-7e9a-53ce-9ed3-e2ba0df566b8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99184bcf-f328-4495-8d13-3e11f68a5a61.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://metr.org/evaluations/openai-o3-report/",
-   "quote": "METR received access to earlier checkpoints of o3 and o4-mini from OpenAI three weeks prior to model release.",
-   "date": "2025-04-16",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Preliminary evaluation of o3 and o4-mini, published by METR."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/eb37792d-835d-4a43-bb01-9fa45716ae3c.jsonld"
+  }
+ ],
+ "hasSignature": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1a6768ef-70ea-4df5-91bb-25d0a993e1be.jsonld"
   },
   {
-   "@id": "urn:uuid:5e210aba-563a-5065-8ca7-bb526b2c094b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:announcedAPartnershipWith",
-   "relationLabel": "announced a partnership with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99184bcf-f328-4495-8d13-3e11f68a5a61.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://metr.org/about",
-   "quote": "We have previously partnered with OpenAI, Anthropic, Google DeepMind, Meta and Amazon to pilot frontier risk assessments.",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "METR's own statement names the lab; it gives no date."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8f99c538-b895-4526-a05f-cdabb1bb8c8b.jsonld"
   },
   {
-   "@id": "urn:uuid:21569141-c6d3-58b3-848b-017a3b841bfe",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29a37f03-03df-414b-b222-a66c8606d50f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://www.apolloresearch.ai/science",
-   "quote": "We found that o1 has the capability to do basic in-context scheming",
-   "date": "2024-12-05",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Apollo's pre-deployment evaluation as listed on its science page; the primary document is the OpenAI o1 system card."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f5e15bd9-6383-4b0b-9736-76cc9b9548f5.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0b88c6d1-347b-49ec-840b-8f5d7b167f22.jsonld"
   },
   {
-   "@id": "urn:uuid:a3cc41f3-cba3-5d32-a83b-12679c08fba8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:announcedAPartnershipWith",
-   "relationLabel": "announced a partnership with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29a37f03-03df-414b-b222-a66c8606d50f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://www.apolloresearch.ai/science/stress-testing-deliberative-alignment-for-anti-scheming-training",
-   "quote": "We partnered with OpenAI to assess frontier language models for early signs of scheming",
-   "date": "2025-09-17",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/31e32713-fa79-4a22-8567-47a13d4da690.jsonld"
   },
   {
-   "@id": "urn:uuid:737a37ed-0836-5809-9857-d2e4b4d025a5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/940a629a-e34b-41cd-b74a-4afab5750c3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://aisi.gov.uk/work/pre-deployment-evaluation-of-openais-o1-model",
-   "quote": "US AISI and UK AISI conducted testing during a limited period of pre-deployment access to the o1 model.",
-   "date": "2024-12-18",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Joint testing with the US AI Safety Institute."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3b226cb2-435e-45a8-8e04-c219a45b0b35.jsonld"
   },
   {
-   "@id": "urn:uuid:7e1c26fd-a1eb-52a0-88f0-9378f8fb402a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dec24232-de56-47a8-8ae7-3e2548aca4bc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://futureoflife.org/ai-safety-index-summer-2025/",
-   "quote": "OpenAI secured second place ahead of Google DeepMind",
-   "date": "2025-07-17",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "FLI AI Safety Index, Summer 2025."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3bd63c83-6998-485e-ad16-561e4acdc66d.jsonld"
   },
   {
-   "@id": "urn:uuid:cb843e61-2aff-5fc1-ad5f-2d033e46d356",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f03df4a5-5499-4951-a10b-8afa63a4d793.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://www.nist.gov/news-events/news/2024/12/pre-deployment-evaluation-openais-o1-model",
-   "quote": "The U.S. Artificial Intelligence Safety Institute (US AISI) and the UK Artificial Intelligence Safety Institute (UK AISI) conducted a joint pre-deployment evaluation of OpenAI’s latest model, o1 (released December 5, 2024).",
-   "date": "2024-12-18",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Published under the institute's earlier name (US AI Safety Institute); org-us-caisi is the same body, now CAISI. Joint with UK AISI; findings were shared with OpenAI before release."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/45550fc7-fb8b-4c69-a0b2-90b801c2e64d.jsonld"
   },
   {
-   "@id": "urn:uuid:12f17f83-58e3-5b16-ad2b-e3aab244a518",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:announcedAPartnershipWith",
-   "relationLabel": "announced a partnership with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f03df4a5-5499-4951-a10b-8afa63a4d793.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://www.nist.gov/news-events/news/2024/08/us-ai-safety-institute-signs-agreements-regarding-ai-safety-research",
-   "quote": "Today, the U.S. Artificial Intelligence Safety Institute at the U.S. Department of Commerce’s National Institute of Standards and Technology (NIST) announced agreements that enable formal collaboration on AI safety research, testing and evaluation with both Anthropic and OpenAI.",
-   "date": "2024-08-29",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Published under the institute's earlier name (US AI Safety Institute); org-us-caisi is the same body, now CAISI. Agreements for formal collaboration, as announced by the institute."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/600ced08-d754-4210-9d73-2b23168a044b.jsonld"
   },
   {
-   "@id": "urn:uuid:61851c9c-6c0e-56dc-892a-1e636023b80c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d878609a-5043-4494-a6d7-7d3bdfe443f5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://hai.stanford.edu/news/transparency-in-ai-is-on-the-decline",
-   "quote": "Meta and OpenAI started in first and second in 2023, but now are last and second-to-last, respectively.",
-   "date": "2025-12-09",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6e2e0b32-fe97-4a7b-aee6-2236c5e17028.jsonld"
   },
   {
-   "@id": "urn:uuid:fb756f8a-b1c9-5833-8339-e181d2a38de1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:signed",
-   "relationLabel": "signed",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7fe4b6ee-81b4-486d-a04f-8aa54635f9ac.jsonld",
-   "source": "https://www.thorn.org/press-releases/thorn-atih-generative-ai-principles/",
-   "quote": "Anthropic, Civitai, Google, Meta, Metaphysic, Microsoft, Mistral AI, OpenAI, and Stability AI",
-   "date": "2024-04-23",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Named in Thorn's list of committing companies."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/709f5b44-5e47-4786-9a15-43fec0f1580a.jsonld"
   },
   {
-   "@id": "urn:uuid:ba64c196-9d24-529d-a35d-6bf8bceeced9",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"OpenAI\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7e520fbd-7a72-4f0c-835e-2b6716c710f9.jsonld"
   },
   {
-   "@id": "urn:uuid:bd15ab78-9293-5a05-b1e0-e72f9642e037",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6afe34e-9f4f-4fc7-a53f-444d1c049cac.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://about.commonsensemedia.org/press-room/press-releases/common-sense-media-report-finds-chatgpt-and-sora-pose-risks-to-teens-despite-safety-features",
-   "quote": "Common Sense Media research continues to recommend that teens not use ChatGPT for mental health or emotional support.",
-   "date": "2025-10-23",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/899ef2c2-8e94-4255-b183-8c9d8c38d7c2.jsonld"
   },
   {
-   "@id": "urn:uuid:4bc1890a-5daf-513f-a48f-238ca51bc3c8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/212b1e4a-1aaa-409d-beff-57a7afdd9800.jsonld",
-   "source": "https://cdn.openai.com/openai-preparedness-framework-beta.pdf",
-   "quote": "we are introducing our Preparedness Framework, a living document describing OpenAI’s processes to track, evaluate, forecast, and protect against catastrophic risks posed by increasingly powerful models.",
-   "date": "2023-12-18",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9e54dfea-915e-4f97-9bba-f8163959a441.jsonld"
   },
   {
-   "@id": "urn:uuid:f6f6e4dc-dd3b-539d-871c-31476f50d9dc",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9adf16e5-cbfc-4338-ae29-d6103bbf3a6e.jsonld",
-   "source": "https://openai.com/index/updating-our-preparedness-framework/",
-   "quote": "We’re releasing an update to our Preparedness Framework, our process for tracking and preparing for advanced AI capabilities that could introduce new risks of severe harm.",
-   "date": "2025-04-15",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a1317404-c786-4092-8f5d-f399c1b6f9af.jsonld"
   },
   {
-   "@id": "urn:uuid:10550b46-6300-5bcf-bd0c-1e3e71084cc3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:signed",
-   "relationLabel": "signed",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/56d9d897-1cb5-4a21-a661-923770b66d00.jsonld",
-   "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/",
-   "quote": "Today, these seven leading AI companies are committing to:",
-   "date": "2023-07-21",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Named among the seven companies in the White House fact sheet."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ab304680-225c-4edf-ab1d-7e565ef55d15.jsonld"
   },
   {
-   "@id": "urn:uuid:30658847-0a5e-5e09-a2aa-5e421baf72e0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:signed",
-   "relationLabel": "signed",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/73c6fdfa-cd45-43c1-a7ed-7e4bcd0f1285.jsonld",
-   "source": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
-   "quote": "The UK and Republic of Korea governments announced that the following organisations have agreed to the Frontier AI Safety Commitments:",
-   "date": "2024-05-21",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "On the UK government's signatory list."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/af3d2ce3-06fb-4607-85f7-f6634450308e.jsonld"
   },
   {
-   "@id": "urn:uuid:12e3c7c6-1484-5ee0-93e2-25038eb8acd3",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/01f5d7d5-35a2-44f6-af28-82294d16529c.jsonld",
-   "source": "https://www.frontiermodelforum.org/membership/",
-   "quote": "The current members of the FMF are Amazon, Anthropic, Google, Meta, Microsoft, and OpenAI.",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c2166643-7d14-41f8-9c82-93702a31ffeb.jsonld"
   },
   {
-   "@id": "urn:uuid:5a0090c0-64c8-538e-b643-39832243ff57",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16bac533-efe3-403e-a0cc-50174ebc426f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://www.citizen.org/news/public-citizen-letter-calls-on-open-ai-to-withdraw-sora-2-video-generation/",
-   "quote": "The rushed release of Sora 2 exemplifies a consistent and dangerous pattern of OpenAI rushing to market with a product that is either inherently unsafe or lacking in needed guardrails.",
-   "date": "2025-11-11",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Letter asking OpenAI to withdraw Sora 2."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e1887cfb-def1-42fb-a758-5784cc25639d.jsonld"
   },
   {
-   "@id": "urn:uuid:d17ad69e-c9d5-5603-9e18-bedc476d8b9c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25ebb5c5-6239-45a0-9d06-72ac7c172630.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://epic.org/wp-content/uploads/2026/07/EPIC-FTC-AI-Policy-Statement-Comment.pdf",
-   "quote": "Big Tech companies like Amazon, Anthropic, Google, Inflection, Meta, Microsoft, and OpenAI all pledged to voluntarily self-regulate amid a wave of public concern about AI harms. However, each of these companies failed to live up to their own commitments",
-   "date": "2026-07-31",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Comment to the FTC, Matter No. P264200. The preceding sentence names Amazon, Anthropic, Google, Inflection, Meta, Microsoft and OpenAI as having pledged to self-regulate voluntarily."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e51a138b-7ee8-41bb-ba85-39f25b06c90e.jsonld"
   },
   {
-   "@id": "urn:uuid:39228830-1f16-5d18-91cb-8a5ea307a29a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9dd410a7-4c31-43ff-86a6-9e49891eccaa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://techoversight.org/2025/09/16/chatbot-hearing",
-   "quote": "trillion-dollar Big Tech companies are pouring millions into campaigns to scare lawmakers out of protecting the very kids Google, OpenAI, and Meta hurt",
-   "date": "2025-09-16",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Statement after a Senate Judiciary Committee hearing on chatbots and minors."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ecb9e1e2-ece8-436a-8539-9437ffdc3bd2.jsonld"
   },
   {
-   "@id": "urn:uuid:ca61d6d6-7cda-51f2-a368-e11bed9de9c7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:suppliesPowerTo",
-   "relationLabel": "supplies power to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d19c4d-61cb-4dcd-8750-d100abbf2cff.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://www.ajc.com/business/2026/08/georgia-power-deal-to-power-openai-data-center-near-savannah-is-approved/",
-   "date": "2026-08",
-   "description": "Georgia regulators' staff approved Georgia Power's contract to serve a planned OpenAI data center near Savannah."
-  },
-  {
-   "@id": "urn:uuid:a2bf8fb5-07e4-5188-bffd-860d9de99217",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:distributesModels",
-   "relationLabel": "distributes models",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://www.apple.com/newsroom/2024/06/introducing-apple-intelligence-for-iphone-ipad-and-mac/",
-   "date": "2024-06",
-   "description": "Apple integrated ChatGPT access into Siri and system features in iOS 18, iPadOS 18 and macOS Sequoia."
-  },
-  {
-   "@id": "urn:uuid:1f891136-55fe-5417-9e5a-85a912eb4377",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:distributesModels",
-   "relationLabel": "distributes models",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://www.salesforce.com/news/press-releases/2025/10/14/openai-partnership-expansion-announcement/",
-   "date": "2025-10",
-   "description": "Customers can use OpenAI frontier models, including GPT-5, to build agents and prompts on the Salesforce Platform."
-  },
-  {
-   "@id": "urn:uuid:eec863b8-06d7-50be-80f0-1361ecb4c168",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:distributesModels",
-   "relationLabel": "distributes models",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-and-OpenAI-collaborate-to-deepen-and-accelerate-enterprise-AI-outcomes/default.aspx",
-   "date": "2026-01",
-   "description": "Enhanced collaboration gives ServiceNow customers direct access to OpenAI frontier models, including GPT-5.2."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fbba8c3c-4f5b-41c1-97a7-f2c79e52d521.jsonld"
   }
  ]
 }

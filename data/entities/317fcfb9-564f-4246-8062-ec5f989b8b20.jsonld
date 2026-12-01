@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,33 +13,15 @@
  "source": "https://acsi.org.au/publications/stewardship-reports/",
  "orgType": "coalition",
  "website": "https://acsi.org.au",
- "relationships": [
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:3fc78541-50dd-5fd3-8240-77bac5b9244a",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/383807b9-0857-426a-95d7-ccfd7aa39b83.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
-   "source": "https://acsi.org.au/about/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/342a90c1-30e3-4ca6-9a12-5090e3f2f280.jsonld"
   },
   {
-   "@id": "urn:uuid:58ad4381-251c-51af-8fcb-c5a1e60496a9",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/083876ca-b5b1-48b4-86ff-5867f20d375b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
-   "source": "https://acsi.org.au/about/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5ebf0dd3-c5e8-47db-919a-e8c777b23aeb.jsonld"
   },
   {
-   "@id": "urn:uuid:47709073-cf74-59b2-aaac-b7a04ae0035d",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fface9a5-9d92-4690-9af0-4ec26ad39888.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
-   "source": "https://acsi.org.au/about/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cfdec99b-2580-4f15-a6cf-768f14d4bfa6.jsonld"
   }
  ]
 }

@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d51e3671-344b-4414-8e2b-d32c71ff0aa8.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "d51e3671-344b-4414-8e2b-d32c71ff0aa8",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e628c6ae-23c8-451e-8a33-e56aa463d8dd.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a3ac49ac-2350-4096-9ce0-c7eeacd8febd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://nzsuperfund.nz/assets/Uploads/2025-Stewardship-Report.pdf"
+  }
+ ]
+}

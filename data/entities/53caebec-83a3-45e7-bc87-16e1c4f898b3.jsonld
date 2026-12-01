@@ -11,51 +11,43 @@
  "source": "https://www.inspireinvesting.com",
  "orgType": "faith-based investor",
  "website": "https://www.inspireinvesting.com",
- "relationships": [
+ "exemptSolicitation": [
   {
-   "@id": "urn:uuid:4b640e4b-1c3a-5012-b39c-faed7fbf1a19",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53caebec-83a3-45e7-bc87-16e1c4f898b3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog_courtesy-pdf.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld"
+  }
+ ],
+ "exemptSolicitationFor": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "leadFiler": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld"
   },
   {
-   "@id": "urn:uuid:5cd94ef3-3a03-5020-b83e-4896f4b4a033",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53caebec-83a3-45e7-bc87-16e1c4f898b3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000109690625000830/insp_px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/391404ec-a55b-49aa-9738-cf1be916d842.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/65ae398e-ced7-488a-97e7-394ecebd2193.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/63bbf79b-fbd1-4fb9-9d7a-d70b8f40ec39.jsonld"
   },
   {
-   "@id": "urn:uuid:59a9f00d-a44e-5879-b109-5d46aa8a30d3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53caebec-83a3-45e7-bc87-16e1c4f898b3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/391404ec-a55b-49aa-9738-cf1be916d842.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog2025_courtesy-pdf.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f9187877-85b8-47de-ad21-56c7a0cbce2d.jsonld"
+  }
+ ],
+ "hasSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/17cfb8ef-3924-4f1a-9506-e1dd103615d5.jsonld"
   },
   {
-   "@id": "urn:uuid:bc2786ba-ed08-5a93-a760-13148a8922e4",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b2dd9c23-8376-4d4e-8937-42572ad81010.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53caebec-83a3-45e7-bc87-16e1c4f898b3.jsonld",
-   "source": "https://www.inspireinvesting.com/team"
-  },
-  {
-   "@id": "urn:uuid:d0a6c965-6c75-53c8-8713-dea6b197c2d6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitationFor",
-   "relationLabel": "exempt solicitation for",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53caebec-83a3-45e7-bc87-16e1c4f898b3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000109690625000830/insp_px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/363a786e-471f-4b7b-9cb3-70dd5ccbe919.jsonld"
   }
  ]
 }

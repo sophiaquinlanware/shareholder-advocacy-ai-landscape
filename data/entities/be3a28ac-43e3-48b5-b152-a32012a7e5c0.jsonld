@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "Office of Management and Budget",
  "jurisdiction": "US federal",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:3c7933ce-1488-5a9c-9dfd-377d4417d117",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d35a411-50c8-4d2d-96fb-3a7d44f7cb34.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be3a28ac-43e3-48b5-b152-a32012a7e5c0.jsonld",
-   "source": "https://www.whitehouse.gov/wp-content/uploads/2024/03/M-24-10-Advancing-Governance-Innovation-and-Risk-Management-for-Agency-Use-of-Artificial-Intelligence.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/503a4dcb-56c8-4754-9aa0-61c4efa47155.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:139e91a0-e50b-595f-b8f3-dde75fe650ac",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be3a28ac-43e3-48b5-b152-a32012a7e5c0.jsonld",
-   "source": "https://www.whitehouse.gov/wp-content/uploads/2024/03/M-24-10-Advancing-Governance-Innovation-and-Risk-Management-for-Agency-Use-of-Artificial-Intelligence.pdf",
-   "explanation": "OMB issued M-24-10 as directed by EO 14110."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c144a5ce-dfb3-4191-ad98-5777d3e81261.jsonld"
   }
  ]
 }

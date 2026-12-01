@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c93336f7-bfa2-4fef-afc1-8ba937bff984.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,24 +12,20 @@
  "source": "https://www.utah.gov/",
  "jurisdiction": "US",
  "website": "https://www.utah.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:cd82ea81-e0a7-51e9-a1d3-1cd375a8fd7c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c93336f7-bfa2-4fef-afc1-8ba937bff984.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fb3a5471-86fb-4adf-a1f6-b35b6ef06303.jsonld",
-   "source": "https://le.utah.gov/~2024/bills/static/SB0149.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fb3a5471-86fb-4adf-a1f6-b35b6ef06303.jsonld"
   },
   {
-   "@id": "urn:uuid:044ba1fc-b71b-54b1-aa3f-d8b4482b2f83",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c93336f7-bfa2-4fef-afc1-8ba937bff984.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ce5b16d4-e34e-45e4-a310-40ca0ad39a80.jsonld",
-   "source": "https://le.utah.gov/Session/2026/bills/enrolled/HB0076.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ce5b16d4-e34e-45e4-a310-40ca0ad39a80.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/baa28834-f3c6-427b-9743-151a19cec254.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ee8b7c1c-5487-4bae-8ba5-b6c77d53c084.jsonld"
   }
  ]
 }

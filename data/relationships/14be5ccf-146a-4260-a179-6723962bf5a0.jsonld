@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/14be5ccf-146a-4260-a179-6723962bf5a0.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "14be5ccf-146a-4260-a179-6723962bf5a0",
+ "relation": "vocab:respondedTo",
+ "relationLabel": "responded to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5884247-39c9-42bf-bf9d-d5204579feb8.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.ciodive.com/news/Google-european-union-AI-act-code-signatory/756343/",
+   "explanation": "Microsoft confirmed it would become a signatory."
+  }
+ ]
+}

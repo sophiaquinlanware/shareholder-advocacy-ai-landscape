@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "UK Government (DSIT, IPO)",
  "jurisdiction": "UK",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:efe516ef-b86a-57b0-8421-f99756e00bae",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6ccff2c-7951-41c6-bd80-71ab364d7a89.jsonld",
-   "source": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c51ef2f4-4fdf-4f93-a0b1-a031ab141037.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:11ab3494-6a15-5f6d-b095-71961baa4e8b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5e2ae43-00d6-4d75-931f-3c7f8d78f6e3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6ccff2c-7951-41c6-bd80-71ab364d7a89.jsonld",
-   "source": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence",
-   "explanation": "Sections 135 and 136 of the Act required the report and impact assessment."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3515e3cd-4100-49a8-ba9a-24931c3e95f5.jsonld"
   }
  ]
 }

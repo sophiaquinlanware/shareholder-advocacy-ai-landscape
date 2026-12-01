@@ -1,0 +1,51 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/af0ad724-390d-4438-bbbf-e6c4b822353b.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "af0ad724-390d-4438-bbbf-e6c4b822353b",
+ "relation": "vocab:listsMemberFilingAt",
+ "relationLabel": "lists a member filing at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
+   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Alignment of AI Sales and Development with Responsible AI Approach\" at Amazon as filed by ICCR members, naming American Baptist Home Mission Societies as lead sponsor and 9 co-filers in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "AI sales and responsible AI approach",
+   "membersNamed": [
+    "abhms",
+    "adrian-dominican",
+    "benedictine-mt-scholastica",
+    "daughters-of-charity-province-of-st-louise",
+    "maryknoll-sisters",
+    "omi-us",
+    "northstar",
+    "northwest-women-religious-investment-trust",
+    "scl"
+   ],
+   "proposalIds": [
+    "amzn-2026-responsible-ai-sales"
+   ]
+  },
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
+   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Report on Climate Commitments Given Growing Data Center Energy Demand\" at Amazon as filed by ICCR members, naming As You Sow and Mercy Investment Services as co-lead sponsors in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "data center energy demand and climate commitments",
+   "membersNamed": [
+    "as-you-sow",
+    "mercy"
+   ],
+   "proposalIds": [
+    "amzn-2026-dc-climate"
+   ]
+  }
+ ],
+ "date": "2026-02"
+}

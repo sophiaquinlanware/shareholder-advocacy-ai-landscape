@@ -13,15 +13,14 @@
  "orgName": "Boston Common Asset Management",
  "aiFocus": "General stewardship; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:7cb65810-688d-5250-a89b-3afa85429304",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6ea25d09-9ccd-415f-8a61-d016edddf8e6.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
-   "source": "https://www.bostoncommonasset.com/team/steven-heim"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/750e3a40-5d5b-48ad-bee4-9025fa8b9df3.jsonld"
   }
  ]
 }

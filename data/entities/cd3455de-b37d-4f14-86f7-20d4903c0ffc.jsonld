@@ -13,31 +13,19 @@
  "actors": [
   "co-AMZN"
  ],
- "relationships": [
+ "addressesSameIssueAs": [
   {
-   "@id": "urn:uuid:1f4aa890-5ea5-5b3c-9566-5fd95f3d3293",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd3455de-b37d-4f14-86f7-20d4903c0ffc.jsonld",
-   "source": "https://aws.amazon.com/ai/responsible-ai/",
-   "quote": "At AWS, we make responsible AI practical and scalable",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e635e77-5fda-4340-bda9-cc43d07f3194.jsonld"
+  }
+ ],
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:98413235-5252-5832-a768-1e04ad87eaf9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:addressesTheSameIssueAs",
-   "relationLabel": "addresses the same issue as",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd3455de-b37d-4f14-86f7-20d4903c0ffc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e635e77-5fda-4340-bda9-cc43d07f3194.jsonld",
-   "source": "https://aws.amazon.com/ai/responsible-ai/",
-   "quote": "At AWS, we make responsible AI practical and scalable",
-   "basis": "site topical link",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "linked by this site by topic; the source does not say it answers this"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3d6b58d3-274f-4a4b-8bb8-a2fc7483a53e.jsonld"
+  }
+ ],
+ "hasTopicalLink": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0fc1553f-b7cd-4f03-b332-2473a5dfff57.jsonld"
   }
  ]
 }

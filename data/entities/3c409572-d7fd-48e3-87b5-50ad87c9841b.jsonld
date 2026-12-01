@@ -14,25 +14,19 @@
  "kind": "response",
  "actor": "NYS Comptroller DiNapoli; NYC Comptroller Levine",
  "jurisdiction": "US federal",
- "relationships": [
+ "respondedTo": [
   {
-   "@id": "urn:uuid:254da9ec-c63d-5f91-b5e5-9c6f8a8bd3b6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3c409572-d7fd-48e3-87b5-50ad87c9841b.jsonld",
-   "source": "https://www.osc.ny.gov/press/releases/2026/09/nys-comptroller-dinapoli-and-nyc-comptroller-levine-statement-secs-plan-silence-shareholders-public"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:06cb4aab-371c-5898-8b97-7335d6880c5c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3c409572-d7fd-48e3-87b5-50ad87c9841b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
-   "source": "https://www.osc.ny.gov/press/releases/2026/09/nys-comptroller-dinapoli-and-nyc-comptroller-levine-statement-secs-plan-silence-shareholders-public",
-   "explanation": "Joint statement opposing the rescission proposal."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8b05fd6b-d66f-4fe3-8529-b9d24802e70f.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/19acc891-ef6f-4bcb-aa57-b4cfb90c6c02.jsonld"
   }
  ]
 }

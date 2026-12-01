@@ -14,25 +14,19 @@
  "kind": "policy",
  "actor": "Texas Governor Greg Abbott",
  "jurisdiction": "Texas",
- "relationships": [
+ "respondedTo": [
   {
-   "@id": "urn:uuid:63dfa511-8251-5f1e-a758-28a91974822c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3a324fc-0b6a-4cb0-9b0e-2d976f8cd66c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53c42a15-fcb2-44a2-937e-cdd1dd5b0221.jsonld",
-   "source": "https://gov.texas.gov/news/post/governor-abbott-signs-pro-growth-business-legislation-into-law"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld"
+  }
+ ],
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:e9aa14be-d90d-541f-a0ac-dc1b5e4156d8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53c42a15-fcb2-44a2-937e-cdd1dd5b0221.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld",
-   "source": "https://www.seyfarth.com/news-insights/texas-adopts-business-friendly-amendments-to-its-corporate-codea-response-to-delaware.html",
-   "explanation": "Law firm describes Texas amendments as a response to Delaware, competing for incorporations."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2e5e986d-7ace-470e-9c25-3b9cc02a2364.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1c9cc4b5-f53a-4f43-9da1-bc0e429d2c86.jsonld"
   }
  ]
 }

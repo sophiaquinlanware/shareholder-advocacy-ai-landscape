@@ -13,15 +13,14 @@
  "orgName": "OMERS",
  "aiFocus": "General stewardship; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:33fa0bf1-967e-50b7-b85e-4eae73d3a512",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/97238355-a3ed-4602-b0e9-e8720b575132.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d6d1580-19f8-40ea-ac78-55341d6c0112.jsonld",
-   "source": "https://www.omers.com/katharine-preston"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d6d1580-19f8-40ea-ac78-55341d6c0112.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ff325933-75cb-411c-8c86-03d907fd47e5.jsonld"
   }
  ]
 }

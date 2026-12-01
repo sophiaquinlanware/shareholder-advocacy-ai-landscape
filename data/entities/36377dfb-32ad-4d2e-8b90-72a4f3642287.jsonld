@@ -11,51 +11,39 @@
  "source": "https://www.candriam.com",
  "orgType": "other",
  "website": "https://www.candriam.com",
- "relationships": [
+ "actedIn": [
   {
-   "@id": "urn:uuid:c83cad41-fe4d-511d-b0b8-323241188599",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36377dfb-32ad-4d2e-8b90-72a4f3642287.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/latest/2026-cic-ethical-ai-investor-statement"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/98a78f83-0f45-49dc-a629-a5632ff65afc.jsonld"
+  }
+ ],
+ "joinedInvestorLetterTo": [
   {
-   "@id": "urn:uuid:a7ba43ce-0382-58ba-8ae2-086153b30dbf",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:joinedAnInvestorLetterTo",
-   "relationLabel": "joined an investor letter to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36377dfb-32ad-4d2e-8b90-72a4f3642287.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.candriam.com/siteassets/medias/publications/sri-publications---candriam-policies/engagement-report-2024.pdf",
-   "note": "as part of an investor letter initiated by SHARE",
-   "steps": [
-    {
-     "date": "2024",
-     "title": "Actively supported a private investor letter to Alphabet's board on its human rights due diligence for AI-driven targeted advertising, as part of ongoing engagement on AI; letter initiated by SHARE",
-     "source_url": "https://www.candriam.com/siteassets/medias/publications/sri-publications---candriam-policies/engagement-report-2024.pdf",
-     "source_page": "24"
-    }
-   ]
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "memberOf": [
   {
-   "@id": "urn:uuid:c3b753ce-8464-55e1-a1d2-85901b6541c2",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ab444887-9533-426a-8ae3-7241fc1fca99.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36377dfb-32ad-4d2e-8b90-72a4f3642287.jsonld",
-   "source": "https://www.candriam.com/nl-be/professional/insights/topics/esg/why-we-cant-ignore-ai-governance/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld"
+  }
+ ],
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:4ffdcde0-7a17-51ba-a9fa-750742ea27f4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36377dfb-32ad-4d2e-8b90-72a4f3642287.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/98a78f83-0f45-49dc-a629-a5632ff65afc.jsonld",
-   "source": "http://web.archive.org/web/20251111044859/https://www.candriam.com/siteassets/presspage/press/pressrelease/2021/06---2021/press-release-facial-recognition-initiative_uk_final.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/aab18828-3d4a-41ca-9423-d84d73c0b739.jsonld"
+  }
+ ],
+ "hasEngagement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7c7b0641-ad11-46a2-a853-a7976192d608.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d07f6d24-27d9-431f-be45-c87444436aa9.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2438c8ff-adc8-4ba0-a49d-3335fa538659.jsonld"
   }
  ]
 }

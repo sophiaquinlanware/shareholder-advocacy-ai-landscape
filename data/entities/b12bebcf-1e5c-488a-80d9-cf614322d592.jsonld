@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12bebcf-1e5c-488a-80d9-cf614322d592.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,33 +12,26 @@
  "source": "https://www.colorado.gov/",
  "jurisdiction": "US",
  "website": "https://www.colorado.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:7bba5208-e757-5383-8dd6-21077c9ff088",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12bebcf-1e5c-488a-80d9-cf614322d592.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90884c1a-2ebc-43cf-b3e2-4a65ffc2a1d1.jsonld",
-   "source": "https://leg.colorado.gov/bills/sb24-205"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90884c1a-2ebc-43cf-b3e2-4a65ffc2a1d1.jsonld"
   },
   {
-   "@id": "urn:uuid:77be1c3a-a42f-5407-a0ab-501fffa05979",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12bebcf-1e5c-488a-80d9-cf614322d592.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld",
-   "source": "https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/colorado-postpones-implementation-of-colorado-ai-act-sb-24-205"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld"
   },
   {
-   "@id": "urn:uuid:c8ddc4fd-6140-574d-bbce-b61055e64278",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12bebcf-1e5c-488a-80d9-cf614322d592.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b1cef61-10b4-44e4-ab52-322611141cea.jsonld",
-   "source": "https://www.hklaw.com/en/insights/publications/2026/05/colorado-governor-signs-sb-189"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b1cef61-10b4-44e4-ab52-322611141cea.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3a142e7f-e50a-49b7-b7cf-92b83f078212.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d10349b1-7f15-43a3-b79e-adfbf6b56b7b.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d8513b29-99d7-4d05-a8f3-51b8b23690b5.jsonld"
   }
  ]
 }

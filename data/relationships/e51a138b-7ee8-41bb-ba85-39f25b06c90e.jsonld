@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e51a138b-7ee8-41bb-ba85-39f25b06c90e.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "e51a138b-7ee8-41bb-ba85-39f25b06c90e",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/973c49db-0997-471d-b097-012f687f3e45.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://openai.com/index/stargate-advances-with-partnership-with-oracle/",
+   "note": "Recorded in the source data as \"cloud/compute provider\".",
+   "description": "Stargate partner: 4.5 GW of US capacity (Jul 2025); about $300B five-year deal reported.",
+   "strength": 3
+  }
+ ],
+ "date": "2025-07"
+}

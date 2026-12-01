@@ -14,65 +14,31 @@
  "kind": "rule",
  "actor": "SEC",
  "jurisdiction": "US federal",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:b2b592f4-1617-52d0-9470-f183a0a150e6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
-   "source": "https://www.sec.gov/rules/proposed/2026/34-106383.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/04e188c6-dcdf-4db5-876e-9f53cdb4e656.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8602e46b-9039-4571-8267-389d85b54541.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3ef065ea-4130-48c6-b017-29decfc3dbb9.jsonld"
   },
   {
-   "@id": "urn:uuid:67a3eca5-74fb-5878-9942-bf5d1a1e6a04",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ca8bd91-8d9c-4c54-bf2b-485fa38a2385.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
-   "source": "https://news.ballotpedia.org/2026/09/09/sec-moves-to-eliminate-shareholder-proposal-rule-shift-power-to-states-2/",
-   "explanation": "Rule cleared interagency review and was then proposed for public comment."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6fcace8c-8581-40a3-a5fa-f77e23ae4230.jsonld"
   },
   {
-   "@id": "urn:uuid:d9e41293-e6ae-5105-b959-cae0edb9f95c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/624eeb8c-9b17-482e-a04b-5caee53fc02f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
-   "source": "https://corpgov.law.harvard.edu/2026/09/23/sec-proposes-to-rescind-rule-14a-8/",
-   "explanation": "Release notes Texas is the only state with a shareholder proposal law."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8b05fd6b-d66f-4fe3-8529-b9d24802e70f.jsonld"
   },
   {
-   "@id": "urn:uuid:79d0c235-cd96-5489-8e0d-4ec8f652f005",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/04e188c6-dcdf-4db5-876e-9f53cdb4e656.jsonld",
-   "source": "https://www.sec.gov/rules-regulations/public-comments/s7-2026-32",
-   "explanation": "Proposal opened File S7-2026-32 for public comment."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9b5bf7fc-bcb6-4bbb-ae6e-75de0d8234a5.jsonld"
   },
   {
-   "@id": "urn:uuid:b8efa7c8-f895-5a2e-901c-2505223da9d1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6f941e6-01d9-42f1-9107-f83732c1168a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
-   "source": "https://www.cohenmilstein.com/the-end-of-the-federal-shareholder-proposal-rule-the-secs-effort-to-rescind-rule-14a-8/",
-   "explanation": "CII publicly opposed the proposal on its release day."
-  },
-  {
-   "@id": "urn:uuid:06cb4aab-371c-5898-8b97-7335d6880c5c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3c409572-d7fd-48e3-87b5-50ad87c9841b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
-   "source": "https://www.osc.ny.gov/press/releases/2026/09/nys-comptroller-dinapoli-and-nyc-comptroller-levine-statement-secs-plan-silence-shareholders-public",
-   "explanation": "Joint statement opposing the rescission proposal."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f9b74943-0714-43dd-860e-08cd736f19f9.jsonld"
   }
  ]
 }

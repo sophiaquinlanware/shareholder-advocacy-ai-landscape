@@ -2,9 +2,9 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/940a629a-e34b-41cd-b74a-4afab5750c3f.jsonld",
  "@type": [
-  "cids:Organization",
-  "schema:GovernmentOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization",
+  "schema:GovernmentOrganization"
  ],
  "uuid": "940a629a-e34b-41cd-b74a-4afab5750c3f",
  "siteId": "org-uk-aisi",
@@ -18,34 +18,20 @@
   "evaluation"
  ],
  "website": "https://www.aisi.gov.uk",
- "relationships": [
+ "evaluated": [
   {
-   "@id": "urn:uuid:3fac9f69-a883-50b9-86c8-efb05f45b40b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/940a629a-e34b-41cd-b74a-4afab5750c3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
-   "source": "https://aisi.gov.uk/work/pre-deployment-evaluation-of-anthropics-upgraded-claude-3-5-sonnet",
-   "quote": "US AISI and UK AISI conducted testing during a limited period of pre-deployment access to the upgraded Sonnet 3.5 model.",
-   "date": "2024-11-19",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Joint testing with the US AI Safety Institute."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld"
   },
   {
-   "@id": "urn:uuid:737a37ed-0836-5809-9857-d2e4b4d025a5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/940a629a-e34b-41cd-b74a-4afab5750c3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://aisi.gov.uk/work/pre-deployment-evaluation-of-openais-o1-model",
-   "quote": "US AISI and UK AISI conducted testing during a limited period of pre-deployment access to the o1 model.",
-   "date": "2024-12-18",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Joint testing with the US AI Safety Institute."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
+  }
+ ],
+ "hasEvaluation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/909fd314-2f9e-4cee-ab56-d62b0fdd7957.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e52da792-e787-48e5-af32-f90e8dc18f69.jsonld"
   }
  ]
 }

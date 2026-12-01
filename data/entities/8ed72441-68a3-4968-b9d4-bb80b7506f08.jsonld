@@ -12,25 +12,24 @@
  "title": "Executive Director",
  "orgName": "Friends Fiduciary",
  "verified": "2026-11",
- "relationships": [
+ "colleague": [
   {
-   "@id": "urn:uuid:668d9bcc-cd14-5bdd-a1d9-be40cc6f840f",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8ed72441-68a3-4968-b9d4-bb80b7506f08.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/093701a3-38b3-4947-8d97-a61513a1db21.jsonld",
-   "source": "https://friendsfiduciary.org/about-us/staff/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e1c2219-cd62-4477-ab66-206b0db3b57e.jsonld"
+  }
+ ],
+ "worksAt": [
   {
-   "@id": "urn:uuid:899aed6d-0342-5ac1-aece-64d04011a92b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8ed72441-68a3-4968-b9d4-bb80b7506f08.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e1c2219-cd62-4477-ab66-206b0db3b57e.jsonld",
-   "source": "https://friendsfiduciary.org/about-us/staff/",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/093701a3-38b3-4947-8d97-a61513a1db21.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/85061f9e-f8d9-4ba4-a061-548ea705b819.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/89bec515-3596-47c6-a2f7-7ca4da62c235.jsonld"
   }
  ]
 }

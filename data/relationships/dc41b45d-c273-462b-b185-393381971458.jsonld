@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dc41b45d-c273-462b-b185-393381971458.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "dc41b45d-c273-462b-b185-393381971458",
+ "relation": "vocab:announcedMemberFilingsAt",
+ "relationLabel": "announced member filings at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://investorsforhumanrights.org/2023-meta-and-alphabet-shareholder-resolutions",
+   "context": "Members of the Investor Alliance for Human Rights announced a series of proposals filed for the 2023 proxies of Amazon; this row covers the customer due diligence and facial recognition proposals, with the filer named for each.",
+   "activity": "announced filings",
+   "topic": "customer due diligence and facial recognition",
+   "membersNamed": [
+    "abhms",
+    "iasj",
+    "harrington"
+   ],
+   "proposalIds": [
+    "amzn-2023-customer-dd",
+    "amzn-2023-facial-recognition"
+   ]
+  }
+ ],
+ "date": "2023-01"
+}

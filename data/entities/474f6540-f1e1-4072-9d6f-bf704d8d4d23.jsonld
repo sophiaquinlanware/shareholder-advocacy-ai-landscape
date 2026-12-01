@@ -14,44 +14,25 @@
  "kind": "milestone",
  "actor": "Council of the EU and European Parliament",
  "jurisdiction": "EU",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:1eecc6db-45f0-5df0-9245-0720ef9caffb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474f6540-f1e1-4072-9d6f-bf704d8d4d23.jsonld",
-   "source": "https://ec.europa.eu/commission/presscorner/detail/en/IP_23_6473"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2dbef9ce-9464-4089-ba2b-ca1c95ce319d.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/070f16c0-8189-4458-8da6-b536afa90770.jsonld"
   },
   {
-   "@id": "urn:uuid:4392d6fc-778c-58cd-ab8c-b78838dbfac6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54af3da-2ffb-47a2-9f53-3feca0d12d90.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474f6540-f1e1-4072-9d6f-bf704d8d4d23.jsonld",
-   "source": "https://ec.europa.eu/commission/presscorner/detail/en/IP_23_6473"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b704d159-66d0-40d7-bfc7-26e4d51a73f0.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/33b9adc4-23a1-4020-97e2-b1c50aaf3019.jsonld"
   },
   {
-   "@id": "urn:uuid:71cd2223-0c2f-5316-bbce-bb9f91aaf99f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae07d5eb-2554-45f8-99d9-e4817103a8f7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474f6540-f1e1-4072-9d6f-bf704d8d4d23.jsonld",
-   "source": "https://ec.europa.eu/commission/presscorner/detail/en/IP_23_6473",
-   "explanation": "Council and Parliament negotiators agreed a text based on the Commission proposal."
-  },
-  {
-   "@id": "urn:uuid:9cffda26-1338-59bb-ba8d-6d028e16e619",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474f6540-f1e1-4072-9d6f-bf704d8d4d23.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2dbef9ce-9464-4089-ba2b-ca1c95ce319d.jsonld",
-   "source": "https://www.europarl.europa.eu/news/en/press-room/20240308IPR19015/artificial-intelligence-act-meps-adopt-landmark-law",
-   "explanation": "Parliament adopted the regulation agreed in the December 2023 deal."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a64bc40c-e44b-42bb-969d-aeaf00b9a0e0.jsonld"
   }
  ]
 }

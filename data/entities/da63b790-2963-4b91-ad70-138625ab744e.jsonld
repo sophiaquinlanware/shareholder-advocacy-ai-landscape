@@ -13,15 +13,14 @@
  "orgName": "Nuveen (TIAA)",
  "aiFocus": "Oversees Nuveen's enterprise engagement and proxy voting program for public equities; no AI-specific engagement by him found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:dd902b42-8301-5346-8ada-55a275698080",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da63b790-2963-4b91-ad70-138625ab744e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45bf82ae-b412-4048-bef9-f765d833a9fe.jsonld",
-   "source": "https://www.nuveen.com/global/about-us/profiles/w/jeffrey-warshauer"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45bf82ae-b412-4048-bef9-f765d833a9fe.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cdf63c9d-8861-40a9-9a2e-83b58d7c8111.jsonld"
   }
  ]
 }

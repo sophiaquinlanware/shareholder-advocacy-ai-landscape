@@ -10,15 +10,14 @@
  "description": "Organization named as co-author of the October 2025 investor briefing supporting the Microsoft human rights due diligence proposal.",
  "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm",
  "orgType": "advocacy nonprofit",
- "relationships": [
+ "supported": [
   {
-   "@id": "urn:uuid:932e2dd1-e9f4-576d-829c-d191d1f00e50",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58b0e52d-fd75-4f33-8356-c44f1337fcae.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0229ca9-2386-49e0-b7e8-82352b6c29bb.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0229ca9-2386-49e0-b7e8-82352b6c29bb.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/72316e5a-175e-48df-b1d8-88b064d8d67c.jsonld"
   }
  ]
 }

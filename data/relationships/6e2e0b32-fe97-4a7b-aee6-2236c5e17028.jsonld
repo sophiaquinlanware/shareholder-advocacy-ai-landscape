@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6e2e0b32-fe97-4a7b-aee6-2236c5e17028.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "6e2e0b32-fe97-4a7b-aee6-2236c5e17028",
+ "relation": "vocab:suppliesChips",
+ "relationLabel": "supplies chips",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f112255-dffa-429a-872a-3b4505b80168.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://openai.com/index/openai-amd-strategic-partnership/",
+   "note": "Recorded in the source data as \"chip supplier\".",
+   "description": "6 GW of AMD Instinct GPUs; OpenAI got a warrant for up to 160M AMD shares.",
+   "strength": 3
+  }
+ ],
+ "date": "2025-10"
+}

@@ -11,25 +11,24 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1652044/000109690625000830/insp_px14a6g.htm",
  "orgType": "investor",
  "website": "https://www.acvetfs.com",
- "relationships": [
+ "leadFiler": [
   {
-   "@id": "urn:uuid:0df29248-0c2f-5f9b-abc4-106b359355f4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b6aa2e8-d427-40d5-8c70-2df682b058c1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000109690625000830/insp_px14a6g.htm",
-   "note": "Signatory of the Inspire Investing exempt solicitation urging a YES vote on Proposal 10"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e91b2751-92fa-49e5-b1aa-61bd88710b5d.jsonld"
+  }
+ ],
+ "supported": [
   {
-   "@id": "urn:uuid:0c4c8855-498a-5e2f-962d-75060ee6a31f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b6aa2e8-d427-40d5-8c70-2df682b058c1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e91b2751-92fa-49e5-b1aa-61bd88710b5d.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/35ddadd2-4531-497b-93b7-a22e950b1ff4.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c469f58b-931a-44c9-8cbe-b02e71a02f5e.jsonld"
   }
  ]
 }

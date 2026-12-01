@@ -14,44 +14,22 @@
  "kind": "policy",
  "actor": "New York Legislature; Governor Hochul",
  "jurisdiction": "New York",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:e90de5d5-99fa-5efb-9b44-904bf7e1e548",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d873cf9-0e89-4154-b19a-1a55e948626a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/062a89f1-1034-432f-a16c-c4b35e4131e8.jsonld",
-   "source": "https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/352aed77-47cf-44cf-8daa-7a9e8b95cff0.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1a498a80-eb0a-4055-a73b-e22619d4e8b5.jsonld"
   },
   {
-   "@id": "urn:uuid:bc1c640a-959f-5558-a0dc-05010741db09",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7579d1f9-f5a1-441a-950e-b8d7a72b6014.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/062a89f1-1034-432f-a16c-c4b35e4131e8.jsonld",
-   "source": "https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/548acc9c-8856-44be-94fe-b8915ba24cce.jsonld"
+  }
+ ],
+ "hasParticipation": [
   {
-   "@id": "urn:uuid:94ce0215-c6ff-594f-9b57-c1d52b3a7532",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fee5a725-68f2-448a-bffc-f1206440999c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/062a89f1-1034-432f-a16c-c4b35e4131e8.jsonld",
-   "source": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027",
-   "explanation": "Governor signed on condition of 2026 chapter amendments, enacted in March 2026."
-  },
-  {
-   "@id": "urn:uuid:3bf7610a-f494-5f46-8bbb-4c8f49d099a3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/062a89f1-1034-432f-a16c-c4b35e4131e8.jsonld",
-   "source": "https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely",
-   "explanation": "Amendments adopted SB 53's revenue threshold to align New York with California."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e334eb3a-29d4-4e94-8fa4-e67661fc3c4a.jsonld"
   }
  ]
 }

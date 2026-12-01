@@ -1,0 +1,29 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a4ab0786-4eb5-4a61-8e9a-1f9249d3e519.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "a4ab0786-4eb5-4a61-8e9a-1f9249d3e519",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://nebius.com/newsroom/nebius-announces-multi-billion-dollar-agreement-with-microsoft-for-ai-infrastructure",
+   "deal": {
+    "value": 17.4,
+    "unit": "USD billions",
+    "term": "about; through 2031 (about 19.4 if Microsoft acquires additional capacity)",
+    "as_of": "2025-09",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465925088312/tm2525580d1_6k.htm",
+    "quote": "Subject to the satisfaction of the deployment and availability of the GPU Services, the total contract value is about $17.4 billion through 2031."
+   },
+   "description": "Multi-year agreement to deliver dedicated AI capacity to Microsoft from Nebius's Vineland, New Jersey data center."
+  }
+ ],
+ "date": "2025-09"
+}

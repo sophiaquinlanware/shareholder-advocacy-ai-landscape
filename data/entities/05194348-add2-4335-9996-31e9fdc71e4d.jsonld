@@ -10,15 +10,14 @@
  "description": "Private investment entity represented by Proxy Impact in filing a shareholder proposal at Digital Realty.",
  "source": "https://www.sec.gov/Archives/edgar/data/1297996/000130817926000296/dlr015307-def14a.htm",
  "orgType": "investor",
- "relationships": [
+ "coFiler": [
   {
-   "@id": "urn:uuid:b838ceb4-628b-5f1a-a8dc-b6e77461b574",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05194348-add2-4335-9996-31e9fdc71e4d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ee1e9c78-1a8b-4ea6-a517-5433f372e9a2.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000130817926000296/dlr015307-def14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ee1e9c78-1a8b-4ea6-a517-5433f372e9a2.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0dd0a07b-b7c8-4ab9-bc9e-2dc726cf8ac4.jsonld"
   }
  ]
 }

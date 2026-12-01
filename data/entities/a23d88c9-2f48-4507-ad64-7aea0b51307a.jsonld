@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a23d88c9-2f48-4507-ad64-7aea0b51307a.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,24 +13,12 @@
  "source": "https://www.shareholderrightsgroup.com/",
  "orgType": "coalition",
  "website": "https://www.ussif.org/",
- "relationships": [
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:2215f8d1-ecff-5e8a-bc3c-651d07c3d013",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e52e92a-2050-472c-be4c-04a56588304a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a23d88c9-2f48-4507-ad64-7aea0b51307a.jsonld",
-   "source": "https://www.ussif.org/about/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/290e359d-c668-4d2f-8dc0-804d8da50ddb.jsonld"
   },
   {
-   "@id": "urn:uuid:3dcf2c65-559d-569b-8195-80d052d38283",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/39330c00-8d9b-4e04-a3e5-2b2f92a8df98.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a23d88c9-2f48-4507-ad64-7aea0b51307a.jsonld",
-   "source": "https://www.ussif.org/about/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8f1abdbc-4997-46b1-bed0-4019ff1dcb7e.jsonld"
   }
  ]
 }

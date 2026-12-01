@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb086c48-fc88-4cc8-9753-08ff529f7e6f.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,60 +12,48 @@
  "source": "https://www.most.gov.cn/",
  "jurisdiction": "China",
  "website": "https://www.most.gov.cn/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:55b1cd9f-f36c-5b89-a4c4-0a5950399bd8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb086c48-fc88-4cc8-9753-08ff529f7e6f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f0bf7d1d-30be-4749-b7ef-25029e26cf65.jsonld",
-   "source": "https://www.most.gov.cn/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9b2c7cac-6b5f-4f2a-807e-89ff3c63024f.jsonld"
   },
   {
-   "@id": "urn:uuid:c3658826-e2be-5880-adb9-20576a55d92f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb086c48-fc88-4cc8-9753-08ff529f7e6f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9b2c7cac-6b5f-4f2a-807e-89ff3c63024f.jsonld",
-   "source": "https://www.most.gov.cn/kjbgz/201906/t20190617_147107.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e911e9e5-59c2-4258-bff5-501f355a91ae.jsonld"
   },
   {
-   "@id": "urn:uuid:7059ba49-9a22-5fae-99b5-d667c83e2695",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb086c48-fc88-4cc8-9753-08ff529f7e6f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e911e9e5-59c2-4258-bff5-501f355a91ae.jsonld",
-   "source": "https://www.most.gov.cn/kjbgz/202109/t20210926_177063.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld"
   },
   {
-   "@id": "urn:uuid:0329ebbe-6b3e-5927-af92-8c9610521d1c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb086c48-fc88-4cc8-9753-08ff529f7e6f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
-   "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ab4060b2-6082-4cb8-8d0b-d26a0aa37d00.jsonld"
   },
   {
-   "@id": "urn:uuid:d2e51e3d-27f2-56a0-84e9-3d79dc702e08",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb086c48-fc88-4cc8-9753-08ff529f7e6f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ab4060b2-6082-4cb8-8d0b-d26a0aa37d00.jsonld",
-   "source": "https://www.gov.cn/zhengce/zhengceku/202310/content_6908045.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1c2bfc02-5d7b-41cf-a89b-19ca595bb86c.jsonld"
+  }
+ ],
+ "partOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f0bf7d1d-30be-4749-b7ef-25029e26cf65.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1956fd8a-905c-4c03-971c-4fe01b79ab21.jsonld"
   },
   {
-   "@id": "urn:uuid:a40275f2-ed3a-5004-8e2f-603a378d89c4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb086c48-fc88-4cc8-9753-08ff529f7e6f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1c2bfc02-5d7b-41cf-a89b-19ca595bb86c.jsonld",
-   "source": "https://www.mofcom.gov.cn/zcfb/blgg/gg/2026/art/2026/art_05e2643a8ca04eb9adf9dd0542991fe4.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2da2846a-f52e-4209-8fdd-243deebb89a8.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3713b881-f627-40de-b9de-0847eb995c75.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/86301f67-9199-49ea-9edf-d022c797b6a4.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bba6626e-a184-46fd-9cb5-49aa107db235.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/da69df92-de7e-4c78-819b-a6be4dfa2ad2.jsonld"
   }
  ]
 }

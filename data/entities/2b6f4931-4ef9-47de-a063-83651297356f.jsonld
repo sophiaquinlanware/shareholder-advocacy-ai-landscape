@@ -14,15 +14,9 @@
  "kind": "response",
  "actor": "Amazon",
  "jurisdiction": "US federal",
- "relationships": [
+ "hasParticipation": [
   {
-   "@id": "urn:uuid:5169b105-e199-59b1-826d-cc526ce2b112",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2b6f4931-4ef9-47de-a063-83651297356f.jsonld",
-   "source": "https://www.aboutamazon.com/news/policy-news-views/we-are-implementing-a-one-year-moratorium-on-police-use-of-rekognition"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/deca352f-0c2b-4cc3-bf15-642fe681ceb2.jsonld"
   }
  ]
 }

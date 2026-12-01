@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/da69df92-de7e-4c78-819b-a6be4dfa2ad2.jsonld",
+ "@type": [
+  "vocab:OrganizationalUnit",
+  "vocab:Relationship"
+ ],
+ "uuid": "da69df92-de7e-4c78-819b-a6be4dfa2ad2",
+ "relation": "vocab:partOf",
+ "relationLabel": "part of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bb086c48-fc88-4cc8-9753-08ff529f7e6f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f0bf7d1d-30be-4749-b7ef-25029e26cf65.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.most.gov.cn/"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2d1f97b9-a3a0-4a26-9680-19600d827f38.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "2d1f97b9-a3a0-4a26-9680-19600d827f38",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/134c299a-8b89-4d15-b5c9-5c353b1cf19c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d416d9ea-58a2-45f5-a74b-69cae9c51504.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://openai.com/index/updating-our-preparedness-framework/",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

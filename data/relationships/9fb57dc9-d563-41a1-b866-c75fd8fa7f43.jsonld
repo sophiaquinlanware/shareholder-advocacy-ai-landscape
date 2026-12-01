@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9fb57dc9-d563-41a1-b866-c75fd8fa7f43.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "9fb57dc9-d563-41a1-b866-c75fd8fa7f43",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe34219b-476f-4af0-8ecc-a9303fa2c853.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea61331e-5d3d-45bd-b392-af9eaad9846c.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.responsibleinvestment.org/events-news/conference/speaker/jeremy-hubbard"
+  }
+ ]
+}

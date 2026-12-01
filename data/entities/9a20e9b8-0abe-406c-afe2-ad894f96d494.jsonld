@@ -11,15 +11,14 @@
  "source": "https://www.sec.gov/Archives/edgar/data/320187/000121465924014213/o812245px14a6g.htm",
  "orgType": "asset owner",
  "website": "https://www.pggm.nl",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:88908c8a-48bf-523c-8673-f1d31d1c9740",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9a20e9b8-0abe-406c-afe2-ad894f96d494.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fc272b90-4a22-49ff-a448-fe82d0e9e4f7.jsonld"
   }
  ]
 }

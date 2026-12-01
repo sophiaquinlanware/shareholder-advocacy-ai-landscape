@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/31bb0e88-4a29-41fd-b304-194cc11a9313.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "31bb0e88-4a29-41fd-b304-194cc11a9313",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b9d62f9-5f35-4fd6-a1e4-4dec31663eca.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b494049-0feb-4eb3-8e15-f558627e8688.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.responsibleinvestment.org/events-news/conference/speaker/colleen-raab-smith"
+  }
+ ]
+}

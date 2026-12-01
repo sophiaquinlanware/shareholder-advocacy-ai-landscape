@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,177 +12,123 @@
  "source": "https://commission.europa.eu/",
  "jurisdiction": "EU",
  "website": "https://commission.europa.eu/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:1da5f2e4-0ce3-5635-8697-3216164fa73f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8f17845-fac5-49f8-a680-16a962bae99a.jsonld",
-   "source": "https://commission.europa.eu/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fa392044-3649-4eb0-8c3f-b24b96baab8d.jsonld"
   },
   {
-   "@id": "urn:uuid:8c827fcb-a834-5104-92b8-44cd68731c43",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e199ffe2-4375-499a-a470-4f94ecb460ff.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/policies/ai-office"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a64c171-b642-490e-b4bc-eae4c141766a.jsonld"
   },
   {
-   "@id": "urn:uuid:41b44f74-fe97-58b3-a356-096ea4255517",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fa392044-3649-4eb0-8c3f-b24b96baab8d.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/ethics-guidelines-trustworthy-ai"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae07d5eb-2554-45f8-99d9-e4817103a8f7.jsonld"
   },
   {
-   "@id": "urn:uuid:d897ae42-6f7d-536d-84c8-4f87dacee74f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a64c171-b642-490e-b4bc-eae4c141766a.jsonld",
-   "source": "https://ec.europa.eu/commission/presscorner/detail/en/ip_20_273"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f22563c6-56f2-452a-ad19-85d2dc47b2f9.jsonld"
   },
   {
-   "@id": "urn:uuid:29f94ff8-0c5a-56fe-aa98-6462c66d69c0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae07d5eb-2554-45f8-99d9-e4817103a8f7.jsonld",
-   "source": "https://ec.europa.eu/commission/presscorner/detail/en/IP_21_1682"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/46c8e4f8-3642-470b-b6fe-ce3a82141938.jsonld"
   },
   {
-   "@id": "urn:uuid:e99e7bb9-5266-5c08-a335-226f82e13b62",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f22563c6-56f2-452a-ad19-85d2dc47b2f9.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/policies/dsa-impact-platforms"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8383c44-5a40-450e-93f6-ae054d772927.jsonld"
   },
   {
-   "@id": "urn:uuid:ca3338f1-4e9f-50e3-881c-b5e8a97b5ea9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/46c8e4f8-3642-470b-b6fe-ce3a82141938.jsonld",
-   "source": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld"
   },
   {
-   "@id": "urn:uuid:3a860dc5-b132-5699-a5f0-1d37ba31c9ae",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8383c44-5a40-450e-93f6-ae054d772927.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-providers-vlops-and-vloses-mitigation-systemic-risks-electoral-processes"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d403a607-c96c-4a73-972b-2fbd66fe960a.jsonld"
   },
   {
-   "@id": "urn:uuid:e4b73dc8-99e6-5b2e-ad02-95f4628e81c6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
-   "source": "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d38bcd83-40c8-45d2-ab3d-660c8519ebad.jsonld"
   },
   {
-   "@id": "urn:uuid:17b21cde-de81-5c41-9ca7-dd331360cd4d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d403a607-c96c-4a73-972b-2fbd66fe960a.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-prohibited-ai-practices"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fb1813bc-bc18-45f9-ba18-89eb30b869ba.jsonld"
   },
   {
-   "@id": "urn:uuid:7b804e2e-6e9c-5c1a-9354-0547964296fa",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d38bcd83-40c8-45d2-ab3d-660c8519ebad.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/faqs/ai-continent-action-plan-qa"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b955075-5e1e-45b5-b327-c52d645a7e2b.jsonld"
   },
   {
-   "@id": "urn:uuid:7c6da6b3-7420-55b1-a154-0f801f5299d6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fb1813bc-bc18-45f9-ba18-89eb30b869ba.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-protection-minors"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec22455c-64c5-493a-b0e7-b424469c911e.jsonld"
   },
   {
-   "@id": "urn:uuid:e929a98f-7f81-5025-8139-caf488c79062",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b955075-5e1e-45b5-b327-c52d645a7e2b.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/news/eu-rules-general-purpose-ai-models-start-apply-bringing-more-transparency-safety-and-accountability"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25bfdaa3-0e08-4d2e-9407-a404570b7c42.jsonld"
   },
   {
-   "@id": "urn:uuid:4fda9249-5cba-5bd6-a871-b21db08f5021",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec22455c-64c5-493a-b0e7-b424469c911e.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/policies/data-act"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b8ab80f-d762-47c3-a134-1156cc0c5f66.jsonld"
   },
   {
-   "@id": "urn:uuid:87790a71-d48c-5018-b1c2-dafb4ae05be5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25bfdaa3-0e08-4d2e-9407-a404570b7c42.jsonld",
-   "source": "https://www.euronews.com/2025/11/19/european-commission-delays-full-implementation-of-ai-act-to-2027"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0ea8c9-fc5b-4cdc-852b-a479f457b979.jsonld"
   },
   {
-   "@id": "urn:uuid:888c4124-4eb8-581a-8477-46a7312bdc6c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b8ab80f-d762-47c3-a134-1156cc0c5f66.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/news/commission-investigates-grok-and-xs-recommender-systems-under-digital-services-act"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1bafff1-1fe8-4644-a7a1-98b03e81f98d.jsonld"
   },
   {
-   "@id": "urn:uuid:93ec2f91-0045-5bc0-b5ae-428af453fa35",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0ea8c9-fc5b-4cdc-852b-a479f457b979.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failing-prevent-minors-under-13"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a01e63e6-1781-416b-912e-6eb83cd1ab6c.jsonld"
+  }
+ ],
+ "partOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8f17845-fac5-49f8-a680-16a962bae99a.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2cc1aa9e-7ca2-457d-975a-280429aeddad.jsonld"
   },
   {
-   "@id": "urn:uuid:f5f9e943-c9f1-5dd9-8e24-25385d00b214",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1bafff1-1fe8-4644-a7a1-98b03e81f98d.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/proposal-cloud-and-ai-development-act-cada"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/319e37fb-e9a4-4bf6-8e11-a216d031371e.jsonld"
   },
   {
-   "@id": "urn:uuid:13f71f13-9f65-5b60-b79a-8e2c6239a219",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a01e63e6-1781-416b-912e-6eb83cd1ab6c.jsonld",
-   "source": "https://commission.europa.eu/news-and-media/news/making-data-centres-energy-efficient-thanks-new-eu-rating-system-2026-09-21_en"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/35482591-0cef-44eb-af23-d79639a5cfd9.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3e579b78-03a1-46c7-8fe9-a3a8c270ebca.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3fe8b7b1-474a-4b53-9c00-23195fba0b75.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6442c645-530d-4ee5-846f-39b853d3123f.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6c6a01d9-68b2-477f-b582-8ab60ca4423d.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/815b1491-46c1-4430-aae0-82d5edf16d46.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/95d8c98d-c9f6-4db4-a940-8c0caa63416d.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9dcfccba-165e-461c-91b5-e2a18a383669.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/af226215-93c3-45fe-be49-7056be5878c2.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b4aa4428-5f9d-4dd6-9687-31c4c2e0b2bf.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bab07c3b-0b91-4c4e-8f28-3d1541f70675.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c132e076-b27c-4a7a-b554-8b12ce2c91ba.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c5a6b301-4224-4ba5-986c-b55f14c49f89.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e5a17619-5464-43a7-a118-dcc3c694546f.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ea6434b6-cd69-47f8-b38d-c142a61f6d3f.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0c80bd8e-3700-4b75-aea9-cb59c63d5d66.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/334a4967-5dbf-4918-a4c4-b3eda641de0f.jsonld"
   }
  ]
 }

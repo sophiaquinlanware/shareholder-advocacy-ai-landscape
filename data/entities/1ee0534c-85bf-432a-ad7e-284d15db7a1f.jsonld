@@ -14,25 +14,14 @@
  "kind": "response",
  "actor": "SEC Commissioner Caroline Crenshaw",
  "jurisdiction": "US federal",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:201519e2-2724-51f5-9fc6-a24bc1fbe660",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1ee0534c-85bf-432a-ad7e-284d15db7a1f.jsonld",
-   "source": "https://www.sec.gov/newsroom/speeches-statements/crenshaw-statement-staff-legal-bulletin-14m-021225"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9df3ee8c-cb8f-4bdb-af9a-21ca2bc62008.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:0eb7b991-de00-5881-b305-0cb016f20f75",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65b0a1c5-d22a-495c-b764-8f3b7dfd6b11.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1ee0534c-85bf-432a-ad7e-284d15db7a1f.jsonld",
-   "source": "https://www.sec.gov/newsroom/speeches-statements/crenshaw-statement-staff-legal-bulletin-14m-021225",
-   "explanation": "Commissioner issued a dissenting statement the day SLB 14M was released."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/37c3c41a-247b-4d39-a983-69aecf535ed1.jsonld"
   }
  ]
 }

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d423f3cb-6582-4856-b36e-a975e39dea5b.jsonld",
+ "@type": [
+  "vocab:ProfessionalTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "d423f3cb-6582-4856-b36e-a975e39dea5b",
+ "relation": "vocab:colleague",
+ "relationLabel": "colleague",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9480b61c-7895-42ef-8199-6d4eb6dab8c2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0744b9d5-907c-44af-9877-ddbc47f15de7.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.robeco.com/en-uk/insights/2026/01/new-engagement-themes-for-2026-to-cover-climate-and-ai",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d35a411-50c8-4d2d-96fb-3a7d44f7cb34.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,24 +12,24 @@
  "source": "https://www.whitehouse.gov/omb/",
  "jurisdiction": "US",
  "website": "https://www.whitehouse.gov/omb/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:854a0eaa-da09-5caf-9e83-fbd5ffed6043",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d35a411-50c8-4d2d-96fb-3a7d44f7cb34.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "source": "https://www.whitehouse.gov/omb/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be3a28ac-43e3-48b5-b152-a32012a7e5c0.jsonld"
+  }
+ ],
+ "partOf": [
   {
-   "@id": "urn:uuid:3c7933ce-1488-5a9c-9dfd-377d4417d117",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d35a411-50c8-4d2d-96fb-3a7d44f7cb34.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be3a28ac-43e3-48b5-b152-a32012a7e5c0.jsonld",
-   "source": "https://www.whitehouse.gov/wp-content/uploads/2024/03/M-24-10-Advancing-Governance-Innovation-and-Risk-Management-for-Agency-Use-of-Artificial-Intelligence.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/503a4dcb-56c8-4754-9aa0-61c4efa47155.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a20efc9b-7e44-4d00-ba09-49d8a42615a0.jsonld"
   }
  ]
 }

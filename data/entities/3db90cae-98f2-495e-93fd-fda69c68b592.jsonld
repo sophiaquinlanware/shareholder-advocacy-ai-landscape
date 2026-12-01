@@ -11,24 +11,12 @@
  "source": "https://www.msbi.us/staff",
  "orgType": "public pension",
  "website": "https://www.msbi.us",
- "relationships": [
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:ca5402d1-f2fd-51d2-9202-506831eb2fbb",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e44761d-a18f-4f46-8726-ee63e8d3bf47.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3db90cae-98f2-495e-93fd-fda69c68b592.jsonld",
-   "source": "https://www.msbi.us/staff"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c85fb68f-2c4e-42cb-91f6-00448014b31d.jsonld"
   },
   {
-   "@id": "urn:uuid:a22568f4-2b32-5738-81b6-40064b43a955",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b532d4bc-6e57-41c8-aba1-95c511447031.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3db90cae-98f2-495e-93fd-fda69c68b592.jsonld",
-   "source": "https://www.msbi.us/staff"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dfc6d417-538a-456b-a2b7-3e6d561182d0.jsonld"
   }
  ]
 }

@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ce6d7098-ad38-43c0-899a-54765cd4b0f0.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "ce6d7098-ad38-43c0-899a-54765cd4b0f0",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b95bb454-d1f2-4866-baeb-38ace0555179.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/55644139-89e9-4c88-9355-264d8312b14a.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://adflegal.org/press-release/in-4th-year-adf-business-index-sets-new-high-water-marks-for-engagement-wins-across-corporate-america/"
+  }
+ ]
+}

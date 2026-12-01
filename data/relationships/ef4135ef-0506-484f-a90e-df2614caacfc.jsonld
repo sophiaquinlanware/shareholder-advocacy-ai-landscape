@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ef4135ef-0506-484f-a90e-df2614caacfc.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "ef4135ef-0506-484f-a90e-df2614caacfc",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60692276-5907-4d91-9bc2-b5766e0d0ddb.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fecc1c21-eb9d-41ee-8ec1-65016ba0413d.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.ussif.org/events-and-networking/us-sif-ny-climate-week-event-stewarding-the-ai-transition-governance-innovation-and-long-term-value"
+  }
+ ]
+}

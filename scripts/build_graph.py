@@ -27,6 +27,8 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_jsonld  # noqa: E402
+import relations  # noqa: E402
+import relationship_ids  # noqa: E402
 import entity_ids  # noqa: E402
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -55,6 +57,8 @@ def similar(a, b, cutoff=0.5):
 
 
 def main():
+    global REL, REL_ALIAS
+    REL, REL_ALIAS = relations.load()
     nodes, edges = {}, []
 
     def node(id_, **kw):
@@ -345,9 +349,8 @@ def main():
     # Research and advocacy organizations, company and lab responses, and their sourced ties
     # (data/stakeholders.json; docs/plans/2026-11-28-stakeholder-map.md). A tie's relation must be one of the fixed
     # list, and both its ends must exist; anything else stops the build, so no unsourced kind of claim slips in.
-    STAKE_RELATIONS = {"signed", "published", "evaluated", "announced a partnership with", "testified at",
-                       "submitted comments on", "helped draft", "published a critique of", "publicly supported",
-                       "member of", "responded to", "addresses the same issue as"}
+    # The allowed relations are those marked "stakeholder" in the relation registry (data/relations.json).
+    STAKE_RELATIONS = {a for r in REL.values() if r.get("stakeholder") for a in r.get("aliases", [])}
     sh = load("stakeholders.json") or {}
     for o in sh.get("organizations", []):
         node(o["id"], type="organization", layer="organizations", label=o["name"], org_type=o.get("org_type"),
@@ -462,10 +465,32 @@ def main():
     for note in entity_ids.assign(nodes):
         print("  " + note)
 
+    # Every edge's wording maps to a permanent relation key (data/relations.json); unknown wording stops the build.
+    # Each relationship then gets its permanent UUID (data/relationship_ids.json): identity = subject UUID | relation
+    # | object UUID | date, so edges that are the same fact from several sources share one relationship.
+    unknown = sorted({e["type"] for e in edges if e["type"] not in REL_ALIAS})
+    if unknown:
+        raise SystemExit("Relations not in data/relations.json (add them, or an alias): " + "; ".join(unknown))
+    keys = []
+    for e in edges:
+        k = REL_ALIAS[e["type"]]
+        e["relation"], e["relation_label"] = k, REL[k]["label"]
+        e["_identity"] = relationship_ids.identity(nodes[e["source"]]["uuid"], k, nodes[e["target"]]["uuid"],
+                                                   relationship_ids.norm_date(e))
+        keys.append(e["_identity"])
+    rel_uuid, retired = relationship_ids.assign(keys)
+    for e in edges:
+        e["rel_uuid"] = rel_uuid[e.pop("_identity")]
+    merged = len(edges) - len(set(rel_uuid.values()))
+    print(f"  relationships: {len(set(rel_uuid.values()))} (from {len(edges)} edges; {merged} edges are the same fact "
+          f"as another and share its relationship){f'; {retired} retired' if retired else ''}")
+
     out = {"nodes": list(nodes.values()), "edges": edges, "coverage_by_ask": dict(cov)}
     (DATA / "graph.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     # One JSON-LD file per entity, named by its UUID (data/entities/, data/context.jsonld).
-    print(f"  entities: {build_jsonld.write(out)} JSON-LD files in data/entities/")
+    # Strip the internal identity field before saving; write the linked-data export.
+    n_ent, n_rel = build_jsonld.write(out, REL)
+    print(f"  linked data: {n_ent} entity files, {n_rel} relationship files, vocabulary in data/vocab/")
     by_type = defaultdict(int)
     for n in nodes.values():
         by_type[n["type"]] += 1

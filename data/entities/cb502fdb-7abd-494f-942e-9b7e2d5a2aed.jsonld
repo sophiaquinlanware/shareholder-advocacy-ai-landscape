@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,42 +12,36 @@
  "source": "https://www.bis.gov/",
  "jurisdiction": "US",
  "website": "https://www.bis.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:92416053-e660-56fe-a059-40e86491b8e2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4059a2f-7d69-4e47-8167-6b3fa637c9cc.jsonld",
-   "source": "https://www.bis.gov/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld"
   },
   {
-   "@id": "urn:uuid:5c8c2124-b48d-5891-a23f-a45c695a590c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
-   "source": "https://www.federalregister.gov/documents/2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/872f5360-36cf-404e-a5bc-7e6ce892d7d6.jsonld"
   },
   {
-   "@id": "urn:uuid:3c52619f-3fab-5d01-be2e-a4f8feeca808",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/872f5360-36cf-404e-a5bc-7e6ce892d7d6.jsonld",
-   "source": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/41c4191f-177b-4381-9c02-d02e26c92ade.jsonld"
+  }
+ ],
+ "partOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4059a2f-7d69-4e47-8167-6b3fa637c9cc.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4fce58e2-facf-4ef6-bf5b-a29aa6a18703.jsonld"
   },
   {
-   "@id": "urn:uuid:1b89e676-634d-533b-a79f-da19a7b0a17d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/41c4191f-177b-4381-9c02-d02e26c92ade.jsonld",
-   "source": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b31f3284-8f02-4e6f-a1c0-8b352ac72675.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d2d6dbae-b151-4cac-95d1-cca1004ccb06.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c75ddaf4-129d-4ba3-bafd-3d57b3974512.jsonld"
   }
  ]
 }

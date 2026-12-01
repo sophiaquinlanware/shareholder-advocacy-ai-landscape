@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/11043e76-95d6-470c-bb7a-85e48d20774b.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "11043e76-95d6-470c-bb7a-85e48d20774b",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/05518509-49f9-4ed4-8e5b-15c14af0f1e4.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://sec.gov/newsroom/speeches-statements/corpfin-statement-rule-14a-8-process-081426",
+   "explanation": "The August statement extended the pause to all no-action requests, including (i)(1), until the Division announces otherwise."
+  }
+ ]
+}

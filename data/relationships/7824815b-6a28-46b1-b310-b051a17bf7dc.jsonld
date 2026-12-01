@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7824815b-6a28-46b1-b310-b051a17bf7dc.jsonld",
+ "@type": [
+  "vocab:PositionStatement",
+  "vocab:Relationship"
+ ],
+ "uuid": "7824815b-6a28-46b1-b310-b051a17bf7dc",
+ "relation": "vocab:publishedCritiqueOf",
+ "relationLabel": "published a critique of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/117be2fb-bab0-41b9-89e1-f5cc31000d00.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://safe.ai/news/anthropic-is-not-a-safe-ai-company",
+   "note": "CAIS press release saying it joined the MisAnthropic Statement; the quote is the statement's text as reproduced there.",
+   "quote": "Anthropic is not a safe AI company, and we must reject its reckless attempt to amass power in the name of the greater good.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": "2026-11-18"
+}

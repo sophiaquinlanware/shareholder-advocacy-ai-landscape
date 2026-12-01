@@ -14,25 +14,19 @@
  "kind": "policy",
  "actor": "Texas Legislature; Governor Abbott",
  "jurisdiction": "Texas",
- "relationships": [
+ "citedBy": [
   {
-   "@id": "urn:uuid:9f88caad-cddc-50ba-93bb-26d9af13cb8c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3a324fc-0b6a-4cb0-9b0e-2d976f8cd66c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/624eeb8c-9b17-482e-a04b-5caee53fc02f.jsonld",
-   "source": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB01057F.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld"
+  }
+ ],
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:d9e41293-e6ae-5105-b959-cae0edb9f95c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/624eeb8c-9b17-482e-a04b-5caee53fc02f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd420bb7-0bd0-4028-9748-19337601ae27.jsonld",
-   "source": "https://corpgov.law.harvard.edu/2026/09/23/sec-proposes-to-rescind-rule-14a-8/",
-   "explanation": "Release notes Texas is the only state with a shareholder proposal law."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3054d0a0-33b1-4af7-87c2-f539f12e6df7.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6fcace8c-8581-40a3-a5fa-f77e23ae4230.jsonld"
   }
  ]
 }

@@ -9,130 +9,61 @@
  "label": "BNP Paribas Asset Management (incl. AXA IM)",
  "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
  "orgType": "investor",
- "relationships": [
+ "engagedDirectly": [
   {
-   "@id": "urn:uuid:a575950f-c516-57ca-bd4d-d03f192faea8",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
-   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
-   "date": "2024-04",
-   "note": "Listed as BNP Paribas Asset Management (April 2024, before the AXA IM acquisition)"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
   },
   {
-   "@id": "urn:uuid:25a133bf-9ce1-59cc-a457-a68e8ae1597b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-   "steps": [
-    {
-     "date": "2025",
-     "title": "Initial conversation with Microsoft about its overall AI risk management approach and its management of data centre energy and water use",
-     "source_url": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-     "source_page": "61"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld"
   },
   {
-   "@id": "urn:uuid:a5d3b6d2-0823-576b-804f-79cd5952762f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
-   "source": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-   "steps": [
-    {
-     "date": "2025",
-     "title": "Encouraged Apple to revise policies and procedures that protect children from generative AI products sold through the App Store, raising concerns about third-party AI companion apps",
-     "source_url": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-     "source_page": "61"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96280666-e11d-4be8-9eb5-944bbeab8064.jsonld"
   },
   {
-   "@id": "urn:uuid:14639323-b162-5ad2-b5d3-8676c3de22eb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:soughtEngagement",
-   "relationLabel": "sought engagement",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-   "note": "as part of a coalition of investors managing US$3.9 trillion",
-   "steps": [
-    {
-     "date": "2025",
-     "title": "Continued to seek a meeting with Meta, as part of a coalition of investors managing US$3.9 trillion, on responsible AI, content moderation and child safety (no meeting reported)",
-     "source_url": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-     "source_page": "61"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71ed7db5-8319-4aae-adf2-166d3f2afd57.jsonld"
+  }
+ ],
+ "memberOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld"
+  }
+ ],
+ "soughtEngagement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2c55a95c-4c4d-44ac-8e64-9975001b7073.jsonld"
   },
   {
-   "@id": "urn:uuid:e5e6d11c-3739-5e81-8cf0-64a72ed0bd2f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96280666-e11d-4be8-9eb5-944bbeab8064.jsonld",
-   "source": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-   "steps": [
-    {
-     "date": "2025",
-     "title": "Spoke with Alibaba about international investor expectations for responsible AI governance; Alibaba acknowledged the need to clarify overlapping committee structures for Board-level oversight",
-     "source_url": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-     "source_page": "61"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cd8f931e-11c9-4ec9-a70f-621216fd9b54.jsonld"
   },
   {
-   "@id": "urn:uuid:fbcd96c8-6555-53bb-9290-5aa928bd6f90",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71ed7db5-8319-4aae-adf2-166d3f2afd57.jsonld",
-   "source": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-   "steps": [
-    {
-     "date": "2025",
-     "title": "Spoke with Tencent about international investor expectations for responsible AI governance; shared Microsoft's AI Transparency Report as a best-practice example",
-     "source_url": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-     "source_page": "61"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dd9f973e-0452-4ce2-b423-28bba8290924.jsonld"
+  }
+ ],
+ "hasEngagement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/003e3476-5b79-40a2-abaf-20bcd1e24654.jsonld"
   },
   {
-   "@id": "urn:uuid:50906706-ba55-52d9-a682-5397bde5d6dc",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba78ac96-6bb0-4fdc-8ea3-78c75fb43ee6.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "source": "https://www.bnpparibas-am.com/en/press/mediaroom-en-bnp-paribas-asset-management-unveils-its-2026-annual-general-meeting-season-review-underpinned-by-its-unified-voting-policy/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/31c5a10b-ddd5-415d-8663-bdf3d9127332.jsonld"
   },
   {
-   "@id": "urn:uuid:902be602-b6de-5e6e-b6a2-85f5f5333cc3",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6cc24d02-10d0-46e5-8bb2-3022eae21454.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "source": "https://www.axa-im.com.au/sites/au/files/2026-06/BNPP%2BAM%2BSustainability%2BReport%2B2025_AU%20disclaime.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ade842d2-14da-4098-ab55-e79156ac70d3.jsonld"
   },
   {
-   "@id": "urn:uuid:845ccf94-34a8-5b17-9ef5-3c3bd49b5836",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eb7795e5-8777-4b5c-a648-64078c923161.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "source": "https://www.climateaction100.org/about/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c6c01d91-4570-4434-bab3-4b375410ae37.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e1da1634-44f5-41d5-a971-0737d21a2726.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1713d031-a6e6-41d8-b446-29c86a21ec0c.jsonld"
   }
  ]
 }

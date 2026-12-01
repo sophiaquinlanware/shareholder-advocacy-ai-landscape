@@ -14,25 +14,19 @@
  "kind": "rule",
  "actor": "Colorado General Assembly; Governor Jared Polis",
  "jurisdiction": "Colorado",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:7bba5208-e757-5383-8dd6-21077c9ff088",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12bebcf-1e5c-488a-80d9-cf614322d592.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90884c1a-2ebc-43cf-b3e2-4a65ffc2a1d1.jsonld",
-   "source": "https://leg.colorado.gov/bills/sb24-205"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld"
+  }
+ ],
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:d4c1f8b2-18ed-5fb2-910d-0fd7a64a4e96",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90884c1a-2ebc-43cf-b3e2-4a65ffc2a1d1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld",
-   "source": "https://www.akingump.com/en/insights/ai-law-and-regulation-tracker/colorado-postpones-implementation-of-colorado-ai-act-sb-24-205",
-   "explanation": "The 2025 special session delayed SB 24-205's effective date to June 30, 2026."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3a142e7f-e50a-49b7-b7cf-92b83f078212.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/11036081-05a3-4f8a-b4f2-49ea949cb431.jsonld"
   }
  ]
 }

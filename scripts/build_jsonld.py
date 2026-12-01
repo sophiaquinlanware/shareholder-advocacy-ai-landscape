@@ -1,47 +1,68 @@
-"""One JSON-LD file per entity in the graph (docs/plans/2026-11-30-entity-jsonld.md).
+"""Linked-data export of the graph (docs/plans/2026-11-30-entity-jsonld.md and 2026-11-30-relation-registry.md).
 
-Writes data/context.jsonld (the shared @context), data/entities/<uuid>.jsonld (one per entity, named by its permanent
-UUID) and data/entities/index.jsonld (every entity, with its UUID, current id, label and type). Called at the end of
-scripts/build_graph.py, so the export always matches data/graph.json.
-
-Vocabulary: the Common Impact Data Standard (CIDS 3.2.1) for organizations and people, W3C ORG for membership,
-PROV for sources, schema.org and Dublin Core for common fields, and this site's own namespace (vocab:) for what CIDS
-does not cover: shareholder proposals, filings, votes, holdings, policy events, responses and the stakeholder relations.
-Each relationship is written as a statement node of its own, so it can carry its source, quote, date and review
-status; the entity at the other end is referred to by its UUID-based address, which survives renames.
+Writes, from data/graph.json and the relation registry (data/relations.json):
+  data/vocab/vocab.jsonld, data/vocab/index.html   this site's vocabulary: every relation (owl:ObjectProperty with
+                                                   label, definition, parents, inverse, domain/range "includes") and
+                                                   every class; terms are hash IRIs under data/vocab/#
+  data/context.jsonld                              the shared @context
+  data/entities/<uuid>.jsonld                      one file per entity (permanent entity UUID): its properties, the
+                                                   plain "shortcut" statements it is the subject of (for example
+                                                   memberOf), and links to every relationship node it takes part in
+  data/relationships/<uuid>.jsonld                 one file per relationship (permanent relationship UUID), typed by
+                                                   its relationship class, with subject, relation, object, date and
+                                                   every source and quote behind it (the W3C ORG / PROV qualified
+                                                   relation pattern; rdf:reifies in RDF 1.2 is the planned mapping)
+  data/entities/index.jsonld                       every entity, with its UUID, current id, label and type
+  data/graph.jsonld                                everything in one @graph, so nobody has to crawl the files
+Vocabularies reused: the Common Impact Data Standard (CIDS 3.2.1), W3C ORG, PROV-O, schema.org, Dublin Core, SKOS, OWL.
 """
 
+import html
 import json
 import re
 import shutil
-import uuid
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 SITE = "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/"
 ENT = SITE + "data/entities/"
-VOCAB = SITE + "vocab#"
+RELS = SITE + "data/relationships/"
+VOCAB = SITE + "data/vocab/#"
 
+# Entity type -> classes. The first class is used for schema:domainIncludes / rangeIncludes in the vocabulary.
 TYPES = {
     "company": ["cids:Organization", "schema:Corporation"],
-    "lab": ["cids:Organization", "vocab:FrontierLab"],
-    "coalition": ["cids:Organization", "org:OrganizationalCollaboration"],
+    "lab": ["vocab:FrontierLab", "cids:Organization"],
+    "coalition": ["vocab:Coalition", "cids:Organization", "org:OrganizationalCollaboration"],
     "investor": ["cids:FinancialOrganization"],
     "person": ["cids:Person", "schema:Person"],
     "proposal": ["vocab:ShareholderProposal"],
     "policy": ["vocab:PolicyEvent"],
     "response": ["vocab:Response"],
     "public": ["vocab:PublicEvent"],
-    "regulator": ["cids:Organization", "schema:GovernmentOrganization"],
+    "regulator": ["vocab:GovernmentBody", "cids:Organization", "schema:GovernmentOrganization"],
+    "organization": ["vocab:ResearchOrAdvocacyOrganization", "cids:SocialPurposeOrganization"],
 }
 ORG_KIND = {
     "standards body": ["cids:StandardsOrganization"],
-    "government AI safety institute": ["cids:Organization", "schema:GovernmentOrganization"],
-    "industry body": ["cids:Organization"],
+    "government AI safety institute": ["schema:GovernmentOrganization"],
 }
-RELATIONS = {"member of": "org:memberOf", "works at": "schema:worksFor"}
-# Node fields that become plain properties; everything else on a node (layout and display helpers) is left out.
+SITE_CLASSES = {
+    "FrontierLab": ("frontier AI lab", "An organization that develops frontier AI models.", ["cids:Organization"]),
+    "Coalition": ("coalition", "A group of investors or organizations acting together.", ["cids:Organization", "org:OrganizationalCollaboration"]),
+    "ShareholderProposal": ("shareholder proposal", "A proposal put to a company's shareholders.", []),
+    "PolicyEvent": ("policy event", "A law, rule, ruling or government action.", []),
+    "Response": ("response", "A report, commitment, statement or action by a company, lab or organization.", []),
+    "PublicEvent": ("public event", "A public event recorded on the map.", []),
+    "GovernmentBody": ("government body", "A regulator or other government body.", ["cids:Organization", "schema:GovernmentOrganization"]),
+    "ResearchOrAdvocacyOrganization": ("research or advocacy organization", "A nonprofit, university centre, institute or standards body working on AI.", ["cids:Organization"]),
+    "Relationship": ("relationship", "A qualified relationship: one fact linking a subject to an object, with its date and sources. Planned RDF 1.2 mapping: rdf:reifies.", []),
+    "Evidence": ("evidence", "One source behind a relationship, with its quote and review status.", ["prov:Entity"]),
+}
 SKIP = {"id", "uuid", "type", "label", "layer", "degree", "source_url", "description"}
+EDGE_FIELDS = ("revenue_share", "deal", "steps", "proposals", "weight", "explanation", "context", "description",
+               "value_usd", "pct_of_portfolio", "strength", "reported_by", "activity", "topic", "members_named",
+               "proposal_ids", "derived")
 
 
 def camel(s):
@@ -50,95 +71,168 @@ def camel(s):
 
 
 def types_for(n):
-    if n["type"] == "organization":
-        return ORG_KIND.get(n.get("kind"), ["cids:SocialPurposeOrganization"]) + ["vocab:ResearchOrAdvocacyOrganization"]
-    return TYPES.get(n["type"], ["vocab:Entity"])
+    base = TYPES.get(n["type"], ["vocab:Entity"])
+    return base + ORG_KIND.get(n.get("kind"), []) if n["type"] == "organization" else base
 
 
-def context(relations, fields):
+def vocabulary(rel):
+    """The site's vocabulary as JSON-LD: relations and classes."""
+    graph = [{"@id": VOCAB, "@type": "owl:Ontology", "rdfs:label": "Shareholder Advocacy AI Landscape vocabulary",
+              "rdfs:comment": "Relations and classes used by this site's data. Generated from data/relations.json."}]
+    for name, (label, definition, supers) in SITE_CLASSES.items():
+        graph.append({"@id": "vocab:" + name, "@type": "owl:Class", "rdfs:label": label, "skos:definition": definition,
+                      **({"rdfs:subClassOf": [{"@id": s} for s in supers]} if supers else {})})
+    rel_classes = sorted({r["class"] for r in rel.values() if r.get("class")})
+    for c in rel_classes:
+        if c not in SITE_CLASSES:
+            graph.append({"@id": "vocab:" + c, "@type": "owl:Class",
+                          "rdfs:label": re.sub(r"(?<!^)([A-Z])", r" \1", c).lower(),
+                          "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+                          "rdfs:subClassOf": {"@id": "vocab:Relationship"}})
+    graph.append({"@id": "vocab:qualifiedRelationship", "@type": "owl:ObjectProperty", "rdfs:label": "qualified relationship",
+                  "skos:definition": "Links an entity to a relationship node it takes part in."})
+    for c in rel_classes:
+        sup = [{"@id": "vocab:qualifiedRelationship"}] + ([{"@id": "org:hasMembership"}] if c == "Membership" else [])
+        graph.append({"@id": "vocab:has" + c, "@type": "owl:ObjectProperty", "rdfs:label": "has " + c.lower(),
+                      "skos:definition": f"Links an entity to a {c} relationship it takes part in.",
+                      "rdfs:subPropertyOf": sup, "schema:rangeIncludes": {"@id": "vocab:" + c}})
+    for k, r in rel.items():
+        t = ["owl:ObjectProperty"] + (["owl:SymmetricProperty"] if r.get("symmetric") else [])
+        d = {"@id": "vocab:" + camel(k), "@type": t, "rdfs:label": r["label"], "skos:definition": r.get("definition", ""),
+             "vocab:registryKey": k}
+        sup = [{"@id": "vocab:" + camel(p)} for p in r.get("parents", [])]
+        m = r.get("maps_to") or {}
+        if m.get("subproperty"):
+            sup.append({"@id": m["subproperty"]})
+        if sup:
+            d["rdfs:subPropertyOf"] = sup
+        if r.get("inverse_of"):
+            d["owl:inverseOf"] = {"@id": "vocab:" + camel(r["inverse_of"])}
+        elif m.get("inverse"):
+            d["owl:inverseOf"] = {"@id": m["inverse"]}
+        for side, term in (("domain", "schema:domainIncludes"), ("range", "schema:rangeIncludes")):
+            if r.get(side):
+                d[term] = [{"@id": TYPES[x][0]} for x in r[side] if x in TYPES]
+        if r.get("abstract"):
+            d["vocab:abstract"] = True
+        if r.get("basis"):
+            d["vocab:basis"] = r["basis"]
+        if r.get("class"):
+            d["vocab:relationshipClass"] = {"@id": "vocab:" + r["class"]}
+        graph.append(d)
+    return graph
+
+
+def context(fields):
     ctx = {
-        "@version": 1.1,
-        "@vocab": VOCAB,
-        "cids": "https://ontology.commonapproach.org/cids#",
-        "org": "http://www.w3.org/ns/org#",
-        "prov": "http://www.w3.org/ns/prov#",
-        "schema": "https://schema.org/",
-        "dcterms": "http://purl.org/dc/terms/",
-        "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-        "xsd": "http://www.w3.org/2001/XMLSchema#",
-        "vocab": VOCAB,
-        "uuid": "dcterms:identifier",
-        "siteId": "vocab:siteId",
-        "label": "rdfs:label",
-        "description": "dcterms:description",
+        "@version": 1.1, "@vocab": VOCAB,
+        "cids": "https://ontology.commonapproach.org/cids#", "org": "http://www.w3.org/ns/org#",
+        "prov": "http://www.w3.org/ns/prov#", "schema": "https://schema.org/", "dcterms": "http://purl.org/dc/terms/",
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "skos": "http://www.w3.org/2004/02/skos/core#",
+        "owl": "http://www.w3.org/2002/07/owl#", "xsd": "http://www.w3.org/2001/XMLSchema#", "vocab": VOCAB,
+        "uuid": "dcterms:identifier", "siteId": "vocab:siteId", "label": "rdfs:label", "description": "dcterms:description",
         "source": {"@id": "prov:wasDerivedFrom", "@type": "@id"},
-        "relationships": {"@id": "vocab:relationship", "@container": "@set"},
-        "relation": {"@id": "vocab:relation", "@type": "@vocab"},
-        "relationLabel": "vocab:relationLabel",
-        "subject": {"@id": "vocab:subject", "@type": "@id"},
-        "object": {"@id": "vocab:object", "@type": "@id"},
-        "quote": "vocab:quote",
-        "date": "dcterms:date",
-        "basis": "vocab:basis",
-        "reviewStatus": "vocab:reviewStatus",
-        "note": "rdfs:comment",
-        "proposal": {"@id": "vocab:proposal", "@type": "@id"},
+        "relation": {"@id": "vocab:relation", "@type": "@vocab"}, "relationLabel": "vocab:relationLabel",
+        "subject": {"@id": "vocab:subject", "@type": "@id"}, "object": {"@id": "vocab:object", "@type": "@id"},
+        "evidence": {"@id": "vocab:evidence", "@container": "@set"},
+        "quote": "vocab:quote", "date": "dcterms:date", "basis": "vocab:basis", "reviewStatus": "vocab:reviewStatus",
+        "note": "rdfs:comment", "proposal": {"@id": "vocab:proposal", "@type": "@id"},
     }
-    for r in sorted(relations):
-        ctx.setdefault(r.split(":")[-1] if ":" in r else r, {"@id": r, "@type": "@id"})
     for f in sorted(fields):
         ctx.setdefault(camel(f), "vocab:" + camel(f))
     return {"@context": ctx}
 
 
-def write(out):
+def vocab_html(graph):
+    esc = html.escape
+    rows = [d for d in graph if "vocab:registryKey" in d]
+    cls = [d for d in graph if d.get("@type") == "owl:Class"]
+    parents = lambda d: ", ".join(p["@id"].replace("vocab:", "") for p in d.get("rdfs:subPropertyOf", []))
+    body = "".join(f'<tr id="{esc(d["@id"][6:])}"><td><code>{esc(d["@id"][6:])}</code></td><td>{esc(d["rdfs:label"])}</td>'
+                   f'<td>{esc(d["skos:definition"])}</td><td>{esc(parents(d))}</td></tr>' for d in rows)
+    cbody = "".join(f'<tr id="{esc(d["@id"][6:])}"><td><code>{esc(d["@id"][6:])}</code></td><td>{esc(d["rdfs:label"])}</td>'
+                    f'<td>{esc(d.get("skos:definition", ""))}</td></tr>' for d in cls)
+    return ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            '<title>Vocabulary</title><link rel="alternate" type="application/ld+json" href="vocab.jsonld">'
+            '<style>body{font:15px/1.5 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;background:#fff;color:#111}'
+            'table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:.3rem .5rem;text-align:left;vertical-align:top}'
+            '@media (prefers-color-scheme:dark){body{background:#111;color:#eee}td,th{border-color:#333}}</style></head><body>'
+            '<h1>Vocabulary</h1><p>Relations and classes used in this site\'s data, generated from <code>data/relations.json</code>. '
+            'Machine-readable: <a href="vocab.jsonld">vocab.jsonld</a>. Each term\'s address is this page followed by <code>#</code> and its name.</p>'
+            f'<h2>Relations</h2><table><tr><th>Term</th><th>Label</th><th>Definition</th><th>Broader relations</th></tr>{body}</table>'
+            f'<h2>Classes</h2><table><tr><th>Term</th><th>Label</th><th>Definition</th></tr>{cbody}</table></body></html>\n')
+
+
+def dump(path, obj):
+    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
+
+
+def write(out, rel):
     nodes = {n["id"]: n for n in out["nodes"]}
-    url = lambda nid: ENT + nodes[nid]["uuid"] + ".jsonld"
-    # Proposals are referred to elsewhere by their graph id or their SEC record id (sec_id).
+    eurl = lambda nid: ENT + nodes[nid]["uuid"] + ".jsonld"
+    rurl = lambda u: RELS + u + ".jsonld"
     by_site = {nid: nid for nid, n in nodes.items() if n["type"] == "proposal"}
     by_site.update({n["sec_id"]: nid for nid, n in nodes.items() if n["type"] == "proposal" and n.get("sec_id")})
-    rel_term = {}
-    for e in out["edges"]:
-        rel_term.setdefault(e["type"], RELATIONS.get(e["type"], "vocab:" + camel(e["type"])))
-    EDGE_EXTRA = ("revenue_share", "deal", "steps", "proposals", "weight", "explanation", "context", "description")
-    fields = {k for n in nodes.values() for k in n if k not in SKIP} | set(EDGE_EXTRA)
-    ctx = context(set(rel_term.values()), fields)
-    (DATA / "context.jsonld").write_text(json.dumps(ctx, indent=1, ensure_ascii=False) + "\n")
 
-    touching = {nid: [] for nid in nodes}
-    seen_keys = {}
+    vg = vocabulary(rel)
+    (DATA / "vocab").mkdir(exist_ok=True)
+    ctx = context({k for n in nodes.values() for k in n if k not in SKIP} | set(EDGE_FIELDS))
+    dump(DATA / "vocab" / "vocab.jsonld", {"@context": ctx["@context"], "@graph": vg})
+    (DATA / "vocab" / "index.html").write_text(vocab_html(vg))
+    dump(DATA / "context.jsonld", ctx)
+
+    # Relationship nodes: edges that share a relationship UUID are one fact; each edge adds a piece of evidence.
+    rels, ends = {}, {}
     for e in out["edges"]:
         if e["source"] not in nodes or e["target"] not in nodes:
             continue
-        # The id follows the relationship's full content (ends by UUID, type and every field), so it does not depend
-        # on build order; it changes if the relationship itself changes (for example a corrected source). Edges that
-        # are identical in every field are numbered, which is order-free because they are indistinguishable.
-        key = json.dumps({**{k: v for k, v in e.items() if k not in ("source", "target")},
-                          "s": nodes[e["source"]]["uuid"], "t": nodes[e["target"]]["uuid"]}, sort_keys=True, ensure_ascii=False)
-        seen_keys[key] = seen_keys.get(key, 0) + 1
-        rid = uuid.uuid5(uuid.NAMESPACE_URL, key if seen_keys[key] == 1 else f"{key}|{seen_keys[key]}")
-        st = {"@id": f"urn:uuid:{rid}", "@type": "vocab:Relationship", "relation": rel_term[e["type"]], "relationLabel": e["type"],
-              "subject": url(e["source"]), "object": url(e["target"])}
+        u, r = e["rel_uuid"], rel[e["relation"]]
+        d = rels.setdefault(u, {"@id": rurl(u), "@type": ["vocab:" + r["class"], "vocab:Relationship"], "uuid": u,
+                                "relation": "vocab:" + camel(e["relation"]), "relationLabel": r["label"],
+                                "subject": eurl(e["source"]), "object": eurl(e["target"]), "evidence": []})
+        ends[u] = (e["source"], e["target"])
+        date = e.get("date") or e.get("as_of") or e.get("year")
+        if date and "date" not in d:
+            d["date"] = date
+        ev = {"@type": "vocab:Evidence"}
         if e.get("source_url"):
-            st["source"] = e["source_url"]
-        for k, term in (("quote", "quote"), ("date", "date"), ("as_of", "date"), ("basis", "basis"),
-                        ("review_status", "reviewStatus"), ("note", "note")):
-            if e.get(k) and term not in st:
-                st[term] = e[k]
-        for k in EDGE_EXTRA:
+            ev["source"] = e["source_url"]
+        notes = [f'Recorded in the source data as "{e["type"]}".'] if e["type"] != r["label"] else []
+        if e.get("note"):
+            notes.append(e["note"])
+        if notes:
+            ev["note"] = " ".join(notes)
+        for k, term in (("quote", "quote"), ("basis", "basis"), ("review_status", "reviewStatus")):
+            if e.get(k):
+                ev[term] = e[k]
+        for k in EDGE_FIELDS:
             if e.get(k) not in (None, "", []):
-                st[camel(k)] = e[k]
-        touching[e["source"]].append(st)
-        if e["target"] != e["source"]:
-            touching[e["target"]].append(st)
+                ev[camel(k)] = e[k]
+        if r.get("basis") and "basis" not in ev:
+            ev["basis"] = r["basis"]
+        d["evidence"].append(ev)
 
-    folder = DATA / "entities"
-    if folder.exists():
-        shutil.rmtree(folder)
-    folder.mkdir()
-    index = []
+    for folder in ("entities", "relationships"):
+        if (DATA / folder).exists():
+            shutil.rmtree(DATA / folder)
+        (DATA / folder).mkdir()
+
+    shortcut = {nid: {} for nid in nodes}
+    qualified = {nid: {} for nid in nodes}
+    for u, d in rels.items():
+        s, o = ends[u]
+        term = d["relation"].split(":", 1)[1]
+        targets = shortcut[s].setdefault(term, [])
+        if d["object"] not in targets:
+            targets.append(d["object"])
+        link = "has" + d["@type"][0].split(":", 1)[1]
+        for end in {s, o}:
+            qualified[end].setdefault(link, []).append(d["@id"])
+        dump(DATA / "relationships" / f"{u}.jsonld", {"@context": "../context.jsonld", **d})
+
+    everything, index = [], []
     for nid, n in nodes.items():
-        doc = {"@context": "../context.jsonld", "@id": url(nid), "@type": types_for(n), "uuid": n["uuid"],
+        doc = {"@context": "../context.jsonld", "@id": eurl(nid), "@type": types_for(n), "uuid": n["uuid"],
                "siteId": nid, "label": n.get("label")}
         if n.get("description"):
             doc["description"] = n["description"]
@@ -150,10 +244,16 @@ def write(out):
         for item in doc.get("voteHistory") or []:
             target = by_site.get(item.get("proposal_id"))
             if target:
-                item["proposal"] = url(target)
-        doc["relationships"] = touching[nid]
-        (folder / f"{n['uuid']}.jsonld").write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
-        index.append({"@id": url(nid), "uuid": n["uuid"], "siteId": nid, "label": n.get("label"), "@type": doc["@type"]})
-    (folder / "index.jsonld").write_text(json.dumps({"@context": "../context.jsonld", "@graph": index}, indent=1,
-                                                    ensure_ascii=False) + "\n")
-    return len(index)
+                item["proposal"] = eurl(target)
+        for term, objs in sorted(shortcut[nid].items()):
+            doc[term] = [{"@id": o} for o in objs]
+        for link, ids in sorted(qualified[nid].items()):
+            doc[link] = [{"@id": i} for i in sorted(set(ids))]
+        dump(DATA / "entities" / f"{n['uuid']}.jsonld", doc)
+        everything.append({k: v for k, v in doc.items() if k != "@context"})
+        index.append({"@id": eurl(nid), "uuid": n["uuid"], "siteId": nid, "label": n.get("label"), "@type": doc["@type"]})
+    dump(DATA / "entities" / "index.jsonld", {"@context": "../context.jsonld", "@graph": index})
+    everything += list(rels.values())
+    (DATA / "graph.jsonld").write_text(json.dumps({"@context": "context.jsonld", "@graph": everything},
+                                                  ensure_ascii=False, separators=(",", ":")) + "\n")
+    return len(index), len(rels)

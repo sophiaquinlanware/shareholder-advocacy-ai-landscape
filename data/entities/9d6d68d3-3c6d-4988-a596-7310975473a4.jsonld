@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d6d68d3-3c6d-4988-a596-7310975473a4.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,51 +12,38 @@
  "source": "https://www.congress.gov/",
  "jurisdiction": "US",
  "website": "https://www.congress.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:2b8b3b2d-fa53-516a-b0ac-e66139253d35",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d6d68d3-3c6d-4988-a596-7310975473a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e5e8a7d-01b3-4b50-a383-b2d5d4e58083.jsonld",
-   "source": "https://www.govinfo.gov/content/pkg/BILLS-116hr2231ih/html/BILLS-116hr2231ih.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e5e8a7d-01b3-4b50-a383-b2d5d4e58083.jsonld"
   },
   {
-   "@id": "urn:uuid:8c1c293b-3cb5-5ef8-9b6e-0066251d4a0f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d6d68d3-3c6d-4988-a596-7310975473a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/444c2916-5012-4054-a2ac-f1c621ceb057.jsonld",
-   "source": "https://www.govinfo.gov/content/pkg/PLAW-116publ283/html/PLAW-116publ283.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/444c2916-5012-4054-a2ac-f1c621ceb057.jsonld"
   },
   {
-   "@id": "urn:uuid:f262dca4-5ff8-51ca-bba5-2437cd05567a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d6d68d3-3c6d-4988-a596-7310975473a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/14e97c9b-9b62-45e6-b042-ed4728759c92.jsonld",
-   "source": "https://www.govinfo.gov/content/pkg/BILLS-117hr6580ih/html/BILLS-117hr6580ih.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/14e97c9b-9b62-45e6-b042-ed4728759c92.jsonld"
   },
   {
-   "@id": "urn:uuid:39266a95-5639-530a-bfd2-f3f0d4edce89",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d6d68d3-3c6d-4988-a596-7310975473a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
-   "source": "https://www.ncsl.org/press-room/details/partnership-not-preemption-state-legislators-stand-against-federal-ai-overreach"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld"
   },
   {
-   "@id": "urn:uuid:088b8409-1b80-56b5-821b-c6a3cbf0c2e4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d6d68d3-3c6d-4988-a596-7310975473a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a345a42f-a117-4439-8c19-7565e9a89d21.jsonld",
-   "source": "https://fpf.org/blog/frontier-ai-goes-federal-how-the-great-american-ai-act-compares-to-state-laws/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a345a42f-a117-4439-8c19-7565e9a89d21.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/25c23493-0981-4e26-b801-dcde9b773989.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2a147555-e20b-4e1e-8b55-e7f1af9255c2.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7d6f2225-401b-42e8-bed8-0aa92ab5d5e0.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/854c9d49-f4f6-4373-8a60-eb1eba51c15e.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f05b48ba-e50c-4b34-90cc-6e6456d5197d.jsonld"
   }
  ]
 }

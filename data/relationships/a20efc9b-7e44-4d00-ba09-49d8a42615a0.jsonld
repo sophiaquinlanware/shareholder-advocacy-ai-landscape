@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a20efc9b-7e44-4d00-ba09-49d8a42615a0.jsonld",
+ "@type": [
+  "vocab:OrganizationalUnit",
+  "vocab:Relationship"
+ ],
+ "uuid": "a20efc9b-7e44-4d00-ba09-49d8a42615a0",
+ "relation": "vocab:partOf",
+ "relationLabel": "part of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d35a411-50c8-4d2d-96fb-3a7d44f7cb34.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.whitehouse.gov/omb/"
+  }
+ ]
+}

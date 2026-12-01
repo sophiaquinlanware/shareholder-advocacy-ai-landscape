@@ -1,0 +1,28 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/003e3476-5b79-40a2-abaf-20bcd1e24654.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "003e3476-5b79-40a2-abaf-20bcd1e24654",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71ed7db5-8319-4aae-adf2-166d3f2afd57.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
+   "steps": [
+    {
+     "date": "2025",
+     "title": "Spoke with Tencent about international investor expectations for responsible AI governance; shared Microsoft's AI Transparency Report as a best-practice example",
+     "source_url": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
+     "source_page": "61"
+    }
+   ],
+   "reportedBy": "BNP Paribas Asset Management"
+  }
+ ]
+}

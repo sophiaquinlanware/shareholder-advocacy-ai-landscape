@@ -11,42 +11,30 @@
  "source": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000025/ibm-20260306.htm",
  "orgType": "anti-ESG proponent",
  "website": "https://nationalcenter.org",
- "relationships": [
+ "filedNamedInProxy": [
   {
-   "@id": "urn:uuid:3ff3e866-3cd4-527a-9597-ae4729565d38",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3a58fa6b-d678-4ca4-af63-df2693ed8721.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f03784d-793b-4b17-b4f7-c4833d3ef11d.jsonld",
-   "source": "https://nationalcenter.org/staff/steve-milloy/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3cf6d3d1-16b9-4f85-a7f7-553b254462f9.jsonld"
+  }
+ ],
+ "leadFiler": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3cf6d3d1-16b9-4f85-a7f7-553b254462f9.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4ca16cb0-91a2-4381-887a-77bfc13bb7c0.jsonld"
   },
   {
-   "@id": "urn:uuid:fb9dcf56-2cd8-51ab-8638-674443d361e7",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ec31192-8328-4f26-8de2-734c51e3d223.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f03784d-793b-4b17-b4f7-c4833d3ef11d.jsonld",
-   "source": "https://nationalcenter.org/programs/free-enterprise-project/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7916bc03-0899-4ac4-816b-1e1cc94f9dd5.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1b5a1cbd-c545-47c8-8483-5f489bc95349.jsonld"
   },
   {
-   "@id": "urn:uuid:1beb70f5-30d5-54e3-af50-70755fe270f0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:filedNamedInProxy",
-   "relationLabel": "filed (named in proxy)",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f03784d-793b-4b17-b4f7-c4833d3ef11d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3cf6d3d1-16b9-4f85-a7f7-553b254462f9.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000025/ibm-20260306.htm"
-  },
-  {
-   "@id": "urn:uuid:91937ffa-3f54-509a-bde4-f037300b9d7d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f03784d-793b-4b17-b4f7-c4833d3ef11d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3cf6d3d1-16b9-4f85-a7f7-553b254462f9.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/51143/000005114326000025/ibm-20260306.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c5b44eeb-ed33-41ff-8651-7538d527fa64.jsonld"
   }
  ]
 }

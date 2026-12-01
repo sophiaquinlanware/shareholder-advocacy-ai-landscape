@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fdc73e82-3c70-4079-918c-75e8a6e8116e.jsonld",
+ "@type": [
+  "vocab:ProfessionalTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "fdc73e82-3c70-4079-918c-75e8a6e8116e",
+ "relation": "vocab:coAuthored",
+ "relationLabel": "co-authored",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e043f44a-1c3f-4516-a657-2a53c0abefd2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/336789ee-41aa-4aad-aa7b-6ba220cdee22.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://impactalpha.com/googles-business-is-now-dependent-on-ai-were-asking-the-board-to-report-on-the-risks/",
+   "context": "Co-authored June 2026 ImpactAlpha piece on Alphabet AI user-data risk proposal"
+  }
+ ]
+}

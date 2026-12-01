@@ -1,0 +1,77 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/459d1b26-0439-434f-bf1e-a91a7fde7e2a.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "459d1b26-0439-434f-bf1e-a91a7fde7e2a",
+ "relation": "vocab:listsMemberFilingAt",
+ "relationLabel": "lists a member filing at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
+   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Formal Oversight of AI Development and Deployment\" at Alphabet as filed by ICCR members, naming SHARE as lead sponsor in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "board oversight of AI",
+   "membersNamed": [
+    "share"
+   ],
+   "proposalIds": [
+    "googl-2026-ai-board-oversight"
+   ]
+  },
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
+   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Report on Generative Artificial Intelligence Misinformation and Disinformation Risks\" at Alphabet as filed by ICCR members, naming Vancity Investment Management as lead sponsor in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "AI-generated misinformation",
+   "membersNamed": [
+    "vancity"
+   ],
+   "proposalIds": [
+    "googl-2026-ai-misinfo"
+   ]
+  },
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
+   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Risks Arising From Gaps in Oversight of Customer/User Data Processed through Google\" at Alphabet as filed by ICCR members, naming Zevin Asset Management as lead sponsor and 7 co-filers in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "oversight of customer and user data (cloud)",
+   "membersNamed": [
+    "zevin",
+    "benedictine-mt-scholastica",
+    "benedictine-cullman",
+    "boston-common",
+    "omi-us",
+    "scl",
+    "episcopal-church-dfms",
+    "united-church-funds"
+   ],
+   "proposalIds": [
+    "googl-2026-data-privacy-cloud"
+   ]
+  },
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
+   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Report on Climate Commitments Given Growing Data Center Energy Demand\" at Alphabet as filed by ICCR members, naming Trillium Asset Management as lead sponsor and 2 co-filers in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "data center energy demand and climate commitments",
+   "membersNamed": [
+    "trillium",
+    "adrian-dominican",
+    "congregation-of-st-joseph-oh"
+   ],
+   "proposalIds": [
+    "googl-2026-ai-board-oversight"
+   ]
+  }
+ ],
+ "date": "2026-02"
+}

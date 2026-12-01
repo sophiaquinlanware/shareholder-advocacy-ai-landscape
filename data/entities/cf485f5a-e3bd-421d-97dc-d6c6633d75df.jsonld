@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
  "@type": [
-  "cids:Organization",
-  "vocab:FrontierLab"
+  "vocab:FrontierLab",
+  "cids:Organization"
  ],
  "uuid": "cf485f5a-e3bd-421d-97dc-d6c6633d75df",
  "siteId": "lab-gdm",
@@ -12,131 +12,74 @@
  "source": "https://deepmind.google/about/",
  "status": "in-house",
  "tier": "labs",
- "relationships": [
+ "actedIn": [
   {
-   "@id": "urn:uuid:1a34549d-4c86-582d-a297-02c8d332cc5c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:parentCompany",
-   "relationLabel": "parent company",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "source": "https://deepmind.google/about/",
-   "date": "2026-11",
-   "description": "Google DeepMind is Alphabet's wholly owned AI lab."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb34b38e-840d-4671-99eb-eaeea57fddc7.jsonld"
   },
   {
-   "@id": "urn:uuid:1dd70742-48df-5792-abd4-b86bfd2ae5eb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:revenueShareCommercialAgreement",
-   "relationLabel": "revenue share/commercial agreement",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "source": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/",
-   "date": "2026-01",
-   "description": "Multi-year deal: next Apple Foundation Models based on Gemini; terms undisclosed (about $1B/yr reported, UNVERIFIED)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e439322-5aee-46f5-b81b-1c607408e7c2.jsonld"
   },
   {
-   "@id": "urn:uuid:176199e9-6390-5f74-b34b-1788b96f14c7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:chipSupplier",
-   "relationLabel": "chip supplier",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10260cc3-7102-4e80-a469-7a8f931ee810.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "source": "https://www.anthropic.com/news/google-broadcom-partnership-compute",
-   "date": "2026-04",
-   "description": "Broadcom co-designs Google's TPUs used by Google DeepMind (per Anthropic TPU deal context)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/912e01af-1493-4e71-9f83-5a0bce4de09f.jsonld"
+  }
+ ],
+ "memberOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld"
+  }
+ ],
+ "published": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/79b89c39-fba9-4ef1-ab1a-0485229be7fa.jsonld"
   },
   {
-   "@id": "urn:uuid:ab8e9c74-2e62-53e1-a482-9496f6e80483",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb34b38e-840d-4671-99eb-eaeea57fddc7.jsonld",
-   "source": "https://blog.google/technology/ai/ai-principles/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e1aaf3f-99e0-4cc9-a26d-377c297a93c0.jsonld"
   },
   {
-   "@id": "urn:uuid:726a7826-35ee-53c9-8ccf-dca24ed859ae",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4e439322-5aee-46f5-b81b-1c607408e7c2.jsonld",
-   "source": "https://deepmind.google/discover/blog/introducing-the-frontier-safety-framework/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5eebf442-2297-43cf-8fdf-71b4fdc89ba8.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/476868b7-9bb9-4c48-969b-b95173ab1570.jsonld"
   },
   {
-   "@id": "urn:uuid:eda99b40-4910-5f2d-b826-e9ec8f53dd98",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/912e01af-1493-4e71-9f83-5a0bce4de09f.jsonld",
-   "source": "https://blog.google/around-the-globe/google-europe/eu-ai-code-practice/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6bd97180-dc35-4aaf-becf-c23d355bc24b.jsonld"
   },
   {
-   "@id": "urn:uuid:36765876-baa4-5845-816b-c4c4d25b699a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:announcedAPartnershipWith",
-   "relationLabel": "announced a partnership with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99184bcf-f328-4495-8d13-3e11f68a5a61.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "source": "https://metr.org/about",
-   "quote": "We have previously partnered with OpenAI, Anthropic, Google DeepMind, Meta and Amazon to pilot frontier risk assessments.",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "METR's own statement names the lab; it gives no date."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bf861589-b14b-4b53-893d-b3d4b6d2c082.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c9cef0d1-20d1-46cb-9ad8-cfa77019c5bb.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/187c2bc3-13f9-402a-9272-0ee60a1990ae.jsonld"
   },
   {
-   "@id": "urn:uuid:04550e3f-f596-548f-8ac8-99567448a222",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Google DeepMind\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/44a307b4-f897-4610-874d-124a2afefe36.jsonld"
   },
   {
-   "@id": "urn:uuid:fc6625d3-4f4d-5fba-8c14-2b4803ebf036",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/79b89c39-fba9-4ef1-ab1a-0485229be7fa.jsonld",
-   "source": "https://deepmind.google/discover/blog/introducing-the-frontier-safety-framework/",
-   "quote": "Today, we are introducing our Frontier Safety Framework",
-   "date": "2024-05-17",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7a77a469-8657-4280-8213-bae170261d2b.jsonld"
+  }
+ ],
+ "hasPartnership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cb0df73d-4f4c-4483-87d9-e184469ad67a.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a4101023-9f81-471c-ab70-9c6f845a992b.jsonld"
   },
   {
-   "@id": "urn:uuid:5e2e7192-9b95-5783-baf9-55181c290d07",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e1aaf3f-99e0-4cc9-a26d-377c297a93c0.jsonld",
-   "source": "https://deepmind.google/discover/blog/updating-the-frontier-safety-framework/",
-   "quote": "Our next iteration of the FSF sets out stronger security protocols on the path to AGI",
-   "date": "2025-02-04",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e03f3a9e-92d8-4de7-99fa-71266dd9ec7f.jsonld"
   },
   {
-   "@id": "urn:uuid:5e56be4b-155e-5e63-b535-426727e5ae91",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5eebf442-2297-43cf-8fdf-71b4fdc89ba8.jsonld",
-   "source": "https://deepmind.google/discover/blog/strengthening-our-frontier-safety-framework/",
-   "quote": "Today, we’re publishing the third iteration of our Frontier Safety Framework (FSF)",
-   "date": "2025-09-22",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fdc98ae0-0439-4f9e-bfdb-60abe4436331.jsonld"
   }
  ]
 }

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/91e1f48b-50ce-45fc-8b38-393a663dc188.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "91e1f48b-50ce-45fc-8b38-393a663dc188",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/135f1d12-9927-40f2-9889-784943f23773.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.jonesday.com/en/insights/2025/08/white-house-issues-executive-orders-on-ai-action-plan",
+   "explanation": "The data center permitting order was issued with the Action Plan to carry out its infrastructure pillar."
+  }
+ ]
+}

@@ -13,25 +13,24 @@
  "orgName": "Zevin Asset Management",
  "aiFocus": "Led 40+ investor coalition on Alphabet government AI contracts proposal (2026)",
  "verified": "2026-06",
- "relationships": [
+ "coAuthored": [
   {
-   "@id": "urn:uuid:2d299466-6032-5c75-afb1-7942346476ea",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e043f44a-1c3f-4516-a657-2a53c0abefd2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
-   "source": "https://www.zevin.com/who-we-are"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/336789ee-41aa-4aad-aa7b-6ba220cdee22.jsonld"
+  }
+ ],
+ "worksAt": [
   {
-   "@id": "urn:uuid:5e7457ad-a634-563a-a0d8-ff5dc3ca3b93",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coAuthored",
-   "relationLabel": "co-authored",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e043f44a-1c3f-4516-a657-2a53c0abefd2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/336789ee-41aa-4aad-aa7b-6ba220cdee22.jsonld",
-   "source": "https://impactalpha.com/googles-business-is-now-dependent-on-ai-were-asking-the-board-to-report-on-the-risks/",
-   "context": "Co-authored June 2026 ImpactAlpha piece on Alphabet AI user-data risk proposal"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2f7c29a5-3800-49ca-84b9-7826d44efdbd.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fdc73e82-3c70-4079-918c-75e8a6e8116e.jsonld"
   }
  ]
 }

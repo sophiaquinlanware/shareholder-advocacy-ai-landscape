@@ -14,25 +14,19 @@
  "kind": "campaign",
  "actor": "Arjuna Capital; Open MIC; Eko; Azzad",
  "jurisdiction": "US federal",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:943d796c-f505-597b-9e94-059392f43de2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4cf118d1-0424-4f73-aeb9-0e2c68f027e0.jsonld",
-   "source": "https://www.businesswire.com/news/home/20231207496751/en/Arjuna-Capital-Microsoft-Investors-Weigh-in-on-Generative-Artificial-Intelligences-Mis--and-Disinformation-Problem"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03d59caa-7a7a-4492-974c-0a296dd96956.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:3d58bd09-f155-526e-a7e2-390dac828bf6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4cf118d1-0424-4f73-aeb9-0e2c68f027e0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/03d59caa-7a7a-4492-974c-0a296dd96956.jsonld",
-   "source": "https://news.bloomberglaw.com/business-and-practice/meta-apple-microsoft-move-to-fend-off-mounting-ai-concerns",
-   "explanation": "Microsoft's opposition cited the planned report; press framed release as response to shareholder pressure."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/94d20ec6-5cf3-4e09-bafe-50f6ad70d00a.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e755ebef-157a-493f-a6ee-9bbb8e22490f.jsonld"
   }
  ]
 }

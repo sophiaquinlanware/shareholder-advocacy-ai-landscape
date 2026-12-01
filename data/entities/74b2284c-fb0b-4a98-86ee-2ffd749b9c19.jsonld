@@ -13,15 +13,14 @@
  "orgName": "SHARE (Shareholder Association for Research and Education)",
  "aiFocus": "Shareholder advocacy on decent work and human rights; doctoral research at UBC on AI and ESG as anti-corruption tools",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:e1c4a866-b9ac-5893-b2b5-96101be83ed5",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74b2284c-fb0b-4a98-86ee-2ffd749b9c19.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
-   "source": "https://share.ca/about/team/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/11976312-e4df-4f40-96b6-2c5170eaf670.jsonld"
   }
  ]
 }

@@ -13,15 +13,14 @@
  "orgName": "Nest (National Employment Savings Trust)",
  "aiFocus": "General shareholder advocacy; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:25ec46bf-48a3-54e1-aff4-8abed81704ee",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0c6927df-64de-4df4-85fa-045ecb20707b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c0cbb0c8-12dc-475c-82b8-ec014b515e72.jsonld",
-   "source": "https://www.nestpensions.org.uk/schemeweb/nest/nestcorporation/news-press-and-policy/press-releases/voting-policy-to-address-backtracking-on-climate-commitments-.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c0cbb0c8-12dc-475c-82b8-ec014b515e72.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7af82796-165f-4c6d-a139-262645842b14.jsonld"
   }
  ]
 }

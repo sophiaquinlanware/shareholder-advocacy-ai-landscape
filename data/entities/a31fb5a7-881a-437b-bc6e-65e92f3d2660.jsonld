@@ -11,43 +11,28 @@
  "source": "https://www.amundi.com",
  "orgType": "other",
  "website": "https://www.amundi.com",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:5a6857f1-c871-55e4-8f25-68f776a1ca47",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a31fb5a7-881a-437b-bc6e-65e92f3d2660.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/latest/2026-cic-ethical-ai-investor-statement"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld"
   },
   {
-   "@id": "urn:uuid:3141005f-4a2c-57fe-8592-64a615fbe036",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a31fb5a7-881a-437b-bc6e-65e92f3d2660.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/29648636-f275-4740-a6ef-d95f97a8b2e7.jsonld"
   },
   {
-   "@id": "urn:uuid:8f80f3f0-3bb0-5de7-a1f8-df9a579f212d",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7391eeee-2705-463e-8ec6-2537e3776377.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a31fb5a7-881a-437b-bc6e-65e92f3d2660.jsonld",
-   "source": "https://research-center.amundi.com/article/outerblue-ri-driving-action-social-cohesion-through-shareholder-engagement"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ebc2de46-8f7f-49f4-80f4-3b0b50df370e.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/449e38fa-7bf5-498b-9317-9b35ee37e5ba.jsonld"
   },
   {
-   "@id": "urn:uuid:aaf26f00-8aea-515a-b61c-4ca482daa113",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a35c616d-e724-4fd5-bc88-e6d32c1a8bcc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a31fb5a7-881a-437b-bc6e-65e92f3d2660.jsonld",
-   "source": "https://research-center.amundi.com/article/esg-thema-23-digital-transition-series-social-dimensions-responsible-ai-deployment"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/56bd575c-d0c4-43e6-9d72-410419ab9c6b.jsonld"
   }
  ]
 }

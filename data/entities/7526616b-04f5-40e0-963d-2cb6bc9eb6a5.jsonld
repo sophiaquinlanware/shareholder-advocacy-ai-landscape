@@ -13,15 +13,14 @@
  "orgName": "Majority Action",
  "aiFocus": "Majority Action bio says her work focuses on emerging technologies and their infrastructure, especially AI and data centers.",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:d012e044-cbe5-5f27-84e1-f04ae0276b14",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7526616b-04f5-40e0-963d-2cb6bc9eb6a5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99781697-0d31-4141-8749-e612dc6d0634.jsonld",
-   "source": "https://www.majorityaction.us/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99781697-0d31-4141-8749-e612dc6d0634.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d186077e-0242-45b2-ab18-e6bb308ad2c1.jsonld"
   }
  ]
 }

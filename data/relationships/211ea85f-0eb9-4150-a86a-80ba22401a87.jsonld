@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/211ea85f-0eb9-4150-a86a-80ba22401a87.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "211ea85f-0eb9-4150-a86a-80ba22401a87",
+ "relation": "vocab:restricts",
+ "relationLabel": "restricts",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c86deb1-20fa-46bc-91c8-12b6e7b398c4.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eafec086-ba8f-4c4c-ab0f-a0dd00155fb6.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.morganlewis.com/pubs/2026/08/new-california-ai-disclosure-rules-become-operative",
+   "explanation": "AB 853 delayed SB 942's operative date from January 1 to August 2, 2026."
+  }
+ ]
+}

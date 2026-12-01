@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/387df784-2bb4-40a0-9c9e-3ac7f5eef11a.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "387df784-2bb4-40a0-9c9e-3ac7f5eef11a",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e5e8f890-96a2-4090-8456-a9ec8dd2931b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74132157-9878-49f6-9ffc-c5670064bed5.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.cac.gov.cn/2024-09/09/c_1727567886199789.htm",
+   "explanation": "The CAC said TC260 drafted the framework to implement the Global AI Governance Initiative."
+  }
+ ]
+}

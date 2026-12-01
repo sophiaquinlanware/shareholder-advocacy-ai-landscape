@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0346bd6c-2c73-440f-9c75-b1b387249a9f.jsonld",
+ "@type": [
+  "vocab:PositionStatement",
+  "vocab:Relationship"
+ ],
+ "uuid": "0346bd6c-2c73-440f-9c75-b1b387249a9f",
+ "relation": "vocab:publishedCritiqueOf",
+ "relationLabel": "published a critique of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/121ad04d-78d3-4780-befa-dc66c347e0a6.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://earthjustice.org/press/2026/xai-sued-for-illegal-power-plant",
+   "note": "Earthjustice is co-counsel with the Southern Environmental Law Center for the NAACP in the lawsuit.",
+   "quote": "xAI has been pumping illegal pollution into this community in its rush to power the 'Colossus 2' data center.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": "2026-04-14"
+}

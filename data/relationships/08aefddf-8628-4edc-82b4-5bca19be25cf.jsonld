@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/08aefddf-8628-4edc-82b4-5bca19be25cf.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "08aefddf-8628-4edc-82b4-5bca19be25cf",
+ "relation": "vocab:announcedMemberFilingsAt",
+ "relationLabel": "announced member filings at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://investorsforhumanrights.org/news/2024-tech-proposals",
+   "context": "The Investor Alliance for Human Rights \"2024 Tech Proposals\" page lists the proposals at Meta with a lead filer for each; this row covers the generative AI misinformation and human rights impact assessment proposals.",
+   "activity": "announced filings",
+   "topic": "generative AI misinformation, human rights impact assessment",
+   "membersNamed": [
+    "arjuna",
+    "open-mic",
+    "mercy"
+   ],
+   "proposalIds": [
+    "meta-2024-genai-misinfo",
+    "meta-2024-ai-targeted-ads-hr"
+   ]
+  }
+ ],
+ "date": "2024-02"
+}

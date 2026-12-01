@@ -14,44 +14,22 @@
  "kind": "rule",
  "actor": "European Union",
  "jurisdiction": "EU",
- "relationships": [
+ "hasAuthorship": [
   {
-   "@id": "urn:uuid:846e9443-6905-57ea-b76b-c6c2b12e22d5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
-   "source": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/45c6e411-16f0-40aa-b00b-efd5b03599dc.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7799929d-92ef-46da-b174-fe79e29981c9.jsonld"
   },
   {
-   "@id": "urn:uuid:f3507f99-59a6-5772-94d8-aa5d7a23a666",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8f17845-fac5-49f8-a680-16a962bae99a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
-   "source": "https://eur-lex.europa.eu/eli/dir/2022/2464/oj"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a87933f4-38b5-4c0a-be42-528ab0bec85f.jsonld"
+  }
+ ],
+ "hasParticipation": [
   {
-   "@id": "urn:uuid:33201eca-dd0e-5a6e-9ba2-7c819a6ab820",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:restricts",
-   "relationLabel": "restricts",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c099d28-bf8a-431b-94d6-3d978789039b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
-   "source": "https://eur-lex.europa.eu/eli/dir/2025/794/oj",
-   "explanation": "Postponed CSRD reporting for companies not yet reporting by two years."
-  },
-  {
-   "@id": "urn:uuid:9826dc7d-c444-57f0-b348-6a7b861acd0b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:restricts",
-   "relationLabel": "restricts",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
-   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal",
-   "explanation": "Raised CSRD thresholds to over 1,000 employees and 450 million euros turnover."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f79cbccd-1d11-4ad8-ba09-7bced7a474a4.jsonld"
   }
  ]
 }

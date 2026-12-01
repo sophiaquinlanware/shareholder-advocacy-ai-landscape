@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/30f5b3b9-3e76-4682-aa0c-29f9b0939bfb.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "30f5b3b9-3e76-4682-aa0c-29f9b0939bfb",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1981d1b-413e-4a3f-a01c-b7415cdd6645.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5eb443cc-3158-49c4-a6dc-d7f87f697b7d.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://nathancummings.org/team-member/laura-campos/"
+  }
+ ]
+}

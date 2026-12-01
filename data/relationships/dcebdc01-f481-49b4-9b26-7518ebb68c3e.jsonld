@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dcebdc01-f481-49b4-9b26-7518ebb68c3e.jsonld",
+ "@type": [
+  "vocab:ProfessionalTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "dcebdc01-f481-49b4-9b26-7518ebb68c3e",
+ "relation": "vocab:colleague",
+ "relationLabel": "colleague",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/791f1840-eb4d-4dba-a081-0c4adcb984a1.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3552f91b-f944-4786-95c0-9ac3bbfd3fcc.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.openmic.org/staff",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

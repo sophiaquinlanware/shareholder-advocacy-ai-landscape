@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b228495a-22e8-4c7c-bc1b-ffe6807bd8f9.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "b228495a-22e8-4c7c-bc1b-ffe6807bd8f9",
+ "relation": "vocab:listsMemberFilingAt",
+ "relationLabel": "lists a member filing at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2023/07/iccrs2023proxyresolutionsandvotingguide03.06.23.pdf",
+   "context": "ICCR's 2023 Proxy Resolutions and Voting Guide lists the resolution \"HRIA - Meta Targeted Ads\" at Meta as filed by ICCR members, naming Mercy Investment Services as lead sponsor and 3 co-filers in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "human rights impact assessment of targeted ads",
+   "membersNamed": [
+    "mercy",
+    "commonspirit",
+    "omi-us",
+    "nei"
+   ],
+   "proposalIds": [
+    "meta-2023-targeted-ads-hr"
+   ]
+  }
+ ],
+ "date": "2023-02"
+}

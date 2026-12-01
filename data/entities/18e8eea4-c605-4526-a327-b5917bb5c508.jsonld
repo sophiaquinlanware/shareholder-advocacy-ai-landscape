@@ -13,15 +13,14 @@
  "orgName": "Athena",
  "aiFocus": "General shareholder advocacy; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:3d82b73a-202a-5aaf-b34a-45609618af3f",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/18e8eea4-c605-4526-a327-b5917bb5c508.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c47046a7-8bae-4511-a2ff-5f3b43ec0d87.jsonld",
-   "source": "https://www.iccr.org/at-amazons-annual-meeting-investors-continue-to-raise-significant-risks-to-workers-and-the-environment/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c47046a7-8bae-4511-a2ff-5f3b43ec0d87.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/31235e05-6c95-4039-9c30-cd1db1ca091f.jsonld"
   }
  ]
 }

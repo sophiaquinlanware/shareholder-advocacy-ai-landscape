@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3a142e7f-e50a-49b7-b7cf-92b83f078212.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "3a142e7f-e50a-49b7-b7cf-92b83f078212",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12bebcf-1e5c-488a-80d9-cf614322d592.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90884c1a-2ebc-43cf-b3e2-4a65ffc2a1d1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://leg.colorado.gov/bills/sb24-205"
+  }
+ ]
+}

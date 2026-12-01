@@ -14,36 +14,23 @@
  "kind": "milestone",
  "actor": "Skadden (law firm review)",
  "jurisdiction": "US federal",
- "relationships": [
+ "respondedTo": [
   {
-   "@id": "urn:uuid:4e857fd1-83e8-59e0-b888-c487d96525ac",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:enables",
-   "relationLabel": "enables",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/828b40b2-afbf-4c66-a79a-888563fe2a87.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d4ec35d-2e28-4a95-a036-aaf17439b010.jsonld",
-   "source": "https://corpgov.law.harvard.edu/2026/07/23/the-2026-shareholder-proposal-exclusion-experience-and-takeaways-for-the-2027-season/",
-   "explanation": "Companies excluded proposals on notice alone, without staff no-action relief, during the 2026 season."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bcb1c150-99e1-48fc-88bf-6faef38572cf.jsonld"
   },
   {
-   "@id": "urn:uuid:f91e6d16-5e80-53e4-945a-f275c0c626d8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d4ec35d-2e28-4a95-a036-aaf17439b010.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bcb1c150-99e1-48fc-88bf-6faef38572cf.jsonld",
-   "source": "https://governancebeat.cooley.com/wp-content/uploads/2026/04/BJ-Order.pdf",
-   "explanation": "A proponent sued after the company excluded its proposal without SEC staff review."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bbb9fce7-1686-43f5-839c-96f38fdf7e78.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/54114498-49e2-4a5b-aaae-d8277082d0a5.jsonld"
   },
   {
-   "@id": "urn:uuid:61ed35ee-2c99-5c40-970d-1222af1ab4c1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d4ec35d-2e28-4a95-a036-aaf17439b010.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bbb9fce7-1686-43f5-839c-96f38fdf7e78.jsonld",
-   "source": "https://cdn.climatepolicyradar.org/navigator/USA/2026/as-you-sow-v-chubb-ltd_67bef05a8839a64c5e67095d9da7c71d.pdf",
-   "explanation": "A proponent sued after the company excluded its proposal on ordinary-business grounds."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b6f5fdeb-9ecd-4e8f-9e67-b49fbd78aaa5.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d4d35318-8881-4685-819d-8231783cd8d3.jsonld"
   }
  ]
 }

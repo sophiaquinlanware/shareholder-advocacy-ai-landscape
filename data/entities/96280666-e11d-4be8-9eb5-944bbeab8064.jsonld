@@ -25,73 +25,37 @@
   "deployers"
  ],
  "basisType": "safety commitment",
- "relationships": [
+ "distributesModels": [
   {
-   "@id": "urn:uuid:e5e6d11c-3739-5e81-8cf0-64a72ed0bd2f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96280666-e11d-4be8-9eb5-944bbeab8064.jsonld",
-   "source": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-   "steps": [
-    {
-     "date": "2025",
-     "title": "Spoke with Alibaba about international investor expectations for responsible AI governance; Alibaba acknowledged the need to clarify overlapping committee structures for Board-level oversight",
-     "source_url": "https://docfinder.bnpparibas-am.com/api/files/04408808-fc03-42c9-956a-f2dce0a28d94",
-     "source_page": "61"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e74b20de-7e92-47a1-a37e-8ec375e77e65.jsonld"
+  }
+ ],
+ "focusCompanyOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld"
+  }
+ ],
+ "hasCoalitionActivity": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3e35f2f2-b653-47cb-9526-01099bed04a2.jsonld"
+  }
+ ],
+ "hasEngagement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ade842d2-14da-4098-ab55-e79156ac70d3.jsonld"
   },
   {
-   "@id": "urn:uuid:6de097f9-dbb9-5896-a0b5-05f53a3dcf1b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96280666-e11d-4be8-9eb5-944bbeab8064.jsonld",
-   "source": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/",
-   "steps": [
-    {
-     "title": "Discussed investor expectations on AI governance and ongoing dialogue with Alibaba's AI governance team, and urged it to formalize its algorithmic approach (Jan 2026 post covering engagement over 2023 to 2025; no single date given)",
-     "source_url": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/"
-    }
-   ]
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/faf84821-3403-44a8-b03d-0c156b60c817.jsonld"
+  }
+ ],
+ "hasEvaluation": [
   {
-   "@id": "urn:uuid:474b7f23-fc48-5327-8698-326e89359295",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:focusCompanyOf",
-   "relationLabel": "focus company of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96280666-e11d-4be8-9eb5-944bbeab8064.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
-   "source": "https://investorsforhumanrights.org/sites/default/files/attachments/2025-12/List%20of%20RDR%20engagement%20companies%20Dec%202025.pdf",
-   "date": "2025-12",
-   "context": "Alibaba is on the Investor Alliance for Human Rights' list of technology companies it engages, based on the 2025 Ranking Digital Rights Big Tech Score Card."
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/28e6eb61-d223-48cb-915a-ddf358f951db.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
   {
-   "@id": "urn:uuid:60c963a8-74fa-5fca-aa52-7a2ae87414f2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d878609a-5043-4494-a6d7-7d3bdfe443f5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96280666-e11d-4be8-9eb5-944bbeab8064.jsonld",
-   "source": "https://arxiv.org/abs/2512.10169",
-   "quote": "evaluates companies like Alibaba, DeepSeek, and xAI for the first time",
-   "date": "2025-12-11",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
-  },
-  {
-   "@id": "urn:uuid:dc85bf25-fec4-522b-b95c-412a53a37392",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:distributesModels",
-   "relationLabel": "distributes models",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96280666-e11d-4be8-9eb5-944bbeab8064.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e74b20de-7e92-47a1-a37e-8ec375e77e65.jsonld",
-   "source": "https://www.alibabacloud.com/help/en/model-studio/deepseek-api",
-   "date": "2026-11",
-   "description": "Alibaba Cloud Model Studio lets customers call DeepSeek series models, including DeepSeek V4 versions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1ef0b08a-17ce-4163-8cf4-455fc08bc1e2.jsonld"
   }
  ]
 }

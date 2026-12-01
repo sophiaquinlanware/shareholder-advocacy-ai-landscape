@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f644d9a0-8af8-4ddb-a7df-6fa0ee5d1785.jsonld",
+ "@type": [
+  "vocab:TopicalLink",
+  "vocab:Relationship"
+ ],
+ "uuid": "f644d9a0-8af8-4ddb-a7df-6fa0ee5d1785",
+ "relation": "vocab:addressesSameIssueAs",
+ "relationLabel": "addresses the same issue as",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d74ba6e-d145-4a7e-94b1-094b79953e17.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15de15f6-3532-4eb9-84ef-6b7ccdbcfecb.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/reports/salesforce-trusted-ai-and-agents-impact-report.pdf",
+   "note": "linked by this site by topic; the source does not say it answers this",
+   "quote": "In this first-ever Trusted AI Impact Report, we aim to reinforce that commitment and provide a comprehensive overview of our efforts and learnings on this topic.",
+   "basis": "site topical link",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

@@ -13,15 +13,14 @@
  "orgName": "Neuberger Berman",
  "aiFocus": "General stewardship; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:dcaecc3f-9433-5f6a-b659-05c20aac18fb",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0c28facc-2137-4c14-ac2f-6cbc7188b0a0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8c90035-b67f-44ff-8ef8-763358444920.jsonld",
-   "source": "https://www.nb.com/bios/caitlin-mcsherry"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d8c90035-b67f-44ff-8ef8-763358444920.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7e83b028-686e-4329-b7d7-5e977d2319f9.jsonld"
   }
  ]
 }

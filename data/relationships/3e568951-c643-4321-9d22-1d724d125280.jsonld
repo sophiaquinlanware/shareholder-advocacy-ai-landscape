@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3e568951-c643-4321-9d22-1d724d125280.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "3e568951-c643-4321-9d22-1d724d125280",
+ "relation": "vocab:focusCompanyOf",
+ "relationLabel": "focus company of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.worldbenchmarkingalliance.org/sites/default/files/2026-01/2025_AI_CIC_Progress_Report_v2%20(1).pdf",
+   "context": "The Collective Impact Coalition for Ethical AI 2025 progress report lists Amazon among the companies investors attempted to engage on ethical AI, and says Amazon and the other large US cloud companies did not engage beyond a cursory acknowledgment.",
+   "activity": "coalition campaign",
+   "topic": "engagement on ethical AI"
+  }
+ ],
+ "date": "2026-01"
+}

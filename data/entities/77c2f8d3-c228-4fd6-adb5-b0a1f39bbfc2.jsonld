@@ -9,34 +9,22 @@
  "label": "Church of England Pensions Board (National Investing Bodies)",
  "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
  "orgType": "investor",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:d79fa6b0-a919-57a4-b2ef-f119bbb86289",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77c2f8d3-c228-4fd6-adb5-b0a1f39bbfc2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
-   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
-   "date": "2024-04"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7795671c-9cfc-4fc6-945e-325ee24c3a7a.jsonld"
   },
   {
-   "@id": "urn:uuid:68d92865-78b0-5422-8f18-9ea0987bfa52",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd5f9cec-b591-4dd1-bdb0-41173916c214.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77c2f8d3-c228-4fd6-adb5-b0a1f39bbfc2.jsonld",
-   "source": "https://www.churchofengland.org/finance-news/church-england-pensions-board-joins-investor-call-robust-and-predictable-eu-emissions"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ac6e1abc-2731-474d-a65b-a25eb3acd6b1.jsonld"
+  }
+ ],
+ "hasMembership": [
   {
-   "@id": "urn:uuid:f683e338-2faf-578c-b586-66e930d236a9",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff9cbe15-50ec-41bb-84f6-e40395d83f2c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77c2f8d3-c228-4fd6-adb5-b0a1f39bbfc2.jsonld",
-   "source": "https://www.churchofengland.org/media/finance-news/response-joe-lycetts-letter-about-water-companies"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/aa08f570-f213-494f-bda4-e821ae1c4e6a.jsonld"
   }
  ]
 }

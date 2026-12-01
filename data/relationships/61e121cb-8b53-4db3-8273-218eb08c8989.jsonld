@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/61e121cb-8b53-4db3-8273-218eb08c8989.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "61e121cb-8b53-4db3-8273-218eb08c8989",
+ "relation": "vocab:enables",
+ "relationLabel": "enables",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53287640-de85-498c-a68d-f60f1b14079d.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+   "explanation": "The Interim Measures were made under the Personal Information Protection Law, among other laws."
+  }
+ ]
+}

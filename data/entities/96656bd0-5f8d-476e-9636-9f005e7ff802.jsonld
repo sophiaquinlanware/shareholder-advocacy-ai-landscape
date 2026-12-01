@@ -11,25 +11,19 @@
  "source": "https://www.sec.gov/Archives/edgar/data/200406/000020040623000023/jnj-20230313.htm",
  "orgType": "public pension",
  "website": "https://vpic.vermont.gov",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:f470530b-a929-58c3-8aa0-3549a15668ed",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96656bd0-5f8d-476e-9636-9f005e7ff802.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "note": "Listed on the UN page as \"Vermont Pension Investment Committee\", the body's earlier name."
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:016036a9-19e6-5803-a373-821b9827cd89",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/333f24ec-329c-4ab2-bd3b-54d3729b1ce5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/96656bd0-5f8d-476e-9636-9f005e7ff802.jsonld",
-   "source": "https://vpic.vermont.gov/about-us/staff-directory"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5610aa5b-a599-4aeb-ac4b-847db4e6837b.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3ac05b2c-f1e0-4108-bb18-ac0fe24c7679.jsonld"
   }
  ]
 }

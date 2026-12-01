@@ -1,0 +1,66 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e75e7258-20a3-42ec-9d48-a15d5a3d89ba.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "e75e7258-20a3-42ec-9d48-a15d5a3d89ba",
+ "relation": "vocab:listsMemberFilingAt",
+ "relationLabel": "lists a member filing at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2023/07/iccrs2023proxyresolutionsandvotingguide03.06.23.pdf",
+   "context": "ICCR's 2023 Proxy Resolutions and Voting Guide lists the resolution \"Data Operations in Human Rights Hotspots\" at Alphabet as filed by ICCR members, naming SumOfUs as lead sponsor and 5 co-filers in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "data centers in human rights hot spots",
+   "membersNamed": [
+    "eko",
+    "aviva",
+    "dana",
+    "marianists",
+    "omi-us",
+    "nordea"
+   ],
+   "proposalIds": [
+    "googl-2023-dc-siting-hr"
+   ]
+  },
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2023/07/iccrs2023proxyresolutionsandvotingguide03.06.23.pdf",
+   "context": "ICCR's 2023 Proxy Resolutions and Voting Guide lists the resolution \"Human Rights Impact Assessment\" at Alphabet as filed by ICCR members, naming SHARE as lead sponsor and 1 co-filer in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "human rights assessment of targeted ads",
+   "membersNamed": [
+    "share",
+    "commonspirit"
+   ],
+   "proposalIds": [
+    "googl-2023-targeted-ads-hr"
+   ]
+  },
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2023/07/iccrs2023proxyresolutionsandvotingguide03.06.23.pdf",
+   "context": "ICCR's 2023 Proxy Resolutions and Voting Guide lists the resolution \"Improving Algorithmic Systems Disclosures\" at Alphabet as filed by ICCR members, naming Trillium Asset Management as lead sponsor and 5 co-filers in its index of leads and co-filers.",
+   "activity": "filing",
+   "topic": "algorithmic systems disclosure",
+   "membersNamed": [
+    "trillium",
+    "adrian-dominican",
+    "congregation-of-st-joseph-oh",
+    "mercy",
+    "providence-st-joseph-health",
+    "presentation-sisters-aberdeen"
+   ],
+   "proposalIds": [
+    "googl-2023-algorithm-disclosure"
+   ]
+  }
+ ],
+ "date": "2023-02"
+}

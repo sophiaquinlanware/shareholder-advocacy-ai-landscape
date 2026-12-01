@@ -14,15 +14,9 @@
  "kind": "response",
  "actor": "IBM",
  "jurisdiction": "US federal",
- "relationships": [
+ "hasParticipation": [
   {
-   "@id": "urn:uuid:038f013a-db95-5522-9ab4-3e6553d24655",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e34056a1-11ca-4af6-89f8-f0d78382086e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/12b07fdd-8564-4d4d-a161-e6a3bb0f3e17.jsonld",
-   "source": "http://web.archive.org/web/2020id_/https://www.ibm.com/blogs/policy/facial-recognition-sunset-racial-justice-reforms/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5f1902ff-75c4-4f24-aa35-d1e8fa7e39a0.jsonld"
   }
  ]
 }

@@ -14,25 +14,19 @@
  "kind": "milestone",
  "actor": "Tesla, SpaceX, Tripadvisor, Dropbox and others",
  "jurisdiction": "Nevada; Texas",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:b6b56785-7636-560e-8ee8-745aaa202eed",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40953529-5f18-4ee2-802c-d4b8ee344486.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8475feeb-6ef7-4fe9-a841-4ccf7c1be52c.jsonld",
-   "source": "https://corpgov.law.harvard.edu/2025/04/06/delaware-revamps-its-general-corporation-law-will-it-stop-companies-from-leaving"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:db075981-07de-55e4-89bc-2a5c71712d64",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8475feeb-6ef7-4fe9-a841-4ccf7c1be52c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld",
-   "source": "https://corpgov.law.harvard.edu/2025/04/06/delaware-revamps-its-general-corporation-law-will-it-stop-companies-from-leaving",
-   "explanation": "SB 21 responded to Chancery rulings and high-profile departures to Texas and Nevada."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c5b5c781-629d-4f74-88ee-187b61a918d7.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ec35fa60-726c-4824-b67a-cc423cd2147b.jsonld"
   }
  ]
 }

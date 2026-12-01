@@ -20,50 +20,32 @@
   "chips"
  ],
  "basisType": "compute agreement",
- "relationships": [
+ "suppliesChips": [
   {
-   "@id": "urn:uuid:80ef7abc-fda7-5490-8a30-3368f83d41b8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:suppliesChips",
-   "relationLabel": "supplies chips",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/88264d01-7f84-46f6-af26-61e638e144ee.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://newsroom.arm.com/blog/inside-arms-hyperscale-surge",
-   "date": "2026-08",
-   "description": "Microsoft's Cobalt 200 CPUs are Arm-based custom silicon running across Azure data centers."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
   },
   {
-   "@id": "urn:uuid:93fd09bf-86e7-542e-835f-459c447a5c2f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:suppliesChips",
-   "relationLabel": "supplies chips",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/88264d01-7f84-46f6-af26-61e638e144ee.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://newsroom.arm.com/blog/inside-arms-hyperscale-surge",
-   "date": "2026-08",
-   "description": "AWS Graviton CPUs, including Graviton5, are Arm-based custom silicon."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld"
   },
   {
-   "@id": "urn:uuid:5f44094d-fa8b-5cd8-a961-72ba3b6577ca",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:suppliesChips",
-   "relationLabel": "supplies chips",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/88264d01-7f84-46f6-af26-61e638e144ee.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
-   "source": "https://newsroom.arm.com/blog/inside-arms-hyperscale-surge",
-   "date": "2026-08",
-   "description": "Nvidia's Vera CPU, the compute foundation for its Rubin systems, is Arm-based."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld"
   },
   {
-   "@id": "urn:uuid:ce57fb0d-9fa0-50e7-8ac6-89c7f323c726",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:suppliesChips",
-   "relationLabel": "supplies chips",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/88264d01-7f84-46f6-af26-61e638e144ee.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://newsroom.arm.com/blog/inside-arms-hyperscale-surge",
-   "date": "2026-08",
-   "description": "Google Cloud's Axion CPUs are Arm-based custom silicon."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/551ee300-df31-47e4-97fe-b0f9253963df.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/55c687ab-3e61-4c4e-a82d-3eaa22a71e7c.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9f5b04a0-e2ba-457d-8cb7-78b8e39850a5.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f7ed7634-8821-4f33-8156-99c09249fb50.jsonld"
   }
  ]
 }

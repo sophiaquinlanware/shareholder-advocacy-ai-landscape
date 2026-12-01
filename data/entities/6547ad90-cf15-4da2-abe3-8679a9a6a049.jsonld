@@ -13,15 +13,14 @@
  "orgName": "Norges Bank Investment Management",
  "aiFocus": "Leads NBIM's sustainability risk monitoring, which in 2025 began using large language models to screen every company entering the fund's equity portfolio",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:c7f63a47-25ef-508f-9e01-601c8d582bcb",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6547ad90-cf15-4da2-abe3-8679a9a6a049.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6042243c-2b45-49cc-8787-d3aa9642ecdd.jsonld",
-   "source": "https://www.nbim.no/contentassets/99fa5525f1a947d6b7231101832bfb40/responsible-investment-2025.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6042243c-2b45-49cc-8787-d3aa9642ecdd.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d4525d38-3e48-4eac-ae84-ac9497820340.jsonld"
   }
  ]
 }

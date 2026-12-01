@@ -13,15 +13,14 @@
  "orgName": "J.P. Morgan Asset Management",
  "aiFocus": "general shareholder advocacy (named for responsible minerals sourcing work; no public AI engagement found)",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:1eebdd75-2797-5ef2-a62b-500ddfaff3d6",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/db90c0cc-1d9a-4380-b16e-62c9ca83bc18.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c45eb201-5746-4315-9c63-896c6c2909c1.jsonld",
-   "source": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/sustainable-investing/investment-stewardship-report.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c45eb201-5746-4315-9c63-896c6c2909c1.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/46deaa54-4c99-4c9a-8d6d-cc98f0651163.jsonld"
   }
  ]
 }
