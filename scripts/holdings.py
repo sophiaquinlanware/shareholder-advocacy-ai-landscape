@@ -58,6 +58,10 @@ INVESTORS = {
     "jpmorgan-am": "JPMorgan Chase & Co",
 }
 
+# Managers whose 13F is split across several advisers: the positions are added up. Vanguard moved its index
+# funds to two advisers in 2026 (Vanguard Portfolio Management, CIK 2100121, and Vanguard Capital Management).
+ALSO_FILES_AS = {"vanguard": ["Vanguard Capital Management"]}
+
 # Companies matched by issuer name in the 13F table (CUSIPs differ by share class).
 ISSUERS = {
     "MSFT": r"^MICROSOFT", "GOOGL": r"^ALPHABET", "META": r"^META PLATFORMS", "AMZN": r"^AMAZON",
@@ -70,7 +74,7 @@ ISSUERS = {
     "CMCSA": r"^COMCAST", "DLR": r"^DIGITAL REALTY", "SO": r"^SOUTHERN CO\b", "ANT": r"^ANTHROPIC", "SPCX": r"^SPACE EXPLORATION|^SPACEX",
 }
 # When the company list changes, every investor's latest 13F is read again, not only newer filings.
-ISSUERS_VERSION = "2026-11-26c"  # b: exact Intuit match, options left out, values in dollars, stale filers dropped; c: shares only (no notes)
+ISSUERS_VERSION = "2026-12-01"  # b: exact Intuit match, options left out, values in dollars, stale filers dropped; c: shares only (no notes)
 
 
 def get(url):
@@ -125,7 +129,10 @@ def read_table(cik, acc):
 def shares_outstanding(cik):
     """Latest shares outstanding from the company's own cover page (dei:EntityCommonStockSharesOutstanding).
     Companies with several share classes report one fact per class on the same filing; those are added up."""
-    j = json.loads(get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/dei/EntityCommonStockSharesOutstanding.json"))
+    try:
+        j = json.loads(get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/dei/EntityCommonStockSharesOutstanding.json"))
+    except Exception:
+        return cover_shares(cik)  # dual-class companies tag the count per class only, which this API leaves out
     facts = [f for u in j.get("units", {}).values() for f in u if f.get("form") in ("10-K", "10-Q", "10-K/A", "10-Q/A", "20-F")]
     if not facts:
         return None
@@ -134,6 +141,27 @@ def shares_outstanding(cik):
     acc = last["accn"]
     return {"shares": sum(f["val"] for f in same), "as_of": last["end"], "form": last["form"], "classes": len(same),
             "source_url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"}
+
+
+def cover_shares(cik):
+    """Fallback: read the cover-page share counts (one per class) from the latest 10-K or 10-Q XBRL instance."""
+    sub = json.loads(get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json"))
+    r = sub["filings"]["recent"]
+    for i, form in enumerate(r["form"]):
+        if form in ("10-K", "10-Q"):
+            acc = r["accessionNumber"][i]
+            base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
+            idx = json.loads(get(base + "index.json"))
+            inst = [f["name"] for f in idx["directory"]["item"] if f["name"].endswith("_htm.xml")]
+            if not inst:
+                return None
+            xml = get(base + inst[0]).decode("utf-8", "ignore")
+            vals = re.findall(r"<dei:EntityCommonStockSharesOutstanding[^>]*>\s*([\d.]+)\s*<", xml)
+            if not vals:
+                return None
+            return {"shares": sum(float(v) for v in vals), "as_of": r["reportDate"][i], "form": form, "classes": len(vals),
+                    "source_url": base}
+    return None
 
 
 def main():
@@ -148,15 +176,32 @@ def main():
 
     for slug, name in INVESTORS.items():
         try:
-            cik = cfg.get(slug) or find_cik(name)
-            if not cik:
+            got = cfg.get(slug) or find_cik(name)
+            ciks = got if isinstance(got, list) else [got] if got else []
+            for extra in ALSO_FILES_AS.get(slug, []):  # filers not yet found are looked up again each run
+                c = find_cik(extra)
+                if c and c not in ciks:
+                    ciks.append(c)
+            if not ciks:
                 print(f"  no 13F filer found for {name}")
                 continue
-            cfg[slug] = cik
-            acc, period = latest_13f(cik)
-            if not acc or (inv.get(slug, {}).get("accession") == acc and h.get("issuers_version") == ISSUERS_VERSION):
+            cfg[slug] = ciks if len(ciks) > 1 or isinstance(got, list) else ciks[0]
+            latest = [(c, *latest_13f(c)) for c in ciks]
+            latest = [x for x in latest if x[1]]
+            if not latest:
+                continue
+            newest = max(x[2] for x in latest)
+            latest = [x for x in latest if x[2] == newest]  # only filers reporting the same, newest quarter
+            acc = ",".join(x[1] for x in latest)
+            period, cik = newest, latest[0][0]
+            if inv.get(slug, {}).get("accession") == acc and h.get("issuers_version") == ISSUERS_VERSION:
                 continue  # nothing newer
-            rows, base = read_table(cik, acc)
+            rows, bases = [], []
+            for c, a, _ in latest:
+                r, b = read_table(c, a)
+                rows += r
+                bases.append(b)
+            base = bases[0]
             total = sum(r["value"] for r in rows) or None
             h["holdings"] = [x for x in h["holdings"] if x["investor"] != slug]
             for tic, pat in ISSUERS.items():
@@ -168,6 +213,8 @@ def main():
                                           "pct_of_portfolio": round(100 * val / total, 2) if total else None,
                                           "source_url": base})
             inv[slug] = {"id": slug, "name": name, "cik": cik, "filing_url": base, "report_period": period, "accession": acc}
+            if len(bases) > 1:
+                inv[slug]["filing_urls"] = bases
             print(f"  {name}: 13F for {period}")
         except Exception as e:
             print(f"  {name}: skipped ({e})")
