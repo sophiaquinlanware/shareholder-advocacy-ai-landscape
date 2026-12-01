@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ba095848-990b-4707-a091-1410db17838e.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "ba095848-990b-4707-a091-1410db17838e",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d94911f1-3bba-4c8d-872d-9c2614f91535.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e928d53-2fa1-4bc7-9e00-8bd847ce3ad8.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.eatonvance.com/insights/press-release/calvert-research-and-management-presents-its-2025-stewardship-report.html"
+  }
+ ]
+}

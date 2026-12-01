@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1529504e-bdc4-4518-9d1c-860ef304ffe1.jsonld",
+ "@type": [
+  "vocab:Collaboration",
+  "vocab:Relationship"
+ ],
+ "uuid": "1529504e-bdc4-4518-9d1c-860ef304ffe1",
+ "relation": "vocab:coFiledWith",
+ "relationLabel": "co-filed with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f584cd68-0d65-44bd-8c9f-fbee400a9920.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d6b5faf-8afa-4ebe-a23c-e8a92e58f84a.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "proposals": [
+    "meta-2026-child-safety-pay"
+   ],
+   "weight": 1,
+   "derived": true,
+   "basis": "derived by this site from shared filings"
+  }
+ ]
+}

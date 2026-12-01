@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/57a93f1c-2c78-49a9-a68b-3b1ffae8f25f.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "57a93f1c-2c78-49a9-a68b-3b1ffae8f25f",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8b1c7073-7368-4681-9e2b-27b0dd28ff99.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4ab94ab-be2e-4dc4-a329-516e67de943a.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://domini.com/investing-for-impact/strategies/engagement/"
+  }
+ ]
+}

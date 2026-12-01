@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/56850a86-9b62-434f-abe3-c555ab4d32bb.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "56850a86-9b62-434f-abe3-c555ab4d32bb",
+ "relation": "vocab:equityStake",
+ "relationLabel": "equity stake",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ac0cb9a7-7747-420c-8260-9eddae72dbd2.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://techcrunch.com/2025/08/14/cohere-hits-a-6-8b-valuation-as-investors-amd-nvidia-and-salesforce-double-down",
+   "description": "Salesforce Ventures investor in 2025 round.",
+   "strength": 1
+  }
+ ],
+ "date": {
+  "@value": "2025-08",
+  "@type": "xsd:gYearMonth"
+ }
+}

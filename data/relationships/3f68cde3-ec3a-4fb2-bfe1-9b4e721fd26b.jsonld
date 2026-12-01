@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3f68cde3-ec3a-4fb2-bfe1-9b4e721fd26b.jsonld",
+ "@type": [
+  "vocab:Partnership",
+  "vocab:Relationship"
+ ],
+ "uuid": "3f68cde3-ec3a-4fb2-bfe1-9b4e721fd26b",
+ "relation": "vocab:announcedPartnershipWith",
+ "relationLabel": "announced a partnership with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29a37f03-03df-414b-b222-a66c8606d50f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.apolloresearch.ai/science/stress-testing-deliberative-alignment-for-anti-scheming-training",
+   "quote": "We partnered with OpenAI to assess frontier language models for early signs of scheming",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-09-17",
+  "@type": "xsd:date"
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c41da899-720a-4012-b94c-d4be3050f954.jsonld",
+ "@type": [
+  "vocab:Membership",
+  "vocab:Relationship"
+ ],
+ "uuid": "c41da899-720a-4012-b94c-d4be3050f954",
+ "relation": "vocab:memberOf",
+ "relationLabel": "member of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b3572c0-f08c-46e3-869a-75820c5ad32e.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://investorsforhumanrights.org/sites/default/files/attachments/2023-02/List%20of%20signatories%20-%20AI%20Act%20Investor%20Statement%2002152023.pdf",
+   "note": "signatory of IAHR EU AI Act investor statement 2023, not confirmed member"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5af61997-593f-4d9f-83e5-7aa274254a67.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "5af61997-593f-4d9f-83e5-7aa274254a67",
+ "relation": "vocab:restricts",
+ "relationLabel": "restricts",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f713fc2c-4117-44ce-8246-b4d1b222ce21.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.whitehouse.gov/presidential-actions/2025/01/initial-rescissions-of-harmful-executive-orders-and-actions/",
+   "explanation": "EO 14148 revoked EO 14110 on January 20, 2025."
+  }
+ ]
+}

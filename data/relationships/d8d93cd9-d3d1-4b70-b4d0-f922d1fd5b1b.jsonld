@@ -1,0 +1,21 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d8d93cd9-d3d1-4b70-b4d0-f922d1fd5b1b.jsonld",
+ "@type": [
+  "vocab:Holding",
+  "vocab:Relationship"
+ ],
+ "uuid": "d8d93cd9-d3d1-4b70-b4d0-f922d1fd5b1b",
+ "relation": "vocab:holdsSharesIn",
+ "relationLabel": "holds shares in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d145e32e-2403-4187-aa33-7060f8503d7a.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1427514/000142751426000007/",
+   "valueUsd": 20957680.0,
+   "pctOfPortfolio": 0.57
+  }
+ ]
+}

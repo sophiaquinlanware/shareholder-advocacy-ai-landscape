@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9f161c00-f41c-4675-9e85-3dfd28ddde3c.jsonld",
+ "@type": [
+  "vocab:Solicitation",
+  "vocab:Relationship"
+ ],
+ "uuid": "9f161c00-f41c-4675-9e85-3dfd28ddde3c",
+ "relation": "vocab:exemptSolicitation",
+ "relationLabel": "exempt solicitation",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69ae6d8e-0f22-42e9-a123-9e340e4ed6c0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000121465926006345/amz515260px14a6g.htm",
+   "note": "signatory of IASJ solicitation; co-filer status not confirmed"
+  }
+ ]
+}

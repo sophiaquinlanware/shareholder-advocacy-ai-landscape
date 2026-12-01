@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/353b171b-58fc-4b08-a870-a07adfc87c0c.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "353b171b-58fc-4b08-a870-a07adfc87c0c",
+ "relation": "vocab:equityStake",
+ "relationLabel": "equity stake",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://techcrunch.com/2026/11/17/amazon-and-google-will-together-own-nearly-30-of-anthropic-after-its-ipo/",
+   "description": "about 14.7% of all stock post-IPO (non-voting); $8B + $5B invested, up to $20B more on milestones.",
+   "strength": 3
+  }
+ ],
+ "date": {
+  "@value": "2026-11",
+  "@type": "xsd:gYearMonth"
+ }
+}

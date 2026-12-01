@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/35fa4c33-01d0-4d8a-a0df-7f0d3845e9ef.jsonld",
+ "@type": [
+  "vocab:Membership",
+  "vocab:Relationship"
+ ],
+ "uuid": "35fa4c33-01d0-4d8a-a0df-7f0d3845e9ef",
+ "relation": "vocab:memberOf",
+ "relationLabel": "member of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e34056a1-11ca-4af6-89f8-f0d78382086e.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://partnershiponai.org/partners/",
+   "note": "Listed as \"IBM\" among partner logos on PAI's partners page (names read from the page's logo list).",
+   "quote": "Our 156 Partners around the globe",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

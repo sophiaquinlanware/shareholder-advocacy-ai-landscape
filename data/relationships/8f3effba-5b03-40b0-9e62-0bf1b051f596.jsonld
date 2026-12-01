@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8f3effba-5b03-40b0-9e62-0bf1b051f596.jsonld",
+ "@type": [
+  "vocab:ProposalTarget",
+  "vocab:Relationship"
+ ],
+ "uuid": "8f3effba-5b03-40b0-9e62-0bf1b051f596",
+ "relation": "vocab:proposalAt",
+ "relationLabel": "proposal at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2f17468d-c1f1-4076-bff4-8c3a5e8b03c1.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924057037/tm2413031d1_defa14a.htm"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/382efd7e-fedc-4216-a772-8588dfc7de68.jsonld",
+ "@type": [
+  "vocab:Evaluation",
+  "vocab:Relationship"
+ ],
+ "uuid": "382efd7e-fedc-4216-a772-8588dfc7de68",
+ "relation": "vocab:evaluated",
+ "relationLabel": "evaluated",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6afe34e-9f4f-4fc7-a53f-444d1c049cac.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://about.commonsensemedia.org/press-room/press-releases/googles-gemini-platforms-for-kids-and-teens-pose-risks-despite-added-filters-common-sense-media-reports",
+   "note": "Risk assessments of Gemini Under 13 and Gemini with teen protections.",
+   "quote": "Both AI systems received \"High Risk\" overall ratings",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-09-05",
+  "@type": "xsd:date"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/de671196-20f7-4bbd-a7cb-83c25d660317.jsonld",
+ "@type": [
+  "vocab:TopicalLink",
+  "vocab:Relationship"
+ ],
+ "uuid": "de671196-20f7-4bbd-a7cb-83c25d660317",
+ "relation": "vocab:addressesSameIssueAs",
+ "relationLabel": "addresses the same issue as",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a91dcfb-657d-48f2-b573-fe6a8ba5f916.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e969f4f6-1950-43f6-857f-43bcf260646b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://ai.google/static/documents/ai-responsibility-update-published-february-2025.pdf",
+   "note": "linked by this site by topic; the source does not say it answers this",
+   "quote": "since then, we’ve published annual AI responsibility reports detailing our progress.",
+   "basis": "site topical link",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

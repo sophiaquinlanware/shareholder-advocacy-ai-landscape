@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/604337d7-6c75-40bb-b4a4-23f5075a3a61.jsonld",
+ "@type": [
+  "vocab:PositionStatement",
+  "vocab:Relationship"
+ ],
+ "uuid": "604337d7-6c75-40bb-b4a4-23f5075a3a61",
+ "relation": "vocab:publishedCritiqueOf",
+ "relationLabel": "published a critique of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25ebb5c5-6239-45a0-9d06-72ac7c172630.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://epic.org/wp-content/uploads/2026/07/EPIC-FTC-AI-Policy-Statement-Comment.pdf",
+   "note": "Comment to the FTC, Matter No. P264200. The preceding sentence names Amazon, Anthropic, Google, Inflection, Meta, Microsoft and OpenAI as having pledged to self-regulate voluntarily.",
+   "quote": "Big Tech companies like Amazon, Anthropic, Google, Inflection, Meta, Microsoft, and OpenAI all pledged to voluntarily self-regulate amid a wave of public concern about AI harms. However, each of these companies failed to live up to their own commitments",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2026-07-31",
+  "@type": "xsd:date"
+ }
+}

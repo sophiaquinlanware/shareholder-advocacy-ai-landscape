@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/57ca7ffd-8920-4238-ad90-a44a58bfa32b.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "57ca7ffd-8920-4238-ad90-a44a58bfa32b",
+ "relation": "vocab:madeTheCaseAt",
+ "relationLabel": "made the case at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm",
+   "context": "Racial Justice Investing is one of the groups named as having produced the investor briefing \"Risky Business\" backing the Microsoft proposal on human rights due diligence, filed as an exempt solicitation. The lead proponents named are the Religious of the Sacred Heart of Mary Charitable Trust and the Sisters of the Sacred Heart of Mary.",
+   "activity": "making the case",
+   "topic": "human rights due diligence and misuse of AI and cloud",
+   "membersNamed": [
+    "iasj",
+    "eko",
+    "cmei",
+    "racial-justice-investing",
+    "rshm"
+   ],
+   "proposalIds": [
+    "msft-2025-hrdd-ai-misuse"
+   ]
+  }
+ ],
+ "date": {
+  "@value": "2025-07",
+  "@type": "xsd:gYearMonth"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c398ec82-eb0c-44ac-b25f-3f52132b9bda.jsonld",
+ "@type": [
+  "vocab:Filing",
+  "vocab:Relationship"
+ ],
+ "uuid": "c398ec82-eb0c-44ac-b25f-3f52132b9bda",
+ "relation": "vocab:coFiler",
+ "relationLabel": "co-filer",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c23270cf-9381-4a09-8b92-125b687cb7d6.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://collaborate.unpri.org/group/24081/home"
+  }
+ ]
+}

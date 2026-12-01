@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8039f51c-85b9-4b36-bd15-bdcdcba113c8.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "8039f51c-85b9-4b36-bd15-bdcdcba113c8",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/89a73c5d-225d-487f-9162-e3848ef44407.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e16f10eb-6b69-4942-9948-b1da730b5f0a.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://amssnd.org/posts/ssnd-advances-indigenous-rights"
+  }
+ ]
+}

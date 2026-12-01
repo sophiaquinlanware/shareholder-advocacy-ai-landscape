@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2e8f5c91-8cc9-44b6-b643-8ab874516b7b.jsonld",
+ "@type": [
+  "vocab:Membership",
+  "vocab:Relationship"
+ ],
+ "uuid": "2e8f5c91-8cc9-44b6-b643-8ab874516b7b",
+ "relation": "vocab:memberOf",
+ "relationLabel": "member of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://partnershiponai.org/partners/",
+   "note": "Listed as \"Anthropic\" among partner logos on PAI's partners page (names read from the page's logo list).",
+   "quote": "Our 156 Partners around the globe",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

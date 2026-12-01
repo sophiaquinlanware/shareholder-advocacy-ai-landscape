@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/60450245-c0ca-4be8-b6dd-2d386319f8f5.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "60450245-c0ca-4be8-b6dd-2d386319f8f5",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b16e2a16-b90e-4257-bbf1-e2501fe08cf3.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/",
+   "explanation": "After Council approval the act was signed, published and entered into force on August 1, 2024."
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b8ca9a7a-b7f7-4990-8a4a-10c07a4df193.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "b8ca9a7a-b7f7-4990-8a4a-10c07a4df193",
+ "relation": "vocab:published",
+ "relationLabel": "published",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/79b89c39-fba9-4ef1-ab1a-0485229be7fa.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://deepmind.google/discover/blog/introducing-the-frontier-safety-framework/",
+   "quote": "Today, we are introducing our Frontier Safety Framework",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-05-17",
+  "@type": "xsd:date"
+ }
+}

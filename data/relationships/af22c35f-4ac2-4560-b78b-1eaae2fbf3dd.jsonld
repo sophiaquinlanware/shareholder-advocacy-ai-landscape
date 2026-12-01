@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/af22c35f-4ac2-4560-b78b-1eaae2fbf3dd.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "af22c35f-4ac2-4560-b78b-1eaae2fbf3dd",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/929a3af3-19dc-437c-8954-9f76918e2e85.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4b0b142-f2ec-45ed-9637-0469e2d13546.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.dlapiper.com/insights/publications/2025/01/canadian-privacy-and-ai-horizon-shifts-again",
+   "explanation": "AIDA, part of Bill C-27, died when Parliament was prorogued."
+  }
+ ]
+}

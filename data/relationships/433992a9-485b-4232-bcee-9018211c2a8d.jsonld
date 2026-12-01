@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/433992a9-485b-4232-bcee-9018211c2a8d.jsonld",
+ "@type": [
+  "vocab:Partnership",
+  "vocab:Relationship"
+ ],
+ "uuid": "433992a9-485b-4232-bcee-9018211c2a8d",
+ "relation": "vocab:announcedPartnershipWith",
+ "relationLabel": "announced a partnership with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f03df4a5-5499-4951-a10b-8afa63a4d793.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.nist.gov/news-events/news/2024/08/us-ai-safety-institute-signs-agreements-regarding-ai-safety-research",
+   "note": "Published under the institute's earlier name (US AI Safety Institute); org-us-caisi is the same body, now CAISI. Agreements for formal collaboration, as announced by the institute.",
+   "quote": "Today, the U.S. Artificial Intelligence Safety Institute at the U.S. Department of Commerce’s National Institute of Standards and Technology (NIST) announced agreements that enable formal collaboration on AI safety research, testing and evaluation with both Anthropic and OpenAI.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-08-29",
+  "@type": "xsd:date"
+ }
+}

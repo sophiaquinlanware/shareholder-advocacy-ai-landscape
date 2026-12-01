@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/28157df8-ebf1-4dd2-9138-4e7808bde2be.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "28157df8-ebf1-4dd2-9138-4e7808bde2be",
+ "relation": "vocab:announcedMemberFilingsAt",
+ "relationLabel": "announced member filings at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://investorsforhumanrights.org/news/2024-tech-proposals",
+   "context": "The Investor Alliance for Human Rights \"2024 Tech Proposals\" page lists the proposals at Alphabet with a lead filer for each; this row covers the three about AI.",
+   "activity": "announced filings",
+   "topic": "AI principles and oversight, generative AI misinformation, AI-driven targeted ads",
+   "membersNamed": [
+    "trillium",
+    "arjuna",
+    "share"
+   ],
+   "proposalIds": [
+    "googl-2024-ai-principles-oversight",
+    "googl-2024-genai-misinfo",
+    "googl-2024-ai-targeted-ads-hr"
+   ]
+  }
+ ],
+ "date": {
+  "@value": "2024-02",
+  "@type": "xsd:gYearMonth"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/01d3b51d-ea61-4519-8bac-10caa1586dff.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "01d3b51d-ea61-4519-8bac-10caa1586dff",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae3b8b0a-f4fa-4f91-b142-b759fc12340f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://bostoncommonasset.com/stewardship-engagement/the-ai-buildout/",
+   "note": "AI governance outreach is part of the World Benchmarking Alliance Ethical AI initiative",
+   "steps": [
+    {
+     "title": "Asked TSMC about future emissions and declining water recycling at its Arizona and China sites, in an engagement on AI infrastructure; also part of WBA Ethical AI outreach (post published 2026-10-02; engagement date not stated)",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/the-ai-buildout/"
+    }
+   ],
+   "reportedBy": "Boston Common Asset Management"
+  }
+ ]
+}

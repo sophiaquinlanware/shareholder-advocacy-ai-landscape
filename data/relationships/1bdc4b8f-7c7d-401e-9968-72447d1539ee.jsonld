@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1bdc4b8f-7c7d-401e-9968-72447d1539ee.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "1bdc4b8f-7c7d-401e-9968-72447d1539ee",
+ "relation": "vocab:suppliesChips",
+ "relationLabel": "supplies chips",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://nebius.com/newsroom/nebius-to-offer-nvidia-vera-rubin-nvl-72-in-us-and-europe-from-h2-2026",
+   "description": "Nebius, an Nvidia Cloud Partner, will deploy Vera Rubin NVL72 in US and European data centers from H2 2026."
+  }
+ ],
+ "date": {
+  "@value": "2026-01",
+  "@type": "xsd:gYearMonth"
+ }
+}

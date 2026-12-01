@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e6e15203-9d29-4fcd-adbd-292feb962bd6.jsonld",
+ "@type": [
+  "vocab:TopicalLink",
+  "vocab:Relationship"
+ ],
+ "uuid": "e6e15203-9d29-4fcd-adbd-292feb962bd6",
+ "relation": "vocab:addressesSameIssueAs",
+ "relationLabel": "addresses the same issue as",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd3455de-b37d-4f14-86f7-20d4903c0ffc.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e635e77-5fda-4340-bda9-cc43d07f3194.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://aws.amazon.com/ai/responsible-ai/",
+   "note": "linked by this site by topic; the source does not say it answers this",
+   "quote": "At AWS, we make responsible AI practical and scalable",
+   "basis": "site topical link",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

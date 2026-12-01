@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bdb059cb-2223-4ae3-bcbb-79b97887a542.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "bdb059cb-2223-4ae3-bcbb-79b97887a542",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a54a8310-f7f4-4ffa-bf09-59a46d40bb57.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dbb9e84a-0fad-4ae5-97f0-ec117d7ab322.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.cac.gov.cn/2026-05/08/c_1779979789523320.htm",
+   "explanation": "The agent opinions state they were made to implement the State Council AI Plus opinions."
+  }
+ ]
+}

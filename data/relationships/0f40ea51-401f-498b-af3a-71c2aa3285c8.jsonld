@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0f40ea51-401f-498b-af3a-71c2aa3285c8.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "0f40ea51-401f-498b-af3a-71c2aa3285c8",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6d2954a-6070-467a-a659-e7b0ea5f6565.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d39fd2c-7ac9-4986-b678-daa51f1cc0e6.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.vbdo.nl/en/about-vbdo/team/"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/49fa244e-89a1-429f-a3f1-de9c69e308fb.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "49fa244e-89a1-429f-a3f1-de9c69e308fb",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d6d68d3-3c6d-4988-a596-7310975473a4.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/14e97c9b-9b62-45e6-b042-ed4728759c92.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.govinfo.gov/content/pkg/BILLS-117hr6580ih/html/BILLS-117hr6580ih.htm"
+  }
+ ]
+}

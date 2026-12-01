@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1d22190c-1f3d-41de-9dbf-8ddcdf2add0e.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "1d22190c-1f3d-41de-9dbf-8ddcdf2add0e",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/172a6bde-5da6-4843-86d4-83a5ab4c2b80.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49b6d9cb-8ea9-4187-baf6-fcbd11d107e2.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://ccgg.ca/senior-management-and-staff/"
+  }
+ ]
+}

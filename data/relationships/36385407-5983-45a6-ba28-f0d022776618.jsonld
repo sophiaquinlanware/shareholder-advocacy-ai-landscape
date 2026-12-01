@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/36385407-5983-45a6-ba28-f0d022776618.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "36385407-5983-45a6-ba28-f0d022776618",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4cf118d1-0424-4f73-aeb9-0e2c68f027e0.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.businesswire.com/news/home/20231207496751/en/Arjuna-Capital-Microsoft-Investors-Weigh-in-on-Generative-Artificial-Intelligences-Mis--and-Disinformation-Problem",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

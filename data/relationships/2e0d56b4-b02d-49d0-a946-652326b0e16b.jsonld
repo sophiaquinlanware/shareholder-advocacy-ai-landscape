@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2e0d56b4-b02d-49d0-a946-652326b0e16b.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "2e0d56b4-b02d-49d0-a946-652326b0e16b",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/",
+   "steps": [
+    {
+     "date": "2023",
+     "title": "Engaged Salesforce collaboratively on customer AI due diligence and risk assessment (reported in Jan 2026 post on 2023 to 2025 engagements)",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/"
+    },
+    {
+     "date": "2026-H1",
+     "title": "Held a dialogue with Salesforce on how it applies human rights policies to government customers and evaluates high-risk AI use cases",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/ai-governance-and-digital-human-rights/"
+    }
+   ],
+   "reportedBy": "Boston Common Asset Management"
+  }
+ ]
+}

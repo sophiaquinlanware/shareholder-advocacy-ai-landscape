@@ -125,6 +125,20 @@
    "rdfs:comment": "Relations and classes used by this site's data. Generated from data/relations.json."
   },
   {
+   "@id": "vocab:Company",
+   "@type": "owl:Class",
+   "rdfs:label": "company",
+   "skos:definition": "A company tracked on the map (listed or private).",
+   "rdfs:subClassOf": [
+    {
+     "@id": "cids:Organization"
+    },
+    {
+     "@id": "schema:Corporation"
+    }
+   ]
+  },
+  {
    "@id": "vocab:FrontierLab",
    "@type": "owl:Class",
    "rdfs:label": "frontier AI lab",
@@ -220,207 +234,256 @@
    "@type": "owl:Class",
    "rdfs:label": "authorship",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:CoalitionActivity",
    "@type": "owl:Class",
    "rdfs:label": "coalition activity",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Collaboration",
    "@type": "owl:Class",
    "rdfs:label": "collaboration",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Employment",
    "@type": "owl:Class",
    "rdfs:label": "employment",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Engagement",
    "@type": "owl:Class",
    "rdfs:label": "engagement",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Evaluation",
    "@type": "owl:Class",
    "rdfs:label": "evaluation",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Filing",
    "@type": "owl:Class",
    "rdfs:label": "filing",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Holding",
    "@type": "owl:Class",
    "rdfs:label": "holding",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Influence",
    "@type": "owl:Class",
    "rdfs:label": "influence",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Membership",
    "@type": "owl:Class",
    "rdfs:label": "membership",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    },
+    {
+     "@id": "org:Membership"
+    }
+   ]
   },
   {
    "@id": "vocab:OrganizationalUnit",
    "@type": "owl:Class",
    "rdfs:label": "organizational unit",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Participation",
    "@type": "owl:Class",
    "rdfs:label": "participation",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Partnership",
    "@type": "owl:Class",
    "rdfs:label": "partnership",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:PositionStatement",
    "@type": "owl:Class",
    "rdfs:label": "position statement",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:ProfessionalTie",
    "@type": "owl:Class",
    "rdfs:label": "professional tie",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:ProposalSupport",
    "@type": "owl:Class",
    "rdfs:label": "proposal support",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:ProposalTarget",
    "@type": "owl:Class",
    "rdfs:label": "proposal target",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:ResearchTie",
    "@type": "owl:Class",
    "rdfs:label": "research tie",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:ResponseLink",
    "@type": "owl:Class",
    "rdfs:label": "response link",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Signature",
    "@type": "owl:Class",
    "rdfs:label": "signature",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:Solicitation",
    "@type": "owl:Class",
    "rdfs:label": "solicitation",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:TopicalLink",
    "@type": "owl:Class",
    "rdfs:label": "topical link",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:ValueChainTie",
    "@type": "owl:Class",
    "rdfs:label": "value chain tie",
    "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-   "rdfs:subClassOf": {
-    "@id": "vocab:Relationship"
-   }
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
   },
   {
    "@id": "vocab:qualifiedRelationship",
@@ -432,7 +495,21 @@
    "@id": "vocab:hasAuthorship",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has authorship",
-   "skos:definition": "Links an entity to a Authorship relationship it takes part in.",
+   "skos:definition": "Links the subject of a Authorship relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Authorship"
+   }
+  },
+  {
+   "@id": "vocab:objectOfAuthorship",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of authorship",
+   "skos:definition": "Links the object of a Authorship relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -446,7 +523,21 @@
    "@id": "vocab:hasCoalitionActivity",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has coalitionactivity",
-   "skos:definition": "Links an entity to a CoalitionActivity relationship it takes part in.",
+   "skos:definition": "Links the subject of a CoalitionActivity relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:CoalitionActivity"
+   }
+  },
+  {
+   "@id": "vocab:objectOfCoalitionActivity",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of coalitionactivity",
+   "skos:definition": "Links the object of a CoalitionActivity relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -460,7 +551,21 @@
    "@id": "vocab:hasCollaboration",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has collaboration",
-   "skos:definition": "Links an entity to a Collaboration relationship it takes part in.",
+   "skos:definition": "Links the subject of a Collaboration relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Collaboration"
+   }
+  },
+  {
+   "@id": "vocab:objectOfCollaboration",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of collaboration",
+   "skos:definition": "Links the object of a Collaboration relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -474,7 +579,21 @@
    "@id": "vocab:hasEmployment",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has employment",
-   "skos:definition": "Links an entity to a Employment relationship it takes part in.",
+   "skos:definition": "Links the subject of a Employment relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Employment"
+   }
+  },
+  {
+   "@id": "vocab:objectOfEmployment",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of employment",
+   "skos:definition": "Links the object of a Employment relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -488,7 +607,21 @@
    "@id": "vocab:hasEngagement",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has engagement",
-   "skos:definition": "Links an entity to a Engagement relationship it takes part in.",
+   "skos:definition": "Links the subject of a Engagement relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Engagement"
+   }
+  },
+  {
+   "@id": "vocab:objectOfEngagement",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of engagement",
+   "skos:definition": "Links the object of a Engagement relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -502,7 +635,21 @@
    "@id": "vocab:hasEvaluation",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has evaluation",
-   "skos:definition": "Links an entity to a Evaluation relationship it takes part in.",
+   "skos:definition": "Links the subject of a Evaluation relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Evaluation"
+   }
+  },
+  {
+   "@id": "vocab:objectOfEvaluation",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of evaluation",
+   "skos:definition": "Links the object of a Evaluation relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -516,7 +663,21 @@
    "@id": "vocab:hasFiling",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has filing",
-   "skos:definition": "Links an entity to a Filing relationship it takes part in.",
+   "skos:definition": "Links the subject of a Filing relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Filing"
+   }
+  },
+  {
+   "@id": "vocab:objectOfFiling",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of filing",
+   "skos:definition": "Links the object of a Filing relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -530,7 +691,21 @@
    "@id": "vocab:hasHolding",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has holding",
-   "skos:definition": "Links an entity to a Holding relationship it takes part in.",
+   "skos:definition": "Links the subject of a Holding relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Holding"
+   }
+  },
+  {
+   "@id": "vocab:objectOfHolding",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of holding",
+   "skos:definition": "Links the object of a Holding relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -544,7 +719,21 @@
    "@id": "vocab:hasInfluence",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has influence",
-   "skos:definition": "Links an entity to a Influence relationship it takes part in.",
+   "skos:definition": "Links the subject of a Influence relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Influence"
+   }
+  },
+  {
+   "@id": "vocab:objectOfInfluence",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of influence",
+   "skos:definition": "Links the object of a Influence relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -558,7 +747,7 @@
    "@id": "vocab:hasMembership",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has membership",
-   "skos:definition": "Links an entity to a Membership relationship it takes part in.",
+   "skos:definition": "Links the subject of a Membership relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -572,10 +761,38 @@
    }
   },
   {
+   "@id": "vocab:objectOfMembership",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of membership",
+   "skos:definition": "Links the object of a Membership relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Membership"
+   }
+  },
+  {
    "@id": "vocab:hasOrganizationalUnit",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has organizationalunit",
-   "skos:definition": "Links an entity to a OrganizationalUnit relationship it takes part in.",
+   "skos:definition": "Links the subject of a OrganizationalUnit relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:OrganizationalUnit"
+   }
+  },
+  {
+   "@id": "vocab:objectOfOrganizationalUnit",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of organizationalunit",
+   "skos:definition": "Links the object of a OrganizationalUnit relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -589,7 +806,21 @@
    "@id": "vocab:hasParticipation",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has participation",
-   "skos:definition": "Links an entity to a Participation relationship it takes part in.",
+   "skos:definition": "Links the subject of a Participation relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Participation"
+   }
+  },
+  {
+   "@id": "vocab:objectOfParticipation",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of participation",
+   "skos:definition": "Links the object of a Participation relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -603,7 +834,21 @@
    "@id": "vocab:hasPartnership",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has partnership",
-   "skos:definition": "Links an entity to a Partnership relationship it takes part in.",
+   "skos:definition": "Links the subject of a Partnership relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Partnership"
+   }
+  },
+  {
+   "@id": "vocab:objectOfPartnership",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of partnership",
+   "skos:definition": "Links the object of a Partnership relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -617,7 +862,21 @@
    "@id": "vocab:hasPositionStatement",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has positionstatement",
-   "skos:definition": "Links an entity to a PositionStatement relationship it takes part in.",
+   "skos:definition": "Links the subject of a PositionStatement relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:PositionStatement"
+   }
+  },
+  {
+   "@id": "vocab:objectOfPositionStatement",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of positionstatement",
+   "skos:definition": "Links the object of a PositionStatement relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -631,7 +890,21 @@
    "@id": "vocab:hasProfessionalTie",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has professionaltie",
-   "skos:definition": "Links an entity to a ProfessionalTie relationship it takes part in.",
+   "skos:definition": "Links the subject of a ProfessionalTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ProfessionalTie"
+   }
+  },
+  {
+   "@id": "vocab:objectOfProfessionalTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of professionaltie",
+   "skos:definition": "Links the object of a ProfessionalTie relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -645,7 +918,21 @@
    "@id": "vocab:hasProposalSupport",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has proposalsupport",
-   "skos:definition": "Links an entity to a ProposalSupport relationship it takes part in.",
+   "skos:definition": "Links the subject of a ProposalSupport relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ProposalSupport"
+   }
+  },
+  {
+   "@id": "vocab:objectOfProposalSupport",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of proposalsupport",
+   "skos:definition": "Links the object of a ProposalSupport relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -659,7 +946,21 @@
    "@id": "vocab:hasProposalTarget",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has proposaltarget",
-   "skos:definition": "Links an entity to a ProposalTarget relationship it takes part in.",
+   "skos:definition": "Links the subject of a ProposalTarget relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ProposalTarget"
+   }
+  },
+  {
+   "@id": "vocab:objectOfProposalTarget",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of proposaltarget",
+   "skos:definition": "Links the object of a ProposalTarget relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -673,7 +974,21 @@
    "@id": "vocab:hasResearchTie",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has researchtie",
-   "skos:definition": "Links an entity to a ResearchTie relationship it takes part in.",
+   "skos:definition": "Links the subject of a ResearchTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ResearchTie"
+   }
+  },
+  {
+   "@id": "vocab:objectOfResearchTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of researchtie",
+   "skos:definition": "Links the object of a ResearchTie relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -687,7 +1002,21 @@
    "@id": "vocab:hasResponseLink",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has responselink",
-   "skos:definition": "Links an entity to a ResponseLink relationship it takes part in.",
+   "skos:definition": "Links the subject of a ResponseLink relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ResponseLink"
+   }
+  },
+  {
+   "@id": "vocab:objectOfResponseLink",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of responselink",
+   "skos:definition": "Links the object of a ResponseLink relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -701,7 +1030,21 @@
    "@id": "vocab:hasSignature",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has signature",
-   "skos:definition": "Links an entity to a Signature relationship it takes part in.",
+   "skos:definition": "Links the subject of a Signature relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Signature"
+   }
+  },
+  {
+   "@id": "vocab:objectOfSignature",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of signature",
+   "skos:definition": "Links the object of a Signature relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -715,7 +1058,21 @@
    "@id": "vocab:hasSolicitation",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has solicitation",
-   "skos:definition": "Links an entity to a Solicitation relationship it takes part in.",
+   "skos:definition": "Links the subject of a Solicitation relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Solicitation"
+   }
+  },
+  {
+   "@id": "vocab:objectOfSolicitation",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of solicitation",
+   "skos:definition": "Links the object of a Solicitation relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -729,7 +1086,21 @@
    "@id": "vocab:hasTopicalLink",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has topicallink",
-   "skos:definition": "Links an entity to a TopicalLink relationship it takes part in.",
+   "skos:definition": "Links the subject of a TopicalLink relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:TopicalLink"
+   }
+  },
+  {
+   "@id": "vocab:objectOfTopicalLink",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of topicallink",
+   "skos:definition": "Links the object of a TopicalLink relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -743,7 +1114,21 @@
    "@id": "vocab:hasValueChainTie",
    "@type": "owl:ObjectProperty",
    "rdfs:label": "has valuechaintie",
-   "skos:definition": "Links an entity to a ValueChainTie relationship it takes part in.",
+   "skos:definition": "Links the subject of a ValueChainTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:objectOfValueChainTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of valuechaintie",
+   "skos:definition": "Links the object of a ValueChainTie relationship to that relationship.",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:qualifiedRelationship"
@@ -1017,7 +1402,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:ShareholderProposal"
@@ -1047,7 +1432,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:ShareholderProposal"
@@ -1077,7 +1462,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1099,7 +1484,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1142,7 +1527,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:abstract": true,
@@ -1163,7 +1548,7 @@
    },
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
@@ -1195,7 +1580,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1222,7 +1607,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1249,7 +1634,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1289,7 +1674,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1316,7 +1701,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1343,7 +1728,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1370,7 +1755,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1440,7 +1825,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:FrontierLab"
@@ -1552,7 +1937,7 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:FrontierLab"
@@ -1612,7 +1997,7 @@
      "@id": "vocab:FrontierLab"
     },
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1640,7 +2025,7 @@
      "@id": "vocab:FrontierLab"
     },
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
@@ -1651,7 +2036,7 @@
      "@id": "vocab:FrontierLab"
     },
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1704,7 +2089,7 @@
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1729,7 +2114,7 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
@@ -1756,12 +2141,12 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:FrontierLab"
@@ -1786,12 +2171,12 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:FrontierLab"
@@ -1816,12 +2201,12 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:FrontierLab"
@@ -1846,7 +2231,7 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
@@ -1876,7 +2261,7 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
@@ -1903,7 +2288,7 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
@@ -1930,12 +2315,12 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1957,12 +2342,12 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -1984,12 +2369,12 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     }
    ],
    "schema:rangeIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:FrontierLab"
@@ -2020,7 +2405,7 @@
      "@id": "vocab:Coalition"
     },
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:FrontierLab"
@@ -2143,7 +2528,7 @@
      "@id": "vocab:ResearchOrAdvocacyOrganization"
     },
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:GovernmentBody"
@@ -2504,7 +2889,7 @@
    ],
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:FrontierLab"
@@ -2559,7 +2944,7 @@
    "vocab:registryKey": "acted-in",
    "schema:domainIncludes": [
     {
-     "@id": "cids:Organization"
+     "@id": "vocab:Company"
     },
     {
      "@id": "vocab:FrontierLab"

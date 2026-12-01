@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e327eb3a-45d3-4f35-ad0a-9649457b36b0.jsonld",
+ "@type": [
+  "vocab:ProposalSupport",
+  "vocab:Relationship"
+ ],
+ "uuid": "e327eb3a-45d3-4f35-ad0a-9649457b36b0",
+ "relation": "vocab:supported",
+ "relationLabel": "supported",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2d10b584-06e0-4053-9e66-95fb489cdcf8.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/823fd5e4-2c4e-4806-b8cc-32152d309515.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000109690625000830/insp_px14a6g.htm",
+   "note": "Recorded in the source data as \"supported by\". Signatory of the Inspire Investing exempt solicitation urging a YES vote on Proposal 10"
+  }
+ ]
+}

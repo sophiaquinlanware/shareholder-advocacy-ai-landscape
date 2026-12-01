@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/db39c616-ec27-4d8b-8534-5e1e6d910c5c.jsonld",
+ "@type": [
+  "vocab:Partnership",
+  "vocab:Relationship"
+ ],
+ "uuid": "db39c616-ec27-4d8b-8534-5e1e6d910c5c",
+ "relation": "vocab:announcedPartnershipWith",
+ "relationLabel": "announced a partnership with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e71ceb8c-b9e9-4174-89f0-6b80cc98f0af.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.anthropic.com/research/alignment-faking",
+   "note": "Announced by Anthropic as a research collaboration (alignment faking paper).",
+   "quote": "This research was a collaboration between Anthropic's Alignment Science team and Redwood Research.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-12-18",
+  "@type": "xsd:date"
+ }
+}

@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d19c4d-61cb-4dcd-8750-d100abbf2cff.jsonld",
  "@type": [
+  "vocab:Company",
   "cids:Organization",
   "schema:Corporation"
  ],
@@ -42,53 +43,53 @@
    "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
   }
  ],
- "hasCoalitionActivity": [
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0eca40b8-d514-4806-815b-f066e0995a8c.jsonld"
-  },
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1c5144f4-197f-4223-bb91-190959295ad4.jsonld"
-  }
- ],
- "hasHolding": [
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/197b0b75-eabb-4e37-859f-958741601e55.jsonld"
-  },
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1d937756-7878-4064-9dde-418daf9aa954.jsonld"
-  },
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2d734075-25ee-4f04-9585-5a7feed57324.jsonld"
-  },
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5a08b020-9b1d-4804-8d5b-427f5d8aad60.jsonld"
-  },
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8da304c5-e3ad-4076-97cc-d73bb6acab6c.jsonld"
-  },
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b14b0771-61cb-4a94-80a7-57b229319e7a.jsonld"
-  },
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bae02524-9e1b-48b9-8d1b-dc04b96da05f.jsonld"
-  },
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d619826a-059f-4c99-a39c-9126d2b874c7.jsonld"
-  }
- ],
- "hasPositionStatement": [
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6731fe11-4035-4f66-a39a-97f43bb13454.jsonld"
-  }
- ],
- "hasProposalTarget": [
-  {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8fe00e38-2f21-4103-8ee6-08238602b731.jsonld"
-  }
- ],
  "hasValueChainTie": [
   {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c2166643-7d14-41f8-9c82-93702a31ffeb.jsonld"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8e097243-f9c5-426d-a3a3-e3deadd20fef.jsonld"
+  }
+ ],
+ "objectOfCoalitionActivity": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/21d2b191-cb87-4b53-a13f-51fcc94e1c06.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5c99cc1d-80c8-49ed-bee0-3e984357c287.jsonld"
+  }
+ ],
+ "objectOfHolding": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5ddaeb0a-e56f-4587-8958-7d96d91cc46c.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6e98f288-a457-48f8-893d-da01da1a3b4a.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/80e47110-15cb-43d5-8849-245f12c495e0.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8279b15f-2da7-48f3-8e5c-25046c59a78c.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b28083fb-eb0b-4804-be3a-462735721b73.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/beacd419-571d-4542-bee2-6f067b66502d.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d580ce22-a4ad-4e0f-985e-00c44c696b3e.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d5812d03-1119-4284-b3f3-59272067bcdc.jsonld"
+  }
+ ],
+ "objectOfPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5d190bde-3281-4bf6-bb43-8a640dd7ecc7.jsonld"
+  }
+ ],
+ "objectOfProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d684f9dc-06d3-4df0-b085-45667056a583.jsonld"
   }
  ]
 }

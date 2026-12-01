@@ -1,0 +1,34 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4a626181-4195-407c-a956-43f8bde561eb.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "4a626181-4195-407c-a956-43f8bde561eb",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7f21aca-31b2-4124-bd12-c1ab202504bc.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+   "revenueShare": {
+    "measure": "share of supplier revenue",
+    "value": 67,
+    "unit": "%",
+    "as_of": "2025-12",
+    "fiscal_basis": "fiscal year ended December 31, 2025",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000104/crwv-20251231.htm",
+    "source_kind": "company filing",
+    "quote": "We recognized an aggregate of approximately 67% of our revenue from our top customer, Microsoft, for the year ended December 31, 2025."
+   },
+   "description": "Microsoft was CoreWeave's top customer, about 67% of its 2025 revenue."
+  }
+ ],
+ "date": {
+  "@value": "2026-03",
+  "@type": "xsd:gYearMonth"
+ }
+}

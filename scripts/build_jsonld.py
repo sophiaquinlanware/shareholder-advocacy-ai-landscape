@@ -31,7 +31,7 @@ VOCAB = SITE + "data/vocab/#"
 
 # Entity type -> classes. The first class is used for schema:domainIncludes / rangeIncludes in the vocabulary.
 TYPES = {
-    "company": ["cids:Organization", "schema:Corporation"],
+    "company": ["vocab:Company", "cids:Organization", "schema:Corporation"],
     "lab": ["vocab:FrontierLab", "cids:Organization"],
     "coalition": ["vocab:Coalition", "cids:Organization", "org:OrganizationalCollaboration"],
     "investor": ["cids:FinancialOrganization"],
@@ -48,6 +48,7 @@ ORG_KIND = {
     "government AI safety institute": ["schema:GovernmentOrganization"],
 }
 SITE_CLASSES = {
+    "Company": ("company", "A company tracked on the map (listed or private).", ["cids:Organization", "schema:Corporation"]),
     "FrontierLab": ("frontier AI lab", "An organization that develops frontier AI models.", ["cids:Organization"]),
     "Coalition": ("coalition", "A group of investors or organizations acting together.", ["cids:Organization", "org:OrganizationalCollaboration"]),
     "ShareholderProposal": ("shareholder proposal", "A proposal put to a company's shareholders.", []),
@@ -88,14 +89,17 @@ def vocabulary(rel):
             graph.append({"@id": "vocab:" + c, "@type": "owl:Class",
                           "rdfs:label": re.sub(r"(?<!^)([A-Z])", r" \1", c).lower(),
                           "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
-                          "rdfs:subClassOf": {"@id": "vocab:Relationship"}})
+                          "rdfs:subClassOf": [{"@id": "vocab:Relationship"}] + ([{"@id": "org:Membership"}] if c == "Membership" else [])})
     graph.append({"@id": "vocab:qualifiedRelationship", "@type": "owl:ObjectProperty", "rdfs:label": "qualified relationship",
                   "skos:definition": "Links an entity to a relationship node it takes part in."})
     for c in rel_classes:
         sup = [{"@id": "vocab:qualifiedRelationship"}] + ([{"@id": "org:hasMembership"}] if c == "Membership" else [])
         graph.append({"@id": "vocab:has" + c, "@type": "owl:ObjectProperty", "rdfs:label": "has " + c.lower(),
-                      "skos:definition": f"Links an entity to a {c} relationship it takes part in.",
+                      "skos:definition": f"Links the subject of a {c} relationship to that relationship.",
                       "rdfs:subPropertyOf": sup, "schema:rangeIncludes": {"@id": "vocab:" + c}})
+        graph.append({"@id": "vocab:objectOf" + c, "@type": "owl:ObjectProperty", "rdfs:label": "object of " + c.lower(),
+                      "skos:definition": f"Links the object of a {c} relationship to that relationship.",
+                      "rdfs:subPropertyOf": [{"@id": "vocab:qualifiedRelationship"}], "schema:rangeIncludes": {"@id": "vocab:" + c}})
     for k, r in rel.items():
         t = ["owl:ObjectProperty"] + (["owl:SymmetricProperty"] if r.get("symmetric") else [])
         d = {"@id": "vocab:" + camel(k), "@type": t, "rdfs:label": r["label"], "skos:definition": r.get("definition", ""),
@@ -163,6 +167,15 @@ def vocab_html(graph):
             f'<h2>Classes</h2><table><tr><th>Term</th><th>Label</th><th>Definition</th></tr>{cbody}</table></body></html>\n')
 
 
+def typed_date(v):
+    """A date as a typed literal (xsd:date, xsd:gYearMonth or xsd:gYear) so it sorts and compares; other forms stay text."""
+    s = str(v)
+    for pattern, dtype in ((r"\d{4}-\d{2}-\d{2}", "xsd:date"), (r"\d{4}-\d{2}", "xsd:gYearMonth"), (r"\d{4}", "xsd:gYear")):
+        if re.fullmatch(pattern, s):
+            return {"@value": s, "@type": dtype}
+    return s
+
+
 def dump(path, obj):
     path.write_text(json.dumps(obj, indent=1, ensure_ascii=False) + "\n")
 
@@ -193,7 +206,7 @@ def write(out, rel):
         ends[u] = (e["source"], e["target"])
         date = e.get("date") or e.get("as_of") or e.get("year")
         if date and "date" not in d:
-            d["date"] = date
+            d["date"] = typed_date(date)
         ev = {"@type": "vocab:Evidence"}
         if e.get("source_url"):
             ev["source"] = e["source_url"]
@@ -225,9 +238,10 @@ def write(out, rel):
         targets = shortcut[s].setdefault(term, [])
         if d["object"] not in targets:
             targets.append(d["object"])
-        link = "has" + d["@type"][0].split(":", 1)[1]
-        for end in {s, o}:
-            qualified[end].setdefault(link, []).append(d["@id"])
+        cls = d["@type"][0].split(":", 1)[1]
+        qualified[s].setdefault("has" + cls, []).append(d["@id"])
+        if o != s:
+            qualified[o].setdefault("objectOf" + cls, []).append(d["@id"])
         dump(DATA / "relationships" / f"{u}.jsonld", {"@context": "../context.jsonld", **d})
 
     everything, index = [], []

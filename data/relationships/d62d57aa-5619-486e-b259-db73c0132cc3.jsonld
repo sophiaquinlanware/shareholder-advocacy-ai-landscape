@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d62d57aa-5619-486e-b259-db73c0132cc3.jsonld",
+ "@type": [
+  "vocab:PositionStatement",
+  "vocab:Relationship"
+ ],
+ "uuid": "d62d57aa-5619-486e-b259-db73c0132cc3",
+ "relation": "vocab:publishedCritiqueOf",
+ "relationLabel": "published a critique of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16bac533-efe3-403e-a0cc-50174ebc426f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.citizen.org/news/public-citizen-letter-calls-on-open-ai-to-withdraw-sora-2-video-generation/",
+   "note": "Letter asking OpenAI to withdraw Sora 2.",
+   "quote": "The rushed release of Sora 2 exemplifies a consistent and dangerous pattern of OpenAI rushing to market with a product that is either inherently unsafe or lacking in needed guardrails.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-11-11",
+  "@type": "xsd:date"
+ }
+}

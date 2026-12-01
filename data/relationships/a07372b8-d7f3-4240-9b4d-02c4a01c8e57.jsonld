@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a07372b8-d7f3-4240-9b4d-02c4a01c8e57.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "a07372b8-d7f3-4240-9b4d-02c4a01c8e57",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc12041-bce9-40ad-a769-1bd6852d3eca.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3497846-e648-44ad-880b-fbb973b00982.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.ceres.org/resources/news/companies-are-stepping-up-on-water-stewardship-but-ceres-latest-benchmark-urges-faster-action-as-water-risks-deepen",
+   "explanation": "Second biennial benchmark of the same focus companies, with a high-tech analysis of data center and chip water use."
+  }
+ ]
+}

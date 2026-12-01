@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/23e9d794-e2b7-4557-b8f9-4645ba09a80d.jsonld",
+ "@type": [
+  "vocab:Partnership",
+  "vocab:Relationship"
+ ],
+ "uuid": "23e9d794-e2b7-4557-b8f9-4645ba09a80d",
+ "relation": "vocab:announcedPartnershipWith",
+ "relationLabel": "announced a partnership with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99184bcf-f328-4495-8d13-3e11f68a5a61.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://metr.org/about",
+   "note": "METR's own statement names the lab; it gives no date.",
+   "quote": "We have previously partnered with OpenAI, Anthropic, Google DeepMind, Meta and Amazon to pilot frontier risk assessments.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

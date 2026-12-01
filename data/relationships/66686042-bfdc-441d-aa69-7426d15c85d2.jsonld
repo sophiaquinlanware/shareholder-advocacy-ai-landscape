@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/66686042-bfdc-441d-aa69-7426d15c85d2.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "66686042-bfdc-441d-aa69-7426d15c85d2",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b955075-5e1e-45b5-b327-c52d645a7e2b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en",
+   "explanation": "Act scheduled GPAI provisions to apply 12 months after entry into force."
+  }
+ ]
+}

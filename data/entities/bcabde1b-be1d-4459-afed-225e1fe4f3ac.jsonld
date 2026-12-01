@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bcabde1b-be1d-4459-afed-225e1fe4f3ac.jsonld",
  "@type": [
+  "vocab:Company",
   "cids:Organization",
   "schema:Corporation"
  ],
@@ -18,9 +19,9 @@
   "deployers"
  ],
  "basisType": "shareholder proposal",
- "hasCoalitionActivity": [
+ "objectOfCoalitionActivity": [
   {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6fd85c11-1085-4d45-a99c-a54b68ed115c.jsonld"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1f14af1b-cb83-4ad4-9807-3300f7cd2da4.jsonld"
   }
  ]
 }

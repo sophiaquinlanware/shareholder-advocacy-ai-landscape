@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/268b8aee-8410-4347-92c2-028a768db758.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "268b8aee-8410-4347-92c2-028a768db758",
+ "relation": "vocab:equityStake",
+ "relationLabel": "equity stake",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://blogs.nvidia.com/blog/microsoft-nvidia-anthropic-announce-partnership",
+   "description": "Up to $10B investment announced Nov 2025.",
+   "strength": 2
+  }
+ ],
+ "date": {
+  "@value": "2025-11",
+  "@type": "xsd:gYearMonth"
+ }
+}

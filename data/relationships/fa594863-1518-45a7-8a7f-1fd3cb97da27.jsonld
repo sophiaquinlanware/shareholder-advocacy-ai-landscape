@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fa594863-1518-45a7-8a7f-1fd3cb97da27.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "fa594863-1518-45a7-8a7f-1fd3cb97da27",
+ "relation": "vocab:restricts",
+ "relationLabel": "restricts",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c099d28-bf8a-431b-94d6-3d978789039b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://eur-lex.europa.eu/eli/dir/2025/794/oj",
+   "explanation": "Postponed CSDDD transposition and first application by one year."
+  }
+ ]
+}

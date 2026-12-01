@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1fac3fce-bf18-4afa-9c60-2115fabce0db.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "1fac3fce-bf18-4afa-9c60-2115fabce0db",
+ "relation": "vocab:distributesModels",
+ "relationLabel": "distributes models",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.salesforce.com/news/press-releases/2025/10/14/anthropic-regulated-industries-partnership-expansion-announcement/",
+   "note": "Recorded in the source data as \"distribution partner\".",
+   "description": "Claude in Agentforce 360 for regulated industries; Claude-Slack integration.",
+   "strength": 1
+  }
+ ],
+ "date": {
+  "@value": "2025-10",
+  "@type": "xsd:gYearMonth"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1cbb4a17-9f9b-4b41-87a2-97794126f4cb.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "1cbb4a17-9f9b-4b41-87a2-97794126f4cb",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9885df8-7028-49a8-846c-08fd95941699.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb5012a4-ec2c-49ff-83a0-fe68c22dee09.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://sib.wa.gov/docs/reports/sustainability/2025.pdf"
+  }
+ ]
+}

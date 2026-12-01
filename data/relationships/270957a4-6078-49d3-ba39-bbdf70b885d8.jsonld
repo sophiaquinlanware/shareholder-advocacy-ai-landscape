@@ -1,0 +1,36 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/270957a4-6078-49d3-ba39-bbdf70b885d8.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "270957a4-6078-49d3-ba39-bbdf70b885d8",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/",
+   "note": "includes a collaborative dialogue Boston Common co-leads on human rights due diligence",
+   "steps": [
+    {
+     "date": "2025",
+     "title": "Held dialogue with Microsoft on AI responsibility 'year after year', including with its Chief Responsible AI Officer in 2025; a Q4 dialogue focused on reporting implementation effectiveness and expanding AI human rights impact assessments (Boston Common's Jan 2026 post on 2023 to 2025 engagements)",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/responsible-ai-insights-and-impact/"
+    },
+    {
+     "title": "Reviewed Microsoft's AI agent governance tools and says it intends to continue engaging on liability and on human rights due diligence for agentic AI (post published 2026-08-21; engagement date not stated)",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/agentic-ai-governance/"
+    },
+    {
+     "title": "Engaging Microsoft on data center water withdrawals, PUE disclosure and board oversight of its Community-First AI Infrastructure plan, and co-leading a collaborative dialogue on human rights due diligence (post published 2026-10-02; engagement date not stated)",
+     "source_url": "https://bostoncommonasset.com/stewardship-engagement/the-ai-buildout/"
+    }
+   ],
+   "reportedBy": "Boston Common Asset Management"
+  }
+ ]
+}

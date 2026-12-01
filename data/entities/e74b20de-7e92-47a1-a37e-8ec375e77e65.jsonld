@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e74b20de-7e92-47a1-a37e-8ec375e77e65.jsonld",
  "@type": [
+  "vocab:Company",
   "cids:Organization",
   "schema:Corporation"
  ],
@@ -20,17 +21,17 @@
   "labs"
  ],
  "basisType": "safety commitment",
- "hasEvaluation": [
+ "objectOfEvaluation": [
   {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/272ce9c3-2cf4-4cfd-9a3c-c42c64967f89.jsonld"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a4fba64b-e4da-4d98-9e2a-eb005bcedf6d.jsonld"
   },
   {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6ad72502-540c-4194-b9d9-ff5b0d5f9da9.jsonld"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e4d75fc6-2333-4d65-8b97-95b2b366416e.jsonld"
   }
  ],
- "hasValueChainTie": [
+ "objectOfValueChainTie": [
   {
-   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1ef0b08a-17ce-4163-8cf4-455fc08bc1e2.jsonld"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2e621017-ccd2-4f64-8686-295e174fc237.jsonld"
   }
  ]
 }

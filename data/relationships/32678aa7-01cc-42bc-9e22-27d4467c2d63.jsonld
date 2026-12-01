@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/32678aa7-01cc-42bc-9e22-27d4467c2d63.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "32678aa7-01cc-42bc-9e22-27d4467c2d63",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b8c53a5f-ccce-4570-8657-6b38bbb336b3.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "http://web.archive.org/web/20180531062809/https://www.partnershiponai.org/2016/09/industry-leaders-establish-partnership-on-ai-best-practices/",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

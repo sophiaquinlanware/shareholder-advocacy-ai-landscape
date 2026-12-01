@@ -25,6 +25,13 @@ def load():
             alias[a] = k
         if r.get("aliases") and r.get("abstract"):
             raise SystemExit(f"relations.json: {k} is abstract but has aliases")
+    ids = DATA / "relationship_ids.json"
+    if ids.exists():  # a relation key that permanent relationship UUIDs are built on may never be removed
+        used = {r["key"].split("|")[1] for r in json.loads(ids.read_text())["relationships"].values()}
+        gone = sorted(used - set(reg))
+        if gone:
+            raise SystemExit("relations.json: these relation keys are used by permanent relationship UUIDs and can't be "
+                             "removed (keep them, or mark them deprecated): " + ", ".join(gone))
     for k in reg:  # no cycles in the parent hierarchy
         seen, todo = set(), list(reg[k].get("parents", []))
         while todo:

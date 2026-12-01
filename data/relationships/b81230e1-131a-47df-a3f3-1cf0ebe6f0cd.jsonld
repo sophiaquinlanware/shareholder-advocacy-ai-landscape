@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b81230e1-131a-47df-a3f3-1cf0ebe6f0cd.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "b81230e1-131a-47df-a3f3-1cf0ebe6f0cd",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4a34dd1a-fab7-4adb-82d3-2f110b9d7a26.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/7e134dc4-7e17-4044-bdc3-114f5895bc54/Sustainable%20Insights_Creating%20Confidence%20in%20Clean%20Products.pdf"
+  }
+ ]
+}

@@ -475,8 +475,10 @@ def main():
     for e in edges:
         k = REL_ALIAS[e["type"]]
         e["relation"], e["relation_label"] = k, REL[k]["label"]
-        e["_identity"] = relationship_ids.identity(nodes[e["source"]]["uuid"], k, nodes[e["target"]]["uuid"],
-                                                   relationship_ids.norm_date(e))
+        a, b = nodes[e["source"]]["uuid"], nodes[e["target"]]["uuid"]
+        if REL[k].get("symmetric"):  # the same symmetric fact recorded in either direction is one relationship
+            a, b = sorted((a, b))
+        e["_identity"] = relationship_ids.identity(a, k, b, relationship_ids.norm_date(e))
         keys.append(e["_identity"])
     rel_uuid, retired = relationship_ids.assign(keys)
     for e in edges:

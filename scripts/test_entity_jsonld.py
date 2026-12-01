@@ -117,7 +117,7 @@ def main():
         for t in d["@type"]:
             prefixed_ok(t, p.name)
         for k, v in d.items():
-            if k.startswith("has") and isinstance(v, list) and v and isinstance(v[0], dict):
+            if k.startswith(("has", "objectOf")) and isinstance(v, list) and v and isinstance(v[0], dict):
                 if "vocab:" + k not in defined:
                     fail(f"{p.name}: link property {k} is not in the vocabulary")
                 for link in v:

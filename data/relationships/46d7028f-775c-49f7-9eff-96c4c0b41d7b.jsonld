@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/46d7028f-775c-49f7-9eff-96c4c0b41d7b.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "46d7028f-775c-49f7-9eff-96c4c0b41d7b",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5576a400-c41f-4426-8716-d2cc24a930f5.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/58b088ac-7b96-4b0d-b651-08b8c18213c8.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.troweprice.com/en/us/insights/2026-pre-agm-season-review"
+  }
+ ]
+}

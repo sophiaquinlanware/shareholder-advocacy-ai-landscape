@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/522f9e5b-5609-4bcf-bac1-94b49dc886b8.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "522f9e5b-5609-4bcf-bac1-94b49dc886b8",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be375fc8-3404-469f-8d58-5a5468bb3eea.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3f68ed18-2146-4983-bca6-d287accc0f61.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.spp.se/globalassets/hallbarhet/hallbarhetsbiblotek/kvartalsrapporter/kvartalsrapporter-2026/storebrand-sustainable-investment-review-q1-2026.pdf"
+  }
+ ]
+}

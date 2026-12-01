@@ -140,3 +140,17 @@ These replace the matching parts of sections 1 to 3.
    - A bulk dump, `data/graph.jsonld` (one `@graph` with every entity and relationship), is published, so users don't need to crawl about 3,600 files.
 
 Owner decision, not made here: register a w3id.org namespace and move entity and vocabulary IRIs to it before anyone outside links to them.
+
+## After the result review (semantic web design, 81 PASS)
+
+Fixed:
+- **Membership direction.** Each relationship node now has one link from its subject (`has<Class>`; `hasMembership` is under `org:hasMembership`) and a separate link from its object (`objectOf<Class>`). A coalition is therefore no longer stated to be a member of its own membership records. `vocab:Membership` is a subclass of `org:Membership`.
+- **Company class.** Companies have their own class, `vocab:Company` (under `cids:Organization` and `schema:Corporation`), so the vocabulary's domain and range lists are specific.
+- **Symmetric relations.** These (colleague, co-authored, co-presented, co-filed with) sort their two ends in the identity key, so the same fact recorded in either direction is one relationship.
+- **Typed dates.** Relationship dates are typed `xsd:date`, `xsd:gYearMonth` or `xsd:gYear`.
+- **Registry guard.** `relations.load` refuses to drop a relation key that relationship UUIDs are built on.
+- **Registry reset.** The relationship registry was regenerated once before publication, because the symmetric fix changed 77 identities and none had been published.
+
+Left for later:
+- **Separate addresses.** Separate each thing's address from its file's address (for example `#id`), and type `proposals`/`proposalIds` as IRIs. Both are best done with the w3id move.
+- **Formats and validation.** An N-Quads or Turtle dump, and SHACL shapes. Both need an RDF library, which could not be installed here.
