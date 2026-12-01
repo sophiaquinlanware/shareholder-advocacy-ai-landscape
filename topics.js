@@ -80,8 +80,7 @@
       </article>`;
     const draw = (E) => {
       const areas = (E && E.areas) || [];
-      el.innerHTML = `<h2>Effects of AI</h2>
-        <div class="net-controls tp-controls"><div class="seg" role="group" aria-label="View"><button type="button" data-view="topics" aria-pressed="true">Topics</button><button type="button" data-view="heat" aria-pressed="false">Gaps</button></div></div>
+      el.innerHTML = `        <div class="net-controls tp-controls"><div class="seg" role="group" aria-label="View"><button type="button" data-view="topics" aria-pressed="true">Topics</button><button type="button" data-view="heat" aria-pressed="false">Gaps</button></div></div>
         <div class="tp-grid">${areas.map(areaCard).join("")}</div>
         <div class="tp-heat" hidden></div>`;
       const heatBox = el.querySelector(".tp-heat"), grid = el.querySelector(".tp-grid");
