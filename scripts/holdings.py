@@ -122,6 +122,20 @@ def read_table(cik, acc):
     return rows, base
 
 
+def shares_outstanding(cik):
+    """Latest shares outstanding from the company's own cover page (dei:EntityCommonStockSharesOutstanding).
+    Companies with several share classes report one fact per class on the same filing; those are added up."""
+    j = json.loads(get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/dei/EntityCommonStockSharesOutstanding.json"))
+    facts = [f for u in j.get("units", {}).values() for f in u if f.get("form") in ("10-K", "10-Q", "10-K/A", "10-Q/A", "20-F")]
+    if not facts:
+        return None
+    last = max(facts, key=lambda f: (f.get("filed", ""), f.get("end", "")))
+    same = [f for f in facts if f.get("accn") == last["accn"] and f.get("end") == last["end"]]
+    acc = last["accn"]
+    return {"shares": sum(f["val"] for f in same), "as_of": last["end"], "form": last["form"], "classes": len(same),
+            "source_url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"}
+
+
 def main():
     if "@" not in UA:
         print("SEC_USER_AGENT not set; skipping 13F holdings.")
@@ -185,6 +199,23 @@ def main():
             p = x["value_usd"] / x["shares"]
             if abs(p - med) > 0.2 * med:
                 print(f"  CHECK {x['investor']} {tic}: ${p:,.2f} a share against a median of ${med:,.2f}")
+
+    # Shares outstanding, so each 13F position can be read as a share of the company (common ownership).
+    so = h.get("shares_outstanding", {})
+    for c in json.loads((DATA / "companies.json").read_text()):
+        tic, cik = c.get("ticker"), c.get("cik")
+        if tic in ISSUERS and cik:
+            try:
+                got = shares_outstanding(int(cik))
+                if got:
+                    so[tic] = got
+            except Exception as e:
+                print(f"  shares outstanding for {tic}: skipped ({e})")
+    h["shares_outstanding"] = so
+    for x in h["holdings"]:
+        if x["investor"] != "nbim" and x.get("shares") and so.get(x["company"]):
+            x["ownership_pct"] = round(100 * x["shares"] / so[x["company"]]["shares"], 2)
+            x["pct_basis"] = f"shares in the 13F over shares outstanding on the company's {so[x['company']]['form']} cover ({so[x['company']]['as_of']})"
 
     h["investors"] = list(inv.values())
     h["issuers_version"] = ISSUERS_VERSION
