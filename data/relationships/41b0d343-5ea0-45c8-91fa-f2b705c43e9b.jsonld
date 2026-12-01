@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/41b0d343-5ea0-45c8-91fa-f2b705c43e9b.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "41b0d343-5ea0-45c8-91fa-f2b705c43e9b",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.oecd.org/en/about/news/press-releases/2024/05/oecd-updates-ai-principles-to-stay-abreast-of-rapid-technological-developments.html"
+  }
+ ]
+}

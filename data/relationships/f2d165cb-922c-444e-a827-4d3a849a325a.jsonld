@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f2d165cb-922c-444e-a827-4d3a849a325a.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "f2d165cb-922c-444e-a827-4d3a849a325a",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8aceb128-a30c-4285-af0c-1fb8d2604096.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a0e70a77-5637-4e5f-87e7-a011148eceae.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.hermes-investment.com/uk/en/intermediary/eos-stewardship/eos-team/"
+  }
+ ]
+}

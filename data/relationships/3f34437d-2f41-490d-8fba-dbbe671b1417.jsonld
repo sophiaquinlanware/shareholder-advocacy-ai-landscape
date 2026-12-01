@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3f34437d-2f41-490d-8fba-dbbe671b1417.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "3f34437d-2f41-490d-8fba-dbbe671b1417",
+ "relation": "vocab:distributesModels",
+ "relationLabel": "distributes models",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/",
+   "description": "Next-generation Apple Foundation Models, powering a more personalized Siri, will be based on Google's Gemini models."
+  }
+ ],
+ "date": {
+  "@value": "2026-01",
+  "@type": "xsd:gYearMonth"
+ }
+}

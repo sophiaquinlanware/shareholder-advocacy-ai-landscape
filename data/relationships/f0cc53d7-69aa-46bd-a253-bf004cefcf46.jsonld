@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f0cc53d7-69aa-46bd-a253-bf004cefcf46.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "f0cc53d7-69aa-46bd-a253-bf004cefcf46",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b0a07e44-3623-4d31-b27e-e5470bfefa54.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2013"
+  }
+ ]
+}

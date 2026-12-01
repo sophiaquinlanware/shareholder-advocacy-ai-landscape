@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,125 +13,66 @@
  "source": "https://www.ceres.org/about",
  "orgType": "coalition",
  "website": "https://www.ceres.org/about",
- "relationships": [
+ "actedIn": [
   {
-   "@id": "urn:uuid:225f2877-f416-5bc2-977f-be7a862924f9",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "source": "https://www.ceres.org/water/valuing-water-finance-initiative",
-   "note": "VWFI is an initiative of Ceres"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80285359-e984-4817-9ec6-467e662d6c97.jsonld"
   },
   {
-   "@id": "urn:uuid:0029fe22-2dc6-5bd6-a599-554e5937ab5c",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "source": "https://www.ceres.org/about",
-   "note": "network run by Ceres"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc12041-bce9-40ad-a769-1bd6852d3eca.jsonld"
   },
   {
-   "@id": "urn:uuid:a3e4917c-86ff-50ac-b4ff-378a0ed65a7d",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a21ab82d-d96f-40ef-834b-f03bd7268f3a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "source": "https://www.ceres.org/people/james"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c6511795-5828-430e-9f5d-c6ad2ace8ff7.jsonld"
   },
   {
-   "@id": "urn:uuid:29b1059c-7b7e-53c9-a009-1bad1f1908d8",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6db12496-356b-4c2c-a1ac-9ac4931aa72d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "source": "https://www.ceres.org/people/perveen"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3497846-e648-44ad-880b-fbb973b00982.jsonld"
   },
   {
-   "@id": "urn:uuid:4029ab56-4ddf-5328-bbc5-15e2a1d64648",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0cdd4e5f-62bb-4ef4-8b6f-d6ea5ce187e7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "source": "https://www.ceres.org/people/mindy-lubber"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19f752d2-a263-4d06-9d20-c0ab3d056aa5.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3a97d2a8-7024-4462-bb80-a6af37526b6f.jsonld"
   },
   {
-   "@id": "urn:uuid:52b0ff2f-0de3-569e-9ede-05757775c797",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8b54c6d8-9974-4dd8-88d9-c623441d7e8d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "source": "https://www.ceres.org/people/mchale"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5d38e9d6-4d80-4bf5-a94e-6970f164dd9a.jsonld"
   },
   {
-   "@id": "urn:uuid:64ae5994-9dda-5ef0-9f37-a6668d815e1f",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11ab4c38-3441-42b1-ac37-821dde9b782c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "source": "https://www.ceres.org/about/staff"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/90cc9428-2bed-41d7-a1b4-b02b6e26055a.jsonld"
   },
   {
-   "@id": "urn:uuid:6a23f634-5539-5554-b3ee-e471437f7cff",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc25769d-f549-4bff-9224-ba15ca0b3888.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "source": "https://www.ceres.org/about/staff"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9a90027a-1fc2-4961-9c48-17c53a7f330d.jsonld"
   },
   {
-   "@id": "urn:uuid:41ad25c0-a418-50da-8ee4-b94330838ffd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80285359-e984-4817-9ec6-467e662d6c97.jsonld",
-   "source": "https://www.ceres.org/resources/news/ceres-launches-new-investor-led-effort-to-move-corporate-water-users-and-polluters-to-value-and-act-on-water-as-a-financial-risk"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d61ec553-29df-43ac-ba36-b4346b78ac47.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0ee60186-7776-4d8f-9374-71adbe2df2eb.jsonld"
   },
   {
-   "@id": "urn:uuid:10a031d0-60fc-5c02-ae20-a62cdc9945db",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc12041-bce9-40ad-a769-1bd6852d3eca.jsonld",
-   "source": "https://www.ceres.org/resources/news/companies-are-making-progress-on-water-management-but-new-report-calls-for-greater-action-to-ensure-sustainable-water-supplies"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2f9f1b66-a732-44b2-96ed-403bb22ca6b5.jsonld"
   },
   {
-   "@id": "urn:uuid:3eebde0c-492f-595d-ba25-f04497ca13bc",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c6511795-5828-430e-9f5d-c6ad2ace8ff7.jsonld",
-   "source": "https://www.ceres.org/resources/news/water-impacts-from-data-centers-may-expose-companies-to-more-risk-than-acknowledged-a-new-analysis-shows"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6b1b0f72-e3ad-402c-bb45-74bb2865c4c5.jsonld"
   },
   {
-   "@id": "urn:uuid:7ef0895f-b3ce-5fd5-80a9-f41080430886",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3497846-e648-44ad-880b-fbb973b00982.jsonld",
-   "source": "https://assets.ceres.org/files/vwfi-benchmark-tech-2025-(1).pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c9e4bfd4-44ba-4e83-b3f8-d875f56173a3.jsonld"
   },
   {
-   "@id": "urn:uuid:09e33748-cce9-53d2-ab46-de1723395ccd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19f752d2-a263-4d06-9d20-c0ab3d056aa5.jsonld",
-   "source": "https://www.ceres.org/resources/news/new-ceres-report-spotlights-data-centers-biggest-and-least-visible-water-use-the-power-that-runs-them"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e678a851-d628-4dc7-8cd8-1981d94d546b.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/eccaf93f-9530-42f1-ade0-25606afce238.jsonld"
+  }
+ ],
+ "objectOfMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b669b6eb-9418-4804-8444-d8c539179aee.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f210ed48-80c3-41f9-9229-e041adff1b28.jsonld"
   }
  ]
 }

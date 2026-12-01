@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/afcf5599-c3b5-47c3-bb56-9ca92f50ecda.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "afcf5599-c3b5-47c3-bb56-9ca92f50ecda",
  "siteId": "org-ajl",
@@ -17,47 +17,26 @@
   "evaluation"
  ],
  "website": "https://www.ajl.org",
- "relationships": [
+ "publishedCritiqueOf": [
   {
-   "@id": "urn:uuid:ea21ffc2-6bbd-5021-8cd9-492eab5ff674",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/afcf5599-c3b5-47c3-bb56-9ca92f50ecda.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://gs.ajl.org/",
-   "quote": "to powerfully demonstrate algorithmic bias from IBM, Microsoft, and Face++",
-   "date": "2018",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Gender Shades project page; the source gives the year 2018 only in text."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
   },
   {
-   "@id": "urn:uuid:758c45b1-ff7c-5aad-a528-b190ece50376",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/afcf5599-c3b5-47c3-bb56-9ca92f50ecda.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e34056a1-11ca-4af6-89f8-f0d78382086e.jsonld",
-   "source": "https://gs.ajl.org/",
-   "quote": "to powerfully demonstrate algorithmic bias from IBM, Microsoft, and Face++",
-   "date": "2018",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e34056a1-11ca-4af6-89f8-f0d78382086e.jsonld"
   },
   {
-   "@id": "urn:uuid:a1e46b7b-9712-5b80-9773-e8ca31cd216c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/afcf5599-c3b5-47c3-bb56-9ca92f50ecda.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://gs.ajl.org/",
-   "quote": "demonstrated similar disparities with Amazon",
-   "date": "2019",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Refers to the Actionable Auditing follow-up (listed as 2019 on the page)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/33824dfa-6a08-4a12-9629-80018b8747d4.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/971517f9-40b0-474f-a98a-84e2c25ded7c.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ae779671-83c7-4259-a07b-65fb66ac63f7.jsonld"
   }
  ]
 }

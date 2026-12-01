@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5d38e9d6-4d80-4bf5-a94e-6970f164dd9a.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "5d38e9d6-4d80-4bf5-a94e-6970f164dd9a",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3497846-e648-44ad-880b-fbb973b00982.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://assets.ceres.org/files/vwfi-benchmark-tech-2025-(1).pdf",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

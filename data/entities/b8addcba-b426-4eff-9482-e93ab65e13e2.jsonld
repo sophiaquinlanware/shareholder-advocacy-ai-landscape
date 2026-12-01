@@ -11,15 +11,14 @@
  "source": "https://collaborate.unpri.org/group/16096/home",
  "orgType": "faith-based investor",
  "website": "https://www.scnj.org",
- "relationships": [
+ "coFiler": [
   {
-   "@id": "urn:uuid:3eadaab8-0ae0-5892-86c4-634cead46b7b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b8addcba-b426-4eff-9482-e93ab65e13e2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b1e574ae-0b92-4605-9afe-b278128e45cf.jsonld",
-   "source": "https://collaborate.unpri.org/group/16096/home"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b1e574ae-0b92-4605-9afe-b278128e45cf.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/23b75b9d-9632-43af-8218-ac06ec0b96f1.jsonld"
   }
  ]
 }

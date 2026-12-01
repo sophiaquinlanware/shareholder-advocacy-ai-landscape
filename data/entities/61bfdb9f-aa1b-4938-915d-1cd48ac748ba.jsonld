@@ -14,35 +14,25 @@
  "kind": "rule",
  "actor": "UK Parliament",
  "jurisdiction": "UK",
- "relationships": [
+ "enables": [
   {
-   "@id": "urn:uuid:c23b737e-ecc6-5598-a7ef-1c460a456917",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e0f60c5-326c-430a-9143-22e07e57414b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
-   "source": "https://www.legislation.gov.uk/ukpga/2023/50/contents"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb9d4430-1d88-4202-ac19-71ce910f3d99.jsonld"
   },
   {
-   "@id": "urn:uuid:77177bb0-cc89-550c-95f2-8dc02668857a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:enables",
-   "relationLabel": "enables",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb9d4430-1d88-4202-ac19-71ce910f3d99.jsonld",
-   "source": "https://www.ofcom.org.uk/online-safety/protecting-children/online-age-checks-must-be-in-force-from-tomorrow",
-   "explanation": "The children's codes are made under the Online Safety Act."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4bbf86c-5f17-4d91-ab49-5231e69a1c93.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/68f04fb1-6e14-46cf-98c7-9a6029c7dd1e.jsonld"
   },
   {
-   "@id": "urn:uuid:ba8fd7a2-bbb7-5162-81ac-2570aac15937",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:enables",
-   "relationLabel": "enables",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4bbf86c-5f17-4d91-ab49-5231e69a1c93.jsonld",
-   "source": "https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-launches-investigation-into-x-over-grok-sexualised-imagery",
-   "explanation": "Ofcom's investigation tests X against its Online Safety Act duties."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7bc61142-ff7e-4440-addb-0c8db03eb2bb.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5b0e3edc-f67b-48c3-af19-2f585cf6d185.jsonld"
   }
  ]
 }

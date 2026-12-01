@@ -11,24 +11,19 @@
  "source": "https://icgn.org/event/icgn-autumn-conference-2026-toronto/",
  "orgType": "investor",
  "website": "https://www.manulifeim.com",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:9dec52ca-d8ac-5312-bd90-90642bdd5fda",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78f9e647-09b6-437c-ad2d-9933e46d83b2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasMembership": [
   {
-   "@id": "urn:uuid:dc52927d-38ca-5dc6-bf42-254f4b12de61",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2ca00eef-5905-4e75-8e35-a2d70d24b1c9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78f9e647-09b6-437c-ad2d-9933e46d83b2.jsonld",
-   "source": "https://icgn.org/event/icgn-autumn-conference-2026-toronto/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/036cd451-7276-4a37-8352-f7adc5f80633.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ac398322-554f-4179-9f78-763239ef7bd7.jsonld"
   }
  ]
 }

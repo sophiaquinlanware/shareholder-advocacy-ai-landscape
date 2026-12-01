@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e7ff9525-b4cd-49b2-9556-7135d6b62788.jsonld",
+ "@type": [
+  "vocab:Collaboration",
+  "vocab:Relationship"
+ ],
+ "uuid": "e7ff9525-b4cd-49b2-9556-7135d6b62788",
+ "relation": "vocab:coFiledWith",
+ "relationLabel": "co-filed with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a55a28b0-9201-445b-9b6c-a73b82ab7475.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "proposals": [
+    "googl-2025-ai-targeted-ads-hr"
+   ],
+   "weight": 1,
+   "derived": true,
+   "basis": "derived by this site from shared filings"
+  }
+ ]
+}

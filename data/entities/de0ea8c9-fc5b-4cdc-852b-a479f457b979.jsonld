@@ -14,25 +14,14 @@
  "kind": "rule",
  "actor": "European Commission",
  "jurisdiction": "EU",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:93ec2f91-0045-5bc0-b5ae-428af453fa35",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0ea8c9-fc5b-4cdc-852b-a479f457b979.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failing-prevent-minors-under-13"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/21441007-f89d-41a5-bac1-79543255dea6.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:cb3482c5-6e5e-5a46-8d2f-1aada68ea75d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fb1813bc-bc18-45f9-ba18-89eb30b869ba.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0ea8c9-fc5b-4cdc-852b-a479f457b979.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failing-prevent-minors-under-13",
-   "explanation": "The Commission used its 2025 minors guidelines as a benchmark in its preliminary findings against Meta."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4282dd7b-6604-4243-80a4-4f344b71d62d.jsonld"
   }
  ]
 }

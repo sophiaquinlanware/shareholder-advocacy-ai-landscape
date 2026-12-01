@@ -87,60 +87,31 @@
   }
  ],
  "campaignId": "SO|ask-dc-climate-energy",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:77d3a863-f153-597e-a528-96e1124cb9f5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d1dc6b6-cf54-4456-80cb-c5ee6265f212.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d19c4d-61cb-4dcd-8750-d100abbf2cff.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/92122/000009212226000028/so-20260402.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d19c4d-61cb-4dcd-8750-d100abbf2cff.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d684f9dc-06d3-4df0-b085-45667056a583.jsonld"
+  }
+ ],
+ "objectOfFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/40ef575f-dcec-458c-b8ac-45a37b9e7624.jsonld"
   },
   {
-   "@id": "urn:uuid:fc806dbc-281f-5929-b215-b90319cf9aea",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:filedNamedInProxy",
-   "relationLabel": "filed (named in proxy)",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d1dc6b6-cf54-4456-80cb-c5ee6265f212.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/92122/000009212226000028/so-20260402.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5a153d68-6dbc-4c23-baf5-f4fa4d5df580.jsonld"
   },
   {
-   "@id": "urn:uuid:d0c0719e-1f8a-5baf-9751-e10bcf2f864b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d1dc6b6-cf54-4456-80cb-c5ee6265f212.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/92122/000009212226000028/so-20260402.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cdca0c99-edb7-4d92-be13-92cc0d9092f1.jsonld"
   },
   {
-   "@id": "urn:uuid:10df1ab0-742c-5657-91fc-4f36b4c926dd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d1dc6b6-cf54-4456-80cb-c5ee6265f212.jsonld",
-   "source": "https://www.asyousow.org/resolutions/2025/12/11-southern-disclose-safeguards-customer-bills"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d078cfb5-59d8-4eee-ba5c-d46eb0b47b0d.jsonld"
   },
   {
-   "@id": "urn:uuid:8b9408a2-e7e7-5cfb-8729-79d12f39bf95",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6dd14ace-1a40-4b0f-a26f-78a069957ebb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d1dc6b6-cf54-4456-80cb-c5ee6265f212.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf"
-  },
-  {
-   "@id": "urn:uuid:94752035-1470-5f06-8c44-fac3cd88f53c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d1dc6b6-cf54-4456-80cb-c5ee6265f212.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dd80f39a-d59c-4a95-b598-4d242d4ae958.jsonld"
   }
  ]
 }

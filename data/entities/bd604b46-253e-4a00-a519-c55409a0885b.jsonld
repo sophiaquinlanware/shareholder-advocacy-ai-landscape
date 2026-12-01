@@ -9,61 +9,48 @@
  "label": "Praxis Mutual Funds / Everence Financial",
  "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
  "orgType": "investor",
- "relationships": [
+ "coFiler": [
   {
-   "@id": "urn:uuid:6b8fdc8b-8feb-56e9-bab4-4a8f2bded31b",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bd604b46-253e-4a00-a519-c55409a0885b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
-   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
-   "date": "2024-04"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d1cc935-c69a-496b-8efa-f15c04f8ccbc.jsonld"
   },
   {
-   "@id": "urn:uuid:859dd7a5-1a36-5b7f-9d76-c69831a6544f",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49604435-11c7-4130-a68c-ddab64270320.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bd604b46-253e-4a00-a519-c55409a0885b.jsonld",
-   "source": "https://praxismutualfunds.com/about-us/staff-bios/mark-regier"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e0790d-6476-40fb-adb2-5944ed949768.jsonld"
+  }
+ ],
+ "memberOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld"
+  }
+ ],
+ "supported": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/354bcb31-4872-4169-a86e-9ef760158d80.jsonld"
   },
   {
-   "@id": "urn:uuid:588281ea-cb20-5d31-ae38-20a06c764764",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25853419-a4fa-4a2e-817b-adeb4eaca033.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bd604b46-253e-4a00-a519-c55409a0885b.jsonld",
-   "source": "https://praxismutualfunds.com/about-us/staff-bios/chris-meyer"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4af69e02-afed-4abc-a4fe-6618d0d6ee24.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/221fa00c-f7ec-4844-ac09-da46900058a2.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c9cdb858-28b4-48af-8d6d-76f6ad5add3a.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6a3a80f2-bdc3-4414-b11a-9f42b2051eb1.jsonld"
   },
   {
-   "@id": "urn:uuid:55cba70f-dad2-5215-83ec-86c056493773",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bd604b46-253e-4a00-a519-c55409a0885b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
-  },
-  {
-   "@id": "urn:uuid:1a90157f-b796-55e7-9581-3f6109913b73",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bd604b46-253e-4a00-a519-c55409a0885b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d1cc935-c69a-496b-8efa-f15c04f8ccbc.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680125000040/meta-20250417.htm"
-  },
-  {
-   "@id": "urn:uuid:8b66ecef-3ef4-544b-ad0f-711784c921fd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bd604b46-253e-4a00-a519-c55409a0885b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e0790d-6476-40fb-adb2-5944ed949768.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026025532/meta-20260416.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/787e4793-9896-4a12-954a-14583a1afa52.jsonld"
   }
  ]
 }

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e5159a82-fef6-4fbc-b7af-3c9b6d4b1791.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "e5159a82-fef6-4fbc-b7af-3c9b6d4b1791",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fe38273-6d93-44c8-8a71-1c97f70d91d5.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000119312522167375/d294315d8k.htm",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

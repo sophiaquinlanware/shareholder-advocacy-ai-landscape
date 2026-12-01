@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,69 +12,50 @@
  "source": "https://www.ca.gov/",
  "jurisdiction": "US",
  "website": "https://www.ca.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:3b39c5e0-f533-5bbb-a2cc-ddb2c55bbb6e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08a8191-cc13-4429-9d8b-e69ecc50689d.jsonld",
-   "source": "https://leginfo.legislature.ca.gov/faces/billHistoryClient.xhtml?bill_id=201720180AB375"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08a8191-cc13-4429-9d8b-e69ecc50689d.jsonld"
   },
   {
-   "@id": "urn:uuid:5468b8b6-a435-53b7-be87-448df7e9f70b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eafec086-ba8f-4c4c-ab0f-a0dd00155fb6.jsonld",
-   "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB942"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eafec086-ba8f-4c4c-ab0f-a0dd00155fb6.jsonld"
   },
   {
-   "@id": "urn:uuid:8f1499c9-85a6-5cb3-aa24-1cf617d9e2a4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b0a07e44-3623-4d31-b27e-e5470bfefa54.jsonld",
-   "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2013"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b0a07e44-3623-4d31-b27e-e5470bfefa54.jsonld"
   },
   {
-   "@id": "urn:uuid:4c12873b-a92c-5387-9ab8-30b1a8d91186",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
-   "source": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld"
   },
   {
-   "@id": "urn:uuid:f245e079-6fad-5c5f-a4bf-296fe3b5ee42",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/238389bd-0790-4e09-b02b-ead7d7ef507c.jsonld",
-   "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/238389bd-0790-4e09-b02b-ead7d7ef507c.jsonld"
   },
   {
-   "@id": "urn:uuid:7bad3355-c4a5-5e7f-8c17-83cbd9701ae7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c86deb1-20fa-46bc-91c8-12b6e7b398c4.jsonld",
-   "source": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4c86deb1-20fa-46bc-91c8-12b6e7b398c4.jsonld"
   },
   {
-   "@id": "urn:uuid:b4b3af39-8330-58fb-af35-91c6969550ec",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4898cc19-4c2d-4403-a8ca-93eb5db579be.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c65aed9d-77e8-4d77-ae4e-d86e17e3c837.jsonld",
-   "source": "https://www.hklaw.com/en/insights/publications/2026/10/californias-2026-data-center-laws-what-you-need-to-know"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c65aed9d-77e8-4d77-ae4e-d86e17e3c837.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0cde9545-505c-4893-9d9b-a514dad19a19.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/33f13676-3d28-49f8-98cc-766b44198fad.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4a0f6b17-6509-403a-8643-be14ba2b518a.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7e549ac2-c600-4c86-9931-034435d36eef.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a630e691-0ab4-41c9-834d-7121df3ad94e.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ac83b864-4d86-4d95-bbb9-4d3919692306.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f0cc53d7-69aa-46bd-a253-bf004cefcf46.jsonld"
   }
  ]
 }

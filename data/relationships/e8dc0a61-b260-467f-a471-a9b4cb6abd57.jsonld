@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e8dc0a61-b260-467f-a471-a9b4cb6abd57.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "e8dc0a61-b260-467f-a471-a9b4cb6abd57",
+ "relation": "vocab:focusCompanyOf",
+ "relationLabel": "focus company of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.worldbenchmarkingalliance.org/sites/default/files/2026-01/2025_AI_CIC_Progress_Report_v2%20(1).pdf",
+   "context": "The Collective Impact Coalition for Ethical AI 2025 progress report says Microsoft was the only one of the five largest technology companies actively engaging with the coalition, and that it gave investors access to its Chief Responsible AI Officer.",
+   "activity": "coalition campaign",
+   "topic": "engagement on ethical AI"
+  }
+ ],
+ "date": {
+  "@value": "2026-01",
+  "@type": "xsd:gYearMonth"
+ }
+}

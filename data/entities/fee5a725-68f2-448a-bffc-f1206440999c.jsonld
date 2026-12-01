@@ -14,60 +14,32 @@
  "kind": "policy",
  "actor": "New York Governor Kathy Hochul",
  "jurisdiction": "New York",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:6d361af7-79ea-5ab9-928b-a94358e4842e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7d873cf9-0e89-4154-b19a-1a55e948626a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fee5a725-68f2-448a-bffc-f1206440999c.jsonld",
-   "source": "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/062a89f1-1034-432f-a16c-c4b35e4131e8.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/be083cbd-9c8f-4a08-afa5-0391461b5ad3.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/41e82329-0624-4147-995e-378e099f67e4.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/72d005b7-0ffb-43fd-9882-7e8598eddbc9.jsonld"
+  }
+ ],
+ "objectOfPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b7a40c00-976c-4c44-9d5f-4fca05f3e592.jsonld"
   },
   {
-   "@id": "urn:uuid:25052d0f-c7b1-5579-9c38-60fb15e91cbf",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7579d1f9-f5a1-441a-950e-b8d7a72b6014.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fee5a725-68f2-448a-bffc-f1206440999c.jsonld",
-   "source": "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models"
-  },
-  {
-   "@id": "urn:uuid:94ce0215-c6ff-594f-9b57-c1d52b3a7532",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fee5a725-68f2-448a-bffc-f1206440999c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/062a89f1-1034-432f-a16c-c4b35e4131e8.jsonld",
-   "source": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027",
-   "explanation": "Governor signed on condition of 2026 chapter amendments, enacted in March 2026."
-  },
-  {
-   "@id": "urn:uuid:553d27cf-4877-58be-bcf8-a19027cc544f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publiclySupported",
-   "relationLabel": "publicly supported",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da904983-e980-45c2-82a6-7401194f4c8b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fee5a725-68f2-448a-bffc-f1206440999c.jsonld",
-   "source": "https://secureaiproject.org/bills-we-support/",
-   "quote": "We’ve supported prescient lawmakers in their efforts to develop, explain, negotiate, and advance such bills in nine states so far: Utah, Nebraska, Tennessee, Michigan, Colorado, New York, Massachusetts, Illinois, and California.",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "The page's 'Bills We Support' table lists the New York RAISE Act as signed into law (2025)."
-  },
-  {
-   "@id": "urn:uuid:42638fac-1f1a-573b-a50f-cb7ed39e821c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publiclySupported",
-   "relationLabel": "publicly supported",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9a258632-7199-43f9-af46-62d5fd6d8c8f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fee5a725-68f2-448a-bffc-f1206440999c.jsonld",
-   "source": "https://encodeai.org/",
-   "quote": "We helped pass the nation’s second landmark AI law",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Encode's home page, read through WebFetch (direct fetch was blocked by Cloudflare); the page describes this law as the New York RAISE Act."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ed58064a-8fd7-45a1-b383-f682847a7c14.jsonld"
   }
  ]
 }

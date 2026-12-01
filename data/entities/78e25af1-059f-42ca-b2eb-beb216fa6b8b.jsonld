@@ -13,15 +13,14 @@
  "orgName": "Boston Trust Walden",
  "aiFocus": "General shareholder advocacy; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:7ce44b13-4939-5bc6-a78f-ef53d7a98c6c",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/78e25af1-059f-42ca-b2eb-beb216fa6b8b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld",
-   "source": "https://www.bostontrustwalden.com/about-us/our-team/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/77da0067-f9c5-4c2f-af95-946f130b84e9.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3d2241f0-25ca-41bf-b364-598352e2bf7c.jsonld"
   }
  ]
 }

@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/134c299a-8b89-4d15-b5c9-5c353b1cf19c.jsonld",
  "@type": [
+  "vocab:Company",
   "cids:Organization",
   "schema:Corporation"
  ],
@@ -20,42 +21,32 @@
   "labs"
  ],
  "basisType": "safety commitment",
- "relationships": [
+ "actedIn": [
   {
-   "@id": "urn:uuid:0c974d82-7ec2-50bf-9e23-b301fa60b205",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/134c299a-8b89-4d15-b5c9-5c353b1cf19c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/64819773-2d82-4c6c-a631-dba09f92f6f6.jsonld",
-   "source": "http://web.archive.org/web/20231218183330/https://openai.com/safety/preparedness"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/64819773-2d82-4c6c-a631-dba09f92f6f6.jsonld"
   },
   {
-   "@id": "urn:uuid:75b9bc70-97f6-5cdc-808e-59f6e14c032a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/134c299a-8b89-4d15-b5c9-5c353b1cf19c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d416d9ea-58a2-45f5-a74b-69cae9c51504.jsonld",
-   "source": "https://openai.com/index/updating-our-preparedness-framework/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d416d9ea-58a2-45f5-a74b-69cae9c51504.jsonld"
   },
   {
-   "@id": "urn:uuid:f6b88136-e8f8-5dc2-bab6-420e5b9da828",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/134c299a-8b89-4d15-b5c9-5c353b1cf19c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3bd974f5-a735-4db6-a815-9de15cb91e32.jsonld",
-   "source": "https://openai.com/global-affairs/eu-code-of-practice/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3bd974f5-a735-4db6-a815-9de15cb91e32.jsonld"
   },
   {
-   "@id": "urn:uuid:39043495-92c1-5152-bcb5-1d9508672273",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/134c299a-8b89-4d15-b5c9-5c353b1cf19c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c2ab58fd-44bd-4dbf-832c-9c6c802e1fdb.jsonld",
-   "source": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c2ab58fd-44bd-4dbf-832c-9c6c802e1fdb.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/609ed165-fa40-4739-a8f1-a024b0d441b8.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/71c06639-2a9e-487e-bbd4-1cbec092ed74.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7fbe4de8-5961-4b75-9f03-5db4ba4a50c4.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dc0dd64a-3ca0-4e76-86fc-a9264082ce63.jsonld"
   }
  ]
 }

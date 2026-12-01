@@ -10,36 +10,27 @@
  "description": "Investor entity; co-filer of Nvidia military AI proposal.",
  "source": "https://collaborate.unpri.org/group/38826/home",
  "orgType": "other",
- "relationships": [
+ "coFiler": [
   {
-   "@id": "urn:uuid:259e14de-995e-561e-b697-29251e153542",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b07f9d1-5ec7-44c1-8806-efae71abf5bf.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10e8b651-e0c9-477c-86b3-7eeac49c6d56.jsonld",
-   "source": "https://collaborate.unpri.org/group/38826/home"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10e8b651-e0c9-477c-86b3-7eeac49c6d56.jsonld"
+  }
+ ],
+ "leadFiler": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10e8b651-e0c9-477c-86b3-7eeac49c6d56.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a286edf1-fc6b-4332-a3fd-b4f8aae03bba.jsonld"
   },
   {
-   "@id": "urn:uuid:8e150c59-c4fa-598f-aa3a-6557f6735be8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b07f9d1-5ec7-44c1-8806-efae71abf5bf.jsonld",
-   "proposals": [
-    "nvda-2026-military-ai"
-   ],
-   "weight": 1
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f7794c91-6d81-43bf-8a89-19b9c9bb1bbb.jsonld"
+  }
+ ],
+ "objectOfCollaboration": [
   {
-   "@id": "urn:uuid:cf92343f-88f0-53b6-b183-9d9d00769ce8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b07f9d1-5ec7-44c1-8806-efae71abf5bf.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/10e8b651-e0c9-477c-86b3-7eeac49c6d56.jsonld",
-   "source": "https://www.sec.gov/files/corpfin/no-action/14a-8/tttnvidia31026.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/91cb46f5-de32-4528-b3c6-ee276f420331.jsonld"
   }
  ]
 }

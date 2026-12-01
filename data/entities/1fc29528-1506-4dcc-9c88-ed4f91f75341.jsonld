@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,78 +12,55 @@
  "source": "https://www.un.org/",
  "jurisdiction": "Global",
  "website": "https://www.un.org/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:d3cc0398-28e1-5753-a7d5-294f3b36b997",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/441a3d06-5838-4aef-9f8c-64b9bea71fd3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "source": "https://www.unesco.org/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08bc6a9d-1f61-4342-abf6-64a6f1d0e20b.jsonld"
   },
   {
-   "@id": "urn:uuid:23192ed4-ef47-5dd7-b698-b5c4a50be6e1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08bc6a9d-1f61-4342-abf6-64a6f1d0e20b.jsonld",
-   "source": "https://www.ohchr.org/sites/default/files/documents/publications/guidingprinciplesbusinesshr_en.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e3461e5-cf75-4b3b-92ef-49af6e42db97.jsonld"
   },
   {
-   "@id": "urn:uuid:a3dc3ecf-0a80-517f-9547-47a7ee56f823",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e3461e5-cf75-4b3b-92ef-49af6e42db97.jsonld",
-   "source": "https://web.archive.org/web/2023/https://press.un.org/en/2023/sga2236.doc.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71b281f1-bab0-4899-b182-887f715548e6.jsonld"
   },
   {
-   "@id": "urn:uuid:1ee686dd-8176-5a08-a2b0-f2a416127a01",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71b281f1-bab0-4899-b182-887f715548e6.jsonld",
-   "source": "https://digitallibrary.un.org/record/4043244"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6befd0b-d80e-4355-bbf2-26e9de943642.jsonld"
   },
   {
-   "@id": "urn:uuid:000e7892-3eac-54cf-8bb8-3b2bf187b3d2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6befd0b-d80e-4355-bbf2-26e9de943642.jsonld",
-   "source": "https://digitallibrary.un.org/record/4054005"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec6ed461-c832-48cd-a02d-671e87e296e4.jsonld"
   },
   {
-   "@id": "urn:uuid:829c2e5a-66cf-5c04-b78b-f70b626c4a89",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec6ed461-c832-48cd-a02d-671e87e296e4.jsonld",
-   "source": "https://www.un.org/sites/un2.un.org/files/governing_ai_for_humanity_press_release.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea8fe54e-5a6d-4c25-bce3-4b7937300d7c.jsonld"
   },
   {
-   "@id": "urn:uuid:4dfc01f6-53ad-56ef-93ca-6875b157a5e6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea8fe54e-5a6d-4c25-bce3-4b7937300d7c.jsonld",
-   "source": "https://web.archive.org/web/2024/https://press.un.org/en/2024/ga12641.doc.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0cd999e0-baa4-4faa-a164-33931b7ad938.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/13b759fb-2fd1-4f15-ae83-3df5ee0bff99.jsonld"
   },
   {
-   "@id": "urn:uuid:7ba9c96e-e731-5f69-bb5f-c2ae77b65f0a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0cd999e0-baa4-4faa-a164-33931b7ad938.jsonld",
-   "source": "https://digitallibrary.un.org/record/4087699"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3187f65a-ac46-459d-a0d9-ed518a22ef28.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/44a16625-cf29-4f34-97c7-8d7d39a95f47.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/732b2ac2-70d4-4fa8-9957-273e412923eb.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ab865f8f-cac8-45ac-b8e3-e43417789e66.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b126e392-8a7a-4ec5-bba0-d14e581cae16.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d4cbab5f-fb58-4676-b18c-1a6f1b150fd4.jsonld"
+  }
+ ],
+ "objectOfOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7ff3dd74-92bb-48c4-b88a-b608692a0842.jsonld"
   }
  ]
 }

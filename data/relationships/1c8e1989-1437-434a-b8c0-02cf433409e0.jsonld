@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1c8e1989-1437-434a-b8c0-02cf433409e0.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "1c8e1989-1437-434a-b8c0-02cf433409e0",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea8fe54e-5a6d-4c25-bce3-4b7937300d7c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0cd999e0-baa4-4faa-a164-33931b7ad938.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://web.archive.org/web/2024/https://press.un.org/en/2024/ga12641.doc.htm",
+   "explanation": "The Global Digital Compact committed member states to establish a scientific panel on AI and a global dialogue on AI governance."
+  }
+ ]
+}

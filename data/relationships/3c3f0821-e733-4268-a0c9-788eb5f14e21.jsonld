@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3c3f0821-e733-4268-a0c9-788eb5f14e21.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "3c3f0821-e733-4268-a0c9-788eb5f14e21",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40403b90-f571-4431-b03c-58b89241eed2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65b0a1c5-d22a-495c-b764-8f3b7dfd6b11.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/about/shareholder-proposals-staff-legal-bulletin-no-14m-cf"
+  }
+ ]
+}

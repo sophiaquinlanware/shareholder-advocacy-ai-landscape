@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
  "@type": [
+  "vocab:Company",
   "cids:Organization",
   "schema:Corporation"
  ],
@@ -32,88 +33,43 @@
   "source_kind": "company filing",
   "quote": "Revenues for the Nebius AI cloud business grew by $842.7 million, or 643%, from $131.1 million in the third quarter of 2025 to $973.8 million in the third quarter of 2026."
  },
- "relationships": [
+ "providesComputeTo": [
   {
-   "@id": "urn:uuid:ae77797e-da62-5a62-b2c5-8b7abc58d17e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbb29790-f100-4662-badb-92aeb57340f8.jsonld",
-   "source": "https://www.theregister.com/2025/09/09/microsoft_inks_near_20b_deal/",
-   "date": "2025-09",
-   "description": "$17.4B (up to $19.4B) dedicated GPU capacity for Microsoft through 2031; not lab-specific."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbb29790-f100-4662-badb-92aeb57340f8.jsonld"
   },
   {
-   "@id": "urn:uuid:02ebfb6d-05e2-5da6-999d-ad4b18d5cc55",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f267e73a-d323-430d-b1a2-e0a3b0ca3018.jsonld",
-   "source": "https://www.techrepublic.com/article/news-meta-27b-ai-infrastructure-deal-nebius/",
-   "date": "2026-03",
-   "description": "Five-year deal worth up to $27B for Meta, on top of $3B 2025 deal."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f267e73a-d323-430d-b1a2-e0a3b0ca3018.jsonld"
   },
   {
-   "@id": "urn:uuid:31cc2e98-e908-5be3-9e8f-6ff30d078711",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e05af4-4a66-4eb5-8601-39bb422ba2b0.jsonld",
-   "source": "https://techcrunch.com/2026/07/14/reflection-inks-1b-compute-deal-with-nebius/",
-   "date": "2026-07",
-   "description": "Contract worth more than $1B through 2029."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/15e05af4-4a66-4eb5-8601-39bb422ba2b0.jsonld"
   },
   {
-   "@id": "urn:uuid:5ab75203-23eb-50aa-bc42-fceda12cdc85",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:suppliesChips",
-   "relationLabel": "supplies chips",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
-   "source": "https://nebius.com/newsroom/nebius-to-offer-nvidia-vera-rubin-nvl-72-in-us-and-europe-from-h2-2026",
-   "date": "2026-01",
-   "description": "Nebius, an Nvidia Cloud Partner, will deploy Vera Rubin NVL72 in US and European data centers from H2 2026."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
   },
   {
-   "@id": "urn:uuid:44b9468c-96e2-5a20-ad30-00a32c75b866",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:providesComputeTo",
-   "relationLabel": "provides compute to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://nebius.com/newsroom/nebius-announces-multi-billion-dollar-agreement-with-microsoft-for-ai-infrastructure",
-   "date": "2025-09",
-   "deal": {
-    "value": 17.4,
-    "unit": "USD billions",
-    "term": "about; through 2031 (about 19.4 if Microsoft acquires additional capacity)",
-    "as_of": "2025-09",
-    "source_url": "https://www.sec.gov/Archives/edgar/data/1513845/000110465925088312/tm2525580d1_6k.htm",
-    "quote": "Subject to the satisfaction of the deployment and availability of the GPU Services, the total contract value is about $17.4 billion through 2031."
-   },
-   "description": "Multi-year agreement to deliver dedicated AI capacity to Microsoft from Nebius's Vineland, New Jersey data center."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1598e93d-4e7d-4265-b184-02950c86d4de.jsonld"
   },
   {
-   "@id": "urn:uuid:523f2244-296c-5bbf-bc1e-ff69662075f4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:providesComputeTo",
-   "relationLabel": "provides compute to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://nebius.com/newsroom/nebius-signs-new-ai-infrastructure-agreement-with-meta",
-   "date": "2026-03",
-   "deal": {
-    "value": 27,
-    "unit": "USD billions",
-    "term": "up to about; five years ($12 billion dedicated plus up to $15 billion additional)",
-    "as_of": "2026-03",
-    "source_url": "https://nebius.com/newsroom/nebius-signs-new-ai-infrastructure-agreement-with-meta",
-    "quote": "The agreement has a contract value of up to approximately $27 billion."
-   },
-   "description": "Five-year deal to provide $12 billion of dedicated capacity on Nvidia Vera Rubin from early 2027."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/31c53155-bfc6-4e18-82d1-849e2097a302.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/68e83582-7029-442e-a762-4b184799f4d9.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c70b3c54-60b8-4df5-8553-336fb9e1cc9c.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cdeaf70c-4c94-4382-a998-b202fce7729d.jsonld"
+  }
+ ],
+ "objectOfValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1bdc4b8f-7c7d-401e-9968-72447d1539ee.jsonld"
   }
  ]
 }

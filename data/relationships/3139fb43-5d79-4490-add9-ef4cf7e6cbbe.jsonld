@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3139fb43-5d79-4490-add9-ef4cf7e6cbbe.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "3139fb43-5d79-4490-add9-ef4cf7e6cbbe",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://news.bloomberglaw.com/bloomberg-government-news/trump-signs-order-seeking-to-limit-state-level-ai-regulation",
+   "explanation": "Bloomberg Law reports the order came after the Senate rejected a comparable moratorium 99-1 and a later attempt to add preemption to the defense bill failed."
+  }
+ ]
+}

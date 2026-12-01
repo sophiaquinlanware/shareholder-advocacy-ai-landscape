@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/aff3513a-c36d-4584-b484-f11382eebe25.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "aff3513a-c36d-4584-b484-f11382eebe25",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474f6540-f1e1-4072-9d6f-bf704d8d4d23.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://ec.europa.eu/commission/presscorner/detail/en/IP_23_6473"
+  }
+ ]
+}

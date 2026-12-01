@@ -13,15 +13,14 @@
  "orgName": "Australian Council of Superannuation Investors (ACSI)",
  "aiFocus": "General shareholder advocacy; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:47709073-cf74-59b2-aaac-b7a04ae0035d",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fface9a5-9d92-4690-9af0-4ec26ad39888.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld",
-   "source": "https://acsi.org.au/about/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/317fcfb9-564f-4246-8062-ec5f989b8b20.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4056c59c-a5dc-481b-b83a-ebf49b2431a4.jsonld"
   }
  ]
 }

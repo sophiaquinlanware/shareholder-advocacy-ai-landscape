@@ -13,15 +13,14 @@
  "orgName": "J.P. Morgan Asset Management",
  "aiFocus": "Oversees J.P. Morgan AM's sustainable investing and investment stewardship, whose 2025 report includes an AI thematic engagement chapter and support for several AI-risk proposals",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:38aae76d-fbf5-5eba-a22f-62dafcd20125",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a9e4120c-9268-4c78-ade5-9b418e228b60.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c45eb201-5746-4315-9c63-896c6c2909c1.jsonld",
-   "source": "https://am.jpmorgan.com/content/dam/jpm-am-aem/global/en/sustainable-investing/investment-stewardship-report.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c45eb201-5746-4315-9c63-896c6c2909c1.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f709ef5d-8558-41ee-ab20-12cc298c4e18.jsonld"
   }
  ]
 }

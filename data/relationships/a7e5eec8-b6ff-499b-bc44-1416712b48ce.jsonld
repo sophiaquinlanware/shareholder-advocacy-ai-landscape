@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a7e5eec8-b6ff-499b-bc44-1416712b48ce.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "a7e5eec8-b6ff-499b-bc44-1416712b48ce",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a5262c6-f035-4aea-a99f-f4b541ba31fc.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ac2dbd1-e4c1-46db-8146-70b435244aff.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://icgn.org/about-us/who-we-are/"
+  }
+ ]
+}

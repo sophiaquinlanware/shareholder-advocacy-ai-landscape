@@ -117,25 +117,19 @@
   }
  ],
  "campaignId": "AMZN|ask-customer-due-diligence",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:74eb1b91-a279-5977-8fd1-7bb4907b21df",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a54c743-c618-4266-9bff-555b9f70fa5c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924057037/tm2413031d1_defa14a.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:f3f24a1c-0709-5229-9fbe-c3befe4aafaf",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a54c743-c618-4266-9bff-555b9f70fa5c.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924045910/tm2329302d4_def14a.htm",
-   "note": "Proxy (Item 14, Report on Customer Use of Certain Technologies) names the shareholder as John Harrington; the firm name Harrington Investments does not appear in the proxy"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bfb38306-a0fc-4d82-b29d-43c0b93d3773.jsonld"
+  }
+ ],
+ "objectOfFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fe471a99-fe09-496e-8c80-f70b125076d6.jsonld"
   }
  ]
 }

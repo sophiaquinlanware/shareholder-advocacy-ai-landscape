@@ -14,25 +14,14 @@
  "kind": "rule",
  "actor": "State Administration for Market Regulation",
  "jurisdiction": "China",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:c63ed351-9836-50a8-80c7-6af1c19924ca",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25fa7d26-11a8-4f29-94e4-0bd9e63f1cfd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25e636e2-6270-46a9-94b3-245759b3a64a.jsonld",
-   "source": "https://www.samr.gov.cn/xw/zj/art/2025/art_66b8363c3a194ba0a394a843d6cf3fd1.html"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/989ba8c3-5c0a-46c7-a8cd-554ef49d0312.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:f013baa0-1064-55d6-9344-64825594cc1e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/86f3f9a1-f7b0-404a-8eab-3ee7b5c75cb4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25e636e2-6270-46a9-94b3-245759b3a64a.jsonld",
-   "source": "https://www.samr.gov.cn/xw/zj/art/2025/art_66b8363c3a194ba0a394a843d6cf3fd1.html",
-   "explanation": "SAMR's 2025 finding came from the investigation it opened in December 2024."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2c9f2e22-c026-454c-8627-c4c882aaf9ae.jsonld"
   }
  ]
 }

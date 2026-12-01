@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,51 +12,42 @@
  "source": "https://www.consilium.europa.eu/",
  "jurisdiction": "EU",
  "website": "https://www.consilium.europa.eu/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:d121f18c-09d8-5641-a21b-b2fc1a536c84",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8f17845-fac5-49f8-a680-16a962bae99a.jsonld",
-   "source": "https://www.consilium.europa.eu/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld"
   },
   {
-   "@id": "urn:uuid:52bd82bb-959f-59ec-a429-1b825faa8fdd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cbe674e6-543e-4c29-980d-b744c97db9a3.jsonld",
-   "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474f6540-f1e1-4072-9d6f-bf704d8d4d23.jsonld"
   },
   {
-   "@id": "urn:uuid:1eecc6db-45f0-5df0-9245-0720ef9caffb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/474f6540-f1e1-4072-9d6f-bf704d8d4d23.jsonld",
-   "source": "https://ec.europa.eu/commission/presscorner/detail/en/IP_23_6473"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b16e2a16-b90e-4257-bbf1-e2501fe08cf3.jsonld"
   },
   {
-   "@id": "urn:uuid:14a5ef20-fce8-55bc-89d3-28b3ab0342b9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b16e2a16-b90e-4257-bbf1-e2501fe08cf3.jsonld",
-   "source": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld"
+  }
+ ],
+ "partOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8f17845-fac5-49f8-a680-16a962bae99a.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1215bc49-7e2f-4b84-a1b9-07efefe623f4.jsonld"
   },
   {
-   "@id": "urn:uuid:9d2a34af-3282-5840-8fb6-ef5d9862f315",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b396a7f8-507a-4e19-ac0b-78561fa5cb19.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld",
-   "source": "https://www.cuatrecasas.com/en/global/intellectual-property/art/council-eu-approves-digital-omnibus-ai"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5d283e5a-9d6e-4db6-b56d-c5da7bd65c01.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9f76bced-f66c-41bc-af4d-fdfce52608c9.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/aff3513a-c36d-4584-b484-f11382eebe25.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0925420e-12ea-4f6c-9c48-07975e2a53ac.jsonld"
   }
  ]
 }

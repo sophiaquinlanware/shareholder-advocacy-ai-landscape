@@ -11,136 +11,67 @@
  "source": "https://www.iccr.org/wp-content/uploads/2026/05/Amazon-Floor-Proposal_-Memo-in-Support-.pdf",
  "orgType": "advocacy nonprofit",
  "website": "https://united4respect.org",
- "relationships": [
+ "coFiledWith": [
   {
-   "@id": "urn:uuid:0269ce5b-501c-5748-b0e5-17aba201e6e1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000121465926006345/amz515260px14a6g.htm",
-   "note": "signatory of IASJ solicitation; co-filer status not confirmed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld"
+  }
+ ],
+ "coFiler": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld"
+  }
+ ],
+ "exemptSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld"
+  }
+ ],
+ "leadFiler": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/004f6f3d-3e94-4fa4-aefa-66544fe17616.jsonld"
+  }
+ ],
+ "hasCollaboration": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/89770c9b-002f-4e9a-b96c-854c3399c20d.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/70e42d0e-f66c-4093-9929-df01b714b87e.jsonld"
   },
   {
-   "@id": "urn:uuid:a3aa4022-1eae-5037-b563-2e0a4cda89a2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/004f6f3d-3e94-4fa4-aefa-66544fe17616.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/05/Amazon-Floor-Proposal_-Memo-in-Support-.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b7f2c599-e3bc-4792-a894-416003362b4e.jsonld"
+  }
+ ],
+ "hasSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/71383d6d-f74f-4e44-8db4-bb0571096314.jsonld"
+  }
+ ],
+ "objectOfCollaboration": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2d9113c9-aefc-4803-b0b8-8bd73b4302e8.jsonld"
   },
   {
-   "@id": "urn:uuid:9b48af54-74a2-544d-a00e-68bad82794f6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/44bff156-48ee-48b8-a6cb-72512352487e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "proposals": [
-    "amzn-2026-responsible-ai-sales"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/64c1c304-d771-4df1-bedf-12902b9c4581.jsonld"
   },
   {
-   "@id": "urn:uuid:6f972d46-8a50-583f-98c4-b01bb815c84b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69ae6d8e-0f22-42e9-a123-9e340e4ed6c0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "proposals": [
-    "amzn-2026-responsible-ai-sales"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7b0b7637-c15a-4207-8253-edd5f2e63153.jsonld"
   },
   {
-   "@id": "urn:uuid:4ea9322e-2679-54c3-b8a9-5174b7544788",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ec089a1-8c9c-43fb-8e0a-16884b6851c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "proposals": [
-    "amzn-2026-responsible-ai-sales"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8bfabb79-1e66-47cb-9ea8-246159123bdb.jsonld"
   },
   {
-   "@id": "urn:uuid:0d68d670-a7d0-5ffb-8560-d7f468749c67",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "proposals": [
-    "amzn-2026-responsible-ai-sales"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8ee9f54c-7027-4870-9324-ee088c908df7.jsonld"
   },
   {
-   "@id": "urn:uuid:bca2e547-8177-50e5-8a82-435cc612364d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "proposals": [
-    "amzn-2026-responsible-ai-sales"
-   ],
-   "weight": 1
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9c6c46f1-0b15-4ffd-b397-fa8f72d50b82.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
   {
-   "@id": "urn:uuid:9de55c08-bf6b-5408-9ad7-67da18eeb5f5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de505234-0e94-4254-8c29-81feddce80d4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "proposals": [
-    "amzn-2026-responsible-ai-sales"
-   ],
-   "weight": 1
-  },
-  {
-   "@id": "urn:uuid:7b879360-068e-5068-a27c-d96267deaf18",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
-   "proposals": [
-    "amzn-2026-responsible-ai-sales"
-   ],
-   "weight": 1
-  },
-  {
-   "@id": "urn:uuid:544dc6b2-a017-53ee-89ff-39b28c75d211",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0136192d-1e75-4a42-b497-208aa0fcdbd2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/05/Amazon-Floor-Proposal_-Memo-in-Support-.pdf"
-  },
-  {
-   "@id": "urn:uuid:e7bfffb1-3d10-5577-921e-c7bd48848376",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/05/Amazon-Floor-Proposal_-Memo-in-Support-.pdf"
-  },
-  {
-   "@id": "urn:uuid:60f6546c-9219-51e8-99a1-9eec7c2078aa",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f3cc9141-ad27-4e2c-8008-7c41fb78de7b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/004f6f3d-3e94-4fa4-aefa-66544fe17616.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/05/Amazon-Floor-Proposal_-Memo-in-Support-.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c191169f-6be9-4da4-afd6-afd6e864227e.jsonld"
   }
  ]
 }

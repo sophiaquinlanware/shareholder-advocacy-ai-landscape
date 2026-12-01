@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/366289f3-d59e-4091-95a0-d901669d493f.jsonld",
+ "@type": [
+  "vocab:Filing",
+  "vocab:Relationship"
+ ],
+ "uuid": "366289f3-d59e-4091-95a0-d901669d493f",
+ "relation": "vocab:coordinated",
+ "relationLabel": "coordinated",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://openmic.org/news/open-mic-pressures-axon-to-abandon-plan-to-deploy-ai-powered-taser-drones-in-schools",
+   "note": "Recorded in the source data as \"coordinated by\". Open MIC release (April 11, 2023) says Open MIC submitted the proposal; the proxy names the Jubitz Foundation as proponent"
+  }
+ ]
+}

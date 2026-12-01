@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fa72bcf9-3147-4e18-8e9d-24be142f9bfb.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "fa72bcf9-3147-4e18-8e9d-24be142f9bfb",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4d28446-1a9b-420c-a1fd-4f42b4adf401.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.worldbenchmarkingalliance.org/about-us/our-team"
+  }
+ ]
+}

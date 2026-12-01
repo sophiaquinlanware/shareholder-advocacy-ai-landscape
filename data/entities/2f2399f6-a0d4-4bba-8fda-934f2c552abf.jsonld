@@ -11,15 +11,14 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924045910/tm2329302d4_def14a.htm",
  "orgType": "faith-based investor",
  "website": "https://www.thecapuchins.org",
- "relationships": [
+ "coFiler": [
   {
-   "@id": "urn:uuid:bb2c6642-db6f-55b0-8432-375004b6fdc0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2f2399f6-a0d4-4bba-8fda-934f2c552abf.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b1e574ae-0b92-4605-9afe-b278128e45cf.jsonld",
-   "source": "https://collaborate.unpri.org/group/16096/home"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b1e574ae-0b92-4605-9afe-b278128e45cf.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9aa9fe1f-6905-4143-8d91-8e6f73dab8db.jsonld"
   }
  ]
 }

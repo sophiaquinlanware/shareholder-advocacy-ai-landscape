@@ -11,24 +11,19 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm",
  "orgType": "impact/ESG asset manager",
  "website": "https://www.niaimpactcapital.com",
- "relationships": [
+ "supported": [
   {
-   "@id": "urn:uuid:abb43386-7f7f-5c09-918d-38b41739158c",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7f22eb6f-462c-41a3-a5ce-d315c242f7a6.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d80e678f-8f38-4b5e-8e43-ce9388423a43.jsonld",
-   "source": "https://www.morningstar.com/sustainable-investing/proxy-stalwart-new-way-address-racial-inequity-through-investing"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
   {
-   "@id": "urn:uuid:3dffbdfb-87c7-5a72-b016-f096a90722f4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d80e678f-8f38-4b5e-8e43-ce9388423a43.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b61652fa-0c44-4fa6-b0e0-a4e68de2bf5d.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4601315e-5102-4832-87a4-558b1e117c40.jsonld"
   }
  ]
 }

@@ -162,25 +162,19 @@
   }
  ],
  "campaignId": "MSFT|ask-dc-siting-rights",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:08f8a797-f550-5f81-b54d-0d0b90c7c4c5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe43e87e-aad6-41b9-a462-c3ae0ebf3439.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312524242883/d858775ddef14a1.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:78f3994c-0e24-59bd-8647-244270034021",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe43e87e-aad6-41b9-a462-c3ae0ebf3439.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm",
-   "note": "Ekō investor briefing (Oct 2025 exempt solicitation) says the 2024 resolution on the Saudi Arabia data center and other human rights hotspots was filed by Ekō and won about a third of the vote; it does not say whether Ekō was lead or co-filer"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/af9df2f1-175d-4ee5-a1b0-89b99a8726a0.jsonld"
+  }
+ ],
+ "objectOfFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f8360c4c-abdd-4689-8909-45001fe0acac.jsonld"
   }
  ]
 }

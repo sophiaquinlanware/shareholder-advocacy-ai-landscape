@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
  "@type": [
+  "vocab:Company",
   "cids:Organization",
   "schema:Corporation"
  ],
@@ -26,149 +27,68 @@
  "nextProposalDeadlineSource": "https://www.sec.gov/Archives/edgar/data/1373715/000137371526000039/now-20260406.htm",
  "nextProposalDeadlineStatus": "open",
  "nextProposalDeadlineQuote": "must be received by the Company not later than December 7, 2026",
- "relationships": [
+ "distributesModels": [
   {
-   "@id": "urn:uuid:5243fd50-8632-5a3d-9adb-7d90cd17af06",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/884541/000088454126000005/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld"
   },
   {
-   "@id": "urn:uuid:2aff4197-2cbf-5257-a9c3-2c1739464f6d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1132708/000113270826000004/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
+  }
+ ],
+ "signed": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld"
+  }
+ ],
+ "hasSignature": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f3ab9a02-188b-4829-afb4-dedc34e7bfd8.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/387cf69c-52c1-45bc-acc8-e47bf2a9e577.jsonld"
   },
   {
-   "@id": "urn:uuid:ed91d709-a2ae-59b3-a1e6-c60a92d3de1a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ff0150a-1e8a-4256-90ce-f8669f70470c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/919192/000091919226000006/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/63e756ec-f40d-4049-92fa-8253e34591ac.jsonld"
+  }
+ ],
+ "objectOfHolding": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/465296e0-933b-4f84-b7fd-f0945c637b03.jsonld"
   },
   {
-   "@id": "urn:uuid:b5668d0a-859a-5376-8e50-6a9b919e7d1e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a0e70a77-5637-4e5f-87e7-a011148eceae.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1056288/000162363226001675/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5d494e04-66b6-4ccd-9aea-4ec61be22f28.jsonld"
   },
   {
-   "@id": "urn:uuid:faa4d670-9aa4-5271-9e84-db60c630ceb2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a6917bf9-5265-4c8b-8bb8-a3dc7ea3398f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/716e74c1-1346-48d3-b752-65e49aa9d3d3.jsonld"
   },
   {
-   "@id": "urn:uuid:aa92fa80-848b-57bf-8d69-c6d34f67a03d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7bb7b0a0-58ec-47e0-8565-c87663281b27.jsonld"
   },
   {
-   "@id": "urn:uuid:ed93d31d-861a-5134-9fe8-97e73734f891",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/995b3520-8e09-480a-95eb-d2a807b4b936.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9503a5c8-7195-48d5-9ce4-14272f2caef0.jsonld"
   },
   {
-   "@id": "urn:uuid:e5a01b83-b956-5cff-bb29-3e96ddfe0247",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d06cce8b-fbf4-4d43-b11d-63d5a0bb83ca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/baef5dea-274e-442f-8f7d-f965bac2945d.jsonld"
   },
   {
-   "@id": "urn:uuid:9bba4bac-3ff2-56fa-bdb3-a6d63d5880f8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d145e32e-2403-4187-aa33-7060f8503d7a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1427514/000142751426000007/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c5b4c005-a3bd-4733-a9e5-e362ed4bc9b7.jsonld"
   },
   {
-   "@id": "urn:uuid:6d0d541c-6a8f-5e67-ab94-e7fe78347d71",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/34b30b92-6eb3-4808-8ebd-ca615d8519bd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1656282/000165628226000008/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cf0755cd-66b0-4060-9f23-f9d28ab3db2e.jsonld"
   },
   {
-   "@id": "urn:uuid:f883444b-d614-5e1e-8e5c-900ce2a2b617",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3951c716-2f91-473c-b80b-f103bfdcd216.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/750641/000117266126004508/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e159f1e2-35b3-45d6-a2c1-2b927fec64af.jsonld"
   },
   {
-   "@id": "urn:uuid:20fd5ef4-fc47-56d5-81db-217dd815a59d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/272f0830-463a-41dd-a17e-1c984ed12806.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f25d50c5-87b6-4ad2-9ffc-d53457a19c59.jsonld"
   },
   {
-   "@id": "urn:uuid:deebb578-f71c-5b9e-980d-d0883c5b2f18",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:signed",
-   "relationLabel": "signed",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
-   "quote": "Signatories of the code of practice",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Named on the Commission's list of signatories."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f8fcaf84-88c8-4c98-8ed3-2a0648690951.jsonld"
   },
   {
-   "@id": "urn:uuid:2aec35b4-d0e1-5a76-8a0c-fc0b0594e871",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:distributesModels",
-   "relationLabel": "distributes models",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
-   "source": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-and-Anthropic-partner-to-help-customers-build-AI-powered-applications-accelerate-time-to-value-and-apply-trusted-AI-to-critical-industries/default.aspx",
-   "date": "2026-01",
-   "description": "Claude is the default model powering ServiceNow Build Agent and is integrated into core ServiceNow workflows."
-  },
-  {
-   "@id": "urn:uuid:eec863b8-06d7-50be-80f0-1361ecb4c168",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:distributesModels",
-   "relationLabel": "distributes models",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4fd5399-6042-4850-9cf3-a95b194d7de4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-and-OpenAI-collaborate-to-deepen-and-accelerate-enterprise-AI-outcomes/default.aspx",
-   "date": "2026-01",
-   "description": "Enhanced collaboration gives ServiceNow customers direct access to OpenAI frontier models, including GPT-5.2."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fb525e9b-6d04-41fa-99ad-088f4623e047.jsonld"
   }
  ]
 }

@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e86f9a-17e4-49cf-9f91-74233bde807c.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "42e86f9a-17e4-49cf-9f91-74233bde807c",
  "siteId": "org-berkeley-chai",
@@ -16,19 +16,14 @@
   "safety and alignment"
  ],
  "website": "https://humancompatible.ai/",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:a8b10f0f-5b2f-511a-adc6-6d633465ffd7",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e86f9a-17e4-49cf-9f91-74233bde807c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Center for Human-Compatible AI\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0af44d4b-3cd7-4f40-b0ed-2bfa26dde4c9.jsonld"
   }
  ]
 }

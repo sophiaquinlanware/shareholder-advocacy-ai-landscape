@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/01b0b885-159a-4cf5-8007-f7a78023bd58.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "01b0b885-159a-4cf5-8007-f7a78023bd58",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/699a3fd4-488b-44d7-a48c-2392e3289e55.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1f6bbd87-3d70-46c8-b16a-749832658c06.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.cbussuper.com.au/about-us/news/media-release/head-of-responsible-investment-award-win"
+  }
+ ]
+}

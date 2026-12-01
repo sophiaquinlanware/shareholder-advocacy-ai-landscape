@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/66bc1498-a080-479f-860f-e2053a060e79.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,24 +13,12 @@
  "source": "https://www.frenchsif.org/",
  "orgType": "coalition",
  "website": "https://www.frenchsif.org",
- "relationships": [
+ "objectOfEmployment": [
   {
-   "@id": "urn:uuid:a4230bb8-0a7e-5b7c-b409-eb39f435b2e3",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3517998-0ea1-4c05-b2b2-e9cd1c17c5fb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/66bc1498-a080-479f-860f-e2053a060e79.jsonld",
-   "source": "https://www.frenchsif.org/isr_esg/forum-pour-l-investissement-responsable-fir/equipe/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/897dcbbf-5dfc-47d4-8649-847fc83b491f.jsonld"
   },
   {
-   "@id": "urn:uuid:94231fcb-6baa-5284-8a4f-7f7fd2903a93",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/84b2a368-c325-4b5c-9598-13c8f8dbd421.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/66bc1498-a080-479f-860f-e2053a060e79.jsonld",
-   "source": "https://www.frenchsif.org/isr_esg/forum-pour-l-investissement-responsable-fir/equipe/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c976d4de-0c43-4071-a1c7-5015c3fd2e4a.jsonld"
   }
  ]
 }

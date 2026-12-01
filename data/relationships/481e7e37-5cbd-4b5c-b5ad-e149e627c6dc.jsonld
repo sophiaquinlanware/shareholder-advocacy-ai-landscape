@@ -1,0 +1,35 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/481e7e37-5cbd-4b5c-b5ad-e149e627c6dc.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "481e7e37-5cbd-4b5c-b5ad-e149e627c6dc",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4ab94ab-be2e-4dc4-a329-516e67de943a.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://domini.com/wp-content/uploads/2023/07/Domini_Q2_2023-Impact-Update.pdf",
+   "note": "as part of collaborative investor initiatives, including the Council on Ethics of the Swedish AP Funds engagement",
+   "steps": [
+    {
+     "date": "2023-H1",
+     "title": "Participating in a collaborative engagement with Microsoft on Big Tech human rights oversight, reported under 'Engaging with AI'",
+     "source_url": "https://domini.com/wp-content/uploads/2023/07/Domini_Q2_2023-Impact-Update.pdf",
+     "source_page": "3"
+    },
+    {
+     "date": "2026-H2",
+     "title": "Joined a dialogue with Microsoft with more than 25 investors from three collaborative initiatives on human rights due diligence in tech, framed by how AI expands what technologies can do and how they can be misused",
+     "source_url": "https://domini.com/wp-content/uploads/2026/10/Domini-Q3-2026-Impact-Update.pdf",
+     "source_page": "4"
+    }
+   ],
+   "reportedBy": "Domini Impact Investments"
+  }
+ ]
+}

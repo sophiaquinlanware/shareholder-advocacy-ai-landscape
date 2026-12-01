@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/81142b90-6156-4f82-adb7-862ed1e05c6f.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,24 +12,20 @@
  "source": "https://www.illinois.gov/",
  "jurisdiction": "US",
  "website": "https://www.illinois.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:cf8677a4-bd14-5894-a105-833b3e28ad94",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/81142b90-6156-4f82-adb7-862ed1e05c6f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ca511839-8551-43f0-8057-6aad11290690.jsonld",
-   "source": "https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=4015&ChapterID=68"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ca511839-8551-43f0-8057-6aad11290690.jsonld"
   },
   {
-   "@id": "urn:uuid:c1bc7585-a279-58c5-8f50-cf2982c047a8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/81142b90-6156-4f82-adb7-862ed1e05c6f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fa1d5326-6f62-44e3-8ede-ac4c107d410e.jsonld",
-   "source": "https://www.ilga.gov/Legislation/BillStatus?DocNum=3773&GAID=17&GA=103&DocTypeID=HB&SessionID=112"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fa1d5326-6f62-44e3-8ede-ac4c107d410e.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5c453afd-a0cb-4ab9-9e57-79a047baaba3.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a5531931-9ecb-4ea7-98d6-8472f7b74b70.jsonld"
   }
  ]
 }

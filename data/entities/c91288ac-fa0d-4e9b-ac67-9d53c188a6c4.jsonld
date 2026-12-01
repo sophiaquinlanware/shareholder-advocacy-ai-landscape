@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c91288ac-fa0d-4e9b-ac67-9d53c188a6c4.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,15 +12,14 @@
  "source": "https://psc.ga.gov/",
  "jurisdiction": "US",
  "website": "https://psc.ga.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:b2270fa9-22bc-57df-9794-571666bfc0e9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c91288ac-fa0d-4e9b-ac67-9d53c188a6c4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7c1f0c2e-cacf-400e-9199-18a5a57114f2.jsonld",
-   "source": "https://psc.ga.gov/site/assets/files/8617/media_advisory_data_centers_rule_1-23-2025.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7c1f0c2e-cacf-400e-9199-18a5a57114f2.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/60dad8fb-0e63-4a98-9301-3415acb9cf01.jsonld"
   }
  ]
 }

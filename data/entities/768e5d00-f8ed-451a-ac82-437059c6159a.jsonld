@@ -11,15 +11,14 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm",
  "orgType": "foundation/endowment",
  "website": "https://www.caseygrants.org",
- "relationships": [
+ "coFiler": [
   {
-   "@id": "urn:uuid:80ec4c1c-8d51-5a6e-9698-302d17c84a8b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/768e5d00-f8ed-451a-ac82-437059c6159a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2b3233bf-d7ee-4b58-9b08-b623917d0a12.jsonld"
   }
  ]
 }

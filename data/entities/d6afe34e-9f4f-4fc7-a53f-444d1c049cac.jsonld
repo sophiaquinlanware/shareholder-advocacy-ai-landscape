@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6afe34e-9f4f-4fc7-a53f-444d1c049cac.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "d6afe34e-9f4f-4fc7-a53f-444d1c049cac",
  "siteId": "org-common-sense-media",
@@ -17,60 +17,36 @@
   "evaluation"
  ],
  "website": "https://about.commonsensemedia.org/",
- "relationships": [
+ "evaluated": [
   {
-   "@id": "urn:uuid:b7aa02d8-952c-531a-8a72-0f57e104c17e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6afe34e-9f4f-4fc7-a53f-444d1c049cac.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://about.commonsensemedia.org/press-room/press-releases/meta-ai-companions-unsafe-for-kids-common-sense-media-report-finds",
-   "quote": "a strong recommendation that Meta AI is not used by anyone under the age of 18.",
-   "date": "2025-08-28",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Risk assessment of Meta AI."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld"
   },
   {
-   "@id": "urn:uuid:48f16d9d-8a54-5d99-8e7e-6d8cc2873ea1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:evaluated",
-   "relationLabel": "evaluated",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6afe34e-9f4f-4fc7-a53f-444d1c049cac.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://about.commonsensemedia.org/press-room/press-releases/googles-gemini-platforms-for-kids-and-teens-pose-risks-despite-added-filters-common-sense-media-reports",
-   "quote": "Both AI systems received \"High Risk\" overall ratings",
-   "date": "2025-09-05",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Risk assessments of Gemini Under 13 and Gemini with teen protections."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "publishedCritiqueOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld"
   },
   {
-   "@id": "urn:uuid:d63e37eb-a25f-509f-8557-f358664b820e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6afe34e-9f4f-4fc7-a53f-444d1c049cac.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://about.commonsensemedia.org/press-room/press-releases/meta-ai-companions-unsafe-for-kids-common-sense-media-report-finds",
-   "quote": "Meta AI poses unacceptable risks to teen safety.",
-   "date": "2025-08-28",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
+  }
+ ],
+ "hasEvaluation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/382efd7e-fedc-4216-a772-8588dfc7de68.jsonld"
   },
   {
-   "@id": "urn:uuid:bd15ab78-9293-5a05-b1e0-e72f9642e037",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6afe34e-9f4f-4fc7-a53f-444d1c049cac.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://about.commonsensemedia.org/press-room/press-releases/common-sense-media-report-finds-chatgpt-and-sora-pose-risks-to-teens-despite-safety-features",
-   "quote": "Common Sense Media research continues to recommend that teens not use ChatGPT for mental health or emotional support.",
-   "date": "2025-10-23",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/56b0cf26-e8fe-44cb-b37d-cb84c8533117.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/091687d0-0d73-40bc-9d97-bc7c57c26216.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3ded9807-3cbc-45d9-ba82-87aee8bc68f6.jsonld"
   }
  ]
 }

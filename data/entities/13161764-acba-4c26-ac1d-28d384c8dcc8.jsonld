@@ -14,25 +14,14 @@
  "kind": "rule",
  "actor": "Ministry of Science and ICT",
  "jurisdiction": "South Korea",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:0f35b494-fd89-55de-adce-4bc6c59d7a60",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa682f11-9808-4463-8984-f538e75865af.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/13161764-acba-4c26-ac1d-28d384c8dcc8.jsonld",
-   "source": "https://www.trade.gov/market-intelligence/south-korea-ai-basic-act"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e093b5c3-7690-4c2a-a8aa-a5845f989e09.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:679efd7d-a758-595d-b55f-0224ee4ba352",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea369322-e428-44f1-83ec-cf61a8611c60.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/13161764-acba-4c26-ac1d-28d384c8dcc8.jsonld",
-   "source": "https://fpf.org/blog/south-koreas-new-ai-framework-act-a-balancing-act-between-innovation-and-regulation/",
-   "explanation": "The Act took effect after a one-year transition with its enforcement decree."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2ad04aff-067d-403e-aef7-42f62189e605.jsonld"
   }
  ]
 }

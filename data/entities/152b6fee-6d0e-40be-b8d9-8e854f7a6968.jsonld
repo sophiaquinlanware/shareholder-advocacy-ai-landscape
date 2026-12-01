@@ -13,15 +13,14 @@
  "orgName": "Majority Action",
  "aiFocus": "Strategist whose Majority Action work examines emerging technology and the system-level challenges of AI and data-center development",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:68a00f23-46b9-54df-a4e2-4e1f223b2f60",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/152b6fee-6d0e-40be-b8d9-8e854f7a6968.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99781697-0d31-4141-8749-e612dc6d0634.jsonld",
-   "source": "https://www.majorityaction.us/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99781697-0d31-4141-8749-e612dc6d0634.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/880e6318-56be-4bc0-ab95-b1ac092f4b5f.jsonld"
   }
  ]
 }

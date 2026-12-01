@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cd18a6d8-3bd7-4f56-b317-96c61132637f.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "cd18a6d8-3bd7-4f56-b317-96c61132637f",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0e4bdbed-08e8-40db-883d-57bcfc0e2e5b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/47495b02-3dd2-49c1-bc4f-abaf09d91554.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://riacanada.ca/Web/AboutUs/Our-Team.aspx"
+  }
+ ]
+}

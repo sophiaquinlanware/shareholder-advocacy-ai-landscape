@@ -14,25 +14,14 @@
  "kind": "rule",
  "actor": "Federal Trade Commission",
  "jurisdiction": "US federal",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:351b88af-b495-5990-8f78-bb6cc867ff04",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/59e873f6-54d4-4866-934b-81634f7e090d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1025ad9-861c-4ed4-a048-bf8b5d8c23e8.jsonld",
-   "source": "https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-sends-warning-letters-companies-about-compliance-take-it-down-act"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/50b67cbd-b0f1-40b9-8baa-5ba8b8a8a99d.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:857a9832-6cb8-581e-90b0-e46577c5eea6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5171e750-2df6-480f-968c-8c2bc4eaf084.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c1025ad9-861c-4ed4-a048-bf8b5d8c23e8.jsonld",
-   "source": "https://www.ftc.gov/news-events/news/press-releases/2026/05/ftc-sends-warning-letters-companies-about-compliance-take-it-down-act",
-   "explanation": "The Act gave platforms one year to set up removal processes, enforced by the FTC from May 19, 2026."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f67c0237-d330-431e-a42a-504c6dc6947b.jsonld"
   }
  ]
 }

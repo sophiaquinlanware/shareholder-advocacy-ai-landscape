@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f267e73a-d323-430d-b1a2-e0a3b0ca3018.jsonld",
  "@type": [
-  "cids:Organization",
-  "vocab:FrontierLab"
+  "vocab:FrontierLab",
+  "cids:Organization"
  ],
  "uuid": "f267e73a-d323-430d-b1a2-e0a3b0ca3018",
  "siteId": "lab-msl",
@@ -12,61 +12,21 @@
  "source": "https://www.cnbc.com/2025/06/30/mark-zuckerberg-creating-meta-superintelligence-labs-read-the-memo.html",
  "status": "in-house",
  "tier": "labs",
- "relationships": [
+ "objectOfValueChainTie": [
   {
-   "@id": "urn:uuid:6eacaea6-ff4f-522a-b7d9-138453a391d5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:parentCompany",
-   "relationLabel": "parent company",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f267e73a-d323-430d-b1a2-e0a3b0ca3018.jsonld",
-   "source": "https://www.cnbc.com/2025/06/30/mark-zuckerberg-creating-meta-superintelligence-labs-read-the-memo.html",
-   "date": "2025-06",
-   "description": "Meta Superintelligence Labs is a wholly owned Meta division."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/31d4b2a7-dd9d-4bfc-8111-60352d80be84.jsonld"
   },
   {
-   "@id": "urn:uuid:c50f3b51-e204-5c5d-8d51-f9ff1fb13358",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7f21aca-31b2-4124-bd12-c1ab202504bc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f267e73a-d323-430d-b1a2-e0a3b0ca3018.jsonld",
-   "source": "https://www.ciodive.com/news/meta-coreweave-strike-deal-expansion-compute-capacity/817109/",
-   "date": "2026-04",
-   "description": "Meta committed additional $21B (2027-2032) on top of $14.2B Sept 2025 deal."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a72e4755-52a5-47b5-8ed9-be84a65e47b9.jsonld"
   },
   {
-   "@id": "urn:uuid:bac58847-579d-5511-a2c2-14210a94d4a8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:chipSupplier",
-   "relationLabel": "chip supplier",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f112255-dffa-429a-872a-3b4505b80168.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f267e73a-d323-430d-b1a2-e0a3b0ca3018.jsonld",
-   "source": "https://www.techrepublic.com/article/news-meta-27b-ai-infrastructure-deal-nebius/",
-   "date": "2026-03",
-   "description": "Multiyear deal for up to 6 GW of AMD Instinct GPUs for Meta (reported)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b27e3ad4-b7c8-454a-8267-035df84dc086.jsonld"
   },
   {
-   "@id": "urn:uuid:02ebfb6d-05e2-5da6-999d-ad4b18d5cc55",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f267e73a-d323-430d-b1a2-e0a3b0ca3018.jsonld",
-   "source": "https://www.techrepublic.com/article/news-meta-27b-ai-infrastructure-deal-nebius/",
-   "date": "2026-03",
-   "description": "Five-year deal worth up to $27B for Meta, on top of $3B 2025 deal."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cdeaf70c-4c94-4382-a998-b202fce7729d.jsonld"
   },
   {
-   "@id": "urn:uuid:88ca4bcf-9976-5393-b432-f26dbddf206d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f267e73a-d323-430d-b1a2-e0a3b0ca3018.jsonld",
-   "source": "https://siliconangle.com/2026/02/26/google-meta-reportedly-strike-new-multibillion-dollar-ai-chip-deal/",
-   "date": "2026-02",
-   "description": "Multi-year deal for Meta to rent Google TPUs (reported Feb 2026); $10B+ cloud deal Aug 2025."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e2c607dc-0924-42a2-ab26-99815507931c.jsonld"
   }
  ]
 }

@@ -14,63 +14,39 @@
  "kind": "rule",
  "actor": "Cyberspace Administration of China; MIIT; Ministry of Public Security; SAMR",
  "jurisdiction": "China",
- "relationships": [
+ "enables": [
   {
-   "@id": "urn:uuid:af29bf47-129b-5b5b-ab8a-216da273f938",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/85af570d-12f9-4d16-94e5-5d80bbb113c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
-   "source": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/237d42b4-0ba0-4f8f-be19-c5ea915a1c5d.jsonld"
+  }
+ ],
+ "ledTo": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b90d6a0-6fe9-40d8-b2f0-03092359bf1d.jsonld"
   },
   {
-   "@id": "urn:uuid:cc04a110-5adc-5963-9842-0b7150f6def1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8dd3431b-b4dc-4092-b9fd-298da7ae20e2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
-   "source": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/15c82d71-e6b9-4138-ac6c-e0348654d7bb.jsonld"
   },
   {
-   "@id": "urn:uuid:474f92fe-24cf-5a27-a4f5-101566c4ff30",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/25fa7d26-11a8-4f29-94e4-0bd9e63f1cfd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
-   "source": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/37f8e059-245c-46fd-a45f-f02de9ff2156.jsonld"
   },
   {
-   "@id": "urn:uuid:fd601f1c-c069-5cb1-82dd-5247177c35ff",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b90d6a0-6fe9-40d8-b2f0-03092359bf1d.jsonld",
-   "source": "https://www.cac.gov.cn/2022-08/12/c_1661927474338504.htm",
-   "explanation": "The CAC published the algorithm filing list under the Algorithmic Recommendation Provisions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ebcabf43-489e-4bbe-9521-597582961155.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/163f2a30-6597-4e20-b749-6bc5fd4dc4bf.jsonld"
   },
   {
-   "@id": "urn:uuid:a24a4752-37cf-55f1-889b-9fdf64fdc6cf",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
-   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
-   "explanation": "The labeling measures name the Algorithmic Recommendation Provisions as a legal basis."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/60566b0c-46ac-4995-878c-c697ea2f2f91.jsonld"
   },
   {
-   "@id": "urn:uuid:d04004e9-9721-5b4b-9a16-14fb0d31ded3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:enables",
-   "relationLabel": "enables",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/237d42b4-0ba0-4f8f-be19-c5ea915a1c5d.jsonld",
-   "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
-   "explanation": "The measures require AI companion providers to file under the Algorithmic Recommendation Provisions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/605efed8-dd45-4bba-a3f7-a870baf1bdc8.jsonld"
   }
  ]
 }

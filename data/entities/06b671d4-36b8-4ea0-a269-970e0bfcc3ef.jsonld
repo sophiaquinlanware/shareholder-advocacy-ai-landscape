@@ -22,33 +22,22 @@
  "askId": "ask-ai-bias",
  "category": "people-using-ai",
  "campaignId": "VRSK|ask-ai-bias",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:7d735dca-61d8-5b47-a992-7df2592297fa",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/06b671d4-36b8-4ea0-a269-970e0bfcc3ef.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5c87784e-aeea-4f37-8bbf-79f07ad7d361.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1442145/000119312524087955/d653310ddef14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5c87784e-aeea-4f37-8bbf-79f07ad7d361.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/93254f98-ad35-456e-bdeb-51e1fe5bd368.jsonld"
+  }
+ ],
+ "objectOfFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/249c9bca-fc53-4c01-872f-570e6f4e726a.jsonld"
   },
   {
-   "@id": "urn:uuid:dc87577c-ce24-54d3-82fe-56219d193fac",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:filedNamedInProxy",
-   "relationLabel": "filed (named in proxy)",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/06b671d4-36b8-4ea0-a269-970e0bfcc3ef.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1442145/000119312524087955/d653310ddef14a.htm"
-  },
-  {
-   "@id": "urn:uuid:51d96897-7b1f-5c0c-a8a4-214efad31510",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/06b671d4-36b8-4ea0-a269-970e0bfcc3ef.jsonld",
-   "source": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/5c7316b6-715c-48e6-be26-80717ef81499/Parnassus%20Investments_Stewardship%20Report%202024.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/961c3d83-ac43-4e5b-a0a0-c225098a5744.jsonld"
   }
  ]
 }

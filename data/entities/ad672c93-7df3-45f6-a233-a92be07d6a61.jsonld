@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad672c93-7df3-45f6-a233-a92be07d6a61.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,42 +13,18 @@
  "source": "https://www.igcc.org.au/about-igcc/our-team/",
  "orgType": "coalition",
  "website": "https://www.igcc.org.au",
- "relationships": [
+ "objectOfEmployment": [
   {
-   "@id": "urn:uuid:f395368f-5bfa-5bb3-af62-5d1f6f7e3501",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c28172fe-9f06-48bd-83ff-239e33ee6e12.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad672c93-7df3-45f6-a233-a92be07d6a61.jsonld",
-   "source": "https://www.climateaction100.org/about/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1301b755-bc64-46f3-8500-8c31766bb6b8.jsonld"
   },
   {
-   "@id": "urn:uuid:2a547d19-f054-5919-b9f6-a5d94524e8aa",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1527f060-41b6-4282-8cbd-b6e7b1462255.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad672c93-7df3-45f6-a233-a92be07d6a61.jsonld",
-   "source": "https://www.aigcc.net/about/our-management/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/31d7fe10-7578-4ec7-bc89-a33c7ca5e44d.jsonld"
   },
   {
-   "@id": "urn:uuid:52404e56-99c9-5a54-878c-44775a1f6981",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a10a88a2-2097-4fde-8a8a-b0a9e00d3e4c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad672c93-7df3-45f6-a233-a92be07d6a61.jsonld",
-   "source": "https://www.aigcc.net/about/our-management/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a3fa0918-b8f7-453f-a37e-9ec5e02c2a39.jsonld"
   },
   {
-   "@id": "urn:uuid:4fe21927-8e1f-5858-b0dc-8669284aa062",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/65ee5786-222a-49bc-89c1-fc9c38f8c2e1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad672c93-7df3-45f6-a233-a92be07d6a61.jsonld",
-   "source": "https://www.aigcc.net/about/our-management/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ea0be697-3b48-4abf-acce-c962e7c96043.jsonld"
   }
  ]
 }

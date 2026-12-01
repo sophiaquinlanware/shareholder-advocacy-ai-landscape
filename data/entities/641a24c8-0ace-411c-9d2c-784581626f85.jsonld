@@ -12,25 +12,19 @@
  "title": "Director of Impact Research (leads shareholder activism and corporate engagement program)",
  "orgName": "NorthStar Asset Management",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:108cabe3-a6e7-5223-960b-2cb28d817a86",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/641a24c8-0ace-411c-9d2c-784581626f85.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
-   "source": "https://northstarasset.com/team/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld"
+  }
+ ],
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:3103fe63-fc48-56a5-a042-cc8121123c07",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b9bc0e7-a52a-471c-87b8-61306d4d5419.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/641a24c8-0ace-411c-9d2c-784581626f85.jsonld",
-   "source": "https://northstarasset.com/team/",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e3236456-119b-451a-a627-b0a0a7942e16.jsonld"
+  }
+ ],
+ "objectOfProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cc93bea9-95d8-4749-a0eb-400efb5c0741.jsonld"
   }
  ]
 }

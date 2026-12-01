@@ -13,25 +13,24 @@
  "orgName": "Robeco",
  "aiFocus": "Announced 2026 responsible-AI engagement theme",
  "verified": "2026-11",
- "relationships": [
+ "colleague": [
   {
-   "@id": "urn:uuid:c604f8c0-a6b8-5307-b187-f208a3354c6c",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9480b61c-7895-42ef-8199-6d4eb6dab8c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0493c185-fa90-4e51-8707-81d277871dce.jsonld",
-   "source": "https://www.robeco.com/en-uk/insights/2026/01/new-engagement-themes-for-2026-to-cover-climate-and-ai"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0744b9d5-907c-44af-9877-ddbc47f15de7.jsonld"
+  }
+ ],
+ "worksAt": [
   {
-   "@id": "urn:uuid:8bc45264-c56f-5642-9593-a13e1f9f0700",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9480b61c-7895-42ef-8199-6d4eb6dab8c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0744b9d5-907c-44af-9877-ddbc47f15de7.jsonld",
-   "source": "https://www.robeco.com/en-uk/insights/2026/01/new-engagement-themes-for-2026-to-cover-climate-and-ai",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0493c185-fa90-4e51-8707-81d277871dce.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/92d7fa59-6d2e-4645-9bdc-4e9f303c9007.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7a9d40fc-b760-41db-8098-b745f9e248fb.jsonld"
   }
  ]
 }

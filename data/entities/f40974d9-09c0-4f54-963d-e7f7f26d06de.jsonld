@@ -13,25 +13,24 @@
  "orgName": "Interfaith Center on Corporate Responsibility (ICCR)",
  "aiFocus": "Issued ICCR statement on papal AI encyclical (2026)",
  "verified": "2026-11",
- "relationships": [
+ "colleague": [
   {
-   "@id": "urn:uuid:66bad7fb-f92c-57cc-b3d8-3295ff113292",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f40974d9-09c0-4f54-963d-e7f7f26d06de.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/448eedf9-adf6-411d-b3e0-d1e901fecd0d.jsonld"
+  }
+ ],
+ "worksAt": [
   {
-   "@id": "urn:uuid:575361f3-7ba9-5447-9ed9-9f927e3a5990",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f40974d9-09c0-4f54-963d-e7f7f26d06de.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/448eedf9-adf6-411d-b3e0-d1e901fecd0d.jsonld",
-   "source": "https://www.iccr.org/our-team/",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c5eec4ba-2b55-469c-b5c4-14ecc0c9d13c.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bbd4088b-a06b-40f5-b98a-f7ba33b81ff3.jsonld"
   }
  ]
 }

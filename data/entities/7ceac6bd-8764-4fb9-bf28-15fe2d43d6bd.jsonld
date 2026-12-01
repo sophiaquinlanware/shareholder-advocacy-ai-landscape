@@ -152,53 +152,30 @@
   }
  ],
  "campaignId": "GOOGL|ask-customer-due-diligence",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:6bbc73b8-0d51-52b0-8983-83f43ca14200",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ceac6bd-8764-4fb9-bf28-15fe2d43d6bd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog_courtesy-pdf.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ff476bd8-6ba4-41e0-b724-508460a647ad.jsonld"
+  }
+ ],
+ "objectOfFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a438c076-8ca2-468d-9864-c9cf892fd0d6.jsonld"
+  }
+ ],
+ "objectOfSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/13d1fa9a-f873-4726-822a-ffe4b7d73dc2.jsonld"
   },
   {
-   "@id": "urn:uuid:079ff5e3-f39d-5cc9-abbf-5199ea1e6640",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ceac6bd-8764-4fb9-bf28-15fe2d43d6bd.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog_courtesy-pdf.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/28904873-d771-47af-ad05-ddb2c83a1504.jsonld"
   },
   {
-   "@id": "urn:uuid:4184e3d2-ba9a-535e-bc4f-af9fdbca82a5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ceac6bd-8764-4fb9-bf28-15fe2d43d6bd.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465925007295/p59255px14a6g.htm"
-  },
-  {
-   "@id": "urn:uuid:5da3129e-d6a5-5f9f-961d-e2f9c89fd743",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitationAgainst",
-   "relationLabel": "exempt solicitation against",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa3262b4-6978-47f9-9231-8ac7648aaea9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ceac6bd-8764-4fb9-bf28-15fe2d43d6bd.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000092189525001315/px14a6g14098010_05072025.htm",
-   "note": "Opposing: urged shareholders to vote AGAINST Proposal 9"
-  },
-  {
-   "@id": "urn:uuid:b34e35ce-d275-519b-810d-3adeb8b036d3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitationAgainst",
-   "relationLabel": "exempt solicitation against",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c690b903-bb47-4eec-8df4-11b71dd03d67.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ceac6bd-8764-4fb9-bf28-15fe2d43d6bd.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000092189525001315/px14a6g14098010_05072025.htm",
-   "note": "Opposing: urged shareholders to vote AGAINST Proposal 9"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d93702af-6db3-4d4d-b23b-f0f2ef79bdcb.jsonld"
   }
  ]
 }

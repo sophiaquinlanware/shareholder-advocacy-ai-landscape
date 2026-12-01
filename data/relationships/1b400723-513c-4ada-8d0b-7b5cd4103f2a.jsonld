@@ -1,0 +1,23 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1b400723-513c-4ada-8d0b-7b5cd4103f2a.jsonld",
+ "@type": [
+  "vocab:TopicalLink",
+  "vocab:Relationship"
+ ],
+ "uuid": "1b400723-513c-4ada-8d0b-7b5cd4103f2a",
+ "relation": "vocab:addressesSameIssueAs",
+ "relationLabel": "addresses the same issue as",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3fb4c71-e085-4d51-9f1d-30513697c8e4.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b536847-d322-4d8b-b42c-c19d69ae6a7a.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://machinelearning.apple.com/research/introducing-apple-foundation-models",
+   "note": "linked by this site by topic; the source does not say it answers this",
+   "quote": "we have created a set of Responsible AI principles to guide how we develop AI tools, as well as the models that underpin them",
+   "basis": "site topical link",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ]
+}

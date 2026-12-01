@@ -13,15 +13,14 @@
  "orgName": "Schroders",
  "aiFocus": "Quoted on Cazenove Capital's 2025 Engagement Report, which says the firm engaged companies on the cross-thematic impacts of artificial intelligence",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:03941224-e839-5a1f-8b15-063001789d54",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cfa35b15-2533-4e5a-9afa-736f68b59df2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35c52d9-c850-40cf-8628-41b73bd0958a.jsonld",
-   "source": "https://www.cazenovecapital.com/en-gb/uk/charity/what-we-offer/sustainability/engagement-report/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f35c52d9-c850-40cf-8628-41b73bd0958a.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d319a30f-9137-4ae8-a71e-41401009bc94.jsonld"
   }
  ]
 }

@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbb29790-f100-4662-badb-92aeb57340f8.jsonld",
  "@type": [
-  "cids:Organization",
-  "vocab:FrontierLab"
+  "vocab:FrontierLab",
+  "cids:Organization"
  ],
  "uuid": "fbb29790-f100-4662-badb-92aeb57340f8",
  "siteId": "lab-msai",
@@ -12,28 +12,12 @@
  "source": "https://microsoft.ai/news/towards-humanist-superintelligence/",
  "status": "in-house",
  "tier": "labs",
- "relationships": [
+ "objectOfValueChainTie": [
   {
-   "@id": "urn:uuid:6f871879-eb7e-58e6-bca9-249a5a0d2bb4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:parentCompany",
-   "relationLabel": "parent company",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbb29790-f100-4662-badb-92aeb57340f8.jsonld",
-   "source": "https://microsoft.ai/news/towards-humanist-superintelligence/",
-   "date": "2025-11",
-   "description": "Microsoft AI is a wholly owned division of Microsoft."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2d77c126-fb2f-47a1-a186-8650ecd94817.jsonld"
   },
   {
-   "@id": "urn:uuid:ae77797e-da62-5a62-b2c5-8b7abc58d17e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:cloudComputeProvider",
-   "relationLabel": "cloud/compute provider",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5dd0d8b4-894c-4ffb-a963-238952ad57a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fbb29790-f100-4662-badb-92aeb57340f8.jsonld",
-   "source": "https://www.theregister.com/2025/09/09/microsoft_inks_near_20b_deal/",
-   "date": "2025-09",
-   "description": "$17.4B (up to $19.4B) dedicated GPU capacity for Microsoft through 2031; not lab-specific."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/31c53155-bfc6-4e18-82d1-849e2097a302.jsonld"
   }
  ]
 }

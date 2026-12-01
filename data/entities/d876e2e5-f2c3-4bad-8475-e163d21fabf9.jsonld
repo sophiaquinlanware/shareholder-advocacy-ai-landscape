@@ -13,25 +13,19 @@
  "orgName": "Trillium Asset Management",
  "aiFocus": "Alphabet proposal on AI power demand vs. climate goals (2026)",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:80f47cc6-7e18-5bca-b9ab-5495f4b0094e",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d876e2e5-f2c3-4bad-8475-e163d21fabf9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
-   "source": "https://www.trilliuminvest.com/team/andrea-ranger"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld"
+  }
+ ],
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:cca8999b-e002-54ff-b9b4-26953c6b9385",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4ad0273-b102-49fb-9acf-53d9d3d50f03.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d876e2e5-f2c3-4bad-8475-e163d21fabf9.jsonld",
-   "source": "https://www.trilliuminvest.com/team",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/931fefc3-bada-44c0-8d45-c434da8388b6.jsonld"
+  }
+ ],
+ "objectOfProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/81a4a584-8c9e-4f75-9e10-bf787570c20c.jsonld"
   }
  ]
 }

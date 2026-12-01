@@ -9,35 +9,25 @@
  "label": "DWS",
  "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
  "orgType": "investor",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:9235963d-b3b1-5f62-a431-a33fe29e517f",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dd97ec5e-c0d1-4fb9-9669-3e6374cb8928.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
   },
   {
-   "@id": "urn:uuid:83ef7f63-0829-5f49-8a2d-3ed5ce1645ff",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dd97ec5e-c0d1-4fb9-9669-3e6374cb8928.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
-   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
-   "date": "2024-04"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4f2606b8-53df-4fb9-aef6-e1c55ff4b0ea.jsonld"
   },
   {
-   "@id": "urn:uuid:452b0699-ad9f-5d8a-b263-80779693aba9",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c5a76b4a-3bcf-40c4-b5e3-ecf366558e47.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dd97ec5e-c0d1-4fb9-9669-3e6374cb8928.jsonld",
-   "source": "https://download.dws.com/download/asset/1dc13fd9-5f5f-445e-a8e0-3064712725d7"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e708d9e6-8760-439b-905b-f1ec25feb6f9.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dbb9d933-6232-48a5-9270-96d3ee0761f2.jsonld"
   }
  ]
 }

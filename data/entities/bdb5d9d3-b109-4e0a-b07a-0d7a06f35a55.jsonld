@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55",
  "siteId": "org-pai",
@@ -17,201 +17,51 @@
   "safety and alignment"
  ],
  "website": "https://partnershiponai.org/",
- "relationships": [
+ "objectOfMembership": [
   {
-   "@id": "urn:uuid:af8097e2-bf64-5458-9961-5069fc87e6e2",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2757b38c-af78-4d44-bda8-0a9dcd741b32.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"CDT\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0af44d4b-3cd7-4f40-b0ed-2bfa26dde4c9.jsonld"
   },
   {
-   "@id": "urn:uuid:d845411e-9184-5889-9cae-a5a7190a3490",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6399910e-18d2-4d0f-b805-12c92bfc5307.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Thorn\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1a308e51-4d10-42ae-a223-cabd9b9f57c2.jsonld"
   },
   {
-   "@id": "urn:uuid:a8b10f0f-5b2f-511a-adc6-6d633465ffd7",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e86f9a-17e4-49cf-9f91-74233bde807c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Center for Human-Compatible AI\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2e8f5c91-8cc9-44b6-b643-8ab874516b7b.jsonld"
   },
   {
-   "@id": "urn:uuid:ba64c196-9d24-529d-a35d-6bf8bceeced9",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"OpenAI\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/35fa4c33-01d0-4d8a-a0df-7f0d3845e9ef.jsonld"
   },
   {
-   "@id": "urn:uuid:5d32ddd9-1661-54c0-953d-850b11fa21c3",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Anthropic\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/54d1b9b6-de18-48ed-b3c9-473332ef19f8.jsonld"
   },
   {
-   "@id": "urn:uuid:04550e3f-f596-548f-8ac8-99567448a222",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Google DeepMind\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/55a666bf-f80f-471c-a86a-2a8b389ed3b5.jsonld"
   },
   {
-   "@id": "urn:uuid:115fe14b-2297-5206-b80e-c91846e4c70d",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Google\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6394bcea-e6c9-4d11-97d6-ef083bf910f8.jsonld"
   },
   {
-   "@id": "urn:uuid:9e61442a-e3d3-5c2c-aae3-a0f4bfcfeaef",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Microsoft\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/70c81204-72c8-4468-848d-4b39cf30c71c.jsonld"
   },
   {
-   "@id": "urn:uuid:e0ee8a20-0ef6-582d-b190-7709eb70839c",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Meta\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7d6dbb02-0f55-4fc6-8d66-a3728d053caf.jsonld"
   },
   {
-   "@id": "urn:uuid:13b00270-f71e-5b97-b181-183ddb7dd611",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Amazon\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/816c29d8-dbc4-45e1-9ac1-759a71935f99.jsonld"
   },
   {
-   "@id": "urn:uuid:96bdb035-c69c-5c0c-b8e4-12bf2068ae44",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Apple\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/872062fc-8706-4d0e-9a32-7973805e2998.jsonld"
   },
   {
-   "@id": "urn:uuid:7e325050-6a8b-5123-b8bd-2d5f39899016",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e34056a1-11ca-4af6-89f8-f0d78382086e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"IBM\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/91d1d77a-eb7f-458a-9a7e-1e06bf98ba0c.jsonld"
   },
   {
-   "@id": "urn:uuid:ce10577b-831c-5e9b-845c-29313bdf1010",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0bd9205-d955-4d59-9e91-57f54d0351f0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Salesforce\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a77cfe30-9eaf-4f7e-9adf-74c34d716d1f.jsonld"
   },
   {
-   "@id": "urn:uuid:4893d6e9-6d86-53dc-8af7-614aaa12fac1",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0e4ca0b-b2ca-4880-afb3-f7f27e656212.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Adobe\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b23d741e-4000-40ec-a55b-11196b0347aa.jsonld"
   },
   {
-   "@id": "urn:uuid:2dd554c7-3623-513d-98f6-dab34652a158",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca9b964-77bb-4c12-bcb2-e4a4da933769.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Intuit\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e4d3d1bc-582a-44c9-90c5-395c77577175.jsonld"
   }
  ]
 }

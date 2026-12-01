@@ -23,33 +23,24 @@
  "askId": "ask-dc-climate-energy",
  "category": "physical-footprint",
  "campaignId": "MSFT|ask-dc-climate-energy",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:2872e37f-aa44-5883-9508-344c8208cb0c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6c03a637-0c28-48b7-ae2a-1f2091fae8d9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a1.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:2c2c0e09-0c46-5814-98b9-029d62df5bc4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6c03a637-0c28-48b7-ae2a-1f2091fae8d9.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a1.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/94710fcd-39a4-49ec-a736-4a1c6c4a6082.jsonld"
+  }
+ ],
+ "objectOfFiling": [
   {
-   "@id": "urn:uuid:02654a38-b1ac-5ad2-8b3c-9035d2a9197a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6c03a637-0c28-48b7-ae2a-1f2091fae8d9.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465926013276/y1027263px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/072dc977-d174-4998-add4-16952104c65a.jsonld"
+  }
+ ],
+ "objectOfSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e1564183-6262-446a-88a1-3ba28f99ffd7.jsonld"
   }
  ]
 }

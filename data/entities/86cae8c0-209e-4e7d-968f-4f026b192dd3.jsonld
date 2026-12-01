@@ -149,33 +149,24 @@
   }
  ],
  "campaignId": "MSFT|ask-ai-training-data",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:d8a9b500-17d6-52c6-ac95-d32d499b63d3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/86cae8c0-209e-4e7d-968f-4f026b192dd3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a1.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:3b72fad9-cd84-555c-9426-a2a835533933",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4ac7144c-4e46-401d-a232-eb7361f21270.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/86cae8c0-209e-4e7d-968f-4f026b192dd3.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a1.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dcb3d9d1-b71b-44ba-9193-543313d09eeb.jsonld"
+  }
+ ],
+ "objectOfFiling": [
   {
-   "@id": "urn:uuid:73e8ec14-a44e-5ae9-aba2-17f1910f55c7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4ac7144c-4e46-401d-a232-eb7361f21270.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/86cae8c0-209e-4e7d-968f-4f026b192dd3.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000109690625001784/nlpc_px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f96239a9-2181-41df-acbb-b4eb7ac00ba3.jsonld"
+  }
+ ],
+ "objectOfSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3f5e1177-afb7-42bb-ada6-2299827cf575.jsonld"
   }
  ]
 }

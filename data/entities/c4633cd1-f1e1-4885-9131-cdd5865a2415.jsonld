@@ -14,25 +14,19 @@
  "kind": "rule",
  "actor": "State Council",
  "jurisdiction": "China",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:718ffd7c-fffa-5201-854e-8d8c36ae3f22",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f0bf7d1d-30be-4749-b7ef-25029e26cf65.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4633cd1-f1e1-4885-9131-cdd5865a2415.jsonld",
-   "source": "https://www.gov.cn/zhengce/content/202310/content_6911288.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/237d42b4-0ba0-4f8f-be19-c5ea915a1c5d.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:09938a7b-51b0-5266-a9d2-ae92f354e285",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4633cd1-f1e1-4885-9131-cdd5865a2415.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/237d42b4-0ba0-4f8f-be19-c5ea915a1c5d.jsonld",
-   "source": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
-   "explanation": "The anthropomorphic AI measures name the minors online protection regulations as a legal basis."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a3d5a46f-21e7-4e73-9858-31ca13f3b171.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4ed09a73-4177-45cd-a7d0-cf6bab2c2a82.jsonld"
   }
  ]
 }

@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b91e5f0e-b855-4c1b-b9ce-18bf3e3f040c.jsonld",
  "@type": [
+  "vocab:Company",
   "cids:Organization",
   "schema:Corporation"
  ],
@@ -20,19 +21,14 @@
   "labs"
  ],
  "basisType": "safety commitment",
- "relationships": [
+ "signed": [
   {
-   "@id": "urn:uuid:b3ab73ab-ae94-5846-9acf-bf1db784843e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:signed",
-   "relationLabel": "signed",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b91e5f0e-b855-4c1b-b9ce-18bf3e3f040c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai",
-   "quote": "Signatories of the code of practice",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Named on the Commission's list of signatories."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld"
+  }
+ ],
+ "hasSignature": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9dbb3801-972e-4600-a7bb-4a5071fc5b48.jsonld"
   }
  ]
 }

@@ -10,16 +10,14 @@
  "description": "Foundation that signed a 2026 investor statement opposing Amazon directors over excluded proposals.",
  "source": "https://www.sec.gov/Archives/edgar/data/1018724/000121465926006345/amz515260px14a6g.htm",
  "orgType": "foundation/endowment",
- "relationships": [
+ "exemptSolicitation": [
   {
-   "@id": "urn:uuid:e8b7f7d0-e961-5921-acb0-5f78517b14b4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bf49a6c7-dfde-42db-b2fe-3ca79dc33987.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000121465926006345/amz515260px14a6g.htm",
-   "note": "Signatory of the IASJ exempt solicitation (filed by Investor Advocates for Social Justice) announcing votes AGAINST four Amazon directors over the company's exclusion of this proposal; the letter does not solicit votes on the proposal itself, which was excluded from the ballot"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld"
+  }
+ ],
+ "hasSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1d69e395-f06a-4afe-96eb-7558fad72fa2.jsonld"
   }
  ]
 }

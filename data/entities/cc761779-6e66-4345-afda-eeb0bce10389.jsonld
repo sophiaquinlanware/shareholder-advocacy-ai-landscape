@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,159 +12,106 @@
  "source": "https://www.whitehouse.gov/",
  "jurisdiction": "US",
  "website": "https://www.whitehouse.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:854a0eaa-da09-5caf-9e83-fbd5ffed6043",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5d35a411-50c8-4d2d-96fb-3a7d44f7cb34.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "source": "https://www.whitehouse.gov/omb/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/02750305-108f-4b8a-b8f9-ae4716addc6d.jsonld"
   },
   {
-   "@id": "urn:uuid:ef379a61-b2a9-5b43-bf03-62d41a2979f2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/940cb51b-f044-4df4-8942-704d640c1162.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "source": "https://www.whitehouse.gov/ostp/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0c758d22-1852-41f7-ad36-cea89ebdfe0e.jsonld"
   },
   {
-   "@id": "urn:uuid:f6f69a51-5771-5a94-bc61-e7d9794448f8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/02750305-108f-4b8a-b8f9-ae4716addc6d.jsonld",
-   "source": "https://www.govinfo.gov/content/pkg/FR-2019-02-14/html/2019-02544.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cad0f137-e554-469d-af81-fd148284059f.jsonld"
   },
   {
-   "@id": "urn:uuid:bd7b8059-7253-5c30-a867-d2de846e4ded",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0c758d22-1852-41f7-ad36-cea89ebdfe0e.jsonld",
-   "source": "https://www.govinfo.gov/content/pkg/FR-2020-12-08/html/2020-27065.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5cd0083-8d9b-458c-9ee5-9382b6b23e0b.jsonld"
   },
   {
-   "@id": "urn:uuid:234c7d56-04c3-5fd3-9626-5635b3f79e1b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cad0f137-e554-469d-af81-fd148284059f.jsonld",
-   "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/07/21/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-leading-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld"
   },
   {
-   "@id": "urn:uuid:1c4db5fd-033b-5d5b-9fa2-55f501f97d25",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5cd0083-8d9b-458c-9ee5-9382b6b23e0b.jsonld",
-   "source": "https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2023/09/12/fact-sheet-biden-harris-administration-secures-voluntary-commitments-from-eight-additional-artificial-intelligence-companies-to-manage-the-risks-posed-by-ai/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf0918c4-d5e7-4064-994b-e7b20c6eebcf.jsonld"
   },
   {
-   "@id": "urn:uuid:e751e9fa-e0d0-55c1-9a26-7519e2af1c75",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
-   "source": "https://www.federalregister.gov/documents/2023/11/01/2023-24283/safe-secure-and-trustworthy-development-and-use-of-artificial-intelligence"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c94fc0b8-6c8c-4f6a-bfa2-d89aec1922fa.jsonld"
   },
   {
-   "@id": "urn:uuid:5645a2ad-6642-505a-b825-890540859523",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf0918c4-d5e7-4064-994b-e7b20c6eebcf.jsonld",
-   "source": "https://bidenwhitehouse.archives.gov/briefing-room/speeches-remarks/2023/11/01/remarks-by-vice-president-harris-on-the-future-of-artificial-intelligence-london-united-kingdom/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f713fc2c-4117-44ce-8246-b4d1b222ce21.jsonld"
   },
   {
-   "@id": "urn:uuid:459461d1-cfce-510d-a71c-29ca48467571",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c94fc0b8-6c8c-4f6a-bfa2-d89aec1922fa.jsonld",
-   "source": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2024/10/24/memorandum-on-advancing-the-united-states-leadership-in-artificial-intelligence-harnessing-artificial-intelligence-to-fulfill-national-security-objectives-and-fostering-the-safety-security/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e3da85b-665c-452e-81d8-8c6a71dba493.jsonld"
   },
   {
-   "@id": "urn:uuid:d13fbca3-98fd-5e99-8d11-0b222797a222",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f713fc2c-4117-44ce-8246-b4d1b222ce21.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/01/initial-rescissions-of-harmful-executive-orders-and-actions/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5171e750-2df6-480f-968c-8c2bc4eaf084.jsonld"
   },
   {
-   "@id": "urn:uuid:d79f8876-fe31-5c14-acbc-00c493977804",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e3da85b-665c-452e-81d8-8c6a71dba493.jsonld",
-   "source": "https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld"
   },
   {
-   "@id": "urn:uuid:a134571f-1345-5e1a-9908-52dc4e7e3ba0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5171e750-2df6-480f-968c-8c2bc4eaf084.jsonld",
-   "source": "https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/135f1d12-9927-40f2-9889-784943f23773.jsonld"
   },
   {
-   "@id": "urn:uuid:b998f363-e619-584c-b7c9-c7a7db41824c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld",
-   "source": "https://www.whitehouse.gov/releases/2025/07/white-house-unveils-americas-ai-action-plan"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0472c3fb-fb21-4525-974c-eb110ff2f1c2.jsonld"
   },
   {
-   "@id": "urn:uuid:03838952-a540-5291-8609-5851a1354dca",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/135f1d12-9927-40f2-9889-784943f23773.jsonld",
-   "source": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/html/2025-14212.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4d1d8ea-25a3-4007-ab38-ab8ad0e718e7.jsonld"
   },
   {
-   "@id": "urn:uuid:55be5c72-0e6f-529f-97e7-fb2aa6785bc6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0472c3fb-fb21-4525-974c-eb110ff2f1c2.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/07/preventing-woke-ai-in-the-federal-government/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1e94a201-270e-4a98-8525-1d1f5dd0df9f.jsonld"
   },
   {
-   "@id": "urn:uuid:65d74f0d-cb60-5a69-9c5a-d8fe30d313d8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4d1d8ea-25a3-4007-ab38-ab8ad0e718e7.jsonld",
-   "source": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/html/2025-14218.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/424a4c66-9034-41e1-a557-0b53f0469b63.jsonld"
   },
   {
-   "@id": "urn:uuid:02801dee-41d7-550d-8fde-0781f27f3fd1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5a845919-2c9c-4c9f-845e-04b335c1d0d6.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6cb8d556-1f8e-4b61-8c8e-c2755dfa311b.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9eb869f0-6971-4e7b-80c5-0160f25cbce4.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9eddc24f-326a-4b66-8a4e-b2950e98ad21.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a51ca565-0989-45f5-979e-90a7edf6fdba.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a958c845-b80b-4df9-bb14-941a762e14e2.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b0b7dfcf-16a3-43db-9603-1e7404c55bce.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b94394ce-21a5-4d2a-8d34-423b6474bd4d.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bba36f88-369a-456f-bf8b-8fb399744dd2.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d402d463-249c-4588-a24e-396146bee4bb.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d72753cd-e052-46b3-a05b-98f6c3dc94fc.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ed0c1cce-6d92-40f7-87a4-06c5d831bc32.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f3d3593f-7c22-48b0-9ee2-ad34c5a0e0b3.jsonld"
+  }
+ ],
+ "objectOfOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/548f935a-f0ab-4107-9146-dc004eea7632.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ece40974-bec0-4aae-8f92-10588ac9835d.jsonld"
   }
  ]
 }

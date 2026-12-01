@@ -167,24 +167,19 @@
   }
  ],
  "campaignId": "MSFT|ask-dc-siting-rights",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:0e806818-b028-5ef7-9923-49cb1a51d543",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d98d9175-ae09-4d32-83f6-743ea2e84f8f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000119312525245150/d908201ddef14a1.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:9737d3bd-f8f9-54bc-88cc-04f0e97c71ce",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d98d9175-ae09-4d32-83f6-743ea2e84f8f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925016907/j1117252px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4afb13fa-ddcc-4049-8eab-1dc20c422a92.jsonld"
+  }
+ ],
+ "objectOfSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0d1e0894-593f-4bfe-8c76-7fc11aa4fd4d.jsonld"
   }
  ]
 }

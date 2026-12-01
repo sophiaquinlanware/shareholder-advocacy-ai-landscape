@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cde157d5-4044-48cb-8532-8e4eb0d34e95.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "cde157d5-4044-48cb-8532-8e4eb0d34e95",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/522ffe36-6cd5-4f3b-8a90-a95e69e69af6.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/07b54a2e-a850-48f0-8644-6464b764824b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/vanguard-names-leaders-new-investment-stewardship-programs.html"
+  }
+ ]
+}

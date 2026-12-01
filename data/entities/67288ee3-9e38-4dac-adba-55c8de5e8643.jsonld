@@ -14,25 +14,19 @@
  "kind": "response",
  "actor": "Anthropic",
  "jurisdiction": "California",
- "relationships": [
+ "respondedTo": [
   {
-   "@id": "urn:uuid:470290e4-174e-5db7-a057-49bd882d3454",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/67288ee3-9e38-4dac-adba-55c8de5e8643.jsonld",
-   "source": "https://anthropic.com/news/anthropic-is-endorsing-sb-53"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:0880f870-f711-5d95-b0bb-c39ea1a88e25",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/67288ee3-9e38-4dac-adba-55c8de5e8643.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
-   "source": "https://techcrunch.com/2025/09/08/anthropic-endorses-californias-ai-safety-bill-sb-53/",
-   "explanation": "Anthropic endorsed the bill before it passed and was signed."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ec54a836-8701-410e-a739-cb7c2ba2854d.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6f59edb4-d858-403b-b728-c6a7ba9aaaef.jsonld"
   }
  ]
 }

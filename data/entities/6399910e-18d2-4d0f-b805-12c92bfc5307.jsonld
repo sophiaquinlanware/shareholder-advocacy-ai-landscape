@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6399910e-18d2-4d0f-b805-12c92bfc5307.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "6399910e-18d2-4d0f-b805-12c92bfc5307",
  "siteId": "org-thorn",
@@ -16,32 +16,24 @@
   "child safety"
  ],
  "website": "https://www.thorn.org/",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:fd9305fb-0ba5-5441-bcc0-d53f81eacb95",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6399910e-18d2-4d0f-b805-12c92bfc5307.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7fe4b6ee-81b4-486d-a04f-8aa54635f9ac.jsonld",
-   "source": "https://www.thorn.org/press-releases/thorn-atih-generative-ai-principles/",
-   "quote": "Today, these companies are committing to implement principles that guard against the creation and spread of AI-generated child sexual abuse material (AIG-CSAM) and other sexual harms against children.",
-   "date": "2024-04-23",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld"
+  }
+ ],
+ "published": [
   {
-   "@id": "urn:uuid:d845411e-9184-5889-9cae-a5a7190a3490",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6399910e-18d2-4d0f-b805-12c92bfc5307.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bdb5d9d3-b109-4e0a-b07a-0d7a06f35a55.jsonld",
-   "source": "https://partnershiponai.org/partners/",
-   "quote": "Our 156 Partners around the globe",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Listed as \"Thorn\" among partner logos on PAI's partners page (names read from the page's logo list)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7fe4b6ee-81b4-486d-a04f-8aa54635f9ac.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5bda6067-b570-49d0-94c1-b58015d2366b.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/872062fc-8706-4d0e-9a32-7973805e2998.jsonld"
   }
  ]
 }

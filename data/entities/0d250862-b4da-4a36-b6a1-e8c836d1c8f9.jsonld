@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d250862-b4da-4a36-b6a1-e8c836d1c8f9.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -12,60 +13,44 @@
  "jurisdiction": "Other",
  "jurisdictionDetail": "Canada",
  "website": "https://www.canada.ca/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:ba43e4e6-e7e0-51ca-84d2-10bb861e547a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d250862-b4da-4a36-b6a1-e8c836d1c8f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0dd84d17-214e-424d-a2e4-50e9d4b6fed6.jsonld",
-   "source": "https://www.budget.canada.ca/2017/docs/plan/chap-01-en.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0dd84d17-214e-424d-a2e4-50e9d4b6fed6.jsonld"
   },
   {
-   "@id": "urn:uuid:6e9b6c53-d902-5ee6-9040-d2fd55c3496a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d250862-b4da-4a36-b6a1-e8c836d1c8f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b6900fb-733f-40d8-ae24-62433cb557ef.jsonld",
-   "source": "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32592"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b6900fb-733f-40d8-ae24-62433cb557ef.jsonld"
   },
   {
-   "@id": "urn:uuid:a2b7393e-5d69-5bee-a046-3d2348ed5cd5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d250862-b4da-4a36-b6a1-e8c836d1c8f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/929a3af3-19dc-437c-8954-9f76918e2e85.jsonld",
-   "source": "https://www.parl.ca/legisinfo/en/bill/44-1/c-27"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/929a3af3-19dc-437c-8954-9f76918e2e85.jsonld"
   },
   {
-   "@id": "urn:uuid:887377c5-29c0-589a-b92b-363ba6732e8b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d250862-b4da-4a36-b6a1-e8c836d1c8f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4b0b142-f2ec-45ed-9637-0469e2d13546.jsonld",
-   "source": "https://www.dlapiper.com/insights/publications/2025/01/canadian-privacy-and-ai-horizon-shifts-again"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4b0b142-f2ec-45ed-9637-0469e2d13546.jsonld"
   },
   {
-   "@id": "urn:uuid:343ebd33-d3d8-5700-92d9-1ca6c1cd7d90",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d250862-b4da-4a36-b6a1-e8c836d1c8f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/724977a1-fefe-49d6-835f-e1528dff5569.jsonld",
-   "source": "https://www.canada.ca/en/canadian-heritage/news/2026/06/government-of-canada-introduces-legislation-to-make-social-media-services-and-ai-chatbots-safer-for-children.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/724977a1-fefe-49d6-835f-e1528dff5569.jsonld"
   },
   {
-   "@id": "urn:uuid:017d108c-422e-5770-a874-df42cddb3d28",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d250862-b4da-4a36-b6a1-e8c836d1c8f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec6863f4-2e4e-435e-b89d-aaeccb11244e.jsonld",
-   "source": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/06/government-of-canada-tables-new-legislation-to-protect-childrens-data-strengthen-privacy-and-build-trust-in-the-digital-economy.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec6863f4-2e4e-435e-b89d-aaeccb11244e.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/277501f8-c240-452e-9668-be8da5fe6136.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/50702519-13ba-4f2d-95ad-74abd939caba.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5919eee5-046f-4caa-8608-8621a6c6ce45.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b22eb655-fbb4-4057-83f8-f423ee3cf6be.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c844b065-6310-44fa-b81e-db71e70fc0a4.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ee0541ca-c072-47b2-a167-cbafae2aaad4.jsonld"
   }
  ]
 }

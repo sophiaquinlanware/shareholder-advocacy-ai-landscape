@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0eb4480b-4037-43c7-901a-71af8140e8cc.jsonld",
  "@type": [
-  "cids:Organization",
-  "vocab:FrontierLab"
+  "vocab:FrontierLab",
+  "cids:Organization"
  ],
  "uuid": "0eb4480b-4037-43c7-901a-71af8140e8cc",
  "siteId": "lab-amazon-agi",
@@ -12,17 +12,9 @@
  "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-intelligence-bedrock-aws",
  "status": "in-house",
  "tier": "labs",
- "relationships": [
+ "objectOfValueChainTie": [
   {
-   "@id": "urn:uuid:9a5ef85f-61cf-556d-9f81-822e021b4bd1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:parentCompany",
-   "relationLabel": "parent company",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0eb4480b-4037-43c7-901a-71af8140e8cc.jsonld",
-   "source": "https://www.aboutamazon.com/news/aws/amazon-nova-artificial-intelligence-bedrock-aws",
-   "date": "2024-12",
-   "description": "Amazon AGI / Nova is an in-house Amazon group."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6a873b7e-fee6-4bc1-a211-1c0c7d0608f4.jsonld"
   }
  ]
 }

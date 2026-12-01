@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/280ea17a-3c19-456f-9d7a-37cc558b9a7b.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,15 +12,14 @@
  "source": "https://www.g20.org/",
  "jurisdiction": "Global",
  "website": "https://www.g20.org/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:b2477153-b0af-5de3-95a0-12b8f9492db4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/280ea17a-3c19-456f-9d7a-37cc558b9a7b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33e9c4a2-07a1-4d14-856b-791213053747.jsonld",
-   "source": "http://www.g20.utoronto.ca/2019/2019-g20-trade.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33e9c4a2-07a1-4d14-856b-791213053747.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ca9aa657-0c90-4848-bd5e-c318f1ca375c.jsonld"
   }
  ]
 }

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0db5d879-617c-4c10-bfab-db4cf5955788.jsonld",
+ "@type": [
+  "vocab:ProfessionalTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "0db5d879-617c-4c10-bfab-db4cf5955788",
+ "relation": "vocab:colleague",
+ "relationLabel": "colleague",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d5300157-0d83-4584-b39e-75d97bbc2b36.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe4c2e35-b92d-44ca-a982-695741e5db36.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.esgtoday.com/calstrs-appoints-nick-abel-as-director-of-sustainable-investment-and-stewardship-strategies",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

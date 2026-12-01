@@ -24,15 +24,14 @@
  "plainSummaryNote": "Only the one-line description in the 8-K is public; no resolution text found.",
  "category": "people-using-ai",
  "campaignId": "GOOGL|other",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:8e7150ee-dfb7-588c-b602-43d0e67597b5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/14ecffee-be7b-4759-b516-4abaff3f4b49.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/29ad812c-cb70-4540-8933-167a1830c719.jsonld"
   }
  ]
 }

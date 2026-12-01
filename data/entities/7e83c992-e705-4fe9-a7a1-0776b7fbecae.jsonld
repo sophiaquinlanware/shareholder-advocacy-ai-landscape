@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e83c992-e705-4fe9-a7a1-0776b7fbecae.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "7e83c992-e705-4fe9-a7a1-0776b7fbecae",
  "siteId": "org-eff",
@@ -17,20 +17,14 @@
   "governance"
  ],
  "website": "https://www.eff.org/",
- "relationships": [
+ "publishedCritiqueOf": [
   {
-   "@id": "urn:uuid:209aa7bb-bc2f-588f-b118-f3a8461b448c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e83c992-e705-4fe9-a7a1-0776b7fbecae.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5171e750-2df6-480f-968c-8c2bc4eaf084.jsonld",
-   "source": "https://www.eff.org/deeplinks/2025/02/take-it-down-act-flawed-attempt-protect-victims-will-lead-censorship",
-   "quote": "This bill contains none of those minimal speech protections and essentially greenlights misuse of its takedown regime.",
-   "date": "2025-02-11",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Published while the bill was pending, before it was signed."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5171e750-2df6-480f-968c-8c2bc4eaf084.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/65c4fd70-ee74-40d6-9ed6-815b68eefcb2.jsonld"
   }
  ]
 }

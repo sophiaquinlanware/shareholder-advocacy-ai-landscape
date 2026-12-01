@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ab5d9d9b-6e99-47d2-9530-6ac9a69ae51a.jsonld",
+ "@type": [
+  "vocab:Evaluation",
+  "vocab:Relationship"
+ ],
+ "uuid": "ab5d9d9b-6e99-47d2-9530-6ac9a69ae51a",
+ "relation": "vocab:evaluated",
+ "relationLabel": "evaluated",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d878609a-5043-4494-a6d7-7d3bdfe443f5.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://hai.stanford.edu/news/transparency-in-ai-is-on-the-decline",
+   "quote": "Meta and OpenAI started in first and second in 2023, but now are last and second-to-last, respectively.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-12-09",
+  "@type": "xsd:date"
+ }
+}

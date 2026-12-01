@@ -14,45 +14,27 @@
  "kind": "policy",
  "actor": "G7 leaders",
  "jurisdiction": "Global",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:ee9e5de9-de7b-5d0c-abae-646dcf65bc6f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/48c75b3c-cbcb-401c-b1a6-bb1cdc8f907c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/55778ef7-a0f1-4d09-b9db-b9c67efe9cf9.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/22cccbf4-5a1a-47ef-9d60-c417a72cfe31.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3241f470-7e15-4c68-9c8f-4bc08e7c4eee.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/33b678a1-1210-4af5-9c4e-77efde8cd9ab.jsonld"
   },
   {
-   "@id": "urn:uuid:d6b883c8-b459-515f-a4a3-7d74b06a249d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems",
-   "explanation": "The G7 Code says it builds on the OECD AI Principles (the 2019 version; the 2024 update came later)."
-  },
-  {
-   "@id": "urn:uuid:eebe9169-efc9-5872-9cb5-c57c16e03f72",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/55778ef7-a0f1-4d09-b9db-b9c67efe9cf9.jsonld",
-   "source": "https://oecd.org/en/about/news/press-releases/2025/02/oecd-launches-global-framework-to-monitor-application-of-g7-hiroshima-ai-code-of-conduct.html",
-   "explanation": "OECD built the reporting framework to monitor how organizations apply the G7 Code."
-  },
-  {
-   "@id": "urn:uuid:83d2e6f1-7ac7-5169-b9f8-7d7f1aa93d7f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/812390c7-14ed-48c1-9a90-d8bbfe638889.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems",
-   "explanation": "The Hiroshima AI Process launched in May 2023 produced the October 2023 Code of Conduct."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/97d5d4f7-eb82-496d-8611-42b3987b2c14.jsonld"
   }
  ]
 }

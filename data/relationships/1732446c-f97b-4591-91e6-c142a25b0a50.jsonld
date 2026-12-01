@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1732446c-f97b-4591-91e6-c142a25b0a50.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "1732446c-f97b-4591-91e6-c142a25b0a50",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ba78ac96-6bb0-4fdc-8ea3-78c75fb43ee6.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4b27a40-bcd3-4475-a46a-ebfaefe5a449.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.bnpparibas-am.com/en/press/mediaroom-en-bnp-paribas-asset-management-unveils-its-2026-annual-general-meeting-season-review-underpinned-by-its-unified-voting-policy/"
+  }
+ ]
+}

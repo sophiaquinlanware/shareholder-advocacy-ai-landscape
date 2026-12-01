@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/268e67aa-fbb1-452f-b3f4-42a5b698ff8a.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "268e67aa-fbb1-452f-b3f4-42a5b698ff8a",
+ "relation": "vocab:revenueShareAgreement",
+ "relationLabel": "revenue share/commercial agreement",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6442e3f4-2a6a-4a76-b334-06a3198b08ce.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.anthropic.com/news/series-h",
+   "description": "Named a strategic infrastructure partner in the Series H announcement (terms undisclosed).",
+   "strength": 1
+  }
+ ],
+ "date": {
+  "@value": "2026-05",
+  "@type": "xsd:gYearMonth"
+ }
+}

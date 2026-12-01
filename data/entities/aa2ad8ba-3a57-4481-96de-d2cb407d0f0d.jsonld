@@ -11,24 +11,19 @@
  "source": "https://www.swedbank.com/newsroom/press-releases.details.swedbank-robur-corporate-governance-&-engagement-report-2025.B5BFCADFA6449AEE.html",
  "orgType": "impact/ESG asset manager",
  "website": "https://www.swedbankrobur.se",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:385becee-a758-519a-a6cc-43c47a2f83d7",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa2ad8ba-3a57-4481-96de-d2cb407d0f0d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasMembership": [
   {
-   "@id": "urn:uuid:ab9c3357-1d72-5fd1-8f88-3b0f23adc786",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a9139ca-983b-4c61-bbb7-98c92891fd24.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa2ad8ba-3a57-4481-96de-d2cb407d0f0d.jsonld",
-   "source": "https://www.swedbank.com/newsroom/press-releases.details.swedbank-robur-corporate-governance-&-engagement-report-2025.B5BFCADFA6449AEE.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ed0f282e-6ba5-481d-a40b-32a98723cffe.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f4e5f5f7-d67b-48b1-baf9-ba84af719e94.jsonld"
   }
  ]
 }

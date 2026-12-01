@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3a324fc-0b6a-4cb0-9b0e-2d976f8cd66c.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,42 +12,32 @@
  "source": "https://www.texas.gov/",
  "jurisdiction": "US",
  "website": "https://www.texas.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:63dfa511-8251-5f1e-a758-28a91974822c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3a324fc-0b6a-4cb0-9b0e-2d976f8cd66c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53c42a15-fcb2-44a2-937e-cdd1dd5b0221.jsonld",
-   "source": "https://gov.texas.gov/news/post/governor-abbott-signs-pro-growth-business-legislation-into-law"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53c42a15-fcb2-44a2-937e-cdd1dd5b0221.jsonld"
   },
   {
-   "@id": "urn:uuid:9f88caad-cddc-50ba-93bb-26d9af13cb8c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3a324fc-0b6a-4cb0-9b0e-2d976f8cd66c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/624eeb8c-9b17-482e-a04b-5caee53fc02f.jsonld",
-   "source": "https://capitol.texas.gov/tlodocs/89R/billtext/html/SB01057F.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/624eeb8c-9b17-482e-a04b-5caee53fc02f.jsonld"
   },
   {
-   "@id": "urn:uuid:5c4fcbc0-8c3d-5ea5-ace6-0a4a0f45e811",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3a324fc-0b6a-4cb0-9b0e-2d976f8cd66c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19fe2a3e-bd7b-4ad2-9549-89fb2b22be0e.jsonld",
-   "source": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB6"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/19fe2a3e-bd7b-4ad2-9549-89fb2b22be0e.jsonld"
   },
   {
-   "@id": "urn:uuid:4423a358-497e-5893-aec1-ecea18b3f64f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3a324fc-0b6a-4cb0-9b0e-2d976f8cd66c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/79a03996-1db4-46c4-9733-bba6453ca0e7.jsonld",
-   "source": "https://capitol.texas.gov/tlodocs/89R/billtext/html/HB00149F.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/79a03996-1db4-46c4-9733-bba6453ca0e7.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a39863fa-6686-43a6-a9e0-3d57748a82cb.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/add8f2a4-ccaf-430c-a05f-ea0ceb0a9ae1.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bc5211a1-770c-4d21-bff0-58275a199046.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c9422089-5c6a-4ed1-b3c7-3838aadb4180.jsonld"
   }
  ]
 }

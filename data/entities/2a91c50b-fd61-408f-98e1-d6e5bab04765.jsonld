@@ -11,15 +11,14 @@
  "source": "https://www.iccr.org/?p=50803",
  "orgType": "advocacy nonprofit",
  "website": "https://www.amazonclimatejustice.org",
- "relationships": [
+ "leadFiler": [
   {
-   "@id": "urn:uuid:fb978a00-39eb-53fe-aa52-7635e4bea2be",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2a91c50b-fd61-408f-98e1-d6e5bab04765.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1996c9db-09f2-4e5b-851a-045c1c7f44f1.jsonld",
-   "source": "https://www.iccr.org/?p=50803"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1996c9db-09f2-4e5b-851a-045c1c7f44f1.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5199839d-3823-4da1-8d6c-678c2f1879aa.jsonld"
   }
  ]
 }

@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/48dc99c5-5fc9-4d30-8a7b-df9696281fbf.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "48dc99c5-5fc9-4d30-8a7b-df9696281fbf",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5503d6b1-e78b-4b45-be65-56c5664f3fd0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a8e89835-f3bd-47d0-8f3a-9f91cedf43cd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://climateengagement.ca/governance/"
+  }
+ ]
+}

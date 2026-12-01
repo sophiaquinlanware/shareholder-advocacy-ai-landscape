@@ -152,62 +152,33 @@
   }
  ],
  "campaignId": "GOOGL|ask-dc-climate-energy",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:814716e4-21c7-5ada-9ed4-195479a8c1c3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad6f9b95-adb5-45db-963f-48fdac307966.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9760852e-43d7-445a-aa28-776a999e3966.jsonld"
+  }
+ ],
+ "objectOfFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2db7dc37-1070-4e1d-bc03-7359b77dabd0.jsonld"
   },
   {
-   "@id": "urn:uuid:3a489282-2ab1-514d-9eef-d971c9f21773",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:filedNamedInProxy",
-   "relationLabel": "filed (named in proxy)",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad6f9b95-adb5-45db-963f-48fdac307966.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d5f5f617-7829-4042-b583-4ed979b76fb4.jsonld"
   },
   {
-   "@id": "urn:uuid:c5c307bc-487a-52b6-854d-9e1ae7d6e69d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad6f9b95-adb5-45db-963f-48fdac307966.jsonld",
-   "source": "https://impactalpha.com/alphabet-shareholders-ask-can-big-tech-scale-ai-and-still-meet-climate-goals/",
-   "note": "Trillium article (June 4, 2025): Trillium, along with As You Sow and Zevin Asset Management, escalated concerns as a shareholder proposal"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fd1e97d8-f94e-4747-840a-0f8d249bd506.jsonld"
   },
   {
-   "@id": "urn:uuid:44704720-8279-5603-8d06-1cd8f5ead223",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad6f9b95-adb5-45db-963f-48fdac307966.jsonld",
-   "source": "https://impactalpha.com/alphabet-shareholders-ask-can-big-tech-scale-ai-and-still-meet-climate-goals/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fed64db3-cf6d-4474-b202-d6bcda9836bf.jsonld"
+  }
+ ],
+ "objectOfSolicitation": [
   {
-   "@id": "urn:uuid:0e13a4dd-c3c4-5903-ab1a-eeb8d25439fa",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad6f9b95-adb5-45db-963f-48fdac307966.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
-   "note": "Proxy: Trillium ESG Global Equity Fund as lead filer; normalizes existing 'filed (named in proxy)' edge"
-  },
-  {
-   "@id": "urn:uuid:04cebb04-3f42-5c78-937d-29a48256f467",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad6f9b95-adb5-45db-963f-48fdac307966.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465925006528/w429250px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a0c1d77d-409e-48b5-8d62-122f70da5d61.jsonld"
   }
  ]
 }

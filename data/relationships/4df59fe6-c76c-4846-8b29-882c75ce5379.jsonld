@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4df59fe6-c76c-4846-8b29-882c75ce5379.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "4df59fe6-c76c-4846-8b29-882c75ce5379",
+ "relation": "vocab:revenueShareAgreement",
+ "relationLabel": "revenue share/commercial agreement",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://openai.com/index/next-phase-of-microsoft-partnership",
+   "description": "Non-exclusive IP license to 2032; OpenAI pays Microsoft revenue share through 2030, now capped; Microsoft stopped paying share back.",
+   "strength": 3
+  }
+ ],
+ "date": {
+  "@value": "2026-04",
+  "@type": "xsd:gYearMonth"
+ }
+}

@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,51 +12,42 @@
  "source": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology",
  "jurisdiction": "UK",
  "website": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:955df835-735c-5796-9b24-914cb3ba5486",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2992f264-7ddd-405d-b1e3-8d0932101e3f.jsonld",
-   "source": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a57904f-75b3-4c26-91bd-d658793361d4.jsonld"
   },
   {
-   "@id": "urn:uuid:d71c78e3-8580-50c0-887e-ffbeb84151ae",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1a57904f-75b3-4c26-91bd-d658793361d4.jsonld",
-   "source": "https://www.gov.uk/government/publications/national-ai-strategy"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efe37e4e-d92b-4aa1-be52-6432740224b5.jsonld"
   },
   {
-   "@id": "urn:uuid:b9812c8b-291e-5985-822e-e8ba786031d8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efe37e4e-d92b-4aa1-be52-6432740224b5.jsonld",
-   "source": "https://www.gov.uk/government/publications/ai-regulation-a-pro-innovation-approach"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b1543e3-e083-4f18-adea-d0020211064f.jsonld"
   },
   {
-   "@id": "urn:uuid:29b2904e-0657-511f-a72d-864c3701cc4e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b1543e3-e083-4f18-adea-d0020211064f.jsonld",
-   "source": "https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6ccff2c-7951-41c6-bd80-71ab364d7a89.jsonld"
+  }
+ ],
+ "partOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2992f264-7ddd-405d-b1e3-8d0932101e3f.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0d284c57-4137-452e-b981-d21d5f93a6a8.jsonld"
   },
   {
-   "@id": "urn:uuid:efe516ef-b86a-57b0-8421-f99756e00bae",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6ccff2c-7951-41c6-bd80-71ab364d7a89.jsonld",
-   "source": "https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/347c0c05-7af6-410e-81bf-d455e4eaf3d4.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a0e2e8d1-1390-4db1-9187-d904ea111e97.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f4893abb-1231-4e5c-abdb-ac881b70179c.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2d633458-9e35-4853-9986-ab13ddb0f355.jsonld"
   }
  ]
 }

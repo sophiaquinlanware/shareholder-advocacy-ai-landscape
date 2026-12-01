@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e9b36914-4a36-4821-9957-db1a3e636a28.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "e9b36914-4a36-4821-9957-db1a3e636a28",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/82e3f216-85a7-4bbc-af76-d1fea84fffc0.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a86555d8-25ef-42a6-8520-4172474d9abe.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.nordea.com/en/doc/responsible-investments-report-2025.pdf"
+  }
+ ]
+}

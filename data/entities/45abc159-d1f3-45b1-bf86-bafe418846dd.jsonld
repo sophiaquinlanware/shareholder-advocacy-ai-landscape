@@ -13,15 +13,14 @@
  "orgName": "Vanguard",
  "aiFocus": "Leads VCMIS, whose 2026 annual report covers board oversight of AI risk and its votes on AI proposals at Alphabet and IBM",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:2e5b2d26-24c7-5b87-9c72-d126bb54860a",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45abc159-d1f3-45b1-bf86-bafe418846dd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/07b54a2e-a850-48f0-8644-6464b764824b.jsonld",
-   "source": "https://corporate.vanguard.com/content/corporatesite/us/en/corp/articles/vanguard-names-leaders-new-investment-stewardship-programs.html"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/07b54a2e-a850-48f0-8644-6464b764824b.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c4f73c06-c095-48ad-bba7-a5f4771cf71b.jsonld"
   }
  ]
 }

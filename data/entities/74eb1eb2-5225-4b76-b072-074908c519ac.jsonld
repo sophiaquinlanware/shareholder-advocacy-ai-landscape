@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74eb1eb2-5225-4b76-b072-074908c519ac.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,24 +13,12 @@
  "source": "https://asiareengage.com/our-team/",
  "orgType": "coalition",
  "website": "https://asiareengage.com",
- "relationships": [
+ "objectOfEmployment": [
   {
-   "@id": "urn:uuid:5a6f312e-de3c-5be6-9d55-e457d59acf07",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d0d401f-13bb-48e2-9c03-46f38571688e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74eb1eb2-5225-4b76-b072-074908c519ac.jsonld",
-   "source": "https://asiareengage.com/our-team/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2848f056-9c69-45e0-8801-707dd81a082b.jsonld"
   },
   {
-   "@id": "urn:uuid:21a83eb8-a968-53ed-bbb1-932c351f8bc3",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c7bf24-0188-4642-a82c-d5c93d9035ae.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74eb1eb2-5225-4b76-b072-074908c519ac.jsonld",
-   "source": "https://asiareengage.com/our-team/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/78146086-04ee-4797-801f-4811627ed88c.jsonld"
   }
  ]
 }

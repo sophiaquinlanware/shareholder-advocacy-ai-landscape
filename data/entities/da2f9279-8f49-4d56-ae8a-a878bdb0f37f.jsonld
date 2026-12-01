@@ -14,106 +14,44 @@
  "kind": "policy",
  "actor": "President Trump",
  "jurisdiction": "US federal",
- "relationships": [
+ "restricts": [
   {
-   "@id": "urn:uuid:02801dee-41d7-550d-8fde-0781f27f3fd1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/de6a70b6-27b3-4360-bcff-7dd49df2d34c.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b0b7dfcf-16a3-43db-9603-1e7404c55bce.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0f1b430f-39cc-4a0b-bca0-08c9367a09ab.jsonld"
   },
   {
-   "@id": "urn:uuid:94306003-ac79-5d5d-938c-af96673a1ebd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://whitehouse.gov/fact-sheets/2025/12/fact-sheet-president-donald-j-trump-ensures-a-national-policy-framework-for-artificial-intelligence",
-   "explanation": "White House fact sheet says the order delivers on the July 2025 Action Plan."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2a992511-f96d-4451-81ac-95615650ae42.jsonld"
   },
   {
-   "@id": "urn:uuid:c9cf11e1-33a0-5921-98d2-4b75a0eada91",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:restricts",
-   "relationLabel": "restricts",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence/",
-   "explanation": "Order targets state AI laws like Colorado's, threatening litigation and funding conditions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3139fb43-5d79-4490-add9-ef4cf7e6cbbe.jsonld"
   },
   {
-   "@id": "urn:uuid:c485fef7-989f-51ee-8661-cfcdfe35a6c4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e3da85b-665c-452e-81d8-8c6a71dba493.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence/",
-   "explanation": "EO 14365 cites EO 14179 in Section 1 (Purpose)."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d2c5a82a-7592-4614-9e05-d881fb9139c7.jsonld"
+  }
+ ],
+ "objectOfPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/09785bda-203a-4a82-972b-e0827c4bc0c8.jsonld"
   },
   {
-   "@id": "urn:uuid:01a80bd6-573d-59a4-8cb0-c221d12eecf8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/931425a6-3ef7-441a-b003-80dc82c5c14e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://news.bloomberglaw.com/bloomberg-government-news/trump-signs-order-seeking-to-limit-state-level-ai-regulation",
-   "explanation": "Bloomberg Law reports the order came after the Senate rejected a comparable moratorium 99-1 and a later attempt to add preemption to the defense bill failed."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/37050564-89fb-4387-b775-8c0552298497.jsonld"
   },
   {
-   "@id": "urn:uuid:619ee979-aa62-5e0e-a2a8-b648a4e9cf6c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ed15c14a-4af6-4c1a-8c38-ddec44cabffa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence/",
-   "explanation": "EO 14365 names Colorado's law banning algorithmic discrimination as an example of state overreach."
-  },
-  {
-   "@id": "urn:uuid:b52d0bd9-17f0-5cf6-84a3-00401cf5035e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/57a94a91-0806-43de-8a5d-39ffa50df15b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://cwa-union.org/news/releases/cwa-statement-executive-order-ai",
-   "quote": "is trying to stop state legislators from regulating AI to protect our jobs and our privacy.",
-   "date": "2025-12-12",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Statement on the executive order on state AI regulation."
-  },
-  {
-   "@id": "urn:uuid:c58bbfa9-33c5-5033-b766-47793d8557d8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16bac533-efe3-403e-a0cc-50174ebc426f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://www.citizen.org/news/trump-grants-his-greedy-big-tech-buddies-christmas-wish-with-dangerous-ai-preemption-eo/",
-   "quote": "The President cannot unilaterally preempt state law.",
-   "date": "2025-12-11",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
-  },
-  {
-   "@id": "urn:uuid:20b39829-0ce2-56db-be9b-e5ed080a987e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22793511-f78d-4dc7-bf62-6f2227e65df3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da2f9279-8f49-4d56-ae8a-a878bdb0f37f.jsonld",
-   "source": "https://www.nclc.org/trump-ai-order-seeks-to-block-states-from-protecting-people-from-big-tech-risks/",
-   "quote": "The actions that President Trump is directing federal agencies to take to block states from protecting people from current and future AI dangers are reckless, unlawful, and will not stand up to challenge",
-   "date": "2025-12-12",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Statement issued the day after the order, quoting NCLC advocates."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/41f82d1d-494a-40ee-a708-d546dd4e833b.jsonld"
   }
  ]
 }

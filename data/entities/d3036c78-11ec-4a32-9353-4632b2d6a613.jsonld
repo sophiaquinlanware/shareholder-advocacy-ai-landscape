@@ -11,129 +11,78 @@
  "source": "https://www.vancity.com",
  "orgType": "impact/ESG asset manager",
  "website": "https://www.vancity.com",
- "relationships": [
+ "engagedDirectly": [
   {
-   "@id": "urn:uuid:94721f6e-4774-57d3-9903-c6cb5048c27e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b836364-55c5-4e5a-94e9-e52b04a5261a.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog2025_courtesy-pdf.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
+  }
+ ],
+ "leadFiler": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b836364-55c5-4e5a-94e9-e52b04a5261a.jsonld"
+  }
+ ],
+ "memberOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld"
   },
   {
-   "@id": "urn:uuid:26ba99fc-d614-52a8-a9d1-6bff575ceb4e",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d7ef153c-5b7f-4e4e-a654-ae5fe4558099.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/latest/2026-cic-ethical-ai-investor-statement"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
   },
   {
-   "@id": "urn:uuid:5a73651d-1fde-5a02-9ee0-c923ee9f8876",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories",
-   "date": "2024-05"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld"
+  }
+ ],
+ "supported": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld"
+  }
+ ],
+ "wroteTo": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "hasEngagement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/27e9e026-9d06-4f0d-8efd-23c4ba9d58a3.jsonld"
   },
   {
-   "@id": "urn:uuid:c1557ec5-ef3c-5663-8326-5f78a5903c30",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
-   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
-   "date": "2024-04"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4d18a77d-04fe-4616-b0f2-2d0c2f006607.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fe6b5fdd-ae1e-442a-ad33-07964ecbd1cb.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2e56cd3b-a836-4b8e-bdea-1380117cee16.jsonld"
   },
   {
-   "@id": "urn:uuid:103339cf-392b-5663-85eb-2cc78b793c5c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:engagedDirectly",
-   "relationLabel": "engaged directly",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://cdn.prod.website-files.com/66a43806f1488b6c2efe10d3/677ecbd3143970011bbdd3bd_VCIM_Shareholder_Engagement_Report_2024_FNL.pdf",
-   "note": "as part of the World Benchmarking Alliance's Collective Impact Coalition on Ethical AI",
-   "steps": [
-    {
-     "title": "Listed Microsoft under 'Ethical use of artificial intelligence' and reached out, as part of WBA's coalition, for an in-depth discussion of how Microsoft is implementing ethical AI principles (2023 Q2 to 2024 Q2 report; engagement date not stated)",
-     "source_url": "https://cdn.prod.website-files.com/66a43806f1488b6c2efe10d3/677ecbd3143970011bbdd3bd_VCIM_Shareholder_Engagement_Report_2024_FNL.pdf",
-     "source_page": "20"
-    },
-    {
-     "date": "2024-08",
-     "title": "Attended a call with Microsoft's Director of ESG Engagement on its approach to responsible AI, a group discussion convened by the WBA Collective Impact Coalition on Ethical AI",
-     "source_url": "https://cdn.prod.website-files.com/66a43806f1488b6c2efe10d3/680fffef2a47e020504f37de_VCIM_Q3_engagement_report_2024_V1.pdf",
-     "source_page": "8"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/38d9dce8-cbf3-451f-a3b7-b23fcf0cdeb1.jsonld"
   },
   {
-   "@id": "urn:uuid:388f6fb2-6cdb-52a5-8057-59d8a8ea3aa6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:wroteTo",
-   "relationLabel": "wrote to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://cdn.prod.website-files.com/66a43806f1488b6c2efe10d3/68d7154f4e82af29769bc2ba_VCIM%20-%20Q1_2025_Engagement_Report_V3.pdf",
-   "steps": [
-    {
-     "date": "2025",
-     "title": "Wrote to Alphabet expressing concerns about its transparency, accountability and responsible AI practices in AI-driven targeted advertising, and urged a human rights impact assessment (Q1 2025 report; no meeting reported) (reported in its first-quarter 2025 engagement report)",
-     "source_url": "https://cdn.prod.website-files.com/66a43806f1488b6c2efe10d3/68d7154f4e82af29769bc2ba_VCIM%20-%20Q1_2025_Engagement_Report_V3.pdf",
-     "source_page": "8"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fef8a24f-be46-454e-b8b9-0a84ff572d72.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c89dabd4-fbba-47d5-bc03-0a4947dd0902.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0d53f12c-7704-4492-8243-92eede33e801.jsonld"
   },
   {
-   "@id": "urn:uuid:b758db8e-e841-513f-ba16-579a8fc0feba",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9074eb11-c4b5-41d5-a18a-cdbd26738f05.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "source": "https://www.vcim.ca/team-members/edmond-ho"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/20e6262c-4233-4026-9cc5-a034a2b1fb27.jsonld"
   },
   {
-   "@id": "urn:uuid:c4110ac7-aa74-51eb-8db4-758834cc2729",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2c3f0294-06c5-4dcb-b4a6-c8100c61afd1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "source": "https://www.vcim.ca/team-members/tatiana-parrott"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c56cf851-3044-48ff-abdd-4bd72ad12602.jsonld"
   },
   {
-   "@id": "urn:uuid:b43f3cbd-df65-5e16-84de-cb625e0b1e8c",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c9608814-cb0e-4f94-80be-b6d019f32f2e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "source": "https://www.vcim.ca/team-members/gillian-lai"
-  },
-  {
-   "@id": "urn:uuid:78e1835a-3db7-53c6-b5cb-2c9249fc8884",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60f62b1d-e871-4fc4-a7aa-06e2e5fefd4c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "source": "https://www.vcim.ca/team-members/morrigan-simpson-marran"
-  },
-  {
-   "@id": "urn:uuid:87ddd738-53d2-5cb1-a048-2562b7ee0275",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d3036c78-11ec-4a32-9353-4632b2d6a613.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/db6fded4-6a8b-496a-a3f8-9d248d9b78ac.jsonld"
   }
  ]
 }

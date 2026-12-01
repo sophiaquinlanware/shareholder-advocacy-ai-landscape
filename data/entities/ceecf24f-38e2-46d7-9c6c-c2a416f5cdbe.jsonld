@@ -11,15 +11,14 @@
  "source": "https://s3.eu-north-1.amazonaws.com/dnb-asset-management/ESG-SRI-pdf/Quarterly-Reports/ENG/2024/2024-Q3.pdf",
  "orgType": "impact/ESG asset manager",
  "website": "https://www.dnb.no/en",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:b30f447a-302c-5de0-9bc4-ab5acc4b6e29",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ceecf24f-38e2-46d7-9c6c-c2a416f5cdbe.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/72d0b064-0d3e-40f8-ba2a-6e4b0aac89fe.jsonld"
   }
  ]
 }

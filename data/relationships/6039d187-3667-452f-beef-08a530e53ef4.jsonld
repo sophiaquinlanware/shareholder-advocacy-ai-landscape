@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6039d187-3667-452f-beef-08a530e53ef4.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "6039d187-3667-452f-beef-08a530e53ef4",
+ "relation": "vocab:respondedTo",
+ "relationLabel": "responded to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6cb3ae61-8b1d-4a3a-9294-d2237c1740cb.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.anthropic.com/news/eu-code-practice",
+   "explanation": "Anthropic announced intent to sign the code."
+  }
+ ]
+}

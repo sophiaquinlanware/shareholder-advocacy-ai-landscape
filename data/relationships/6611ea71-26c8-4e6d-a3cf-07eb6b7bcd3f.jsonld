@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6611ea71-26c8-4e6d-a3cf-07eb6b7bcd3f.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "6611ea71-26c8-4e6d-a3cf-07eb6b7bcd3f",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90e473c4-fc52-403e-8033-d44151da4e89.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad4b4e93-178c-4264-bb8f-b59bbd01422f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://icgn.org/event/summer-conference-2026-amsterdam-hosted-by-eumedion/"
+  }
+ ]
+}

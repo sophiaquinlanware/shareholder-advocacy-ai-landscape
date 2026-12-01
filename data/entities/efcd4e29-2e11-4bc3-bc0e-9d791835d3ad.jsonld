@@ -14,35 +14,24 @@
  "kind": "policy",
  "actor": "UK Government",
  "jurisdiction": "UK",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:fc534326-bbaa-5cba-bca7-9cee4e892eb9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2992f264-7ddd-405d-b1e3-8d0932101e3f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efcd4e29-2e11-4bc3-bc0e-9d791835d3ad.jsonld",
-   "source": "https://www.gov.uk/government/publications/ai-safety-institute-overview/introducing-the-ai-safety-institute"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b1543e3-e083-4f18-adea-d0020211064f.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:0800f525-6c05-5a2f-8dc0-8f55292ce010",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4905c69b-0cd7-42b5-9e58-4f8bddef53ac.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efcd4e29-2e11-4bc3-bc0e-9d791835d3ad.jsonld",
-   "source": "https://www.gov.uk/government/publications/ai-safety-institute-overview/introducing-the-ai-safety-institute",
-   "explanation": "The UK announced the AI Safety Institute at the Bletchley Park summit."
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8252bfbc-b1fa-4b59-af42-e47addff4327.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:1d22ef88-0d6f-5422-85a6-ea43621e67c0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/efcd4e29-2e11-4bc3-bc0e-9d791835d3ad.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b1543e3-e083-4f18-adea-d0020211064f.jsonld",
-   "source": "https://www.gov.uk/government/news/tackling-ai-security-risks-to-unleash-growth-and-deliver-plan-for-change",
-   "explanation": "The AI Safety Institute became the AI Security Institute."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/778b6e79-a4d4-458f-a9fb-1a108b82a0c9.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1a91452d-b2e0-46f6-b6b7-5a22e07e8c12.jsonld"
   }
  ]
 }

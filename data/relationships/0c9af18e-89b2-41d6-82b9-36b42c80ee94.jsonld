@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0c9af18e-89b2-41d6-82b9-36b42c80ee94.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "0c9af18e-89b2-41d6-82b9-36b42c80ee94",
+ "relation": "vocab:boardSeatOrObserver",
+ "relationLabel": "board seat or observer",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/31c3db0b-ecb6-40cc-95f9-9bc47dc01b95.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.asml.com/en/news/press-releases/2025/asml-mistral-ai-enter-strategic-partnership",
+   "description": "ASML CFO Roger Dassen sits on Mistral's Strategic Committee (advisory).",
+   "strength": 2
+  }
+ ],
+ "date": {
+  "@value": "2025-09",
+  "@type": "xsd:gYearMonth"
+ }
+}

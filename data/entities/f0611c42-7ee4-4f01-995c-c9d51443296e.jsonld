@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f0611c42-7ee4-4f01-995c-c9d51443296e.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "f0611c42-7ee4-4f01-995c-c9d51443296e",
  "siteId": "org-ai-futures-project",
@@ -17,20 +17,14 @@
   "governance"
  ],
  "website": "https://www.aifutures.org",
- "relationships": [
+ "publiclySupported": [
   {
-   "@id": "urn:uuid:90766a8b-3182-5567-a8be-1984b5b14428",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publiclySupported",
-   "relationLabel": "publicly supported",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f0611c42-7ee4-4f01-995c-c9d51443296e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
-   "source": "https://encodeai.org/wp-content/uploads/2025/08/SB-53_Support_AFC_8.7.pdf",
-   "quote": "On behalf of the organizations signed below, we write to you today in support of SB 53 (Wiener), as amended on July 17th, 2025.",
-   "date": "2025-08-07",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Supported SB 53 as amended on July 17, 2025, in a coalition letter of 2025-08-07, before later amendments; the letter is signed by named individuals \"on behalf of the organizations signed below\"."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/92d1d369-dd39-4338-9aa8-0073b36cf933.jsonld"
   }
  ]
 }

@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b8d9dca4-dc54-4546-b97b-d48022518e2d.jsonld",
+ "@type": [
+  "vocab:Evaluation",
+  "vocab:Relationship"
+ ],
+ "uuid": "b8d9dca4-dc54-4546-b97b-d48022518e2d",
+ "relation": "vocab:evaluated",
+ "relationLabel": "evaluated",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/940a629a-e34b-41cd-b74a-4afab5750c3f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://aisi.gov.uk/work/pre-deployment-evaluation-of-anthropics-upgraded-claude-3-5-sonnet",
+   "note": "Joint testing with the US AI Safety Institute.",
+   "quote": "US AISI and UK AISI conducted testing during a limited period of pre-deployment access to the upgraded Sonnet 3.5 model.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-11-19",
+  "@type": "xsd:date"
+ }
+}

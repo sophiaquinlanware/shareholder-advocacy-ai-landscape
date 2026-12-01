@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5bda6067-b570-49d0-94c1-b58015d2366b.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "5bda6067-b570-49d0-94c1-b58015d2366b",
+ "relation": "vocab:published",
+ "relationLabel": "published",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6399910e-18d2-4d0f-b805-12c92bfc5307.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7fe4b6ee-81b4-486d-a04f-8aa54635f9ac.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.thorn.org/press-releases/thorn-atih-generative-ai-principles/",
+   "quote": "Today, these companies are committing to implement principles that guard against the creation and spread of AI-generated child sexual abuse material (AIG-CSAM) and other sexual harms against children.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-04-23",
+  "@type": "xsd:date"
+ }
+}

@@ -129,43 +129,24 @@
   }
  ],
  "campaignId": "GOOGL|ask-child-safety",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:fa258b66-3c00-547f-ab12-fe14d26ee8b3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9164eb1-d64d-4291-856b-6769e009ba23.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
   {
-   "@id": "urn:uuid:171d32f0-f9a5-561f-89ae-f94873efcd30",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9164eb1-d64d-4291-856b-6769e009ba23.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9017e14d-2a8d-4bf4-aa3a-a0ff3e46c0d4.jsonld"
+  }
+ ],
+ "objectOfFiling": [
   {
-   "@id": "urn:uuid:6568d167-3ad7-54e7-bf38-eaa3e24bdae6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9164eb1-d64d-4291-856b-6769e009ba23.jsonld",
-   "source": "https://investorsforhumanrights.org/news/2024-tech-proposals",
-   "note": "Listed in the IAHR press release of 2024 tech proposals (February 1, 2024); release does not say IAHR coordinated"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/30f0bc60-bb69-4ef3-814b-ff58230301f1.jsonld"
+  }
+ ],
+ "objectOfProposalSupport": [
   {
-   "@id": "urn:uuid:250fd9b3-3bef-57ec-afc6-cf1bec9a6dfa",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9164eb1-d64d-4291-856b-6769e009ba23.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fcbf214c-6dca-4201-901c-65f1945f0113.jsonld"
   }
  ]
 }

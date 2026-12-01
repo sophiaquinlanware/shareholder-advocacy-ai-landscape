@@ -13,25 +13,24 @@
  "orgName": "Ranking Digital Rights",
  "aiFocus": "Leads Ranking Digital Rights, which scores tech companies on human rights and works with investors through the WBA Collective Impact Coalition for Ethical AI",
  "verified": "2026-11",
- "relationships": [
+ "colleague": [
   {
-   "@id": "urn:uuid:98317d5a-5683-5fc3-9d88-7ccfe86dd3dd",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/faf94234-804c-4c0b-8381-d3b279c69661.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f291814a-8928-4b4e-b163-1c7a5e022bb0.jsonld",
-   "source": "https://rankingdigitalrights.org/who/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4d28446-1a9b-420c-a1fd-4f42b4adf401.jsonld"
+  }
+ ],
+ "worksAt": [
   {
-   "@id": "urn:uuid:ad41c1ff-595e-505a-ac4c-3ced5c2dfce1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/faf94234-804c-4c0b-8381-d3b279c69661.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4d28446-1a9b-420c-a1fd-4f42b4adf401.jsonld",
-   "source": "https://www.worldbenchmarkingalliance.org/news/launch-of-the-2025-collective-impact-coalition-for-ethical-ai-progress-report/",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f291814a-8928-4b4e-b163-1c7a5e022bb0.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/42a83e35-f564-4484-9612-2b83e00f5979.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ee33dbcc-a05a-46da-bc7e-394f39d93c03.jsonld"
   }
  ]
 }

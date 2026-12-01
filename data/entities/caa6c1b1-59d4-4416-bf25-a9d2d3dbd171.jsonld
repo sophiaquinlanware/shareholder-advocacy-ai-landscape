@@ -13,15 +13,14 @@
  "orgName": "SHARE (Shareholder Association for Research and Education)",
  "aiFocus": "Shareholder advocacy manager and certified civil rights auditor; no AI-specific engagement found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:20b88cd2-cffa-5596-ab98-8960f62152c2",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/caa6c1b1-59d4-4416-bf25-a9d2d3dbd171.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
-   "source": "https://share.ca/about/team/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a85a6548-69db-4a30-8833-87188b20f560.jsonld"
   }
  ]
 }

@@ -14,35 +14,24 @@
  "kind": "policy",
  "actor": "OECD Council at Ministerial level",
  "jurisdiction": "Global",
- "relationships": [
+ "citedBy": [
   {
-   "@id": "urn:uuid:19efed5a-8f75-5e28-9740-45e9217526fa",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
-   "source": "https://www.oecd.org/en/about/news/press-releases/2024/05/oecd-updates-ai-principles-to-stay-abreast-of-rapid-technological-developments.html"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:d6b883c8-b459-515f-a4a3-7d74b06a249d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:citedBy",
-   "relationLabel": "cited by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a897530-9580-4f8d-a262-2a10f2defa54.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/hiroshima-process-international-code-conduct-advanced-ai-systems",
-   "explanation": "The G7 Code says it builds on the OECD AI Principles (the 2019 version; the 2024 update came later)."
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/33b678a1-1210-4af5-9c4e-77efde8cd9ab.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:818d66d9-5ff6-53e4-9c1a-bf3b351e8c6d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
-   "source": "https://legalinstruments.oecd.org/api/instruments/OECD-LEGAL-0449",
-   "explanation": "The OECD amended its 2019 Recommendation on AI on May 3, 2024."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/41b0d343-5ea0-45c8-91fa-f2b705c43e9b.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1a013d56-66e1-4407-9b55-673ac620f49b.jsonld"
   }
  ]
 }

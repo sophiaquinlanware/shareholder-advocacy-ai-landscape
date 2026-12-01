@@ -11,51 +11,32 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923007656/s522230px14a6g.htm",
  "orgType": "faith-based investor",
  "website": "https://www.marianist.com",
- "relationships": [
+ "coFiledWith": [
   {
-   "@id": "urn:uuid:ab0e3c62-cd46-5850-8147-d6e9af90a0f3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610e5d50-fdee-41fe-a906-bedb3aa9c443.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f6b62db-f524-4c9c-9cc4-001812cdfa44.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923007656/s522230px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld"
+  }
+ ],
+ "coFiler": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f6b62db-f524-4c9c-9cc4-001812cdfa44.jsonld"
+  }
+ ],
+ "hasCollaboration": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3385c4b1-ea71-48df-aebe-c18a48ee2521.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/58f760d8-4e9c-4c97-bebd-697f668d6494.jsonld"
+  }
+ ],
+ "objectOfCollaboration": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/26038514-d064-436f-8f4a-ddf4032ed23e.jsonld"
   },
   {
-   "@id": "urn:uuid:e46591b6-0524-5c95-91fa-07d724432bc9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d145e32e-2403-4187-aa33-7060f8503d7a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610e5d50-fdee-41fe-a906-bedb3aa9c443.jsonld",
-   "proposals": [
-    "googl-2023-dc-siting-hr"
-   ],
-   "weight": 1
-  },
-  {
-   "@id": "urn:uuid:decad0b9-3d2b-5e79-b08a-bb4d41f64159",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610e5d50-fdee-41fe-a906-bedb3aa9c443.jsonld",
-   "proposals": [
-    "googl-2023-dc-siting-hr"
-   ],
-   "weight": 1
-  },
-  {
-   "@id": "urn:uuid:25e61923-527a-52c5-b152-774ab2348def",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/610e5d50-fdee-41fe-a906-bedb3aa9c443.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
-   "proposals": [
-    "googl-2023-dc-siting-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3a0178a8-a131-4dd8-b402-98eebcf78b98.jsonld"
   }
  ]
 }

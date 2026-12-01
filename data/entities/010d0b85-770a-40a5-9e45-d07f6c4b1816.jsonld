@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/010d0b85-770a-40a5-9e45-d07f6c4b1816.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,33 +12,30 @@
  "source": "https://www.nist.gov/",
  "jurisdiction": "US",
  "website": "https://www.nist.gov/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:249a5724-f0fd-5d20-b3c1-8b0c661adec8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/010d0b85-770a-40a5-9e45-d07f6c4b1816.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4059a2f-7d69-4e47-8167-6b3fa637c9cc.jsonld",
-   "source": "https://www.nist.gov/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1fadcfa-5ad5-4412-8a92-27494668db2f.jsonld"
   },
   {
-   "@id": "urn:uuid:4a2d1ec1-b224-5f48-bcef-c41f3ab8d69d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/010d0b85-770a-40a5-9e45-d07f6c4b1816.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e1fadcfa-5ad5-4412-8a92-27494668db2f.jsonld",
-   "source": "https://www.nist.gov/itl/ai-risk-management-framework"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/294d8d57-7e04-452f-bc8d-264fd0540111.jsonld"
+  }
+ ],
+ "partOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4059a2f-7d69-4e47-8167-6b3fa637c9cc.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7729eddb-3438-4dda-b1e7-d44494291ece.jsonld"
   },
   {
-   "@id": "urn:uuid:5630bd4f-9b5a-5682-9b21-7f221c5fe0c6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/010d0b85-770a-40a5-9e45-d07f6c4b1816.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/294d8d57-7e04-452f-bc8d-264fd0540111.jsonld",
-   "source": "https://www.nist.gov/news-events/news/2024/02/biden-harris-administration-announces-first-ever-consortium-dedicated-ai"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cd2955a5-5d47-4db8-85f9-68ecebf5d3e5.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/61d14fd3-2e21-44fb-9872-8908c87acd67.jsonld"
   }
  ]
 }

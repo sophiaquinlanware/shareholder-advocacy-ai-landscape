@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "Cabinet of Japan",
  "jurisdiction": "Japan",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:10995057-dd6d-5232-a850-06e6ae07c402",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a8a88d46-e5a6-4d71-9894-4731902e4ba8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f64187db-6599-4d81-baa8-32a8402584e5.jsonld",
-   "source": "https://english.adnkronos.com/2025/12/23/japan-govt-adopts-1st-basic-plan-on-ai/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/df3e1189-3c8e-4258-b421-4dddd7dad55a.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:1f02fc98-87f9-56a5-b30b-4c3599b2586e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cee03dcb-a8c5-4212-a3e2-7490fd1116b5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f64187db-6599-4d81-baa8-32a8402584e5.jsonld",
-   "source": "https://www8.cao.go.jp/cstp/ai/ai_hou_gaiyou_en.pdf",
-   "explanation": "The Basic AI Plan is made under the AI Promotion Act."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/25199f46-3ceb-45e9-ae77-0655e1d7595a.jsonld"
   }
  ]
 }

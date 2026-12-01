@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
  "@type": [
+  "vocab:Company",
   "cids:Organization",
   "schema:Corporation"
  ],
@@ -24,42 +25,32 @@
  "basisType": "safety commitment",
  "nextProposalDeadlineSource": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
  "nextProposalDeadlineNote": "No annual meeting held yet as a public company, so no Rule 14a-8 date is set; the deadline is a reasonable time before the first proxy is sent.",
- "relationships": [
+ "actedIn": [
   {
-   "@id": "urn:uuid:ad53237c-2df1-52d7-abec-d58fc79c69b8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e3d2e4c-84ff-41a9-a714-8811214b80d8.jsonld",
-   "source": "https://www.anthropic.com/news/anthropics-responsible-scaling-policy"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e3d2e4c-84ff-41a9-a714-8811214b80d8.jsonld"
   },
   {
-   "@id": "urn:uuid:8529a97b-f321-5deb-bb84-2d301591a78d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36a608be-c78d-427d-b9e7-862cddf76859.jsonld",
-   "source": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36a608be-c78d-427d-b9e7-862cddf76859.jsonld"
   },
   {
-   "@id": "urn:uuid:737e3608-d337-5acd-8f0d-dc041eb5fd40",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6cb3ae61-8b1d-4a3a-9294-d2237c1740cb.jsonld",
-   "source": "https://www.anthropic.com/news/eu-code-practice"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6cb3ae61-8b1d-4a3a-9294-d2237c1740cb.jsonld"
   },
   {
-   "@id": "urn:uuid:470290e4-174e-5db7-a057-49bd882d3454",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/67288ee3-9e38-4dac-adba-55c8de5e8643.jsonld",
-   "source": "https://anthropic.com/news/anthropic-is-endorsing-sb-53"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/67288ee3-9e38-4dac-adba-55c8de5e8643.jsonld"
+  }
+ ],
+ "hasParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6f59edb4-d858-403b-b728-c6a7ba9aaaef.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/82813637-2143-45ec-82d3-ff040d8e9c33.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a4aab1c9-e1f6-49ea-8231-9c2e1a265096.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bb82d706-442c-4484-8d0f-5cb46330f26f.jsonld"
   }
  ]
 }

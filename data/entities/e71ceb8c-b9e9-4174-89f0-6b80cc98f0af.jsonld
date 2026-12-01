@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e71ceb8c-b9e9-4174-89f0-6b80cc98f0af.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "e71ceb8c-b9e9-4174-89f0-6b80cc98f0af",
  "siteId": "org-redwood-research",
@@ -16,34 +16,19 @@
   "safety and alignment"
  ],
  "website": "https://www.redwoodresearch.org",
- "relationships": [
+ "publiclySupported": [
   {
-   "@id": "urn:uuid:7835253d-95aa-5d36-a447-dbff6cc30c9f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:announcedAPartnershipWith",
-   "relationLabel": "announced a partnership with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e71ceb8c-b9e9-4174-89f0-6b80cc98f0af.jsonld",
-   "source": "https://www.anthropic.com/research/alignment-faking",
-   "quote": "This research was a collaboration between Anthropic's Alignment Science team and Redwood Research.",
-   "date": "2024-12-18",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Announced by Anthropic as a research collaboration (alignment faking paper)."
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
   {
-   "@id": "urn:uuid:8519fbdb-2e4f-5b7c-bc01-211ca0b49850",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publiclySupported",
-   "relationLabel": "publicly supported",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e71ceb8c-b9e9-4174-89f0-6b80cc98f0af.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d2d71a2d-02a3-4f39-9113-48fc7d74a5a4.jsonld",
-   "source": "https://encodeai.org/wp-content/uploads/2025/08/SB-53_Support_AFC_8.7.pdf",
-   "quote": "On behalf of the organizations signed below, we write to you today in support of SB 53 (Wiener), as amended on July 17th, 2025.",
-   "date": "2025-08-07",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Supported SB 53 as amended on July 17, 2025, in a coalition letter of 2025-08-07, before later amendments; the letter is signed by named individuals \"on behalf of the organizations signed below\"."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6d2e5d8e-b173-4b10-b1c1-852741f40648.jsonld"
+  }
+ ],
+ "objectOfPartnership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/db39c616-ec27-4d8b-8534-5e1e6d910c5c.jsonld"
   }
  ]
 }

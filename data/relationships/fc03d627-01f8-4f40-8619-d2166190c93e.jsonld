@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fc03d627-01f8-4f40-8619-d2166190c93e.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "fc03d627-01f8-4f40-8619-d2166190c93e",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://blogs.microsoft.com/blog/2026/04/27/the-next-phase-of-the-microsoft-openai-partnership/",
+   "note": "Recorded in the source data as \"cloud/compute provider\".",
+   "description": "Primary cloud partner; Azure-first launches, but exclusivity ended Apr 2026; OpenAI committed incremental $250B Azure (Oct 2025).",
+   "strength": 3
+  }
+ ],
+ "date": {
+  "@value": "2026-04",
+  "@type": "xsd:gYearMonth"
+ }
+}

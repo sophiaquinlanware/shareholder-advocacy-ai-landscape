@@ -139,64 +139,30 @@
   }
  ],
  "campaignId": "AMZN|ask-ai-oversight-reporting",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:2de0f9d1-9641-5472-8e43-f9ba419043b2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e635e77-5fda-4340-bda9-cc43d07f3194.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925044138/tm2513748d1_defa14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3ecd43ca-2b9b-4e82-8693-6c368929eb66.jsonld"
+  }
+ ],
+ "objectOfFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/212b0eaa-bf8c-4565-bad8-f3a4a4cc8a90.jsonld"
   },
   {
-   "@id": "urn:uuid:25331c46-7fc6-59e3-a130-967915999e91",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bad7df5-7cc1-4e1e-b314-624ce47038ed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e635e77-5fda-4340-bda9-cc43d07f3194.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925044138/tm2513748d1_defa14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5e1943da-cb2d-482b-9b56-7e36a7ad5a3a.jsonld"
   },
   {
-   "@id": "urn:uuid:9df6dfc2-8eaa-5556-8715-1ec8410acc17",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4d3d61f-d688-407e-822b-b670c12c933b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e635e77-5fda-4340-bda9-cc43d07f3194.jsonld",
-   "source": "https://collaborate.unpri.org/group/32556/home"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c02856c1-8a19-43f7-9833-b6f09ccad428.jsonld"
+  }
+ ],
+ "objectOfTopicalLink": [
   {
-   "@id": "urn:uuid:cf2726c7-d586-5155-8fa5-049aa906c2f7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:filingRepresentative",
-   "relationLabel": "filing representative",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4d3d61f-d688-407e-822b-b670c12c933b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e635e77-5fda-4340-bda9-cc43d07f3194.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925044138/tm2513748d1_defa14a.htm"
-  },
-  {
-   "@id": "urn:uuid:0676decc-986f-537d-b659-7fd6bf9afa2a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bad7df5-7cc1-4e1e-b314-624ce47038ed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e635e77-5fda-4340-bda9-cc43d07f3194.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925044138/tm2513748d1_defa14a.htm"
-  },
-  {
-   "@id": "urn:uuid:98413235-5252-5832-a768-1e04ad87eaf9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:addressesTheSameIssueAs",
-   "relationLabel": "addresses the same issue as",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd3455de-b37d-4f14-86f7-20d4903c0ffc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e635e77-5fda-4340-bda9-cc43d07f3194.jsonld",
-   "source": "https://aws.amazon.com/ai/responsible-ai/",
-   "quote": "At AWS, we make responsible AI practical and scalable",
-   "basis": "site topical link",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "linked by this site by topic; the source does not say it answers this"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e6e15203-9d29-4fcd-adbd-292feb962bd6.jsonld"
   }
  ]
 }

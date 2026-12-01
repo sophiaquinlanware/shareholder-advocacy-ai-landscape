@@ -14,25 +14,19 @@
  "kind": "response",
  "actor": "xAI",
  "jurisdiction": "EU",
- "relationships": [
+ "respondedTo": [
   {
-   "@id": "urn:uuid:5badf15e-578a-5fe4-b3b0-f86bd96c3f45",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1abeac34-1842-43a0-ba13-6447e4a366b4.jsonld",
-   "source": "https://www.euronews.com/2025/08/01/some-26-tech-companies-sign-up-to-eu-commissions-ai-code"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:27221cad-e82e-5c96-b7c3-b08debcb8603",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1abeac34-1842-43a0-ba13-6447e4a366b4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
-   "source": "https://www.euronews.com/2025/08/01/some-26-tech-companies-sign-up-to-eu-commissions-ai-code",
-   "explanation": "xAI signed only the Safety and Security chapter."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bd82cc48-07cd-42c7-af1f-2c68e1ffcac2.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8ab6cf56-a7a1-4b11-aa4d-2456b05ddbc4.jsonld"
   }
  ]
 }

@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "G20 trade and digital economy ministers",
  "jurisdiction": "Global",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:b2477153-b0af-5de3-95a0-12b8f9492db4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/280ea17a-3c19-456f-9d7a-37cc558b9a7b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33e9c4a2-07a1-4d14-856b-791213053747.jsonld",
-   "source": "http://www.g20.utoronto.ca/2019/2019-g20-trade.html"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ca9aa657-0c90-4848-bd5e-c318f1ca375c.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:9621733c-d193-5df2-9fc1-ebcdd72bda8d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33e9c4a2-07a1-4d14-856b-791213053747.jsonld",
-   "source": "http://www.g20.utoronto.ca/2019/2019-g20-trade.html",
-   "explanation": "The G20 AI Principles annexed to the Tsukuba statement are drawn from the OECD Recommendation on AI."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4d7e2612-b755-48cf-a302-e6a0fd9750eb.jsonld"
   }
  ]
 }

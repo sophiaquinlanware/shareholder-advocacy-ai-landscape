@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/68cbc916-18ad-48d5-ad21-96e4e838f2ef.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "68cbc916-18ad-48d5-ad21-96e4e838f2ef",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53a98449-24eb-47bd-bb5e-0ab7f016e916.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a350cca3-65fb-4126-87c8-957b2f23b091.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.responsibleinvestment.org/membership/working-groups/human-rights"
+  }
+ ]
+}

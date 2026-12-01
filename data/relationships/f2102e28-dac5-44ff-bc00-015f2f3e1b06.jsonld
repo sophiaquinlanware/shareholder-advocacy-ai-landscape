@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f2102e28-dac5-44ff-bc00-015f2f3e1b06.jsonld",
+ "@type": [
+  "vocab:Filing",
+  "vocab:Relationship"
+ ],
+ "uuid": "f2102e28-dac5-44ff-bc00-015f2f3e1b06",
+ "relation": "vocab:coFiler",
+ "relationLabel": "co-filer",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3f68ed18-2146-4983-bca6-d287accc0f61.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc9c170e-85ab-47cf-a43b-b7df68e6e59b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.boardroomalpha.com/meetings/meta-2026-annual-meeting"
+  }
+ ]
+}

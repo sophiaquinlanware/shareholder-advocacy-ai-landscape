@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/47495b02-3dd2-49c1-bc4f-abaf09d91554.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,15 +13,9 @@
  "source": "https://climateengagement.ca/governance/",
  "orgType": "coalition",
  "website": "https://riacanada.ca",
- "relationships": [
+ "objectOfEmployment": [
   {
-   "@id": "urn:uuid:d4c485ee-fd17-5471-90fa-4b449f7ac81f",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0e4bdbed-08e8-40db-883d-57bcfc0e2e5b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/47495b02-3dd2-49c1-bc4f-abaf09d91554.jsonld",
-   "source": "https://riacanada.ca/Web/AboutUs/Our-Team.aspx"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cd18a6d8-3bd7-4f56-b317-96c61132637f.jsonld"
   }
  ]
 }

@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0e55b7b5-763c-422c-8630-2fbf139a26f9.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -11,15 +12,14 @@
  "description": "Interfaith shareholder advocacy coalition that filed a 2023 Boeing proposal asking for a report on whether its climate lobbying aligns with its climate goals, which received 37.2% support.",
  "source": "http://www.3blmedia.com/news/early-proxy-season-results-shareholders-show-support-climate-transition-plan-proposals",
  "orgType": "coalition",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:a2dcd7fb-5082-584d-889e-9921e83bb504",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0e55b7b5-763c-422c-8630-2fbf139a26f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/45dcc892-8122-42ef-abc5-ad49372c6c34.jsonld"
   }
  ]
 }

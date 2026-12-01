@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,751 +13,243 @@
  "source": "https://www.iccr.org/digital-rights-and-ai-accountability/",
  "orgType": "coalition",
  "website": "https://www.iccr.org",
- "relationships": [
-  {
-   "@id": "urn:uuid:b16eaad0-356d-5091-8da6-129ad58c382c",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:ca434d5f-b5cb-50cb-a86f-ba83c635051a",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:46cea6e4-8063-5caf-9c5e-e70e8ed1125d",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:ccc99a8c-6eb1-5f4a-b253-d0cf0d7158cc",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:9a77ebcf-7968-54c5-8ae3-83be7e407439",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/29e174f6-6e10-45c5-b08c-35d02d88f51c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:0afb32ab-43a1-5443-9630-29dad982a82c",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d6b5faf-8afa-4ebe-a23c-e8a92e58f84a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:1383515f-2823-53a2-8961-5fbbdc07ca2c",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:28fdd80a-3ae5-5a32-9695-a0286f10065d",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:17489629-1055-58cd-a02b-4baf73c842e5",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:fcae58c7-f358-5887-b8f1-c4d7a741a045",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/16be214f-6624-4439-baf6-bde0d8c142a4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:4859d8d0-57ab-5960-8b24-45225e43c944",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ec089a1-8c9c-43fb-8e0a-16884b6851c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:a158f2e3-1cbb-5654-b35e-1472b062cc3a",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b46515a0-fa57-4100-b524-b527a4c3fa39.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:dc9c465a-5f3a-5606-a8d5-b635618bb094",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:a342a658-3f9e-5f74-9c51-84e9ea1165f2",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/08fe4ef8-7f82-4077-8208-9e10378f889d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:849f49ed-79ed-5573-a0a1-99f75890f3bd",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:7eedf75f-924c-575e-a435-c86f31722e42",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4ab94ab-be2e-4dc4-a329-516e67de943a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:5e33461d-089a-5e66-9495-0b5485df667e",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bad7df5-7cc1-4e1e-b314-624ce47038ed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:7854ac19-7817-588d-8c8f-f3e11ce2981c",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:c8423611-590c-54d7-a6e0-598646320c36",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a6917bf9-5265-4c8b-8bb8-a3dc7ea3398f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/member-directory/"
-  },
-  {
-   "@id": "urn:uuid:3a2aa7bf-a7a5-5af5-97fb-06e58efd8bd4",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://investorsforhumanrights.org/investor-actions-ict-engagement",
-   "note": "IAHR is an initiative of ICCR"
-  },
-  {
-   "@id": "urn:uuid:d7f744b7-67a8-524e-8625-d32cd3e286e1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2023/07/iccrs2023proxyresolutionsandvotingguide03.06.23.pdf",
-   "date": "2023-02",
-   "context": "ICCR's 2023 Proxy Resolutions and Voting Guide lists the resolution \"Data Operations in Human Rights Hotspots\" at Alphabet as filed by ICCR members, naming SumOfUs as lead sponsor and 5 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:b901e6e5-7259-5249-b69b-eb5782d1d0d5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2023/07/iccrs2023proxyresolutionsandvotingguide03.06.23.pdf",
-   "date": "2023-02",
-   "context": "ICCR's 2023 Proxy Resolutions and Voting Guide lists the resolution \"Human Rights Impact Assessment\" at Alphabet as filed by ICCR members, naming SHARE as lead sponsor and 1 co-filer in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:b6c41203-497f-5f7d-abba-ff2ad4a3db88",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2023/07/iccrs2023proxyresolutionsandvotingguide03.06.23.pdf",
-   "date": "2023-02",
-   "context": "ICCR's 2023 Proxy Resolutions and Voting Guide lists the resolution \"Improving Algorithmic Systems Disclosures\" at Alphabet as filed by ICCR members, naming Trillium Asset Management as lead sponsor and 5 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:7dc80cad-5325-5d52-a727-c380a29744b0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2023/07/iccrs2023proxyresolutionsandvotingguide03.06.23.pdf",
-   "date": "2023-02",
-   "context": "ICCR's 2023 Proxy Resolutions and Voting Guide lists the resolution \"Customer Due Diligence\" at Amazon as filed by ICCR members, naming American Baptist Home Mission Societies as lead sponsor and 3 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:60ee0019-bbb4-5571-8157-566e39705c2e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2023/07/iccrs2023proxyresolutionsandvotingguide03.06.23.pdf",
-   "date": "2023-02",
-   "context": "ICCR's 2023 Proxy Resolutions and Voting Guide lists the resolution \"Rekognition: Facial Recognition Technology\" at Amazon as filed by ICCR members, naming Harrington Investments as lead sponsor and 3 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:18d51369-e7cb-53ce-8958-6f3c7caf21b1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2023/07/iccrs2023proxyresolutionsandvotingguide03.06.23.pdf",
-   "date": "2023-02",
-   "context": "ICCR's 2023 Proxy Resolutions and Voting Guide lists the resolution \"HRIA - Meta Targeted Ads\" at Meta as filed by ICCR members, naming Mercy Investment Services as lead sponsor and 3 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:9829aa09-5279-5cd2-8699-443acd165890",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"AI Principles and Board Oversight\" at Alphabet as filed by ICCR members, naming Trillium Asset Management as lead sponsor and 4 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:4b4bd095-ba7c-5024-bfbc-81ce60408feb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"Report on Generative Artificial Intelligence Misinformation and Disinformation Risks\" at Alphabet as filed by ICCR members, naming Arjuna Capital as lead sponsor and 2 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:98f4824a-7559-5d4f-84d2-082c93e36b64",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"Report on Human Rights Impact of AI Driven Advertising Practices\" at Alphabet as filed by ICCR members, naming SHARE as lead sponsor and 3 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:ed763a27-b070-514a-b910-d43d9a8d7c69",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"Customer Due Diligence\" at Amazon as filed by ICCR members, naming American Baptist Home Mission Societies as lead sponsor and 4 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:e7e412ba-29ca-52cd-9c05-a28e70193def",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"Human Rights Impact of AI Deployment\" at Amazon as filed by ICCR members, naming AFL-CIO as lead sponsor and 2 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:e04d489e-23f2-537f-8de1-6434a7574394",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"Report on Generative Artificial Intelligence Misinformation and Disinformation Risks\" at Meta as filed by ICCR members, naming Arjuna Capital as lead sponsor and 2 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:75abb029-fded-5b2a-a35b-84471fb89763",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"Human Rights Impact Assessment\" at Meta as filed by ICCR members, naming Mercy Investment Services as lead sponsor in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:d908d746-9773-5f16-936a-e739a9a010d2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 Proxy Resolutions and Voting Guide lists the resolution \"AI Transparency Report\" at Apple as filed by ICCR members, naming AFL-CIO as lead sponsor in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:b9012765-80c5-5fa0-a619-13bf2bea6971",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2025/03/2025_ICCR_Proxy_Resolutions_and_Voting_Guide_Final_03.17.25.pdf",
-   "date": "2025-02",
-   "context": "ICCR's 2025 Proxy Resolutions and Voting Guide lists the resolution \"Report on Human Rights Impact of AI Driven Advertising Practices\" at Alphabet as filed by ICCR members, naming SHARE as lead sponsor and 6 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:7b94fba4-e5ad-5d67-9891-2d6fa7353ad7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2025/03/2025_ICCR_Proxy_Resolutions_and_Voting_Guide_Final_03.17.25.pdf",
-   "date": "2025-02",
-   "context": "ICCR's 2025 Proxy Resolutions and Voting Guide lists the resolution \"Report on Human Rights Risks in Conflict-Affected and High-Risk Areas\" at Alphabet as filed by ICCR members, naming Zevin Asset Management as lead sponsor in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:3a405ef1-e41d-5eea-a7c1-a564166eeece",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2025/03/2025_ICCR_Proxy_Resolutions_and_Voting_Guide_Final_03.17.25.pdf",
-   "date": "2025-02",
-   "context": "ICCR's 2025 Proxy Resolutions and Voting Guide lists the resolution \"Human Rights Impact of AI Deployment\" at Amazon as filed by ICCR members, naming AFL-CIO as lead sponsor in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:eed5dbda-f94a-5f7a-b91a-b0866aa9abfd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2025/03/2025_ICCR_Proxy_Resolutions_and_Voting_Guide_Final_03.17.25.pdf",
-   "date": "2025-02",
-   "context": "ICCR's 2025 Proxy Resolutions and Voting Guide lists the resolution \"Disclose Climate Transition Plan for Data Centers\" at Meta as filed by ICCR members, naming As You Sow as lead sponsor in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:93ead558-e54d-5b8e-aab7-21e49a66c095",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-02",
-   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Formal Oversight of AI Development and Deployment\" at Alphabet as filed by ICCR members, naming SHARE as lead sponsor in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:caf9c5f1-8b2a-5b32-98ea-a8fc6372ca6c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-02",
-   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Report on Generative Artificial Intelligence Misinformation and Disinformation Risks\" at Alphabet as filed by ICCR members, naming Vancity Investment Management as lead sponsor in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:4b6d0940-ba53-5a40-803b-5283450f3ca2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-02",
-   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Risks Arising From Gaps in Oversight of Customer/User Data Processed through Google\" at Alphabet as filed by ICCR members, naming Zevin Asset Management as lead sponsor and 7 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:fb252e62-b172-596c-b88e-81962e23eb7c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-02",
-   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Report on Climate Commitments Given Growing Data Center Energy Demand\" at Alphabet as filed by ICCR members, naming Trillium Asset Management as lead sponsor and 2 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:8325477c-00af-5d26-a69f-88269ed931a8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-02",
-   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Alignment of AI Sales and Development with Responsible AI Approach\" at Amazon as filed by ICCR members, naming American Baptist Home Mission Societies as lead sponsor and 9 co-filers in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:c37c6366-1040-502d-9704-f40622619acf",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-02",
-   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Report on Climate Commitments Given Growing Data Center Energy Demand\" at Amazon as filed by ICCR members, naming As You Sow and Mercy Investment Services as co-lead sponsors in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:d2943f2e-73fb-54a2-9be8-91cbcb11ea3c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-02",
-   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Board Oversight of Data Protection Assessment - AI Chatbots\" at Meta as filed by ICCR members, naming Mercy Investment Services as lead sponsor in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:9a5ce784-fcb7-50d6-9fe4-afb72d35ea71",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-02",
-   "context": "ICCR's 2026 Proxy Resolutions and Voting Guide lists the resolution \"Report on Climate Commitments Given Growing Data Center Energy Demand\" at Meta as filed by ICCR members, naming Presbyterian Church (USA) as lead sponsor and 1 co-filer in its index of leads and co-filers."
-  },
-  {
-   "@id": "urn:uuid:173dd4d7-d94b-5e71-880f-52871b9de310",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:madeTheCaseAt",
-   "relationLabel": "made the case at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://www.iccr.org/vote-your-proxies-see-2026s-proxy-memos-and-exempt-solicitations/",
-   "date": "2026-09",
-   "context": "ICCR's \"Vote Your Proxies\" page for 2026 lists an exempt solicitation on the Microsoft Human Rights Due Diligence / AI proposal for the 8 December 2026 meeting, posted 23 September 2026. The page names no filers."
-  },
-  {
-   "@id": "urn:uuid:bc8af37a-1431-517b-bcdc-d464bc223d1f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:madeTheCaseAt",
-   "relationLabel": "made the case at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
-   "source": "https://www.iccr.org/vote-your-proxies-see-2026s-proxy-memos-and-exempt-solicitations/",
-   "date": "2026-05",
-   "context": "ICCR's \"Vote Your Proxies\" page for 2026 lists a memo in support of a floor proposal asking Amazon to set up an AI advisory council, for the 20 May 2026 meeting, posted 13 May 2026. The page names no filers."
-  },
-  {
-   "@id": "urn:uuid:c2abb0df-be4a-5fb6-b6d5-9faa471c8f27",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-03",
-   "context": "ICCR's 2026 proxy resolutions guide lists a resolution asking NVIDIA to report the greenhouse gas emissions from use of its sold products, with status Filed, and its filer index names the lead filer and co-filer."
-  },
-  {
-   "@id": "urn:uuid:689e291b-7b86-5e23-9c49-ca4b7ea324a3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-03",
-   "context": "ICCR's 2026 proxy resolutions guide lists a resolution asking NVIDIA to publish the strategic rationale for its military sales and contracts, with status Filed, and its filer index names Open MIC as lead filer."
-  },
-  {
-   "@id": "urn:uuid:d36adcba-c2b5-533a-b0f9-062319c53cad",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:madeTheCaseAt",
-   "relationLabel": "made the case at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1cb184f6-e903-435a-94cf-f11787a19a42.jsonld",
-   "source": "https://www.iccr.org/vote-your-proxies-see-2026s-proxy-memos-and-exempt-solicitations/",
-   "date": "2026-05",
-   "context": "ICCR's 2026 proxy memos and exempt solicitations page lists a Palantir Human Rights Impact Assessment item, posted 05.20.26, annual meeting 06.03.26."
-  },
-  {
-   "@id": "urn:uuid:d1b8da71-8a1e-5d86-9f5d-eee8e7bc8aa4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3f1b292d-eb1e-4833-92b1-588dec3ef0f4.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 proxy guide lists an AI Transparency Report resolution at Netflix, asking for a public report on its use of AI and the board's role in overseeing it; its filer index names AFL-CIO as filer."
-  },
-  {
-   "@id": "urn:uuid:3d4653ed-ce22-5aec-89bc-ca315f49225b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bcabde1b-be1d-4459-afed-225e1fe4f3ac.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 proxy guide lists an AI Transparency Report resolution at Warner Bros., asking for a public report on its use of AI and the board's role in overseeing it; its filer index names AFL-CIO as filer."
-  },
-  {
-   "@id": "urn:uuid:28b1e905-2084-5d6c-ab83-e49442cc4220",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 proxy guide lists an AI Transparency Report resolution at Disney, asking for a public report on its use of AI and the board's role in overseeing it; its filer index names AFL-CIO as filer."
-  },
-  {
-   "@id": "urn:uuid:91543d88-4f0e-53f0-8f41-198f435b4692",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60101ad1-ccaf-44c3-b86d-62ee7b49f673.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
-   "date": "2024-02",
-   "context": "ICCR's 2024 proxy guide lists an AI Transparency Report resolution at Comcast, asking for a public report on its use of AI and the board's role in overseeing it; its filer index names AFL-CIO as filer."
-  },
-  {
-   "@id": "urn:uuid:d23894fa-df5c-5165-bc4b-e10567303092",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d19c4d-61cb-4dcd-8750-d100abbf2cff.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2025/03/2025_ICCR_Proxy_Resolutions_and_Voting_Guide_Final_03.17.25.pdf",
-   "date": "2025-03",
-   "context": "ICCR's 2025 proxy guide lists a resolution asking Southern Company to disclose the assumptions behind relying on fossil fuels, citing load growth driven by manufacturing and data center expansion; its filer index names As You Sow."
-  },
-  {
-   "@id": "urn:uuid:ae72c161-223d-5129-b82b-a7e8de740acb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d19c4d-61cb-4dcd-8750-d100abbf2cff.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-03",
-   "context": "ICCR's 2026 proxy guide lists a resolution asking Southern Company to report on safeguards against shifting the costs of new data center infrastructure to residential customers and small businesses; its filer index names As You Sow, Adrian Dominican Sisters and Mercy Investment Services."
-  },
-  {
-   "@id": "urn:uuid:096bb0ed-08e5-59cf-924e-b056f6d5766a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2025/03/2025_ICCR_Proxy_Resolutions_and_Voting_Guide_Final_03.17.25.pdf",
-   "date": "2025-03",
-   "context": "ICCR's 2025 proxy guide lists a resolution asking Digital Realty Trust to report quantitative water use reduction targets by data center location; its filer index names Zevin Asset Management."
-  },
-  {
-   "@id": "urn:uuid:fcc926d2-5b1e-5e70-b824-67efe09bb4a3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-03",
-   "context": "ICCR's 2026 proxy guide lists a resolution asking Digital Realty to disclose region-level water risk and water intensity metrics, noting AI accounted for 50% of bookings as of Q3 2025; its filer index names NorthStar Asset Management and Proxy Impact."
-  },
-  {
-   "@id": "urn:uuid:66bad7fb-f92c-57cc-b3d8-3295ff113292",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f40974d9-09c0-4f54-963d-e7f7f26d06de.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:db9705c7-f51b-5d7b-9bf4-4e3f7446e162",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7f901e2b-2dd6-4d65-8905-888c06cc3d40.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:464c67ef-9ba4-51d3-8c77-f2dafb69796c",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f5f86dc-967b-46e5-9e2b-beda5e144c00.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:93588699-71e4-565e-9e2d-184bfea08aab",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6e1aa50-c1e2-4feb-8eed-9ab033ace6cb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:0da1036a-dece-52f8-9f9b-7ae3b179efde",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cedd7822-fe3d-4600-a82f-73d4b1ba0ebe.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:5de1d8e7-16c7-5a10-a64c-851fc35e15f0",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/43b0003b-da66-4281-8f4a-b34fe66e3155.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:b88c069a-9b5b-5963-a26c-0cf9c901247a",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0236ee0-6ae6-4b2d-9280-5e9751ada3f7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:3e28a0de-9198-541d-9416-73f0da1a4f01",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e6eeb81-7629-4e99-b091-ff116b587f96.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:65cd6cec-8300-56c5-9d54-0d0c2d8bda68",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/955a607d-b422-47e3-966c-def33e115b0f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:50afdc62-3e15-52ba-a371-5c552f896b4f",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e615a476-6363-40ab-b9f6-7d9986a6cf50.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:9a119190-7382-59e0-8443-8b53aa5da7ae",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e617c390-7135-454b-9a51-8c93fa2f8cd5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:d053e676-ea4b-504d-a1fb-5a1eecb212a4",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2f5c0e1d-1f92-4556-9ee0-e3d4854db7d1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:63bdcbce-44b8-50f3-8886-30d7504ff9d7",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/18d813ed-2d6b-45d8-9401-d03b5ed0ba3d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://www.iccr.org/our-team/"
-  },
-  {
-   "@id": "urn:uuid:16095544-b4f1-5196-b607-9f9e412514f8",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6bc79a55-f7d4-4074-a5fd-10aa41444a67.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "source": "https://iccrconference.org/speakers/pia-garavaglia"
-  },
-  {
-   "@id": "urn:uuid:dc834aa3-b3a0-5bc3-a35f-adbf60ea3e58",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0229ca9-2386-49e0-b7e8-82352b6c29bb.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925010874/j724252px14a6g.htm"
+ "listsMemberFilingAt": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3f1b292d-eb1e-4833-92b1-588dec3ef0f4.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bcabde1b-be1d-4459-afed-225e1fe4f3ac.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60101ad1-ccaf-44c3-b86d-62ee7b49f673.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d19c4d-61cb-4dcd-8750-d100abbf2cff.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld"
+  }
+ ],
+ "madeTheCaseAt": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1cb184f6-e903-435a-94cf-f11787a19a42.jsonld"
+  }
+ ],
+ "supported": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0229ca9-2386-49e0-b7e8-82352b6c29bb.jsonld"
+  }
+ ],
+ "hasCoalitionActivity": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1f14af1b-cb83-4ad4-9807-3300f7cd2da4.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/21d2b191-cb87-4b53-a13f-51fcc94e1c06.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3d8085b1-b59f-41dd-81bf-18581ee41565.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/46554932-8da6-4fcb-a606-c10b7e7bb33c.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4c9cb07b-ac08-4033-b39d-3674169c5bd1.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4dc324f5-5aaf-4873-82c9-54d8190f0e5e.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5879546f-df20-4582-9e83-eece9f88f84d.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5c99cc1d-80c8-49ed-bee0-3e984357c287.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5ec0b0cf-997c-43ff-963e-9fcb224ac6ab.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6c770446-ac1c-49af-9683-77b20ef928b3.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7072d1b1-3880-4d5c-be16-157d3151ae0f.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/75e355f5-1cb5-4e48-9f7a-dca08810d513.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7d5e11b8-c48c-42c5-8ef7-8a4acf57e7a5.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7e91c941-6202-4c8e-b8df-3bbbf377aea6.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/85039295-2065-4711-92fd-a13ea33f3412.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/896f9f0e-efc2-48d3-8a26-319ae9645b83.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8abf3bef-14d4-4275-8c0c-aa2ed8fc4c37.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8f4c4559-2f11-4b00-a50f-0f79046cab88.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9a2bf43d-f6ec-4a43-9f3f-ad4fc219b693.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/acc79157-4c3f-4086-b46b-ad0286e874fe.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b598da3c-d5bc-4669-92e1-9d5a1b2422f5.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/eaf16c32-d791-40bb-8922-15efbc868a28.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ef1a5dbf-bc04-4b64-98e1-181eacde9c63.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f56bf4e6-2143-445c-b8c2-fbe7421eb793.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fcc32f1c-5153-4ddb-9080-244ff1593ad1.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1c399688-78f2-40ba-b3cb-895760899108.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3c9b654c-faa8-41e0-8cc9-578382a88b1b.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/448421cb-4bb0-4cca-a847-ac80855c89a9.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/46bb6a59-83c1-44b0-bc40-6891157ad9d9.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/55f90ea9-58a9-4f42-93f6-a84ec5deb9eb.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5acf2b7e-34fd-47fc-9bc5-77c3d4088cc2.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5ff30e0a-f7a7-4cb3-9b55-2b20cd0d7e48.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/66191ad6-15f7-4ab9-b707-d373fd9c7628.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/66f10ced-35d1-4b61-9439-440e1367d180.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8f875aeb-117b-46b5-9225-bb27d9c94b9e.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b7d8ee6e-9176-4d41-a5cb-df5cab55d0df.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/be53ab8d-11d6-46b0-bbad-ef3ad50489bf.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c5eec4ba-2b55-469c-b5c4-14ecc0c9d13c.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d9051516-d938-45a3-947e-9903f45e5e93.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fd784d5f-afa0-4043-a4c1-88a56328ff45.jsonld"
+  }
+ ],
+ "objectOfMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/06d51816-1e4b-4d3b-b0d7-9ee66b2aa343.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/12b57cf4-072b-48a0-8fae-ead21aec701f.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1be23017-234c-4930-9960-83549843f75a.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2b44f73f-abc2-4a3b-960c-eea7787d71be.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3a702b6a-f064-4db7-9d3f-b9071cf31e29.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3cd9a9da-a9b2-4092-89eb-407760466826.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4b97d49e-bd37-412f-a5ac-2503c3e468ad.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/547f52d9-72d1-479f-b8b1-7d22c01221d1.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5707867e-fa6a-4a08-a6c8-1e2d6ead2308.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5d5619f3-2493-4b90-9c7d-f239f7496dff.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/724f4355-85fb-49df-a8b1-07a765438d11.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7d515e26-83a7-4912-b124-d1dd2d4c8517.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8364498e-5e02-4aa5-8746-4048f532e1a0.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/85589eb2-87e4-446d-9e51-d4abf3fb37e5.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8f0e8eb1-e42b-4929-9462-bd50d678aa2b.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9aaf438f-f65b-464c-8881-5a6af8878dcd.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a231b466-3de1-4397-854e-785b70b9a8c1.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ab0beff5-08b4-448f-9a1f-0a19ce2fed1d.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c220569c-9263-48f5-898a-4cc58ac4d3f0.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e825c2eb-794d-4a08-927c-f29b535999b5.jsonld"
   }
  ]
 }

@@ -13,35 +13,22 @@
  "orgName": "Investor Alliance for Human Rights",
  "aiFocus": "Leads Alliance tech & human rights / Digital Rights and AI work",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:55b9a280-288f-5d91-be04-84ea3b696cb1",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/448eedf9-adf6-411d-b3e0-d1e901fecd0d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
-   "source": "https://investorsforhumanrights.org/stacey-cram"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/190430fb-e7c7-4aa2-aec4-602556722f27.jsonld"
+  }
+ ],
+ "objectOfProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/55892274-56d6-486b-b02d-26acf8992208.jsonld"
   },
   {
-   "@id": "urn:uuid:2cd065e8-c421-5b1e-944c-e72af8064244",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5a53bab2-35f2-4a70-bc36-a3d4b80e435b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/448eedf9-adf6-411d-b3e0-d1e901fecd0d.jsonld",
-   "source": "https://investorsforhumanrights.org/staff",
-   "context": "Listed together on organization's published team/staff page"
-  },
-  {
-   "@id": "urn:uuid:575361f3-7ba9-5447-9ed9-9f927e3a5990",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f40974d9-09c0-4f54-963d-e7f7f26d06de.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/448eedf9-adf6-411d-b3e0-d1e901fecd0d.jsonld",
-   "source": "https://www.iccr.org/our-team/",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bbd4088b-a06b-40f5-b98a-f7ba33b81ff3.jsonld"
   }
  ]
 }

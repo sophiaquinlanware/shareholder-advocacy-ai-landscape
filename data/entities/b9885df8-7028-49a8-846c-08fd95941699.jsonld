@@ -13,15 +13,14 @@
  "orgName": "Washington State Investment Board (WSIB)",
  "aiFocus": "Her CEO letter in WSIB's 2025 Sustainability Report names AI as a systemic investment theme and says WSIB is working to understand its material impacts on portfolio companies",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:10124479-4b9b-5272-94eb-4eb2ed7d672d",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b9885df8-7028-49a8-846c-08fd95941699.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb5012a4-ec2c-49ff-83a0-fe68c22dee09.jsonld",
-   "source": "https://sib.wa.gov/docs/reports/sustainability/2025.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb5012a4-ec2c-49ff-83a0-fe68c22dee09.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1cbb4a17-9f9b-4b41-87a2-97794126f4cb.jsonld"
   }
  ]
 }

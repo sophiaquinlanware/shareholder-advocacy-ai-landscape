@@ -14,25 +14,14 @@
  "kind": "rule",
  "actor": "Cyberspace Administration of China",
  "jurisdiction": "China",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:6cc6e073-d8d1-5e5a-addd-4ecb366c930a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/85af570d-12f9-4d16-94e5-5d80bbb113c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11fef9ea-eaee-4477-840e-f67be48f875b.jsonld",
-   "source": "https://www.cac.gov.cn/2026-04/28/c_1779119736411711.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2e04bf43-3bdf-4fac-90b9-7759c675413e.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:ddadf6a5-244a-53bb-bc80-de6ad5f4e063",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11fef9ea-eaee-4477-840e-f67be48f875b.jsonld",
-   "source": "https://www.cac.gov.cn/2026-04/28/c_1779119736411711.htm",
-   "explanation": "The CAC said the three platforms violated the labeling measures, among other rules."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/41ecbf86-4ceb-4af2-8571-fbc48cea273a.jsonld"
   }
  ]
 }

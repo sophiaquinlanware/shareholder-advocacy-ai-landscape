@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6a0b0513-a3f7-4b94-8551-55f0419b5218.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "6a0b0513-a3f7-4b94-8551-55f0419b5218",
  "siteId": "org-selc",
@@ -16,19 +16,14 @@
   "environment and data centers"
  ],
  "website": "https://www.selc.org",
- "relationships": [
+ "publishedCritiqueOf": [
   {
-   "@id": "urn:uuid:82dd50da-8a1b-5725-a153-efdd35a6ec35",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6a0b0513-a3f7-4b94-8551-55f0419b5218.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d19c4d-61cb-4dcd-8750-d100abbf2cff.jsonld",
-   "source": "https://www.selc.org/news/southern-companys-fossil-fuel-gamble/",
-   "quote": "The only guarantee is a dirtier South",
-   "date": "2025-12-12",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/27d19c4d-61cb-4dcd-8750-d100abbf2cff.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5d190bde-3281-4bf6-bb43-8a640dd7ecc7.jsonld"
   }
  ]
 }

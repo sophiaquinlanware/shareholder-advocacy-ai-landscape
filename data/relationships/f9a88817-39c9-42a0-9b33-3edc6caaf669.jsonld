@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f9a88817-39c9-42a0-9b33-3edc6caaf669.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "f9a88817-39c9-42a0-9b33-3edc6caaf669",
+ "relation": "vocab:citedBy",
+ "relationLabel": "cited by",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c2ab58fd-44bd-4dbf-832c-9c6c802e1fdb.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://openai.com/global-affairs/letter-to-governor-newsom-on-harmonized-regulation",
+   "explanation": "OpenAI proposed California treat EU code signatories as compliant with state rules."
+  }
+ ]
+}

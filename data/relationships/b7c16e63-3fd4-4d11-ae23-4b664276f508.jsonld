@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b7c16e63-3fd4-4d11-ae23-4b664276f508.jsonld",
+ "@type": [
+  "vocab:CoalitionActivity",
+  "vocab:Relationship"
+ ],
+ "uuid": "b7c16e63-3fd4-4d11-ae23-4b664276f508",
+ "relation": "vocab:focusCompanyOf",
+ "relationLabel": "focus company of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6f640afe-0bc9-456b-b769-3572c81b946c.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://investorsforhumanrights.org/sites/default/files/attachments/2025-12/List%20of%20RDR%20engagement%20companies%20Dec%202025.pdf",
+   "context": "Apple is on the Investor Alliance for Human Rights list of technology companies it engages, based on the 2025 Ranking Digital Rights Big Tech Score Card. The list names no investors.",
+   "activity": "coalition campaign",
+   "topic": "digital rights engagement (Ranking Digital Rights Big Tech Scorecard)"
+  }
+ ],
+ "date": {
+  "@value": "2025-12",
+  "@type": "xsd:gYearMonth"
+ }
+}

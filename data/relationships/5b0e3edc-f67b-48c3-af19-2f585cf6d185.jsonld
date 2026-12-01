@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5b0e3edc-f67b-48c3-af19-2f585cf6d185.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "5b0e3edc-f67b-48c3-af19-2f585cf6d185",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e0f60c5-326c-430a-9143-22e07e57414b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.legislation.gov.uk/ukpga/2023/50/contents"
+  }
+ ]
+}

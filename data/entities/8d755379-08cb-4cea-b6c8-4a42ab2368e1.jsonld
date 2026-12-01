@@ -11,42 +11,25 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm",
  "orgType": "faith-based investor",
  "website": "https://www.wespath.org",
- "relationships": [
+ "supported": [
   {
-   "@id": "urn:uuid:e4ea4d85-19ce-5f8c-84d8-180b30dcf6ee",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2f54c11b-f649-4465-9d15-85cd9e9b08cd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d755379-08cb-4cea-b6c8-4a42ab2368e1.jsonld",
-   "source": "https://www.wespath.org/about-wespath/our-team/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/aa505081-0f25-489b-ab1c-ebf49fb0bd6d.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/291d6815-313a-4490-a706-383679a407b0.jsonld"
   },
   {
-   "@id": "urn:uuid:b9180516-16fe-5227-9992-0bd6dd125f49",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/47cc1b7d-adf2-4641-807b-5e604a875c66.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d755379-08cb-4cea-b6c8-4a42ab2368e1.jsonld",
-   "source": "https://www.wespath.org/about-wespath/our-team/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5aa98aac-bae4-48e9-adbc-efec095db47b.jsonld"
   },
   {
-   "@id": "urn:uuid:afbc1e08-b96b-5fa4-b8ef-4ffa4bc015ab",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1f75ff6a-fdd3-42c5-b28e-bde8a3b203de.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d755379-08cb-4cea-b6c8-4a42ab2368e1.jsonld",
-   "source": "https://iccrconference.org/speakers/meagan-tenety"
-  },
-  {
-   "@id": "urn:uuid:a6e2d41f-958e-5ca7-a5f7-e153ce02dfc8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d755379-08cb-4cea-b6c8-4a42ab2368e1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f390ac55-8cbf-4a21-8d58-7112e6877739.jsonld"
   }
  ]
 }

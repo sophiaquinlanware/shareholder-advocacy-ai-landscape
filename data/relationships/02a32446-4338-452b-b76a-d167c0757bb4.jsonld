@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/02a32446-4338-452b-b76a-d167c0757bb4.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "02a32446-4338-452b-b76a-d167c0757bb4",
+ "relation": "vocab:issued",
+ "relationLabel": "issued",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/441a3d06-5838-4aef-9f8c-64b9bea71fd3.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1adadcbe-c6e6-4b04-8f93-9612ecf35542.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.unesco.org/en/legal-affairs/recommendation-ethics-artificial-intelligence"
+  }
+ ]
+}

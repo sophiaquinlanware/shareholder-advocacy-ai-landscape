@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "President Trump",
  "jurisdiction": "US federal",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:65d74f0d-cb60-5a69-9c5a-d8fe30d313d8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4d1d8ea-25a3-4007-ab38-ab8ad0e718e7.jsonld",
-   "source": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/html/2025-14218.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d72753cd-e052-46b3-a05b-98f6c3dc94fc.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:ddf31391-3c6e-5194-9593-8ee85182308c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4d1d8ea-25a3-4007-ab38-ab8ad0e718e7.jsonld",
-   "source": "https://www.jonesday.com/en/insights/2025/08/white-house-issues-executive-orders-on-ai-action-plan",
-   "explanation": "The AI export order was issued with the Action Plan to carry out its diplomacy pillar."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/20c4b67e-c6b1-432d-b6e7-438ac8b61187.jsonld"
   }
  ]
 }

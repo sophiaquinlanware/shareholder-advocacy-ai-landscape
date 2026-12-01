@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/003ace5b-bce2-42a1-85bb-3bebe27ebded.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,24 +13,12 @@
  "source": "https://investorforum.org.uk/who-we-are/",
  "orgType": "coalition",
  "website": "https://investorforum.org.uk",
- "relationships": [
+ "objectOfEmployment": [
   {
-   "@id": "urn:uuid:9a6712dc-3828-5416-889a-9f6c962e35a3",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e3a785ff-66ec-4ef9-beb8-cebff18acde7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/003ace5b-bce2-42a1-85bb-3bebe27ebded.jsonld",
-   "source": "https://investorforum.org.uk/who-we-are/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/687be15d-d432-4814-a321-097261d39b1a.jsonld"
   },
   {
-   "@id": "urn:uuid:c938bd8c-268d-573f-b1f6-4e600ef4e604",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f569314d-518c-4123-bf4a-9f47101d6b8d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/003ace5b-bce2-42a1-85bb-3bebe27ebded.jsonld",
-   "source": "https://investorforum.org.uk/who-we-are/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cc973f31-994d-4b31-aad3-e1b2933a58bd.jsonld"
   }
  ]
 }

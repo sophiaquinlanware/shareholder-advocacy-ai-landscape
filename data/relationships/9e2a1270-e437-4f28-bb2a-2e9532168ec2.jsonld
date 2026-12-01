@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9e2a1270-e437-4f28-bb2a-2e9532168ec2.jsonld",
+ "@type": [
+  "vocab:Signature",
+  "vocab:Relationship"
+ ],
+ "uuid": "9e2a1270-e437-4f28-bb2a-2e9532168ec2",
+ "relation": "vocab:signed",
+ "relationLabel": "signed",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7fe4b6ee-81b4-486d-a04f-8aa54635f9ac.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.thorn.org/press-releases/thorn-atih-generative-ai-principles/",
+   "note": "Named in Thorn's list of committing companies.",
+   "quote": "Anthropic, Civitai, Google, Meta, Metaphysic, Microsoft, Mistral AI, OpenAI, and Stability AI",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-04-23",
+  "@type": "xsd:date"
+ }
+}

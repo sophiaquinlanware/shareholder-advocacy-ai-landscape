@@ -14,44 +14,30 @@
  "kind": "rule",
  "actor": "European Union",
  "jurisdiction": "EU",
- "relationships": [
+ "restricts": [
   {
-   "@id": "urn:uuid:65ce27d8-210c-52e0-9f63-f2e74d6c5e8a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
-   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld"
   },
   {
-   "@id": "urn:uuid:ca2117f8-cdd6-58fd-884a-d5dc11ceb9d6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8f17845-fac5-49f8-a680-16a962bae99a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
-   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/06eb7cec-b6a5-4379-bc44-08830b92ba9c.jsonld"
   },
   {
-   "@id": "urn:uuid:9826dc7d-c444-57f0-b348-6a7b861acd0b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:restricts",
-   "relationLabel": "restricts",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/691d339d-b8b7-47c4-83f6-1b8d29738b5c.jsonld",
-   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal",
-   "explanation": "Raised CSRD thresholds to over 1,000 employees and 450 million euros turnover."
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9a859157-e81b-4059-a566-da02c00329a6.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:db9097fb-e902-5957-9386-4505341ec21f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:restricts",
-   "relationLabel": "restricts",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bd47271-5ce2-4c73-8ffd-10a2b20678cc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/90df8d85-36fd-4587-952b-b4108db26b55.jsonld",
-   "source": "https://www.lw.com/en/insights/EU-Sustainability-Omnibus-Published-in-the-Official-Journal",
-   "explanation": "Narrowed CSDDD scope, removed the climate transition plan duty and set application for July 2029."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7ff42949-6af1-4960-ac2b-b54d4542615a.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/97390f46-ec39-41f1-80db-871bdabc9bbc.jsonld"
   }
  ]
 }

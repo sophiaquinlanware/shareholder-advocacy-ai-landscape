@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9dd410a7-4c31-43ff-86a6-9e49891eccaa.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "9dd410a7-4c31-43ff-86a6-9e49891eccaa",
  "siteId": "org-tech-oversight-project",
@@ -18,48 +18,26 @@
   "consumer protection"
  ],
  "website": "https://techoversight.org/",
- "relationships": [
+ "publishedCritiqueOf": [
   {
-   "@id": "urn:uuid:076b3831-856a-5b65-b88f-acfc18487cbb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9dd410a7-4c31-43ff-86a6-9e49891eccaa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://techoversight.org/2025/09/16/chatbot-hearing",
-   "quote": "trillion-dollar Big Tech companies are pouring millions into campaigns to scare lawmakers out of protecting the very kids Google, OpenAI, and Meta hurt",
-   "date": "2025-09-16",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Statement after a Senate Judiciary Committee hearing on chatbots and minors."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
   },
   {
-   "@id": "urn:uuid:be06d71c-e355-574b-86d3-c5c7d18789ff",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9dd410a7-4c31-43ff-86a6-9e49891eccaa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://techoversight.org/2025/09/16/chatbot-hearing",
-   "quote": "trillion-dollar Big Tech companies are pouring millions into campaigns to scare lawmakers out of protecting the very kids Google, OpenAI, and Meta hurt",
-   "date": "2025-09-16",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Statement after a Senate Judiciary Committee hearing on chatbots and minors."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld"
   },
   {
-   "@id": "urn:uuid:39228830-1f16-5d18-91cb-8a5ea307a29a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:publishedACritiqueOf",
-   "relationLabel": "published a critique of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9dd410a7-4c31-43ff-86a6-9e49891eccaa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
-   "source": "https://techoversight.org/2025/09/16/chatbot-hearing",
-   "quote": "trillion-dollar Big Tech companies are pouring millions into campaigns to scare lawmakers out of protecting the very kids Google, OpenAI, and Meta hurt",
-   "date": "2025-09-16",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Statement after a Senate Judiciary Committee hearing on chatbots and minors."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/230845e4-a8b0-46a5-8605-ec6f145f5483.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/42d06205-f6b6-412a-bdaf-b9d6be5355b9.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/43b4474f-f342-4070-960b-58000bec7e60.jsonld"
   }
  ]
 }

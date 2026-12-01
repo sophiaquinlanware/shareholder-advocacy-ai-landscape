@@ -14,25 +14,19 @@
  "kind": "response",
  "actor": "Google",
  "jurisdiction": "EU",
- "relationships": [
+ "respondedTo": [
   {
-   "@id": "urn:uuid:eda99b40-4910-5f2d-b826-e9ec8f53dd98",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/912e01af-1493-4e71-9f83-5a0bce4de09f.jsonld",
-   "source": "https://blog.google/around-the-globe/google-europe/eu-ai-code-practice/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:6047408d-4386-5d50-815b-b5cb38355d1d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/912e01af-1493-4e71-9f83-5a0bce4de09f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
-   "source": "https://blog.google/around-the-globe/google-europe/eu-ai-code-practice/",
-   "explanation": "Google committed to sign the code."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8278a329-7547-472a-920d-b321c9f31d3b.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7336ad54-f0d1-4e37-b9b6-4aefa0559fe2.jsonld"
   }
  ]
 }

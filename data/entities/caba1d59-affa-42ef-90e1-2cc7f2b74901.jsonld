@@ -11,15 +11,14 @@
  "source": "https://www.tulipshare.com",
  "orgType": "impact/ESG asset manager",
  "website": "https://www.tulipshare.com",
- "relationships": [
+ "leadFiler": [
   {
-   "@id": "urn:uuid:e20109e7-4844-5e5a-b0ab-fe98542dcc3d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/caba1d59-affa-42ef-90e1-2cc7f2b74901.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e2dffa4-6782-4bf9-a8ce-78cb17299dd2.jsonld",
-   "source": "https://www.minerva.info/post/apple-shareholders-stunted-proposals-plummet-as-sec-shift-bites"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e2dffa4-6782-4bf9-a8ce-78cb17299dd2.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a4469d3e-2cd9-490b-86c8-62b4a77a4aee.jsonld"
   }
  ]
 }

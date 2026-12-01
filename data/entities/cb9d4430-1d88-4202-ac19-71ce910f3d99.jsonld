@@ -14,25 +14,14 @@
  "kind": "rule",
  "actor": "Ofcom",
  "jurisdiction": "UK",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:72c4734f-f75c-5cad-a776-8402be234d8e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/666c34da-4d1a-474d-903d-6a1d4858f5e6.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb9d4430-1d88-4202-ac19-71ce910f3d99.jsonld",
-   "source": "https://www.ofcom.org.uk/online-safety/protecting-children/online-age-checks-must-be-in-force-from-tomorrow"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9bc11775-273c-4914-bb0b-d99fcceb227a.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:77177bb0-cc89-550c-95f2-8dc02668857a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:enables",
-   "relationLabel": "enables",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb9d4430-1d88-4202-ac19-71ce910f3d99.jsonld",
-   "source": "https://www.ofcom.org.uk/online-safety/protecting-children/online-age-checks-must-be-in-force-from-tomorrow",
-   "explanation": "The children's codes are made under the Online Safety Act."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7bc61142-ff7e-4440-addb-0c8db03eb2bb.jsonld"
   }
  ]
 }

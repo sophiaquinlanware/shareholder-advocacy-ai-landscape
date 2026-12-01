@@ -14,35 +14,25 @@
  "kind": "rule",
  "actor": "Commerce Department, Bureau of Industry and Security",
  "jurisdiction": "US federal",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:5c8c2124-b48d-5891-a23f-a45c695a590c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
-   "source": "https://www.federalregister.gov/documents/2025/01/15/2025-00636/framework-for-artificial-intelligence-diffusion"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/872f5360-36cf-404e-a5bc-7e6ce892d7d6.jsonld"
   },
   {
-   "@id": "urn:uuid:efa50e5e-e3fe-5373-843a-8c331708e8f3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/872f5360-36cf-404e-a5bc-7e6ce892d7d6.jsonld",
-   "source": "https://www.bis.gov/press-release/department-commerce-announces-rescission-biden-era-artificial-intelligence-diffusion-rule-strengthens",
-   "explanation": "Commerce rescinded the rule before its May 15, 2025 compliance date and promised a replacement."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/89fc1739-6bfb-43e8-bc6b-8f7c84339ab4.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/36cfe66f-e2e0-4add-a87d-87a3a5973b27.jsonld"
   },
   {
-   "@id": "urn:uuid:6e1ced9c-a976-57ff-87c7-c142d7f2e63c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/89fc1739-6bfb-43e8-bc6b-8f7c84339ab4.jsonld",
-   "source": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
-   "explanation": "The November 2026 rule formally removes most of the AI Diffusion Rule, including its model weight controls."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/603d2c6e-c183-47a6-82d7-f9241af9173a.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3497dd5b-04e4-47f2-b105-3017be05f9ee.jsonld"
   }
  ]
 }

@@ -13,15 +13,14 @@
  "orgName": "SHARE (Shareholder Association for Research and Education)",
  "aiFocus": "Directs SHARE's shareholder advocacy on human rights, decent work, corporate lobbying and supply chain due diligence; no individually sourced AI filing found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:302d09cb-64f4-5314-8aba-7aa2edda3eff",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fedadbed-48b7-46ba-9f25-dc9f6d22c276.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
-   "source": "https://share.ca/about/team/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2d0fed68-3c47-4fe6-bd3d-6c32f424ba05.jsonld"
   }
  ]
 }

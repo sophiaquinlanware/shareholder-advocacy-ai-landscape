@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8278a329-7547-472a-920d-b321c9f31d3b.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "8278a329-7547-472a-920d-b321c9f31d3b",
+ "relation": "vocab:respondedTo",
+ "relationLabel": "responded to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/912e01af-1493-4e71-9f83-5a0bce4de09f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://blog.google/around-the-globe/google-europe/eu-ai-code-practice/",
+   "explanation": "Google committed to sign the code."
+  }
+ ]
+}

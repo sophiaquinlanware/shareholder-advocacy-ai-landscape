@@ -12,25 +12,24 @@
  "title": "Founder & Chief Executive Officer",
  "orgName": "NorthStar Asset Management",
  "verified": "2026-08",
- "relationships": [
+ "colleague": [
   {
-   "@id": "urn:uuid:9e24aa23-aa4a-5504-9176-f1eee247040c",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b9bc0e7-a52a-471c-87b8-61306d4d5419.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld",
-   "source": "https://northstarasset.com/team/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/641a24c8-0ace-411c-9d2c-784581626f85.jsonld"
+  }
+ ],
+ "worksAt": [
   {
-   "@id": "urn:uuid:3103fe63-fc48-56a5-a042-cc8121123c07",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b9bc0e7-a52a-471c-87b8-61306d4d5419.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/641a24c8-0ace-411c-9d2c-784581626f85.jsonld",
-   "source": "https://northstarasset.com/team/",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7a73240-04bc-46ad-b84d-4f86c4784056.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/05e25acf-247d-4102-9763-2644e56f2223.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cc93bea9-95d8-4749-a0eb-400efb5c0741.jsonld"
   }
  ]
 }

@@ -14,35 +14,24 @@
  "kind": "policy",
  "actor": "National Cybersecurity Standardization Technical Committee (TC260)",
  "jurisdiction": "China",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:1a9e0140-daf6-5df6-92de-c547fd552410",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b138cef6-0929-4af9-8140-125181b1c389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74132157-9878-49f6-9ffc-c5670064bed5.jsonld",
-   "source": "https://www.cac.gov.cn/2024-09/09/c_1727567886199789.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2843cabc-b22e-4ed7-90ad-1f70a7deb5a2.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:8392ff0d-6471-59bd-b78e-c19a2d0f68b4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e5e8f890-96a2-4090-8456-a9ec8dd2931b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74132157-9878-49f6-9ffc-c5670064bed5.jsonld",
-   "source": "https://www.cac.gov.cn/2024-09/09/c_1727567886199789.htm",
-   "explanation": "The CAC said TC260 drafted the framework to implement the Global AI Governance Initiative."
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f8bf9e53-e84f-4a3d-ad5a-762ac9fb0621.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:99a7a616-3843-55e8-a515-0bec496370ff",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/74132157-9878-49f6-9ffc-c5670064bed5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2843cabc-b22e-4ed7-90ad-1f70a7deb5a2.jsonld",
-   "source": "https://www.cac.gov.cn/2025-09/15/c_1759653448369123.htm",
-   "explanation": "Framework 2.0 builds on the 2024 framework."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/993b3553-3f68-43cf-b13e-77f20b8ed8e4.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4d164b6a-e327-44bb-816d-82adeaa0dff8.jsonld"
   }
  ]
 }

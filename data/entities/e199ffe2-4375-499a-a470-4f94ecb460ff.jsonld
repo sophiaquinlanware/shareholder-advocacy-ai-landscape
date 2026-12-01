@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e199ffe2-4375-499a-a470-4f94ecb460ff.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,24 +12,24 @@
  "source": "https://digital-strategy.ec.europa.eu/en/policies/ai-office",
  "jurisdiction": "EU",
  "website": "https://digital-strategy.ec.europa.eu/en/policies/ai-office",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:8c827fcb-a834-5104-92b8-44cd68731c43",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e199ffe2-4375-499a-a470-4f94ecb460ff.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/policies/ai-office"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld"
+  }
+ ],
+ "partOf": [
   {
-   "@id": "urn:uuid:34d506f9-950d-5301-8fa9-656dda250cfb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e199ffe2-4375-499a-a470-4f94ecb460ff.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/policies/gpai-code-practice"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/02344c17-73aa-476f-84e9-94cb83802ca1.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b0ebe5e7-2222-40bc-8bb9-717165080fed.jsonld"
   }
  ]
 }

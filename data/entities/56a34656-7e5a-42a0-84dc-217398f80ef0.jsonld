@@ -14,25 +14,19 @@
  "kind": "campaign",
  "actor": "Parnassus Investments",
  "jurisdiction": "US federal",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:f178b2ec-af47-5f5d-86ac-7c0d3af7e5de",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/56a34656-7e5a-42a0-84dc-217398f80ef0.jsonld",
-   "source": "https://www.parnassus.com/updates/article/the_new_imperative_of_responsible_ai"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fcc2c866-cf61-4aa0-b817-f1c8f1a4db85.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:39340399-10da-535b-a978-0bcc38275f60",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/56a34656-7e5a-42a0-84dc-217398f80ef0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fcc2c866-cf61-4aa0-b817-f1c8f1a4db85.jsonld",
-   "source": "https://www.parnassus.com/updates/article/the_new_imperative_of_responsible_ai",
-   "explanation": "Parnassus says Intuit published AI governance disclosure following its engagement."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e418056f-8c54-45c2-b5f8-4f7edd1cc06b.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/be052b7f-05bf-4482-a807-b22997083420.jsonld"
   }
  ]
 }

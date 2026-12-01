@@ -13,15 +13,14 @@
  "orgName": "Goldman Sachs Asset Management",
  "aiFocus": "Leads Goldman Sachs AM's Global Stewardship Team, whose 2025 Stewardship Report names AI oversight a recurring engagement theme with issuers",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:64f96d8f-538a-5080-831f-5a68a9f0265f",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5be1b287-060c-43da-83a9-002221d3374d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1505c04e-f98c-4173-af43-fd0ff38f8c9a.jsonld",
-   "source": "https://am.gs.com/cms-assets/gsam-app/documents/evergreen/en/GS-Stewardship-Report-2025.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1505c04e-f98c-4173-af43-fd0ff38f8c9a.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/44c5204d-e4d8-40e7-9baf-9dcf2b6f0b04.jsonld"
   }
  ]
 }

@@ -1,0 +1,32 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/884c75dc-16aa-40d7-86cb-f9959393cef5.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "884c75dc-16aa-40d7-86cb-f9959393cef5",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f7f21aca-31b2-4124-bd12-c1ab202504bc.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-and-Meta-Announce-21-Billion-Expanded-AI-Infrastructure-Agreement/default.aspx",
+   "deal": {
+    "value": 21,
+    "unit": "USD billions",
+    "term": "approximately; through December 20, 2032",
+    "as_of": "2026-03",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/crwv-20260331.htm",
+    "quote": "Meta has initially committed to pay the Company approximately $21 billion, inclusive of (i) access to new computing capacity under the Order Form through December 20, 2032 and (ii) the exercise of an existing option to access additional computing capacity under a previous order form through April 10, 2032."
+   },
+   "description": "Expanded long-term agreement for dedicated AI cloud capacity across multiple sites through December 2032, about $21 billion."
+  }
+ ],
+ "date": {
+  "@value": "2026-04",
+  "@type": "xsd:gYearMonth"
+ }
+}

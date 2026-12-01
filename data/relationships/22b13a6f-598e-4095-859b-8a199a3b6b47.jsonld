@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/22b13a6f-598e-4095-859b-8a199a3b6b47.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "22b13a6f-598e-4095-859b-8a199a3b6b47",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b3a47235-adb2-47fc-8873-020b787299e9.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/627cda8b-c6dc-4e2b-8ece-986c20858724.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.court.gov.cn/zixun/xiangqing/511101.html",
+   "explanation": "The Supreme People's Court cited the Five-Year Plan's call for AI rules as background for its opinions."
+  }
+ ]
+}

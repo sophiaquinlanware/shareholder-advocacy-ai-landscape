@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0ccad876-e612-4bbd-bd96-f162d1c23132.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "0ccad876-e612-4bbd-bd96-f162d1c23132",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fe175588-e331-413b-bc9c-7eaf593cc4a1.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0493c185-fa90-4e51-8707-81d277871dce.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.robeco.com/files/docm/docu-202601-active-ownership-report-q4-en.pdf"
+  }
+ ]
+}

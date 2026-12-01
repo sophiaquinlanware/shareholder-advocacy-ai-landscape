@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e0f60c5-326c-430a-9143-22e07e57414b.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -11,33 +12,26 @@
  "source": "https://www.parliament.uk/",
  "jurisdiction": "UK",
  "website": "https://www.parliament.uk/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:c23b737e-ecc6-5598-a7ef-1c460a456917",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e0f60c5-326c-430a-9143-22e07e57414b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld",
-   "source": "https://www.legislation.gov.uk/ukpga/2023/50/contents"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/61bfdb9f-aa1b-4938-915d-1cd48ac748ba.jsonld"
   },
   {
-   "@id": "urn:uuid:029d7ca4-5ebc-5611-9635-56fcc8b1d554",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e0f60c5-326c-430a-9143-22e07e57414b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5e2ae43-00d6-4d75-931f-3c7f8d78f6e3.jsonld",
-   "source": "https://www.legislation.gov.uk/ukpga/2025/18/contents"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a5e2ae43-00d6-4d75-931f-3c7f8d78f6e3.jsonld"
   },
   {
-   "@id": "urn:uuid:d2a1983b-e841-57dd-913a-52fdf0ec92ee",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e0f60c5-326c-430a-9143-22e07e57414b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7b9d0f5b-bbe0-447f-81c6-154a5b7f183b.jsonld",
-   "source": "https://www.legislation.gov.uk/ukpga/2026/20/section/248"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7b9d0f5b-bbe0-447f-81c6-154a5b7f183b.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/49e88799-b32e-44af-8616-d21851a93ed9.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5b0e3edc-f67b-48c3-af19-2f585cf6d185.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c8b9ef74-6ab2-47ed-958f-0390dc96f6ae.jsonld"
   }
  ]
 }

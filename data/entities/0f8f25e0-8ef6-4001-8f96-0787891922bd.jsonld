@@ -11,24 +11,19 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm",
  "orgType": "impact/ESG asset manager",
  "website": "https://www.newground.net",
- "relationships": [
+ "supported": [
   {
-   "@id": "urn:uuid:c6461191-f844-543d-b90f-7c6ecc58bce8",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cdbf5b09-7e73-428b-b3cd-628dd6f25374.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0f8f25e0-8ef6-4001-8f96-0787891922bd.jsonld",
-   "source": "https://www.newground.net/about-us"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
   {
-   "@id": "urn:uuid:f009d0b1-e485-501b-947d-882d23152f2c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0f8f25e0-8ef6-4001-8f96-0787891922bd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a922b9e-2022-44bd-8935-aaa2e1005949.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1321655/000121465926006347/pti515261px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8f4d1eea-3b34-4a4e-9620-b8e074bcd71c.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b9e32779-a5ed-409a-886f-0770e0527d26.jsonld"
   }
  ]
 }

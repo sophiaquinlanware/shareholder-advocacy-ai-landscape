@@ -14,25 +14,19 @@
  "kind": "rule",
  "actor": "Garante per la protezione dei dati personali",
  "jurisdiction": "Italy (EU)",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:891003b7-2e2e-5ead-b3aa-2ede4af8a5b7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4dc0b8ce-fdc8-4a87-a3df-07ec84e23c05.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/76730e03-829d-4f85-ba87-baef4558fa77.jsonld",
-   "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10085432"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6684dc-e698-4078-86ed-30786e225438.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:d0d72afc-dab9-5c8a-8050-cf217440e1c9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/76730e03-829d-4f85-ba87-baef4558fa77.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6684dc-e698-4078-86ed-30786e225438.jsonld",
-   "source": "https://www.wsgr.com/en/insights/openai-prevails-in-landmark-italian-ai-and-gdpr-enforcement-case.html",
-   "explanation": "OpenAI's appeal of the fine led the Rome court to annul it."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f1f17be9-ec24-4e78-bec7-a62c8baae7e5.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/43213bbb-e39c-471e-8a8a-2694c8518b36.jsonld"
   }
  ]
 }

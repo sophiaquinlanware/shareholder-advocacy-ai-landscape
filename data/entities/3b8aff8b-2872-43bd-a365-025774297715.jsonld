@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -11,57 +12,39 @@
  "description": "Investor coalition that co-authored investor briefings backing the Microsoft human rights due diligence proposal.",
  "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm",
  "orgType": "coalition",
- "relationships": [
+ "madeTheCaseAt": [
   {
-   "@id": "urn:uuid:91206cc2-3ce5-5c1c-b2d6-0eaff85bd2f4",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:madeTheCaseAt",
-   "relationLabel": "made the case at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm",
-   "date": "2025-07",
-   "context": "Racial Justice Investing is one of the groups named as having produced the investor briefing \"Risky Business\" backing the Microsoft proposal on human rights due diligence, filed as an exempt solicitation. The lead proponents named are the Religious of the Sacred Heart of Mary Charitable Trust and the Sisters of the Sacred Heart of Mary."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
   },
   {
-   "@id": "urn:uuid:4e7e7492-7969-5959-b691-c167cd6b37dc",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:madeTheCaseAt",
-   "relationLabel": "made the case at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465926011511/o91268px14a6g.htm",
-   "date": "2026-07",
-   "context": "Racial Justice Investing is named, with the filer Investor Advocates for Social Justice, in the exempt solicitation on the refiled Microsoft proposal on human rights due diligence. The lead proponents named are the Religious of the Sacred Heart of Mary Charitable Trust and the Sisters of the Sacred Heart of Mary."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld"
+  }
+ ],
+ "supported": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0229ca9-2386-49e0-b7e8-82352b6c29bb.jsonld"
   },
   {
-   "@id": "urn:uuid:3cc6e782-48e0-5caa-8112-6a992f39acc7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:madeTheCaseAt",
-   "relationLabel": "made the case at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f4878af6-1a07-4259-8dd3-7473b86996e7.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/0000858877/000121465926014472/x1116261px14a6g.htm",
-   "date": "2026-11",
-   "context": "An investor briefing for Cisco's 2026 annual meeting, whose disclaimer names Ekō, RJI, CMEI and Azzad Asset Management, supports shareholder proposal 5 asking for an independent Human Rights Impact Assessment."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be875306-68b5-4963-9e05-524e7bdad0b1.jsonld"
+  }
+ ],
+ "hasCoalitionActivity": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/57ca7ffd-8920-4238-ad90-a44a58bfa32b.jsonld"
   },
   {
-   "@id": "urn:uuid:0324fea0-5818-56bd-b3cb-b22707006c71",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e0229ca9-2386-49e0-b7e8-82352b6c29bb.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465925015002/i1016250px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e6877de2-e7d8-4625-b9c0-3b7924298083.jsonld"
   },
   {
-   "@id": "urn:uuid:6437d85f-b226-5edb-95d5-af460ff49b23",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:supportedBy",
-   "relationLabel": "supported by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8aff8b-2872-43bd-a365-025774297715.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be875306-68b5-4963-9e05-524e7bdad0b1.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/789019/000121465926011511/o91268px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e8b4b535-1910-4ff3-8256-acc850afc3ab.jsonld"
+  }
+ ],
+ "hasProposalSupport": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/38de112f-3f77-466f-ba74-95622f39ebc7.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e8a3ba94-e2d4-475e-a8ef-db0fbf4d58b7.jsonld"
   }
  ]
 }

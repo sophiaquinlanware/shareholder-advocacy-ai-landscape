@@ -14,28 +14,14 @@
  "kind": "disclosure",
  "actor": "Microsoft",
  "jurisdiction": "US federal",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:9cd0f011-af63-5aa6-89bb-49fa7fdffa11",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bcdc6d3b-d8c7-43d0-bfa4-e37df6b67b6a.jsonld",
-   "source": "https://blogs.microsoft.com/on-the-issues/2025/06/20/our-2025-responsible-ai-transparency-report/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3887618d-5944-4064-84c7-cb2c75b63129.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
   {
-   "@id": "urn:uuid:eb4ba65d-aabe-5124-919c-792280481897",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:published",
-   "relationLabel": "published",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bcdc6d3b-d8c7-43d0-bfa4-e37df6b67b6a.jsonld",
-   "source": "https://blogs.microsoft.com/on-the-issues/2025/06/20/our-2025-responsible-ai-transparency-report/",
-   "quote": "Their insights have informed this second annual Responsible AI Transparency Report",
-   "date": "2025-06-20",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0ecad228-9847-4041-a0c3-64817784cab3.jsonld"
   }
  ]
 }

@@ -13,15 +13,14 @@
  "orgName": "Wellington Management",
  "aiFocus": "Leads Wellington's sustainable investment work; its 2025 sustainability report describes company engagements on AI governance and risk mitigation practices",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:6859f50a-39ba-5a71-95f0-62538ac1e652",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/043cbeb8-3c03-4e2e-9c95-2fe933a7e304.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld",
-   "source": "https://www.wellington.com/content/dam/wellington/insights/en/pdf/2025-sustainability-report.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e50dfa3b-6f83-4ab2-a67d-721bff58a4e1.jsonld"
   }
  ]
 }

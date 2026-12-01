@@ -11,15 +11,14 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm",
  "orgType": "foundation/endowment",
  "website": "https://woodcockfdn.org",
- "relationships": [
+ "coFiler": [
   {
-   "@id": "urn:uuid:6ca08ede-8397-5c4c-ac9e-f65d22f13c58",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ecc0a0ce-1204-41c4-8b8f-926ce4e7a1a7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000132680124000034/meta-20240418.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/864664f0-3f79-421a-b320-73551e237297.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3b9570a7-b711-439b-b0a7-dc0305ccd7aa.jsonld"
   }
  ]
 }

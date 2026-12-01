@@ -14,34 +14,19 @@
  "kind": "policy",
  "actor": "European Union",
  "jurisdiction": "Global",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:01aeee48-9ff5-54e3-822c-dbda5ad8ea1b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e894d57-ae09-45db-a468-53eaa76a06a1.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0a7b455-b036-46b2-8f7e-7b9954632b0e.jsonld",
-   "source": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ba3a5122-eb3f-4c4d-aded-5a2de4273ff3.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:5c4cbf0c-f5c7-5a88-89c4-bf5e87a11e5b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e8f17845-fac5-49f8-a680-16a962bae99a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0a7b455-b036-46b2-8f7e-7b9954632b0e.jsonld",
-   "source": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/aa8ef18f-44e8-4b8d-8db8-b02d7e301632.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
   {
-   "@id": "urn:uuid:d10bca73-1162-5b8f-ad8b-7dd31a2a97f0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ca0708d2-8ad3-44cd-8f7e-50f4e17dd645.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d0a7b455-b036-46b2-8f7e-7b9954632b0e.jsonld",
-   "source": "https://www.coe.int/en/web/artificial-intelligence/-/european-union-ratifies-the-council-of-europe-framework-convention-on-artificial-intelligence",
-   "explanation": "The EU, an original signer, became the first party to ratify."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7e8af2dc-0f05-4ad0-8751-1b52768da185.jsonld"
   }
  ]
 }

@@ -14,64 +14,33 @@
  "kind": "rule",
  "actor": "Cyberspace Administration of China; MIIT; Ministry of Public Security; NRTA",
  "jurisdiction": "China",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:2c42e82d-d630-5c2b-ad46-b35ce816d380",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/85af570d-12f9-4d16-94e5-5d80bbb113c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
-   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11fef9ea-eaee-4477-840e-f67be48f875b.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/41ecbf86-4ceb-4af2-8571-fbc48cea273a.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5ee4490f-29da-46a6-bdc3-dcbd11fa72ba.jsonld"
   },
   {
-   "@id": "urn:uuid:96da5af1-252c-581d-9dea-0649ae0fcfc8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8dd3431b-b4dc-4092-b9fd-298da7ae20e2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
-   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d86b74ca-0bb5-410c-84cc-c948914a58d5.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/37f8e059-245c-46fd-a45f-f02de9ff2156.jsonld"
   },
   {
-   "@id": "urn:uuid:a24a4752-37cf-55f1-889b-9fdf64fdc6cf",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
-   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
-   "explanation": "The labeling measures name the Algorithmic Recommendation Provisions as a legal basis."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/82612f61-2d49-467e-bd16-9aa58082e647.jsonld"
   },
   {
-   "@id": "urn:uuid:fb398c0b-1012-5e60-94ce-8d162f803584",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e98a0200-2435-4820-8c9f-a3223f48ae8e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
-   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
-   "explanation": "The labeling measures name the Deep Synthesis Provisions as a basis and implement their Articles 16 and 17."
-  },
-  {
-   "@id": "urn:uuid:7763fa9b-07b4-5178-99dd-d97aebc7a8a9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/99b0d08a-d99a-4323-b9fa-7bb1d1015c1f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
-   "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
-   "explanation": "The labeling measures name the generative AI Interim Measures as a legal basis."
-  },
-  {
-   "@id": "urn:uuid:ddadf6a5-244a-53bb-bc80-de6ad5f4e063",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2170a16a-1cd4-4f0e-99a8-5d3f50dc57ce.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11fef9ea-eaee-4477-840e-f67be48f875b.jsonld",
-   "source": "https://www.cac.gov.cn/2026-04/28/c_1779119736411711.htm",
-   "explanation": "The CAC said the three platforms violated the labeling measures, among other rules."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d759b18d-e7b3-410c-bb58-eb98922a43b2.jsonld"
   }
  ]
 }

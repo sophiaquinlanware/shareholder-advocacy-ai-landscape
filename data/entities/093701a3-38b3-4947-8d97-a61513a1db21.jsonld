@@ -9,44 +9,32 @@
  "label": "Friends Fiduciary",
  "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
  "orgType": "investor",
- "relationships": [
+ "exemptSolicitation": [
   {
-   "@id": "urn:uuid:e4a46558-4a5e-53be-a7de-5acb5c1dc9e2",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/093701a3-38b3-4947-8d97-a61513a1db21.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
-   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
-   "date": "2024-04"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld"
+  }
+ ],
+ "memberOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7a075ee0-23d7-4a78-bcec-b247fb3901d2.jsonld"
+  }
+ ],
+ "hasSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4ec98694-06c3-4621-ae58-3055b86b2199.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7ec3c416-26cd-4dfe-b09e-1f64efde686a.jsonld"
   },
   {
-   "@id": "urn:uuid:668d9bcc-cd14-5bdd-a1d9-be40cc6f840f",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8ed72441-68a3-4968-b9d4-bb80b7506f08.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/093701a3-38b3-4947-8d97-a61513a1db21.jsonld",
-   "source": "https://friendsfiduciary.org/about-us/staff/"
-  },
-  {
-   "@id": "urn:uuid:d7a06b46-0999-57e4-8b4a-c828e106273e",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e1c2219-cd62-4477-ab66-206b0db3b57e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/093701a3-38b3-4947-8d97-a61513a1db21.jsonld",
-   "source": "https://friendsfiduciary.org/about-us/staff/"
-  },
-  {
-   "@id": "urn:uuid:daddf17a-e148-58be-a1b5-52f9c4627cc0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/093701a3-38b3-4947-8d97-a61513a1db21.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d910066-cfce-4a0b-b739-64e516cdf050.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000121465926006345/amz515260px14a6g.htm",
-   "note": "Signatory of the IASJ exempt solicitation (filed by Investor Advocates for Social Justice) announcing votes AGAINST four Amazon directors over the company's exclusion of this proposal; the letter does not solicit votes on the proposal itself, which was excluded from the ballot"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7ecee193-7a54-415e-aba5-f507b84ccfb1.jsonld"
   }
  ]
 }

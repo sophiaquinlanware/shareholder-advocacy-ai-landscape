@@ -11,36 +11,29 @@
  "source": "https://www.ipjc.org",
  "orgType": "faith-based investor",
  "website": "https://www.ipjc.org",
- "relationships": [
+ "coFiledWith": [
   {
-   "@id": "urn:uuid:79de0f1d-1a97-50a2-b358-31aa0e466e02",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f584cd68-0d65-44bd-8c9f-fbee400a9920.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e0790d-6476-40fb-adb2-5944ed949768.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1326801/000121465926006412/o514269px14a6g.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d6b5faf-8afa-4ebe-a23c-e8a92e58f84a.jsonld"
+  }
+ ],
+ "exemptSolicitation": [
   {
-   "@id": "urn:uuid:b6312ed2-7699-5e61-97d1-56473d3ab4db",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f584cd68-0d65-44bd-8c9f-fbee400a9920.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d6b5faf-8afa-4ebe-a23c-e8a92e58f84a.jsonld",
-   "proposals": [
-    "meta-2026-child-safety-pay"
-   ],
-   "weight": 1
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/42e0790d-6476-40fb-adb2-5944ed949768.jsonld"
+  }
+ ],
+ "hasCollaboration": [
   {
-   "@id": "urn:uuid:1c5a25aa-8800-54ef-9420-20126320661c",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/df1c0b27-cfeb-492b-970a-6a22ff0b3661.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f584cd68-0d65-44bd-8c9f-fbee400a9920.jsonld",
-   "source": "https://ipjc.org/our-team/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1529504e-bdc4-4518-9d1c-860ef304ffe1.jsonld"
+  }
+ ],
+ "hasSolicitation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/df528939-68b6-465a-8509-6afb4be616b3.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e27b7b42-eea1-46bb-a2da-c538c1385dca.jsonld"
   }
  ]
 }

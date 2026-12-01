@@ -14,25 +14,19 @@
  "kind": "response",
  "actor": "Meta",
  "jurisdiction": "EU",
- "relationships": [
+ "respondedTo": [
   {
-   "@id": "urn:uuid:f24f6a88-27ec-5ba1-95b3-194ad885b946",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c75b6523-3819-4911-9d5a-bb1bf7787e6c.jsonld",
-   "source": "https://www.euronews.com/2025/07/18/meta-rebuffs-eus-ai-code-of-practice"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:cf0af2a0-28c2-5ab3-9866-2198cf5b90a7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c75b6523-3819-4911-9d5a-bb1bf7787e6c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a92f3b3d-f1c4-4a91-a611-616e9d755349.jsonld",
-   "source": "https://www.euronews.com/2025/07/18/meta-rebuffs-eus-ai-code-of-practice",
-   "explanation": "Meta declined to sign, citing legal uncertainty."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f95aed18-98d8-44a8-abd7-0ace1f88bd38.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b7325633-b679-4167-ba95-abb94ea5cbd9.jsonld"
   }
  ]
 }

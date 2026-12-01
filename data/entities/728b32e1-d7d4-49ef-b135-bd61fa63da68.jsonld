@@ -12,35 +12,34 @@
  "title": "CEO",
  "orgName": "As You Sow",
  "verified": "2026-11",
- "relationships": [
+ "coalitionRole": [
   {
-   "@id": "urn:uuid:940ef356-94a2-561b-b7c8-f6b2e709933d",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/728b32e1-d7d4-49ef-b135-bd61fa63da68.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
-   "source": "https://www.asyousow.org/staff/andrew-behar"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d6b5faf-8afa-4ebe-a23c-e8a92e58f84a.jsonld"
+  }
+ ],
+ "colleague": [
   {
-   "@id": "urn:uuid:fcfe00a6-fb21-5a65-b6a9-b828fa42776c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coalitionRole",
-   "relationLabel": "coalition role",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/728b32e1-d7d4-49ef-b135-bd61fa63da68.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4d6b5faf-8afa-4ebe-a23c-e8a92e58f84a.jsonld",
-   "source": "https://www.proxyimpact.com/about",
-   "context": "Serves on Proxy Impact Advisory Board"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4cf217a-acbf-4568-ac4b-267578fbd4cb.jsonld"
+  }
+ ],
+ "worksAt": [
   {
-   "@id": "urn:uuid:e11e2e56-12b1-5b87-866f-93c486c27ecf",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/728b32e1-d7d4-49ef-b135-bd61fa63da68.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4cf217a-acbf-4568-ac4b-267578fbd4cb.jsonld",
-   "source": "https://www.asyousow.org/about-us/staff/program-staff",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c6a1c846-47ee-4ccb-934e-1a9d26132b0e.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ea5cd180-7dbc-486d-a3fa-0eb6ae753ccc.jsonld"
+  }
+ ],
+ "hasProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e21b820a-88f8-4517-bf02-fe5746bfb405.jsonld"
   }
  ]
 }

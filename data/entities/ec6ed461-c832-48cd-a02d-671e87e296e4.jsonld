@@ -14,25 +14,14 @@
  "kind": "milestone",
  "actor": "UN High-level Advisory Body on AI",
  "jurisdiction": "Global",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:829c2e5a-66cf-5c04-b78b-f70b626c4a89",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec6ed461-c832-48cd-a02d-671e87e296e4.jsonld",
-   "source": "https://www.un.org/sites/un2.un.org/files/governing_ai_for_humanity_press_release.pdf"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d4cbab5f-fb58-4676-b18c-1a6f1b150fd4.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:0fdd1be5-4b08-5219-8687-a06509be062e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3e3461e5-cf75-4b3b-92ef-49af6e42db97.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ec6ed461-c832-48cd-a02d-671e87e296e4.jsonld",
-   "source": "https://www.un.org/sites/un2.un.org/files/governing_ai_for_humanity_press_release.pdf",
-   "explanation": "The advisory body created in October 2023 issued its final report in September 2024."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/685fd72d-f94f-4b4b-abcf-554b19063f0c.jsonld"
   }
  ]
 }

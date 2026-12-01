@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "President Joe Biden",
  "jurisdiction": "US federal",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:459461d1-cfce-510d-a71c-29ca48467571",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c94fc0b8-6c8c-4f6a-bfa2-d89aec1922fa.jsonld",
-   "source": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2024/10/24/memorandum-on-advancing-the-united-states-leadership-in-artificial-intelligence-harnessing-artificial-intelligence-to-fulfill-national-security-objectives-and-fostering-the-safety-security/"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5a845919-2c9c-4c9f-845e-04b335c1d0d6.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:be00ab8f-8083-5789-86d5-6bda28689be5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/465864c2-0d8c-497e-8790-b02e8580a19a.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c94fc0b8-6c8c-4f6a-bfa2-d89aec1922fa.jsonld",
-   "source": "https://bidenwhitehouse.archives.gov/briefing-room/presidential-actions/2024/10/24/memorandum-on-advancing-the-united-states-leadership-in-artificial-intelligence-harnessing-artificial-intelligence-to-fulfill-national-security-objectives-and-fostering-the-safety-security/",
-   "explanation": "The National Security Memorandum was issued under EO 14110."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/99c15ee6-66ab-4199-9a0b-54bbccff815a.jsonld"
   }
  ]
 }

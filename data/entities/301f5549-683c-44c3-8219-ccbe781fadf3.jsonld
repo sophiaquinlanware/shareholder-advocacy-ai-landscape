@@ -25,43 +25,27 @@
  "askId": "ask-customer-due-diligence",
  "category": "customer-use",
  "campaignId": "AXON|ask-customer-due-diligence",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:222ed9e8-53d2-5103-b7df-202d1738c23b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11589752-660a-40cc-81c6-dc8fca80ed4a.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11589752-660a-40cc-81c6-dc8fca80ed4a.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/faef5b3d-921c-4075-9586-1759351cfa71.jsonld"
+  }
+ ],
+ "objectOfFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/366289f3-d59e-4091-95a0-d901669d493f.jsonld"
   },
   {
-   "@id": "urn:uuid:896ff7ab-409a-5399-9b9e-8cd72c5d41a9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a609c28c-e5d4-485c-8f37-d1937bd0f6aa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1069183/000106918323000019/axon-20230531xdef14a.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4f606af1-c320-4f79-811a-e2eca79cc97c.jsonld"
+  }
+ ],
+ "objectOfSolicitation": [
   {
-   "@id": "urn:uuid:47292e84-4b4a-5c4a-985b-4eda0caea7b8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:exemptSolicitation",
-   "relationLabel": "exempt solicitation",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1069183/000121465923006485/s53230px14a6g.htm"
-  },
-  {
-   "@id": "urn:uuid:c8e08ed6-f981-55e9-b979-dda70f79118c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coordinatedBy",
-   "relationLabel": "coordinated by",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca8f305-57b9-4004-8228-3a2bb1a6a32c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/301f5549-683c-44c3-8219-ccbe781fadf3.jsonld",
-   "source": "https://openmic.org/news/open-mic-pressures-axon-to-abandon-plan-to-deploy-ai-powered-taser-drones-in-schools",
-   "note": "Open MIC release (April 11, 2023) says Open MIC submitted the proposal; the proxy names the Jubitz Foundation as proponent"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bb1ccc71-3491-408a-b7e3-da758d3a23fe.jsonld"
   }
  ]
 }

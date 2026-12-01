@@ -11,182 +11,89 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465925006690/b430252px14a6g.htm",
  "orgType": "public pension",
  "website": "https://www.klp.no",
- "relationships": [
+ "coFiledWith": [
   {
-   "@id": "urn:uuid:eb30e8c6-4bc1-5a72-b037-52ab9cf9e455",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/72e99b51-30a9-4035-b4cf-ef32e64c5853.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465925006690/b430252px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld"
   },
   {
-   "@id": "urn:uuid:e49ce029-efec-53b6-b163-816c66111584",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:wroteTo",
-   "relationLabel": "wrote to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.klp.no/om-klp/samfunnsansvar/ansvarlig-investor-og-eier/_/attachment/inline/f8b494f6-0eb0-4d12-991f-3a71cc6887f1:fa36fc7a27894240797bbd45ae52b7bae231ddff/Selskapsoppf%C3%B8lging-KLP-2025.pdf",
-   "steps": [
-    {
-     "date": "2025",
-     "title": "Wrote to Alphabet about its decision to remove the ban on using AI in weapons and surveillance systems (from KLP's 2025 company follow-up list; no meeting or response reported)",
-     "source_url": "https://www.klp.no/om-klp/samfunnsansvar/ansvarlig-investor-og-eier/_/attachment/inline/f8b494f6-0eb0-4d12-991f-3a71cc6887f1:fa36fc7a27894240797bbd45ae52b7bae231ddff/Selskapsoppf%C3%B8lging-KLP-2025.pdf",
-     "source_page": "3"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b26d2549-21e0-43ea-b851-4a3abdb8a7c2.jsonld"
   },
   {
-   "@id": "urn:uuid:ff86da9a-e16f-5d37-a88b-ead9c83d07cb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d6335338-0fd3-4bf8-aeb7-53f866586c53.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld"
   },
   {
-   "@id": "urn:uuid:32ab4dad-ab66-5bd8-972d-c3649c3f616c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/85c6db40-f7dd-48e4-a3c5-bd72a712eb3c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de505234-0e94-4254-8c29-81feddce80d4.jsonld"
   },
   {
-   "@id": "urn:uuid:55d2a190-a5d4-5ccd-aa91-448d4aa04a9b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/35cf3bc4-3145-477e-ae9a-6819d9b36682.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld"
   },
   {
-   "@id": "urn:uuid:d9f1c019-68a3-51c7-8f04-8554e8b263c2",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/466b4b9a-99e2-4d01-99f1-f5d1bcfc8217.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a55a28b0-9201-445b-9b6c-a73b82ab7475.jsonld"
+  }
+ ],
+ "coFiler": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/72e99b51-30a9-4035-b4cf-ef32e64c5853.jsonld"
+  }
+ ],
+ "wroteTo": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "hasCollaboration": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6da90a0a-9968-4064-a49c-600c0d308716.jsonld"
   },
   {
-   "@id": "urn:uuid:fe9385b3-a650-59bd-97b2-13debe40ec6a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/387532b9-8a3f-43e4-9a85-1e30d8729c3b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b3b41d2e-7db4-491f-9524-9e94432058b4.jsonld"
   },
   {
-   "@id": "urn:uuid:fff30af4-e15f-5c55-add9-fde29200dc00",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd0622b2-b5c6-4371-865c-526a678accef.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ccc415bd-306f-4abe-a2b7-0e8155b220de.jsonld"
   },
   {
-   "@id": "urn:uuid:f35060cd-d710-5e3e-a977-ff0f8470e0d7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b26d2549-21e0-43ea-b851-4a3abdb8a7c2.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/de2a967f-7ae2-435a-acdf-e901f75fa2b6.jsonld"
   },
   {
-   "@id": "urn:uuid:4dd0096e-20d1-5fd9-ac79-fbef5086ad53",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c830d065-08ee-41fb-b075-a57e2e2aea4c.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e3fc001b-790b-44ed-91ab-3312e8a52a36.jsonld"
   },
   {
-   "@id": "urn:uuid:61ff9257-f86c-5806-890a-01926ebc7e0c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de505234-0e94-4254-8c29-81feddce80d4.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ff0f7594-5540-444b-8339-ef994be044fc.jsonld"
+  }
+ ],
+ "hasEngagement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c2011b20-3940-401d-a87d-ed8343ea6ab2.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/16b262fa-1d1e-46ea-b06c-5d184dea391c.jsonld"
+  }
+ ],
+ "objectOfCollaboration": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/059e0f1e-4bef-41b2-86cc-1b9ddc32d6d9.jsonld"
   },
   {
-   "@id": "urn:uuid:7a55e0d2-daa8-520f-87da-462d72684e10",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9e138c6-da40-4465-ad45-1726474b0ae7.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5130774f-0294-45cc-a785-be66925e5f5b.jsonld"
   },
   {
-   "@id": "urn:uuid:64d7e7d7-7d65-5302-b700-2f9796645551",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a55a28b0-9201-445b-9b6c-a73b82ab7475.jsonld",
-   "proposals": [
-    "googl-2025-ai-targeted-ads-hr"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/66c9142a-067b-41a8-8b85-1acd030efbc8.jsonld"
   },
   {
-   "@id": "urn:uuid:5cfe5a9d-ab5b-5016-8a21-5cbb7a4ba0ba",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f409db60-6150-4d71-994b-1aae413354f8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "source": "https://www.klp.no/fond/ansvarlig-og-barekraftig-fondssparing/_/attachment/inline/e4839e12-0331-4d7b-9bc4-8c17c6d9122f:38d07c5b666c605e063945da3f6dd6bac007db1b/%C3%85rsrapport%20Ansvarlige%20Investeringer%202025.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/95b2a437-739b-48d9-a051-c7e26b34e75e.jsonld"
   },
   {
-   "@id": "urn:uuid:91c7a0eb-741f-5eeb-b1af-de9b30557a7b",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/be901855-b722-43e7-bda5-6cc39622cfe0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4e01f47-2231-4b1e-b250-4438b5641e03.jsonld",
-   "source": "https://www.klp.no/fond/ansvarlig-og-barekraftig-fondssparing/_/attachment/inline/e4839e12-0331-4d7b-9bc4-8c17c6d9122f:38d07c5b666c605e063945da3f6dd6bac007db1b/%C3%85rsrapport%20Ansvarlige%20Investeringer%202025.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b34e46c1-6f5c-46fd-9204-e49a8d202bbf.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8e38ec8c-28dc-4b3c-b498-b0d9492d5600.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a7110aa2-886b-4634-b04a-25991f06f7a6.jsonld"
   }
  ]
 }

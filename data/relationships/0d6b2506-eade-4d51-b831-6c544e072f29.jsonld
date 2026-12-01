@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0d6b2506-eade-4d51-b831-6c544e072f29.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "0d6b2506-eade-4d51-b831-6c544e072f29",
+ "relation": "vocab:parentCompany",
+ "relationLabel": "parent company",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/80544669-ce09-423d-992b-5f3b2ccba85a.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a18f0ca2-b152-40b9-a00a-cf079651ce92.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.npr.org/2026/06/12/nx-s1-5855004/stock-ai-spacex-ipo-elon-musk",
+   "description": "SpaceX acquired xAI in all-stock deal (Feb 2026); SpaceX listed as SPCX June 2026.",
+   "strength": 3
+  }
+ ],
+ "date": {
+  "@value": "2026-06",
+  "@type": "xsd:gYearMonth"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/00036e4c-a100-4574-a142-0945a61e74aa.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "00036e4c-a100-4574-a142-0945a61e74aa",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a97a8f1-2200-48fd-ab80-4b26bbdf5d1c.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca9b964-77bb-4c12-bcb2-e4a4da933769.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/30a15313-fafe-4604-804b-8c7aede1598d/Sustainable_Insights_The_New_Imperative_of_Responsible_AI_Final.pdf",
+   "steps": [
+    {
+     "date": "2023",
+     "title": "Parnassus begins AI governance engagement with Intuit",
+     "source_url": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/30a15313-fafe-4604-804b-8c7aede1598d/Sustainable_Insights_The_New_Imperative_of_Responsible_AI_Final.pdf",
+     "source_page": "4"
+    },
+    {
+     "date": "2024-H1",
+     "title": "Intuit plans public AI governance disclosure after engagement",
+     "source_url": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/5c7316b6-715c-48e6-be26-80717ef81499/Parnassus%20Investments_Stewardship%20Report%202024.pdf",
+     "source_page": "24"
+    },
+    {
+     "date": "2025-H1",
+     "title": "Intuit publishes AI governance and risk management disclosure",
+     "source_url": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/30a15313-fafe-4604-804b-8c7aede1598d/Sustainable_Insights_The_New_Imperative_of_Responsible_AI_Final.pdf",
+     "source_page": "4"
+    }
+   ],
+   "reportedBy": "Parnassus"
+  }
+ ]
+}

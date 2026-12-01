@@ -13,15 +13,14 @@
  "orgName": "NYC Comptroller's Office (Bureau of Asset Management)",
  "aiFocus": "Credited on the NYC pension funds' 2025 postseason report, which covers AI and human rights proposals at Uber and Lyft and Uber's commitment to publish Responsible AI Principles",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:ea929e52-94c8-5e2e-889d-b441691c1ef7",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/81189a24-db2d-4b9f-91e1-b6a9cd75ab86.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld",
-   "source": "https://comptroller.nyc.gov/wp-content/uploads/documents/2025-Postseason-Report.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b791f452-bcc2-47c7-920e-549c0d6e9869.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a811540c-970c-4e90-92f3-0d5ec869dff7.jsonld"
   }
  ]
 }

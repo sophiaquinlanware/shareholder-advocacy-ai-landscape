@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "Anthropic",
  "jurisdiction": "Global",
- "relationships": [
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:8529a97b-f321-5deb-bb84-2d301591a78d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:actedIn",
-   "relationLabel": "acted in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d08de504-b749-482f-9cd1-0e21b9e7f5b0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36a608be-c78d-427d-b9e7-862cddf76859.jsonld",
-   "source": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f7a0b188-ef3e-4c11-9529-9818be95a200.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
   {
-   "@id": "urn:uuid:c00e4d59-f228-5134-a94c-1ac2d849c291",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2e3d2e4c-84ff-41a9-a714-8811214b80d8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/36a608be-c78d-427d-b9e7-862cddf76859.jsonld",
-   "source": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
-   "explanation": "Anthropic published a major revision of its 2023 policy."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/82813637-2143-45ec-82d3-ff040d8e9c33.jsonld"
   }
  ]
 }

@@ -14,35 +14,17 @@
  "kind": "policy",
  "actor": "Delaware Governor Matt Meyer",
  "jurisdiction": "Delaware",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:bf2c571b-295d-5486-8a77-fc7b4deead27",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/69139b13-be5a-4624-b70f-85331118a141.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld",
-   "source": "https://corpgov.law.harvard.edu/2025/04/06/delaware-revamps-its-general-corporation-law-will-it-stop-companies-from-leaving"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b5265a14-1dfe-4970-82f6-3beec032e1dc.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/6b5ab96f-166d-4ca8-8bd4-68c23b11ce80.jsonld"
   },
   {
-   "@id": "urn:uuid:db075981-07de-55e4-89bc-2a5c71712d64",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8475feeb-6ef7-4fe9-a841-4ccf7c1be52c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld",
-   "source": "https://corpgov.law.harvard.edu/2025/04/06/delaware-revamps-its-general-corporation-law-will-it-stop-companies-from-leaving",
-   "explanation": "SB 21 responded to Chancery rulings and high-profile departures to Texas and Nevada."
-  },
-  {
-   "@id": "urn:uuid:e9aa14be-d90d-541f-a0ac-dc1b5e4156d8",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:respondedTo",
-   "relationLabel": "responded to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/53c42a15-fcb2-44a2-937e-cdd1dd5b0221.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/51aea8e0-4e4c-406a-9973-1680d8da209a.jsonld",
-   "source": "https://www.seyfarth.com/news-insights/texas-adopts-business-friendly-amendments-to-its-corporate-codea-response-to-delaware.html",
-   "explanation": "Law firm describes Texas amendments as a response to Delaware, competing for incorporations."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dca10eca-2d42-47cc-9751-d2f75597e6eb.jsonld"
   }
  ]
 }

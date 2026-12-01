@@ -9,43 +9,25 @@
  "label": "Nuveen (TIAA)",
  "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
  "orgType": "investor",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:a26560ff-8a1b-5ee4-8066-2773cb300da3",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45bf82ae-b412-4048-bef9-f765d833a9fe.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld",
-   "source": "http://web.archive.org/web/20240408191448/https://www.ceres.org/networks/ceres-investor-network",
-   "date": "2024-04"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f6ac9e4c-0262-47a2-b6fd-3930ae9ef44f.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8cf0f4b3-d0ee-4730-a5d6-b3478aaab516.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8a495ff7-a4a9-4c22-aadb-729fa28dfbcc.jsonld"
   },
   {
-   "@id": "urn:uuid:c2e18242-a2b1-5039-9044-8efe06fb8a7d",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71be1247-4edf-4bf8-b77b-951a6e88b0dd.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45bf82ae-b412-4048-bef9-f765d833a9fe.jsonld",
-   "source": "https://www.nuveen.com/global/about-us/profiles/o/amy-obrien"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ca58a484-6307-42e6-866e-87ecad5f1778.jsonld"
   },
   {
-   "@id": "urn:uuid:dd902b42-8301-5346-8ada-55a275698080",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/da63b790-2963-4b91-ad70-138625ab744e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45bf82ae-b412-4048-bef9-f765d833a9fe.jsonld",
-   "source": "https://www.nuveen.com/global/about-us/profiles/w/jeffrey-warshauer"
-  },
-  {
-   "@id": "urn:uuid:f2e8a4d6-0d9f-52b9-8cfc-6eefcad14c04",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/18aa9705-2653-4da7-9eb4-3304e695cbf7.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/45bf82ae-b412-4048-bef9-f765d833a9fe.jsonld",
-   "source": "https://www.unpri.org/events/webinar-ai-data-centres"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cdbe9d54-d114-44f8-8be6-f5d70bbf45c5.jsonld"
   }
  ]
 }

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/25199f46-3ceb-45e9-ae77-0655e1d7595a.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "25199f46-3ceb-45e9-ae77-0655e1d7595a",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cee03dcb-a8c5-4212-a3e2-7490fd1116b5.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f64187db-6599-4d81-baa8-32a8402584e5.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www8.cao.go.jp/cstp/ai/ai_hou_gaiyou_en.pdf",
+   "explanation": "The Basic AI Plan is made under the AI Promotion Act."
+  }
+ ]
+}

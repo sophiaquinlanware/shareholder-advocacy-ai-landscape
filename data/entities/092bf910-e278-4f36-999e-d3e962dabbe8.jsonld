@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
  "@type": [
+  "vocab:Company",
   "cids:Organization",
   "schema:Corporation"
  ],
@@ -37,176 +38,65 @@
    "best_support": 22.47
   }
  ],
- "relationships": [
+ "leasesCapacityTo": [
   {
-   "@id": "urn:uuid:096bb0ed-08e5-59cf-924e-b056f6d5766a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2025/03/2025_ICCR_Proxy_Resolutions_and_Voting_Guide_Final_03.17.25.pdf",
-   "date": "2025-03",
-   "context": "ICCR's 2025 proxy guide lists a resolution asking Digital Realty Trust to report quantitative water use reduction targets by data center location; its filer index names Zevin Asset Management."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/973c49db-0997-471d-b097-012f687f3e45.jsonld"
   },
   {
-   "@id": "urn:uuid:fcc926d2-5b1e-5e70-b824-67efe09bb4a3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:listsAMemberFilingAt",
-   "relationLabel": "lists a member filing at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fc7bb71f-da1c-476a-bd18-012ce78251c2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.iccr.org/wp-content/uploads/2026/03/2026-ICCR-Proxy-Resolutions-Voting-Guide-FINAL.pdf",
-   "date": "2026-03",
-   "context": "ICCR's 2026 proxy guide lists a resolution asking Digital Realty to disclose region-level water risk and water intensity metrics, noting AI accounted for 50% of bookings as of Q3 2025; its filer index names NorthStar Asset Management and Proxy Impact."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e34056a1-11ca-4af6-89f8-f0d78382086e.jsonld"
   },
   {
-   "@id": "urn:uuid:0d53d4fb-1fed-5daf-9a0a-e35f4f1d54af",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e9debe26-6163-41cf-a45a-da3ce5a003a2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1409427/000140942726000014/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld"
   },
   {
-   "@id": "urn:uuid:e4293087-337e-53dd-8bd7-d430365a4469",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8fa4a00b-985c-4ff0-bef1-147f02fd6abb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1394096/000139409626000004/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld"
+  }
+ ],
+ "hasValueChainTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/197ea1af-a580-483d-a898-9a566aeb7d1b.jsonld"
   },
   {
-   "@id": "urn:uuid:9639125c-b709-51e9-89b1-76d0184027d5",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ff0150a-1e8a-4256-90ce-f8669f70470c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/919192/000091919226000006/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/356f0226-ed80-482a-86db-99ba8228c58d.jsonld"
   },
   {
-   "@id": "urn:uuid:503c0985-c703-558a-9829-f4ac92c654c7",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/631e349d-d05c-4eae-958e-1cd17dac05a6.jsonld"
   },
   {
-   "@id": "urn:uuid:5bff2ad3-bbd6-5b70-a867-a5b7179fe805",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:holdsSharesIn",
-   "relationLabel": "holds shares in",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d06cce8b-fbf4-4d43-b11d-63d5a0bb83ca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/eecdafc6-34b1-4d0b-87a2-7246f3c9569f.jsonld"
+  }
+ ],
+ "objectOfCoalitionActivity": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7072d1b1-3880-4d5c-be16-157d3151ae0f.jsonld"
   },
   {
-   "@id": "urn:uuid:e205fae6-3e10-57d9-8cd3-915aa2c9373a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ee1e9c78-1a8b-4ea6-a517-5433f372e9a2.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000130817926000296/dlr015307-def14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/896f9f0e-efc2-48d3-8a26-319ae9645b83.jsonld"
+  }
+ ],
+ "objectOfHolding": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/45d8dd34-bd38-4ada-9ba8-899cec063463.jsonld"
   },
   {
-   "@id": "urn:uuid:b6154cc7-f1a5-55b8-bc87-79da23d25282",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4165cad7-d7e6-4c26-b4a5-eaca82790f46.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000130817925000509/dlr000000-def14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4d678014-8484-4b6a-bc06-c9b6a802de4d.jsonld"
   },
   {
-   "@id": "urn:uuid:8559fd9c-c29a-5edb-9614-665b0b29fdec",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leasesCapacityTo",
-   "relationLabel": "leases capacity to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/973c49db-0997-471d-b097-012f687f3e45.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
-   "date": "2026-02",
-   "revenueShare": {
-    "measure": "share of supplier revenue",
-    "value": 9.0,
-    "unit": "%",
-    "as_of": "2025-12",
-    "fiscal_basis": "annualized recurring revenue as of December 31, 2025",
-    "source_url": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
-    "source_kind": "company filing",
-    "quote": "Oracle Corporation 42 424,130 9.0 % 10.2"
-   },
-   "description": "Oracle is Digital Realty's second-largest customer, 9.0% of annualized recurring revenue across 42 locations."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/65ee72eb-527f-4506-8ff8-d178b88a8e00.jsonld"
   },
   {
-   "@id": "urn:uuid:17deaac6-80f9-5577-85e3-0294e3f44e20",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leasesCapacityTo",
-   "relationLabel": "leases capacity to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e34056a1-11ca-4af6-89f8-f0d78382086e.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
-   "date": "2026-02",
-   "revenueShare": {
-    "measure": "share of supplier revenue",
-    "value": 2.3,
-    "unit": "%",
-    "as_of": "2025-12",
-    "fiscal_basis": "annualized recurring revenue as of December 31, 2025",
-    "source_url": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
-    "source_kind": "company filing",
-    "quote": "IBM 34 109,596 2.3 % 2.6"
-   },
-   "description": "IBM is Digital Realty's fifth-largest customer, 2.3% of annualized recurring revenue across 34 locations."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a5831593-5a66-4d4a-bf39-2f5549f597e9.jsonld"
   },
   {
-   "@id": "urn:uuid:1b997a9d-e2aa-5d7c-ade1-c0877232a0e9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leasesCapacityTo",
-   "relationLabel": "leases capacity to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f30057bb-4570-40ba-ac81-1c3d32812481.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
-   "date": "2026-02",
-   "revenueShare": {
-    "measure": "share of supplier revenue",
-    "value": 1.6,
-    "unit": "%",
-    "as_of": "2025-12",
-    "fiscal_basis": "annualized recurring revenue as of December 31, 2025",
-    "source_url": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
-    "source_kind": "company filing",
-    "quote": "Meta Platforms, Inc. 49 73,494 1.6 % 2.8"
-   },
-   "description": "Meta Platforms is Digital Realty's eighth-largest customer, 1.6% of annualized recurring revenue across 49 locations."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dc5e561b-58af-4a65-a8d3-95745e2acc5d.jsonld"
+  }
+ ],
+ "objectOfProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3ec2b320-d63a-4a21-a244-9f231883f589.jsonld"
   },
   {
-   "@id": "urn:uuid:0fb55709-92d3-5724-81be-9e77687e69ae",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leasesCapacityTo",
-   "relationLabel": "leases capacity to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/092bf910-e278-4f36-999e-d3e962dabbe8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
-   "date": "2026-02",
-   "revenueShare": {
-    "measure": "share of supplier revenue",
-    "value": 1.6,
-    "unit": "%",
-    "as_of": "2025-12",
-    "fiscal_basis": "annualized recurring revenue as of December 31, 2025",
-    "source_url": "https://www.sec.gov/Archives/edgar/data/1297996/000110465926015365/dlr-20251231x10k.htm",
-    "source_kind": "company filing",
-    "quote": "LinkedIn Corporation 8 77,088 1.6 %",
-    "via_parent": "LinkedIn Corporation, a Microsoft subsidiary (the filing names LinkedIn)"
-   },
-   "description": "LinkedIn, a Microsoft subsidiary, is Digital Realty's seventh-largest customer by annualized recurring revenue."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fb554087-2104-49d5-bd3b-f72a69ed0960.jsonld"
   }
  ]
 }

@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/76d57723-7276-4e87-ad15-353160209cca.jsonld",
+ "@type": [
+  "vocab:Employment",
+  "vocab:Relationship"
+ ],
+ "uuid": "76d57723-7276-4e87-ad15-353160209cca",
+ "relation": "vocab:worksAt",
+ "relationLabel": "works at",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ead7b861-b6f2-4e8c-b8b9-a6664a10915f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb5012a4-ec2c-49ff-83a0-fe68c22dee09.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sib.wa.gov/docs/meetings/board/25_0417final.pdf"
+  }
+ ]
+}

@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "President Trump",
  "jurisdiction": "US federal",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:03838952-a540-5291-8609-5851a1354dca",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cc761779-6e66-4345-afda-eeb0bce10389.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/135f1d12-9927-40f2-9889-784943f23773.jsonld",
-   "source": "https://www.govinfo.gov/content/pkg/FR-2025-07-28/html/2025-14212.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9eb869f0-6971-4e7b-80c5-0160f25cbce4.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:932b0473-3632-535e-9127-bc7af5fb2216",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/135f1d12-9927-40f2-9889-784943f23773.jsonld",
-   "source": "https://www.jonesday.com/en/insights/2025/08/white-house-issues-executive-orders-on-ai-action-plan",
-   "explanation": "The data center permitting order was issued with the Action Plan to carry out its infrastructure pillar."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0479ddc6-0157-4e85-982b-a2f86d24b29a.jsonld"
   }
  ]
 }

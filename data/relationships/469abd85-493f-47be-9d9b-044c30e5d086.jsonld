@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/469abd85-493f-47be-9d9b-044c30e5d086.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "469abd85-493f-47be-9d9b-044c30e5d086",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f334bb59-78d6-4605-8749-795a99bdfd26.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/830bb61b-c605-4b54-b676-1aa25e1f6ad0.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.openmic.org/news/2024/6/2024-shareholder-votes-send-strong-message-to-meta-and-alphabet-regarding-artificial-intelligence",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

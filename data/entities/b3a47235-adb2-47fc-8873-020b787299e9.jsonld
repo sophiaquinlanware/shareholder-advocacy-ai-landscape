@@ -14,25 +14,19 @@
  "kind": "policy",
  "actor": "National People's Congress",
  "jurisdiction": "China",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:10ed2698-ab10-5a05-a5f5-050ebc813e72",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4d918d8-30cc-4655-a3cb-0ae0e54c4619.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b3a47235-adb2-47fc-8873-020b787299e9.jsonld",
-   "source": "http://www.npc.gov.cn/npc/c2/c30834/202603/t20260316_453274.html"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/627cda8b-c6dc-4e2b-8ece-986c20858724.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:c5244ad3-9523-5ab4-aa32-0e000ef0111f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b3a47235-adb2-47fc-8873-020b787299e9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/627cda8b-c6dc-4e2b-8ece-986c20858724.jsonld",
-   "source": "https://www.court.gov.cn/zixun/xiangqing/511101.html",
-   "explanation": "The Supreme People's Court cited the Five-Year Plan's call for AI rules as background for its opinions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/22b13a6f-598e-4095-859b-8a199a3b6b47.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2a811d3e-719d-4ba7-b080-80f1feb03c8f.jsonld"
   }
  ]
 }

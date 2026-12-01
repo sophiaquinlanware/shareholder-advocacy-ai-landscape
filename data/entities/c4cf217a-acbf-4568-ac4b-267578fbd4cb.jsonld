@@ -13,25 +13,19 @@
  "orgName": "As You Sow",
  "aiFocus": "Quoted on Microsoft AI-for-fossil-fuels proposal (Dec 2025 AGM)",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:10861736-8d05-5221-a37f-43cc8fb7dbf9",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4cf217a-acbf-4568-ac4b-267578fbd4cb.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld",
-   "source": "https://www.asyousow.org/staff/danielle-fugere"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/22d6ce06-7153-4d81-bef9-e5f7232a78a0.jsonld"
+  }
+ ],
+ "hasEmployment": [
   {
-   "@id": "urn:uuid:e11e2e56-12b1-5b87-866f-93c486c27ecf",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:colleague",
-   "relationLabel": "colleague",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/728b32e1-d7d4-49ef-b135-bd61fa63da68.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c4cf217a-acbf-4568-ac4b-267578fbd4cb.jsonld",
-   "source": "https://www.asyousow.org/about-us/staff/program-staff",
-   "context": "Listed together on organization's published team/staff page"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/50fb2b8c-151a-4c39-a686-f9285718224f.jsonld"
+  }
+ ],
+ "objectOfProfessionalTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e21b820a-88f8-4517-bf02-fe5746bfb405.jsonld"
   }
  ]
 }

@@ -13,15 +13,14 @@
  "orgName": "Franklin Templeton",
  "aiFocus": "General stewardship; no AI work found",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:764b241f-3554-5ca7-99f3-66b9a85abcad",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/04fce2b7-4a5e-496a-9f05-f91e93df2726.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fecc1c21-eb9d-41ee-8ec1-65016ba0413d.jsonld",
-   "source": "https://www.franklintempleton.com/forms-literature/download/Franklin-Templeton-Stewardship-Report%20Summary"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fecc1c21-eb9d-41ee-8ec1-65016ba0413d.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8d91e868-e4d2-4e4a-983d-410bd0bacc62.jsonld"
   }
  ]
 }

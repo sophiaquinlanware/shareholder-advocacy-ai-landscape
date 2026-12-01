@@ -13,15 +13,14 @@
  "orgName": "Ceres",
  "aiFocus": "Leads Ceres water research, including the VWFI benchmarks and co-authorship of the data center water reports.",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:29b1059c-7b7e-53c9-a009-1bad1f1908d8",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6db12496-356b-4c2c-a1ac-9ac4931aa72d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld",
-   "source": "https://www.ceres.org/people/perveen"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/49c61f29-322f-4f97-a527-e10e60ef941d.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e678a851-d628-4dc7-8cd8-1981d94d546b.jsonld"
   }
  ]
 }

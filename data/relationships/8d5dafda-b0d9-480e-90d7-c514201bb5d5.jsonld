@@ -1,0 +1,25 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8d5dafda-b0d9-480e-90d7-c514201bb5d5.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "8d5dafda-b0d9-480e-90d7-c514201bb5d5",
+ "relation": "vocab:revenueShareAgreement",
+ "relationLabel": "revenue share/commercial agreement",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://blog.google/company-news/inside-google/company-announcements/joint-statement-google-apple/",
+   "description": "Multi-year deal: next Apple Foundation Models based on Gemini; terms undisclosed (about $1B/yr reported, UNVERIFIED).",
+   "strength": 2
+  }
+ ],
+ "date": {
+  "@value": "2026-01",
+  "@type": "xsd:gYearMonth"
+ }
+}

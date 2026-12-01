@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bbd4088b-a06b-40f5-b98a-f7ba33b81ff3.jsonld",
+ "@type": [
+  "vocab:ProfessionalTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "bbd4088b-a06b-40f5-b98a-f7ba33b81ff3",
+ "relation": "vocab:colleague",
+ "relationLabel": "colleague",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f40974d9-09c0-4f54-963d-e7f7f26d06de.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/448eedf9-adf6-411d-b3e0-d1e901fecd0d.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/our-team/",
+   "context": "Listed together on organization's published team/staff page"
+  }
+ ]
+}

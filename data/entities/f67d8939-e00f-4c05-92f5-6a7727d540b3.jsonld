@@ -13,15 +13,14 @@
  "orgName": "Bailard",
  "aiFocus": "General shareholder advocacy; no AI work found (his bio says he oversees corporate engagement efforts)",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:ac7e45da-ee90-52db-977e-ba01e32bf0ef",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f67d8939-e00f-4c05-92f5-6a7727d540b3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3951c716-2f91-473c-b80b-f103bfdcd216.jsonld",
-   "source": "https://www.bailard.com/about/our-team/blaine-townsend"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3951c716-2f91-473c-b80b-f103bfdcd216.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4566bcae-7d4b-4879-a275-9d5518c08744.jsonld"
   }
  ]
 }

@@ -14,25 +14,14 @@
  "kind": "rule",
  "actor": "Commerce Department, Bureau of Industry and Security",
  "jurisdiction": "US federal",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:7b2a7909-301a-5772-9b41-e351ebdbe4f6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cb502fdb-7abd-494f-942e-9b7e2d5a2aed.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/89fc1739-6bfb-43e8-bc6b-8f7c84339ab4.jsonld",
-   "source": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e9f8c767-0207-4b96-8684-27d8f3b322ae.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:6e1ced9c-a976-57ff-87c7-c142d7f2e63c",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/aa50b6b7-3484-4558-afb0-c65a6e3b0055.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/89fc1739-6bfb-43e8-bc6b-8f7c84339ab4.jsonld",
-   "source": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors",
-   "explanation": "The November 2026 rule formally removes most of the AI Diffusion Rule, including its model weight controls."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/603d2c6e-c183-47a6-82d7-f9241af9173a.jsonld"
   }
  ]
 }

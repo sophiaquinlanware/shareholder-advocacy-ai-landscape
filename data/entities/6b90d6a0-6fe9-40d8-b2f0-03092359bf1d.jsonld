@@ -14,25 +14,14 @@
  "kind": "rule",
  "actor": "Cyberspace Administration of China",
  "jurisdiction": "China",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:34b04fbc-d921-529d-95c8-3fee52d0d1d1",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/85af570d-12f9-4d16-94e5-5d80bbb113c5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b90d6a0-6fe9-40d8-b2f0-03092359bf1d.jsonld",
-   "source": "https://www.cac.gov.cn/2022-08/12/c_1661927474338504.htm"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/de00668a-d8c7-4831-8464-0070cdddbc0d.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:fd601f1c-c069-5cb1-82dd-5247177c35ff",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1020f502-05bf-403a-a5c0-d2237daa9572.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b90d6a0-6fe9-40d8-b2f0-03092359bf1d.jsonld",
-   "source": "https://www.cac.gov.cn/2022-08/12/c_1661927474338504.htm",
-   "explanation": "The CAC published the algorithm filing list under the Algorithmic Recommendation Provisions."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ebcabf43-489e-4bbe-9521-597582961155.jsonld"
   }
  ]
 }

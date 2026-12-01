@@ -13,15 +13,14 @@
  "orgName": "State Street Investment Management",
  "aiFocus": "Oversees stewardship research; the team published 'Opportunities and Risks Related to Emerging Technologies' (2025) on AI governance at tech companies",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:3ccc4e4e-f935-5be9-9fbc-bc137a85d7ae",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a17c2126-0213-4143-b239-8856b8d8ac9f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60c947e8-3cd8-4be4-9fdf-8600db5a25dd.jsonld",
-   "source": "https://www.ssga.com/library-content/assets/pdf/global/asset-stewardship/stewardship-report-2025.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60c947e8-3cd8-4be4-9fdf-8600db5a25dd.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7d2fce24-31b2-4ee5-8a8f-872f1b0063fb.jsonld"
   }
  ]
 }

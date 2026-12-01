@@ -11,84 +11,43 @@
  "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923005962/b425233px14a6g.htm",
  "orgType": "other",
  "website": "https://www.nordeaassetmanagement.com",
- "relationships": [
+ "coFiler": [
   {
-   "@id": "urn:uuid:90f48a07-664c-517b-911c-6edede92382b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiler",
-   "relationLabel": "co-filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a86555d8-25ef-42a6-8520-4172474d9abe.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/94d7a945-6301-4508-bbd8-1e0cc00c148e.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000121465923005962/b425233px14a6g.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/94d7a945-6301-4508-bbd8-1e0cc00c148e.jsonld"
+  }
+ ],
+ "joinedInvestorLetterTo": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "hasEngagement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/87f5c61f-cb10-437b-be39-3d77e477ab36.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b52b5053-a994-4359-9627-79ba3d11f1cb.jsonld"
+  }
+ ],
+ "objectOfCollaboration": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/85df11a0-6558-4e59-a9b8-c36589426976.jsonld"
   },
   {
-   "@id": "urn:uuid:af7638c1-ce6b-58b5-8c99-12c789e3c4be",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:joinedAnInvestorLetterTo",
-   "relationLabel": "joined an investor letter to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a86555d8-25ef-42a6-8520-4172474d9abe.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
-   "source": "https://www.nordea.com/en/doc/nordea-responsible-investments-annual-report-2024.pdf",
-   "note": "as part of an investor letter to Alphabet's board",
-   "steps": [
-    {
-     "date": "2024",
-     "title": "Co-signed an investor letter to Alphabet's board asking it to act on a shareholder proposal for a human rights impact assessment of Google's AI-driven targeted advertising",
-     "source_url": "https://www.nordea.com/en/doc/nordea-responsible-investments-annual-report-2024.pdf",
-     "source_page": "34"
-    }
-   ]
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/faf23300-b189-45c6-a590-7925fdab2485.jsonld"
+  }
+ ],
+ "objectOfEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/65784a24-c8d3-4c5d-b6a2-6f58ae1c721f.jsonld"
   },
   {
-   "@id": "urn:uuid:f8da53b4-1ac1-570c-aa78-eace167d0466",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6b3572c0-f08c-46e3-869a-75820c5ad32e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a86555d8-25ef-42a6-8520-4172474d9abe.jsonld",
-   "proposals": [
-    "googl-2023-audit-committee-review"
-   ],
-   "weight": 1
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b789a69f-a7f4-492e-afa6-d4e7ed7703ea.jsonld"
   },
   {
-   "@id": "urn:uuid:7ffe6be9-2c4b-52b6-b578-269d1e7cfec3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:coFiledWith",
-   "relationLabel": "co-filed with",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/de0aca15-5010-4f8e-80ee-3177f4561e39.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a86555d8-25ef-42a6-8520-4172474d9abe.jsonld",
-   "proposals": [
-    "googl-2023-audit-committee-review"
-   ],
-   "weight": 1
-  },
-  {
-   "@id": "urn:uuid:ef252903-57d3-5e79-a44b-20314c34f8b5",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0a87e87b-b21a-44bd-85b8-711915b156a9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a86555d8-25ef-42a6-8520-4172474d9abe.jsonld",
-   "source": "https://www.nordea.com/en/doc/responsible-investments-report-2025.pdf"
-  },
-  {
-   "@id": "urn:uuid:d2ed4b27-be8c-5b77-a2e2-c712056c9e38",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/82e3f216-85a7-4bbc-af76-d1fea84fffc0.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a86555d8-25ef-42a6-8520-4172474d9abe.jsonld",
-   "source": "https://www.nordea.com/en/doc/responsible-investments-report-2025.pdf"
-  },
-  {
-   "@id": "urn:uuid:ea1dfd05-af01-573a-887f-8b13f3fde47f",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11af95af-4094-4cb4-8777-1fc3f3c31183.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a86555d8-25ef-42a6-8520-4172474d9abe.jsonld",
-   "source": "https://www.nordea.com/en/doc/responsible-investments-report-2025.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e9b36914-4a36-4821-9957-db1a3e636a28.jsonld"
   }
  ]
 }

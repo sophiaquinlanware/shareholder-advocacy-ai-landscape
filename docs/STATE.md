@@ -130,6 +130,32 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 - **Weekly refresh.** refresh.yml runs `scripts/test_entity_jsonld.py` right after build_graph. If a UUID would be lost or moved, or the build stops for a decision, that week's data commit and deploy are skipped until a person runs the named command.
 - The weekly refresh commits all of data/, so the registry is saved on every run.
 - Not done: JSON-LD expansion through a library (pyld could not be installed in this environment). The structural test stands in for it.
+14i. **Relation registry and permanent relationship UUIDs (2026-11-30):**
+- Plan: docs/plans/2026-11-30-relation-registry.md (revision 1 after a plan review: semantic web design, 66).
+- **Relation registry.** `data/relations.json` is hand-kept. It holds 75 relations (13 of them abstract parents), each with:
+  - a permanent key and an editable label;
+  - aliases, which are the wordings used in the source data;
+  - a definition and parents (rdfs:subPropertyOf);
+  - an inverse where one exists;
+  - domain and range (published as schema:domainIncludes/rangeIncludes);
+  - mappings to ORG, schema.org and PROV, a relationship class, and the stakeholder and basis flags.
+
+  An edge whose wording isn't in the registry stops the build. The relations allowed in stakeholders.json come from the registry.
+- **Vocabulary.** `data/vocab/vocab.jsonld` and `data/vocab/index.html` are generated from the registry. The vocabulary namespace is `…/data/vocab/#`.
+- **Relationship UUIDs.** These live in `data/relationship_ids.json`. A relationship's identity is subject UUID | relation key | object UUID | date.
+  - 2,439 edges make 2,393 relationships, because 46 edges are the same fact from a second source.
+  - A relationship keeps its UUID through corrections to its quote, source or wording.
+  - A different date makes it a different fact.
+  - A relationship that disappears is retired automatically; its UUID is never reused, and it comes back only for the same fact.
+- **Files.**
+  - `data/relationships/<uuid>.jsonld`, one per relationship: typed by class, with an evidence list giving each source and quote.
+  - Entity files carry shortcut statements, for example `memberOf`, plus `has<Class>` links to their relationship nodes.
+  - `data/graph.jsonld` is the bulk dump.
+  - Total linked-data size is about 20 MB.
+- **graph.json.** Edges gain `relation` (the key), `relation_label` and `rel_uuid`. `type` keeps the source wording, so the page's styles are unchanged.
+- **Owner decision pending.** Register a w3id.org namespace, and move the vocabulary and entity IRIs to it before anyone outside links to them.
+- **Not done.** Outside identifiers (Wikidata, LEI, CIK), SHACL, typed quantities, and expansion through a real JSON-LD processor (installing one was blocked here).
+- **iCloud warning.** The repo sits on the iCloud-synced Desktop. iCloud has created " 2" and " 3" duplicates inside `.git` (refs and index) and in `data/entities/`, and the refs broke a `git fetch` once. Move the repo out of iCloud.
 14c. **Network on phones:** the PROPOSALS and AI COMPANIES, BY ROLE column headings overlap each other at 390 px. This was there before 18b388c; the UI session reported it on 2026-11-27.
 14d. **Planner cleanup:** after c306c42 removed the planner grid, the `#pl-mx-box` toggle wiring in planner.js no longer does anything. Remove it in the next planner change.
 14b. **Prediction board follow-ups:** proxy-advisor questions (recommendations aren't reliably public); per-proposal exclusion and withdrawal questions once 2027 filings are recorded; ask A vs ask B conditionals; calibration chart and season write-up; LMSR "scenario" sandbox; a route for forecasters without GitHub (Tally or similar); a structured `withdrawal_reason` instead of keyword matching; a link for the Wolfers and Zitzewitz citation. Pre-existing: `task=fund-votes` also republishes the site.

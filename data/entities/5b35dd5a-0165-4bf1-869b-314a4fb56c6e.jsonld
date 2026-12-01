@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "Federal Senate of Brazil",
  "jurisdiction": "Brazil",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:782f919f-f956-5d65-8dcd-17f9e090267f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7e6bf867-8e8a-4635-8f35-6704f80748aa.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b35dd5a-0165-4bf1-869b-314a4fb56c6e.jsonld",
-   "source": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/fc142353-6193-4061-a65a-2f554839e993.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:d3058e33-757e-5278-80af-f8a50d989a6f",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3767d5c5-146a-40e0-a040-289c5a837ef4.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b35dd5a-0165-4bf1-869b-314a4fb56c6e.jsonld",
-   "source": "https://www25.senado.leg.br/web/atividade/materias/-/materia/157233",
-   "explanation": "The Senate passed PL 2338/2023 in December 2024."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/310a4c8f-5fab-49ab-80dc-eb1f77015d20.jsonld"
   }
  ]
 }

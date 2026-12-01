@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5820329-2bc8-4287-933c-92918bb9a14d.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -12,33 +13,30 @@
  "jurisdiction": "Other",
  "jurisdictionDetail": "Australia",
  "website": "https://www.esafety.gov.au/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:ca474d70-ca81-5b2a-9765-46b5c56b0ed0",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:partOf",
-   "relationLabel": "part of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5820329-2bc8-4287-933c-92918bb9a14d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff2493c6-b98d-4e12-b244-89bfbc5cef5d.jsonld",
-   "source": "https://www.esafety.gov.au/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f555feb-30c5-46b4-862a-e9b30bb776b9.jsonld"
   },
   {
-   "@id": "urn:uuid:64b27691-10b0-5996-868f-d2ecf34d1bbd",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5820329-2bc8-4287-933c-92918bb9a14d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4f555feb-30c5-46b4-862a-e9b30bb776b9.jsonld",
-   "source": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c6e6119f-8eaa-4f15-8380-919d64687e73.jsonld"
+  }
+ ],
+ "partOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ff2493c6-b98d-4e12-b244-89bfbc5cef5d.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/777b8c70-ae9a-47f2-ab03-006408b5b6d8.jsonld"
   },
   {
-   "@id": "urn:uuid:c2e102aa-1de1-55ff-8fb9-dab2e77275a9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b5820329-2bc8-4287-933c-92918bb9a14d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c6e6119f-8eaa-4f15-8380-919d64687e73.jsonld",
-   "source": "https://www.esafety.gov.au/newsroom/media-releases/new-industry-codes-seek-to-take-on-ai-chatbots-that-encourage-suicide-and-engage-in-sexually-explicit-conversations-with-aussie-kids"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ea851dcd-e2da-412c-8df8-974ed7d5ac4c.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f5ab6701-c348-4f00-9f6e-a8f334169155.jsonld"
   }
  ]
 }

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/861cbd46-64bb-47e1-92bd-4571156eddb1.jsonld",
+ "@type": [
+  "vocab:Membership",
+  "vocab:Relationship"
+ ],
+ "uuid": "861cbd46-64bb-47e1-92bd-4571156eddb1",
+ "relation": "vocab:coalitionRole",
+ "relationLabel": "coalition role",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf9d6a4c-f2e0-4b20-a371-753f6f2f3bbd.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d36c2da2-a6f8-4469-92ec-a4105014ec97.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.worldbenchmarkingalliance.org/latest/wba-wins-recognition-pri-awards-2025",
+   "context": "Boston Common co-leads WBA Ethical AI coalition (firm-level role)"
+  }
+ ]
+}

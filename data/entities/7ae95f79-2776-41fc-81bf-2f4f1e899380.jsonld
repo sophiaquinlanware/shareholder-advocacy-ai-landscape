@@ -11,24 +11,22 @@
  "source": "https://www.sec.gov/Archives/edgar/data/320193/000130817925000008/aapl4359751-def14a.htm",
  "orgType": "advocacy nonprofit",
  "website": "https://www.afa.net",
- "relationships": [
+ "filedNamedInProxy": [
   {
-   "@id": "urn:uuid:16d15701-715d-5fb3-8131-db24dbfcd4ce",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:filedNamedInProxy",
-   "relationLabel": "filed (named in proxy)",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ae95f79-2776-41fc-81bf-2f4f1e899380.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6605c720-6735-494c-a4f2-7e67e0f63d4f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/320193/000130817925000008/aapl4359751-def14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6605c720-6735-494c-a4f2-7e67e0f63d4f.jsonld"
+  }
+ ],
+ "leadFiler": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6605c720-6735-494c-a4f2-7e67e0f63d4f.jsonld"
+  }
+ ],
+ "hasFiling": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3f8aba8b-fcd4-45db-a1eb-d26f49fc65af.jsonld"
   },
   {
-   "@id": "urn:uuid:b5c28b02-e1c1-51ab-be19-cf9d3c239fd9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:leadFiler",
-   "relationLabel": "lead filer",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7ae95f79-2776-41fc-81bf-2f4f1e899380.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6605c720-6735-494c-a4f2-7e67e0f63d4f.jsonld",
-   "source": "https://www.sec.gov/Archives/edgar/data/320193/000130817925000008/aapl4359751-def14a.htm"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d6837bba-cb45-4f9f-a726-8b58e2de6224.jsonld"
   }
  ]
 }

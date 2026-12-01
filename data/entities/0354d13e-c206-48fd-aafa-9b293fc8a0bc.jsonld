@@ -13,15 +13,14 @@
  "orgName": "Fidelity International",
  "aiFocus": "Oversees stewardship at Fidelity, a lead investor in the WBA Collective Impact Coalition for Ethical AI that engaged Microsoft on a generative AI human rights impact assessment",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:62dfdf50-64b2-5c85-b9db-146f5be691b8",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0354d13e-c206-48fd-aafa-9b293fc8a0bc.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4a119363-e33a-4d5a-b086-86cc9b6ced5b.jsonld",
-   "source": "https://adviserservices.fidelity.co.uk/media/fnw/guides/sustainability-and-stewardship-report.pdf"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4a119363-e33a-4d5a-b086-86cc9b6ced5b.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0c9e138a-697f-492c-bc20-098edc39abb4.jsonld"
   }
  ]
 }

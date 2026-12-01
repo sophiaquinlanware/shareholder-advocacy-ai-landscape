@@ -1,0 +1,26 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/343e5529-b0dd-4b87-8ac7-8d4abcf6d852.jsonld",
+ "@type": [
+  "vocab:Authorship",
+  "vocab:Relationship"
+ ],
+ "uuid": "343e5529-b0dd-4b87-8ac7-8d4abcf6d852",
+ "relation": "vocab:published",
+ "relationLabel": "published",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5eebf442-2297-43cf-8fdf-71b4fdc89ba8.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://deepmind.google/discover/blog/strengthening-our-frontier-safety-framework/",
+   "quote": "Today, we’re publishing the third iteration of our Frontier Safety Framework (FSF)",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-09-22",
+  "@type": "xsd:date"
+ }
+}

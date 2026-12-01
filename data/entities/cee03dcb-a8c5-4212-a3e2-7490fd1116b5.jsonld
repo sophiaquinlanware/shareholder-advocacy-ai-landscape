@@ -14,25 +14,19 @@
  "kind": "policy",
  "actor": "National Diet of Japan",
  "jurisdiction": "Japan",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:005d7fa2-f41d-5ffd-bc24-907831eeb2b3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a8a88d46-e5a6-4d71-9894-4731902e4ba8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cee03dcb-a8c5-4212-a3e2-7490fd1116b5.jsonld",
-   "source": "https://www.japaneselawtranslation.go.jp/en/laws/view/5066/en"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f64187db-6599-4d81-baa8-32a8402584e5.jsonld"
+  }
+ ],
+ "hasInfluence": [
   {
-   "@id": "urn:uuid:1f02fc98-87f9-56a5-b30b-4c3599b2586e",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cee03dcb-a8c5-4212-a3e2-7490fd1116b5.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f64187db-6599-4d81-baa8-32a8402584e5.jsonld",
-   "source": "https://www8.cao.go.jp/cstp/ai/ai_hou_gaiyou_en.pdf",
-   "explanation": "The Basic AI Plan is made under the AI Promotion Act."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/25199f46-3ceb-45e9-ae77-0655e1d7595a.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ead29cfc-c9f3-429a-a473-cc5fe0d95168.jsonld"
   }
  ]
 }

@@ -1,0 +1,3018 @@
+{
+ "@context": {
+  "@version": 1.1,
+  "@vocab": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/vocab/#",
+  "cids": "https://ontology.commonapproach.org/cids#",
+  "org": "http://www.w3.org/ns/org#",
+  "prov": "http://www.w3.org/ns/prov#",
+  "schema": "https://schema.org/",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "skos": "http://www.w3.org/2004/02/skos/core#",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "xsd": "http://www.w3.org/2001/XMLSchema#",
+  "vocab": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/vocab/#",
+  "uuid": "dcterms:identifier",
+  "siteId": "vocab:siteId",
+  "label": "rdfs:label",
+  "description": "dcterms:description",
+  "source": {
+   "@id": "prov:wasDerivedFrom",
+   "@type": "@id"
+  },
+  "relation": {
+   "@id": "vocab:relation",
+   "@type": "@vocab"
+  },
+  "relationLabel": "vocab:relationLabel",
+  "subject": {
+   "@id": "vocab:subject",
+   "@type": "@id"
+  },
+  "object": {
+   "@id": "vocab:object",
+   "@type": "@id"
+  },
+  "evidence": {
+   "@id": "vocab:evidence",
+   "@container": "@set"
+  },
+  "quote": "vocab:quote",
+  "date": "dcterms:date",
+  "basis": "vocab:basis",
+  "reviewStatus": "vocab:reviewStatus",
+  "note": "rdfs:comment",
+  "proposal": {
+   "@id": "vocab:proposal",
+   "@type": "@id"
+  },
+  "activity": "vocab:activity",
+  "actor": "vocab:actor",
+  "actors": "vocab:actors",
+  "aiFocus": "vocab:aiFocus",
+  "askId": "vocab:askId",
+  "basisType": "vocab:basisType",
+  "campaignId": "vocab:campaignId",
+  "campaigns": "vocab:campaigns",
+  "category": "vocab:category",
+  "commitments": "vocab:commitments",
+  "company": "vocab:company",
+  "context": "vocab:context",
+  "country": "vocab:country",
+  "deal": "vocab:deal",
+  "derived": "vocab:derived",
+  "exchange": "vocab:exchange",
+  "explanation": "vocab:explanation",
+  "filingDeadline": "vocab:filingDeadline",
+  "filingDeadlineSource": "vocab:filingDeadlineSource",
+  "focus": "vocab:focus",
+  "fundVotes": "vocab:fundVotes",
+  "fundVotesHeldBack": "vocab:fundVotesHeldBack",
+  "jurisdiction": "vocab:jurisdiction",
+  "jurisdictionDetail": "vocab:jurisdictionDetail",
+  "kind": "vocab:kind",
+  "lane": "vocab:lane",
+  "meetingDate": "vocab:meetingDate",
+  "membersNamed": "vocab:membersNamed",
+  "nextProposalDeadline": "vocab:nextProposalDeadline",
+  "nextProposalDeadlineNote": "vocab:nextProposalDeadlineNote",
+  "nextProposalDeadlineQuote": "vocab:nextProposalDeadlineQuote",
+  "nextProposalDeadlineSource": "vocab:nextProposalDeadlineSource",
+  "nextProposalDeadlineStatus": "vocab:nextProposalDeadlineStatus",
+  "orgName": "vocab:orgName",
+  "orgType": "vocab:orgType",
+  "pctOfPortfolio": "vocab:pctOfPortfolio",
+  "plainSummary": "vocab:plainSummary",
+  "plainSummaryNote": "vocab:plainSummaryNote",
+  "plainSummarySource": "vocab:plainSummarySource",
+  "proponent": "vocab:proponent",
+  "proposalIds": "vocab:proposalIds",
+  "proposals": "vocab:proposals",
+  "reportedBy": "vocab:reportedBy",
+  "resultsNote": "vocab:resultsNote",
+  "resultsUrl": "vocab:resultsUrl",
+  "revenueShare": "vocab:revenueShare",
+  "secId": "vocab:secId",
+  "sectors": "vocab:sectors",
+  "shareholderRoute": "vocab:shareholderRoute",
+  "signatoriesAsOf": "vocab:signatoriesAsOf",
+  "size": "vocab:size",
+  "status": "vocab:status",
+  "statusReason": "vocab:statusReason",
+  "statusSourceUrl": "vocab:statusSourceUrl",
+  "steps": "vocab:steps",
+  "strength": "vocab:strength",
+  "subtopic": "vocab:subtopic",
+  "supportNote": "vocab:supportNote",
+  "supportPct": "vocab:supportPct",
+  "ticker": "vocab:ticker",
+  "tier": "vocab:tier",
+  "tiers": "vocab:tiers",
+  "title": "vocab:title",
+  "topic": "vocab:topic",
+  "valueUsd": "vocab:valueUsd",
+  "verified": "vocab:verified",
+  "voteHistory": "vocab:voteHistory",
+  "website": "vocab:website",
+  "weight": "vocab:weight",
+  "year": "vocab:year"
+ },
+ "@graph": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/vocab/#",
+   "@type": "owl:Ontology",
+   "rdfs:label": "Shareholder Advocacy AI Landscape vocabulary",
+   "rdfs:comment": "Relations and classes used by this site's data. Generated from data/relations.json."
+  },
+  {
+   "@id": "vocab:Company",
+   "@type": "owl:Class",
+   "rdfs:label": "company",
+   "skos:definition": "A company tracked on the map (listed or private).",
+   "rdfs:subClassOf": [
+    {
+     "@id": "cids:Organization"
+    },
+    {
+     "@id": "schema:Corporation"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:FrontierLab",
+   "@type": "owl:Class",
+   "rdfs:label": "frontier AI lab",
+   "skos:definition": "An organization that develops frontier AI models.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "cids:Organization"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Coalition",
+   "@type": "owl:Class",
+   "rdfs:label": "coalition",
+   "skos:definition": "A group of investors or organizations acting together.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "cids:Organization"
+    },
+    {
+     "@id": "org:OrganizationalCollaboration"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:ShareholderProposal",
+   "@type": "owl:Class",
+   "rdfs:label": "shareholder proposal",
+   "skos:definition": "A proposal put to a company's shareholders."
+  },
+  {
+   "@id": "vocab:PolicyEvent",
+   "@type": "owl:Class",
+   "rdfs:label": "policy event",
+   "skos:definition": "A law, rule, ruling or government action."
+  },
+  {
+   "@id": "vocab:Response",
+   "@type": "owl:Class",
+   "rdfs:label": "response",
+   "skos:definition": "A report, commitment, statement or action by a company, lab or organization."
+  },
+  {
+   "@id": "vocab:PublicEvent",
+   "@type": "owl:Class",
+   "rdfs:label": "public event",
+   "skos:definition": "A public event recorded on the map."
+  },
+  {
+   "@id": "vocab:GovernmentBody",
+   "@type": "owl:Class",
+   "rdfs:label": "government body",
+   "skos:definition": "A regulator or other government body.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "cids:Organization"
+    },
+    {
+     "@id": "schema:GovernmentOrganization"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:ResearchOrAdvocacyOrganization",
+   "@type": "owl:Class",
+   "rdfs:label": "research or advocacy organization",
+   "skos:definition": "A nonprofit, university centre, institute or standards body working on AI.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "cids:Organization"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Relationship",
+   "@type": "owl:Class",
+   "rdfs:label": "relationship",
+   "skos:definition": "A qualified relationship: one fact linking a subject to an object, with its date and sources. Planned RDF 1.2 mapping: rdf:reifies."
+  },
+  {
+   "@id": "vocab:Evidence",
+   "@type": "owl:Class",
+   "rdfs:label": "evidence",
+   "skos:definition": "One source behind a relationship, with its quote and review status.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "prov:Entity"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Authorship",
+   "@type": "owl:Class",
+   "rdfs:label": "authorship",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:CoalitionActivity",
+   "@type": "owl:Class",
+   "rdfs:label": "coalition activity",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Collaboration",
+   "@type": "owl:Class",
+   "rdfs:label": "collaboration",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Employment",
+   "@type": "owl:Class",
+   "rdfs:label": "employment",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Engagement",
+   "@type": "owl:Class",
+   "rdfs:label": "engagement",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Evaluation",
+   "@type": "owl:Class",
+   "rdfs:label": "evaluation",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Filing",
+   "@type": "owl:Class",
+   "rdfs:label": "filing",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Holding",
+   "@type": "owl:Class",
+   "rdfs:label": "holding",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Influence",
+   "@type": "owl:Class",
+   "rdfs:label": "influence",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Membership",
+   "@type": "owl:Class",
+   "rdfs:label": "membership",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    },
+    {
+     "@id": "org:Membership"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:OrganizationalUnit",
+   "@type": "owl:Class",
+   "rdfs:label": "organizational unit",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Participation",
+   "@type": "owl:Class",
+   "rdfs:label": "participation",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Partnership",
+   "@type": "owl:Class",
+   "rdfs:label": "partnership",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:PositionStatement",
+   "@type": "owl:Class",
+   "rdfs:label": "position statement",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:ProfessionalTie",
+   "@type": "owl:Class",
+   "rdfs:label": "professional tie",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:ProposalSupport",
+   "@type": "owl:Class",
+   "rdfs:label": "proposal support",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:ProposalTarget",
+   "@type": "owl:Class",
+   "rdfs:label": "proposal target",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:ResearchTie",
+   "@type": "owl:Class",
+   "rdfs:label": "research tie",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:ResponseLink",
+   "@type": "owl:Class",
+   "rdfs:label": "response link",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Signature",
+   "@type": "owl:Class",
+   "rdfs:label": "signature",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:Solicitation",
+   "@type": "owl:Class",
+   "rdfs:label": "solicitation",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:TopicalLink",
+   "@type": "owl:Class",
+   "rdfs:label": "topical link",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:ValueChainTie",
+   "@type": "owl:Class",
+   "rdfs:label": "value chain tie",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
+   "@id": "vocab:qualifiedRelationship",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "qualified relationship",
+   "skos:definition": "Links an entity to a relationship node it takes part in."
+  },
+  {
+   "@id": "vocab:hasAuthorship",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has authorship",
+   "skos:definition": "Links the subject of a Authorship relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Authorship"
+   }
+  },
+  {
+   "@id": "vocab:objectOfAuthorship",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of authorship",
+   "skos:definition": "Links the object of a Authorship relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Authorship"
+   }
+  },
+  {
+   "@id": "vocab:hasCoalitionActivity",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has coalitionactivity",
+   "skos:definition": "Links the subject of a CoalitionActivity relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:CoalitionActivity"
+   }
+  },
+  {
+   "@id": "vocab:objectOfCoalitionActivity",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of coalitionactivity",
+   "skos:definition": "Links the object of a CoalitionActivity relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:CoalitionActivity"
+   }
+  },
+  {
+   "@id": "vocab:hasCollaboration",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has collaboration",
+   "skos:definition": "Links the subject of a Collaboration relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Collaboration"
+   }
+  },
+  {
+   "@id": "vocab:objectOfCollaboration",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of collaboration",
+   "skos:definition": "Links the object of a Collaboration relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Collaboration"
+   }
+  },
+  {
+   "@id": "vocab:hasEmployment",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has employment",
+   "skos:definition": "Links the subject of a Employment relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Employment"
+   }
+  },
+  {
+   "@id": "vocab:objectOfEmployment",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of employment",
+   "skos:definition": "Links the object of a Employment relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Employment"
+   }
+  },
+  {
+   "@id": "vocab:hasEngagement",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has engagement",
+   "skos:definition": "Links the subject of a Engagement relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Engagement"
+   }
+  },
+  {
+   "@id": "vocab:objectOfEngagement",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of engagement",
+   "skos:definition": "Links the object of a Engagement relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Engagement"
+   }
+  },
+  {
+   "@id": "vocab:hasEvaluation",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has evaluation",
+   "skos:definition": "Links the subject of a Evaluation relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Evaluation"
+   }
+  },
+  {
+   "@id": "vocab:objectOfEvaluation",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of evaluation",
+   "skos:definition": "Links the object of a Evaluation relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Evaluation"
+   }
+  },
+  {
+   "@id": "vocab:hasFiling",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has filing",
+   "skos:definition": "Links the subject of a Filing relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Filing"
+   }
+  },
+  {
+   "@id": "vocab:objectOfFiling",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of filing",
+   "skos:definition": "Links the object of a Filing relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Filing"
+   }
+  },
+  {
+   "@id": "vocab:hasHolding",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has holding",
+   "skos:definition": "Links the subject of a Holding relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Holding"
+   }
+  },
+  {
+   "@id": "vocab:objectOfHolding",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of holding",
+   "skos:definition": "Links the object of a Holding relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Holding"
+   }
+  },
+  {
+   "@id": "vocab:hasInfluence",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has influence",
+   "skos:definition": "Links the subject of a Influence relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Influence"
+   }
+  },
+  {
+   "@id": "vocab:objectOfInfluence",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of influence",
+   "skos:definition": "Links the object of a Influence relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Influence"
+   }
+  },
+  {
+   "@id": "vocab:hasMembership",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has membership",
+   "skos:definition": "Links the subject of a Membership relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    },
+    {
+     "@id": "org:hasMembership"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Membership"
+   }
+  },
+  {
+   "@id": "vocab:objectOfMembership",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of membership",
+   "skos:definition": "Links the object of a Membership relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Membership"
+   }
+  },
+  {
+   "@id": "vocab:hasOrganizationalUnit",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has organizationalunit",
+   "skos:definition": "Links the subject of a OrganizationalUnit relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:OrganizationalUnit"
+   }
+  },
+  {
+   "@id": "vocab:objectOfOrganizationalUnit",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of organizationalunit",
+   "skos:definition": "Links the object of a OrganizationalUnit relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:OrganizationalUnit"
+   }
+  },
+  {
+   "@id": "vocab:hasParticipation",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has participation",
+   "skos:definition": "Links the subject of a Participation relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Participation"
+   }
+  },
+  {
+   "@id": "vocab:objectOfParticipation",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of participation",
+   "skos:definition": "Links the object of a Participation relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Participation"
+   }
+  },
+  {
+   "@id": "vocab:hasPartnership",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has partnership",
+   "skos:definition": "Links the subject of a Partnership relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Partnership"
+   }
+  },
+  {
+   "@id": "vocab:objectOfPartnership",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of partnership",
+   "skos:definition": "Links the object of a Partnership relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Partnership"
+   }
+  },
+  {
+   "@id": "vocab:hasPositionStatement",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has positionstatement",
+   "skos:definition": "Links the subject of a PositionStatement relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:PositionStatement"
+   }
+  },
+  {
+   "@id": "vocab:objectOfPositionStatement",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of positionstatement",
+   "skos:definition": "Links the object of a PositionStatement relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:PositionStatement"
+   }
+  },
+  {
+   "@id": "vocab:hasProfessionalTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has professionaltie",
+   "skos:definition": "Links the subject of a ProfessionalTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ProfessionalTie"
+   }
+  },
+  {
+   "@id": "vocab:objectOfProfessionalTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of professionaltie",
+   "skos:definition": "Links the object of a ProfessionalTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ProfessionalTie"
+   }
+  },
+  {
+   "@id": "vocab:hasProposalSupport",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has proposalsupport",
+   "skos:definition": "Links the subject of a ProposalSupport relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ProposalSupport"
+   }
+  },
+  {
+   "@id": "vocab:objectOfProposalSupport",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of proposalsupport",
+   "skos:definition": "Links the object of a ProposalSupport relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ProposalSupport"
+   }
+  },
+  {
+   "@id": "vocab:hasProposalTarget",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has proposaltarget",
+   "skos:definition": "Links the subject of a ProposalTarget relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ProposalTarget"
+   }
+  },
+  {
+   "@id": "vocab:objectOfProposalTarget",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of proposaltarget",
+   "skos:definition": "Links the object of a ProposalTarget relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ProposalTarget"
+   }
+  },
+  {
+   "@id": "vocab:hasResearchTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has researchtie",
+   "skos:definition": "Links the subject of a ResearchTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ResearchTie"
+   }
+  },
+  {
+   "@id": "vocab:objectOfResearchTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of researchtie",
+   "skos:definition": "Links the object of a ResearchTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ResearchTie"
+   }
+  },
+  {
+   "@id": "vocab:hasResponseLink",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has responselink",
+   "skos:definition": "Links the subject of a ResponseLink relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ResponseLink"
+   }
+  },
+  {
+   "@id": "vocab:objectOfResponseLink",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of responselink",
+   "skos:definition": "Links the object of a ResponseLink relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ResponseLink"
+   }
+  },
+  {
+   "@id": "vocab:hasSignature",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has signature",
+   "skos:definition": "Links the subject of a Signature relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Signature"
+   }
+  },
+  {
+   "@id": "vocab:objectOfSignature",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of signature",
+   "skos:definition": "Links the object of a Signature relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Signature"
+   }
+  },
+  {
+   "@id": "vocab:hasSolicitation",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has solicitation",
+   "skos:definition": "Links the subject of a Solicitation relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Solicitation"
+   }
+  },
+  {
+   "@id": "vocab:objectOfSolicitation",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of solicitation",
+   "skos:definition": "Links the object of a Solicitation relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:Solicitation"
+   }
+  },
+  {
+   "@id": "vocab:hasTopicalLink",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has topicallink",
+   "skos:definition": "Links the subject of a TopicalLink relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:TopicalLink"
+   }
+  },
+  {
+   "@id": "vocab:objectOfTopicalLink",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of topicallink",
+   "skos:definition": "Links the object of a TopicalLink relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:TopicalLink"
+   }
+  },
+  {
+   "@id": "vocab:hasValueChainTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has valuechaintie",
+   "skos:definition": "Links the subject of a ValueChainTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:objectOfValueChainTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of valuechaintie",
+   "skos:definition": "Links the object of a ValueChainTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:tookPartInProposal",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "took part in a proposal",
+   "skos:definition": "Any role an organization or person played in a shareholder proposal.",
+   "vocab:registryKey": "took-part-in-proposal",
+   "vocab:abstract": true
+  },
+  {
+   "@id": "vocab:filed",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "filed",
+   "skos:definition": "Put a shareholder proposal forward, in any filing role.",
+   "vocab:registryKey": "filed",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:tookPartInProposal"
+    }
+   ],
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:Filing"
+   }
+  },
+  {
+   "@id": "vocab:leadFiler",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "lead filer",
+   "skos:definition": "Filed the proposal as its lead proponent.",
+   "vocab:registryKey": "lead-filer",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:filed"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Filing"
+   }
+  },
+  {
+   "@id": "vocab:coFiler",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "co-filer",
+   "skos:definition": "Filed the proposal as a co-proponent.",
+   "vocab:registryKey": "co-filer",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:filed"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Filing"
+   }
+  },
+  {
+   "@id": "vocab:filedNamedInProxy",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "filed (named in proxy)",
+   "skos:definition": "Named as a proponent in the company's proxy statement, without a lead or co-filer role recorded.",
+   "vocab:registryKey": "filed-named-in-proxy",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:filed"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Filing"
+   }
+  },
+  {
+   "@id": "vocab:filingRepresentative",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "filing representative",
+   "skos:definition": "Submitted the proposal on behalf of a shareholder.",
+   "vocab:registryKey": "filing-representative",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:filed"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Filing"
+   }
+  },
+  {
+   "@id": "vocab:coordinated",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "coordinated",
+   "skos:definition": "Coordinated the proposal's filing for the shareholder named as proponent.",
+   "vocab:registryKey": "coordinated",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:filed"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    },
+    {
+     "@id": "vocab:Coalition"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Filing"
+   }
+  },
+  {
+   "@id": "vocab:supported",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "supported",
+   "skos:definition": "Publicly supported the proposal, for example by announcing or endorsing it.",
+   "vocab:registryKey": "supported",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:tookPartInProposal"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    },
+    {
+     "@id": "vocab:Coalition"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ProposalSupport"
+   }
+  },
+  {
+   "@id": "vocab:madeTheCase",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "made the case",
+   "skos:definition": "Argued to other shareholders about a proposal or company, for example in an exempt solicitation.",
+   "vocab:registryKey": "made-the-case",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:tookPartInProposal"
+    }
+   ],
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:Solicitation"
+   }
+  },
+  {
+   "@id": "vocab:exemptSolicitation",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "exempt solicitation",
+   "skos:definition": "Filed an exempt solicitation (Notice of Exempt Solicitation, SEC Form PX14A6G) about the proposal.",
+   "vocab:registryKey": "exempt-solicitation",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:madeTheCase"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    },
+    {
+     "@id": "vocab:Coalition"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Solicitation"
+   }
+  },
+  {
+   "@id": "vocab:exemptSolicitationFor",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "exempt solicitation for",
+   "skos:definition": "Filed an exempt solicitation urging support.",
+   "vocab:registryKey": "exempt-solicitation-for",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:madeTheCase"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Solicitation"
+   }
+  },
+  {
+   "@id": "vocab:exemptSolicitationAgainst",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "exempt solicitation against",
+   "skos:definition": "Filed an exempt solicitation urging opposition.",
+   "vocab:registryKey": "exempt-solicitation-against",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:madeTheCase"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Solicitation"
+   }
+  },
+  {
+   "@id": "vocab:exemptSolicitationSupport",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "exempt solicitation support",
+   "skos:definition": "Published supporting material for an exempt solicitation (a briefing, statement or press release).",
+   "vocab:registryKey": "exempt-solicitation-support",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:madeTheCase"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Solicitation"
+   }
+  },
+  {
+   "@id": "vocab:proposalAt",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "proposal at",
+   "skos:definition": "The company whose shareholders vote on the proposal.",
+   "vocab:registryKey": "proposal-at",
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ProposalTarget"
+   }
+  },
+  {
+   "@id": "vocab:coalitionActivity",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "coalition activity at",
+   "skos:definition": "A coalition's recorded work at a company.",
+   "vocab:registryKey": "coalition-activity",
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:CoalitionActivity"
+   }
+  },
+  {
+   "@id": "vocab:hasFocusCompany",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "has focus company",
+   "skos:definition": "The coalition lists the company in a campaign's focus list.",
+   "vocab:registryKey": "has-focus-company",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:coalitionActivity"
+    }
+   ],
+   "owl:inverseOf": {
+    "@id": "vocab:focusCompanyOf"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Coalition"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:CoalitionActivity"
+   }
+  },
+  {
+   "@id": "vocab:focusCompanyOf",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "focus company of",
+   "skos:definition": "The company is on the coalition's campaign focus list.",
+   "vocab:registryKey": "focus-company-of",
+   "owl:inverseOf": {
+    "@id": "vocab:hasFocusCompany"
+   },
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Coalition"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:CoalitionActivity"
+   }
+  },
+  {
+   "@id": "vocab:listsMemberFilingAt",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "lists a member filing at",
+   "skos:definition": "The coalition's own publication lists a proposal its members filed at the company.",
+   "vocab:registryKey": "lists-member-filing-at",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:coalitionActivity"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Coalition"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:CoalitionActivity"
+   }
+  },
+  {
+   "@id": "vocab:madeTheCaseAt",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "made the case at",
+   "skos:definition": "The coalition argued to shareholders about a proposal at the company.",
+   "vocab:registryKey": "made-the-case-at",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:coalitionActivity"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Coalition"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:CoalitionActivity"
+   }
+  },
+  {
+   "@id": "vocab:announcedMemberFilingsAt",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "announced member filings at",
+   "skos:definition": "The coalition announced proposals its members filed at the company.",
+   "vocab:registryKey": "announced-member-filings-at",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:coalitionActivity"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Coalition"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:CoalitionActivity"
+   }
+  },
+  {
+   "@id": "vocab:engagedWith",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "engaged with",
+   "skos:definition": "Sought to influence a company outside a shareholder vote, as the engaging organization reports.",
+   "vocab:registryKey": "engaged-with",
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:Engagement"
+   }
+  },
+  {
+   "@id": "vocab:engagedDirectly",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "engaged directly",
+   "skos:definition": "Met or held dialogue with the company.",
+   "vocab:registryKey": "engaged-directly",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:engagedWith"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Engagement"
+   }
+  },
+  {
+   "@id": "vocab:wroteTo",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "wrote to",
+   "skos:definition": "Wrote to the company on its own; no meeting reported.",
+   "vocab:registryKey": "wrote-to",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:engagedWith"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Engagement"
+   }
+  },
+  {
+   "@id": "vocab:joinedInvestorLetterTo",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "joined an investor letter to",
+   "skos:definition": "Signed or supported a collective investor letter to the company.",
+   "vocab:registryKey": "joined-investor-letter-to",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:engagedWith"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Engagement"
+   }
+  },
+  {
+   "@id": "vocab:soughtEngagement",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "sought engagement",
+   "skos:definition": "Asked the company for dialogue; none reported.",
+   "vocab:registryKey": "sought-engagement",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:engagedWith"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Engagement"
+   }
+  },
+  {
+   "@id": "vocab:tookPositionOn",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "took a position on",
+   "skos:definition": "Stated a public position on a policy, statement, company or lab, in its own words.",
+   "vocab:registryKey": "took-position-on",
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:PositionStatement"
+   }
+  },
+  {
+   "@id": "vocab:publiclySupported",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "publicly supported",
+   "skos:definition": "Said in its own words that it supports the policy or statement.",
+   "vocab:registryKey": "publicly-supported",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:tookPositionOn"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    },
+    {
+     "@id": "vocab:Response"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:PositionStatement"
+   }
+  },
+  {
+   "@id": "vocab:publishedCritiqueOf",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "published a critique of",
+   "skos:definition": "Criticised it in the organization's own published words.",
+   "vocab:registryKey": "published-critique-of",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:tookPositionOn"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    },
+    {
+     "@id": "vocab:PolicyEvent"
+    },
+    {
+     "@id": "vocab:Response"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:PositionStatement"
+   }
+  },
+  {
+   "@id": "vocab:submittedCommentsOn",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "submitted comments on",
+   "skos:definition": "Filed comments in the policy's public process.",
+   "vocab:registryKey": "submitted-comments-on",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:tookPositionOn"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:PositionStatement"
+   }
+  },
+  {
+   "@id": "vocab:testifiedAt",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "testified at",
+   "skos:definition": "Gave testimony in the policy's public process.",
+   "vocab:registryKey": "testified-at",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:tookPositionOn"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:PositionStatement"
+   }
+  },
+  {
+   "@id": "vocab:helpedDraft",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "helped draft",
+   "skos:definition": "Named as a drafter of the policy.",
+   "vocab:registryKey": "helped-draft",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:tookPositionOn"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:PositionStatement"
+   }
+  },
+  {
+   "@id": "vocab:signed",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "signed",
+   "skos:definition": "Is on the signatory list of a commitment or statement (the organization itself, never inferred from an individual's affiliation).",
+   "vocab:registryKey": "signed",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:tookPositionOn"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    },
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    },
+    {
+     "@id": "cids:Person"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    },
+    {
+     "@id": "vocab:Response"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Signature"
+   }
+  },
+  {
+   "@id": "vocab:researchTie",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "research tie",
+   "skos:definition": "A research organization's recorded work with or about a lab or company.",
+   "vocab:registryKey": "research-tie",
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:ResearchTie"
+   }
+  },
+  {
+   "@id": "vocab:evaluated",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "evaluated",
+   "skos:definition": "Published a structured evaluation or assessment that names it.",
+   "vocab:registryKey": "evaluated",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:researchTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:FrontierLab"
+    },
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Evaluation"
+   }
+  },
+  {
+   "@id": "vocab:announcedPartnershipWith",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "announced a partnership with",
+   "skos:definition": "Announced a partnership with it (the subject is the party that announced).",
+   "vocab:registryKey": "announced-partnership-with",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:researchTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    },
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    },
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Partnership"
+   }
+  },
+  {
+   "@id": "vocab:aiValueChainTie",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "AI value chain tie",
+   "skos:definition": "A sourced commercial or ownership tie between companies or labs in the AI value chain.",
+   "vocab:registryKey": "ai-value-chain-tie",
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:hasFinancialStakeIn",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "has a financial stake in",
+   "skos:definition": "Holds an ownership interest in it.",
+   "vocab:registryKey": "has-financial-stake-in",
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:Holding"
+   }
+  },
+  {
+   "@id": "vocab:holdsSharesIn",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "holds shares in",
+   "skos:definition": "Reported holding the company's shares (13F or equivalent), as of the date given.",
+   "vocab:registryKey": "holds-shares-in",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:hasFinancialStakeIn"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Holding"
+   }
+  },
+  {
+   "@id": "vocab:equityStake",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "equity stake",
+   "skos:definition": "Owns equity in the lab.",
+   "vocab:registryKey": "equity-stake",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    },
+    {
+     "@id": "vocab:hasFinancialStakeIn"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:suppliesChips",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "supplies chips",
+   "skos:definition": "Supplies AI chips or chip components to it.",
+   "vocab:registryKey": "supplies-chips",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:providesComputeTo",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "provides compute to",
+   "skos:definition": "Provides cloud or compute capacity to it.",
+   "vocab:registryKey": "provides-compute-to",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:distributesModels",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "distributes models",
+   "skos:definition": "Offers its AI models to customers.",
+   "vocab:registryKey": "distributes-models",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:revenueShareAgreement",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "revenue share/commercial agreement",
+   "skos:definition": "Has a revenue-sharing or other commercial agreement with it.",
+   "vocab:registryKey": "revenue-share-agreement",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:parentCompany",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "parent company",
+   "skos:definition": "The lab is part of this company.",
+   "vocab:registryKey": "parent-company",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    },
+    {
+     "@id": "org:hasSubOrganization"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:boardSeatOrObserver",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "board seat or observer",
+   "skos:definition": "Holds a board seat or observer role at the lab.",
+   "vocab:registryKey": "board-seat-or-observer",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:manufacturesFor",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "manufactures for",
+   "skos:definition": "Manufactures chips or hardware for it.",
+   "vocab:registryKey": "manufactures-for",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:leasesCapacityTo",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "leases capacity to",
+   "skos:definition": "Leases data-center capacity to it.",
+   "vocab:registryKey": "leases-capacity-to",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:suppliesPowerTo",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "supplies power to",
+   "skos:definition": "Supplies electric power for its AI operations.",
+   "vocab:registryKey": "supplies-power-to",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:memberOf",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "member of",
+   "skos:definition": "Is a member, signatory or partner of the coalition or body, on its own list.",
+   "vocab:registryKey": "member-of",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "org:memberOf"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    },
+    {
+     "@id": "vocab:Coalition"
+    },
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    },
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Coalition"
+    },
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Membership"
+   }
+  },
+  {
+   "@id": "vocab:coalitionRole",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "coalition role",
+   "skos:definition": "Holds a named role (for example on an advisory board) in the body.",
+   "vocab:registryKey": "coalition-role",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:memberOf"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:Person"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Coalition"
+    },
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Membership"
+   }
+  },
+  {
+   "@id": "vocab:partOf",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "part of",
+   "skos:definition": "Is a unit of the larger body.",
+   "vocab:registryKey": "part-of",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "org:subOrganizationOf"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:GovernmentBody"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:GovernmentBody"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:OrganizationalUnit"
+   }
+  },
+  {
+   "@id": "vocab:professionalTie",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "professional tie",
+   "skos:definition": "A sourced professional connection involving a person.",
+   "vocab:registryKey": "professional-tie",
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:ProfessionalTie"
+   }
+  },
+  {
+   "@id": "vocab:worksAt",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "works at",
+   "skos:definition": "Works for the organization, as the organization publishes.",
+   "vocab:registryKey": "works-at",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:professionalTie"
+    },
+    {
+     "@id": "schema:worksFor"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:Person"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    },
+    {
+     "@id": "vocab:Coalition"
+    },
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    },
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:GovernmentBody"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Employment"
+   }
+  },
+  {
+   "@id": "vocab:colleague",
+   "@type": [
+    "owl:ObjectProperty",
+    "owl:SymmetricProperty"
+   ],
+   "rdfs:label": "colleague",
+   "skos:definition": "Worked together, as a public source records.",
+   "vocab:registryKey": "colleague",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:professionalTie"
+    },
+    {
+     "@id": "schema:colleague"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:Person"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "cids:Person"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ProfessionalTie"
+   }
+  },
+  {
+   "@id": "vocab:coAuthored",
+   "@type": [
+    "owl:ObjectProperty",
+    "owl:SymmetricProperty"
+   ],
+   "rdfs:label": "co-authored",
+   "skos:definition": "Wrote a published work together.",
+   "vocab:registryKey": "co-authored",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:professionalTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:Person"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "cids:Person"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ProfessionalTie"
+   }
+  },
+  {
+   "@id": "vocab:coPresented",
+   "@type": [
+    "owl:ObjectProperty",
+    "owl:SymmetricProperty"
+   ],
+   "rdfs:label": "co-presented",
+   "skos:definition": "Presented together at a public event.",
+   "vocab:registryKey": "co-presented",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:professionalTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:Person"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "cids:Person"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ProfessionalTie"
+   }
+  },
+  {
+   "@id": "vocab:collaboratedWith",
+   "@type": [
+    "owl:ObjectProperty",
+    "owl:SymmetricProperty"
+   ],
+   "rdfs:label": "collaborated with",
+   "skos:definition": "Worked together on a recorded activity.",
+   "vocab:registryKey": "collaborated-with",
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:Collaboration"
+   }
+  },
+  {
+   "@id": "vocab:coFiledWith",
+   "@type": [
+    "owl:ObjectProperty",
+    "owl:SymmetricProperty"
+   ],
+   "rdfs:label": "co-filed with",
+   "skos:definition": "Filed at least one proposal together (derived from the filings recorded here).",
+   "vocab:registryKey": "co-filed-with",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:collaboratedWith"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "cids:FinancialOrganization"
+    }
+   ],
+   "vocab:basis": "derived by this site from shared filings",
+   "vocab:relationshipClass": {
+    "@id": "vocab:Collaboration"
+   }
+  },
+  {
+   "@id": "vocab:influenced",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "influenced",
+   "skos:definition": "One event shaped a later one, as a source states.",
+   "vocab:registryKey": "influenced",
+   "owl:inverseOf": {
+    "@id": "prov:wasInfluencedBy"
+   },
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:Influence"
+   }
+  },
+  {
+   "@id": "vocab:wasInfluencedBy",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "was influenced by",
+   "skos:definition": "The event was shaped by an earlier one, as a source states.",
+   "vocab:registryKey": "was-influenced-by",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "prov:wasInfluencedBy"
+    }
+   ],
+   "owl:inverseOf": {
+    "@id": "vocab:influenced"
+   },
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:Influence"
+   }
+  },
+  {
+   "@id": "vocab:ledTo",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "led to",
+   "skos:definition": "A source states this event led to the later one.",
+   "vocab:registryKey": "led-to",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:influenced"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    },
+    {
+     "@id": "vocab:Response"
+    },
+    {
+     "@id": "vocab:PublicEvent"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    },
+    {
+     "@id": "vocab:Response"
+    },
+    {
+     "@id": "vocab:PublicEvent"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Influence"
+   }
+  },
+  {
+   "@id": "vocab:enables",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "enables",
+   "skos:definition": "The policy makes the later one possible.",
+   "vocab:registryKey": "enables",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:influenced"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    },
+    {
+     "@id": "vocab:Response"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Influence"
+   }
+  },
+  {
+   "@id": "vocab:restricts",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "restricts",
+   "skos:definition": "The policy limits the other.",
+   "vocab:registryKey": "restricts",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:influenced"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Influence"
+   }
+  },
+  {
+   "@id": "vocab:citedBy",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "cited by",
+   "skos:definition": "The later event cites this one.",
+   "vocab:registryKey": "cited-by",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:influenced"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    },
+    {
+     "@id": "vocab:Response"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Influence"
+   }
+  },
+  {
+   "@id": "vocab:respondedTo",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "responded to",
+   "skos:definition": "The response answers the earlier event, as a source states.",
+   "vocab:registryKey": "responded-to",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:wasInfluencedBy"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Response"
+    },
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Influence"
+   }
+  },
+  {
+   "@id": "vocab:authored",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "authored",
+   "skos:definition": "Published or issued it under its own name.",
+   "vocab:registryKey": "authored",
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:Authorship"
+   }
+  },
+  {
+   "@id": "vocab:published",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "published",
+   "skos:definition": "Published the report, framework or statement.",
+   "vocab:registryKey": "published",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:authored"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    },
+    {
+     "@id": "vocab:ResearchOrAdvocacyOrganization"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Response"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Authorship"
+   }
+  },
+  {
+   "@id": "vocab:issued",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "issued",
+   "skos:definition": "The government body issued the policy.",
+   "vocab:registryKey": "issued",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:authored"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:GovernmentBody"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:Authorship"
+   }
+  },
+  {
+   "@id": "vocab:actedIn",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "acted in",
+   "skos:definition": "Is the actor the event names.",
+   "vocab:registryKey": "acted-in",
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    },
+    {
+     "@id": "cids:FinancialOrganization"
+    },
+    {
+     "@id": "vocab:Coalition"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Response"
+    },
+    {
+     "@id": "vocab:PolicyEvent"
+    }
+   ],
+   "vocab:basis": "matched by this site from the event's named actor",
+   "vocab:relationshipClass": {
+    "@id": "vocab:Participation"
+   }
+  },
+  {
+   "@id": "vocab:respondedToProposal",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "responded to (proposal)",
+   "skos:definition": "A source says the response answers the proposal or campaign.",
+   "vocab:registryKey": "responded-to-proposal",
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Response"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ResponseLink"
+   }
+  },
+  {
+   "@id": "vocab:addressesSameIssueAs",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "addresses the same issue as",
+   "skos:definition": "Linked by this site by topic; the source does not say it answers the proposal.",
+   "vocab:registryKey": "addresses-same-issue-as",
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Response"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:ShareholderProposal"
+    }
+   ],
+   "vocab:basis": "site topical link",
+   "vocab:relationshipClass": {
+    "@id": "vocab:TopicalLink"
+   }
+  }
+ ]
+}

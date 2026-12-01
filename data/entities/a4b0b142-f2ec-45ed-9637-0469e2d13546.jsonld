@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "Parliament of Canada",
  "jurisdiction": "Canada",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:887377c5-29c0-589a-b92b-363ba6732e8b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0d250862-b4da-4a36-b6a1-e8c836d1c8f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4b0b142-f2ec-45ed-9637-0469e2d13546.jsonld",
-   "source": "https://www.dlapiper.com/insights/publications/2025/01/canadian-privacy-and-ai-horizon-shifts-again"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/277501f8-c240-452e-9668-be8da5fe6136.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:7bf9fb66-e4f3-5c6c-87d2-d3bfe604a3b6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/929a3af3-19dc-437c-8954-9f76918e2e85.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4b0b142-f2ec-45ed-9637-0469e2d13546.jsonld",
-   "source": "https://www.dlapiper.com/insights/publications/2025/01/canadian-privacy-and-ai-horizon-shifts-again",
-   "explanation": "AIDA, part of Bill C-27, died when Parliament was prorogued."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/af22c35f-4ac2-4560-b78b-1eaae2fbf3dd.jsonld"
   }
  ]
 }

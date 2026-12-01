@@ -13,15 +13,14 @@
  "orgName": "Wespath Benefits & Investments",
  "aiFocus": "Manages Wespath stewardship focused on AI, defense and surveillance technology",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:afbc1e08-b96b-5fa4-b8ef-4ffa4bc015ab",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1f75ff6a-fdd3-42c5-b28e-bde8a3b203de.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d755379-08cb-4cea-b6c8-4a42ab2368e1.jsonld",
-   "source": "https://iccrconference.org/speakers/meagan-tenety"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8d755379-08cb-4cea-b6c8-4a42ab2368e1.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f390ac55-8cbf-4a21-8d58-7112e6877739.jsonld"
   }
  ]
 }

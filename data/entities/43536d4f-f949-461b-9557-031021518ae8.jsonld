@@ -2,8 +2,8 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/43536d4f-f949-461b-9557-031021518ae8.jsonld",
  "@type": [
-  "cids:SocialPurposeOrganization",
-  "vocab:ResearchOrAdvocacyOrganization"
+  "vocab:ResearchOrAdvocacyOrganization",
+  "cids:SocialPurposeOrganization"
  ],
  "uuid": "43536d4f-f949-461b-9557-031021518ae8",
  "siteId": "org-cset",
@@ -17,20 +17,14 @@
   "safety and alignment"
  ],
  "website": "https://cset.georgetown.edu",
- "relationships": [
+ "submittedCommentsOn": [
   {
-   "@id": "urn:uuid:837758c0-4d8d-5717-b69b-86dc5530d22a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:submittedCommentsOn",
-   "relationLabel": "submitted comments on",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/43536d4f-f949-461b-9557-031021518ae8.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld",
-   "source": "https://cset.georgetown.edu/publication/csets-recommendations-for-an-ai-action-plan/",
-   "quote": "has submitted a set of strategic recommendations to guide the United States",
-   "date": "2025-03-14",
-   "basis": "sourced",
-   "reviewStatus": "auto-detected, not yet reviewed",
-   "note": "Submitted to the request for information for developing the AI Action Plan, before the plan was released."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/bfc1b52b-ef49-4d4b-bf90-3186ca73aeda.jsonld"
+  }
+ ],
+ "hasPositionStatement": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/55e318ab-1973-494d-9052-6fca49daa218.jsonld"
   }
  ]
 }

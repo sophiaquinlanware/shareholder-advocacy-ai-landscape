@@ -14,55 +14,35 @@
  "kind": "policy",
  "actor": "European Commission",
  "jurisdiction": "EU",
- "relationships": [
+ "enables": [
   {
-   "@id": "urn:uuid:e4b73dc8-99e6-5b2e-ad02-95f4628e81c6",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
-   "source": "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d403a607-c96c-4a73-972b-2fbd66fe960a.jsonld"
+  }
+ ],
+ "ledTo": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b955075-5e1e-45b5-b327-c52d645a7e2b.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/66686042-bfdc-441d-aa69-7426d15c85d2.jsonld"
   },
   {
-   "@id": "urn:uuid:f147b228-d182-589f-a9b8-21af5d647d05",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b955075-5e1e-45b5-b327-c52d645a7e2b.jsonld",
-   "source": "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en",
-   "explanation": "Act scheduled GPAI provisions to apply 12 months after entry into force."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/713945e2-b91d-4508-8f7a-754838c667bd.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a9dcc4ca-4bd5-4b25-a61f-cf05f6bf93ff.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2d431e52-af98-48d3-9707-25ee33364f1f.jsonld"
   },
   {
-   "@id": "urn:uuid:305315ed-bb22-5f52-a4e0-82195c08de55",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:restricts",
-   "relationLabel": "restricts",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d7a978e-4e72-42eb-b6d3-e6d49e226290.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
-   "source": "https://www.gibsondunn.com/eu-ai-act-omnibus-agreement",
-   "explanation": "Postpones the Act's high-risk system deadlines to 2027 and 2028."
-  },
-  {
-   "@id": "urn:uuid:c2c2f3a9-5e2b-56db-b040-7869f8a15c92",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:enables",
-   "relationLabel": "enables",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d403a607-c96c-4a73-972b-2fbd66fe960a.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-prohibited-ai-practices",
-   "explanation": "The AI Act's bans and AI literacy article apply from February 2, 2025, six months after entry into force."
-  },
-  {
-   "@id": "urn:uuid:f19a5dc6-8f30-5783-b140-bc33e3df701b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b16e2a16-b90e-4257-bbf1-e2501fe08cf3.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d984f281-d358-41e0-87e3-a5aa00827710.jsonld",
-   "source": "https://web.archive.org/web/20240521120000/https://www.consilium.europa.eu/en/press/press-releases/2024/05/21/artificial-intelligence-ai-act-council-gives-final-green-light-to-the-first-worldwide-rules-on-ai/",
-   "explanation": "After Council approval the act was signed, published and entered into force on August 1, 2024."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/60450245-c0ca-4be8-b6dd-2d386319f8f5.jsonld"
   }
  ]
 }

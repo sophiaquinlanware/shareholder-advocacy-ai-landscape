@@ -11,15 +11,14 @@
  "source": "https://eu.sumitrust-am.com/docs/stewardship-report-2024-2025pdf/download",
  "orgType": "impact/ESG asset manager",
  "website": "https://www.sumitrust-am.com",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:33c0491f-d9cd-5ecb-92ec-3c3a42dc3722",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/4b506bcd-5ef0-458a-add0-a1a20d900201.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/49eaf422-5f6e-41b6-89d9-0e3335ba0b0b.jsonld"
   }
  ]
 }

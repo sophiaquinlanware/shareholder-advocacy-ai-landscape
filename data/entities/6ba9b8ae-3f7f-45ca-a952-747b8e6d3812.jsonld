@@ -11,15 +11,14 @@
  "source": "https://www.achmeainvestmentmanagement.nl/-/media/Files/AchmeaIM/Documenten-Inst-en-Part/AIM-Corporate-Governance-en-Stemverslag-Q4-2025.pdf",
  "orgType": "impact/ESG asset manager",
  "website": "https://www.achmeainvestmentmanagement.nl",
- "relationships": [
+ "memberOf": [
   {
-   "@id": "urn:uuid:aabc2d17-99ec-57be-9d6c-e7182a9ea982",
-   "@type": "vocab:Relationship",
-   "relation": "org:memberOf",
-   "relationLabel": "member of",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6ba9b8ae-3f7f-45ca-a952-747b8e6d3812.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld",
-   "source": "https://sdgs.un.org/partnerships/valuing-water-finance-initiative-signatories"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/263c70b2-18f0-4ce6-904b-224a137c6590.jsonld"
+  }
+ ],
+ "hasMembership": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e3312e39-7459-4c22-9bc1-c37eb0d6f334.jsonld"
   }
  ]
 }

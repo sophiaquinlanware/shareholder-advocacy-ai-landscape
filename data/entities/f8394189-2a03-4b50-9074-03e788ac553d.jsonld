@@ -13,15 +13,14 @@
  "orgName": "Wellington Management",
  "aiFocus": "Wrote Wellington's 2026 investor guide on evaluating human capital management amid AI adoption, with engagement questions for companies",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:807e1069-a0f5-529c-8251-5f532bf59631",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f8394189-2a03-4b50-9074-03e788ac553d.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld",
-   "source": "https://www.wellington.com/en/insights/evaluating-human-capital-amid-ai-adoption"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e6887ab6-1277-438d-9686-9e969a839991.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1a4edf62-cd65-49ff-aac7-10ab9f2c7994.jsonld"
   }
  ]
 }

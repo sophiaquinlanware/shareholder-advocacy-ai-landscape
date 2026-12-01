@@ -14,35 +14,25 @@
  "kind": "rule",
  "actor": "European Commission",
  "jurisdiction": "EU",
- "relationships": [
+ "enables": [
   {
-   "@id": "urn:uuid:e99e7bb9-5266-5c08-a335-226f82e13b62",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8363ab6d-fcdf-472e-8b23-33083223edca.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f22563c6-56f2-452a-ad19-85d2dc47b2f9.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/policies/dsa-impact-platforms"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8383c44-5a40-450e-93f6-ae054d772927.jsonld"
   },
   {
-   "@id": "urn:uuid:24bf4fd1-4647-59a8-98ca-ecc34e7323af",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:enables",
-   "relationLabel": "enables",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f22563c6-56f2-452a-ad19-85d2dc47b2f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c8383c44-5a40-450e-93f6-ae054d772927.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/library/guidelines-providers-vlops-and-vloses-mitigation-systemic-risks-electoral-processes",
-   "explanation": "The election guidelines are issued under the DSA's Article 35 risk mitigation duty for very large platforms."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b8ab80f-d762-47c3-a134-1156cc0c5f66.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3f9f50aa-6221-426a-99ee-83b923268508.jsonld"
   },
   {
-   "@id": "urn:uuid:79da186c-c75a-570d-8d2a-121696f3313b",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:enables",
-   "relationLabel": "enables",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f22563c6-56f2-452a-ad19-85d2dc47b2f9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5b8ab80f-d762-47c3-a134-1156cc0c5f66.jsonld",
-   "source": "https://digital-strategy.ec.europa.eu/en/news/commission-investigates-grok-and-xs-recommender-systems-under-digital-services-act",
-   "explanation": "The Commission says X had to assess Grok's risks under the DSA systemic risk duties before deploying it."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e90b460b-f68d-4a29-9967-4b6e0e3cadf5.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/e2473540-0842-4c34-b436-74b37c5c6988.jsonld"
   }
  ]
 }

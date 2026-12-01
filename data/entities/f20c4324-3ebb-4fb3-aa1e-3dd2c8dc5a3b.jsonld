@@ -13,15 +13,14 @@
  "orgName": "New York State Common Retirement Fund",
  "aiFocus": "Speaker at PRI's December 2026 webinar on AI data centers and responsible investment",
  "verified": "2026-11",
- "relationships": [
+ "worksAt": [
   {
-   "@id": "urn:uuid:6b5c60f0-bbc3-53f2-9304-134025af4959",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f20c4324-3ebb-4fb3-aa1e-3dd2c8dc5a3b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld",
-   "source": "https://www.unpri.org/events/webinar-ai-data-centres"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ad78af3c-6e62-4ccd-b8cd-431695e237ac.jsonld"
+  }
+ ],
+ "hasEmployment": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/98967147-293c-40a1-b57e-7e05fda9fd5a.jsonld"
   }
  ]
 }

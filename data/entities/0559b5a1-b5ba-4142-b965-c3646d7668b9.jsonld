@@ -14,35 +14,25 @@
  "kind": "policy",
  "actor": "OECD Council",
  "jurisdiction": "Global",
- "relationships": [
+ "ledTo": [
   {
-   "@id": "urn:uuid:1814209d-349f-555f-bb58-f3e3fd9a1653",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1d7f6a62-94d3-4f2e-b994-1b22d7f28c84.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
-   "source": "https://legalinstruments.oecd.org/api/instruments/OECD-LEGAL-0449"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33e9c4a2-07a1-4d14-856b-791213053747.jsonld"
   },
   {
-   "@id": "urn:uuid:9621733c-d193-5df2-9fc1-ebcdd72bda8d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33e9c4a2-07a1-4d14-856b-791213053747.jsonld",
-   "source": "http://www.g20.utoronto.ca/2019/2019-g20-trade.html",
-   "explanation": "The G20 AI Principles annexed to the Tsukuba statement are drawn from the OECD Recommendation on AI."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1a013d56-66e1-4407-9b55-673ac620f49b.jsonld"
   },
   {
-   "@id": "urn:uuid:818d66d9-5ff6-53e4-9c1a-bf3b351e8c6d",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0559b5a1-b5ba-4142-b965-c3646d7668b9.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8def124b-fe0a-45c7-a314-963446c4c3b7.jsonld",
-   "source": "https://legalinstruments.oecd.org/api/instruments/OECD-LEGAL-0449",
-   "explanation": "The OECD amended its 2019 Recommendation on AI on May 3, 2024."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/4d7e2612-b755-48cf-a302-e6a0fd9750eb.jsonld"
+  }
+ ],
+ "objectOfAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0f66742a-7bac-40c1-bb23-34912bf351ba.jsonld"
   }
  ]
 }

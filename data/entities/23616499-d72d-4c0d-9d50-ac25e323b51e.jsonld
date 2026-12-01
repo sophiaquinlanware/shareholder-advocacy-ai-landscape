@@ -100,15 +100,14 @@
   }
  ],
  "campaignId": "TSLA|other",
- "relationships": [
+ "proposalAt": [
   {
-   "@id": "urn:uuid:5e6a2755-a73c-5a3a-98ea-74d6a88d5cb3",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:proposalAt",
-   "relationLabel": "proposal at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/23616499-d72d-4c0d-9d50-ac25e323b51e.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40953529-5f18-4ee2-802c-d4b8ee344486.jsonld",
-   "source": "https://techcrunch.com/2025/09/05/tesla-shareholders-to-vote-on-investing-in-musks-ai-startup-xai"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/40953529-5f18-4ee2-802c-d4b8ee344486.jsonld"
+  }
+ ],
+ "hasProposalTarget": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c6bb4aa8-713d-4fcb-82e1-76c45c88d429.jsonld"
   }
  ]
 }

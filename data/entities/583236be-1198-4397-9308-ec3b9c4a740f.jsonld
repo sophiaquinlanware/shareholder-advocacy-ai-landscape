@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/583236be-1198-4397-9308-ec3b9c4a740f.jsonld",
  "@type": [
+  "vocab:GovernmentBody",
   "cids:Organization",
   "schema:GovernmentOrganization"
  ],
@@ -12,42 +13,32 @@
  "jurisdiction": "Other",
  "jurisdictionDetail": "India",
  "website": "https://www.india.gov.in/",
- "relationships": [
+ "issued": [
   {
-   "@id": "urn:uuid:9a904db4-d850-52de-98a0-fde436639879",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/583236be-1198-4397-9308-ec3b9c4a740f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9a157d1-fe28-458d-a18c-58e0ddac9507.jsonld",
-   "source": "https://www.niti.gov.in/node/708"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f9a157d1-fe28-458d-a18c-58e0ddac9507.jsonld"
   },
   {
-   "@id": "urn:uuid:31dd1b6c-bf94-5e88-8f63-be8a1a9257c9",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/583236be-1198-4397-9308-ec3b9c4a740f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/83e06b9a-437c-40ff-a34a-703f7e194fc8.jsonld",
-   "source": "https://www.digitalindia.gov.in/press_release/meity-unveils-india-ai-governance-guidelines-under-indiaai-mission-to-ensure-safe-inclusive-and-responsible-adoption-of-artificial-intelligence-across-sectors/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/83e06b9a-437c-40ff-a34a-703f7e194fc8.jsonld"
   },
   {
-   "@id": "urn:uuid:454eba22-9820-56be-ae15-0bce4c456200",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/583236be-1198-4397-9308-ec3b9c4a740f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b83738b4-362c-439d-a19d-6038b206ac19.jsonld",
-   "source": "https://www.businesstoday.in/technology/story/govt-tightens-rules-on-ai-generated-content-mandates-labels-and-faster-takedowns-515505-2026-02-10"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b83738b4-362c-439d-a19d-6038b206ac19.jsonld"
   },
   {
-   "@id": "urn:uuid:00514d2d-965a-580c-a5ee-6e375238fd49",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/583236be-1198-4397-9308-ec3b9c4a740f.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3713abb1-d4e3-47ca-afe5-5d500eb8b5df.jsonld",
-   "source": "https://www.newsonair.gov.in/india-ai-impact-summit-2026-adopts-new-delhi-declaration/"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3713abb1-d4e3-47ca-afe5-5d500eb8b5df.jsonld"
+  }
+ ],
+ "hasAuthorship": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1a7e0009-a798-448f-936b-b7cb9d9cc78b.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/54fcceac-e336-42d5-94db-129221a7a580.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9d6cbfe7-d710-4ff0-8191-86e023f79592.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ea09e5a5-dce1-4b0b-b448-a84f6e4d866c.jsonld"
   }
  ]
 }

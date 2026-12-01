@@ -14,25 +14,14 @@
  "kind": "policy",
  "actor": "UN General Assembly",
  "jurisdiction": "Global",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:7ba9c96e-e731-5f69-bb5f-c2ae77b65f0a",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1fc29528-1506-4dcc-9c88-ed4f91f75341.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0cd999e0-baa4-4faa-a164-33931b7ad938.jsonld",
-   "source": "https://digitallibrary.un.org/record/4087699"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/b126e392-8a7a-4ec5-bba0-d14e581cae16.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:45909c55-6272-5377-bf9c-d390ea0a02bb",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ea8fe54e-5a6d-4c25-bce3-4b7937300d7c.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0cd999e0-baa4-4faa-a164-33931b7ad938.jsonld",
-   "source": "https://web.archive.org/web/2024/https://press.un.org/en/2024/ga12641.doc.htm",
-   "explanation": "The Global Digital Compact committed member states to establish a scientific panel on AI and a global dialogue on AI governance."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1c8e1989-1437-434a-b8c0-02cf433409e0.jsonld"
   }
  ]
 }

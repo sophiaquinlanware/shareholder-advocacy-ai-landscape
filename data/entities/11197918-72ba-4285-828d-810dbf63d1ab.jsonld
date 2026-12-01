@@ -2,6 +2,7 @@
  "@context": "../context.jsonld",
  "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11197918-72ba-4285-828d-810dbf63d1ab.jsonld",
  "@type": [
+  "vocab:Coalition",
   "cids:Organization",
   "org:OrganizationalCollaboration"
  ],
@@ -12,24 +13,12 @@
  "source": "https://accesstomedicinefoundation.org/who-we-are/our-team",
  "orgType": "coalition",
  "website": "https://accesstomedicinefoundation.org",
- "relationships": [
+ "objectOfEmployment": [
   {
-   "@id": "urn:uuid:e4a3b589-87a8-5cd4-a5d9-2fe7a6f1b5a8",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d9b57c97-5bb0-4fd3-b683-e488c1a4e452.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11197918-72ba-4285-828d-810dbf63d1ab.jsonld",
-   "source": "https://accesstomedicinefoundation.org/who-we-are/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/cbbc2501-2d63-490a-ab4f-f1d2f4057994.jsonld"
   },
   {
-   "@id": "urn:uuid:92955ffb-01b7-5158-b824-b652778a5736",
-   "@type": "vocab:Relationship",
-   "relation": "schema:worksFor",
-   "relationLabel": "works at",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/fd34ef53-5652-42db-a2aa-5d732a382052.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11197918-72ba-4285-828d-810dbf63d1ab.jsonld",
-   "source": "https://accesstomedicinefoundation.org/who-we-are/our-team"
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/dd71e432-2bc2-41aa-84f2-9d09f7657d39.jsonld"
   }
  ]
 }

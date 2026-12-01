@@ -14,25 +14,14 @@
  "kind": "rule",
  "actor": "UK Parliament",
  "jurisdiction": "UK",
- "relationships": [
+ "objectOfAuthorship": [
   {
-   "@id": "urn:uuid:d2a1983b-e841-57dd-913a-52fdf0ec92ee",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:issued",
-   "relationLabel": "issued",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e0f60c5-326c-430a-9143-22e07e57414b.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7b9d0f5b-bbe0-447f-81c6-154a5b7f183b.jsonld",
-   "source": "https://www.legislation.gov.uk/ukpga/2026/20/section/248"
-  },
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c8b9ef74-6ab2-47ed-958f-0390dc96f6ae.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
   {
-   "@id": "urn:uuid:a6258615-cef3-52be-a51d-c59817594415",
-   "@type": "vocab:Relationship",
-   "relation": "vocab:ledTo",
-   "relationLabel": "led to",
-   "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b4bbf86c-5f17-4d91-ab49-5231e69a1c93.jsonld",
-   "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7b9d0f5b-bbe0-447f-81c6-154a5b7f183b.jsonld",
-   "source": "https://www.gov.uk/government/news/pm-no-platform-gets-a-free-pass-government-takes-action-to-keep-children-safe-online",
-   "explanation": "After the Grok images, the government said it would close the legal gap for chatbots through an amendment to the Crime and Policing Bill."
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3b9eaab0-7c7d-4157-995e-fe2b884bccaa.jsonld"
   }
  ]
 }
