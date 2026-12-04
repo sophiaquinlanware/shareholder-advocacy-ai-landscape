@@ -23,7 +23,7 @@
 
   function shell(el) {
     el.innerHTML = `
-      <p class="intro">Experimental views, built to test new ways of seeing the data: how the AI build-out is moving in the real economy and in credit markets, who trains the most powerful models, where ties between stakeholders concentrate, and where rules have not followed action. Each figure names its source. These are drafts for review, not findings the site stands behind yet.</p>
+      <p class="intro">Each figure carries its own title, dates, key and source, so it can be read on its own. These are drafts for review, not findings the site stands behind yet.</p>
       <nav class="lab-toc" aria-label="Figures in the Visual lab"><ol>
         <li><a href="#lab-terrain">Layers of oversight by Effects of AI area, 2016–2026</a></li>
         <li><a href="#lab-credit">Credit and insurance signals</a></li>
@@ -75,6 +75,8 @@
       <rect width="${W}" height="${H}" class="lab-plane lab-plane-top"/>
       ${gapCells.map((g) => `<rect x="${g.c * cw + 1}" y="${g.r * ch + 1}" width="${cw - 2}" height="${ch - 2}" fill="url(#${id})" opacity=".75"/>`).join("")}
     </svg>`; };
+    // Key glyph: five stacked lines, with this layer's position in the stack drawn in blue (0 = top plane).
+    const level = (k) => `<svg class="lab-sw" viewBox="0 0 14 14" aria-hidden="true">${[0, 1, 2, 3, 4].map((j) => `<line x1="1" x2="13" y1="${1.5 + j * 2.75}" y2="${1.5 + j * 2.75}" stroke="${j === k ? css("--blue") : css("--line")}" stroke-width="${j === k ? 2.2 : 1.2}"/>`).join("")}</svg>`;
     const total = (t) => (T.totals ? T.totals[t][years.length - 1] : d3.sum(areas, (ar) => T.grid[t][ar.id][years.length - 1]));
     box.innerHTML = `
       <div class="fig-head"><p class="fig-title">Layers of oversight over each Effects of AI area, 2016–${years[years.length - 1]}</p>
@@ -85,8 +87,8 @@
       </div>
       <div class="lab-terrain-wrap">
         <ol class="lab-layer-key">
-          <li data-layer="gap"><span class="lab-sw lab-sw-hatch"></span><strong>Acted on, no binding law</strong><span class="ticker">top plane</span></li>
-          ${[...types].reverse().map((t) => `<li data-layer="${t}"><span class="lab-sw" style="background:${shade(max * 0.7)}"></span><strong>${esc(LAYER[t][0])}</strong><span class="ticker">${total(t)} on record by ${years[years.length - 1]}: ${esc(LAYER[t][1])}</span></li>`).join("")}
+          <li data-layer="gap">${level(0)}<strong>Acted on, no binding law</strong><span class="ticker">top plane</span></li>
+          ${[...types].reverse().map((t, k) => `<li data-layer="${t}">${level(k + 1)}<strong>${esc(LAYER[t][0])}</strong><span class="ticker">${total(t)} on record by ${years[years.length - 1]}: ${esc(LAYER[t][1])}</span></li>`).join("")}
         </ol>
         <div class="lab-scene" tabindex="0" aria-label="Exploded view of the four layers; the table below the figure gives the same values">
           <div class="lab-stack" style="--w:${W}px;--h:${H}px">
@@ -186,14 +188,15 @@
       const base = d3.mean(s.points.filter((p) => p[0].startsWith("2019")), (p) => p[1]);
       return { ...s, base, pts: s.points.map((p) => [new Date(p[0] + "-15"), 100 * (p[1] / base - 1)]) };
     });
-    const W = 960, rowH = 46, m = { t: 8, r: 250, b: 60, l: 8 };
+    // Each row's name and latest value sit above its band, so nothing is cut off at the right edge or on a phone.
+    const W = 960, rowH = 58, m = { t: 4, r: 16, b: 74, l: 18 };
     const H = m.t + rows.length * rowH + m.b;
     const x = d3.scaleUtc([new Date("2016-01-01"), new Date(L.built)], [m.l, W - m.r]);
     const band = 50; // each band is 50 percentage points of change
     const tints = [css("--blue-light"), css("--blue-mid"), css("--blue")];
     const laws = L.law_dates.filter((e) => e.date >= "2016");
     box.innerHTML = `
-      <div class="fig-head"><p class="fig-title">The AI build-out in the real economy: change since 2019, January 2016 to ${fmtMonth(rows[0].points[rows[0].points.length - 1][0])}</p>
+      <div class="fig-head"><p class="fig-title">The AI build-out in the real economy: change since 2019, Jan 2016 to ${fmtMonth(rows[0].points[rows[0].points.length - 1][0])}</p>
       <p class="fig-sub">A horizon chart: each row folds a line into bands so ${rows.length} series fit on one time axis. Blue is above the row's 2019 average, darker for each further ${band} percentage points; grey is below it. Ticks under the rows are the ${laws.length} binding AI rules on this site's governance timeline, by the date they were adopted.</p></div>
       <div class="lab-scroll"><svg viewBox="0 0 ${W} ${H}" class="lab-svg" role="img" aria-label="Horizon chart of ${rows.length} US economic series with AI rule dates"></svg></div>
       <p class="note">How to read: a row that turns dark blue has grown far above its 2019 level; compare when each row darkens with when rules arrive below. The series are national totals, not AI-only, and a rule next to a rise is co-occurrence, not cause. The value at the end of each row is the latest month against the 2019 average.</p>
@@ -201,7 +204,7 @@
     const svg = d3.select(box.querySelector("svg"));
     const defs = svg.append("defs");
     rows.forEach((r, i) => {
-      const y0 = m.t + i * rowH, h = rowH - 6;
+      const y0 = m.t + i * rowH + 18, h = rowH - 24;
       const gy = d3.scaleLinear([0, band], [h, 0]);
       const cid = `lab-hz-${i}`;
       defs.append("clipPath").attr("id", cid).append("rect").attr("x", m.l).attr("y", 0).attr("width", W - m.l - m.r).attr("height", h);
@@ -213,16 +216,16 @@
       inner.append("path").attr("fill", css("--ink-soft")).attr("opacity", 0.35).attr("d", d3.area().x((p) => x(p[0])).y0(h).y1((p) => gy(Math.max(0, -p[1]))).curve(d3.curveStep)(r.pts));
       g.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", h + 0.5).attr("y2", h + 0.5).attr("class", "lab-rule");
       const last = r.pts[r.pts.length - 1];
-      g.append("text").attr("class", "lab-direct").attr("x", W - m.r + 8).attr("y", h / 2 - 2).text(r.label);
-      g.append("text").attr("class", "lab-direct lab-soft").attr("x", W - m.r + 8).attr("y", h / 2 + 13).text(`${last[1] >= 0 ? "+" : ""}${Math.round(last[1])}% vs 2019`);
+      const t = g.append("text").attr("class", "lab-direct").attr("x", m.l).attr("y", -5).text(r.label);
+      t.append("tspan").attr("class", "lab-soft").attr("dx", 10).text(`${last[1] >= 0 ? "+" : ""}${Math.round(last[1])}% vs 2019`);
     });
-    const yr = m.t + rows.length * rowH + 4;
+    const yr = m.t + rows.length * rowH + 22;
     const T = tip();
     svg.append("g").attr("class", "tick").attr("transform", `translate(0,${yr + 20})`).call(d3.axisBottom(x).ticks(d3.utcYear.every(1)).tickFormat(d3.utcFormat("%Y")));
     svg.append("g").selectAll("line").data(laws).join("line")
       .attr("x1", (e) => x(new Date(e.date))).attr("x2", (e) => x(new Date(e.date))).attr("y1", yr).attr("y2", yr + 16).attr("class", "lab-lawtick")
       .on("mouseenter", (ev, e) => T.show(`<strong>${esc(fmtDay(e.date))}</strong><br>${esc(e.title)}`, ev)).on("mouseleave", () => T.hide());
-    svg.append("text").attr("class", "lab-direct lab-soft").attr("x", W - m.r + 8).attr("y", yr + 12).text("Binding AI rules adopted");
+    svg.append("text").attr("class", "lab-direct").attr("x", m.l).attr("y", yr - 5).text(`Binding AI rules adopted (${laws.length})`);
   }
 
   // ---------- 4. Who trains the largest models: every model over 10^23 FLOP, by country, with open-weights share ----------
@@ -251,7 +254,10 @@
       ${src(`${a(E.url, "Epoch AI, Large-Scale AI Models")} (CC BY), downloaded ${esc(fmtDay(E.fetched))}.`)}`;
     const svg = d3.select(box.querySelector("svg"));
     svg.append("g").attr("class", "tick").attr("transform", `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcYear.every(1)).tickFormat(d3.utcFormat("%Y")));
-    svg.append("g").attr("class", "tick").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5, (d) => `10^${Math.round(Math.log10(d))}`));
+    // Powers of ten written as 10 with a raised exponent, not "10^27".
+    const pows = d3.range(23, 30).map((e) => 10 ** e).filter((v) => v <= y.domain()[1]);
+    svg.append("g").attr("class", "tick").attr("transform", `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues(pows).tickFormat(() => "10"))
+      .selectAll(".tick text").append("tspan").attr("dy", "-0.55em").attr("font-size", "8px").text((d) => Math.round(Math.log10(d)));
     svg.append("text").attr("class", "lab-axis-t").attr("x", m.l).attr("y", m.t - 4).text("Training compute (FLOP, log scale)");
     const T = tip();
     svg.append("g").selectAll("circle").data(pts).join("circle")
@@ -265,7 +271,7 @@
       let ly = py + 4;
       while (placed.some((q) => Math.abs(q.x - px) < 120 && Math.abs(q.y - ly) < 13)) ly += 13;
       placed.push({ x: px, y: ly });
-      svg.append("text").attr("class", "lab-direct lab-soft").attr("x", px - 7).attr("y", ly).attr("text-anchor", "end").text(p.m);
+      svg.append("text").attr("class", "lab-direct lab-halo").attr("x", px - 7).attr("y", ly).attr("text-anchor", "end").text(p.m);
     });
     // Open-weights share by year.
     const so = d3.select("#lab-open"), sw = 460, sh = 180, sm = { t: 12, r: 14, b: 26, l: 36 };
@@ -273,10 +279,13 @@
     so.append("g").attr("class", "tick").attr("transform", `translate(0,${sh - sm.b})`).call(d3.axisBottom(ox));
     so.append("g").attr("class", "tick").attr("transform", `translate(${sm.l},0)`).call(d3.axisLeft(oy).ticks(4).tickFormat((d) => d + "%"));
     yrs.forEach((yv, i) => {
-      const v = E.open_share[i];
+      const v = E.open_share[i], n = E.open_n[i];
       if (v == null) return;
-      so.append("rect").attr("x", ox(yv)).attr("width", ox.bandwidth()).attr("y", oy(v)).attr("height", oy(0) - oy(v)).attr("fill", css("--blue")).attr("opacity", E.open_n[i] < 20 ? 0.35 : 1);
-      so.append("text").attr("class", "lab-direct lab-soft").attr("x", ox(yv) + ox.bandwidth() / 2).attr("y", oy(v) - 4).attr("text-anchor", "middle").text(`${Math.round(v)}%`);
+      const cx = ox(yv) + ox.bandwidth() / 2;
+      // Too few models for a share to mean much: give the count instead of a bar.
+      if (n < 20) { so.append("text").attr("class", "lab-direct lab-soft").attr("x", cx).attr("y", oy(0) - 6).attr("text-anchor", "middle").text(`${Math.round((v * n) / 100)} of ${n}`); return; }
+      so.append("rect").attr("x", ox(yv)).attr("width", ox.bandwidth()).attr("y", oy(v)).attr("height", oy(0) - oy(v)).attr("fill", css("--blue"));
+      so.append("text").attr("class", "lab-direct lab-soft").attr("x", cx).attr("y", oy(v) - 4).attr("text-anchor", "middle").text(`${Math.round(v)}%`);
     });
     // Models per year by country (stacked bars).
     const sc = d3.select("#lab-ctry");
@@ -287,7 +296,7 @@
     sc.append("g").attr("class", "tick").attr("transform", `translate(0,${sh - sm.b})`).call(d3.axisBottom(ox));
     sc.append("g").attr("class", "tick").attr("transform", `translate(${sm.l},0)`).call(d3.axisLeft(cy).ticks(4));
     st.forEach((s) => s.forEach((d) => sc.append("rect").attr("x", ox(d.data.y)).attr("width", ox.bandwidth()).attr("y", cy(d[1])).attr("height", Math.max(0, cy(d[0]) - cy(d[1]))).attr("fill", col[s.key])));
-    box.querySelector(".lab-pair").insertAdjacentHTML("beforeend", `<p class="note lab-pair-note">Pale bars: fewer than 20 models that year. Models with several developers in different countries count in part for each.</p>`);
+    box.querySelector(".lab-pair").insertAdjacentHTML("beforeend", `<p class="note lab-pair-note">Years with fewer than 20 models that state their access show a count, not a share. Colours in the country chart follow the key above; models with developers in several countries count in part for each.</p>`);
   }
 
   // ---------- 5. Chord: where the site's sourced ties run between kinds of stakeholder ----------
@@ -298,7 +307,8 @@
     const M = C.matrix.map((r, i) => r.map((v, j) => (i === j ? 0 : v)));
     const within = C.matrix.reduce((s, r, i) => s + r[i], 0);
     const between = d3.sum(M.flat());
-    const S = 620, R = S / 2 - 120;
+    const S = 620;
+    let R = S / 2 - 120;
     const chords = d3.chordDirected().padAngle(0.03).sortSubgroups(d3.descending)(M);
     const shade = d3.scaleOrdinal(C.groups, [css("--blue"), css("--blue-mid"), css("--blue-light"), css("--blue"), css("--blue-mid"), css("--blue-light"), css("--blue"), css("--blue-mid")]);
     const govIdx = C.groups.indexOf("Government");
@@ -306,18 +316,29 @@
     box.innerHTML = `
       <div class="fig-head"><p class="fig-title">Where the site's sourced ties run between kinds of stakeholder</p>
       <p class="fig-sub">${between.toLocaleString()} ties between ${n} kinds of stakeholder, from the site's network (a further ${within.toLocaleString()} ties within one kind, such as a law issued by a regulator, are left out). Each ribbon runs from the kind that holds, files, issues or works at to the kind it reaches; its width is the number of ties. Select a kind to trace its ribbons in orange.</p></div>
-      <div class="lab-chord-wrap"><svg viewBox="${-S / 2} ${-S / 2} ${S} ${S}" class="lab-svg lab-chord" role="img" aria-label="Chord diagram of ties between ${n} kinds of stakeholder"></svg>
+      <div class="lab-chord-wrap"><svg viewBox="${-S / 2} ${-S / 2 + 40} ${S} ${S - 80}" class="lab-svg lab-chord" role="img" aria-label="Chord diagram of ties between ${n} kinds of stakeholder"></svg>
       <div class="lab-chord-side" aria-live="polite"><p class="status-note">Government bodies send ${govOut} ties to other kinds and receive ${govIn}: most of what they connect to is their own laws and rules. Select a kind to list its largest connections.</p></div></div>
       ${src(`this site's ${a("#network", "stakeholder network")} (data/graph.json): shareholdings from Form 13F, coalition memberships, filings, employment, company and lab ownership and supply ties, and government bodies with the rules they issued.`)}`;
     const svg = d3.select(box.querySelector("svg"));
+    // On a phone the SVG shrinks to about half size, so labels get larger units and the ring a smaller radius.
+    const narrow = box.querySelector(".lab-chord-wrap").clientWidth < 560;
+    if (narrow) R = S / 2 - 130;
     const arc = d3.arc().innerRadius(R).outerRadius(R + 14);
     const ribbon = d3.ribbonArrow().radius(R - 2).padAngle(1 / R);
     const rib = svg.append("g").selectAll("path").data(chords).join("path").attr("d", ribbon).attr("fill", (d) => shade(C.groups[d.source.index])).attr("opacity", 0.55).attr("class", "lab-rib");
     const grp = svg.append("g").selectAll("g").data(chords.groups).join("g").attr("class", "lab-cgrp").attr("tabindex", 0).attr("role", "button");
     grp.append("path").attr("d", arc).attr("fill", (d) => shade(C.groups[d.index])).attr("stroke", css("--bg"));
-    grp.append("text").each((d) => { d.mid = (d.startAngle + d.endAngle) / 2; })
-      .attr("transform", (d) => `rotate(${(d.mid * 180) / Math.PI - 90}) translate(${R + 22}) ${d.mid > Math.PI ? "rotate(180)" : ""}`)
-      .attr("text-anchor", (d) => (d.mid > Math.PI ? "end" : null)).attr("dy", "0.35em").attr("class", "lab-direct").text((d) => C.groups[d.index]);
+    // Labels stay horizontal, set outside the ring on the side they belong to; long names break after "and".
+    grp.append("text").attr("class", "lab-direct").style("font-size", narrow ? "20px" : "12px")
+      .each(function (d) {
+        const mid = (d.startAngle + d.endAngle) / 2, sx = Math.sin(mid), sy = -Math.cos(mid), r = R + 22;
+        const name = C.groups[d.index];
+        const lines = name.length > 14 && name.includes(" and ") ? [name.slice(0, name.indexOf(" and ") + 4), name.slice(name.indexOf(" and ") + 5)] : [name];
+        const t = d3.select(this).attr("transform", `translate(${sx * r},${sy * r})`)
+          .attr("text-anchor", Math.abs(sx) < 0.25 ? "middle" : sx > 0 ? "start" : "end");
+        const first = sy < -0.3 ? -(lines.length - 1) * 1.1 : sy > 0.3 ? 0.8 : 0.35 - (lines.length - 1) * 0.55;
+        lines.forEach((s, k) => t.append("tspan").attr("x", 0).attr("dy", `${k ? 1.1 : first}em`).text(s));
+      });
     grp.attr("aria-label", (d) => `${C.groups[d.index]}: select to trace its ties`);
     const side = box.querySelector(".lab-chord-side");
     let picked = null;
@@ -342,7 +363,8 @@
     const box = document.getElementById("lab-waffle");
     const S = L.stakes;
     const owners = [...new Set((P.ties || []).filter((t) => t.type === "equity stake" || t.type === "parent company").map((t) => t.from))];
-    const cos = (P.public_companies || []).filter((c) => owners.includes(c.id)).map((c) => ({ c, t: String(c.ticker || "").split(/\s*\/\s*/)[0] }))
+    // Short names for buttons and captions: "SpaceX", not "SpaceX (Space Exploration Technologies Corp.)".
+    const cos = (P.public_companies || []).filter((c) => owners.includes(c.id)).map((c) => ({ c: { ...c, name: String(c.name).replace(/\s*\(.*\)\s*$/, "") }, t: String(c.ticker || "").split(/\s*\/\s*/)[0] }))
       .filter((x) => S.big3[x.t] != null).sort((p, q) => S.big3[q.t] - S.big3[p.t]);
     const first = cos.find((x) => (S.by_company || {})[x.t]) || cos[0];
     if (!cos.length) { box.innerHTML = ""; return; }
@@ -352,15 +374,15 @@
       const pct = S.big3[x.t];
       const own = (S.by_company || {})[x.t];
       const right = own
-        ? `<figure><figcaption><strong>${own.mean}%</strong>: average support for the ${own.n} AI shareholder proposal${own.n === 1 ? "" : "s"} voted at ${esc(x.c.name)}, ${own.from === own.to ? own.from : `${own.from}–${own.to}`}</figcaption>${grid(own.mean, "on lab-w2")}</figure>`
-        : `<figure><figcaption><strong>${latest.mean}%</strong>: no AI proposal has gone to a vote at ${esc(x.c.name)} in this site's records; this is the average across all US companies in ${latest.year} (${latest.n} votes)</figcaption>${grid(latest.mean, "on lab-w2")}</figure>`;
+        ? `<figure><figcaption><strong>${own.mean}%</strong>average support for the ${own.n} AI shareholder proposal${own.n === 1 ? "" : "s"} voted at ${esc(x.c.name)}, ${own.from === own.to ? own.from : `${own.from}–${own.to}`}</figcaption>${grid(own.mean, "on lab-w2")}</figure>`
+        : `<figure><figcaption><strong>${latest.mean}%</strong>average support across all US companies in ${latest.year} (${latest.n} votes); no AI proposal has gone to a vote at ${esc(x.c.name)} in this site's records</figcaption>${grid(latest.mean, "on lab-w2")}</figure>`;
       box.querySelector(".lab-waffle-pair").innerHTML = `
         <figure><figcaption><strong>${pct}%</strong> of ${esc(x.c.name)} is held by BlackRock, Vanguard and State Street</figcaption>${grid(pct, "on")}</figure>
         ${right}`;
     };
     box.innerHTML = `
       <div class="fig-head"><p class="fig-title">The three largest index managers' stake in each lab owner, beside the vote on AI proposals</p>
-      <p class="fig-sub">One square is 1%. Left: the combined share of the company held by BlackRock, Vanguard and State Street (13F, ${esc(S.as_of || "latest quarter")}). Right: the average share of votes cast for AI shareholder proposals at that company, or across US companies where none has gone to a vote.</p></div>
+      <p class="fig-sub">One square is 1%. Left: the combined share of the company held by BlackRock, Vanguard and State Street (Form 13F, ${esc(String(S.as_of || "latest quarter").replace(/^(\d{4})Q(\d)$/, "Q$2 $1"))}). Right: the average share of votes cast for AI shareholder proposals at that company, or across US companies where none has gone to a vote.</p></div>
       <p class="pw-label" id="lab-w-h">Lab owner</p>
       <div class="chips" role="group" aria-labelledby="lab-w-h">${cos.map((x, i) => `<button type="button" class="chip" data-t="${esc(x.t)}" aria-pressed="${x === first}">${esc(x.c.name)}</button>`).join("")}</div>
       <div class="lab-waffle-pair"></div>
