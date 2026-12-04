@@ -47,6 +47,7 @@
     <button type="button" role="tab" id="gbtn-engaging" aria-controls="grp-engaging" data-group="engaging" aria-selected="false" tabindex="-1">Stakeholder network</button>
     <button type="button" role="tab" id="gbtn-proposals" aria-controls="grp-proposals" data-group="proposals" aria-selected="false" tabindex="-1">Advocacy proposals</button>
     <button type="button" role="tab" id="gbtn-plan" aria-controls="grp-plan" data-group="plan" aria-selected="false" tabindex="-1">Plan and test</button>
+    <button type="button" role="tab" id="gbtn-lab" aria-controls="grp-lab" data-group="lab" aria-selected="false" tabindex="-1">Visual lab</button>
   </div>
 </nav>
 
@@ -161,6 +162,13 @@
     <section id="tab-start" class="panel" role="tabpanel" aria-labelledby="tabbtn-start" data-group="plan" hidden></section>
     <section id="tab-predict" class="panel" role="tabpanel" aria-labelledby="tabbtn-predict" data-group="plan" hidden></section>
     <section id="tab-simulate" class="panel" role="tabpanel" aria-labelledby="tabbtn-simulate" data-group="plan" hidden></section>
+    <p class="next-section"><a href="#lab">Next: Visual lab →</a></p>
+  </div>
+
+  <div id="grp-lab" class="group" role="tabpanel" aria-labelledby="gbtn-lab" hidden>
+    <h2 class="group-title">Visual lab</h2>
+    <p class="group-q">Draft figures that test new data and new ways of showing it: credit markets, insurance, the real-economy build-out, who trains the largest models, and where oversight has not followed action.</p>
+    <section id="tab-lab" class="panel" data-group="lab" hidden></section>
   </div>
 
 </main>
@@ -263,6 +271,7 @@
 <script defer src="sim.js"></script>
 <script defer src="alignment.js"></script>
 <script defer src="coverage.js"></script>
+<script defer src="lab.js"></script>
 <script defer src="topics.js"></script>
 <script defer src="profiles.js"></script>
 <script defer src="board-live.js"></script>

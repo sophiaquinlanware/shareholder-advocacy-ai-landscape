@@ -17,6 +17,7 @@ test("sections run from context to planning, each pointing to the next", async (
     "Stakeholder network",
     "Advocacy proposals",
     "Plan and test",
+    "Visual lab",
   ]);
   await page.locator("#grp-engaging .next-section a").click();
   await expect(page.locator("#grp-proposals")).toBeVisible();
