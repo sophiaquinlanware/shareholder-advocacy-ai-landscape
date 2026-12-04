@@ -1,6 +1,6 @@
 # Shareholder Advocacy AI Landscape — current state
 
-Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-03 (Visual lab: a new eighth section of six experimental figures; owner to review).
+Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-04 (Visual lab proofread: overlap, spacing and wording fixed in all six figures; owner reviewing).
 
 ## Sessions and branches (read this first)
 
@@ -20,9 +20,9 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-03 
 
 About (cover page, the landing view) · AI value chain · Laws and rules · Company profiles · Proposals and results · Network and contacts · Deadlines and votes · Plan and test. Each ends with a "Next:" link. About explains how investor influence reaches AI, why each company is in scope (from companies.json basis_type), the reading order and the principles. Visible copy says "value-chain stage", not "tier". Note: the UI changes for About, book order, wording, value-chain fit, causal-map lanes and proposal outcome colours were committed under c8d0068, whose message names only the footer.
 
-## Visual lab (`#lab`, added 2026-12-03, owner reviewing)
+## Visual lab (`#lab`, added 2026-12-03, proofread 2026-12-04, owner reviewing)
 
-A section of draft figures (lab.js, data/lab.json from scripts/build_lab.py, weekly): exploded 3D layers of oversight by Effects of AI area x year; credit spreads (FRED, ICE BofA) with 10 sourced debt and insurance events (data/lab_events.json, hand-collected); horizon chart of six FRED build-out series with binding-rule dates; Epoch AI large-scale models by country and open weights; directed chord of network ties by stakeholder kind; Big Three stake vs AI proposal support waffles. Not reviewed by agents. arXiv safety-share counts were dropped (the API rate-limited us). Candidate next data, from research: SERFF AI-exclusion filings, FINRA TRACE bond prices, 10-K lease commitments, Senate LDA lobbying, Data Center Watch, GWU AI litigation, FLI AI Safety Index.
+A section of draft figures (lab.js, data/lab.json from scripts/build_lab.py, weekly): exploded 3D layers of oversight by Effects of AI area x year; credit spreads (FRED, ICE BofA) with 10 sourced debt and insurance events (data/lab_events.json, hand-collected); horizon chart of six FRED build-out series with binding-rule dates; Epoch AI large-scale models by country and open weights; directed chord of network ties by stakeholder kind; Big Three stake vs AI proposal support waffles. Proofread on 2026-12-04 at 1440 and 390 px: the separated terrain stays below its title, horizon labels sit above each row, chord labels are horizontal, waffle grids align, source links have no stray gap. Dark mode was not looked at separately (the screenshot tool's dark setting did not change the page). Not reviewed by agents. arXiv safety-share counts were dropped (the API rate-limited us). Candidate next data, from research: SERFF AI-exclusion filings, FINRA TRACE bond prices, 10-K lease commitments, Senate LDA lobbying, Data Center Watch, GWU AI litigation, FLI AI Safety Index.
 
 ## Site-wide decisions in force
 
@@ -38,7 +38,7 @@ A section of draft figures (lab.js, data/lab.json from scripts/build_lab.py, wee
 - **Colours by family:** investors blue, coalitions green, proposals neon yellow (#ffff1a, kept clear of the orange marks), companies pink → red → orange in value-chain order, people and policy neutral. A "Marks" key explains rings and flags on screen; direct engagements (Parnassus) list their steps.
 - **Layout:** full-width black band of fixed height (`--strip-h`); graph and column headings centred on the full band (the panel floats over the right once something is chosen; before that its hint is grey text at the band's bottom right), fitted after a gentle off-screen settle; rounded-rectangle boundary aligned to column headings; plain wheel scrolls the page (pinch or Ctrl/⌘ + scroll zooms).
 - **Key:** chips in rainbow order, cycling shown → highlighted → crossed off; "Show all ↺", "Your portfolio" and "Show asks not yet filed" are grey tool buttons. Resubmission mark is an orange dashed ring; marked nodes get collision room so rings never cover a small dot. Timeline slider is labelled as time ("the network as it stood at the end of <year>", Play builds it year by year).
-- **Your portfolio:** load an investor's reported holdings (holdings.json) or tick companies, or paste tickers; stored in the browser only. Held companies are named and ringed white; their links and everything they connect to stay lit. A table under the graph lists each held company's frontier labs, AI proposals and upcoming ballots, who already files there, the next filing deadline and a "Plan an engagement" link. Not reviewed by agents.
+- **Your portfolio:** load an investor's reported holdings (holdings.json) or tick companies, or paste tickers; stored in the browser only. Held companies are named and ringed white; their links and everything they connect to stay lit. A table under the graph lists each held company's frontier labs, AI proposals and upcoming ballots, who already files there, the next filing deadline and a "Plan an engagement" link. Proofread on 2026-12-04 at 1440 and 390 px: the separated terrain stays below its title, horizon labels sit above each row, chord labels are horizontal, waffle grids align, source links have no stray gap. Dark mode was not looked at separately (the screenshot tool's dark setting did not change the page). Not reviewed by agents.
 - Plans: docs/plans/2026-11-26-network-views.md (plan R1 68; result R1 76, fixes applied, not re-reviewed).
 
 ## Prediction board (`#predict`, Plan and test)
@@ -81,7 +81,7 @@ Routes table per lab (tie, strength, rights and deadline, filers, related asks, 
 
 ## Figures
 
-Every chart is screenshot-ready (title, measure, count, years, key, source), except the network: its band stays nodes-only, and a "Key" button opens the key panel. The causal map is an open, full-width workspace. The value chain draws in on scroll, and tapping a tie traces its path in orange. Loading a fund under "Your portfolio" makes that fund glow. The simulator charts (sim.js, data session) have been asked for the same frame. Plain tab names, no counts in tabs. Not reviewed by agents.
+Every chart is screenshot-ready (title, measure, count, years, key, source), except the network: its band stays nodes-only, and a "Key" button opens the key panel. The causal map is an open, full-width workspace. The value chain draws in on scroll, and tapping a tie traces its path in orange. Loading a fund under "Your portfolio" makes that fund glow. The simulator charts (sim.js, data session) have been asked for the same frame. Plain tab names, no counts in tabs. Proofread on 2026-12-04 at 1440 and 390 px: the separated terrain stays below its title, horizon labels sit above each row, chord labels are horizontal, waffle grids align, source links have no stray gap. Dark mode was not looked at separately (the screenshot tool's dark setting did not change the page). Not reviewed by agents.
 
 ## Latest check
 
