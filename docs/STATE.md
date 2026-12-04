@@ -1,6 +1,6 @@
 # Shareholder Advocacy AI Landscape — current state
 
-Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-01 (Big Three 13F holdings and the Shared owners figure on Listed companies tied to each lab).
+Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-03 (Visual lab: a new eighth section of six experimental figures; owner to review).
 
 ## Sessions and branches (read this first)
 
@@ -19,6 +19,10 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-01 
 ## Sections and views (8 sections, read like a book; owner, 2026-11-26)
 
 About (cover page, the landing view) · AI value chain · Laws and rules · Company profiles · Proposals and results · Network and contacts · Deadlines and votes · Plan and test. Each ends with a "Next:" link. About explains how investor influence reaches AI, why each company is in scope (from companies.json basis_type), the reading order and the principles. Visible copy says "value-chain stage", not "tier". Note: the UI changes for About, book order, wording, value-chain fit, causal-map lanes and proposal outcome colours were committed under c8d0068, whose message names only the footer.
+
+## Visual lab (`#lab`, added 2026-12-03, owner reviewing)
+
+A section of draft figures (lab.js, data/lab.json from scripts/build_lab.py, weekly): exploded 3D layers of oversight by Effects of AI area x year; credit spreads (FRED, ICE BofA) with 10 sourced debt and insurance events (data/lab_events.json, hand-collected); horizon chart of six FRED build-out series with binding-rule dates; Epoch AI large-scale models by country and open weights; directed chord of network ties by stakeholder kind; Big Three stake vs AI proposal support waffles. Not reviewed by agents. arXiv safety-share counts were dropped (the API rate-limited us). Candidate next data, from research: SERFF AI-exclusion filings, FINRA TRACE bond prices, 10-K lease commitments, Senate LDA lobbying, Data Center Watch, GWU AI litigation, FLI AI Safety Index.
 
 ## Site-wide decisions in force
 
