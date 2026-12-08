@@ -1,6 +1,6 @@
 {
  "about": "Leads from free SEC sources, auto-detected and not yet reviewed: Rule 14a-8(j) notices of planned exclusions (the SEC's listing page) and proxy statements whose text pairs AI terms with shareholder-proposal request language (EDGAR full-text search). A person confirms each lead before it becomes a record in data/proposals.json.",
- "checked": "2026-12-01",
+ "checked": "2026-12-08",
  "notices": [
   {
    "season": "2026-2027",
@@ -110,10 +110,49 @@
   },
   {
    "season": "2026-2027",
+   "company_name": "GE Healthcare Technologies Inc.",
+   "date": "2026-11-23",
+   "url": "https://www.sec.gov/files/corpfin/no-action/14a-8/harangozoge112326-14a8.pdf",
+   "ticker": null
+  },
+  {
+   "season": "2026-2027",
    "company_name": "Raymond James Financial Inc.",
    "date": "2026-10-16",
    "url": "https://www.sec.gov/files/corpfin/no-action/14a-8/accountabilityboardrjfinc101626-14a8.pdf",
    "ticker": null
+  },
+  {
+   "season": "2026-2027",
+   "company_name": "Toll Brothers Inc.",
+   "date": "2026-11-03",
+   "url": "https://www.sec.gov/files/corpfin/no-action/14a-8/cheveddentoll110326-14a8.pdf",
+   "ticker": null
+  },
+  {
+   "season": "2026-2027",
+   "company_name": "Veralto Corporation",
+   "date": "2026-11-30",
+   "url": "https://www.sec.gov/files/corpfin/no-action/14a-8/cheveddenveralto113026-14a8.pdf",
+   "ticker": null
+  },
+  {
+   "season": "2026-2027",
+   "company_name": "The Walt Disney Company",
+   "date": "2026-11-20",
+   "url": "https://www.sec.gov/files/corpfin/no-action/14a-8/ivbmdisney112026-14a8.pdf",
+   "ticker": "DIS",
+   "ai_terms": [],
+   "resolved_excerpt": "RESOLVED: Shareholders of The Walt Disney Company (the “Company”) request that the Board of Directors prepare and issue a report to shareholders on the feasibility of providing paid family and parental leave to all Company employees. The report should be prepared at a reasonable cost and omit any confidential, privileged, or proprietary information."
+  },
+  {
+   "season": "2026-2027",
+   "company_name": "The Walt Disney Company",
+   "date": "2026-11-18",
+   "url": "https://www.sec.gov/files/corpfin/no-action/14a-8/zhaodisney111826-14a8.pdf",
+   "ticker": "DIS",
+   "ai_terms": [],
+   "resolved_excerpt": null
   }
  ],
  "proxy_leads": [

@@ -3,7 +3,7 @@
  "sites": [
   {
    "site": "sec.gov",
-   "pages": 581,
+   "pages": 587,
    "files": [
     "ai_effects",
     "alignment_asks",
@@ -21,6 +21,7 @@
     "holdings",
     "instruments",
     "inventory",
+    "lab",
     "lab_leverage",
     "network",
     "pathways",
@@ -39,11 +40,13 @@
   },
   {
    "site": "techcrunch.com",
-   "pages": 23,
+   "pages": 24,
    "files": [
     "ai_effects",
     "causality",
     "graph",
+    "lab",
+    "lab_events",
     "lab_leverage",
     "network",
     "pathways",
@@ -88,6 +91,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "regulators",
     "sim_params"
    ]
@@ -119,6 +123,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "regulators",
     "sim_params",
     "stakeholders"
@@ -175,6 +180,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "sim_params"
    ]
   },
@@ -237,6 +243,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "sim_params"
    ]
   },
@@ -250,6 +257,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "sim_params"
    ]
   },
@@ -285,6 +293,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "sim_params"
    ]
   },
@@ -335,6 +344,13 @@
    ]
   },
   {
+   "site": "fred.stlouisfed.org",
+   "pages": 9,
+   "files": [
+    "lab"
+   ]
+  },
+  {
    "site": "gov.cn",
    "pages": 9,
    "files": [
@@ -344,6 +360,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "sim_params"
    ]
   },
@@ -357,6 +374,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "sim_params"
    ]
   },
@@ -394,6 +412,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "regulators",
     "sim_params"
    ]
@@ -417,7 +436,8 @@
     "causality",
     "graph",
     "instruments",
-    "inventory"
+    "inventory",
+    "lab"
    ]
   },
   {
@@ -515,6 +535,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "regulators"
    ]
   },
@@ -668,6 +689,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "regulators",
     "sim_params"
    ]
@@ -724,6 +746,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "sim_params"
    ]
   },
@@ -902,6 +925,18 @@
    ]
   },
   {
+   "site": "fortune.com",
+   "pages": 4,
+   "files": [
+    "ai_effects",
+    "graph",
+    "lab",
+    "lab_events",
+    "network",
+    "people"
+   ]
+  },
+  {
    "site": "frenchsif.org",
    "pages": 4,
    "files": [
@@ -938,6 +973,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "sim_params"
    ]
   },
@@ -957,6 +993,7 @@
     "causality",
     "coverage",
     "graph",
+    "lab",
     "regulators",
     "sim_params"
    ]
@@ -971,6 +1008,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "regulators",
     "sim_params"
    ]
@@ -993,7 +1031,8 @@
     "causality",
     "graph",
     "instruments",
-    "inventory"
+    "inventory",
+    "lab"
    ]
   },
   {
@@ -1023,6 +1062,7 @@
     "ai_effects",
     "causality",
     "graph",
+    "lab",
     "regulators"
    ]
   },
@@ -1292,6 +1332,7 @@
     "causality",
     "coverage",
     "graph",
+    "lab",
     "regulators",
     "sim_params"
    ]
@@ -1343,13 +1384,12 @@
    ]
   },
   {
-   "site": "fortune.com",
+   "site": "epoch.ai",
    "pages": 3,
    "files": [
-    "ai_effects",
     "graph",
-    "network",
-    "people"
+    "lab",
+    "stakeholders"
    ]
   },
   {
@@ -1377,6 +1417,7 @@
     "ai_effects",
     "causality",
     "graph",
+    "lab",
     "regulators"
    ]
   },
@@ -1480,7 +1521,8 @@
     "coverage",
     "graph",
     "instruments",
-    "inventory"
+    "inventory",
+    "lab"
    ]
   },
   {
@@ -1703,6 +1745,19 @@
    "files": [
     "graph",
     "stakeholders"
+   ]
+  },
+  {
+   "site": "theregister.com",
+   "pages": 3,
+   "files": [
+    "ai_effects",
+    "graph",
+    "lab",
+    "lab_events",
+    "lab_leverage",
+    "pathways",
+    "value_chain"
    ]
   },
   {
@@ -1962,6 +2017,7 @@
    "files": [
     "causality",
     "graph",
+    "lab",
     "regulators"
    ]
   },
@@ -2154,6 +2210,18 @@
    ]
   },
   {
+   "site": "computing.co.uk",
+   "pages": 2,
+   "files": [
+    "graph",
+    "lab",
+    "lab_events",
+    "lab_leverage",
+    "pathways",
+    "value_chain"
+   ]
+  },
+  {
    "site": "consumerfinance.gov",
    "pages": 2,
    "files": [
@@ -2253,14 +2321,6 @@
   },
   {
    "site": "epic.org",
-   "pages": 2,
-   "files": [
-    "graph",
-    "stakeholders"
-   ]
-  },
-  {
-   "site": "epoch.ai",
    "pages": 2,
    "files": [
     "graph",
@@ -2541,6 +2601,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "sim_params"
    ]
   },
@@ -2578,6 +2639,16 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "insurancejournal.com",
+   "pages": 2,
+   "files": [
+    "causality",
+    "graph",
+    "lab",
+    "lab_events"
    ]
   },
   {
@@ -2943,6 +3014,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "regulators",
     "sim_params"
    ]
@@ -3057,6 +3129,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab",
     "regulators",
     "sim_params"
    ]
@@ -3200,17 +3273,6 @@
    "pages": 2,
    "files": [
     "scorecard"
-   ]
-  },
-  {
-   "site": "theregister.com",
-   "pages": 2,
-   "files": [
-    "ai_effects",
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "value_chain"
    ]
   },
   {
@@ -3462,6 +3524,14 @@
     "graph",
     "value_chain",
     "value_chain_ties"
+   ]
+  },
+  {
+   "site": "ajg.com",
+   "pages": 1,
+   "files": [
+    "lab",
+    "lab_events"
    ]
   },
   {
@@ -3767,6 +3837,14 @@
    ]
   },
   {
+   "site": "bloomberg.com",
+   "pages": 1,
+   "files": [
+    "lab",
+    "lab_events"
+   ]
+  },
+  {
    "site": "bnpparibas-am.com",
    "pages": 1,
    "files": [
@@ -3829,6 +3907,7 @@
     "causality",
     "coverage",
     "graph",
+    "lab",
     "sim_params"
    ]
   },
@@ -3928,6 +4007,7 @@
     "causality",
     "coverage",
     "graph",
+    "lab",
     "sim_params"
    ]
   },
@@ -4038,16 +4118,6 @@
    "files": [
     "graph",
     "network"
-   ]
-  },
-  {
-   "site": "computing.co.uk",
-   "pages": 1,
-   "files": [
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "value_chain"
    ]
   },
   {
@@ -4372,6 +4442,7 @@
     "coverage",
     "graph",
     "instruments",
+    "lab",
     "sim_params"
    ]
   },
@@ -4497,6 +4568,14 @@
    "pages": 1,
    "files": [
     "instruments"
+   ]
+  },
+  {
+   "site": "federalreserve.gov",
+   "pages": 1,
+   "files": [
+    "lab",
+    "lab_events"
    ]
   },
   {
@@ -4841,14 +4920,6 @@
    ]
   },
   {
-   "site": "insurancejournal.com",
-   "pages": 1,
-   "files": [
-    "causality",
-    "graph"
-   ]
-  },
-  {
    "site": "international.gc.ca",
    "pages": 1,
    "files": [
@@ -5016,6 +5087,14 @@
    ]
   },
   {
+   "site": "kfgo.com",
+   "pages": 1,
+   "files": [
+    "lab",
+    "lab_events"
+   ]
+  },
+  {
    "site": "knowledge-for-policy.ec.europa.eu",
    "pages": 1,
    "files": [
@@ -5171,7 +5250,8 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "lab"
    ]
   },
   {
@@ -5431,6 +5511,14 @@
     "instruments",
     "inventory",
     "sim_params"
+   ]
+  },
+  {
+   "site": "news.bgov.com",
+   "pages": 1,
+   "files": [
+    "lab",
+    "lab_events"
    ]
   },
   {
@@ -6082,7 +6170,8 @@
     "causality",
     "graph",
     "instruments",
-    "inventory"
+    "inventory",
+    "lab"
    ]
   },
   {
@@ -6298,7 +6387,8 @@
     "causality",
     "graph",
     "instruments",
-    "inventory"
+    "inventory",
+    "lab"
    ]
   },
   {
@@ -6431,6 +6521,7 @@
     "coverage",
     "graph",
     "instruments",
+    "lab",
     "sim_params"
    ]
   },
@@ -6637,7 +6728,8 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "lab"
    ]
   },
   {
@@ -6659,7 +6751,8 @@
    "pages": 1,
    "files": [
     "causality",
-    "graph"
+    "graph",
+    "lab"
    ]
   },
   {
@@ -6683,7 +6776,7 @@
    ]
   }
  ],
- "total_pages": 2270,
+ "total_pages": 2296,
  "discovery": [
   {
    "name": "Timeline of AI policy (Timelines Wiki)",
