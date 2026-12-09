@@ -209,6 +209,7 @@ ${postFields()}
       <h2>Prediction board</h2>
       <p class="visually-hidden" role="status" id="bd-live"></p>
       <p class="lede">Forecast what will happen in AI shareholder engagement, not what you want to happen. Give each question a probability; scoring rewards the forecasts that turn out closest, so an honest figure scores best.</p>
+      <p class="note bd-mnpi"><strong>For people at investment firms:</strong> posting or reading forecasts here can raise compliance questions. Never post anything based on material nonpublic information, such as a private engagement or withdrawal talks with a company, and check your firm's policy on prediction markets before taking part.</p>
       <section class="pl-card bd-take" aria-labelledby="bd-h-take">
         <h3 id="bd-h-take">How to take part</h3>
         <div class="bd-ways">

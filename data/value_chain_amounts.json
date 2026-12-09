@@ -1,19 +1,28 @@
 {
   "about": "Estimated US dollars per year flowing through each supply tie in the AI value chain, from filings and reporting. Method per tie.",
-  "updated": "2026-11-28",
+  "updated": "2026-12-09",
   "unit": "USD billions per year",
   "ties": [
     {
       "from": "nvidia",
       "to": "meta-platforms",
       "type": "supplies chips",
-      "usd_bn_per_year": null,
-      "method": null,
-      "basis": "No sourced dollar figure.",
-      "as_of": null,
-      "source_kind": null,
-      "sources": [],
-      "note": "Not disclosed; Nvidia gave no deal value and press reports say only 'tens of billions' without a term."
+      "usd_bn_per_year": 25.2,
+      "method": "computed from share",
+      "basis": "Epoch AI estimates this customer bought about 13% of Nvidia's data center revenue in 2025; Nvidia reported data center revenue of $193.7B for fiscal 2026 (about calendar 2025). Share times revenue.",
+      "as_of": "2025",
+      "source_kind": "secondary",
+      "sources": [
+        {
+          "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
+          "quote": "Meta increasing its share from 11% to approximately 13%"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+          "quote": "For fiscal 2026, revenue was $215.9 billion, up 65% from a year ago."
+        }
+      ],
+      "note": "Modelled estimate, not a disclosure: Nvidia does not name customers by revenue, and no source ties its unnamed Customer A or B to a company. Counts chips the company bought directly, not capacity rented from partners such as CoreWeave. 2026 spending is likely higher (Nvidia's Q3 FY2027 revenue alone was $115.8B)."
     },
     {
       "from": "amd",
@@ -72,49 +81,85 @@
       "from": "nvidia",
       "to": "microsoft",
       "type": "supplies chips",
-      "usd_bn_per_year": null,
-      "method": null,
-      "basis": "No sourced dollar figure.",
-      "as_of": null,
-      "source_kind": null,
-      "sources": [],
-      "note": "Not disclosed; Nvidia's 10-K names large customers only as unnamed direct customers (22% and 14% of FY2026 revenue)."
+      "usd_bn_per_year": 40.7,
+      "method": "computed from share",
+      "basis": "Epoch AI estimates this customer bought 21% of Nvidia's data center revenue in 2025; Nvidia reported data center revenue of $193.7B for fiscal 2026 (about calendar 2025). Share times revenue.",
+      "as_of": "2025",
+      "source_kind": "secondary",
+      "sources": [
+        {
+          "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
+          "quote": "Microsoft staying the same at 21%"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+          "quote": "For fiscal 2026, revenue was $215.9 billion, up 65% from a year ago."
+        }
+      ],
+      "note": "Modelled estimate, not a disclosure: Nvidia does not name customers by revenue, and no source ties its unnamed Customer A or B to a company. Counts chips the company bought directly, not capacity rented from partners such as CoreWeave. 2026 spending is likely higher (Nvidia's Q3 FY2027 revenue alone was $115.8B)."
     },
     {
       "from": "nvidia",
       "to": "amazon",
       "type": "supplies chips",
-      "usd_bn_per_year": null,
-      "method": null,
-      "basis": "No sourced dollar figure.",
-      "as_of": null,
-      "source_kind": null,
-      "sources": [],
-      "note": "Not disclosed; deployment given in GPU count only, and Nvidia does not name customers by revenue."
+      "usd_bn_per_year": 17.4,
+      "method": "computed from share",
+      "basis": "Epoch AI estimates this customer bought about 9% of Nvidia's data center revenue in 2025; Nvidia reported data center revenue of $193.7B for fiscal 2026 (about calendar 2025). Share times revenue.",
+      "as_of": "2025",
+      "source_kind": "secondary",
+      "sources": [
+        {
+          "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
+          "quote": "Amazon and Google increasing their shares to approximately 9%"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+          "quote": "For fiscal 2026, revenue was $215.9 billion, up 65% from a year ago."
+        }
+      ],
+      "note": "Modelled estimate, not a disclosure: Nvidia does not name customers by revenue, and no source ties its unnamed Customer A or B to a company. Counts chips the company bought directly, not capacity rented from partners such as CoreWeave. 2026 spending is likely higher (Nvidia's Q3 FY2027 revenue alone was $115.8B)."
     },
     {
       "from": "nvidia",
       "to": "alphabet",
       "type": "supplies chips",
-      "usd_bn_per_year": null,
-      "method": null,
-      "basis": "No sourced dollar figure.",
-      "as_of": null,
-      "source_kind": null,
-      "sources": [],
-      "note": "Not disclosed; deployment given in GPU count only, and Nvidia does not name customers by revenue."
+      "usd_bn_per_year": 17.4,
+      "method": "computed from share",
+      "basis": "Epoch AI estimates this customer bought about 9% of Nvidia's data center revenue in 2025; Nvidia reported data center revenue of $193.7B for fiscal 2026 (about calendar 2025). Share times revenue.",
+      "as_of": "2025",
+      "source_kind": "secondary",
+      "sources": [
+        {
+          "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
+          "quote": "Amazon and Google increasing their shares to approximately 9%"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+          "quote": "For fiscal 2026, revenue was $215.9 billion, up 65% from a year ago."
+        }
+      ],
+      "note": "Modelled estimate, not a disclosure: Nvidia does not name customers by revenue, and no source ties its unnamed Customer A or B to a company. Counts chips the company bought directly, not capacity rented from partners such as CoreWeave. 2026 spending is likely higher (Nvidia's Q3 FY2027 revenue alone was $115.8B)."
     },
     {
       "from": "nvidia",
       "to": "oracle",
       "type": "supplies chips",
-      "usd_bn_per_year": null,
-      "method": null,
-      "basis": "No sourced dollar figure.",
-      "as_of": null,
-      "source_kind": null,
-      "sources": [],
-      "note": "Not disclosed; cluster size given in GPUs only, and Nvidia does not name customers by revenue."
+      "usd_bn_per_year": 14.5,
+      "method": "computed from share",
+      "basis": "Epoch AI estimates this customer bought 7–8% (midpoint 7.5%) of Nvidia's data center revenue in 2025; Nvidia reported data center revenue of $193.7B for fiscal 2026 (about calendar 2025). Share times revenue.",
+      "as_of": "2025",
+      "source_kind": "secondary",
+      "sources": [
+        {
+          "url": "https://epoch.ai/data/ai-chip-owners-documentation/methodology",
+          "quote": "to 7-8% in 2025, rather than the 6% implied by the ratio of capex"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm",
+          "quote": "For fiscal 2026, revenue was $215.9 billion, up 65% from a year ago."
+        }
+      ],
+      "note": "Modelled estimate, not a disclosure: Nvidia does not name customers by revenue, and no source ties its unnamed Customer A or B to a company. Counts chips the company bought directly, not capacity rented from partners such as CoreWeave. 2026 spending is likely higher (Nvidia's Q3 FY2027 revenue alone was $115.8B)."
     },
     {
       "from": "nvidia",

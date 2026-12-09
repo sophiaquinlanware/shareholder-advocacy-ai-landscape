@@ -141,6 +141,10 @@ dl.summary { display: grid; grid-template-columns: repeat(auto-fill, minmax(220p
 .src { font-size: 12px; margin-left: 4px; white-space: nowrap; }
 .unverified { font-size: 12px; color: var(--ink-soft); font-style: italic; }
 .status-note { font-size: 14px; color: var(--ink-soft); margin: 4px 0 10px; }
+.evid { font-size: 13px; margin-top: 6px; }
+.evid summary { cursor: pointer; color: var(--ink-soft); }
+.evid ul { margin: 4px 0 0; padding-left: 18px; }
+.evid li { margin: 4px 0; }
 .reason { font-size: 13px; margin-top: 6px; padding: 2px 8px; border-left: 2px solid var(--ink); }
 .topic-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-soft); }
 

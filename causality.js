@@ -376,7 +376,7 @@
         <button type="button" class="chip" id="cz-reset">Reset filters</button>
       </div>
       <figure class="fig cz-fig">
-      ${window.figHead(`Causal map of AI policy and governance, ${window.yearSpan(C.events.map((e) => e.date))}`, `${plural(C.events.length, "event")} by lane (rows) and date (left to right; recent months get more room). Arrows run from an event to what followed from it; the mark on each event is its legal status.`)}
+      ${window.figHead(`Causal map of AI policy and governance, ${window.yearSpan(C.events.map((e) => e.date))}`, `${plural(C.events.length, "event")} by lane (rows) and date (left to right; recent months get more room). Height within a lane only keeps arrows apart and carries no meaning. Arrows run from an event to what followed from it; the mark on each event is its legal status.`)}
       <div class="net-legend">${legend}</div>
       <div class="net-legend" id="cz-status-key"></div>
       <p class="count-line" id="cz-count" aria-live="polite"></p>

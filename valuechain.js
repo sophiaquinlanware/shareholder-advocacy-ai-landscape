@@ -595,7 +595,7 @@
   // A tie's dash pattern grows with its width, so the type of tie still reads on a thick line.
   const dashOf = (t) => { const d = DASH[t.type]; if (!d) return null; const k = Math.max(1, wOf(t) / 2.5); return d.split(" ").map((x) => +(x * k).toFixed(1)).join(" "); };
   const money = (bn) => (bn >= 10 ? `$${Math.round(bn)} billion` : bn >= 1 ? `$${Number(bn.toFixed(1))} billion` : `$${Math.round(bn * 1000)} million`);
-  const amtText = (a) => `about ${money(a.usd_bn_per_year)} a year${a.method === "reported estimate" || a.source_kind === "secondary" ? " (reported estimate)" : ""}`;
+  const amtText = (a) => `about ${money(a.usd_bn_per_year)} a year${a.method === "computed from share" ? " (modelled estimate)" : a.method === "reported estimate" || a.source_kind === "secondary" ? " (reported estimate)" : ""}`;
   const amtSrc = (a) => (a.sources || []).map((x) => src(x.url)).join("");
   const sizeText = (z) => `${z.value}${z.unit === "%" ? "%" : ` ${z.unit}`} ${z.measure}${z.segment ? `, ${z.segment}` : ""}, ${z.year}${z.source_kind === "research firm estimate" ? " (an estimate by a research firm)" : ""}`;
   window.renderValueChain = (data, companies, graph) => {

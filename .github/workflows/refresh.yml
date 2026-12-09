@@ -49,6 +49,7 @@ jobs:
           python scripts/holdings.py
           pip install --quiet pypdf
           python scripts/sec_leads.py || echo "SEC leads skipped"
+          python scripts/status_evidence.py || echo "Status evidence kept"
           python scripts/build_proposal_links.py
           python scripts/build_graph.py
           python scripts/test_entity_jsonld.py  # permanent UUIDs: stop before committing if any would be lost or moved

@@ -4,7 +4,16 @@
 // Audience: shareholder-advocacy practitioners. Labels are plain; no definitions or explainers.
 
 const DATA = {};
-const FILES = ["site", "companies", "upcoming", "people", "pathways", "changes", "tracking", "proposals", "causality", "graph", "scorecard", "fund_votes", "asks", "coverage", "value_chain", "value_chain_amounts", "holdings", "pass_through_voting", "public_opinion"];
+// Public statements that may show what became of a proposal (scripts/status_evidence.py, Trillium 2026-12-09).
+// Leads for a person to read, never a status: the label says so, and nothing here changes the Status column.
+function evidenceFor(p) {
+  const e = ((DATA.status_evidence || {}).proposals || {})[p.id];
+  const hits = e ? e.evidence.filter((h) => h.signal !== "mention" || h.kind !== "news or press release" || h.reviewed) : [];
+  if (!hits.length) return "";
+  const SIG = { withdrawal: "mentions a withdrawal", commitment: "mentions a commitment", exclusion: "mentions an exclusion", vote: "mentions a vote", mention: "mentions the proposal" };
+  return `<details class="evid"><summary>Public statements found: ${hits.length} <span class="unverified">found automatically, not yet reviewed</span></summary><ul>${hits.slice(0, 6).map((h) => `<li><span class="ticker">${esc(h.date || "date not given")} · ${esc(h.kind)} · ${esc(SIG[h.signal] || h.signal)}</span><br>${h.passage ? `“${esc(h.passage)}” ` : ""}<a class="src" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.source)}</a></li>`).join("")}</ul></details>`;
+}
+const FILES = ["site", "companies", "upcoming", "people", "pathways", "changes", "tracking", "proposals", "causality", "graph", "scorecard", "fund_votes", "asks", "coverage", "value_chain", "value_chain_amounts", "holdings", "pass_through_voting", "public_opinion", "status_evidence"];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -294,7 +303,7 @@ function drawCompany(key) {
   };
   const propRows = props.map((p) => `<tr>
       <td class="nowrap">${p.meeting_date ? esc(fmtDate(p.meeting_date, true)) : `${esc(p.year)}`}</td>
-      <td>${esc(p.title)}${p.results_url ? src(p.results_url, "results") : p.proxy_url ? src(p.proxy_url, "proxy") : p.source_url ? src(p.source_url) : ""}${(p.status === "withdrawn" || p.status === "excluded") ? `<div class="reason"><strong>Reason:</strong> ${p.status_reason ? esc(p.status_reason) + src(p.status_source_url) : "Reason not yet recorded."}</div>` : ""}</td>
+      <td>${esc(p.title)}${p.results_url ? src(p.results_url, "results") : p.proxy_url ? src(p.proxy_url, "proxy") : p.source_url ? src(p.source_url) : ""}${(p.status === "withdrawn" || p.status === "excluded") ? `<div class="reason"><strong>Reason:</strong> ${p.status_reason ? esc(p.status_reason) + src(p.status_source_url) : "Reason not yet recorded."}</div>` : ""}${evidenceFor(p)}</td>
       <td>${p.proponent && !/UNVERIFIED/.test(p.proponent) ? esc(p.proponent) : `<span class="ticker">not recorded</span>`}</td>
       <td><span class="pill st-${esc(p.status)}">${esc(PROPOSAL_STATUS[p.status] || p.status)}</span>${p.status === "upcoming" && boardRec(p) ? `<div class="ticker">Board: ${esc(boardRec(p))}</div>` : ""}</td>
       <td class="num">${p.support_pct != null ? `${esc(p.support_pct)}%${fnMark(notes, p)}${p.results_url ? "" : `<div class="note">Vote-results filing not recorded</div>`}` : ""}</td></tr>`).join("");
@@ -403,7 +412,7 @@ function renderFeed() {
         const links = [p.proxy_url ? src(p.proxy_url, "proxy") : p.source_url ? src(p.source_url) : "", p.results_url ? src(p.results_url, "results") : ""].join("");
         // Leads from the SEC record (scripts/sec_leads.py) stay labelled until a person confirms them.
         const auto = p.reviewed === false ? ` <span class="unverified">found automatically in the SEC record, not yet reviewed</span>` : "";
-        return `<span class="feed-t">${esc(p.title)}</span>${auto}${links}<div class="ticker">${filerOf(p)}</div><div>${topicTag(p.topic)}</div>${reason}`;
+        return `<span class="feed-t">${esc(p.title)}</span>${auto}${links}<div class="ticker">${filerOf(p)}</div><div>${topicTag(p.topic)}</div>${reason}${evidenceFor(p)}`;
       } },
     { key: "status", label: "Status", render: (p) => `<span class="pill st-${esc(p.status)}">${esc(PROPOSAL_STATUS[p.status] || p.status)}</span>` },
     { key: "support", label: "Support", sortValue: (p) => (p.support_pct == null ? -1 : p.support_pct), cls: "num",
@@ -965,7 +974,7 @@ async function main() {
   // The first tabs need only four small files; draw them as soon as those arrive while the
   // larger files (the 300 KB relationship graph and the rest) keep loading in parallel.
   // The four are preloaded from index.html; the rest start once they're in, so they don't share the bandwidth.
-  const FIRST = PRELOADED;
+  const FIRST = [...PRELOADED, "status_evidence"]; // status_evidence: small, and the Proposals tab shows it under each row
   renderAbout(); // draws before any data loads (only its scope list needs companies.json)
   await Promise.all(FIRST.map(load));
   const rest = Promise.all(FILES.filter((f) => !FIRST.includes(f)).map(load));
