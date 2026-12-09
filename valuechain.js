@@ -71,7 +71,7 @@
       <section id="vc-panel" class="net-panel vc-panel" aria-label="Details"><p class="status-note">Choose a stage or a company to see what it reaches, the asks made there and who is engaging.</p></section>
       <details class="cz-list"><summary>List view: the same ${V.ties.length} ties as text</summary><div class="table-wrap" id="vc-ties"></div></details>
             <figure class="card chart-card fig">
-        ${window.figHead("Engagement record by value-chain stage", "AI proposals since 2023 at companies under US proxy rules. Median support: votes for ÷ (for + against), proposals lead-filed by filers critical of ESG left out; range = lowest to highest; n = proposals with recorded votes. Support by year: median per meeting year. Commitments won: company commitments that ended an engagement or proposal. Next filing deadline: within 90 days. A company at several stages is counted at each. Select a figure for its records. Not a recommendation.")}
+        ${window.figHead("Engagement record by value-chain stage", "AI proposals since 2023 at companies under US proxy rules. Median support: votes for ÷ (for + against), proposals lead-filed by filers critical of ESG left out; range = lowest to highest; n = proposals with recorded votes. Support by year: median per meeting year. Commitments won: company commitments that ended an engagement or proposal. Next filing deadline: within 90 days. AI proposals counts each proposal once, at its company's main stage; the other columns count every company active at the stage, so a company at several stages appears in each. Select a figure for its records. Not a recommendation.")}
         <div class="table-wrap" id="vc-heat" tabindex="0" role="region" aria-label="Engagement record by value-chain stage"></div>
         ${window.figSource("company proxy statements and 8-K vote results; investor and coalition records, as cited in each stage's details.")}
       </figure>`;
@@ -95,9 +95,10 @@
     // counted at the foot of their column. Row spacing fits the window height, between 30 and 58 px.
     const cols = FLOW.map((tid, i) => {
       const all = [...everyone].filter((id) => roleOfId(id) === tid);
-      const ids = all.filter((id) => inTies.has(id)).sort((a, b) => name(a).localeCompare(name(b)));
+      const ids = all.filter((id) => inTies.has(id)).sort((a, b) => (valOf(b)?.usd_bn || 0) - (valOf(a)?.usd_bn || 0) || name(a).localeCompare(name(b)));
       return { tid, x: colX(i), ids, untied: all.length - ids.length };
     });
+    orderColumns(cols);
     const longest = Math.max(1, ...cols.map((c) => c.ids.length));
     const avail = Math.max(380, (window.innerHeight || 900) - 260);
     const rowH = Math.max(30, Math.min(58, Math.floor(avail / longest)));
@@ -182,7 +183,7 @@
     const widthKey = V.ties.some((t) => t.amt) ? `<div class="vc-krow"><span class="vc-klabel">Line width: dollars a year</span>${[1, 10, 50].map((bn) => `<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.8" stroke-width="${wBn(bn).toFixed(1)}"></line></svg>${money(bn)}</span>`).join("")}<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.6" stroke-width="${W_MIN}"></line></svg>no amount found</span></div>` : "";
     document.getElementById("vc-key").innerHTML = widthKey + `<div class="vc-krow"><span class="vc-klabel">Line pattern: type of tie</span>` + [...new Set(V.ties.map((t) => t.type))].map((k) =>
       `<span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="${ink}" stroke-width="2.5"${DASH[k] ? ` stroke-dasharray="${DASH[k]}"` : ""}${CAP[k] ? ` stroke-linecap="${CAP[k]}"` : ""}></line></svg>${esc(k)}</span>`).join("") + `</div>` + `<div class="vc-krow"><span class="vc-klabel">Arrow: direction</span><span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="34" y2="5" stroke="${ink}" stroke-width="2"></line><path d="M32,1 L42,5 L32,9 Z" fill="${ink}"></path></svg>from supplier to customer (for ownership, from owner to company)</span></div>`
-      + `<span class="status-note">Tap a line to trace its path in orange; tap the chart again to clear. Each line is one sourced tie; open a company to read its ties in words. Circle size: market value in US dollars, on one scale for every company, as a measure of weight in the market. Solid circles are listed companies' market capitalization at one day's close; pale circles are private labs, sized by the valuation from their latest funding round, which is a price agreed by a few investors rather than a market price; dashed circles are units inside a larger company with no separate value; a small hollow circle means no figure was found. Open a company for its value, its annual revenue and their sources. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term; open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Arrows point from supplier to customer (for ownership, from owner to company); a trace draws in orange in that direction. Tapping a company draws its own ties in full orange and its suppliers' and customers' onward ties in pale orange; those onward ties may not involve the company tapped. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Listed companies tied to each lab.</span>`;
+      + `<span class="status-note">Tap a line to trace its path in orange; tap the chart again to clear. Each line is one sourced tie; open a company to read its ties in words. Circle size: market value in US dollars, on one scale for every company, as a measure of weight in the market. Solid circles are listed companies' market capitalization at one day's close; pale circles are private labs, sized by the valuation from their latest funding round, which is a price agreed by a few investors rather than a market price; dashed circles are units inside a larger company with no separate value; a small hollow circle means no figure was found. Open a company for its value, its annual revenue and their sources. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term; open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Arrows point from supplier to customer (for ownership, from owner to company); a trace draws in orange in that direction. Tapping a company draws its own ties in full orange and its suppliers' and customers' onward ties in pale orange; those onward ties may not involve the company tapped. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Routes to each lab.</span>`;
   }
 
   const REDUCED = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -370,7 +371,7 @@
       <p class="status-note vc-tier-use">Median support: votes for ÷ (for + against), computed by this site; proposals lead-filed by filers critical of ESG are left out. Each section below opens the records and sources.</p>
       <p class="vc-sec-all"><button type="button" class="tool" id="vc-open-all">Open all sections</button></p>
       ${sec("vc-reach", "Frontier labs this stage's companies are tied to", labsDirect.length + labsTwo.length, `
-        <p class="status-note">A company at this stage supplies, hosts, distributes, invests in or owns the lab, or does so through one other company. From sourced ties on this map and in Listed companies tied to each lab${ownLabs}.</p>
+        <p class="status-note">A company at this stage supplies, hosts, distributes, invests in or owns the lab, or does so through one other company. From sourced ties on this map and in Routes to each lab${ownLabs}.</p>
         <p><strong>Tied directly:</strong> ${labsDirect.map(esc).join(", ") || "none in the data"}.</p>
         ${routes.length ? `<p><strong>Tied only through another company</strong> (this stage → another company → the lab):</p><ul class="conn">${routes.join("")}</ul>` : ""}
         <p class="status-note">Ties out of this stage: ${p.ties_from_tier ?? 0}; into it: ${p.ties_into_tier ?? 0}. A tie between two companies at the same stage counts both ways.</p>`, true)}
@@ -389,7 +390,7 @@
       ${sec("vc-safety", "AI safety commitments signed here", (p.safety_commitments || []).length, list(p.safety_commitments, coLine))}
       ${sec("vc-routes", "How shareholders can reach these companies", null, `
         <p><strong>Shareholder routes:</strong> ${routesMix ? esc(routesMix) : "not recorded"}.</p>
-        <p>How each fund family voted on these proposals: Advocacy proposals › Every AI proposal › Fund family votes.</p>`)}
+        <p>How each fund family voted on these proposals: Proposal network › Every AI proposal › Fund family votes.</p>`)}
       <p class="status-note">${drawn} of these companies have a sourced tie and appear in the map above. Not a recommendation.</p>`;
     const all = document.getElementById("vc-open-all");
     all.addEventListener("click", () => {
@@ -473,7 +474,7 @@
       const com = p.commitments || [];
       const labs = (p.labs_reached_directly || []).length + (p.labs_reached_in_two_steps || []).length;
       return `<tr><th scope="row" class="sticky-col"><button type="button" class="linklike" data-tier="${t.id}">${esc(t.label)}</button></th>
-        <td class="num">${p.ai_proposals ? btn(t, "vc-asks", String(p.ai_proposals), `${p.ai_proposals} AI proposals`) : "0"}</td>
+        <td class="num">${p.ai_proposals ? btn(t, "vc-asks", String(p.ai_proposals_primary ?? p.ai_proposals), `${p.ai_proposals_primary ?? p.ai_proposals} AI proposals at companies whose main stage this is`) : "0"}${p.ai_proposals_primary != null && p.ai_proposals > p.ai_proposals_primary ? `<div class="ticker">${p.ai_proposals} counting companies also active here</div>` : ""}</td>
         <td>${esc(supportText(p))}${n != null ? `<div class="ticker">n = ${n} with recorded votes</div>` : ""}</td>
         <td>${trendSvg(p)}</td>
         <td>${com.length ? btn(t, "vc-commit", `${com.length}`, `${com.length} commitments won`) + `<div class="ticker">${esc([...new Set(com.map((c) => c.company))].join(", "))}</div>` : `<span class="ticker">none recorded</span>`}</td>
@@ -482,7 +483,7 @@
     }).join("");
     document.getElementById("vc-heat").innerHTML = `<table class="vc-heat vc-stage-t"><caption class="visually-hidden">Engagement record by value-chain stage</caption><thead><tr>
       <th scope="col" class="sticky-col">Stage</th><th scope="col" class="num">AI proposals</th><th scope="col">Median support</th><th scope="col">Support by year</th><th scope="col">Commitments won</th><th scope="col">Next filing deadline</th><th scope="col" class="num">Frontier labs tied to</th></tr></thead>
-      <tbody>${rows}</tbody></table>`;
+      <tbody>${rows}</tbody>${(() => { const tot = tiers.reduce((n, t) => n + ((V.per_tier[t.id] || {}).ai_proposals_primary || 0), 0); return tot ? `<tfoot><tr><th scope="row" class="sticky-col">All stages</th><td class="num">${tot}</td><td colspan="5" class="ticker">Each proposal counted once, at its company's main stage. The smaller figures count a proposal again at every stage where its company also works: Alphabet, Amazon, Microsoft and Meta sit in up to five stages.</td></tr></tfoot>` : ""; })()}</table>`;
   }
 
   // Owner, 2026-11-26: "why did you not include all of the frontier labs, including Google DeepMind … check all data
@@ -589,7 +590,43 @@
   function joinRevenue(R) {
     REV = new Map(Object.entries((R && R.sizes) || {}));
   }
-  function joinValue(M) {
+  // Row order inside each column (owner, 2026-12-09: "optimize for line simplicity … the biggest market share players
+// kind of near the top"). Start from market value, largest first, then run barycenter sweeps: each company moves
+// toward the average height of the companies it is tied to, with a light pull back toward its value rank. Keep
+// whichever order has the fewest crossing lines, so value order wins ties.
+function orderColumns(cols) {
+  const colOf = new Map();
+  cols.forEach((c, i) => c.ids.forEach((id) => colOf.set(id, i)));
+  const edges = V.ties.filter((t) => colOf.has(t.from) && colOf.has(t.to) && colOf.get(t.from) !== colOf.get(t.to));
+  const nbr = new Map();
+  edges.forEach((t) => { (nbr.get(t.from) || nbr.set(t.from, []).get(t.from)).push(t.to); (nbr.get(t.to) || nbr.set(t.to, []).get(t.to)).push(t.from); });
+  const valRank = new Map();
+  cols.forEach((c) => c.ids.forEach((id, j) => valRank.set(id, c.ids.length > 1 ? j / (c.ids.length - 1) : 0.5)));
+  const place = () => { const m = new Map(); cols.forEach((c) => c.ids.forEach((id, j) => m.set(id, c.ids.length > 1 ? j / (c.ids.length - 1) : 0.5))); return m; };
+  const crossings = () => {
+    const y = place();
+    const by = new Map();
+    edges.forEach((t) => { const a = colOf.get(t.from), b = colOf.get(t.to); const k = a < b ? `${a}-${b}` : `${b}-${a}`;
+      const e = a < b ? [y.get(t.from), y.get(t.to)] : [y.get(t.to), y.get(t.from)]; (by.get(k) || by.set(k, []).get(k)).push(e); });
+    let n = 0;
+    by.forEach((es) => { for (let i = 0; i < es.length; i++) for (let j = i + 1; j < es.length; j++) if ((es[i][0] - es[j][0]) * (es[i][1] - es[j][1]) < 0) n++; });
+    return n;
+  };
+  let best = cols.map((c) => c.ids.slice()), bestN = crossings();
+  for (let pass = 0; pass < 8; pass++) {
+    const order = pass % 2 ? cols.slice().reverse() : cols;
+    for (const c of order) {
+      const y = place();
+      const key = new Map(c.ids.map((id) => { const ns = nbr.get(id) || []; const bary = ns.length ? ns.reduce((s, n) => s + y.get(n), 0) / ns.length : y.get(id); return [id, 0.8 * bary + 0.2 * valRank.get(id)]; }));
+      c.ids.sort((a, b) => key.get(a) - key.get(b));
+    }
+    const n = crossings();
+    if (n < bestN) { bestN = n; best = cols.map((c) => c.ids.slice()); }
+  }
+  cols.forEach((c, i) => { c.ids = best[i]; });
+  window.__vcCross = bestN;
+}
+function joinValue(M) {
     VAL = new Map(Object.entries((M && M.values) || {}));
     VAL_MAX = Math.max(1, ...[...VAL.values()].map((z) => z.usd_bn || 0));
   }

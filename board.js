@@ -208,8 +208,8 @@ ${postFields()}
     el.innerHTML = `
       <h2>Prediction board</h2>
       <p class="visually-hidden" role="status" id="bd-live"></p>
+      <div class="bd-mnpi" role="note"><strong>Read this first.</strong> This board is a learning exercise, not a market: no money changes hands, and nothing here is research or advice. Forecasts are people's guesses, so check anything you see against your own research. Forecasting on what you know privately can be illegal, much like insider trading. Never post anything based on material nonpublic information, such as a private engagement or withdrawal talks with a company. If you work at an investment firm, check your firm's policy before you take part.</div>
       <p class="lede">Forecast what will happen in AI shareholder engagement, not what you want to happen. Give each question a probability; scoring rewards the forecasts that turn out closest, so an honest figure scores best.</p>
-      <p class="note bd-mnpi"><strong>For people at investment firms:</strong> posting or reading forecasts here can raise compliance questions. Never post anything based on material nonpublic information, such as a private engagement or withdrawal talks with a company, and check your firm's policy on prediction markets before taking part.</p>
       <section class="pl-card bd-take" aria-labelledby="bd-h-take">
         <h3 id="bd-h-take">How to take part</h3>
         <div class="bd-ways">

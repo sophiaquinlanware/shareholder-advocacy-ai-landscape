@@ -1,0 +1,435 @@
+{
+  "about": "Formal, publicly stated asks and targets for each Effects of AI area: laws and rules, standards, company commitments and advocacy asks, each with a quote from its source. Targets are shown where a number or date exists. The AI safety area has its own, longer list (alignment_asks.json).",
+  "checked": "2026-12-09",
+  "areas": {
+    "physical-footprint": {
+      "thin": "Nothing formal and quantified was found for local communities where data centers are built.",
+      "items": [
+        {
+          "ask": "Replenish more water than the company consumes",
+          "target": "Water positive by 2030",
+          "kind": "commitment",
+          "by": "Microsoft",
+          "source_name": "Microsoft blog, 21 Sep 2020",
+          "source_url": "https://blogs.microsoft.com/blog/2020/09/21/microsoft-will-replenish-more-water-than-it-consumes-by-2030/",
+          "quote": "By 2030 we will be water positive, meaning we will replenish more water than we use."
+        },
+        {
+          "ask": "Return more water than its data centers use",
+          "target": "Water positive by 2030 (AWS)",
+          "kind": "commitment",
+          "by": "Amazon (AWS)",
+          "source_name": "Amazon Sustainability: Water",
+          "source_url": "https://sustainability.aboutamazon.com/natural-resources/water",
+          "quote": "In 2022, we announced our commitment to being water positive by 2030."
+        },
+        {
+          "ask": "Restore more water than consumed, weighted to water-stressed regions",
+          "target": "Water positive by 2030; restore 200% of use in high-stress regions, 100% in medium-stress",
+          "kind": "commitment",
+          "by": "Meta",
+          "source_name": "Meta Sustainability: Water",
+          "source_url": "https://sustainability.atmeta.com/water/",
+          "quote": "we aim to restore 200% of water consumption in high water stress regions"
+        },
+        {
+          "ask": "Run on carbon-free energy every hour, everywhere",
+          "target": "24/7 carbon-free energy by 2030",
+          "kind": "commitment",
+          "by": "Google",
+          "source_name": "Google blog, Sep 2020",
+          "source_url": "https://blog.google/outreach-initiatives/sustainability/our-third-decade-climate-action-realizing-carbon-free-future/",
+          "quote": "By 2030 Google is aiming to run our business on carbon-free energy everywhere, at all times."
+        },
+        {
+          "ask": "Become carbon negative, then remove all historical emissions",
+          "target": "Carbon negative by 2030; all emissions since 1975 removed by 2050",
+          "kind": "commitment",
+          "by": "Microsoft",
+          "source_name": "Microsoft blog, 16 Jan 2020",
+          "source_url": "https://blogs.microsoft.com/blog/2020/01/16/microsoft-will-be-carbon-negative-by-2030/",
+          "quote": "by 2050 Microsoft will remove from the environment all the carbon the company has emitted"
+        },
+        {
+          "ask": "Meet energy, clean-power and water thresholds in European data centers",
+          "target": "PUE 1.3 (cool climates) or 1.4 (warm); 75% renewable or hourly carbon-free power by end-2025, 100% by end-2030; water use at most 0.4 L/kWh in water-stressed areas",
+          "kind": "commitment",
+          "by": "Climate Neutral Data Centre Pact (industry self-regulation)",
+          "source_name": "CNDCP Self-Regulatory Initiative, 2025",
+          "source_url": "https://www.climateneutraldatacentre.net/wp-content/uploads/2025/06/CNDCP-Initiative-2025.pdf",
+          "quote": "matched by 75% renewable energy or hourly carbon- free energy by December 31, 2025 and 100% by December 31, 2030."
+        },
+        {
+          "ask": "Meet legal energy-efficiency caps and use 100% renewable electricity (Germany)",
+          "target": "New data centers PUE at most 1.2 from Jul 2026; existing 1.5 from Jul 2027 and 1.3 from Jul 2030; 100% renewable electricity from Jan 2027",
+          "kind": "law/regulation",
+          "by": "Germany, Energy Efficiency Act (EnEfG) § 11",
+          "source_name": "gesetze-im-internet.de, EnEfG § 11",
+          "source_url": "https://www.gesetze-im-internet.de/enefg/__11.html",
+          "quote": "ab dem 1. Januar 2027 zu 100 Prozent durch Strom aus erneuerbaren Energien",
+          "note": "A cabinet draft of June 2026 would loosen the caps for existing sites to 1.6 and 1.4; not yet passed (CMS law firm summary)."
+        },
+        {
+          "ask": "Report data center energy and water use to an EU database",
+          "target": "Yearly reporting; an EU rating scheme was proposed in Sep 2026 and minimum standards are planned for 2027",
+          "kind": "law/regulation",
+          "by": "European Commission, Energy Efficiency Directive Art. 12",
+          "source_name": "European Commission, Energy performance of data centres",
+          "source_url": "https://energy.ec.europa.eu/topics/energy-efficiency/energy-efficiency-targets-directive-and-rules/energy-efficiency-directive/energy-performance-data-centres_en",
+          "quote": "aims to make the energy and water use of data centres more transparent"
+        },
+        {
+          "ask": "Disclose the energy use of general-purpose AI models",
+          "target": "Applies from 2 Aug 2025",
+          "kind": "law/regulation",
+          "by": "EU AI Act, Annex XI",
+          "source_name": "EU AI Act Service Desk, Annex XI",
+          "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-11",
+          "quote": "known or estimated energy consumption of the model"
+        },
+        {
+          "ask": "Check tin, tantalum, tungsten and gold in the hardware supply chain",
+          "target": "Applies to EU importers since 1 Jan 2021",
+          "kind": "law/regulation",
+          "by": "EU Conflict Minerals Regulation (2017/821)",
+          "source_name": "European Commission, regulation explained",
+          "source_url": "https://policy.trade.ec.europa.eu/development-and-sustainability/conflict-minerals-regulation/regulation-explained_en",
+          "quote": "from responsible and conflict-free sources only"
+        },
+        {
+          "ask": "Put data centers in their own power rate class so households don't carry their grid costs",
+          "target": null,
+          "kind": "law/regulation",
+          "by": "Oregon, POWER Act (2025)",
+          "source_name": "Oregon Governor's office, 2 Sep 2026",
+          "source_url": "https://apps.oregon.gov/oregon-newsroom/OR/GOV/Posts/Post/oregons-power-act-delivers-lower-rates-for-oregon-families-and-businesses-higher-costs-for-data-centers",
+          "quote": "to protect Oregonians from rising electricity costs due to data centers"
+        }
+      ]
+    },
+    "people-using-ai": {
+      "thin": "No quantified target was found for sycophancy or manipulative design beyond the EU bans.",
+      "items": [
+        {
+          "ask": "Remove reported intimate images, including AI deepfakes, and known copies",
+          "target": "Within 48 hours of a valid request; enforced from 19 May 2026",
+          "kind": "law/regulation",
+          "by": "US TAKE IT DOWN Act, enforced by the FTC",
+          "source_name": "FTC business guidance, May 2026",
+          "source_url": "https://ftc.gov/business-guidance/blog/2026/05/take-it-down-act-enforcement-starts-now-what-know-about-ftc-tida",
+          "quote": "it must remove the content—along with any known identical copies— within 48 hours."
+        },
+        {
+          "ask": "Ban AI systems that generate non-consensual intimate images or child sexual abuse material",
+          "target": "Banned in the EU from 2 Dec 2026",
+          "kind": "law/regulation",
+          "by": "EU AI Act Art. 5, as amended in 2026",
+          "source_name": "EU AI Act Service Desk, Article 5",
+          "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5",
+          "quote": "From 2 December 2026, two additional prohibitions apply."
+        },
+        {
+          "ask": "Companion chatbots remind known minors they are talking to AI and keep self-harm protocols",
+          "target": "A reminder at least every 3 hours, from 1 Jan 2026; yearly reports from 1 Jul 2027",
+          "kind": "law/regulation",
+          "by": "California SB 243",
+          "source_name": "Skadden summary, Oct 2025",
+          "source_url": "https://www.skadden.com/insights/publications/2025/10/new-california-companion-chatbot-law",
+          "quote": "at least every three hours during ongoing interactions"
+        },
+        {
+          "ask": "Ban manipulative or exploitative AI and social scoring",
+          "target": "Banned in the EU since 2 Feb 2025",
+          "kind": "law/regulation",
+          "by": "EU AI Act Art. 5",
+          "source_name": "EU AI Act Service Desk, Article 113",
+          "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+          "quote": "Chapters I and II shall apply from 2 February 2025"
+        },
+        {
+          "ask": "Build child safety into generative AI from the start: clean training data, stress-tested models, safeguards against abuse material",
+          "target": null,
+          "kind": "commitment",
+          "by": "Thorn and All Tech Is Human; signed in 2024 by Amazon, Anthropic, Google, Meta, Microsoft, Mistral AI, OpenAI and others",
+          "source_name": "Thorn, Safety by Design for generative AI",
+          "source_url": "https://www.thorn.org/blog/generative-ai-principles/",
+          "quote": "Incorporate feedback loops and iterative stress-testing strategies in your development process"
+        },
+        {
+          "ask": "Tie child safety results to senior executive pay at Meta",
+          "target": null,
+          "kind": "advocacy ask",
+          "by": "Proxy Impact and co-filers, 2026 Meta proposal",
+          "source_name": "Exempt solicitation hosted by ICCR, 2026",
+          "source_url": "https://www.iccr.org/wp-content/uploads/2026/05/Meta-exempt-solicitation-2026-FINAL.pdf",
+          "quote": "integrating performance on improving child safety into Meta's senior executive compensation program"
+        },
+        {
+          "ask": "Give users real control over their data and data inferred about them",
+          "target": null,
+          "kind": "advocacy ask",
+          "by": "Investor Alliance for Human Rights",
+          "source_name": "Investor Alliance for Human Rights, digital rights asks",
+          "source_url": "https://investorsforhumanrights.org/investor-asks-digital-rights-AI-engagement",
+          "quote": "Give users meaningful control over their data and data inferred about them"
+        }
+      ]
+    },
+    "customer-use": {
+      "thin": "Very little formal exists on AI sold to expand oil and gas production.",
+      "items": [
+        {
+          "ask": "Conclude a binding treaty prohibiting and restricting autonomous weapons",
+          "target": "Negotiations concluded by 2026 (missed; renewed call Aug 2026)",
+          "kind": "advocacy ask",
+          "by": "UN Secretary-General and ICRC President",
+          "source_name": "ICRC, joint call, 5 Oct 2023",
+          "source_url": "https://www.icrc.org/en/document/joint-call-un-and-icrc-establish-prohibitions-and-restrictions-autonomous-weapons-systems",
+          "quote": "conclude such negotiations by 2026"
+        },
+        {
+          "ask": "Ban real-time facial recognition in public spaces for policing, with narrow exceptions",
+          "target": "Banned in the EU since 2 Feb 2025",
+          "kind": "law/regulation",
+          "by": "EU AI Act Art. 5(1)(h)",
+          "source_name": "EU AI Act Service Desk, Article 5",
+          "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-5",
+          "quote": "'real-time' remote biometric identification systems in publicly accessible spaces"
+        },
+        {
+          "ask": "Stop supplying AI decision-support systems for military targeting",
+          "target": null,
+          "kind": "advocacy ask",
+          "by": "Access Now, Amnesty International and 135 other organizations (Jun 2026)",
+          "source_name": "Access Now, joint statement on AI in warfare",
+          "source_url": "https://www.accessnow.org/press-release/joint-statement-on-ai-in-warfare/",
+          "quote": "Refrain from selling, transferring, servicing, or exporting AI decision support systems"
+        },
+        {
+          "ask": "Explain how meaningful human control is built into military AI",
+          "target": null,
+          "kind": "advocacy ask",
+          "by": "Investor Alliance for Human Rights (Jun 2026)",
+          "source_name": "AI in the Kill Chain",
+          "source_url": "https://investorsforhumanrights.org/news/ai-kill-chain",
+          "quote": "How is \"meaningful human control\" translated into system design requirements"
+        },
+        {
+          "ask": "States adopt safeguards for military AI",
+          "target": null,
+          "kind": "standard",
+          "by": "US-led Political Declaration on Responsible Military Use of AI and Autonomy (non-binding)",
+          "source_name": "Lieber Institute, West Point",
+          "source_url": "https://lieber.westpoint.edu/political-declaration-responsible-military-use-artificial-intelligence-autonomy/",
+          "quote": "States should implement appropriate safeguards to mitigate risks of failures"
+        },
+        {
+          "ask": "Ban facial recognition for mass surveillance, and its export",
+          "target": null,
+          "kind": "advocacy ask",
+          "by": "Amnesty International (Ban the Scan)",
+          "source_name": "Amnesty press release, Jan 2021",
+          "source_url": "https://www.amnesty.org/en/latest/press-release/2021/01/ban-dangerous-facial-recognition-technology-that-amplifies-racist-policing/",
+          "quote": "a total ban on the use, development, production, and sale, of facial recognition technology"
+        },
+        {
+          "ask": "No facial recognition by US police through Microsoft's AI services",
+          "target": null,
+          "kind": "commitment",
+          "by": "Microsoft, AI Code of Conduct",
+          "source_name": "Code of Conduct for Microsoft AI Services",
+          "source_url": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
+          "quote": "by or for a state or local police department in the United States."
+        },
+        {
+          "ask": "No custom AI for upstream oil and gas extraction",
+          "target": null,
+          "kind": "commitment",
+          "by": "Google Cloud (2020)",
+          "source_name": "NBC News / AP, May 2020",
+          "source_url": "https://www.nbcnews.com/tech/tech-news/google-says-it-won-t-build-ai-tools-oil-gas-n1211076",
+          "quote": "will no longer build custom artificial intelligence tools for speeding up oil and gas extraction",
+          "note": "A 2020 news report; not confirmed as current policy."
+        }
+      ]
+    },
+    "work-economy": {
+      "thin": "No AI-specific target was found for market concentration or job displacement; asks there are for disclosure.",
+      "items": [
+        {
+          "ask": "Pay data labellers and other AI data workers at least a local living wage",
+          "target": "At least the local living wage, or the sector rate if higher, for all hours worked",
+          "kind": "standard",
+          "by": "Fairwork (Oxford Internet Institute), AI Principles",
+          "source_name": "Fairwork AI Principles",
+          "source_url": "https://fair.work/Fairwork_AI_Principles.pdf",
+          "quote": "must earn at least the local living wage or the wage set by collective sectoral agreement"
+        },
+        {
+          "ask": "AI developers pay data enrichment workers a living wage",
+          "target": "At least the living wage for the worker's location",
+          "kind": "standard",
+          "by": "Partnership on AI, responsible sourcing guidelines",
+          "source_name": "PAI Responsible Sourcing Library",
+          "source_url": "https://partnershiponai.org/responsible-sourcing-library/",
+          "quote": "AI Practitioners must pay workers/participants at least the living wage for their location."
+        },
+        {
+          "ask": "Independent bias audit before automated hiring tools are used, with a public summary",
+          "target": "An audit within one year before use; enforced since Jul 2023",
+          "kind": "law/regulation",
+          "by": "New York City Local Law 144",
+          "source_name": "NYC Department of Consumer and Worker Protection",
+          "source_url": "https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page",
+          "quote": "subject to a bias audit within one year of the use of the tool"
+        },
+        {
+          "ask": "Human oversight of algorithmic management on platforms, with regular reviews",
+          "target": "A review at least every two years; EU countries must adopt it by 2 Dec 2026",
+          "kind": "law/regulation",
+          "by": "EU Platform Work Directive (2024/2831)",
+          "source_name": "EUR-Lex, Directive 2024/2831",
+          "source_url": "https://eur-lex.europa.eu/eli/dir/2024/2831/oj/eng",
+          "quote": "regularly and in any event every two years, carry out an evaluation"
+        },
+        {
+          "ask": "Treat AI used to hire, assign, monitor and fire workers as high-risk",
+          "target": "Applies from 2 Dec 2027",
+          "kind": "law/regulation",
+          "by": "EU AI Act, Annex III point 4",
+          "source_name": "EU AI Act Service Desk, Annex III",
+          "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3",
+          "quote": "or to monitor and evaluate the performance and behaviour of persons in such relationships."
+        },
+        {
+          "ask": "Keep a copyright policy that honours opt-outs and publish a summary of training data",
+          "target": "Applies from 2 Aug 2025",
+          "kind": "law/regulation",
+          "by": "EU AI Act Art. 53",
+          "source_name": "EU AI Act Service Desk, Article 53",
+          "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53",
+          "quote": "a sufficiently detailed summary about the content used for training"
+        },
+        {
+          "ask": "Keep human oversight over employment decisions and involve workers in AI use",
+          "target": null,
+          "kind": "advocacy ask",
+          "by": "AFL-CIO Workers First Initiative on AI (Oct 2025)",
+          "source_name": "SHRM report",
+          "source_url": "https://www.shrm.org/advocacy/afl-cio-launches-workers-first-initiative-on-ai",
+          "quote": "ensuring that workplaces maintain human oversight over employment decisions"
+        }
+      ]
+    },
+    "information-democracy": {
+      "thin": "No quantified target was found for chatbot misinformation or news traffic.",
+      "items": [
+        {
+          "ask": "Mark AI-generated content in machine-readable form and disclose deepfakes",
+          "target": "Applies from 2 Aug 2026",
+          "kind": "law/regulation",
+          "by": "EU AI Act Art. 50",
+          "source_name": "EU AI Act Service Desk, Article 50",
+          "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50",
+          "quote": "marked in a machine-readable format and detectable as artificially generated or manipulated"
+        },
+        {
+          "ask": "Practical steps for marking and labelling AI content",
+          "target": "Published 10 Jun 2026, voluntary",
+          "kind": "standard",
+          "by": "European Commission, Code of Practice",
+          "source_name": "European Commission news",
+          "source_url": "https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content",
+          "quote": "The Code is voluntary and sets out practical steps"
+        },
+        {
+          "ask": "Reimburse victims of push-payment scams",
+          "target": "Up to £85,000 per claim, within 5 business days, since 7 Oct 2024",
+          "kind": "law/regulation",
+          "by": "UK Payment Systems Regulator",
+          "source_name": "PSR, APP fraud reimbursement",
+          "source_url": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections",
+          "quote": "The maximum amount of money people can claim is £85,000",
+          "note": "Covers all such scams, not only AI-enabled ones."
+        },
+        {
+          "ask": "AI-generated voices in robocalls need prior consent",
+          "target": null,
+          "kind": "law/regulation",
+          "by": "US FCC ruling, Feb 2024",
+          "source_name": "Cooley summary, Feb 2024",
+          "source_url": "https://www.cooley.com/news/insight/2024/2024-02-15-fcc-ai-generated-robocalls-illegal-under-the-tcpa",
+          "quote": "artificial intelligence-generated voices are \"artificial\""
+        },
+        {
+          "ask": "Detect and address deceptive AI election content",
+          "target": null,
+          "kind": "commitment",
+          "by": "Munich Tech Accord, Feb 2024 (Adobe, Amazon, Anthropic, Google, Meta, Microsoft, OpenAI, TikTok, X and others)",
+          "source_name": "Microsoft news, 16 Feb 2024",
+          "source_url": "https://news.microsoft.com/2024/02/16/technology-industry-to-combat-deceptive-use-of-ai-in-2024-elections/",
+          "quote": "Seeking to detect the distribution of this content on their platforms"
+        },
+        {
+          "ask": "Get permission from news publishers and pay fairly for their content",
+          "target": null,
+          "kind": "advocacy ask",
+          "by": "News/Media Alliance, AI Principles",
+          "source_name": "News/Media Alliance",
+          "source_url": "https://www.newsmediaalliance.org/ai-principles/",
+          "quote": "GAI developers and deployers should not use publisher IP without permission"
+        }
+      ]
+    },
+    "governance-accountability": {
+      "thin": null,
+      "items": [
+        {
+          "ask": "Report serious incidents from high-risk AI to authorities",
+          "target": "Within 15 days; 2 days for widespread harm; 10 days for a death (from 2 Dec 2027)",
+          "kind": "law/regulation",
+          "by": "EU AI Act Art. 73",
+          "source_name": "EU AI Act Service Desk, Article 73",
+          "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-73",
+          "quote": "not later than 15 days after the provider"
+        },
+        {
+          "ask": "High-risk AI duties begin",
+          "target": "2 Dec 2027 for most high-risk uses; 2 Aug 2028 for AI in regulated products",
+          "kind": "law/regulation",
+          "by": "EU AI Act Art. 113, as amended in 2026",
+          "source_name": "EU AI Act Service Desk, Article 113",
+          "source_url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113",
+          "quote": "2 December 2027 as regards AI systems classified as high-risk"
+        },
+        {
+          "ask": "Publish ethical AI principles, show board oversight and run human rights impact assessments",
+          "target": null,
+          "kind": "advocacy ask",
+          "by": "World Benchmarking Alliance investor statement (investors with $11.3 trillion)",
+          "source_name": "WBA 2024 Investor Statement on Ethical AI",
+          "source_url": "https://www.worldbenchmarkingalliance.org/latest/2024-investor-statement-ethical-ai",
+          "quote": "emphasizing human rights impact assessments (HRIAs)"
+        },
+        {
+          "ask": "Commit to and carry out human rights due diligence",
+          "target": null,
+          "kind": "advocacy ask",
+          "by": "Investor Alliance for Human Rights",
+          "source_name": "Investor Alliance for Human Rights, digital rights asks",
+          "source_url": "https://investorsforhumanrights.org/investor-asks-digital-rights-AI-engagement",
+          "quote": "Commit to and implement human rights due diligence"
+        },
+        {
+          "ask": "Votes against directors where weak AI oversight has harmed shareholders",
+          "target": null,
+          "kind": "standard",
+          "by": "Glass Lewis, 2025 US voting policy",
+          "source_name": "Cooley summary, Nov 2024",
+          "source_url": "https://www.cooley.com/news/insight/2024/2024-11-19-glass-lewis-2025-us-benchmark-policy-guidelines-key-policy-updates",
+          "quote": "insufficient AI oversight or management"
+        }
+      ]
+    }
+  }
+}

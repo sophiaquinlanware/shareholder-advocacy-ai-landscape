@@ -64,7 +64,7 @@
         <h6>Rules</h6>
         ${pol ? `<ul class="tp-list">${pol}</ul>` : `<p class="note">No rule found that reaches this yet.</p>`}
         <h6>Shareholder proposals</h6>
-        ${ak ? `<ul class="tp-list">${ak}</ul><p class="tp-go"><a href="#tracker">Each filing and its result, in Advocacy proposals</a></p>` : `<p class="note">No recurring shareholder ask covers this yet in this dataset.</p>`}
+        ${ak ? `<ul class="tp-list">${ak}</ul><p class="tp-go"><a href="#tracker">Each filing and its result, in Proposal network</a></p>` : `<p class="note">No recurring shareholder ask covers this yet in this dataset.</p>`}
         ${al ? `<h6>Safety asks for frontier labs</h6><ul class="tp-list">${al}</ul>` : ""}
         ${ef.company_levers ? `<p class="note">${esc(ef.company_levers)}</p>` : ""}
         ${ev ? `<details class="tp-ev"><summary>Evidence of this effect (${(ef.evidence || []).length})</summary><ul class="tp-list">${ev}</ul></details>` : ""}`;
@@ -72,11 +72,24 @@
     // Two views (owner, 2026-11-30): Topics, one box per area of responsible AI with its effects as chips, for
     // learning the field (a chip opens that effect's record); then Gaps, the governance coverage view (coverage.js),
     // for seeing which areas are least governed.
+    // Owner, 2026-12-09: every area gets the formal asks and known targets that the AI safety area already has,
+    // with any number or date in bold, like 1.5 °C for climate (data/effect_asks.json).
+    let ASKS = {};
+    const KIND = { "law/regulation": "Law or rule", standard: "Standard", commitment: "Company commitment", "advocacy ask": "Advocacy ask" };
+    const targets = (a) => {
+      const g = ASKS[a.id];
+      if (!g || !(g.items || []).length) return "";
+      const n = g.items.filter((i) => i.target).length;
+      return `<details class="fold tp-targets"><summary>Asks and targets (${g.items.length}${n ? `, ${n} with a number or date` : ""})</summary>
+        <ul class="tp-tlist">${g.items.map((i) => `<li><span class="tp-kind">${esc(KIND[i.kind] || i.kind)}</span> <strong>${esc(i.ask)}</strong>${i.target ? `<div class="tp-target">Target: ${esc(i.target)}</div>` : ""}
+          <div class="ticker">${esc(i.by)}. <a href="${esc(i.source_url)}" rel="noopener" target="_blank">${esc(i.source_name)}</a>: “${esc(i.quote)}”${i.note ? ` ${esc(i.note)}` : ""}</div></li>`).join("")}</ul>
+        ${g.thin ? `<p class="status-note">${esc(g.thin)}</p>` : ""}</details>`;
+    };
     const areaCard = (a) => `<article class="card tp-card${a.id === "frontier-safety" ? " tp-safety" : ""}" id="area-${esc(a.id)}">
         <h3>${esc(a.label)}</h3>
         <p>${esc(a.about)}</p>
         <div class="tp-asks" role="group" aria-label="Effects in ${esc(a.label)}">${(a.effects || []).map((ef) => `<button type="button" class="chip tp-chip" data-area="${esc(a.id)}" data-ef="${esc(ef.id)}" aria-expanded="false">${esc(ef.label)}</button>`).join("")}</div>
-        <div class="tp-more" hidden></div>
+        <div class="tp-more" hidden></div>${targets(a)}
       </article>`;
     const draw = (E) => {
       const areas = (E && E.areas) || [];
@@ -129,7 +142,7 @@
       if (el.hidden || el.dataset.loading) return;
       el.dataset.loading = "1";
       seen.disconnect();
-      fetch("data/ai_effects.json").then((r) => r.json()).then(draw).then(done, () => { el.innerHTML = `<p class="status-note">This view's data did not load.</p>`; done(); });
+      Promise.all([fetch("data/ai_effects.json").then((r) => r.json()), fetch("data/effect_asks.json").then((r) => r.json()).catch(() => ({}))]).then(([E, K]) => { ASKS = (K && K.areas) || {}; draw(E); }).then(done, () => { el.innerHTML = `<p class="status-note">This view's data did not load.</p>`; done(); });
     };
     const seen = new MutationObserver(load);
     seen.observe(el, { attributes: true, attributeFilter: ["hidden"] });

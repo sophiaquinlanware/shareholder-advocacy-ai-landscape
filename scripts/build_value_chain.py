@@ -137,6 +137,7 @@ def main():
     soon = (dt.date.today() + dt.timedelta(days=90)).isoformat()
     per_tier = {}
     for tier in vc.get("tiers", []):
+        primary_tier = {(c.get("ticker") or "").upper(): c.get("tier") for c in companies}
         # All companies in the tier (primary or secondary), so e.g. Meta and Oracle count under data centers.
         ids = sorted(c["id"] for c in companies if tier["id"] in (c.get("tiers") or [c.get("tier")]))
         cos = [c for c in companies if c["id"] in ids]
@@ -179,6 +180,9 @@ def main():
             "ties_from_tier": sum(1 for t in ties if t["from"] in ids),
             "ties_into_tier": sum(1 for t in ties if t["to"] in ids),
             "ai_proposals": len(props),
+            # Owner, 2026-12-09: the stage counts looked far higher than the site's 79 proposals, because a company in
+            # several stages counts at each. This counts each proposal once, at its company's main stage.
+            "ai_proposals_primary": sum(1 for p in props if primary_tier.get((p.get("company") or "").upper()) == tier["id"]),
             "proposal_topics": dict(sorted(Counter(p.get("topic") or "Other" for p in props).items(), key=lambda x: (-x[1], x[0]))),
             "median_support_pct": round(statistics.median(supports), 1) if supports else None,
             "median_support_base": {"with_recorded_support": len(supports), "proposals": len(props),

@@ -68,7 +68,7 @@
       <p class="status-note">Shareholders reach these through the parent company's annual meeting.</p>
       <ul class="steps">${inhouse.map((l) => { const r = l.routes.find((x) => x.direct) || {}; return `<li><strong>${esc(l.name)}</strong>: part of ${esc(r.name || l.parent)}${r.ai_proposals_filed ? `, where ${r.ai_proposals_filed} AI proposals have been filed` : ""}${r.next_deadline ? `; ${passed(r) ? "last" : "next"} proposal deadline ${esc(day(r.next_deadline))}${passed(r) ? " (passed)" : ""}` : ""}</li>`; }).join("")}</ul>
       <h3>Labs reachable only through others</h3>
-      <p class="status-note">Private labs, with the listed companies most strongly tied to each (from Listed companies tied to each lab).</p>
+      <p class="status-note">Private labs, with the listed companies most strongly tied to each (from Routes to each lab).</p>
       <ul class="steps">${others.map((l) => `<li><strong>${esc(l.name)}</strong>: ${l.routes.slice(0, 3).map((r) => `${esc(r.name)} (${r.levers.map((x) => esc(x.type)).join(", ")})`).join("; ") || "no listed company tied in the records"}</li>`).join("")}</ul>
       <p class="note">Order: the strongest recorded ties first. This orders what the records show; it is not a forecast of influence and not a recommendation.</p>`;
   }

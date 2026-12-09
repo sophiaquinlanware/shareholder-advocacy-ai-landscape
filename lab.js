@@ -23,7 +23,7 @@
 
   function shell(el) {
     el.innerHTML = `
-      <p class="intro">Each figure carries its own title, dates, key and source, so it can be read on its own. These are drafts for review, not findings the site stands behind yet.</p>
+      <p class="intro">These are drafts, not findings I stand behind yet. Each figure has its own title, dates, key and source, so you can read any one on its own.</p>
       <nav class="lab-toc" aria-label="Figures in the Visual lab"><ol>
         <li><a href="#lab-terrain">Layers of oversight by Effects of AI area, 2016–2026</a></li>
         <li><a href="#lab-credit">Credit and insurance signals</a></li>
@@ -265,13 +265,29 @@
       .attr("fill", (p) => (p.w === "open" ? col[p.c] : "none")).attr("stroke", (p) => col[p.c]).attr("stroke-width", 1.4).attr("opacity", 0.85)
       .on("mouseenter", (ev, p) => T.show(`<strong>${esc(p.m)}</strong><br>${esc(p.o)} · ${esc(p.c)}<br>${esc(fmtDay(p.d))} · ${p.f.toExponential(1)} FLOP · ${p.w === "open" ? "open weights" : p.w === "closed" ? "closed" : "access not stated"}`, ev))
       .on("mouseleave", () => T.hide());
-    const placed = [];
+    // Labels for the largest runs (owner, 2026-12-09: "clean this up"): each label tries spots around its own dot,
+    // nearest first, and takes the first that covers no other label, no dot and stays inside the plot. A thin
+    // leader line joins a label that had to move away from its dot.
+    const dots = pts.map((p) => ({ x: x(new Date(p.d)), y: y(p.f) }));
+    const boxes = [];
+    const hits = (b) => boxes.some((q) => b.x0 < q.x1 && b.x1 > q.x0 && b.y0 < q.y1 && b.y1 > q.y0)
+      || dots.some((d) => d.x > b.x0 - 5 && d.x < b.x1 + 5 && d.y > b.y0 - 5 && d.y < b.y1 + 5)
+      || b.x0 < m.l + 2 || b.x1 > W - 2 || b.y0 < m.t + 2 || b.y1 > H - m.b - 2;
     top.forEach((p) => {
-      const px = x(new Date(p.d)), py = y(p.f);
-      let ly = py + 4;
-      while (placed.some((q) => Math.abs(q.x - px) < 120 && Math.abs(q.y - ly) < 13)) ly += 13;
-      placed.push({ x: px, y: ly });
-      svg.append("text").attr("class", "lab-direct lab-halo").attr("x", px - 7).attr("y", ly).attr("text-anchor", "end").text(p.m);
+      const px = x(new Date(p.d)), py = y(p.f), w = p.m.length * 6.4 + 4, h = 13;
+      const spots = [];
+      for (const r of [0, 14, 28, 42, 56]) for (const [dx, dy, anchor] of [[-8, 0, "end"], [8, 0, "start"], [-8, -r, "end"], [8, -r, "start"], [-8, r, "end"], [8, r, "start"], [0, -r - 10, "middle"], [0, r + 14, "middle"]]) spots.push([dx, dy, anchor]);
+      let pick = null;
+      for (const [dx, dy, anchor] of spots) {
+        const lx = px + dx, ly = py + dy;
+        const x0 = anchor === "end" ? lx - w : anchor === "middle" ? lx - w / 2 : lx;
+        const b = { x0, x1: x0 + w, y0: ly - h / 2 - 1, y1: ly + h / 2 + 1 };
+        if (!hits(b)) { pick = { lx, ly, anchor, b, far: Math.abs(dy) > 8 }; break; }
+      }
+      if (!pick) return; // no clean spot: the tooltip still names it
+      boxes.push(pick.b);
+      if (pick.far) svg.append("line").attr("class", "lab-leader").attr("x1", px).attr("y1", py).attr("x2", pick.anchor === "end" ? pick.b.x1 : pick.anchor === "start" ? pick.b.x0 : pick.lx).attr("y2", pick.ly + (pick.ly < py ? 5 : -5)).attr("stroke", css("--ink-soft")).attr("stroke-width", 0.8);
+      svg.append("text").attr("class", "lab-direct lab-halo").attr("x", pick.lx).attr("y", pick.ly + 4).attr("text-anchor", pick.anchor).text(p.m);
     });
     // Open-weights share by year.
     const so = d3.select("#lab-open"), sw = 460, sh = 180, sm = { t: 12, r: 14, b: 26, l: 36 };
@@ -388,7 +404,7 @@
       <div class="lab-waffle-pair"></div>
       <div class="lab-support"><p class="pw-label">Average support for AI proposals by year</p><ol>${S.support.map((s) => `<li><span>${s.year}</span><span class="lab-sbar" style="--w:${s.mean * 4}px"></span><span>${s.mean}% <span class="ticker">${s.n} votes</span></span></li>`).join("")}</ol></div>
       <p class="note">How to read: compare the two grids. Where the left is larger, the three managers together hold more of the company than AI proposals there have won in votes. This sets a stake beside a result; it does not show how any manager voted; the fund family vote records under ${a("#votes", "Advocacy proposals")} show that. Support is votes for over votes for and against; proposals lead-filed by filers critical of ESG are left out, as elsewhere on the site.</p>
-      ${src(`SEC Form 13F filings and company 10-K/10-Q cover pages (holdings); this site's AI proposal records (support); lab ownership from ${a("#pathways", "Listed companies tied to each lab")}.`)}`;
+      ${src(`SEC Form 13F filings and company 10-K/10-Q cover pages (holdings); this site's AI proposal records (support); lab ownership from ${a("#pathways", "Routes to each lab")}.`)}`;
     draw(first);
     box.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => {
       box.querySelectorAll("[data-t]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));

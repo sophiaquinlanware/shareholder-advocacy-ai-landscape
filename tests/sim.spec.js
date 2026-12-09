@@ -10,12 +10,12 @@ test("sections run from context to planning, each pointing to the next", async (
   await open(page, "/index.html#network");
   const tabs = await page.locator('.tabs [role="tab"][data-group]').allTextContents();
   expect(tabs.map((s) => s.trim())).toEqual([
-    "About",
+    "Principles",
     "AI value chain",
     "Effects of AI",
     "AI governance",
     "Stakeholder network",
-    "Advocacy proposals",
+    "Proposal network",
     "Plan and test",
     "Visual lab",
   ]);
