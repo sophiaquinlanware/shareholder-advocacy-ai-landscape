@@ -13,7 +13,7 @@ function evidenceFor(p) {
   const SIG = { withdrawal: "mentions a withdrawal", commitment: "mentions a commitment", exclusion: "mentions an exclusion", vote: "mentions a vote", mention: "mentions the proposal" };
   return `<details class="evid"><summary>Public statements found: ${hits.length} <span class="unverified">found automatically, not yet reviewed</span></summary><ul>${hits.slice(0, 6).map((h) => `<li><span class="ticker">${esc(h.date || "date not given")} · ${esc(h.kind)} · ${esc(SIG[h.signal] || h.signal)}</span><br>${h.passage ? `“${esc(h.passage)}” ` : ""}<a class="src" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.source)}</a></li>`).join("")}</ul></details>`;
 }
-const FILES = ["site", "companies", "upcoming", "people", "pathways", "changes", "tracking", "proposals", "causality", "graph", "scorecard", "fund_votes", "asks", "coverage", "value_chain", "value_chain_amounts", "holdings", "pass_through_voting", "public_opinion", "status_evidence"];
+const FILES = ["site", "companies", "upcoming", "people", "pathways", "changes", "tracking", "proposals", "causality", "graph", "scorecard", "fund_votes", "asks", "coverage", "value_chain", "value_chain_amounts", "value_chain_sizes", "holdings", "pass_through_voting", "public_opinion", "status_evidence"];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -205,7 +205,7 @@ function openCompany(ticker) {
   showTab("company", true);
   openingCompany = false;
 }
-// Company profiles open blank, with no filters (owner, 2026-11-28), unless a company was asked for.
+// Look up a company opens blank, with no filters (owner, 2026-11-28), unless a company was asked for.
 let openingCompany = false;
 function resetCompany() {
   const pick = document.getElementById("co-pick");
@@ -234,11 +234,11 @@ function renderCompany() {
   };
   const F = { sector: "", basis: "" };
   el.innerHTML = `
-    <h2>One company in full</h2>
-    <p class="intro">One company: why it is included, next ballot and deadline, AI proposals and results, filers, lab ties and proposal rights.</p>
+    <h2>Look up a company</h2>
+    <p class="intro">Pick a company to see its AI shareholder proposals and how they ended, its next annual meeting and filing deadline, who has filed there, its ties to AI labs, why it is on this site, and what it takes to file a proposal there. The two filters narrow the list.</p>
     <div class="net-controls">
-      ${roleIds.length ? `<select id="co-role" aria-label="Main role in AI"><option value="">All roles</option>${roleIds.map((r) => `<option value="${esc(r)}">${esc(R.label(r))}</option>`).join("")}</select>` : ""}
-      ${bases.length ? `<select id="co-basis" aria-label="Why the company is on this site"><option value="">Why it's on this site: any reason</option>${bases.map((s) => `<option value="${esc(s)}">${esc(BASIS_LABEL[s] || s)}</option>`).join("")}</select>` : ""}
+      ${roleIds.length ? `<select id="co-role" aria-label="Main role in AI"><option value="">Main role in AI: any</option>${roleIds.map((r) => `<option value="${esc(r)}">Main role in AI: ${esc(R.label(r))}</option>`).join("")}</select>` : ""}
+      ${bases.length ? `<select id="co-basis" aria-label="Why the company is on this site"><option value="">Why it's on this site: any reason</option>${bases.map((s) => `<option value="${esc(s)}">Why it's on this site: ${esc(BASIS_LABEL[s] || s)}</option>`).join("")}</select>` : ""}
       <select id="co-pick" aria-label="Company"></select>
     </div>
     <p class="count-line" id="co-count" aria-live="polite"></p>
@@ -251,6 +251,7 @@ function renderCompany() {
     pick.innerHTML = `<option value="">Pick a company (${list.length})</option>` + list.map(({ key, c }) => `<option value="${esc(key)}">${esc(c.name)}${realTicker(c.ticker) ? ` (${esc(c.ticker)})` : ""}</option>`).join("");
     document.getElementById("co-count").textContent = `${plural(list.length, "company", "companies")}${F.sector || F.basis ? ` of ${all.length}` : ""}.`;
     pick.value = keep;
+    if (!list.length) { document.getElementById("co-body").innerHTML = `<p class="status-note">No company matches both filters. Set one of them back to "any".</p>`; return; }
     drawCompany(keep);
   };
   pick.addEventListener("change", (e) => drawCompany(e.target.value));
@@ -593,7 +594,7 @@ function renderFeed() {
     const svg = document.querySelector("#feed-chart svg");
     if (svg && window.d3) d3.select(svg).selectAll("path").filter((q) => q && q.id).attr("fill", (q) => (q.id === pickedProp ? "#e8590c" : topicColor(q.topic))).attr("class", (q) => (q.id === pickedProp ? "feed-pick" : null));
   });
-  // A filter set while the view is hidden (for example from Company profiles) redraws the chart when it is next shown.
+  // A filter set while the view is hidden (for example from Look up a company) redraws the chart when it is next shown.
   const redraw = () => { drawStatus(); drawTable(); if (!el.hidden) drawChart(); else delete el.dataset.drawn; };
 
   // Company lookup's "Open in Proposals" sets the company filter here.
