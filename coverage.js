@@ -25,13 +25,21 @@
     { label: "Binding law, no penalties", angle: "Ask for compliance disclosure and board oversight" },
     { label: "Binding law with regulator penalties", angle: "Ask for compliance disclosure and board oversight" },
   ];
+  // Where an area or effect stands, from two facts: is any binding law in force, and have investors acted.
+  const STAND = [
+    null,
+    { cls: "gap", label: "Gap: no law, no investor action", short: "No law and no investor action" },
+    { cls: "inv", label: "Investors acting, no binding law", short: "Investors acting, no binding law" },
+    { cls: "law", label: "Law, no investor action", short: "Binding law, no investor action" },
+    { cls: "both", label: "Law and investor action", short: "Binding law and investor action" },
+  ];
   const ENF = { none: "No enforcement", self_reported: "Self-reported", third_party_audit: "Third-party audit", regulator_with_penalties: "Regulator with penalties" };
   const STATUS = { in_force: "In force", adopted_not_yet_in_force: "Adopted, not yet in force", proposed: "Proposed", withdrawn: "Withdrawn" };
   const JURIS = [["US", "US"], ["EU", "EU"], ["UK", "UK"], ["China", "China"], ["Global", "Global"], ["Any", "Any jurisdiction"]];
   const year = (d) => String(d || "").slice(0, 4);
 
   function draw(box) {
-    const S = { juris: "US", status: "in_force", lever: false, area: null, rows: "areas" };
+    const S = { juris: "US", status: "in_force", lever: false, area: null, rows: "effects" };
     let INV = null;
     box.innerHTML = `<p class="status-note" role="status">Loading…</p>`;
     fetch("data/inventory.json").then((r) => r.json()).then((d) => { INV = d; render(); }).catch(() => { box.innerHTML = `<p class="status-note">The governance inventory did not load.</p>`; });
@@ -53,19 +61,22 @@
         const tier = binding.some((i) => i.enforcement === "regulator_with_penalties") ? 6 : binding.length ? 5
           : by.soft_law.length ? 4 : by.voluntary_commitment.length ? 3 : by.investor_action.length ? 2 : 1;
         const govTier = binding.length ? (tier >= 5 ? tier : 5) : by.soft_law.length ? 4 : 1;
+        const law = binding.length > 0, eng = by.investor_action.length > 0;
+        const stand = !law && !eng ? 1 : !law ? 2 : !eng ? 3 : 4;
         return {
-          a, list, by, later, tier,
+          a, list, by, later, tier, stand,
           unconfirmed: tier === 5 && binding.some((i) => !i.enforcement),
           lever: govTier <= 4 && by.voluntary_commitment.length >= 2,
           gap: !binding.length,
           thin: list.length < 2,
         };
-      }).sort((x, y) => x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
+      }).sort((x, y) => x.stand - y.stand || x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
     }
     // Each column on its own sequential scale: 0 is white, the column's largest count is the darkest of five steps.
     const shade = (n, max) => (n <= 0 ? 0 : Math.min(5, 1 + Math.floor((4 * (n - 1)) / Math.max(1, max - 1))));
     // Binding law whose penalties are not yet recorded reads "Binding law", not "no penalties".
     const tierBadge = (m) => `<span class="cv-tier cv-t${m.tier}">${m.unconfirmed ? `Binding law<span class="cv-tier-note">penalties not yet recorded</span>` : esc(TIERS[m.tier].label)}</span>`;
+    const standBadge = (m) => `<span class="cv-stand cv-stand-${STAND[m.stand].cls}">${esc(STAND[m.stand].label)}</span>`;
     const tags = (m) => `${m.lever ? `<span class="cv-tag cv-tag-lever">Hold to commitments</span>` : ""}${m.thin ? `<span class="cv-tag">Thin evidence</span>` : ""}`;
     const instLine = (i, unit) => {
       const t = unit && (i.areas || []).find(unit.match);
@@ -83,13 +94,26 @@
       const jLabel = (JURIS.find((j) => j[0] === S.juris) || [])[1];
       const meta = INV.meta || {};
       const seg = (name, opts, cur) => `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v, l]) => `<button type="button" data-cv-${esc(name.toLowerCase())}="${esc(v)}" aria-pressed="${v === cur}">${esc(l)}</button>`).join("")}</div>`;
+      // Gaps and engagement read at a glance (owner, 2026-12-09: "obviously visible where the gaps are and where there's
+      // engagement"): a governance type with nothing in force is an orange "None" cell; investor action is a bar.
       const cell = (m, t) => {
         const n = m.by[t.id].length, later = m.later(t.id);
-        const zeroLaw = t.id === "binding_law" && n === 0;
-        return `<td class="cv-c cv-s${shade(n, max[t.id])}${zeroLaw ? " cv-hatch" : ""}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" aria-label="${esc(m.a.label)}, ${esc(t.label)}: ${n}">
-          <span class="cv-n">${n}</span>${later ? `<span class="cv-later-n">${later} not yet in force</span>` : ""}</td>`;
+        const label = `aria-label="${esc(m.a.label)}, ${esc(t.label)}: ${n}"`;
+        const laterNote = later ? `<span class="cv-later-n">${later} not yet in force</span>` : "";
+        if (t.id === "investor_action" && n > 0) {
+          const pct = Math.round((100 * n) / max[t.id]);
+          return `<td class="cv-c cv-eng" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}>
+            <span class="cv-bar"><span class="cv-bar-fill" style="width:${pct}%"></span></span><span class="cv-n cv-eng-n">${n}</span>${laterNote}</td>`;
+        }
+        if (n === 0) {
+          const eng = t.id === "investor_action";
+          return `<td class="cv-c cv-gap${t.id === "binding_law" ? " cv-gap-law" : ""}${eng ? " cv-eng" : ""}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}>
+            <span class="cv-n">None</span></td>`;
+        }
+        return `<td class="cv-c cv-s${shade(n, max[t.id])}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}>
+          <span class="cv-n">${n}</span>${laterNote}</td>`;
       };
-      box.innerHTML = `<h3 class="cv-title">How each area of AI is governed, by type of instrument</h3>
+      box.innerHTML = `<h3 class="cv-title">Where AI is governed, and where investors are engaged</h3>
         <p class="status-note">Rows are ${S.rows === "effects" ? "the effects inside each Effects of AI area" : "the Effects of AI areas"}, least governed first. Each number counts the instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} in ${S.juris === "Any" ? "any jurisdiction, each counted once" : esc(jLabel)}. Select a row for every instrument behind it.</p>
         <p class="ticker cv-meta">Last updated ${esc(window.DATES ? window.DATES.long(meta.last_updated) : meta.last_updated)} · version ${esc(meta.version)} · ${INV.instruments.length} instruments in the inventory</p>${INV.source_note ? `<p class="note cv-meta">${esc(INV.source_note)}</p>` : ""}
         <div class="net-controls cv-controls">
@@ -98,15 +122,18 @@
           ${seg("Status", [["in_force", "In force only"], ["all", "Include adopted and proposed"]], S.status)}
           <label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only ${S.rows === "effects" ? "effects" : "areas"} to hold to commitments</label>
         </div>
+        <div class="cv-summary" role="list">${[1, 2, 3, 4].map((k) => { const n = rows.filter((m) => m.stand === k).length; return `<div class="cv-sum cv-stand-${STAND[k].cls}" role="listitem"><span class="cv-sum-n">${n}</span><span class="cv-sum-l">${esc(STAND[k].short)}</span></div>`; }).join("")}</div>
+        <p class="status-note cv-sum-note">Out of ${rows.length} ${S.rows === "effects" ? "effects" : "areas"} in ${S.juris === "Any" ? "any jurisdiction" : esc(jLabel)}. Soft law and company commitments count as governance in the table but not as binding law here.</p>
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table">
-          <thead><tr><th scope="col">${S.rows === "effects" ? "Effect" : "Area"}</th><th scope="col" class="cv-tier-h">Strongest governance</th>${TYPES.map((t) => `<th scope="col"><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.label)}</span></th>`).join("")}</tr>
-          <tr class="cv-subhead"><td></td><td>Highest type present</td><td colspan="4">Shaded within each column, because commitments are far easier to make than laws. Hatched: no binding law.</td></tr></thead>
-          <tbody>${rows.map((m) => `<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button>${m.a.area ? `<span class="ticker cv-of">${esc(m.a.area)}</span>` : ""}${tags(m)}</th><td>${tierBadge(m)}</td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No ${S.rows === "effects" ? "effect" : "area"} matches.</td></tr>`}</tbody>
+          <thead><tr class="cv-group-h"><td colspan="2"></td><th scope="colgroup" colspan="3" class="cv-gov-h">Governance in force</th><th scope="colgroup" class="cv-eng-h">Investor engagement</th></tr>
+          <tr><th scope="col">${S.rows === "effects" ? "Effect" : "Area"}</th><th scope="col" class="cv-tier-h">Where it stands</th>${TYPES.map((t) => `<th scope="col"><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.label)}</span></th>`).join("")}</tr>
+          <tr class="cv-subhead"><td></td><td>Binding law in force? Investors acting?</td><td colspan="3"><span class="cv-key-gap">None</span> no instrument of this type: a gap. Blue: darker means more, each column on its own scale, because commitments are far easier to make than laws.</td><td>Bar: shareholder proposals and investor statements.</td></tr></thead>
+          <tbody>${rows.map((m) => `<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button>${m.a.area ? `<span class="ticker cv-of">${esc(m.a.area)}</span>` : ""}${tags(m)}</th><td>${standBadge(m)}</td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No ${S.rows === "effects" ? "effect" : "area"} matches.</td></tr>`}</tbody>
         </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
         <div class="cv-tip" id="cv-tip" hidden></div>
         <section class="cv-sec"><h3 class="cv-title">Engagement priorities</h3>
           <p class="status-note">The same order: least governed first, then by how many shareholder proposals investors have filed in the area. The angle follows from the strongest governance present.</p>
-          <ol class="cv-prio">${rows.map((m) => `<li><span class="cv-prio-name">${esc(m.a.label)}</span>${tierBadge(m)}
+          <ol class="cv-prio">${rows.map((m) => `<li><span class="cv-prio-name">${esc(m.a.label)}</span>${standBadge(m)}
             <span class="cv-prio-facts">${m.by.investor_action.length} shareholder ${m.by.investor_action.length === 1 ? "action" : "actions"} · ${m.by.voluntary_commitment.length} voluntary ${m.by.voluntary_commitment.length === 1 ? "commitment" : "commitments"}</span>${tags(m)}
             <span class="cv-angle">${esc(m.lever ? TIERS[3].angle : TIERS[m.tier].angle)}</span></li>`).join("")}</ol></section>
         <section class="cv-sec"><h3 class="cv-title">Instruments over time, by area</h3>
@@ -153,7 +180,7 @@
       if (!m || !p) return;
       p.hidden = false;
       p.innerHTML = `<button type="button" class="net-close" data-cv-close aria-label="Close the panel">Close ×</button>
-        <h4>${esc(m.a.label)}</h4><p class="status-note">${esc(m.a.about)}</p>${tierBadge(m)} ${tags(m)}
+        <h4>${esc(m.a.label)}</h4><p class="status-note">${esc(m.a.about)}</p>${standBadge(m)} ${tierBadge(m)} ${tags(m)}
         ${TYPES.map((t) => `<h5>${esc(t.label)} (${m.by[t.id].length})</h5>${m.by[t.id].length ? `<ul class="cv-list">${m.by[t.id].slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).map((i) => instLine(i, m.a)).join("")}</ul>` : `<p class="note">None ${S.juris === "Any" ? "anywhere" : `in ${esc((JURIS.find((j) => j[0] === S.juris) || [])[1])}`} in this inventory.</p>`}`).join("")}`;
       box.querySelectorAll(".cv-row").forEach((r) => r.classList.toggle("on", r.dataset.cvArea === id));
     }

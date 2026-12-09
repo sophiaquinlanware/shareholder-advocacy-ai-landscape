@@ -71,12 +71,13 @@ test("Effects of AI governance coverage: least governed first, toggles recompute
   await page.waitForLoadState("networkidle");
   await page.locator('#tab-topics [data-view="heat"]').click();
   const rows = page.locator("#tab-topics .cv-row");
-  await expect(rows).toHaveCount(7);
-  // Tiers never rise down the table (least governed first).
-  const tiers = await rows.evaluateAll((rs) =>
-    rs.map((r) => Number((r.querySelector(".cv-tier").className.match(/cv-t(\d)/) || [])[1])),
+  // Rows default to the effects inside each area, gaps first.
+  await expect(rows).toHaveCount(41);
+  const stand = await rows.evaluateAll((rs) =>
+    rs.map((r) => ["gap", "inv", "law", "both"].findIndex((k) => r.querySelector(`.cv-stand-${k}`))),
   );
-  expect(tiers).toEqual([...tiers].sort((a, b) => a - b));
+  expect(stand).toEqual([...stand].sort((a, b) => a - b));
+  await expect(page.locator("#tab-topics .cv-sum")).toHaveCount(4);
   // The jurisdiction and status toggles recompute the counts.
   const before = await page.locator("#tab-topics .cv-n").allInnerTexts();
   await page.locator('#tab-topics [data-cv-jurisdiction="Any"]').click();
@@ -92,9 +93,9 @@ test("Effects of AI governance coverage: least governed first, toggles recompute
   // Hovering a cell lists its instruments.
   await page.locator("#tab-topics .cv-c").last().hover();
   await expect(page.locator("#cv-tip")).toBeVisible();
-  // Rows can be the effects inside each area.
-  await page.locator('#tab-topics [data-cv-rows="effects"]').click();
-  await expect(rows).toHaveCount(41);
+  // Rows can be the areas instead.
+  await page.locator('#tab-topics [data-cv-rows="areas"]').click();
+  await expect(rows).toHaveCount(7);
   // The raw tables can be downloaded.
   await expect(page.locator('#tab-topics a[href*="inventory/instruments.csv"]')).toHaveCount(1);
 });

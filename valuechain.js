@@ -62,7 +62,7 @@
         .map((t) => `<button type="button" class="chip" data-tier="${esc(t.id)}" aria-pressed="false">${esc(t.label)}</button>`)
         .join("")}</div>
       <figure class="card chart-card fig">
-        ${window.figHead(`The value chain model: sourced ties between companies, by stage`, `${plural(V.ties.length, "sourced tie")} among ${nCos} companies, dated ${window.yearSpan(V.ties.map((t) => t.as_of))}. Columns are each company's main role (this site's reading); circle size = annual revenue, on one scale; line pattern = type of tie.`)}
+        ${window.figHead(`The value chain model: sourced ties between companies, by stage`, `${plural(V.ties.length, "sourced tie")} among ${nCos} companies, dated ${window.yearSpan(V.ties.map((t) => t.as_of))}. Columns are each company's main role (this site's reading); circle size = market value, on one scale; line pattern = type of tie.`)}
         <div class="net-legend" id="vc-key"></div>
         <div class="chart-scroll" tabindex="0" role="region" aria-label="Value chain chart (scrolls sideways on small screens)"><div id="vc-flow" class="vc-flow"></div></div>
         ${window.figSource("company filings and announcements, cited for each tie in the list view.")}
@@ -165,12 +165,12 @@
     svg.on("click", () => { if (S.traced) trace(null); });
     const nodes = drawn.append("g").selectAll("g").data([...pos.entries()]).join("g").attr("transform", ([, p]) => `translate(${p.x},${p.y})`);
     const co = nodes.filter(([id]) => id !== "__capital__")
-      .attr("tabindex", 0).attr("role", "button").attr("aria-label", ([id]) => `${name(id)}: ${plural(deg.get(id) || 0, "tie")}${revOf(id) ? `; ${revText(revOf(id))}` : ""}`).style("cursor", "pointer")
+      .attr("tabindex", 0).attr("role", "button").attr("aria-label", ([id]) => `${name(id)}: ${plural(deg.get(id) || 0, "tie")}${valOf(id) ? `; ${valText(valOf(id))}` : ""}`).style("cursor", "pointer")
       .on("click", (ev, [id]) => { ev.stopPropagation(); showCompany(id); })
       .on("keydown", (ev, [id]) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); showCompany(id); } });
     co.append("circle").attr("class", "vc-dot").attr("r", ([id]) => rOf(id))
-      .attr("fill", ([id]) => { const z = revOf(id); return !z || z.usd_bn == null ? cssVar("--surface") : isEst(z) ? cssVar("--blue-mid") : cssVar("--blue-1"); })
-      .attr("stroke", cssVar("--blue-1")).attr("stroke-width", 1.4).attr("stroke-dasharray", ([id]) => (revOf(id) && revOf(id).kind === INHOUSE ? "1.5 1.5" : null));
+      .attr("fill", ([id]) => { const z = valOf(id); return !z || z.usd_bn == null ? cssVar("--surface") : valEst(z) ? cssVar("--blue-mid") : cssVar("--blue-1"); })
+      .attr("stroke", cssVar("--blue-1")).attr("stroke-width", 1.4).attr("stroke-dasharray", ([id]) => (valOf(id) && valOf(id).kind === INHOUSE ? "1.5 1.5" : null));
     // Names sit just above each circle, clear of the lines that leave it sideways, larger and with a wide white
     // outline so crossing lines never run through the letters.
     co.append("text").attr("x", ([id]) => (compact ? rOf(id) + 4 : 0)).attr("y", ([id]) => (compact ? 4 : -rOf(id) - 6)).attr("text-anchor", compact ? "start" : "middle").attr("font-size", compact ? 12 : 13).attr("font-weight", 400).attr("fill", ([id]) => (deg.get(id) ? cssVar("--ink") : cssVar("--ink-soft")))
@@ -182,7 +182,7 @@
     const widthKey = V.ties.some((t) => t.amt) ? `<div class="vc-krow"><span class="vc-klabel">Line width: dollars a year</span>${[1, 10, 50].map((bn) => `<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.8" stroke-width="${wBn(bn).toFixed(1)}"></line></svg>${money(bn)}</span>`).join("")}<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.6" stroke-width="${W_MIN}"></line></svg>no amount found</span></div>` : "";
     document.getElementById("vc-key").innerHTML = widthKey + `<div class="vc-krow"><span class="vc-klabel">Line pattern: type of tie</span>` + [...new Set(V.ties.map((t) => t.type))].map((k) =>
       `<span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="${ink}" stroke-width="2.5"${DASH[k] ? ` stroke-dasharray="${DASH[k]}"` : ""}${CAP[k] ? ` stroke-linecap="${CAP[k]}"` : ""}></line></svg>${esc(k)}</span>`).join("") + `</div>` + `<div class="vc-krow"><span class="vc-klabel">Arrow: direction</span><span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="34" y2="5" stroke="${ink}" stroke-width="2"></line><path d="M32,1 L42,5 L32,9 Z" fill="${ink}"></path></svg>from supplier to customer (for ownership, from owner to company)</span></div>`
-      + `<span class="status-note">Tap a line to trace its path in orange; tap the chart again to clear. Each line is one sourced tie; open a company to read its ties in words. Circle size: annual revenue in US dollars, on one scale for every company, from the latest full year a company reported. Solid circles are reported figures; pale circles are estimates, mostly for private labs, from news reports or run-rates; dashed circles are units inside a larger company with no separate revenue; a small hollow circle means no figure was found. Open a company for its figure, whether it is an estimate, and its source. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term; open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Arrows point from supplier to customer (for ownership, from owner to company); a trace draws in orange in that direction. Tapping a company draws its own ties in full orange and its suppliers' and customers' onward ties in pale orange; those onward ties may not involve the company tapped. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Listed companies tied to each lab.</span>`;
+      + `<span class="status-note">Tap a line to trace its path in orange; tap the chart again to clear. Each line is one sourced tie; open a company to read its ties in words. Circle size: market value in US dollars, on one scale for every company, as a measure of weight in the market. Solid circles are listed companies' market capitalization at one day's close; pale circles are private labs, sized by the valuation from their latest funding round, which is a price agreed by a few investors rather than a market price; dashed circles are units inside a larger company with no separate value; a small hollow circle means no figure was found. Open a company for its value, its annual revenue and their sources. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term; open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Arrows point from supplier to customer (for ownership, from owner to company); a trace draws in orange in that direction. Tapping a company draws its own ties in full orange and its suppliers' and customers' onward ties in pale orange; those onward ties may not involve the company tapped. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Listed companies tied to each lab.</span>`;
   }
 
   const REDUCED = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -416,7 +416,8 @@
     panel.innerHTML = `
       <p class="eyebrow" style="margin:0 0 4px">${esc(window.ROLES ? window.ROLES.label(window.ROLES.roleOf(c)) : tierLabel(c.tier))}${window.ROLES && window.ROLES.alsoOf(c).length ? ` · also ${esc(window.ROLES.alsoOf(c).map(window.ROLES.label).join(", "))}` : ""}</p>
       <h3 id="vc-panel-h" tabindex="-1">${esc(c.name || id)}</h3>
-      ${revOf(id) ? `<p><strong>Circle size:</strong> ${esc(revText(revOf(id)))}${revOf(id).note ? ` <span class="ticker">${esc(revOf(id).note)}</span>` : ""}${revOf(id).source_url ? src(revOf(id).source_url) : ""}${revOf(id).source_name ? ` <span class="ticker">${esc(revOf(id).source_name)}</span>` : ""}</p>` : "<p><strong>Circle size:</strong> no revenue figure found yet, so its circle is small and hollow.</p>"}
+      ${valOf(id) ? `<p><strong>Circle size, market value:</strong> ${esc(valText(valOf(id)))}${valOf(id).note ? ` <span class="ticker">${esc(valOf(id).note)}</span>` : ""}${valOf(id).source_url ? src(valOf(id).source_url) : ""}${valOf(id).source_name ? ` <span class="ticker">${esc(valOf(id).source_name)}</span>` : ""}</p>` : "<p><strong>Circle size, market value:</strong> no figure found yet, so its circle is small and hollow.</p>"}
+      ${revOf(id) && revOf(id).usd_bn != null ? `<p><strong>Annual revenue:</strong> ${esc(revText(revOf(id)))}${revOf(id).note ? ` <span class="ticker">${esc(revOf(id).note)}</span>` : ""}${revOf(id).source_url ? src(revOf(id).source_url) : ""}</p>` : ""}
       ${SIZE.has(id) ? `<p><strong>Market position:</strong> ${esc(sizeText(SIZE.get(id)))}${src(SIZE.get(id).source_url)}</p>` : ""}
       <h4 class="vc-sub">What ${esc(c.name || id)} supplies, makes or owns (${outs.length})</h4>${tieList(outs, `No tie from ${c.name || id} to another company is recorded in this dataset yet.`)}
       <h4 class="vc-sub">Who supplies, makes for or owns ${esc(c.name || id)} (${ins.length})</h4>${tieList(ins, `No supplier, manufacturer or owner of ${c.name || id} is recorded in this dataset yet; that is a gap in the data, not a finding that none exists.`)}
@@ -561,22 +562,36 @@
     });
   }
 
-  // Every circle is sized by annual revenue in US dollars on one scale (data/value_chain_sizes.json), so circles compare
-  // across stages. Reported figures fill solid, estimates fill pale, in-house units with no separate figure draw dashed.
-  let REV = new Map(), REV_MAX = 1;
+  // Circle size = market value in US dollars on one scale (data/value_chain_values.json; owner, 2026-12-09: size should
+  // show power in the market). Listed companies: market capitalization at one close, filled solid. Private labs: the
+  // valuation from their latest funding round or merger, filled pale and labelled as an estimate. In-house units with
+  // no separate value draw dashed; no figure draws small and hollow. Annual revenue (data/value_chain_sizes.json) is
+  // shown in each company's details.
+  let REV = new Map(), VAL = new Map(), VAL_MAX = 1;
   const revOf = (id) => REV.get(id);
+  const valOf = (id) => VAL.get(id);
   const INHOUSE = "in-house unit, no separate figure";
   const isEst = (z) => z && z.basis !== "reported" && z.basis !== "converted";
-  const rOf = (id) => { const z = revOf(id); if (!z) return 4.5; if (z.usd_bn == null) return z.kind === INHOUSE ? 4 : 3; return 3 + 13 * Math.sqrt(z.usd_bn / REV_MAX); };
-  const money1 = (v) => (v >= 1 ? `$${v >= 100 ? Math.round(v) : v.toFixed(1)} billion` : `$${Math.round(v * 1000)} million`);
+  const valEst = (z) => z && z.usd_bn != null && z.kind !== "market capitalization";
+  const rOf = (id) => { const z = valOf(id); if (!z) return 4.5; if (z.usd_bn == null) return z.kind === INHOUSE ? 4 : 3; return 3 + 15 * Math.sqrt(z.usd_bn / VAL_MAX); };
+  const money1 = (v) => (v >= 1000 ? `$${(v / 1000).toFixed(v >= 10000 ? 0 : 2)} trillion` : v >= 1 ? `$${v >= 100 ? Math.round(v) : v.toFixed(1)} billion` : `$${Math.round(v * 1000)} million`);
   const revText = (z) => {
     if (z.usd_bn == null) return z.kind === INHOUSE ? "no separate revenue figure; it is a unit inside its parent company" : "no revenue reported";
     const what = z.kind === "annualized run-rate" ? "annualized revenue (run-rate)" : "annual revenue";
     return `${isEst(z) ? "about " : ""}${money1(z.usd_bn)} ${what}, ${z.period}${z.original ? ` (${z.original}, converted to US dollars${z.fx_note ? ` at ${z.fx_note}` : ""})` : ""}${isEst(z) ? ". This is an estimate, not a figure the company has reported" : ""}`;
   };
+  const valText = (z) => {
+    if (z.usd_bn == null) return z.kind === INHOUSE ? "no separate value; it is a unit inside its parent company" : "no valuation reported";
+    if (z.kind === "market capitalization") return `worth ${money1(z.usd_bn)} on the stock market (market capitalization, ${z.as_of})`;
+    const how = z.kind === "merger valuation" ? "in its merger" : "in its latest funding round";
+    return `valued at about ${money1(z.usd_bn)} ${how} (${z.as_of}). This is an estimate: a price agreed by a few private investors, not a market price`;
+  };
   function joinRevenue(R) {
     REV = new Map(Object.entries((R && R.sizes) || {}));
-    REV_MAX = Math.max(1, ...[...REV.values()].map((z) => z.usd_bn || 0));
+  }
+  function joinValue(M) {
+    VAL = new Map(Object.entries((M && M.values) || {}));
+    VAL_MAX = Math.max(1, ...[...VAL.values()].map((z) => z.usd_bn || 0));
   }
   // Line width: estimated US dollars a year flowing through a supply tie, on one square-root scale for every line
   // (owner, 2026-11-28: "there should be a scale ... the thickness indicates how much supply each company gets from
@@ -617,6 +632,7 @@
     joinFigures(graph);
     joinAmounts(typeof DATA !== "undefined" ? DATA.value_chain_amounts : null);
     joinRevenue(typeof DATA !== "undefined" ? DATA.value_chain_sizes : null);
+    joinValue(typeof DATA !== "undefined" ? DATA.value_chain_values : null);
     shell(el);
     drawTieTable();
     drawHeat();
