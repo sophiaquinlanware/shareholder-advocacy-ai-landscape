@@ -1239,7 +1239,7 @@
     return ["all", "active", "past"].map((k) => `<button type="button" data-pstatus="${k}" aria-pressed="${(state.pstatus || "all") === k}">${lab[k]} (${n[k]})</button>`).join("");
   }
   const MODE_NOTE = {
-    connections: "Sourced relationships: shareholdings, coalition memberships, co-filings, employment, company–lab ownership and supply ties, and the government bodies that set AI policy, each tied to the body it sits under. Proposals, and the laws and rules those bodies issued, appear in the Proposals view.",
+    connections: "Sourced relationships: shareholdings, coalition memberships, co-filings, employment, company–lab ownership and supply ties, and the government bodies that set AI policy, each tied to the body it sits under and to the companies and labs it contracts with, funds, owns shares in or tests. Proposals, and the laws and rules those bodies issued, appear in the Proposals view.",
     proposals: "AI shareholder proposals by company, with lead filers, co-filers and exempt solicitations for or against. Active: on a ballot not yet held. Past: voted, withdrawn or excluded. A past proposal's line to its company is green if the company committed to act (and the proposal was withdrawn) or it won a majority, and red if it was voted on and not adopted (under 50% support).",
   };
   // Switch the graph between its two views; the layout is rebuilt so it only uses that view's links.

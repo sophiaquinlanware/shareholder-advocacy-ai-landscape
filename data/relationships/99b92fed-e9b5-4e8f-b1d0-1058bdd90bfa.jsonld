@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/99b92fed-e9b5-4e8f-b1d0-1058bdd90bfa.jsonld",
+ "@type": [
+  "vocab:GovernmentTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "99b92fed-e9b5-4e8f-b1d0-1058bdd90bfa",
+ "relation": "vocab:contractedWith",
+ "relationLabel": "contracted with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ddebd74e-3a6e-4598-bf76-5e7fcd1439b2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://openai.com/global-affairs/introducing-openai-for-government/",
+   "note": "Pilot with the CDAO, announced by OpenAI as part of OpenAI for Government. A ceiling is the most that can be paid, not an amount spent.",
+   "quote": "This contract, with a $200 million ceiling, will bring OpenAI’s industry-leading expertise",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-06-16",
+  "@type": "xsd:date"
+ }
+}

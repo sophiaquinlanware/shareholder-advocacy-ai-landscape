@@ -283,7 +283,7 @@
     "source_kind": "research firm estimate",
     "quote": "Microsoft and Google continued to post substantially higher growth rates than Amazon, while holding a 19% and 16% market share, respectively."
    },
-   "degree": 107,
+   "degree": 109,
    "uuid": "63003a60-9513-4bd6-902c-2effdac87a3f"
   },
   {
@@ -572,14 +572,15 @@
     }
    ],
    "size": {
-    "measure": "Data Center revenue",
+    "measure": "Data Center segment revenue",
     "segment": "Data Center segment",
     "value": 193.7,
     "unit": "USD billions",
-    "year": "FY2026",
+    "year": "2025",
     "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/default.aspx",
     "source_kind": "company release",
-    "quote": "Full-year revenue rose 68% to a record $193.7 billion."
+    "quote": "Full-year revenue rose 68% to a record $193.7 billion.",
+    "period": "Nvidia fiscal 2026, February 2025 to January 2026"
    },
    "degree": 62,
    "uuid": "9d152f84-72d4-4c68-9e60-b4358c5cff3b"
@@ -1986,7 +1987,7 @@
     "source_kind": "research firm estimate",
     "quote": "TSMC maintained its lead with 2Q26 revenue nearing $40.2 billion, a 12.1% increase QoQ, capturing a 72.5% market share."
    },
-   "degree": 6,
+   "degree": 7,
    "uuid": "ae3b8b0a-f4fa-4f91-b142-b759fc12340f"
   },
   {
@@ -2022,7 +2023,7 @@
     "source_kind": "research firm estimate",
     "quote": "The company ranked first with a market share of 39.4%."
    },
-   "degree": 10,
+   "degree": 11,
    "uuid": "c98fd7c0-e481-4d49-a1d4-f1dbf9eb72a5"
   },
   {
@@ -2208,7 +2209,7 @@
    "ticker": "MU",
    "exchange": "Nasdaq",
    "country": "US",
-   "degree": 2,
+   "degree": 3,
    "uuid": "1dda7c2f-d02a-42cf-8ab0-77a45db6c61b"
   },
   {
@@ -2244,7 +2245,7 @@
    "ticker": "INTC",
    "exchange": "Nasdaq",
    "country": "US",
-   "degree": 0,
+   "degree": 2,
    "uuid": "a10a986b-7c88-4618-bf37-5c3e17556a7f"
   },
   {
@@ -2268,7 +2269,7 @@
    "tier": "labs",
    "description": "ChatGPT/GPT maker; PBC controlled by OpenAI Foundation; $852B post-money (Mar 2026); confidential IPO filing June 2026.",
    "source_url": "https://techcrunch.com/2026/06/08/following-anthropic-openai-files-confidentially-for-ipo/",
-   "degree": 40,
+   "degree": 44,
    "uuid": "c428a0fc-22b0-4c29-b34c-d4dbefa07ccd"
   },
   {
@@ -2280,7 +2281,7 @@
    "tier": "labs",
    "description": "Claude maker; IPO priced $83/share on Nasdaq (ANT) November 19, 2026; founders keep voting control via Class F share.",
    "source_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/0001628280-26-074944-index.htm",
-   "degree": 34,
+   "degree": 38,
    "uuid": "1b030386-a3d4-467a-948c-9d31a2a663b1"
   },
   {
@@ -2292,7 +2293,7 @@
    "tier": "labs",
    "description": "Grok maker; acquired by SpaceX in all-stock deal Feb 2026 (xAI valued about $250B).",
    "source_url": "https://www.axios.com/2026/02/02/elon-musk-spacex-xai",
-   "degree": 13,
+   "degree": 14,
    "uuid": "a18f0ca2-b152-40b9-a00a-cf079651ce92"
   },
   {
@@ -2376,7 +2377,7 @@
    "tier": "labs",
    "description": "Alphabet's AI lab; builds Gemini models.",
    "source_url": "https://deepmind.google/about/",
-   "degree": 11,
+   "degree": 12,
    "uuid": "cf485f5a-e3bd-421d-97dc-d6c6633d75df"
   },
   {
@@ -22699,7 +22700,7 @@
    "jurisdiction_detail": null,
    "website": "https://www.commerce.gov/",
    "source_url": "https://www.commerce.gov/",
-   "degree": 4,
+   "degree": 9,
    "uuid": "a4059a2f-7d69-4e47-8167-6b3fa637c9cc"
   },
   {
@@ -22723,8 +22724,20 @@
    "jurisdiction_detail": null,
    "website": "https://www.nist.gov/",
    "source_url": "https://www.nist.gov/",
-   "degree": 3,
+   "degree": 4,
    "uuid": "010d0b85-770a-40a5-9e45-d07f6c4b1816"
+  },
+  {
+   "id": "gov-us-caisi",
+   "type": "regulator",
+   "layer": "government",
+   "label": "Center for AI Standards and Innovation (CAISI; the US AI Safety Institute until June 2025)",
+   "jurisdiction": "US",
+   "jurisdiction_detail": null,
+   "website": "https://www.nist.gov/caisi",
+   "source_url": "https://www.nist.gov/caisi",
+   "degree": 3,
+   "uuid": "7a94a941-5096-4294-9700-0899d54ca218"
   },
   {
    "id": "gov-us-sec",
@@ -22785,6 +22798,42 @@
    "source_url": "https://www.justice.gov/",
    "degree": 1,
    "uuid": "05c2ffc4-6e0a-428e-85d0-10f241696128"
+  },
+  {
+   "id": "gov-us-dod",
+   "type": "regulator",
+   "layer": "government",
+   "label": "US Department of Defense",
+   "jurisdiction": "US",
+   "jurisdiction_detail": null,
+   "website": "https://www.defense.gov/",
+   "source_url": "https://www.defense.gov/",
+   "degree": 1,
+   "uuid": "df27b764-3527-468c-88cc-12fc85a1ee30"
+  },
+  {
+   "id": "gov-us-dod-cdao",
+   "type": "regulator",
+   "layer": "government",
+   "label": "Chief Digital and Artificial Intelligence Office (CDAO)",
+   "jurisdiction": "US",
+   "jurisdiction_detail": null,
+   "website": "https://www.ai.mil/",
+   "source_url": "https://www.ai.mil/",
+   "degree": 5,
+   "uuid": "ddebd74e-3a6e-4598-bf76-5e7fcd1439b2"
+  },
+  {
+   "id": "gov-us-gsa",
+   "type": "regulator",
+   "layer": "government",
+   "label": "General Services Administration",
+   "jurisdiction": "US",
+   "jurisdiction_detail": null,
+   "website": "https://www.gsa.gov/",
+   "source_url": "https://www.gsa.gov/",
+   "degree": 3,
+   "uuid": "d4b480c9-e81a-41db-911a-994bd7f3d6cd"
   },
   {
    "id": "gov-us-congress",
@@ -23107,8 +23156,20 @@
    "jurisdiction_detail": null,
    "website": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology",
    "source_url": "https://www.gov.uk/government/organisations/department-for-science-innovation-and-technology",
-   "degree": 5,
+   "degree": 6,
    "uuid": "affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2"
+  },
+  {
+   "id": "gov-uk-aisi",
+   "type": "regulator",
+   "layer": "government",
+   "label": "AI Security Institute (the AI Safety Institute until February 2025)",
+   "jurisdiction": "UK",
+   "jurisdiction_detail": null,
+   "website": "https://www.aisi.gov.uk/",
+   "source_url": "https://www.aisi.gov.uk/",
+   "degree": 4,
+   "uuid": "f5c81995-08de-4191-beb0-971f6a08d1f5"
   },
   {
    "id": "gov-uk-parliament",
@@ -45347,6 +45408,26 @@
    "rel_uuid": "61d14fd3-2e21-44fb-9872-8908c87acd67"
   },
   {
+   "source": "gov-us-caisi",
+   "target": "gov-us-nist",
+   "type": "part of",
+   "layer": "government",
+   "source_url": "https://www.nist.gov/caisi",
+   "relation": "part-of",
+   "relation_label": "part of",
+   "rel_uuid": "bc5cfab2-bea8-4335-8721-677f859255d2"
+  },
+  {
+   "source": "gov-us-dod-cdao",
+   "target": "gov-us-dod",
+   "type": "part of",
+   "layer": "government",
+   "source_url": "https://www.ai.mil/",
+   "relation": "part-of",
+   "relation_label": "part of",
+   "rel_uuid": "1f36c3b7-b379-4e91-9359-959390268d3d"
+  },
+  {
    "source": "gov-eu-commission",
    "target": "gov-eu",
    "type": "part of",
@@ -45405,6 +45486,16 @@
    "relation": "part-of",
    "relation_label": "part of",
    "rel_uuid": "2d633458-9e35-4853-9986-ab13ddb0f355"
+  },
+  {
+   "source": "gov-uk-aisi",
+   "target": "gov-uk-dsit",
+   "type": "part of",
+   "layer": "government",
+   "source_url": "https://www.aisi.gov.uk/",
+   "relation": "part-of",
+   "relation_label": "part of",
+   "rel_uuid": "135f7d5b-8212-4edd-8f00-5268b37ffbc7"
   },
   {
    "source": "gov-cn-cac",
@@ -54835,6 +54926,261 @@
    "relation": "published-critique-of",
    "relation_label": "published a critique of",
    "rel_uuid": "230845e4-a8b0-46a5-8605-ec6f145f5483"
+  },
+  {
+   "source": "gov-us-dod-cdao",
+   "target": "lab-anthropic",
+   "type": "contracted with",
+   "layer": "organizations",
+   "source_url": "https://www.anthropic.com/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations",
+   "quote": "has awarded Anthropic a two-year prototype other transaction agreement with a $200 million ceiling.",
+   "date": "2025-07-14",
+   "note": "Prototype agreement to develop frontier AI for national security, announced by Anthropic. A ceiling is the most that can be paid, not an amount spent.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "contracted-with",
+   "relation_label": "contracted with",
+   "rel_uuid": "bcbf5f58-5562-4e0f-8d07-5814d7fef56c"
+  },
+  {
+   "source": "gov-us-dod-cdao",
+   "target": "lab-openai",
+   "type": "contracted with",
+   "layer": "organizations",
+   "source_url": "https://openai.com/global-affairs/introducing-openai-for-government/",
+   "quote": "This contract, with a $200 million ceiling, will bring OpenAI’s industry-leading expertise",
+   "date": "2025-06-16",
+   "note": "Pilot with the CDAO, announced by OpenAI as part of OpenAI for Government. A ceiling is the most that can be paid, not an amount spent.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "contracted-with",
+   "relation_label": "contracted with",
+   "rel_uuid": "99b92fed-e9b5-4e8f-b1d0-1058bdd90bfa"
+  },
+  {
+   "source": "gov-us-dod-cdao",
+   "target": "co-GOOGL",
+   "type": "contracted with",
+   "layer": "organizations",
+   "source_url": "https://www.nbcnews.com/tech/tech-news/anthropic-google-openai-xai-granted-200-million-ai-work-defense-depart-rcna218733",
+   "quote": "granting contract awards of up to $200 million for artificial intelligence development at Anthropic, Google, OpenAI and xAI",
+   "date": "2025-07-14",
+   "note": "News report (CNBC, republished by NBC News); Google's own announcement was not found. A ceiling is the most that can be paid, not an amount spent.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "contracted-with",
+   "relation_label": "contracted with",
+   "rel_uuid": "510e85c8-71b8-4482-99d9-822df9673da5"
+  },
+  {
+   "source": "gov-us-dod-cdao",
+   "target": "lab-xai",
+   "type": "contracted with",
+   "layer": "organizations",
+   "source_url": "https://www.nbcnews.com/tech/tech-news/anthropic-google-openai-xai-granted-200-million-ai-work-defense-depart-rcna218733",
+   "quote": "granting contract awards of up to $200 million for artificial intelligence development at Anthropic, Google, OpenAI and xAI",
+   "date": "2025-07-14",
+   "note": "News report (CNBC, republished by NBC News); xAI's own page could not be read. A ceiling is the most that can be paid, not an amount spent.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "contracted-with",
+   "relation_label": "contracted with",
+   "rel_uuid": "c00945e6-4b2e-4645-a691-f39bbdb68240"
+  },
+  {
+   "source": "gov-us-gsa",
+   "target": "lab-openai",
+   "type": "contracted with",
+   "layer": "organizations",
+   "source_url": "https://www.gsa.gov/about-us/newsroom/news-releases/gsa-announces-new-partnership-with-openai-delivering-deep-discount-to-chatgpt-08062025",
+   "quote": "Every participating U.S. federal agency will have access for a nominal fee of $1 to ChatGPT Enterprise for one year.",
+   "date": "2025-08-06",
+   "note": "OneGov agreement through GSA's Multiple Award Schedule, the government-wide buying list.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "contracted-with",
+   "relation_label": "contracted with",
+   "rel_uuid": "1ee8cefa-d5c1-44dd-b4ef-e7bacee01c60"
+  },
+  {
+   "source": "gov-us-gsa",
+   "target": "lab-anthropic",
+   "type": "contracted with",
+   "layer": "organizations",
+   "source_url": "https://www.gsa.gov/about-us/newsroom/news-releases/gsa-strikes-onegov-deal-with-anthropic-08122025",
+   "quote": "GSA Strikes Another OneGov Deal with Anthropic to Offer Claude AI to all Branches of Gov for Just $1",
+   "date": "2025-08-12",
+   "note": "OneGov agreement for Claude for Enterprise and Claude for Government (quote is the release's headline).",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "contracted-with",
+   "relation_label": "contracted with",
+   "rel_uuid": "38341551-289b-41dc-a9fc-13e47b41cffd"
+  },
+  {
+   "source": "gov-us-gsa",
+   "target": "co-GOOGL",
+   "type": "contracted with",
+   "layer": "organizations",
+   "source_url": "https://www.gsa.gov/about-us/newsroom/news-releases/gsa-google-announce-gemini-onegov-agreement-08212025",
+   "quote": "agencies paying $0.47 per agency for Google’s AI tools",
+   "date": "2025-08-21",
+   "note": "OneGov agreement for Gemini for Government, valid through 2026.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "contracted-with",
+   "relation_label": "contracted with",
+   "rel_uuid": "a6a16e46-3c22-407c-8864-bc657c77a357"
+  },
+  {
+   "source": "gov-us-commerce",
+   "target": "co-TSM",
+   "type": "awarded a grant to",
+   "layer": "organizations",
+   "source_url": "https://www.nist.gov/news-events/news/2024/11/biden-harris-administration-announces-chips-incentives-award-tsmc-arizona",
+   "quote": "up to $6.6 billion in direct funding under the CHIPS Incentives Program",
+   "date": "2024-11-15",
+   "note": "CHIPS Act award to TSMC Arizona, after a preliminary agreement in April 2024. Up to $5 billion in proposed loans is separate.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "awarded-grant-to",
+   "relation_label": "awarded a grant to",
+   "rel_uuid": "d142fa8d-4767-4545-8264-b783b2f8ffad"
+  },
+  {
+   "source": "gov-us-commerce",
+   "target": "co-005930",
+   "type": "awarded a grant to",
+   "layer": "organizations",
+   "source_url": "https://www.nist.gov/news-events/news/2024/12/biden-harris-administration-announces-chips-incentives-award-samsung",
+   "quote": "the U.S. Department of Commerce awarded Samsung Electronics (Samsung) up to $4.745 billion in direct funding",
+   "date": "2024-12-20",
+   "note": "CHIPS Act award for Samsung's Texas fabs, below the $6.4 billion in the April 2024 preliminary terms.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "awarded-grant-to",
+   "relation_label": "awarded a grant to",
+   "rel_uuid": "7c152dd5-b864-48d6-b781-227c2796d068"
+  },
+  {
+   "source": "gov-us-commerce",
+   "target": "co-MU",
+   "type": "awarded a grant to",
+   "layer": "organizations",
+   "source_url": "https://www.nist.gov/news-events/news/2024/12/department-commerce-awards-chips-incentives-micron-idaho-and-new-york",
+   "quote": "the U.S. Department of Commerce awarded Micron Technology up to $6.165 billion in direct funding",
+   "date": "2024-12-10",
+   "note": "CHIPS Act award for Micron's plants in Idaho and New York.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "awarded-grant-to",
+   "relation_label": "awarded a grant to",
+   "rel_uuid": "5a0440dc-b937-4b0b-b980-39f515ec63fb"
+  },
+  {
+   "source": "gov-us-commerce",
+   "target": "co-INTC",
+   "type": "awarded a grant to",
+   "layer": "organizations",
+   "source_url": "https://www.nist.gov/news-events/news/2024/11/biden-harris-administration-announces-chips-incentives-award-intel-advance",
+   "quote": "the U.S. Department of Commerce awarded Intel Corporation up to $7.865 billion in direct funding",
+   "date": "2024-11-26",
+   "note": "CHIPS Act award. In August 2025 the unpaid part of it was converted into shares (see the equity stake).",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "awarded-grant-to",
+   "relation_label": "awarded a grant to",
+   "rel_uuid": "e80d40d5-df46-4e94-9ffa-10cb9a37fc72"
+  },
+  {
+   "source": "gov-us-commerce",
+   "target": "co-INTC",
+   "type": "took an equity stake in",
+   "layer": "organizations",
+   "source_url": "https://www.intc.com/news-events/press-releases/detail/1748/intel-and-trump-administration-reach-historic-agreement",
+   "quote": "the government agrees to purchase 433.3 million primary shares of Intel common stock",
+   "date": "2025-08-22",
+   "note": "Intel's release says this is equivalent to a 9.9 percent stake, paid for with $5.7 billion of unpaid CHIPS grants and $3.2 billion from the Secure Enclave program. The agreement, filed with Intel's 8-K of 2025-08-25 (Exhibit 10.1), names the Department of Commerce as the buyer.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "took-equity-stake-in",
+   "relation_label": "took an equity stake in",
+   "rel_uuid": "cb73ecfb-9324-4d7b-a3e4-dd32ebf1e3b3"
+  },
+  {
+   "source": "gov-us-caisi",
+   "target": "lab-anthropic",
+   "type": "tests models of",
+   "layer": "organizations",
+   "source_url": "https://www.nist.gov/news-events/news/2024/08/us-ai-safety-institute-signs-agreements-regarding-ai-safety-research",
+   "quote": "announced agreements that enable formal collaboration on AI safety research, testing and evaluation with both Anthropic and OpenAI",
+   "date": "2024-08-29",
+   "note": "Agreement signed by the US AI Safety Institute, renamed CAISI in June 2025; it gives the institute access to new models before and after public release.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "tests-models-of",
+   "relation_label": "tests models of",
+   "rel_uuid": "2fe1a2c0-807f-4c45-b063-efd34b6b009c"
+  },
+  {
+   "source": "gov-us-caisi",
+   "target": "lab-openai",
+   "type": "tests models of",
+   "layer": "organizations",
+   "source_url": "https://www.nist.gov/news-events/news/2024/08/us-ai-safety-institute-signs-agreements-regarding-ai-safety-research",
+   "quote": "announced agreements that enable formal collaboration on AI safety research, testing and evaluation with both Anthropic and OpenAI",
+   "date": "2024-08-29",
+   "note": "Agreement signed by the US AI Safety Institute, renamed CAISI in June 2025; it gives the institute access to new models before and after public release.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "tests-models-of",
+   "relation_label": "tests models of",
+   "rel_uuid": "0684d5c9-bf45-44cf-bfd8-1d0251dff910"
+  },
+  {
+   "source": "gov-uk-aisi",
+   "target": "lab-anthropic",
+   "type": "tests models of",
+   "layer": "organizations",
+   "source_url": "https://www.aisi.gov.uk/blog/how-were-working-with-frontier-ai-developers-to-improve-model-security",
+   "quote": "Our evaluations benefited from both Anthropic and OpenAI providing us with the in-depth model access necessary to carry out this work",
+   "date": "2025-09-13",
+   "note": "The AI Security Institute's account of testing Anthropic's safeguards with model access Anthropic gave.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "tests-models-of",
+   "relation_label": "tests models of",
+   "rel_uuid": "ad500e31-f1db-4252-9341-14d9fbb922c9"
+  },
+  {
+   "source": "gov-uk-aisi",
+   "target": "lab-openai",
+   "type": "tests models of",
+   "layer": "organizations",
+   "source_url": "https://www.aisi.gov.uk/blog/how-were-working-with-frontier-ai-developers-to-improve-model-security",
+   "quote": "Our evaluations benefited from both Anthropic and OpenAI providing us with the in-depth model access necessary to carry out this work",
+   "date": "2025-09-13",
+   "note": "The AI Security Institute's account of testing OpenAI's safeguards with model access OpenAI gave.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "tests-models-of",
+   "relation_label": "tests models of",
+   "rel_uuid": "069bb88c-422b-45e7-8595-d6d4de29d398"
+  },
+  {
+   "source": "gov-uk-aisi",
+   "target": "lab-gdm",
+   "type": "tests models of",
+   "layer": "organizations",
+   "source_url": "https://www.gov.uk/government/publications/memorandum-of-understanding-between-the-uk-and-google-deepmind-on-ai-opportunities-and-security/memorandum-of-understanding-between-the-uk-and-google-deepmind-on-ai-opportunities-and-security",
+   "quote": "with Google DeepMind providing AISI with priority technical access to its frontier models",
+   "date": "2025-12-11",
+   "note": "Memorandum of understanding signed by the Department for Science, Innovation and Technology and Google DeepMind; voluntary, not legally binding.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "tests-models-of",
+   "relation_label": "tests models of",
+   "rel_uuid": "7ccd80b5-1945-4aa1-a33f-226a69bfdcb3"
   },
   {
    "source": "co-NVDA",

@@ -1,0 +1,47 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f5c81995-08de-4191-beb0-971f6a08d1f5.jsonld",
+ "@type": [
+  "vocab:GovernmentBody",
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "f5c81995-08de-4191-beb0-971f6a08d1f5",
+ "siteId": "gov-uk-aisi",
+ "label": "AI Security Institute (the AI Safety Institute until February 2025)",
+ "source": "https://www.aisi.gov.uk/",
+ "jurisdiction": "UK",
+ "website": "https://www.aisi.gov.uk/",
+ "partOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/affff1ee-a03c-41e9-ab70-ffc6d2b2b9f2.jsonld"
+  }
+ ],
+ "testsModelsOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cf485f5a-e3bd-421d-97dc-d6c6633d75df.jsonld"
+  }
+ ],
+ "hasGovernmentTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/069bb88c-422b-45e7-8595-d6d4de29d398.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7ccd80b5-1945-4aa1-a33f-226a69bfdcb3.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ad500e31-f1db-4252-9341-14d9fbb922c9.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/135f7d5b-8212-4edd-8f00-5268b37ffbc7.jsonld"
+  }
+ ]
+}

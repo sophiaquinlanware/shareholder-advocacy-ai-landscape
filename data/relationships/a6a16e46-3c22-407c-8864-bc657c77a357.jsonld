@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a6a16e46-3c22-407c-8864-bc657c77a357.jsonld",
+ "@type": [
+  "vocab:GovernmentTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "a6a16e46-3c22-407c-8864-bc657c77a357",
+ "relation": "vocab:contractedWith",
+ "relationLabel": "contracted with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4b480c9-e81a-41db-911a-994bd7f3d6cd.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.gsa.gov/about-us/newsroom/news-releases/gsa-google-announce-gemini-onegov-agreement-08212025",
+   "note": "OneGov agreement for Gemini for Government, valid through 2026.",
+   "quote": "agencies paying $0.47 per agency for Google’s AI tools",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-08-21",
+  "@type": "xsd:date"
+ }
+}

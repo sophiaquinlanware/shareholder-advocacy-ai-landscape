@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ad500e31-f1db-4252-9341-14d9fbb922c9.jsonld",
+ "@type": [
+  "vocab:GovernmentTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "ad500e31-f1db-4252-9341-14d9fbb922c9",
+ "relation": "vocab:testsModelsOf",
+ "relationLabel": "tests models of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/f5c81995-08de-4191-beb0-971f6a08d1f5.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.aisi.gov.uk/blog/how-were-working-with-frontier-ai-developers-to-improve-model-security",
+   "note": "The AI Security Institute's account of testing Anthropic's safeguards with model access Anthropic gave.",
+   "quote": "Our evaluations benefited from both Anthropic and OpenAI providing us with the in-depth model access necessary to carry out this work",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-09-13",
+  "@type": "xsd:date"
+ }
+}

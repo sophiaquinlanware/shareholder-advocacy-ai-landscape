@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d142fa8d-4767-4545-8264-b783b2f8ffad.jsonld",
+ "@type": [
+  "vocab:GovernmentTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "d142fa8d-4767-4545-8264-b783b2f8ffad",
+ "relation": "vocab:awardedGrantTo",
+ "relationLabel": "awarded a grant to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a4059a2f-7d69-4e47-8167-6b3fa637c9cc.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ae3b8b0a-f4fa-4f91-b142-b759fc12340f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.nist.gov/news-events/news/2024/11/biden-harris-administration-announces-chips-incentives-award-tsmc-arizona",
+   "note": "CHIPS Act award to TSMC Arizona, after a preliminary agreement in April 2024. Up to $5 billion in proposed loans is separate.",
+   "quote": "up to $6.6 billion in direct funding under the CHIPS Incentives Program",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-11-15",
+  "@type": "xsd:date"
+ }
+}

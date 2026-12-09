@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/38341551-289b-41dc-a9fc-13e47b41cffd.jsonld",
+ "@type": [
+  "vocab:GovernmentTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "38341551-289b-41dc-a9fc-13e47b41cffd",
+ "relation": "vocab:contractedWith",
+ "relationLabel": "contracted with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4b480c9-e81a-41db-911a-994bd7f3d6cd.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.gsa.gov/about-us/newsroom/news-releases/gsa-strikes-onegov-deal-with-anthropic-08122025",
+   "note": "OneGov agreement for Claude for Enterprise and Claude for Government (quote is the release's headline).",
+   "quote": "GSA Strikes Another OneGov Deal with Anthropic to Offer Claude AI to all Branches of Gov for Just $1",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-08-12",
+  "@type": "xsd:date"
+ }
+}

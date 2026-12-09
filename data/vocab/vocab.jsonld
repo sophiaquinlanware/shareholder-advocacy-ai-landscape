@@ -311,6 +311,17 @@
    ]
   },
   {
+   "@id": "vocab:GovernmentTie",
+   "@type": "owl:Class",
+   "rdfs:label": "government tie",
+   "skos:definition": "A relationship of this kind; see the relations whose relationship class it is.",
+   "rdfs:subClassOf": [
+    {
+     "@id": "vocab:Relationship"
+    }
+   ]
+  },
+  {
    "@id": "vocab:Holding",
    "@type": "owl:Class",
    "rdfs:label": "holding",
@@ -689,6 +700,34 @@
    ],
    "schema:rangeIncludes": {
     "@id": "vocab:Filing"
+   }
+  },
+  {
+   "@id": "vocab:hasGovernmentTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "has governmenttie",
+   "skos:definition": "Links the subject of a GovernmentTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:GovernmentTie"
+   }
+  },
+  {
+   "@id": "vocab:objectOfGovernmentTie",
+   "@type": "owl:ObjectProperty",
+   "rdfs:label": "object of governmenttie",
+   "skos:definition": "Links the object of a GovernmentTie relationship to that relationship.",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:qualifiedRelationship"
+    }
+   ],
+   "schema:rangeIncludes": {
+    "@id": "vocab:GovernmentTie"
    }
   },
   {
@@ -2386,6 +2425,142 @@
    ],
    "vocab:relationshipClass": {
     "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:governmentTie",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "government business or support tie",
+   "skos:definition": "A government body's business with, or support for, a company or lab: a contract, a grant, an ownership stake or model testing.",
+   "vocab:registryKey": "government-tie",
+   "vocab:abstract": true,
+   "vocab:relationshipClass": {
+    "@id": "vocab:GovernmentTie"
+   }
+  },
+  {
+   "@id": "vocab:contractedWith",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "contracted with",
+   "skos:definition": "The government body awarded it a contract, or agreed government-wide purchasing terms with it, as the body's own release or the company's announcement records.",
+   "vocab:registryKey": "contracted-with",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:governmentTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:GovernmentBody"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:GovernmentTie"
+   }
+  },
+  {
+   "@id": "vocab:awardedGrantTo",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "awarded a grant to",
+   "skos:definition": "The government body awarded it direct funding (a grant or incentive award), as the body's own release records.",
+   "vocab:registryKey": "awarded-grant-to",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:governmentTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:GovernmentBody"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:GovernmentTie"
+   }
+  },
+  {
+   "@id": "vocab:tookEquityStakeIn",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "took an equity stake in",
+   "skos:definition": "The government body bought or was issued shares in it, as the company's own release or filing records.",
+   "vocab:registryKey": "took-equity-stake-in",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:governmentTie"
+    },
+    {
+     "@id": "vocab:hasFinancialStakeIn"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:GovernmentBody"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:GovernmentTie"
+   }
+  },
+  {
+   "@id": "vocab:testsModelsOf",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "tests models of",
+   "skos:definition": "The government body tests or evaluates its AI models under an agreement or with access it gave, as the body's own page records.",
+   "vocab:registryKey": "tests-models-of",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:governmentTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:GovernmentBody"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:GovernmentTie"
    }
   },
   {

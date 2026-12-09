@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/510e85c8-71b8-4482-99d9-822df9673da5.jsonld",
+ "@type": [
+  "vocab:GovernmentTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "510e85c8-71b8-4482-99d9-822df9673da5",
+ "relation": "vocab:contractedWith",
+ "relationLabel": "contracted with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ddebd74e-3a6e-4598-bf76-5e7fcd1439b2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.nbcnews.com/tech/tech-news/anthropic-google-openai-xai-granted-200-million-ai-work-defense-depart-rcna218733",
+   "note": "News report (CNBC, republished by NBC News); Google's own announcement was not found. A ceiling is the most that can be paid, not an amount spent.",
+   "quote": "granting contract awards of up to $200 million for artificial intelligence development at Anthropic, Google, OpenAI and xAI",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-07-14",
+  "@type": "xsd:date"
+ }
+}

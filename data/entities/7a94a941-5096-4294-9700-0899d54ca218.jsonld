@@ -1,0 +1,41 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a94a941-5096-4294-9700-0899d54ca218.jsonld",
+ "@type": [
+  "vocab:GovernmentBody",
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "7a94a941-5096-4294-9700-0899d54ca218",
+ "siteId": "gov-us-caisi",
+ "label": "Center for AI Standards and Innovation (CAISI; the US AI Safety Institute until June 2025)",
+ "source": "https://www.nist.gov/caisi",
+ "jurisdiction": "US",
+ "website": "https://www.nist.gov/caisi",
+ "partOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/010d0b85-770a-40a5-9e45-d07f6c4b1816.jsonld"
+  }
+ ],
+ "testsModelsOf": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
+  }
+ ],
+ "hasGovernmentTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0684d5c9-bf45-44cf-bfd8-1d0251dff910.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2fe1a2c0-807f-4c45-b063-efd34b6b009c.jsonld"
+  }
+ ],
+ "hasOrganizationalUnit": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bc5cfab2-bea8-4335-8721-677f859255d2.jsonld"
+  }
+ ]
+}

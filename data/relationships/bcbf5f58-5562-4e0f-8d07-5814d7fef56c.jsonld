@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bcbf5f58-5562-4e0f-8d07-5814d7fef56c.jsonld",
+ "@type": [
+  "vocab:GovernmentTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "bcbf5f58-5562-4e0f-8d07-5814d7fef56c",
+ "relation": "vocab:contractedWith",
+ "relationLabel": "contracted with",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ddebd74e-3a6e-4598-bf76-5e7fcd1439b2.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.anthropic.com/news/anthropic-and-the-department-of-defense-to-advance-responsible-ai-in-defense-operations",
+   "note": "Prototype agreement to develop frontier AI for national security, announced by Anthropic. A ceiling is the most that can be paid, not an amount spent.",
+   "quote": "has awarded Anthropic a two-year prototype other transaction agreement with a $200 million ceiling.",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2025-07-14",
+  "@type": "xsd:date"
+ }
+}

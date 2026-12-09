@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2fe1a2c0-807f-4c45-b063-efd34b6b009c.jsonld",
+ "@type": [
+  "vocab:GovernmentTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "2fe1a2c0-807f-4c45-b063-efd34b6b009c",
+ "relation": "vocab:testsModelsOf",
+ "relationLabel": "tests models of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/7a94a941-5096-4294-9700-0899d54ca218.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.nist.gov/news-events/news/2024/08/us-ai-safety-institute-signs-agreements-regarding-ai-safety-research",
+   "note": "Agreement signed by the US AI Safety Institute, renamed CAISI in June 2025; it gives the institute access to new models before and after public release.",
+   "quote": "announced agreements that enable formal collaboration on AI safety research, testing and evaluation with both Anthropic and OpenAI",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-08-29",
+  "@type": "xsd:date"
+ }
+}

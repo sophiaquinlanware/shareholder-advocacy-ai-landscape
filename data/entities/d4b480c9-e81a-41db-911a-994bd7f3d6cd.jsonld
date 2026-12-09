@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4b480c9-e81a-41db-911a-994bd7f3d6cd.jsonld",
+ "@type": [
+  "vocab:GovernmentBody",
+  "cids:Organization",
+  "schema:GovernmentOrganization"
+ ],
+ "uuid": "d4b480c9-e81a-41db-911a-994bd7f3d6cd",
+ "siteId": "gov-us-gsa",
+ "label": "General Services Administration",
+ "source": "https://www.gsa.gov/",
+ "jurisdiction": "US",
+ "website": "https://www.gsa.gov/",
+ "contractedWith": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld"
+  }
+ ],
+ "hasGovernmentTie": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1ee8cefa-d5c1-44dd-b4ef-e7bacee01c60.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/38341551-289b-41dc-a9fc-13e47b41cffd.jsonld"
+  },
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a6a16e46-3c22-407c-8864-bc657c77a357.jsonld"
+  }
+ ]
+}
