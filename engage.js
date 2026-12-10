@@ -84,6 +84,7 @@
       </details>
       <p class="ticker" id="eg-loadnote" role="status"></p>`;
     const f = el.querySelector("#eg-form");
+    window.companySearch(f.querySelector('select[name="company"]'), "eg-co-q");
     const box = el.querySelector(".eg-post");
     const mount = () => { if (box.open && window.BOARD_LIVE) window.BOARD_LIVE.mountAccount(document.getElementById("eg-acct")); };
     box.addEventListener("toggle", mount);

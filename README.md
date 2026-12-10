@@ -34,4 +34,9 @@ The site is built so stewardship teams can find each other and see the whole lan
 - The site informs. It does not coordinate votes.
 - People are listed with public professional details only.
 
+## Copyright
+
+© 2026 Sophia Ware. All rights reserved. The code is public to read, not to reuse: copying, adapting or republishing
+the code, design, graphs or original text needs written permission. See [LICENSE](LICENSE).
+
 Built by Sophia Ware.

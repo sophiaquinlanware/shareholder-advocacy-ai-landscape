@@ -4,7 +4,7 @@
 // Every figure carries its own title, count, dates, key and source, so a screenshot stands alone.
 (function () {
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const SITE = "Shareholder advocacy towards responsible AI, sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape";
+  const SITE = "© 2026 Sophia Ware, Shareholder advocacy towards responsible AI, sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape";
   const src = (t) => `<p class="fig-src">Source: ${t} Figure: ${esc(SITE)}.</p>`;
   const a = (url, label) => `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`;
   const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim() || "#1f4e98";

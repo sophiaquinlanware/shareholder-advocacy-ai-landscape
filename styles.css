@@ -1845,3 +1845,9 @@ p.bd-oneline { max-width: none; }
 .pl-share-row { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .pl-share-row > p { margin: 0; }
 .pl-share-row + .pl-share-row { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* Company type-to-search (app.js companySearch): the note takes no room until it has something to say. */
+.co-search-note:empty { display: none; }
+.pl-controls label, .eg-grid label { position: relative; }
+.pl-controls select.visually-hidden, .eg-form select.visually-hidden { min-width: 0; width: 1px; height: 1px; padding: 0; border: 0; bottom: 0; left: 0; }
+.pl-controls select:not(.visually-hidden) { min-height: 38px; }

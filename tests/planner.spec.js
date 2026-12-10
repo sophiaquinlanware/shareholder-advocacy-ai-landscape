@@ -21,7 +21,9 @@ test("the planner opens blank, and a plan shows its parts", async ({ page }, inf
 
 test("changing the company or ask redraws the plan and keeps it in the address", async ({ page }) => {
   await open(page);
-  await page.selectOption("#pl-co", { label: "Alphabet (GOOGL)" });
+  await page.fill("#pl-co-q", "alphabet");
+  await page.press("#pl-co-q", "Enter");
+  await expect(page.locator("#pl-co-q")).toHaveValue("Alphabet (GOOGL)");
   await page.selectOption("#pl-ask", "ask-dc-water");
   await expect(page.locator("#pl-h-time")).toContainText("Alphabet");
   await expect(page).toHaveURL(/plan=alphabet~ask-dc-water/);
@@ -182,4 +184,31 @@ test("Plan an engagement shows one Next link; the section's Visual lab link retu
   await expect(page.locator("#grp-plan > .next-section")).toBeHidden();
   await page.click("#tabbtn-simulate");
   await expect(page.locator("#grp-plan > .next-section")).toBeVisible();
+});
+
+test("type a company by name, ticker or a brand it owns; an unclear entry says so and changes nothing", async ({
+  page,
+}) => {
+  await open(page, "?plan=microsoft~ask-dc-climate-energy");
+  const q = page.locator("#pl-co-q"),
+    pick = page.locator("#pl-co"),
+    note = page.locator("#pl-co-q-note");
+  await expect(q).toHaveValue("Microsoft (MSFT)");
+  for (const [typed, id] of [
+    ["nvda", "nvidia"],
+    ["google", "alphabet"],
+    ["facebook", "meta-platforms"],
+  ]) {
+    await q.fill(typed);
+    await q.press("Enter");
+    await expect(pick).toHaveValue(id);
+  }
+  await q.fill("al");
+  await q.press("Enter");
+  await expect(note).toContainText("companies match");
+  await q.fill("zzz");
+  await q.press("Enter");
+  await expect(note).toHaveText("No company by that name on this site.");
+  await expect(pick).toHaveValue("meta-platforms");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

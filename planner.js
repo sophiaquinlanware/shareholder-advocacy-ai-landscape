@@ -555,10 +555,12 @@
     const filings = D.proposals.filter((p) => p.ask_id === S.ask).length;
     if (status) status.textContent = `Plan for ${c.name}, ${askOf(S.ask).label}: ${plural(filings, "filing")} of this ask in this dataset.`;
   }
+  let coSearch = null; // the type-to-search box over #pl-co (app.js companySearch)
   function sync(focus, write = true) {
     const cm = document.getElementById("pl-copy-msg");
     if (cm) cm.textContent = ""; // a copied link belongs to the previous plan
     ["pl-co", "pl-ask", "pl-mine"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = { "pl-co": S.co, "pl-ask": S.ask, "pl-mine": S.mine }[id] || ""; });
+    if (coSearch) coSearch.show();
     const mq = document.getElementById("pl-mine-q");
     if (mq && document.activeElement !== mq) mq.value = S.mine && idx.nodes.has(S.mine) ? idx.nodes.get(S.mine).label : "";
     visit.set(PLAN, { co: S.co, ask: S.ask, mine: S.mine });
@@ -696,6 +698,7 @@
       </section>
       <p class="next-section"><a id="pl-next" href="#mapeng">Next: put this engagement on the map →</a></p>`;
     document.getElementById("pl-co").addEventListener("change", (e) => { S.co = e.target.value; sync(); });
+    coSearch = window.companySearch(document.getElementById("pl-co"), "pl-co-q");
     // Suggest this plan for the Prediction board, posted from the page once signed in.
     const box = document.getElementById("pl-board-box");
     if (box) {

@@ -38,7 +38,7 @@ const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 // Figure frame (owner, 2026-11-26: "have it so that this visual could be screenshotted and all relevant info is
 // there"): every chart sits in a figure box with a title, a subtitle naming the measure, count and years, its key,
 // and a source line naming the site.
-const FIG_SITE = "Shareholder advocacy towards responsible AI, sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape";
+const FIG_SITE = "© 2026 Sophia Ware, Shareholder advocacy towards responsible AI, sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape";
 window.figHead = (title, sub) => `<div class="fig-head"><p class="fig-title">${esc(title)}</p>${sub ? `<p class="fig-sub">${esc(sub)}</p>` : ""}</div>`;
 window.figSource = (source) => `<p class="fig-src">Source: ${esc(source)} ${esc(FIG_SITE)}.</p>`;
 window.yearSpan = (isos) => {
@@ -332,6 +332,46 @@ function renderCompany() {
   if (b) b.addEventListener("change", (e) => { F.basis = e.target.value; fill(); });
   fill();
 }
+// Type-to-search for a company select (owner, 2026-12-10: "type in your company and it pulls up so people don't have
+// to scroll"). The select stays as the stored value, hidden; the box above it suggests and picks from its options.
+const CO_ALSO = { alphabet: "Google, YouTube", "meta-platforms": "Facebook, Instagram", snap: "Snapchat" };
+window.companySearch = (select, id) => {
+  const opts = [...select.options].filter((o) => o.value).map((o) => {
+    const c = (DATA.companies || []).find((x) => x.id === o.value || x.ticker === o.value) || {};
+    const also = CO_ALSO[c.id] || "";
+    const names = [o.text, c.name || "", c.ticker || "", ...also.split(", ")].filter(Boolean).map((x) => x.toLowerCase());
+    return { value: o.value, text: o.text, also, names };
+  });
+  const q = document.createElement("input"), dl = document.createElement("datalist"), note = document.createElement("span");
+  Object.assign(q, { type: "search", id, autocomplete: "off", placeholder: "Type a company name or ticker" });
+  dl.id = `${id}-list`;
+  q.setAttribute("list", dl.id);
+  q.setAttribute("aria-describedby", `${id}-note`);
+  dl.innerHTML = opts.map((o) => `<option value="${esc(o.text)}"${o.also ? ` label="${esc(o.also)}"` : ""}></option>`).join("");
+  Object.assign(note, { id: `${id}-note`, className: "ticker co-search-note" });
+  note.setAttribute("role", "status");
+  select.before(q, dl);
+  select.after(note);
+  select.classList.add("visually-hidden");
+  select.tabIndex = -1;
+  select.setAttribute("aria-hidden", "true");
+  const show = () => { const o = opts.find((x) => x.value === select.value); q.value = o ? o.text : ""; note.textContent = ""; };
+  const set = (v) => { const same = select.value === v; select.value = v; show(); if (!same) select.dispatchEvent(new Event("change", { bubbles: true })); };
+  const choose = () => {
+    const v = q.value.trim().toLowerCase();
+    if (!v) return set("");
+    const exact = opts.find((o) => o.names.includes(v));
+    const near = exact ? [exact] : opts.filter((o) => o.names.some((n) => n.includes(v)));
+    if (near.length === 1) return set(near[0].value);
+    note.textContent = near.length ? `${near.length} companies match. Keep typing or pick one from the list.` : "No company by that name on this site.";
+  };
+  q.addEventListener("change", choose);
+  q.addEventListener("input", () => { note.textContent = ""; if (opts.some((o) => o.text === q.value)) choose(); });
+  q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); choose(); } });
+  q.addEventListener("focus", () => q.select());
+  show();
+  return { show };
+};
 function factRow(label, obj) {
   return obj && obj.text ? `<div><dt>${esc(label)}</dt><dd>${esc(obj.text)}${src(obj.url)}</dd></div>` : `<div><dt>${esc(label)}</dt><dd><span class="unverified">source pending</span></dd></div>`;
 }
@@ -587,8 +627,8 @@ function renderFeed() {
       g.append("path").attr("transform", "translate(6,-4)").attr("d", d3.symbol(d3[symbolName(topicStyle(t).shape)], 50)()).attr("fill", topicColor(t));
       g.append("text").attr("x", 16).attr("y", 0).attr("font-size", 11.5).attr("fill", ink).text(t);
     });
-    const src1 = "Source: company 8-K Item 5.07 vote counts.", src2 = "Shareholder advocacy towards responsible AI, sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape";
-    if (narrow) lines([src1, "Shareholder advocacy towards responsible AI", "sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape"], H - 32, 10, soft, 14);
+    const src1 = "Source: company 8-K Item 5.07 vote counts.", src2 = "© 2026 Sophia Ware, Shareholder advocacy towards responsible AI, sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape";
+    if (narrow) lines([src1, "© 2026 Sophia Ware, Shareholder advocacy towards responsible AI", "sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape"], H - 32, 10, soft, 14);
     else lines([`${src1} ${src2}`], H - 4, 10.5, soft, 0);
     // Spread marks that share a meeting date so none hide behind another.
     const byDate = d3.group(pts, (p) => p.meeting_date);
