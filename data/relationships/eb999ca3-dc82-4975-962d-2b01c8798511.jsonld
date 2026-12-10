@@ -1,0 +1,19 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/eb999ca3-dc82-4975-962d-2b01c8798511.jsonld",
+ "@type": [
+  "vocab:OrganizationalUnit",
+  "vocab:Relationship"
+ ],
+ "uuid": "eb999ca3-dc82-4975-962d-2b01c8798511",
+ "relation": "vocab:partOf",
+ "relationLabel": "part of",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d4d3f0d7-e814-497b-8895-9508374482c6.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8dd3431b-b4dc-4092-b9fd-298da7ae20e2.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "http://www.caict.ac.cn/english/"
+  }
+ ]
+}

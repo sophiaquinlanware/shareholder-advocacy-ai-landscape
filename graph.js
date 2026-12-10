@@ -131,6 +131,23 @@
     const ids = new Set(nodes.map((n) => n.id));
     const links = G.edges.filter((e) => ids.has(e.source) && ids.has(e.target))
       .map((e) => ({ ...e, relation: e.type }));
+    // A company or lab that signed a government-led agreement (Seoul commitments, EU code of practice, White House
+    // commitments) is engaging that government, so Connections, which hides the agreements themselves, draws a line
+    // from the signer to the body that issued it (owner, 2026-12-09). Built from two sourced edges, signed and issued.
+    const byId = new Map(nodes.map((n) => [n.id, n]));
+    const issuers = new Map();
+    for (const e of G.edges) if (e.type === "issued" && byId.has(e.source)) (issuers.get(e.target) || issuers.set(e.target, []).get(e.target)).push(e.source);
+    const seenVia = new Set();
+    for (const e of G.edges) {
+      const pol = byId.get(e.target), who = byId.get(e.source);
+      if (!(e.type === "signed" || e.type === "acted in") || !pol || pol.type !== "policy" || !who || !(who.type === "company" || who.type === "lab")) continue;
+      for (const gov of issuers.get(e.target) || []) {
+        const k = `${e.source}|${gov}|${e.target}`;
+        if (seenVia.has(k)) continue;
+        seenVia.add(k);
+        links.push({ source: e.source, target: gov, type: e.type === "signed" ? "signed an agreement issued by" : "took part in an initiative of", relation: e.type === "signed" ? "signed an agreement issued by" : "took part in an initiative of", layer: "organizations", via: e.target, source_url: e.source_url, quote: e.quote, date: e.date || pol.date, note: `Through: ${pol.label}.`, derived: true });
+      }
+    }
     return { nodes, links };
   }
 
@@ -1239,7 +1256,7 @@
     return ["all", "active", "past"].map((k) => `<button type="button" data-pstatus="${k}" aria-pressed="${(state.pstatus || "all") === k}">${lab[k]} (${n[k]})</button>`).join("");
   }
   const MODE_NOTE = {
-    connections: "Sourced relationships: shareholdings, coalition memberships, co-filings, employment, company–lab ownership and supply ties, and the government bodies that set AI policy, each tied to the body it sits under and to the companies and labs it contracts with, funds, owns shares in or tests. Proposals, and the laws and rules those bodies issued, appear in the Proposals view.",
+    connections: "Sourced relationships: shareholdings, coalition memberships, co-filings, employment, company–lab ownership and supply ties, and the government bodies that set AI policy, each tied to the body it sits under and to the companies and labs it contracts with, funds, owns shares in or tests, and to the companies and labs that signed an agreement it issued. Proposals, and the laws and rules those bodies issued, appear in the Proposals view.",
     proposals: "AI shareholder proposals by company, with lead filers, co-filers and exempt solicitations for or against. Active: on a ballot not yet held. Past: voted, withdrawn or excluded. A past proposal's line to its company is green if the company committed to act (and the proposal was withdrawn) or it won a majority, and red if it was voted on and not adopted (under 50% support).",
   };
   // Switch the graph between its two views; the layout is rebuilt so it only uses that view's links.
