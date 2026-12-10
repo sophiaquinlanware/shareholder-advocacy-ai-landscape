@@ -176,21 +176,28 @@
       ? `<ul>${labList.slice(0, 4).map(([id, types]) => `<li>${esc(labName(id))} (${esc(types.join(", "))})</li>`).join("")}${labList.length > 4 ? `<li>and ${labList.length - 4} more</li>` : ""}</ul><span class="ticker">A proposal here can reach ${labList.length === 1 ? "that lab" : "these labs"} through ${esc(c.name)}.</span>`
       : `No sourced tie from ${esc(c.name)} to a frontier lab in this dataset.`;
     return `<section class="pl-card pl-wide pl-focus" aria-labelledby="pl-h-focus"><h3 id="pl-h-focus">Your engagement: ${esc(askOf(ask).label)} at ${esc(c.name)}</h3>
-      <p class="status-note pl-focus-sub">What the record shows for the ask and company you chose: past results, who is involved, policy and public opinion.</p>
+      <p class="status-note pl-focus-sub">What the record shows for the ask and company you chose, in three parts: its track record, who is involved, and the policy and public opinion around it.</p>
+      <section class="pl-band"><h4 class="pl-band-h">Track record</h4>
       <dl class="pl-focus-grid">
         <div><dt>Record of this ask</dt><dd><span class="ticker">At every company in this dataset, not only ${esc(c.name)}.</span><ul>
           <li>${plural(me.n, "proposal")} filed</li>
           <li>${me.votes ? `${me.votes} went to a shareholder vote; median ${pct(me.med)} of votes cast in favor` : "None has gone to a shareholder vote yet"}</li>
           <li>${me.wins} ended in a company commitment or a majority vote</li></ul>${jump("pl-h-rec", "Details")}</dd></div>
+        <div><dt>Support over time</dt><dd>${trend}</dd></div>
+        <div><dt>This ask at other companies</dt><dd>${othersLine}</dd></div>
         <div><dt>Related asks with a stronger record</dt><dd><span class="ticker">Same counts, at every company.</span>${related.length ? `<ul>${related.map(({ a, x }) => `<li><a href="#planner" class="pl-ask" data-ask="${esc(a.id)}">${esc(a.label)}</a>: ${esc(statText(x))}</li>`).join("")}</ul>` : "None in this dataset: this ask has the strongest record among related asks."}</dd></div>
+      </dl></section>
+      <section class="pl-band"><h4 class="pl-band-h">Who is involved</h4>
+      <dl class="pl-focus-grid">
         <div><dt>Already working on it</dt><dd>${orgs.length ? `<ul>${orgs.map((o) => `<li>${esc(o.name)}</li>`).join("")}</ul>${jump("pl-h-who", "All investors and advocacy groups")}` : "No filer on file for this ask or at this company."}</dd></div>
         <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? `<ul>${holders.map((h) => `<li>${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}</li>`).join("")}</ul>` : "None reported in this dataset."}</dd></div>
-        <div><dt>This ask at other companies</dt><dd>${othersLine}</dd></div>
-        <div><dt>Support over time</dt><dd>${trend}</dd></div>
         <div><dt>Frontier labs this company is tied to</dt><dd>${labsLine}</dd></div>
-        <div><dt>Public opinion (polls)</dt><dd>${polls.length ? `<ul>${polls.map((p) => `<li class="pl-poll"><strong>${esc(p.result)}</strong> <span class="ticker">${esc(p.population || "")}${p.n ? `, n = ${Number(p.n).toLocaleString("en-US")}` : ""}; ${esc(p.pollster)}, fieldwork from ${esc(fmtMonth(p.fielded))}</span>${src(p.url)}${p.fit_note ? `<span class="note">${esc(p.fit_note)}</span>` : ""}</li>`).join("")}</ul>` : ((D.opinion && D.opinion.not_found) || {})[ask] ? esc(D.opinion.not_found[ask]) : "No sourced poll on file for this ask yet."}</dd></div>
+      </dl></section>
+      <section class="pl-band"><h4 class="pl-band-h">Policy and public opinion</h4>
+      <dl class="pl-focus-grid">
         <div class="pl-policy-env"><dt>Policy environment</dt><dd>${policyEnv(ask)}</dd></div>
-      </dl>
+        <div><dt>Public opinion (polls)</dt><dd>${polls.length ? `<ul>${polls.map((p) => `<li class="pl-poll"><strong>${esc(p.result)}</strong> <span class="ticker">${esc(p.population || "")}${p.n ? `, n = ${Number(p.n).toLocaleString("en-US")}` : ""}; ${esc(p.pollster)}, fieldwork from ${esc(fmtMonth(p.fielded))}</span>${src(p.url)}${p.fit_note ? `<span class="note">${esc(p.fit_note)}</span>` : ""}</li>`).join("")}</ul>` : ((D.opinion && D.opinion.not_found) || {})[ask] ? esc(D.opinion.not_found[ask]) : "No sourced poll on file for this ask yet."}</dd></div>
+      </dl></section>
       <p class="note">Computed by this site from the records on this page. A record shows what has happened, not what will; this is not a recommendation.</p>
     </section>`;
   }

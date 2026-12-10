@@ -1,10 +1,28 @@
 // Lens Phase 3 (Individual investor): a list of upcoming AI proposals first, the graph on request,
 // fund votes from Form N-PX, and plain-language definitions in this lens only. Live data, fixed clock.
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 const TODAY = new Date("2026-11-25T17:00:00Z"); // noon US Eastern
 
+// The clock is fixed at November 25, 2026, before Microsoft's December 8 meeting: its proposals are shown as they
+// stood then (later results are in data/graph.json).
+function asOfToday(file) {
+  const D = JSON.parse(readFileSync(`data/${file}.json`, "utf8"));
+  for (const n of file === "graph" ? D.nodes : D.proposals) {
+    if ((file === "proposals" || n.type === "proposal") && n.meeting_date > "2026-11-25" && n.status === "voted") {
+      n.status = "upcoming";
+      delete n.support_pct;
+      delete n.results_url;
+    }
+  }
+  return JSON.stringify(D);
+}
 async function openFeed(page, query = "?lens=individual") {
+  for (const file of ["graph", "proposals"]) {
+    const body = asOfToday(file);
+    await page.route(`**/data/${file}.json*`, (r) => r.fulfill({ status: 200, contentType: "application/json", body }));
+  }
   await page.clock.setFixedTime(TODAY);
   await page.goto(`/index.html${query}#network`);
   await page.waitForLoadState("networkidle");

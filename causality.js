@@ -128,7 +128,7 @@
     // In the fitted chain, room at the left too, for the first event's label.
     const LPAD = fitMonths ? 150 : 0;
     const STEP = fitMonths ? Math.max(84, ((box.clientWidth || 900) - RPAD - LPAD - 40) / fitMonths.length) : 0;
-    const W = fitMonths ? Math.max(box.clientWidth || 900, fitMonths.length * STEP + RPAD + LPAD + 40) : Math.max(box.clientWidth || 900, 720, ev.length * 20) + RPAD; // 20px per event (owner, 2026-12-10: "more smushed timeline-wise")
+    const W = fitMonths ? Math.max(box.clientWidth || 900, fitMonths.length * STEP + RPAD + LPAD + 40) : Math.max(box.clientWidth || 900, 720, ev.length * 10) + RPAD; // 10px per event (owner, 2026-12-10: "more smushed", then "condense even more")
     // Only lanes that hold events in the current view take space.
     const lanes = LANES.filter((l) => ev.some((e) => e.lane === l.key));
     const dates = ev.map((e) => new Date(e.date));

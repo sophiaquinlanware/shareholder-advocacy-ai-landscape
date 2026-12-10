@@ -187,7 +187,9 @@
     return 4 + Math.min(18, deg * 2.8);
   }
   const radius = (n) => {
-    const r = state.ctx ? lens().size(n, state.ctx) : null;
+    const r0 = state.ctx ? lens().size(n, state.ctx) : null;
+    // Posted engagements are drawn large enough to stand out from the record they join (owner, 2026-12-10).
+    const r = n.posted ? Math.max(r0 == null ? baseRadius(n) : r0, n.kind === "proposal" ? 9 : 7) : r0;
     return (r == null ? baseRadius(n) : r) * state.cfg.nodeScale;
   };
 
@@ -215,17 +217,21 @@
   // Proposals view: a vertical axis of the Effects of AI areas (owner, 2026-12-10: "put a vertical axis that represents
   // the effects of AI these people are engaging with"). Each proposal sits in the row of its ask's area (data/asks.json
   // category); a proposal with no recurring ask sits in the last row. Order and names follow the Effects of AI section.
+  // The same names, in the same order, as the Effects of AI section (data/ai_effects.json areas; owner, 2026-12-10:
+  // "make sure the effects you're graphing are aligned with the Effects of AI page").
   const EFFECT_ROWS = [
-    { id: "frontier-safety", label: "AI safety", full: "AI safety and alignment of frontier models" },
-    { id: "physical-footprint", label: "Data centers", full: "Data centers and the physical footprint" },
-    { id: "people-using-ai", label: "User harms", full: "User harms and misuse" },
-    { id: "customer-use", label: "High-risk use", full: "High-risk deployment: military, surveillance and fossil fuels" },
-    { id: "work-economy", label: "Work", full: "Work and the economy" },
-    { id: "information-democracy", label: "Information", full: "Information ecosystem and democracy" },
-    { id: "governance-accountability", label: "Governance", full: "Corporate governance at AI developers and deployers" },
-    { id: "other", label: "No set ask", full: "Proposals without a recurring ask" },
+    { id: "frontier-safety", label: "AI safety and alignment of frontier models" },
+    { id: "physical-footprint", label: "Data centers and the physical footprint" },
+    { id: "people-using-ai", label: "User harms and misuse" },
+    { id: "customer-use", label: "High-risk deployment: military, surveillance and fossil fuels" },
+    { id: "work-economy", label: "Work and the economy" },
+    { id: "information-democracy", label: "Information ecosystem and democracy" },
+    { id: "governance-accountability", label: "Corporate governance at AI developers and deployers" },
+    { id: "other", label: "Not linked to an Effects of AI area" },
   ];
-  const AXIS_W = 104; // the left strip the effect labels sit in
+  const AXIS_W = 150; // the left strip the effect labels sit in
+  // Wrap a label into lines of about `n` characters (SVG text does not wrap by itself).
+  const wrapWords = (t, n) => String(t).split(" ").reduce((ls, w) => { const last = ls[ls.length - 1]; if (last && (last + " " + w).length <= n) ls[ls.length - 1] = last + " " + w; else ls.push(w); return ls; }, []);
   const areaOfProposal = (d) => {
     if (d.posted && d.area) return d.area;
     const a = (state.ctx.asks || []).find((x) => x.id === d.ask_id);
@@ -304,8 +310,12 @@
     state.axis.selectAll("line.eff-guide").data(on ? state.effRows : []).join("line").attr("class", "eff-guide")
       .attr("x1", AXIS_W - 6).attr("x2", state.size.fullW || width).attr("stroke", cssVar("--g-label-soft")).attr("stroke-opacity", 0.18).attr("stroke-dasharray", "2 4");
     state.axis.selectAll("text.eff").data(on ? state.effRows : []).join("text").attr("class", "eff")
-      .attr("x", 14).attr("y", (r) => (state.zt || d3.zoomIdentity).applyY(r.y * height)).attr("dy", "0.32em").attr("font-size", 11)
-      .text((r) => r.label).append("title").text((r) => r.full);
+      .attr("x", 14).attr("y", (r) => (state.zt || d3.zoomIdentity).applyY(r.y * height)).attr("font-size", 11)
+      .each(function (r) {
+        const lines = wrapWords(r.label, 22);
+        d3.select(this).selectAll("tspan").data(lines).join("tspan").attr("x", 14)
+          .attr("dy", (_, i) => (i ? "1.2em" : `${0.32 - (lines.length - 1) * 0.6}em`)).text((l) => l);
+      });
   }
   // `reuse`: keep the headings' cluster centres from the last call (the nodes haven't moved; only the view has).
   const axisFollow = (reuse) => {
@@ -1496,6 +1506,8 @@
   // A node counts as highlighted when no chip is lit, or its type (or, with category colours on, its proposal
   // category) is lit.
   function isLit(d) {
+    const PR = postedReach();
+    if (PR) return PR.has(d.id);
     const MR = markReach();
     if (MR && !MR.has(d.id)) return false;
     if (MR && !(state.litKinds && state.litKinds.size)) return true;
@@ -1548,6 +1560,7 @@
         if (q) return 0.08;
         // Portfolio: the lines from held companies stand out; the rest go quiet.
         if (reach) return l.source.id === you || l.target.id === you ? 0.95 : isHeld(l.source) || isHeld(l.target) ? 0.6 : 0.03;
+        if (state.postedFocus) return l.posted ? 0.95 : 0.04;
         if (state.litMark) return linkMark(l) === state.litMark ? 0.95 : 0.03;
         if (outcomeColor(l)) return 0.85;
         return isLit(l.source) || isLit(l.target) ? 0.45 : 0.04;
@@ -1778,6 +1791,18 @@
     state.data.links.forEach((l) => { if (linkMark(l) === k) { set.add(l.source.id); set.add(l.target.id); } });
     state.data.nodes.forEach((n) => { if (nodeHasMark(n, k)) set.add(n.id); });
     state.markCache = { key, set };
+    return set;
+  }
+  // Map your engagement (owner, 2026-12-10: "only show faintly the existing ones; the ones people post show bold"):
+  // posted engagements and what they connect to stay lit; the record behind them fades.
+  function postedReach() {
+    if (!state.postedFocus) return null;
+    const key = `${state.dataGen || 0}`;
+    if (state.postedCache && state.postedCache.key === key) return state.postedCache.set;
+    const set = new Set();
+    state.data.nodes.forEach((n) => { if (n.posted) set.add(n.id); });
+    state.data.links.forEach((l) => { if (l.posted) { set.add(l.source.id || l.source); set.add(l.target.id || l.target); } });
+    state.postedCache = { key, set };
     return set;
   }
   function markKey() {
@@ -2806,6 +2831,8 @@
       }
       added += 1;
     }
+    state.postedCache = null;
+    state.markCache = null;
     state.byId = new Map(d.nodes.map((x) => [x.id, x]));
     state.ctx.byId = state.byId;
     state.ctx.cache = {};
@@ -2813,6 +2840,13 @@
     legend(d);
     if (state.drawn) { state.sim.stop(); drawGraph(); }
     return added;
+  };
+  // Map your engagement turns the posted-first look on; the Proposals and Stakeholder tabs turn it off (app.js).
+  window.netPostedFocus = (on) => {
+    if (!state) { window.netWantPostedFocus = on; return; }
+    if (!!state.postedFocus === !!on) return;
+    state.postedFocus = !!on;
+    if (state.drawn) applyStyles();
   };
   // The section's two tabs, Stakeholder graph and Proposals, set the graph's view (app.js).
   window.netMode = (m) => {
@@ -2835,7 +2869,7 @@
     // Default label threshold: the 12th-highest filer's connection count, so about a dozen filers are named.
     const twelfth = data.nodes.find((n) => n.id === [...topFilers].at(-1));
     const defaults = { ...DEFAULTS, labelMin: twelfth ? twelfth.degree || 0 : 0 };
-    state = { data, byId: new Map(data.nodes.map((n) => [n.id, n])), defaults, cfg: loadSettings(defaults), hiddenKinds: new Set(), hiddenLabels: new Set(), query: "", topic: "", year: "", view: "graph", selected: null, hover: null, kbId: null, path: null, gaps: false, hiddenCats: new Set(), litKinds: new Set(), litCats: new Set() };
+    state = { data, byId: new Map(data.nodes.map((n) => [n.id, n])), defaults, cfg: loadSettings(defaults), hiddenKinds: new Set(), hiddenLabels: new Set(), query: "", topic: "", year: "", view: "graph", selected: null, hover: null, kbId: null, path: null, gaps: false, hiddenCats: new Set(), litKinds: new Set(), litCats: new Set(), postedFocus: !!window.netWantPostedFocus };
     state.holdings = loadHoldings();
     state.coverageByAsk = (raw && raw.coverage_by_ask) || {};
     state.lens = initialLens();

@@ -889,6 +889,7 @@ function applyTab(name, focus = false) {
   else if (name === "network") document.getElementById("tab-people").before(net);
   document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.id !== "tab-" + shown && !(name === "mapeng" && p.id === "tab-mapeng"); });
   if (window.netMode && (name === "proposals" || name === "network" || name === "mapeng")) window.netMode(name === "network" ? "connections" : "proposals");
+  if (window.netPostedFocus && (name === "proposals" || name === "network" || name === "mapeng")) window.netPostedFocus(name === "mapeng");
   if (name === "mapeng" && window.ENGAGE) window.ENGAGE.render();
   // People who added themselves on Map your engagement: fetched only when People is opened.
   if (name === "people" && window.ENGAGE && window.peopleRefresh) window.ENGAGE.load().then(() => window.peopleRefresh());

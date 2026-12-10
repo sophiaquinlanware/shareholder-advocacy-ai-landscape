@@ -1304,7 +1304,15 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 .pl-mx-do .pl-mx.pl-target { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
 /* Where to focus */
 .pl-focus { border-left: 4px solid var(--blue-1); }
-.pl-focus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 28px; margin: 8px 0 6px; }
+/* The engagement card in three bands (owner, 2026-12-10: "confusing ... a lot of white space ... make it more structured"):
+   each band is one row of cells divided by thin rules, so no cell leaves an empty gap below a short neighbour. */
+.pl-band { padding: 10px 0 2px; }
+.pl-band:first-of-type { margin-top: 4px; }
+.pl-band-h { margin: 0 0 10px; font: 600 14px var(--sans); color: var(--ink); }
+/* Adapts to any content: cells sit side by side while they fit and wrap when they don't; the 1px gaps over a
+   line-coloured background draw the same rules around every cell however many there are. */
+.pl-focus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 0 0 8px; }
+.pl-focus-grid > div { background: var(--surface); padding: 10px 14px; min-width: 0; }
 .pl-focus-grid dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: 0 0 4px; }
 .pl-focus-grid dd { margin: 0; line-height: 1.5; }
 .pl-focus-grid ul { margin: 0; padding-left: 18px; }

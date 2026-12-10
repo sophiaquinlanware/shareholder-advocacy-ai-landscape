@@ -6,9 +6,23 @@ import { expect, test } from "@playwright/test";
 
 const TODAY = new Date("2026-11-25T17:00:00Z"); // noon US Eastern
 
+// The clock is fixed at November 25, 2026: meetings after it show as they stood then (later results are in the data).
+function asOfToday(G) {
+  for (const n of G.nodes) {
+    if (n.type === "proposal" && n.meeting_date > "2026-11-25" && n.status === "voted") {
+      n.status = "upcoming";
+      delete n.support_pct;
+      delete n.support_note;
+      delete n.results_url;
+    }
+  }
+  return G;
+}
+
 function fixture() {
   const G = JSON.parse(readFileSync("data/graph.json", "utf8"));
   const node = (id) => G.nodes.find((n) => n.id === id);
+  asOfToday(G);
   Object.assign(node("msft-2026-climate-ai-dc"), {
     filing_deadline: "2027-01-15",
     filing_deadline_source: "https://www.sec.gov/test-deadline",
@@ -42,10 +56,8 @@ function fixture() {
 
 async function open(page, { fixtureData = true, query = "?lens=impact" } = {}) {
   await page.clock.setFixedTime(TODAY);
-  if (fixtureData) {
-    const G = fixture();
-    await page.route("**/data/graph.json*", (route) => route.fulfill({ json: G }));
-  }
+  const G = fixtureData ? fixture() : asOfToday(JSON.parse(readFileSync("data/graph.json", "utf8")));
+  await page.route("**/data/graph.json*", (route) => route.fulfill({ json: G }));
   await page.goto(`/index.html${query}#network`);
   await page.waitForLoadState("networkidle");
   await page.waitForSelector("#net-lens input:checked", { state: "attached" });
