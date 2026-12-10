@@ -93,7 +93,7 @@
   const KEEP_TABLE = ".vc-heat, .cv-table, #fv-table, .pw-routes-t, .net-list table";
   function cardify(table) {
     if (table.matches(KEEP_TABLE) || table.closest("#fv-table")) return;
-    const heads = [...table.querySelectorAll("thead th")].map((th) => th.textContent.replace(/[↑↓↕]/g, "").trim());
+    const heads = [...table.querySelectorAll("thead th")].map((th) => { const k = th.cloneNode(true); k.querySelectorAll(".th-dir").forEach((d) => d.remove()); return k.textContent.replace(/[↑↓↕]/g, "").trim(); });
     if (!heads.length || heads.length > 8) return;
     table.classList.add("as-cards");
     table.querySelectorAll("tbody tr").forEach((tr) => [...tr.children].forEach((td, i) => { if (heads[i] && !td.dataset.col) td.dataset.col = heads[i]; }));

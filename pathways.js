@@ -172,10 +172,12 @@
   }
   const cellAsks = (r) => {
     const n = (k) => (r.inScope ? ` <span class="ticker">(${k} filed here)</span>` : "");
-    const other = r.inScope && r.other.length ? `<li><details class="pw-more"><summary>Other AI proposals here (${r.other.length})</summary>${r.other.map((p) => extLink(p.proxy_url, `${p.title} (${p.year})`)).join("; ")}</details></li>` : "";
+    // Two folds of the same shape (owner, 2026-12-09: "consistency where you either have bullets or not"): each
+    // summary line has no bullet, and each opens to a bulleted list.
+    const other = r.inScope && r.other.length ? `<details class="pw-more pw-asks-d"><summary>Other AI proposals here (${r.other.length})</summary><ul class="pw-asks">${r.other.map((p) => `<li>${extLink(p.proxy_url, `${p.title} (${p.year})`)}</li>`).join("")}</ul></details>` : "";
     const filed = r.related.reduce((t, a) => t + a.n, 0);
     const head = `${r.related.length} related ask${r.related.length === 1 ? "" : "s"}${r.inScope ? `, ${filed} proposal${filed === 1 ? "" : "s"} filed here` : ""}`;
-    return `<details class="pw-more pw-asks-d"><summary>${head}</summary><ul class="pw-asks">${r.related.map((a) => `<li>${esc(a.label)}${n(a.n)}</li>`).join("")}</ul></details>${other ? `<ul class="pw-asks">${other}</ul>` : ""}`;
+    return `<details class="pw-more pw-asks-d"><summary>${head}</summary><ul class="pw-asks">${r.related.map((a) => `<li>${esc(a.label)}${n(a.n)}</li>`).join("")}</ul></details>${other}`;
   };
   // Dual-class at company level: any proposal at that company whose support note says so.
   const isDualNote = (p) => /dual|multi-class|class b/i.test(p.support_note || "") && !/single class/i.test(p.support_note || "");

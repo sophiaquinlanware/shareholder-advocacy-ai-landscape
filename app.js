@@ -83,9 +83,16 @@ function sortableTable(cols, rows, state, rowAttrs = () => "") {
     if (!c.sortValue) return `<th scope="col"${c.cls ? ` class="${c.cls}"` : ""}>${esc(c.label)}</th>`;
     const active = c.key === state.key;
     const sort = active ? (state.dir === "asc" ? "ascending" : "descending") : "none";
-    const arrow = active ? (state.dir === "asc" ? "↑" : "↓") : "↕";
+    // Owner, 2026-12-09 ("this arrow thing isn't clear what direction"): the sorted column says its order in words
+    // (A to Z, high to low, earliest first); other columns carry no arrow, only a dotted underline that marks them
+    // as clickable and a tooltip.
+    const sample = rows.length ? c.sortValue(rows[0]) : 0;
+    const kind = typeof sample === "number" ? "num" : /^\d{4}-\d{2}/.test(String(sample)) ? "date" : "text";
+    const WORDS = { num: ["low to high", "high to low"], date: ["earliest first", "latest first"], text: ["A to Z", "Z to A"] };
+    // A column may name its own order (pathways: "tie group, customer first"); the words after the comma are shown.
+    const dirText = !active ? "" : c.say ? String(c.say[state.dir === "asc" ? 0 : 1]).split(", ").slice(1).join(", ") || c.say[state.dir === "asc" ? 0 : 1] : WORDS[kind][state.dir === "asc" ? 0 : 1];
     // aria-sort only on the column the table is sorted by (on every column it reads as noise).
-    return `<th scope="col"${active ? ` aria-sort="${sort}"` : ""}${c.cls ? ` class="${c.cls}"` : ""}><button type="button" class="th-sort" data-sort="${esc(c.key)}">${esc(c.label)} <span aria-hidden="true">${arrow}</span></button></th>`;
+    return `<th scope="col"${active ? ` aria-sort="${sort}"` : ""}${c.cls ? ` class="${c.cls}"` : ""}><button type="button" class="th-sort${active ? " on" : ""}" data-sort="${esc(c.key)}" title="${active ? `Sorted ${dirText}; select to reverse` : `Sort by ${esc(c.label)}`}">${esc(c.label)}${active ? ` <span class="th-dir" aria-hidden="true">${state.dir === "asc" ? "↑" : "↓"} ${dirText}</span>` : ""}</button></th>`;
   }).join("");
   const body = sorted.map((r) => `<tr ${rowAttrs(r)}>${cols.map((c) => `<td${c.cls ? ` class="${c.cls}"` : ""}>${c.render(r)}</td>`).join("")}</tr>`).join("");
   return `<table><thead><tr>${head}</tr></thead><tbody>${body || `<tr><td colspan="${cols.length}">No matches.</td></tr>`}</tbody></table>`;
