@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2d725b66-ada4-48b4-9ae9-80f0513fd538.jsonld",
+ "@type": [
+  "vocab:Filing",
+  "vocab:Relationship"
+ ],
+ "uuid": "2d725b66-ada4-48b4-9ae9-80f0513fd538",
+ "relation": "vocab:coFiler",
+ "relationLabel": "co-filer",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/cd9cd847-b9de-4e2d-aaec-b755616bcbf6.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e969f4f6-1950-43f6-857f-43bcf260646b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.iccr.org/wp-content/uploads/2024/02/2024-ICCR-Proxy-Resolutions-and-Voting-Guide02.26.24-MED.pdf",
+   "note": "ICCR 2024 Proxy Resolutions and Voting Guide, index (p. 244). Trillium's own exempt solicitation (May 8, 2024) names Mercy Investment Services as co-filer instead; the two sources differ."
+  }
+ ]
+}

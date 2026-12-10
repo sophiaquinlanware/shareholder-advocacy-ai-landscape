@@ -1096,7 +1096,6 @@
      "state": "filed",
      "label": "Filed",
      "by": [
-      "Proxy Impact",
       "NorthStar Asset Management"
      ],
      "co_filers": 2,
@@ -1346,7 +1345,7 @@
      "by": [
       "Trillium Asset Management"
      ],
-     "co_filers": 0,
+     "co_filers": 5,
      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817923000736/lgoog2023_def14a.htm"
     },
     {
@@ -1424,7 +1423,7 @@
      "by": [
       "Trillium Asset Management"
      ],
-     "co_filers": 3,
+     "co_filers": 5,
      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.htm"
     },
     {
@@ -1503,7 +1502,7 @@
    "stage": 1,
    "stage_label": "Concern raised",
    "stage_basis": "a filing",
-   "filer_count": 11,
+   "filer_count": 16,
    "filings": 4,
    "votes": 4,
    "best_support": 17.02,
@@ -3266,9 +3265,10 @@
      "critical": false,
      "date": "2026-12-08",
      "precision": "day",
-     "state": "upcoming",
-     "label": "On the ballot",
-     "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm"
+     "state": "voted",
+     "label": "Voted",
+     "support": 12.08,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
     }
    ],
    "proposals": [
@@ -3281,7 +3281,7 @@
    "stage_basis": "a filing",
    "filer_count": 6,
    "filings": 2,
-   "votes": 1,
+   "votes": 2,
    "best_support": 26.34,
    "ledger_ids": []
   },
@@ -3325,9 +3325,10 @@
      "critical": false,
      "date": "2026-12-08",
      "precision": "day",
-     "state": "upcoming",
-     "label": "On the ballot",
-     "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm"
+     "state": "voted",
+     "label": "Voted",
+     "support": 21.66,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
     }
    ],
    "proposals": [
@@ -3339,8 +3340,8 @@
    "stage_basis": "a filing",
    "filer_count": 1,
    "filings": 1,
-   "votes": 0,
-   "best_support": null,
+   "votes": 1,
+   "best_support": 21.66,
    "ledger_ids": []
   },
   {
@@ -3483,9 +3484,10 @@
      "critical": false,
      "date": "2026-12-08",
      "precision": "day",
-     "state": "upcoming",
-     "label": "On the ballot",
-     "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a.htm"
+     "state": "voted",
+     "label": "Voted",
+     "support": 12.42,
+     "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
     }
    ],
    "proposals": [
@@ -3500,7 +3502,7 @@
    "stage_basis": "a filing",
    "filer_count": 2,
    "filings": 4,
-   "votes": 3,
+   "votes": 4,
    "best_support": 33.58,
    "ledger_ids": []
   },
@@ -4095,8 +4097,8 @@
  "metrics": {
   "basis": "AI proposals at the companies tracked, leaving out those lead-filed by filers critical of ESG",
   "filings": 69,
-  "voted": 57,
-  "upcoming": 4,
+  "voted": 60,
+  "upcoming": 1,
   "excluded": 3,
   "withdrawn_with_commitment": 3,
   "withdrawn_other": 2,
@@ -4135,10 +4137,10 @@
     "voted": 17
    },
    "2026": {
-    "voted": 15,
-    "upcoming": 4,
+    "voted": 18,
     "excluded": 3,
-    "withdrawn": 2
+    "withdrawn": 2,
+    "upcoming": 1
    }
   },
   "campaigns": 48,

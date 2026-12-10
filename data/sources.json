@@ -3,7 +3,7 @@
  "sites": [
   {
    "site": "sec.gov",
-   "pages": 587,
+   "pages": 599,
    "files": [
     "ai_effects",
     "alignment_asks",
@@ -35,12 +35,13 @@
     "upcoming",
     "value_chain",
     "value_chain_amounts",
+    "value_chain_sizes",
     "value_chain_ties"
    ]
   },
   {
    "site": "techcrunch.com",
-   "pages": 24,
+   "pages": 32,
    "files": [
     "ai_effects",
     "causality",
@@ -51,12 +52,22 @@
     "network",
     "pathways",
     "value_chain",
-    "value_chain_amounts"
+    "value_chain_amounts",
+    "value_chain_sizes",
+    "value_chain_ties",
+    "value_chain_values"
+   ]
+  },
+  {
+   "site": "companiesmarketcap.com",
+   "pages": 31,
+   "files": [
+    "value_chain_values"
    ]
   },
   {
    "site": "anthropic.com",
-   "pages": 21,
+   "pages": 24,
    "files": [
     "ai_effects",
     "causality",
@@ -67,7 +78,27 @@
     "scorecard",
     "stakeholders",
     "value_chain",
-    "value_chain_amounts"
+    "value_chain_amounts",
+    "value_chain_companies",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "openai.com",
+   "pages": 22,
+   "files": [
+    "ai_effects",
+    "causality",
+    "companies",
+    "graph",
+    "lab_leverage",
+    "pathways",
+    "stakeholders",
+    "value_chain",
+    "value_chain_amounts",
+    "value_chain_companies",
+    "value_chain_ties",
+    "value_chain_values"
    ]
   },
   {
@@ -97,29 +128,15 @@
    ]
   },
   {
-   "site": "openai.com",
-   "pages": 19,
-   "files": [
-    "ai_effects",
-    "causality",
-    "companies",
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "stakeholders",
-    "value_chain",
-    "value_chain_amounts"
-   ]
-  },
-  {
    "site": "digital-strategy.ec.europa.eu",
-   "pages": 18,
+   "pages": 19,
    "files": [
     "ai_effects",
     "alignment_asks",
     "causality",
     "companies",
     "coverage",
+    "effect_asks",
     "graph",
     "instruments",
     "inventory",
@@ -142,10 +159,11 @@
   },
   {
    "site": "iccr.org",
-   "pages": 16,
+   "pages": 17,
    "files": [
     "campaigns",
     "discovery_sources",
+    "effect_asks",
     "graph",
     "network",
     "people",
@@ -154,7 +172,7 @@
   },
   {
    "site": "gov.uk",
-   "pages": 15,
+   "pages": 16,
    "files": [
     "ai_effects",
     "alignment_asks",
@@ -170,6 +188,50 @@
    ]
   },
   {
+   "site": "investorsforhumanrights.org",
+   "pages": 16,
+   "files": [
+    "effect_asks",
+    "graph",
+    "network",
+    "people"
+   ]
+  },
+  {
+   "site": "blogs.microsoft.com",
+   "pages": 15,
+   "files": [
+    "alignment_asks",
+    "causality",
+    "companies",
+    "effect_asks",
+    "graph",
+    "instruments",
+    "inventory",
+    "lab_leverage",
+    "pathways",
+    "stakeholders",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "eur-lex.europa.eu",
+   "pages": 14,
+   "files": [
+    "ai_effects",
+    "alignment_asks",
+    "causality",
+    "coverage",
+    "effect_asks",
+    "graph",
+    "instruments",
+    "inventory",
+    "lab",
+    "sim_params"
+   ]
+  },
+  {
    "site": "govinfo.gov",
    "pages": 14,
    "files": [
@@ -182,32 +244,6 @@
     "inventory",
     "lab",
     "sim_params"
-   ]
-  },
-  {
-   "site": "investorsforhumanrights.org",
-   "pages": 14,
-   "files": [
-    "graph",
-    "network",
-    "people"
-   ]
-  },
-  {
-   "site": "blogs.microsoft.com",
-   "pages": 13,
-   "files": [
-    "alignment_asks",
-    "causality",
-    "companies",
-    "graph",
-    "instruments",
-    "inventory",
-    "lab_leverage",
-    "pathways",
-    "stakeholders",
-    "value_chain",
-    "value_chain_ties"
    ]
   },
   {
@@ -233,18 +269,24 @@
    ]
   },
   {
-   "site": "eur-lex.europa.eu",
+   "site": "nist.gov",
    "pages": 13,
    "files": [
     "ai_effects",
-    "alignment_asks",
     "causality",
-    "coverage",
     "graph",
     "instruments",
-    "inventory",
-    "lab",
-    "sim_params"
+    "regulators",
+    "stakeholders"
+   ]
+  },
+  {
+   "site": "trilliuminvest.com",
+   "pages": 13,
+   "files": [
+    "graph",
+    "network",
+    "people"
    ]
   },
   {
@@ -308,6 +350,16 @@
    ]
   },
   {
+   "site": "worldbenchmarkingalliance.org",
+   "pages": 11,
+   "files": [
+    "effect_asks",
+    "graph",
+    "network",
+    "people"
+   ]
+  },
+  {
    "site": "corpgov.law.harvard.edu",
    "pages": 10,
    "files": [
@@ -335,19 +387,26 @@
    ]
   },
   {
-   "site": "worldbenchmarkingalliance.org",
-   "pages": 10,
-   "files": [
-    "graph",
-    "network",
-    "people"
-   ]
-  },
-  {
    "site": "fred.stlouisfed.org",
    "pages": 9,
    "files": [
     "lab"
+   ]
+  },
+  {
+   "site": "ftc.gov",
+   "pages": 9,
+   "files": [
+    "ai_effects",
+    "causality",
+    "coverage",
+    "effect_asks",
+    "graph",
+    "instruments",
+    "inventory",
+    "lab",
+    "regulators",
+    "sim_params"
    ]
   },
   {
@@ -379,15 +438,11 @@
    ]
   },
   {
-   "site": "nist.gov",
-   "pages": 9,
+   "site": "ai-act-service-desk.ec.europa.eu",
+   "pages": 8,
    "files": [
     "ai_effects",
-    "causality",
-    "graph",
-    "instruments",
-    "regulators",
-    "stakeholders"
+    "effect_asks"
    ]
   },
   {
@@ -400,21 +455,6 @@
     "instruments",
     "inventory",
     "stakeholders"
-   ]
-  },
-  {
-   "site": "ftc.gov",
-   "pages": 8,
-   "files": [
-    "ai_effects",
-    "causality",
-    "coverage",
-    "graph",
-    "instruments",
-    "inventory",
-    "lab",
-    "regulators",
-    "sim_params"
    ]
   },
   {
@@ -450,12 +490,13 @@
    ]
   },
   {
-   "site": "trilliuminvest.com",
-   "pages": 8,
+   "site": "aisi.gov.uk",
+   "pages": 7,
    "files": [
+    "ai_effects",
     "graph",
-    "network",
-    "people"
+    "regulators",
+    "stakeholders"
    ]
   },
   {
@@ -480,6 +521,13 @@
     "network",
     "pass_through_voting",
     "people"
+   ]
+  },
+  {
+   "site": "finance.yahoo.com",
+   "pages": 7,
+   "files": [
+    "value_chain_amounts"
    ]
   },
   {
@@ -598,6 +646,13 @@
    ]
   },
   {
+   "site": "news.google.com",
+   "pages": 6,
+   "files": [
+    "status_evidence"
+   ]
+  },
+  {
    "site": "oecd.ai",
    "pages": 6,
    "files": [
@@ -634,12 +689,16 @@
    ]
   },
   {
-   "site": "aisi.gov.uk",
+   "site": "aws.amazon.com",
    "pages": 5,
    "files": [
-    "ai_effects",
     "graph",
-    "stakeholders"
+    "instruments",
+    "inventory",
+    "scorecard",
+    "stakeholders",
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -764,6 +823,18 @@
    ]
   },
   {
+   "site": "nvidianews.nvidia.com",
+   "pages": 5,
+   "files": [
+    "graph",
+    "scorecard",
+    "value_chain",
+    "value_chain_amounts",
+    "value_chain_sizes",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "pewresearch.org",
    "pages": 5,
    "files": [
@@ -778,6 +849,32 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "thenextweb.com",
+   "pages": 5,
+   "files": [
+    "graph",
+    "lab_leverage",
+    "pathways",
+    "value_chain",
+    "value_chain_amounts",
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "theregister.com",
+   "pages": 5,
+   "files": [
+    "ai_effects",
+    "graph",
+    "lab",
+    "lab_events",
+    "lab_leverage",
+    "pathways",
+    "value_chain",
+    "value_chain_amounts"
    ]
   },
   {
@@ -803,6 +900,15 @@
    "site": "about.commonsensemedia.org",
    "pages": 4,
    "files": [
+    "graph",
+    "stakeholders"
+   ]
+  },
+  {
+   "site": "accessnow.org",
+   "pages": 4,
+   "files": [
+    "effect_asks",
     "graph",
     "stakeholders"
    ]
@@ -835,14 +941,16 @@
    ]
   },
   {
-   "site": "aws.amazon.com",
+   "site": "blog.google",
    "pages": 4,
    "files": [
+    "causality",
+    "effect_asks",
     "graph",
-    "instruments",
-    "inventory",
-    "scorecard",
-    "stakeholders"
+    "lab_leverage",
+    "pathways",
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -915,6 +1023,16 @@
    ]
   },
   {
+   "site": "epoch.ai",
+   "pages": 4,
+   "files": [
+    "graph",
+    "lab",
+    "stakeholders",
+    "value_chain_amounts"
+   ]
+  },
+  {
    "site": "euronews.com",
    "pages": 4,
    "files": [
@@ -943,6 +1061,15 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "gsa.gov",
+   "pages": 4,
+   "files": [
+    "graph",
+    "regulators",
+    "stakeholders"
    ]
   },
   {
@@ -984,6 +1111,30 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "nebius.com",
+   "pages": 4,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_amounts",
+    "value_chain_companies",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "news.microsoft.com",
+   "pages": 4,
+   "files": [
+    "effect_asks",
+    "graph",
+    "lab_leverage",
+    "pathways",
+    "stakeholders",
+    "value_chain",
+    "value_chain_sizes"
    ]
   },
   {
@@ -1036,6 +1187,15 @@
    ]
   },
   {
+   "site": "partnershiponai.org",
+   "pages": 4,
+   "files": [
+    "effect_asks",
+    "graph",
+    "stakeholders"
+   ]
+  },
+  {
    "site": "safe.ai",
    "pages": 4,
    "files": [
@@ -1077,6 +1237,24 @@
    ]
   },
   {
+   "site": "thorn.org",
+   "pages": 4,
+   "files": [
+    "effect_asks",
+    "graph",
+    "stakeholders"
+   ]
+  },
+  {
+   "site": "trendforce.com",
+   "pages": 4,
+   "files": [
+    "companies",
+    "graph",
+    "value_chain_amounts"
+   ]
+  },
+  {
    "site": "troweprice.com",
    "pages": 4,
    "files": [
@@ -1100,14 +1278,6 @@
     "graph",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "accessnow.org",
-   "pages": 3,
-   "files": [
-    "graph",
-    "stakeholders"
    ]
   },
   {
@@ -1208,18 +1378,6 @@
    ]
   },
   {
-   "site": "blog.google",
-   "pages": 3,
-   "files": [
-    "causality",
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "value_chain",
-    "value_chain_ties"
-   ]
-  },
-  {
    "site": "boardroomalpha.com",
    "pages": 3,
    "files": [
@@ -1298,6 +1456,16 @@
    "files": [
     "graph",
     "stakeholders"
+   ]
+  },
+  {
+   "site": "crusoe.ai",
+   "pages": 3,
+   "files": [
+    "value_chain",
+    "value_chain_companies",
+    "value_chain_ties",
+    "value_chain_values"
    ]
   },
   {
@@ -1384,15 +1552,6 @@
    ]
   },
   {
-   "site": "epoch.ai",
-   "pages": 3,
-   "files": [
-    "graph",
-    "lab",
-    "stakeholders"
-   ]
-  },
-  {
    "site": "fpf.org",
    "pages": 3,
    "files": [
@@ -1427,6 +1586,18 @@
    "files": [
     "forecast-questions",
     "predictions"
+   ]
+  },
+  {
+   "site": "group.softbank",
+   "pages": 3,
+   "files": [
+    "companies",
+    "graph",
+    "lab_leverage",
+    "pathways",
+    "value_chain",
+    "value_chain_sizes"
    ]
   },
   {
@@ -1535,6 +1706,13 @@
    ]
   },
   {
+   "site": "macrumors.com",
+   "pages": 3,
+   "files": [
+    "value_chain_amounts"
+   ]
+  },
+  {
    "site": "majorityaction.us",
    "pages": 3,
    "files": [
@@ -1581,21 +1759,22 @@
    ]
   },
   {
+   "site": "nbcnews.com",
+   "pages": 3,
+   "files": [
+    "effect_asks",
+    "graph",
+    "stakeholders",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "nclc.org",
    "pages": 3,
    "files": [
     "graph",
     "stakeholders"
-   ]
-  },
-  {
-   "site": "nebius.com",
-   "pages": 3,
-   "files": [
-    "graph",
-    "value_chain",
-    "value_chain_amounts",
-    "value_chain_ties"
    ]
   },
   {
@@ -1616,9 +1795,40 @@
    ]
   },
   {
+   "site": "news.sap.com",
+   "pages": 3,
+   "files": [
+    "value_chain",
+    "value_chain_companies",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "newsroom.amd.com",
    "pages": 3,
    "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "newsroom.arm.com",
+   "pages": 3,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_amounts",
+    "value_chain_sizes",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "newsroom.workday.com",
+   "pages": 3,
+   "files": [
+    "campaigns",
+    "commitments",
     "graph",
     "value_chain",
     "value_chain_ties"
@@ -1664,14 +1874,6 @@
   },
   {
    "site": "parentstogetheraction.org",
-   "pages": 3,
-   "files": [
-    "graph",
-    "stakeholders"
-   ]
-  },
-  {
-   "site": "partnershiponai.org",
    "pages": 3,
    "files": [
     "graph",
@@ -1748,33 +1950,12 @@
    ]
   },
   {
-   "site": "theregister.com",
-   "pages": 3,
-   "files": [
-    "ai_effects",
-    "graph",
-    "lab",
-    "lab_events",
-    "lab_leverage",
-    "pathways",
-    "value_chain"
-   ]
-  },
-  {
    "site": "theshareholdercommons.com",
    "pages": 3,
    "files": [
     "graph",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "thorn.org",
-   "pages": 3,
-   "files": [
-    "graph",
-    "stakeholders"
    ]
   },
   {
@@ -1915,6 +2096,15 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "ai.mil",
+   "pages": 2,
+   "files": [
+    "ai_effects",
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -2222,6 +2412,15 @@
    ]
   },
   {
+   "site": "constellationenergy.com",
+   "pages": 2,
+   "files": [
+    "value_chain",
+    "value_chain_companies",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "consumerfinance.gov",
    "pages": 2,
    "files": [
@@ -2230,6 +2429,13 @@
     "instruments",
     "inventory",
     "regulators"
+   ]
+  },
+  {
+   "site": "cooley.com",
+   "pages": 2,
+   "files": [
+    "effect_asks"
    ]
   },
   {
@@ -2247,6 +2453,13 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "cryptobriefing.com",
+   "pages": 2,
+   "files": [
+    "value_chain_amounts"
    ]
   },
   {
@@ -2274,6 +2487,17 @@
    "files": [
     "graph",
     "stakeholders"
+   ]
+  },
+  {
+   "site": "dealroom.co",
+   "pages": 2,
+   "files": [
+    "graph",
+    "lab_leverage",
+    "pathways",
+    "value_chain",
+    "value_chain_sizes"
    ]
   },
   {
@@ -2438,6 +2662,16 @@
    ]
   },
   {
+   "site": "futurumgroup.com",
+   "pages": 2,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_amounts",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "generalatlantic.com",
    "pages": 2,
    "files": [
@@ -2536,17 +2770,6 @@
     "graph",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "group.softbank",
-   "pages": 2,
-   "files": [
-    "companies",
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "value_chain"
    ]
   },
   {
@@ -2679,12 +2902,52 @@
    ]
   },
   {
+   "site": "investor.cisco.com",
+   "pages": 2,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_sizes",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "investor.nexteraenergy.com",
+   "pages": 2,
+   "files": [
+    "value_chain",
+    "value_chain_companies",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "investor.nvidia.com",
+   "pages": 2,
+   "files": [
+    "companies",
+    "graph",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "investorforum.org.uk",
    "pages": 2,
    "files": [
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "investors.coreweave.com",
+   "pages": 2,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_amounts",
+    "value_chain_sizes",
+    "value_chain_ties"
    ]
   },
   {
@@ -2702,6 +2965,23 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "ir.aboutamazon.com",
+   "pages": 2,
+   "files": [
+    "scorecard",
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "ir.amd.com",
+   "pages": 2,
+   "files": [
+    "companies",
+    "graph",
+    "value_chain_amounts"
    ]
   },
   {
@@ -2818,6 +3098,17 @@
    ]
   },
   {
+   "site": "microsoft.com",
+   "pages": 2,
+   "files": [
+    "forecast-curated",
+    "forecast-questions",
+    "graph",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "minerva.info",
    "pages": 2,
    "files": [
@@ -2848,6 +3139,15 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "motorolasolutions.com",
+   "pages": 2,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -2912,6 +3212,24 @@
    ]
   },
   {
+   "site": "news.adobe.com",
+   "pages": 2,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "news.bgov.com",
+   "pages": 2,
+   "files": [
+    "lab",
+    "lab_events",
+    "value_chain_values"
+   ]
+  },
+  {
    "site": "news.cn",
    "pages": 2,
    "files": [
@@ -2929,14 +3247,12 @@
    ]
   },
   {
-   "site": "news.microsoft.com",
+   "site": "newsroom.accenture.com",
    "pages": 2,
    "files": [
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "stakeholders",
-    "value_chain"
+    "value_chain",
+    "value_chain_companies",
+    "value_chain_ties"
    ]
   },
   {
@@ -2945,6 +3261,15 @@
    "files": [
     "graph",
     "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "newsroom.snap.com",
+   "pages": 2,
+   "files": [
+    "value_chain",
+    "value_chain_companies",
     "value_chain_ties"
    ]
   },
@@ -2995,22 +3320,13 @@
    ]
   },
   {
-   "site": "nvidianews.nvidia.com",
-   "pages": 2,
-   "files": [
-    "graph",
-    "scorecard",
-    "value_chain",
-    "value_chain_ties"
-   ]
-  },
-  {
    "site": "nyc.gov",
    "pages": 2,
    "files": [
     "ai_effects",
     "causality",
     "coverage",
+    "effect_asks",
     "graph",
     "instruments",
     "inventory",
@@ -3108,6 +3424,26 @@
    "files": [
     "graph",
     "people"
+   ]
+  },
+  {
+   "site": "press.aboutamazon.com",
+   "pages": 2,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "prnewswire.com",
+   "pages": 2,
+   "files": [
+    "graph",
+    "network",
+    "people",
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -3226,11 +3562,30 @@
    ]
   },
   {
+   "site": "shrm.org",
+   "pages": 2,
+   "files": [
+    "effect_asks",
+    "instruments",
+    "inventory"
+   ]
+  },
+  {
    "site": "snjm.org",
    "pages": 2,
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "softbank.jp",
+   "pages": 2,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_amounts",
+    "value_chain_ties"
    ]
   },
   {
@@ -3260,6 +3615,14 @@
    ]
   },
   {
+   "site": "sustainability.aboutamazon.com",
+   "pages": 2,
+   "files": [
+    "effect_asks",
+    "scorecard"
+   ]
+  },
+  {
    "site": "teamster.org",
    "pages": 2,
    "files": [
@@ -3276,11 +3639,20 @@
    ]
   },
   {
-   "site": "trendforce.com",
+   "site": "thestar.com.my",
    "pages": 2,
    "files": [
-    "companies",
-    "graph"
+    "graph",
+    "value_chain",
+    "value_chain_amounts",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "tikr.com",
+   "pages": 2,
+   "files": [
+    "value_chain_amounts"
    ]
   },
   {
@@ -3356,6 +3728,13 @@
    ]
   },
   {
+   "site": "wccftech.com",
+   "pages": 2,
+   "files": [
+    "value_chain_amounts"
+   ]
+  },
+  {
    "site": "wespath.org",
    "pages": 2,
    "files": [
@@ -3412,6 +3791,15 @@
    ]
   },
   {
+   "site": "about.netflix.com",
+   "pages": 1,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "aclunorcal.org",
    "pages": 1,
    "files": [
@@ -3460,6 +3848,13 @@
    ]
   },
   {
+   "site": "africa.dailynewsegypt.com",
+   "pages": 1,
+   "files": [
+    "value_chain_values"
+   ]
+  },
+  {
    "site": "afsc.org",
    "pages": 1,
    "files": [
@@ -3474,14 +3869,8 @@
     "companies",
     "graph",
     "instruments",
-    "inventory"
-   ]
-  },
-  {
-   "site": "ai-act-service-desk.ec.europa.eu",
-   "pages": 1,
-   "files": [
-    "ai_effects"
+    "inventory",
+    "stakeholders"
    ]
   },
   {
@@ -3490,13 +3879,6 @@
    "files": [
     "graph",
     "stakeholders"
-   ]
-  },
-  {
-   "site": "ai.mil",
-   "pages": 1,
-   "files": [
-    "ai_effects"
    ]
   },
   {
@@ -3616,6 +3998,20 @@
    ]
   },
   {
+   "site": "americanbazaaronline.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "amnesty.org",
+   "pages": 1,
+   "files": [
+    "effect_asks"
+   ]
+  },
+  {
    "site": "amssnd.org",
    "pages": 1,
    "files": [
@@ -3660,6 +4056,20 @@
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "apps.oregon.gov",
+   "pages": 1,
+   "files": [
+    "effect_asks"
+   ]
+  },
+  {
+   "site": "arageek.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
    ]
   },
   {
@@ -3807,6 +4217,15 @@
    ]
   },
   {
+   "site": "betakit.com",
+   "pages": 1,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "betashares.com.au",
    "pages": 1,
    "files": [
@@ -3928,6 +4347,14 @@
    ]
   },
   {
+   "site": "caict.ac.cn",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
+   ]
+  },
+  {
    "site": "calvert.com",
    "pages": 1,
    "files": [
@@ -4016,6 +4443,13 @@
    "pages": 1,
    "files": [
     "public_opinion"
+   ]
+  },
+  {
+   "site": "climateneutraldatacentre.net",
+   "pages": 1,
+   "files": [
+    "effect_asks"
    ]
   },
   {
@@ -4248,6 +4682,13 @@
    ]
   },
   {
+   "site": "datacenterknowledge.com",
+   "pages": 1,
+   "files": [
+    "value_chain_amounts"
+   ]
+  },
+  {
    "site": "daughtersofcharity.org",
    "pages": 1,
    "files": [
@@ -4263,20 +4704,18 @@
    ]
   },
   {
-   "site": "dealroom.co",
-   "pages": 1,
-   "files": [
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "value_chain"
-   ]
-  },
-  {
    "site": "debevoise.com",
    "pages": 1,
    "files": [
     "instruments"
+   ]
+  },
+  {
+   "site": "defense.gov",
+   "pages": 1,
+   "files": [
+    "graph",
+    "regulators"
    ]
   },
   {
@@ -4371,6 +4810,15 @@
    ]
   },
   {
+   "site": "docs.volcengine.com",
+   "pages": 1,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "download.dws.com",
    "pages": 1,
    "files": [
@@ -4434,12 +4882,20 @@
    ]
   },
   {
+   "site": "en.sedaily.com",
+   "pages": 1,
+   "files": [
+    "value_chain_amounts"
+   ]
+  },
+  {
    "site": "energy.ec.europa.eu",
    "pages": 1,
    "files": [
     "ai_effects",
     "causality",
     "coverage",
+    "effect_asks",
     "graph",
     "instruments",
     "lab",
@@ -4571,6 +5027,13 @@
    ]
   },
   {
+   "site": "fair.work",
+   "pages": 1,
+   "files": [
+    "effect_asks"
+   ]
+  },
+  {
    "site": "federalreserve.gov",
    "pages": 1,
    "files": [
@@ -4591,6 +5054,29 @@
    "pages": 1,
    "files": [
     "instruments"
+   ]
+  },
+  {
+   "site": "financialcontent.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "find-and-update.company-information.service.gov.uk",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "finviz.com",
+   "pages": 1,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -4649,6 +5135,13 @@
    ]
   },
   {
+   "site": "futuresearch.ai",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
+   ]
+  },
+  {
    "site": "g20.org",
    "pages": 1,
    "files": [
@@ -4683,6 +5176,13 @@
    ]
   },
   {
+   "site": "gesetze-im-internet.de",
+   "pages": 1,
+   "files": [
+    "effect_asks"
+   ]
+  },
+  {
    "site": "gibsondunn.com",
    "pages": 1,
    "files": [
@@ -4696,6 +5196,15 @@
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "globaltimes.cn",
+   "pages": 1,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -4779,6 +5288,13 @@
    ]
   },
   {
+   "site": "gulfnews.com",
+   "pages": 1,
+   "files": [
+    "value_chain_amounts"
+   ]
+  },
+  {
    "site": "heatinitiative.org",
    "pages": 1,
    "files": [
@@ -4856,6 +5372,13 @@
    ]
   },
   {
+   "site": "icrc.org",
+   "pages": 1,
+   "files": [
+    "effect_asks"
+   ]
+  },
+  {
    "site": "iehn.org",
    "pages": 1,
    "files": [
@@ -4920,6 +5443,21 @@
    ]
   },
   {
+   "site": "inquirer.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "intc.com",
+   "pages": 1,
+   "files": [
+    "graph",
+    "stakeholders"
+   ]
+  },
+  {
    "site": "international.gc.ca",
    "pages": 1,
    "files": [
@@ -4935,12 +5473,10 @@
    ]
   },
   {
-   "site": "investor.cisco.com",
+   "site": "investor.atmeta.com",
    "pages": 1,
    "files": [
-    "graph",
-    "value_chain",
-    "value_chain_ties"
+    "value_chain_sizes"
    ]
   },
   {
@@ -4951,19 +5487,42 @@
    ]
   },
   {
-   "site": "investor.nvidia.com",
-   "pages": 1,
-   "files": [
-    "companies",
-    "graph"
-   ]
-  },
-  {
    "site": "investor.oracle.com",
    "pages": 1,
    "files": [
     "companies",
-    "graph"
+    "graph",
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "investor.salesforce.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "investor.servicenow.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "investor.tsmc.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "investor.vistracorp.com",
+   "pages": 1,
+   "files": [
+    "value_chain",
+    "value_chain_companies",
+    "value_chain_ties"
    ]
   },
   {
@@ -4976,12 +5535,11 @@
    ]
   },
   {
-   "site": "investors.coreweave.com",
+   "site": "investors.intuit.com",
    "pages": 1,
    "files": [
     "graph",
     "value_chain",
-    "value_chain_amounts",
     "value_chain_ties"
    ]
   },
@@ -4998,21 +5556,6 @@
    "pages": 1,
    "files": [
     "companies"
-   ]
-  },
-  {
-   "site": "ir.aboutamazon.com",
-   "pages": 1,
-   "files": [
-    "scorecard"
-   ]
-  },
-  {
-   "site": "ir.amd.com",
-   "pages": 1,
-   "files": [
-    "companies",
-    "graph"
    ]
   },
   {
@@ -5167,6 +5710,13 @@
    ]
   },
   {
+   "site": "learn.microsoft.com",
+   "pages": 1,
+   "files": [
+    "effect_asks"
+   ]
+  },
+  {
    "site": "legis.delaware.gov",
    "pages": 1,
    "files": [
@@ -5206,13 +5756,21 @@
    ]
   },
   {
+   "site": "lieber.westpoint.edu",
+   "pages": 1,
+   "files": [
+    "effect_asks"
+   ]
+  },
+  {
    "site": "lightreading.com",
    "pages": 1,
    "files": [
     "graph",
     "lab_leverage",
     "pathways",
-    "value_chain"
+    "value_chain",
+    "value_chain_values"
    ]
   },
   {
@@ -5263,17 +5821,19 @@
    ]
   },
   {
-   "site": "macrumors.com",
-   "pages": 1,
-   "files": [
-    "value_chain_amounts"
-   ]
-  },
-  {
    "site": "magic.dev",
    "pages": 1,
    "files": [
     "companies"
+   ]
+  },
+  {
+   "site": "malaysia.news.yahoo.com",
+   "pages": 1,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -5392,14 +5952,6 @@
    ]
   },
   {
-   "site": "microsoft.com",
-   "pages": 1,
-   "files": [
-    "forecast-curated",
-    "forecast-questions"
-   ]
-  },
-  {
    "site": "miit.gov.cn",
    "pages": 1,
    "files": [
@@ -5514,14 +6066,6 @@
    ]
   },
   {
-   "site": "news.bgov.com",
-   "pages": 1,
-   "files": [
-    "lab",
-    "lab_events"
-   ]
-  },
-  {
    "site": "news.delaware.gov",
    "pages": 1,
    "files": [
@@ -5534,6 +6078,20 @@
    "pages": 1,
    "files": [
     "instruments"
+   ]
+  },
+  {
+   "site": "news.samsungsemiconductor.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "news.skhynix.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
    ]
   },
   {
@@ -5551,6 +6109,13 @@
    ]
   },
   {
+   "site": "newsmediaalliance.org",
+   "pages": 1,
+   "files": [
+    "effect_asks"
+   ]
+  },
+  {
    "site": "newsonair.gov.in",
    "pages": 1,
    "files": [
@@ -5558,15 +6123,6 @@
     "graph",
     "instruments",
     "inventory"
-   ]
-  },
-  {
-   "site": "newsroom.arm.com",
-   "pages": 1,
-   "files": [
-    "graph",
-    "value_chain",
-    "value_chain_ties"
    ]
   },
   {
@@ -5579,11 +6135,17 @@
    ]
   },
   {
-   "site": "newsroom.workday.com",
+   "site": "newsroom.ibm.com",
    "pages": 1,
    "files": [
-    "campaigns",
-    "commitments"
+    "value_chain_sizes"
+   ]
+  },
+  {
+   "site": "nextplatform.com",
+   "pages": 1,
+   "files": [
+    "value_chain_amounts"
    ]
   },
   {
@@ -5895,6 +6457,13 @@
    ]
   },
   {
+   "site": "policy.trade.ec.europa.eu",
+   "pages": 1,
+   "files": [
+    "effect_asks"
+   ]
+  },
+  {
    "site": "porticobenefits.org",
    "pages": 1,
    "files": [
@@ -5919,24 +6488,6 @@
    ]
   },
   {
-   "site": "press.aboutamazon.com",
-   "pages": 1,
-   "files": [
-    "graph",
-    "value_chain",
-    "value_chain_ties"
-   ]
-  },
-  {
-   "site": "prnewswire.com",
-   "pages": 1,
-   "files": [
-    "graph",
-    "network",
-    "people"
-   ]
-  },
-  {
    "site": "providence.org",
    "pages": 1,
    "files": [
@@ -5956,6 +6507,20 @@
    "pages": 1,
    "files": [
     "voting_paths"
+   ]
+  },
+  {
+   "site": "psr.org.uk",
+   "pages": 1,
+   "files": [
+    "effect_asks"
+   ]
+  },
+  {
+   "site": "pymnts.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
    ]
   },
   {
@@ -6028,6 +6593,23 @@
    "files": [
     "graph",
     "stakeholders"
+   ]
+  },
+  {
+   "site": "rte.ie",
+   "pages": 1,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties",
+    "value_chain_values"
+   ]
+  },
+  {
+   "site": "rttnews.com",
+   "pages": 1,
+   "files": [
+    "value_chain_sizes"
    ]
   },
   {
@@ -6208,14 +6790,6 @@
    ]
   },
   {
-   "site": "shrm.org",
-   "pages": 1,
-   "files": [
-    "instruments",
-    "inventory"
-   ]
-  },
-  {
    "site": "sierraclubfoundation.org",
    "pages": 1,
    "files": [
@@ -6229,6 +6803,13 @@
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "skadden.com",
+   "pages": 1,
+   "files": [
+    "effect_asks"
    ]
   },
   {
@@ -6248,10 +6829,9 @@
    ]
   },
   {
-   "site": "softbank.jp",
+   "site": "spacexsi.com",
    "pages": 1,
    "files": [
-    "graph",
     "value_chain",
     "value_chain_ties"
    ]
@@ -6278,6 +6858,16 @@
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "stability.ai",
+   "pages": 1,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties",
+    "value_chain_values"
    ]
   },
   {
@@ -6327,10 +6917,10 @@
    ]
   },
   {
-   "site": "sustainability.aboutamazon.com",
+   "site": "sustainability.atmeta.com",
    "pages": 1,
    "files": [
-    "scorecard"
+    "effect_asks"
    ]
   },
   {
@@ -6434,6 +7024,15 @@
    ]
   },
   {
+   "site": "telecompetitor.com",
+   "pages": 1,
+   "files": [
+    "graph",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "tem.fi",
    "pages": 1,
    "files": [
@@ -6473,17 +7072,6 @@
    ]
   },
   {
-   "site": "thenextweb.com",
-   "pages": 1,
-   "files": [
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "value_chain",
-    "value_chain_amounts"
-   ]
-  },
-  {
    "site": "theprint.in",
    "pages": 1,
    "files": [
@@ -6500,10 +7088,12 @@
    ]
   },
   {
-   "site": "thestar.com.my",
+   "site": "thewaltdisneycompany.com",
    "pages": 1,
    "files": [
-    "value_chain_amounts"
+    "graph",
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -6511,6 +7101,13 @@
    "pages": 1,
    "files": [
     "discovery_sources"
+   ]
+  },
+  {
+   "site": "tomshardware.com",
+   "pages": 1,
+   "files": [
+    "value_chain_amounts"
    ]
   },
   {
@@ -6561,6 +7158,20 @@
    "files": [
     "graph",
     "network"
+   ]
+  },
+  {
+   "site": "turingpost.com",
+   "pages": 1,
+   "files": [
+    "value_chain_values"
+   ]
+  },
+  {
+   "site": "tw.linkedin.com",
+   "pages": 1,
+   "files": [
+    "value_chain_amounts"
    ]
   },
   {
@@ -6643,6 +7254,15 @@
    ]
   },
   {
+   "site": "vertiv.com",
+   "pages": 1,
+   "files": [
+    "value_chain",
+    "value_chain_companies",
+    "value_chain_ties"
+   ]
+  },
+  {
    "site": "virginia.gov",
    "pages": 1,
    "files": [
@@ -6706,6 +7326,14 @@
    "files": [
     "ai_effects",
     "alignment_asks"
+   ]
+  },
+  {
+   "site": "wnn.world-nuclear.org",
+   "pages": 1,
+   "files": [
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -6776,7 +7404,7 @@
    ]
   }
  ],
- "total_pages": 2296,
+ "total_pages": 2525,
  "discovery": [
   {
    "name": "Timeline of AI policy (Timelines Wiki)",

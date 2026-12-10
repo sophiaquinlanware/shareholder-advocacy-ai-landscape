@@ -3,20 +3,20 @@
  "method": "Refile: latest recorded support at this company on this ask. First filing: median of the ask's recorded votes at other companies. Range: 10th to 90th percentile of past errors of the same rule (actual divided by starting point).",
  "bands": {
   "refile": {
-   "lo": -0.8119895272770715,
-   "mid": -0.13944081193003033,
-   "hi": 0.266265189333171,
+   "lo": -0.8060124999462052,
+   "mid": -0.15845460242685255,
+   "hi": 0.126822488731811,
    "min": -1.3678504594606324,
    "max": 0.7732640639558018,
-   "n": 18
+   "n": 20
   },
   "first": {
-   "lo": -1.8292384210850585,
-   "mid": -0.4688806645011118,
-   "hi": 0.5854831993587998,
+   "lo": -1.8031850478230051,
+   "mid": -0.4470977854146535,
+   "hi": 0.8654771484215883,
    "min": -3.6281019673533814,
    "max": 1.2271073797275929,
-   "n": 25
+   "n": 26
   }
  },
  "errors": {
@@ -24,6 +24,8 @@
    -1.3679,
    -0.8329,
    -0.803,
+   -0.7942,
+   -0.7795,
    -0.6824,
    -0.6752,
    -0.6385,
@@ -64,24 +66,25 @@
    0.1709,
    0.3224,
    0.7608,
+   0.9701,
    1.0843,
    1.2271
   ]
  },
  "backtest": {
-  "cases": 29,
-  "inside_80": 16,
-  "coverage": 0.552,
-  "inside_full": 19,
-  "full_coverage": 0.655,
-  "median_abs_error_points": 4.1,
+  "cases": 32,
+  "inside_80": 18,
+  "coverage": 0.562,
+  "inside_full": 22,
+  "full_coverage": 0.688,
+  "median_abs_error_points": 5.0,
   "by_kind": {
    "refile": {
-    "n": 11,
-    "inside": 7
+    "n": 13,
+    "inside": 9
    },
    "first": {
-    "n": 18,
+    "n": 19,
     "inside": 9
    }
   },
@@ -91,22 +94,22 @@
   ],
   "bars": {
    "5": {
-    "n": 29,
-    "cleared": 22,
-    "brier_rule": 0.277,
-    "brier_base": 0.225
+    "n": 32,
+    "cleared": 25,
+    "brier_rule": 0.257,
+    "brier_base": 0.205
    },
    "15": {
-    "n": 29,
-    "cleared": 6,
-    "brier_rule": 0.167,
-    "brier_base": 0.313
+    "n": 32,
+    "cleared": 7,
+    "brier_rule": 0.209,
+    "brier_base": 0.306
    },
    "25": {
-    "n": 29,
+    "n": 32,
     "cleared": 2,
     "brier_rule": 0.055,
-    "brier_base": 0.087
+    "brier_base": 0.083
    }
   },
   "worst_misses": [
@@ -215,10 +218,10 @@
    "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526267578/d57679d8k.htm"
   },
   "MSFT|ask-dc-siting-rights": {
-   "season": 2025,
-   "support": 27.48,
-   "id": "msft-2025-8",
-   "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525311196/d34077d8k.htm"
+   "season": 2026,
+   "support": 12.42,
+   "id": "msft-2026-6",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
   },
   "MSFT|ask-ai-misinformation": {
    "season": 2024,
@@ -323,10 +326,10 @@
    "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525311196/d34077d8k.htm"
   },
   "MSFT|ask-customer-due-diligence": {
-   "season": 2025,
-   "support": 26.34,
-   "id": "msft-2025-9",
-   "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312525311196/d34077d8k.htm"
+   "season": 2026,
+   "support": 12.08,
+   "id": "msft-2026-5",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
   },
   "SO|ask-dc-climate-energy": {
    "season": 2026,
@@ -363,6 +366,12 @@
    "support": 17.57,
    "id": "nvda-2026-7",
    "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000056/nvda-20260624.htm"
+  },
+  "MSFT|ask-dc-climate-energy": {
+   "season": 2026,
+   "support": 21.66,
+   "id": "msft-2026-4",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
   }
  },
  "by_season": {
@@ -653,12 +662,31 @@
    "support": 17.57,
    "id": "nvda-2026-7",
    "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000056/nvda-20260624.htm"
+  },
+  "MSFT|ask-dc-climate-energy|2026": {
+   "season": 2026,
+   "support": 21.66,
+   "id": "msft-2026-4",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
+  },
+  "MSFT|ask-customer-due-diligence|2026": {
+   "season": 2026,
+   "support": 12.08,
+   "id": "msft-2026-5",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
+  },
+  "MSFT|ask-dc-siting-rights|2026": {
+   "season": 2026,
+   "support": 12.42,
+   "id": "msft-2026-6",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/789019/000119312526492053/d189247d8k.htm"
   }
  },
  "ask_votes": {
   "ask-customer-due-diligence": [
    4.51,
    8.28,
+   12.08,
    12.47,
    13.67,
    16.79,
@@ -675,6 +703,7 @@
    18.56
   ],
   "ask-dc-siting-rights": [
+   12.42,
    13.11,
    27.48,
    32.03,
@@ -716,7 +745,8 @@
    9.74,
    17.57,
    18.39,
-   20.11
+   20.11,
+   21.66
   ],
   "ask-ai-bias": [
    0.46,
@@ -732,7 +762,7 @@
    6.61
   ]
  },
- "all_votes_median": 13.43,
+ "all_votes_median": 13.27,
  "max_recorded": 43.29,
  "family_for": {
   "ask-dc-siting-rights": {

@@ -1,0 +1,30 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1c9d1f48-c572-407d-a458-2fe42c198651.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "1c9d1f48-c572-407d-a458-2fe42c198651",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.trilliuminvest.com/newsroom/1q2025-advocacy-impact-report",
+   "steps": [
+    {
+     "title": "Q1 2025 report: continues to engage Microsoft on the mismatch between its emissions trajectory, driven by AI data center energy demand, and its 2030 carbon-negative goal",
+     "source_url": "https://www.trilliuminvest.com/newsroom/1q2025-advocacy-impact-report"
+    },
+    {
+     "title": "Q3 2025 report: in July 2025 urged Microsoft to keep to its climate goals and disclose a plan for meeting them, citing its AI data center expansion",
+     "source_url": "https://www.trilliuminvest.com/newsroom/q3-2025-shareholder-advocacy-impact-report"
+    }
+   ],
+   "reportedBy": "Trillium Asset Management"
+  }
+ ]
+}

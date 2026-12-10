@@ -241,6 +241,8 @@ def main():
     net_props = [n for n in nodes.values() if n["type"] == "proposal"]
     covered = set()  # network proposals already paired with an SEC record
     twin_of = {}  # proposals.json id -> network proposal id it was merged into
+    # Filers already linked by hand (network.json proposal_links) don't also get a "filed (named in proxy)" edge.
+    filer_linked = {(e["from"], e["to"]) for e in net.get("proposal_links", []) if e["relation"] in ("lead filer", "co-filer")}
     for p in load("proposals.json").get("proposals", []):
         if p["id"] in nodes:
             continue
@@ -267,7 +269,7 @@ def main():
         prop = (p.get("proponent") or "").lower()
         for oid, name in org_names.items():
             core = name.replace(" asset management", "").replace(" investments", "").replace(", inc.", "")
-            if len(core) > 3 and core in prop:
+            if len(core) > 3 and core in prop and (oid, p["id"]) not in filer_linked:
                 edge(oid, p["id"], "filed (named in proxy)", "proposals", (p.get("proxy_url") or p.get("source_url")))
     for x in load("proposals.json").get("exempt_solicitations", []):
         filer = (x.get("filer") or "").lower()

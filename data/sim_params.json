@@ -26,15 +26,15 @@
    "label": "not filed at a same-role company the season before"
   },
   "support_delta": {
-   "n": 15,
-   "mean": -2.68,
-   "sd": 6.55,
-   "log_sd": 0.516,
-   "use_mean": false
+   "n": 17,
+   "mean": -4.09,
+   "sd": 7.26,
+   "log_sd": 0.526,
+   "use_mean": true
   },
   "commitment": {
    "k": 3,
-   "n": 54,
+   "n": 57,
    "pairs": [
     "DIS ask-ai-oversight-reporting 2024",
     "CMCSA ask-ai-oversight-reporting 2024",
@@ -43,19 +43,19 @@
   },
   "commitment_first": {
    "k": 3,
-   "n": 35
+   "n": 36
   },
   "commitment_refile": {
    "k": 0,
-   "n": 19
+   "n": 21
   },
   "exclusion": {
    "k": 3,
-   "n": 57
+   "n": 60
   },
   "exclusion_latest": {
    "k": 3,
-   "n": 19,
+   "n": 22,
    "season": 2026
   },
   "exclusion_before": {
@@ -77,10 +77,11 @@
    ]
   },
   "ask-dc-siting-rights": {
-   "n": 4,
-   "median": 29.76,
-   "sd": 8.08,
+   "n": 5,
+   "median": 27.48,
+   "sd": 9.17,
    "values": [
+    12.42,
     13.11,
     27.48,
     32.03,
@@ -97,9 +98,9 @@
    ]
   },
   "ask-dc-climate-energy": {
-   "n": 8,
-   "median": 8.98,
-   "sd": 5.9,
+   "n": 9,
+   "median": 9.74,
+   "sd": 6.42,
    "values": [
     3.25,
     6.91,
@@ -108,7 +109,8 @@
     9.74,
     17.57,
     18.39,
-    20.11
+    20.11,
+    21.66
    ]
   },
   "ask-child-safety": {
@@ -136,12 +138,13 @@
    ]
   },
   "ask-customer-due-diligence": {
-   "n": 9,
-   "median": 16.79,
-   "sd": 10.68,
+   "n": 10,
+   "median": 15.23,
+   "sd": 10.35,
    "values": [
     4.51,
     8.28,
+    12.08,
     12.47,
     13.67,
     16.79,
@@ -225,11 +228,11 @@
    "actual": 14
   },
   "support_error": {
-   "n": 4,
-   "with_average_drift_mae": 7.05,
-   "same_as_last_year_mae": 6.17
+   "n": 6,
+   "with_average_drift_mae": 8.14,
+   "same_as_last_year_mae": 9.0
   },
-  "support_model": "last year's figure carried forward"
+  "support_model": "last year's figure plus the average yearly change"
  },
  "thresholds": {
   "values": [
@@ -291,7 +294,6 @@
       "critical": false,
       "filers": [
        "bowyer",
-       "american-family-association",
        "american-family-association"
       ]
      }
@@ -557,7 +559,6 @@
       "support": null,
       "critical": false,
       "filers": [
-       "northstar",
        "northstar"
       ]
      }
@@ -631,7 +632,6 @@
       "support": 10.37,
       "critical": false,
       "filers": [
-       "northstar",
        "northstar"
       ]
      }
@@ -643,8 +643,6 @@
       "support": 22.47,
       "critical": false,
       "filers": [
-       "proxy-impact",
-       "northstar",
        "northstar",
        "proxy-impact",
        "broz-family-investments"
@@ -714,7 +712,12 @@
       "support": 17.02,
       "critical": false,
       "filers": [
-       "trillium"
+       "trillium",
+       "adrian-dominican",
+       "congregation-of-st-joseph-oh",
+       "mercy",
+       "providence-st-joseph-health",
+       "presentation-sisters-aberdeen"
       ]
      },
      {
@@ -740,7 +743,9 @@
        "trillium",
        "benedictine-baltimore",
        "benedictine-mt-scholastica",
-       "mercy"
+       "mercy",
+       "congregation-of-st-joseph-oh",
+       "bon-secours-mercy-health"
       ]
      }
     ],
@@ -854,7 +859,6 @@
       "support": 8.21,
       "critical": false,
       "filers": [
-       "trillium",
        "as-you-sow",
        "zevin",
        "trillium"
@@ -868,7 +872,6 @@
       "support": 7.35,
       "critical": false,
       "filers": [
-       "trillium",
        "trillium",
        "adrian-dominican",
        "congregation-of-st-joseph-oh"
@@ -984,7 +987,6 @@
       "support": 2.45,
       "critical": true,
       "filers": [
-       "ncppr",
        "ncppr"
       ]
      }
@@ -1327,8 +1329,8 @@
     "2026": [
      {
       "id": "msft-2026-5",
-      "status": "upcoming",
-      "support": null,
+      "status": "voted",
+      "support": 12.08,
       "critical": false,
       "filers": [
        "rshm",
@@ -1348,8 +1350,8 @@
     "2026": [
      {
       "id": "msft-2026-4",
-      "status": "upcoming",
-      "support": null,
+      "status": "voted",
+      "support": 21.66,
       "critical": false,
       "filers": [
        "trillium"
@@ -1397,8 +1399,8 @@
     "2026": [
      {
       "id": "msft-2026-6",
-      "status": "upcoming",
-      "support": null,
+      "status": "voted",
+      "support": 12.42,
       "critical": false,
       "filers": [
        "azzad"
@@ -1481,7 +1483,6 @@
       "critical": false,
       "filers": [
        "pcusa",
-       "pcusa",
        "portico",
        "omi-us"
       ]
@@ -1511,7 +1512,6 @@
       "critical": false,
       "filers": [
        "as-you-sow",
-       "as-you-sow",
        "mercy",
        "adrian-dominican",
        "mercy"
@@ -1532,7 +1532,6 @@
       "support": null,
       "critical": false,
       "filers": [
-       "parnassus",
        "parnassus"
       ]
      }
@@ -1824,10 +1823,10 @@
    "as-you-sow": 2
   },
   "ask-ai-bias": {
-   "parnassus": 2,
    "ridgeline": 1,
    "american-conservative-values-etf": 1,
-   "inspire": 1
+   "inspire": 1,
+   "parnassus": 1
   },
   "ask-customer-due-diligence": {
    "abhms": 5,
@@ -1840,7 +1839,6 @@
    "harrington": 2,
    "csjp": 2,
    "ttt-investments": 2,
-   "pcusa": 2,
    "chicory-wealth": 1,
    "iasj": 1,
    "sisters-of-charity-st-elizabeth": 1,
@@ -1857,6 +1855,7 @@
    "northwest-women-religious-investment-trust": 1,
    "scl": 1,
    "jubitz-foundation": 1,
+   "pcusa": 1,
    "portico": 1,
    "azzad": 1
   },
@@ -1879,7 +1878,6 @@
   "ask-child-safety": {
    "proxy-impact": 4,
    "bowyer": 2,
-   "american-family-association": 2,
    "boston-common": 2,
    "durocher-fund": 2,
    "episcopal-church-dfms": 2,
@@ -1890,6 +1888,7 @@
    "praxis-mutual-funds-everence-financial": 2,
    "daughters-of-charity-province-of-st-louise": 2,
    "congregation-of-st-joseph-oh": 2,
+   "american-family-association": 1,
    "dana": 1,
    "providence-st-joseph-health": 1,
    "maryknoll-sisters": 1,
@@ -1907,9 +1906,9 @@
   },
   "ask-dc-climate-energy": {
    "mercy": 7,
-   "as-you-sow": 6,
-   "trillium": 5,
+   "as-you-sow": 5,
    "adrian-dominican": 3,
+   "trillium": 3,
    "pcusa": 2,
    "green-century": 2,
    "portico": 1,
@@ -1939,22 +1938,27 @@
    "segal-marco-advisors": 3,
    "afl-cio-reserve-fund": 3,
    "trillium": 2,
+   "congregation-of-st-joseph-oh": 2,
+   "mercy": 2,
    "harrington": 2,
-   "northstar": 2,
+   "adrian-dominican": 1,
+   "providence-st-joseph-health": 1,
+   "presentation-sisters-aberdeen": 1,
    "benedictine-baltimore": 1,
    "benedictine-mt-scholastica": 1,
-   "mercy": 1,
+   "bon-secours-mercy-health": 1,
    "share": 1,
    "ucc-pension": 1,
    "parnassus": 1,
    "pfa-pension": 1,
    "aviva": 1,
-   "nordea": 1
+   "nordea": 1,
+   "northstar": 1
   },
   "ask-dc-water": {
-   "northstar": 4,
-   "proxy-impact": 2,
+   "northstar": 2,
    "inspire": 1,
+   "proxy-impact": 1,
    "broz-family-investments": 1
   },
   "ask-ai-workforce": {

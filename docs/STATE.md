@@ -110,6 +110,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Queue (found, not picked up)
 
+0. **Derived "co-filed with" misses hand-added filers (2026-12-10, Trillium sweep):** `build_graph.py` derives it from `network.json` `edges` only, not `proposal_links`, so e.g. As You Sow, Zevin, Adrian Dominican Sisters and Congregation of St. Joseph never show as co-filing with Trillium. Fixing it adds derived edges site-wide (denser graph): owner's call. Also: ICCR's 2024 guide names Bon Secours Mercy Health as co-filer on Alphabet's AI Principles proposal, while Trillium's exempt solicitation names Mercy Investment Services; both are linked, with a note.
 1. **Policy coverage rows need a person's sign-off** (`reviewed: false` on all 107). China suspensions end January 2027: recheck then.
 2. **Fund votes:** 125 near-miss votes to confirm; Meta 2026 Item 3 "Needs checking"; N-PX `series` is empty, so a fund's votes can't be tied across filings.
 3. **Planner follow-ups (data session):** resubmission rule on a company's own past votes; dated engagement log; benchmark crosswalk needs `benchmarks.json`.

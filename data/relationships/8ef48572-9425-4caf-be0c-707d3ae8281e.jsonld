@@ -1,0 +1,30 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8ef48572-9425-4caf-be0c-707d3ae8281e.jsonld",
+ "@type": [
+  "vocab:Engagement",
+  "vocab:Relationship"
+ ],
+ "uuid": "8ef48572-9425-4caf-be0c-707d3ae8281e",
+ "relation": "vocab:engagedDirectly",
+ "relationLabel": "engaged directly",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/558e28e9-3b5a-45ae-9bfb-db3bf542f589.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.trilliuminvest.com/newsroom/trilliums-investment-team-approach-to-the-ai-economy",
+   "steps": [
+    {
+     "title": "Reports (September 9, 2024) that its advocacy team questioned Apple on how it plans to meet its greenhouse gas reduction goals now that OpenAI is part of its supply chain",
+     "source_url": "https://www.trilliuminvest.com/newsroom/trilliums-investment-team-approach-to-the-ai-economy"
+    },
+    {
+     "title": "Q4 2024 report, \"Apple Dialogue on AI\": reached out to Apple and other companies on how they will meet carbon emission goals while expanding the use of AI (outcome not stated)",
+     "source_url": "https://www.trilliuminvest.com/newsroom/4q24-advocacy-impact-report"
+    }
+   ],
+   "reportedBy": "Trillium Asset Management"
+  }
+ ]
+}
