@@ -1,5 +1,5 @@
 {
-  "about": "Market value in US dollars for every company drawn in the AI value chain, the measure behind circle size. kind 'market capitalization': listed companies at the close of 8 December 2026; 'funding-round valuation': a private lab's post-money valuation from its latest reported round, an estimate set by a few investors; 'in-house unit, no separate figure': a unit whose value sits inside its parent's; 'none reported': no public figure.",
+  "about": "Market value in US dollars for every company drawn in the AI value chain, the measure behind circle size. kind 'market capitalization': listed companies at the close of 8 December 2026; 'funding-round valuation': a private lab's post-money valuation from its latest reported round, an estimate set by a few investors; 'in-house unit, no separate figure': a unit whose value sits inside its parent's; 'none reported': no public figure. Values added on 9 December 2026 for newly drawn companies were read that day from a delayed quote page; each says so in its as_of.",
   "updated": "2026-12-09",
   "values": {
     "alibaba-group": {
@@ -342,6 +342,267 @@
       "source_url": "https://companiesmarketcap.com/",
       "quote": "companiesmarketcap row: \"7 TSMC 7 TSM $ 1.770 T $341.43\" | Yahoo: TSM Dec 8 close $337.64",
       "note": "From the US-listed shares (ADRs)."
+    },
+    "equinix": {
+      "usd_bn": 100.53,
+      "kind": "market capitalization",
+      "as_of": "read 9 December 2026 (page dated December 2026)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/equinix/marketcap/",
+      "quote": "Market cap: $100.53 Billion USD",
+      "note": "Page showed a 2.22% one-day change, so this is likely a 9 Dec 2026 (delayed/intraday) reading, not the 8 Dec close. The 8 Dec close was not available on the page."
+    },
+    "vertiv": {
+      "usd_bn": 71.24,
+      "kind": "market capitalization",
+      "as_of": "read 9 December 2026",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/vertiv-holdings/marketcap/",
+      "quote": "$71.24 B Marketcap",
+      "note": "Page showed a 3.46% one-day change; likely a 9 Dec reading, not the 8 Dec close."
+    },
+    "constellation-energy": {
+      "usd_bn": 85.2,
+      "kind": "market capitalization",
+      "as_of": "read 9 December 2026",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/constellation-energy/marketcap/",
+      "quote": "Market cap: $85.20 Billion",
+      "note": "Page showed a 0.92% one-day change; likely a 9 Dec reading, not the 8 Dec close."
+    },
+    "vistra": {
+      "usd_bn": 46.51,
+      "kind": "market capitalization",
+      "as_of": "read 9 December 2026",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/vistra/marketcap/",
+      "quote": "$46.51 B Marketcap",
+      "note": "Page showed a 4.57% one-day change; likely a 9 Dec reading, not the 8 Dec close."
+    },
+    "nextera-energy": {
+      "usd_bn": 178.08,
+      "kind": "market capitalization",
+      "as_of": "read 9 December 2026",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/nextera-energy/marketcap/",
+      "quote": "Market cap: $178.08 Billion",
+      "note": "Page showed a -0.56% one-day change; likely a 9 Dec reading, not the 8 Dec close."
+    },
+    "crusoe": {
+      "usd_bn": 30.9,
+      "kind": "funding-round valuation",
+      "as_of": "2026-09-17 (Series F initial closing)",
+      "source_name": "Crusoe newsroom",
+      "source_url": "https://www.crusoe.ai/resources/newsroom/crusoe-announces-series-f-funding",
+      "quote": "today announced the initial closing of its anticipated $3.9 billion Series F funding round",
+      "note": "Same release gives \"a $30.9 billion post-money valuation.\""
+    },
+    "mgx": {
+      "kind": "none reported",
+      "note": "Investment firm (Abu Dhabi state-backed); no market value."
+    },
+    "thrive-capital": {
+      "kind": "none reported",
+      "note": "Investment firm; no market value."
+    },
+    "iconiq": {
+      "kind": "none reported",
+      "note": "Investment firm; no market value."
+    },
+    "lightspeed-venture-partners": {
+      "kind": "none reported",
+      "note": "Investment firm; no market value."
+    },
+    "andreessen-horowitz": {
+      "kind": "none reported",
+      "note": "Investment firm; no market value."
+    },
+    "netflix": {
+      "usd_bn": 246.13,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page also lists a 9 December 2026 end-of-day figure of $246.17B from Nasdaq)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/netflix/marketcap/",
+      "quote": "As of December 2026 Netflix has a market cap of $246.13 Billion USD.",
+      "note": "The page did not show an exact 8 Dec close; the figure is the latest one shown, fetched 9 Dec 2026."
+    },
+    "walt-disney": {
+      "usd_bn": 227.45,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (fetched 9 Dec 2026)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/walt-disney/marketcap/",
+      "quote": "As of December 2026 Walt Disney has a market cap of $227.45 Billion USD.",
+      "note": "Latest figure on the page; not confirmed as the exact 8 Dec close."
+    },
+    "comcast": {
+      "usd_bn": 96.48,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (fetched 9 Dec 2026)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/comcast/marketcap/",
+      "quote": "As of December 2026 Comcast has a market cap of $96.48 Billion USD.",
+      "note": "Latest figure on the page; not confirmed as the exact 8 Dec close."
+    },
+    "intuit": {
+      "usd_bn": 74.94,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (fetched 9 Dec 2026)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/intuit/marketcap/",
+      "quote": "As of December 2026 Intuit has a market cap of $74.94 Billion USD.",
+      "note": "Latest figure on the page; not confirmed as the exact 8 Dec close. Much lower than Intuit's 2025 levels, so a second source is worth checking."
+    },
+    "naver": {
+      "usd_bn": 19.49,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page read 9 Dec 2026; reflects latest close, ~8 Dec 2026)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/naver/marketcap/",
+      "quote": "Market cap: $19.49 Billion USD",
+      "note": "KRX listing; companiesmarketcap already shows USD, no conversion applied. Page labels the figure only 'As of December 2026'."
+    },
+    "beijing-baidu-network-technology": {
+      "usd_bn": 21.79,
+      "kind": "market capitalization",
+      "as_of": "close of 8 December 2026 (page dated Dec 9th, 2026 end-of-day)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/baidu/marketcap/",
+      "quote": "Market cap: $21.79 Billion USD",
+      "note": "Nasdaq ADS (BIDU) figure in USD; page shows Nasdaq $21.80B and CompaniesMarketCap $21.79B dated Dec 9th, 2026."
+    },
+    "tencent-holdings": {
+      "usd_bn": 401.87,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page read 9 Dec 2026)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/tencent/marketcap/",
+      "quote": "Market cap: $401.87 Billion USD",
+      "note": "HKEX listing; companiesmarketcap already shows USD. Cross-check: stockanalysis.com showed HKD 3.16T at HKD 351.00 (Dec 10, 2026, 3:20 PM HKT, delayed), about US$406B at ~7.78 HKD/USD, consistent."
+    },
+    "stability-ai": {
+      "kind": "none reported",
+      "as_of": "2026-08-25",
+      "source_name": "Stability AI news release",
+      "source_url": "https://stability.ai/news-updates/stability-ai-latest-funding-backed-by-entertainment-industry-biggest-names",
+      "quote": "today announced a Series B fundraise of $76M in new capital",
+      "note": "Private. The August 2026 Series B release gives no valuation (total funding $232M). A ~$1B 2022 valuation was reported by Bloomberg (paywalled, not read); aggregator figures (e.g. $493M) conflict and were not used."
+    },
+    "snap": {
+      "usd_bn": 9.2,
+      "kind": "market capitalization",
+      "as_of": "close of 8 December 2026 (page dated Dec 9th, 2026 end-of-day)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/snap/marketcap/",
+      "quote": "Market cap: $9.20 Billion USD",
+      "note": "NYSE listing, USD."
+    },
+    "palantir-technologies": {
+      "usd_bn": 453.97,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page as read 9 Dec 2026; exact close date not stated)",
+      "source_name": "companiesmarketcap.com",
+      "source_url": "https://companiesmarketcap.com/palantir/marketcap/",
+      "quote": "As of December 2026 Palantir has a market cap of $453.97 Billion USD.",
+      "note": "Page gives month only, likely the latest close (8 Dec 2026)."
+    },
+    "adobe": {
+      "usd_bn": 80.99,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page as read 9 Dec 2026; exact close date not stated)",
+      "source_name": "companiesmarketcap.com",
+      "source_url": "https://companiesmarketcap.com/adobe/marketcap/",
+      "quote": "As of December 2026 Adobe has a market cap of $80.99 Billion USD.",
+      "note": "Page gives month only, likely the latest close (8 Dec 2026)."
+    },
+    "workday": {
+      "usd_bn": 40.99,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page as read 9 Dec 2026; exact close date not stated)",
+      "source_name": "companiesmarketcap.com",
+      "source_url": "https://companiesmarketcap.com/workday/marketcap/",
+      "quote": "As of December 2026 Workday has a market cap of $40.99 Billion USD.",
+      "note": "Page gives month only, likely the latest close (8 Dec 2026)."
+    },
+    "verisk-analytics": {
+      "usd_bn": 26.75,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page as read 9 Dec 2026; exact close date not stated)",
+      "source_name": "companiesmarketcap.com",
+      "source_url": "https://companiesmarketcap.com/verisk-analytics/marketcap/",
+      "quote": "As of December 2026 Verisk Analytics has a market cap of $26.75 Billion USD.",
+      "note": "Page gives month only, likely the latest close (8 Dec 2026)."
+    },
+    "scale-ai": {
+      "usd_bn": 29,
+      "kind": "funding-round valuation",
+      "as_of": "2025-06",
+      "source_name": "RTE (Reuters)",
+      "source_url": "https://www.rte.ie/news/business/2025/0613/1518252-meta-poaches-scale-ai-ceo-after-taking-stake-in-startup",
+      "quote": "Scale said the deal values it at $29 billion and that its chief strategy officer, Jason Droege, will serve as its interim CEO.",
+      "note": "Valuation implied by Meta's June 2025 investment. Late-2026 secondary-market estimates seen in search snippets (StockAnalysis ~$11bn, DefiLlama ~$13.7bn) are much lower but are not funding-round valuations and were not fetched."
+    },
+    "axon-enterprise": {
+      "usd_bn": 33.37,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page read 9 December 2026; stockanalysis.com gives $33.38bn as of 9 Dec 2026)",
+      "source_name": "companiesmarketcap.com",
+      "source_url": "https://companiesmarketcap.com/axon/marketcap/",
+      "quote": "As of December 2026 Axon Enterprise has a market cap of $33.37 Billion USD.",
+      "note": "The URL in the brief (/axon-enterprise/) returns 404; the live page is /axon/. Cross-check: https://stockanalysis.com/stocks/axon/market-cap/ — \"Axon Enterprise has a market cap or net worth of $33.38 billion as of December 9, 2026.\""
+    },
+    "motorola-solutions": {
+      "usd_bn": 91.01,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page read 9 December 2026)",
+      "source_name": "companiesmarketcap.com",
+      "source_url": "https://companiesmarketcap.com/motorola-solutions/marketcap/",
+      "quote": "As of December 2026 Motorola Solutions has a market cap of $91.01 Billion USD.",
+      "note": "NYSE: MSI."
+    },
+    "thales": {
+      "usd_bn": 59.53,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page read 9 December 2026)",
+      "source_name": "companiesmarketcap.com",
+      "source_url": "https://companiesmarketcap.com/thales/marketcap/",
+      "quote": "As of December 2026 Thales has a market cap of $59.53 Billion USD.",
+      "note": "Euronext Paris listing; companiesmarketcap already shows the figure in USD (its own conversion)."
+    },
+    "shanghai-sensetime-intelligent-technology": {
+      "usd_bn": 5.45,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page read 9 December 2026)",
+      "source_name": "companiesmarketcap.com",
+      "source_url": "https://companiesmarketcap.com/sensetime/marketcap/",
+      "quote": "As of December 2026 SenseTime has a market cap of $5.45 Billion USD.",
+      "note": "Listed company is SenseTime Group Inc. (HKEX: 0020), parent of the Shanghai operating entity; companiesmarketcap already shows the figure in USD (its own conversion)."
+    },
+    "beijing-volcano-engine-technology": {
+      "kind": "none reported",
+      "as_of": "December 2026",
+      "source_name": "",
+      "source_url": "",
+      "quote": "",
+      "note": "Volcano Engine is ByteDance's cloud subsidiary; no standalone valuation found. ByteDance's own valuation applies to the whole group, not this unit, so none is given."
+    },
+    "sap": {
+      "usd_bn": 239.49,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (page read 9 December 2026; not a dated 8 Dec close)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/sap/marketcap/",
+      "quote": "As of December 2026 SAP has a market cap of $239.49 Billion USD.",
+      "note": "Shown in USD (SAP is Frankfurt-listed with a NYSE ADR). Cross-check: stockanalysis.com says $242.57 billion as of December 9, 2026 (https://stockanalysis.com/stocks/sap/market-cap/)."
+    },
+    "accenture": {
+      "usd_bn": 143.96,
+      "kind": "market capitalization",
+      "as_of": "December 2026 (stockanalysis dates it 9 December 2026)",
+      "source_name": "CompaniesMarketCap",
+      "source_url": "https://companiesmarketcap.com/accenture/marketcap/",
+      "quote": "As of December 2026 Accenture has a market cap of $143.96 Billion USD.",
+      "note": "stockanalysis.com headline matches: \"$143.96 billion as of December 9, 2026\", but its annual history table shows a row 'Dec 8, 2026 168.56B' that conflicts; unexplained, so verify before publishing."
     }
   }
 }

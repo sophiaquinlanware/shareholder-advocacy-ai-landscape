@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/bffd30ba-57c7-4420-bbe2-0f24024a6fd1.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "bffd30ba-57c7-4420-bbe2-0f24024a6fd1",
+ "relation": "vocab:distributesModels",
+ "relationLabel": "distributes models",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ddb054ef-431e-434c-bc6a-53b7ee5d004a.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://newsroom.workday.com/2026-05-28-Workday-and-Google-Cloud-Expand-Strategic-Partnership-to-Bring-AI-Agents-for-HR-and-Finance-into-Employees-Daily-Workflows",
+   "description": "Workday and Google Cloud expanded their partnership; Gemini became the default AI model inside Workday's Sana, and Workday's Sana Self-Service Agent is offered in Gemini Enterprise."
+  }
+ ],
+ "date": {
+  "@value": "2026-05",
+  "@type": "xsd:gYearMonth"
+ }
+}

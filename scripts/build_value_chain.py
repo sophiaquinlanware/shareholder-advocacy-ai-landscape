@@ -45,9 +45,14 @@ def main():
     fund_votes = load("fund_votes.json", {}).get("summary", [])
     graph = load("graph.json", {"nodes": [], "edges": []})
 
-    by_name = {c["name"].lower(): c for c in companies}
-    by_ticker = {(c.get("ticker") or "").upper(): c for c in companies if c.get("ticker")}
-    tier_of = {c["id"]: c.get("tier") for c in companies}
+    # Companies drawn on the value chain without a shareholder-rights record (data/value_chain_companies.json): their
+    # ties are matched like any other, but they stay out of the per-tier proposal and engagement figures.
+    extra = load("value_chain_companies.json", {}).get("companies", [])
+    known = {c["id"] for c in companies}
+    extra = [c for c in extra if c["id"] not in known]
+    by_name = {c["name"].lower(): c for c in companies + extra}
+    by_ticker = {(c.get("ticker") or "").upper(): c for c in companies + extra if c.get("ticker")}
+    tier_of = {c["id"]: c.get("tier") for c in companies + extra}
 
     def find(name_or_ticker):
         k = (name_or_ticker or "").strip()

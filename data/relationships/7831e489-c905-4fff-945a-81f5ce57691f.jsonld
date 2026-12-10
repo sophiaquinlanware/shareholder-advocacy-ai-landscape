@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7831e489-c905-4fff-945a-81f5ce57691f.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "7831e489-c905-4fff-945a-81f5ce57691f",
+ "relation": "vocab:distributesModels",
+ "relationLabel": "distributes models",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dd0b01a1-016a-4a28-a0f6-1196e2636d8d.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/981e4dff-d18e-40c3-902d-b7bd14a4f1ad.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://futurumgroup.com/insights/at-google-sovereign-ai-summit-frontier-models-test-the-limits-of-sovereignty/",
+   "description": "Futurum reports that S3NS, Thales's majority-owned sovereign cloud venture with Google, serves open models from Google and Mistral alongside models customers bring themselves. The tie runs through the S3NS subsidiary, not Thales directly."
+  }
+ ],
+ "date": {
+  "@value": "2026-11",
+  "@type": "xsd:gYearMonth"
+ }
+}

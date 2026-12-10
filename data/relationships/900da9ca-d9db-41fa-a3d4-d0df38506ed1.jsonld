@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/900da9ca-d9db-41fa-a3d4-d0df38506ed1.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "900da9ca-d9db-41fa-a3d4-d0df38506ed1",
+ "relation": "vocab:distributesModels",
+ "relationLabel": "distributes models",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e98f8e9-1051-4d9a-8b89-143977814ea5.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e74b20de-7e92-47a1-a37e-8ec375e77e65.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://docs.volcengine.com/docs/82379/1330310",
+   "description": "Volcano Engine's Volcano Ark (火山方舟) model list offers DeepSeek models, including DeepSeek V4.1 Flash and V4 Pro, to its cloud customers."
+  }
+ ],
+ "date": {
+  "@value": "2026-12",
+  "@type": "xsd:gYearMonth"
+ }
+}

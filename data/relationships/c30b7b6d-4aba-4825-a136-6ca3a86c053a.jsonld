@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c30b7b6d-4aba-4825-a136-6ca3a86c053a.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "c30b7b6d-4aba-4825-a136-6ca3a86c053a",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11589752-660a-40cc-81c6-dc8fca80ed4a.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://microsoft.com/en/customers/story/19236-axon-enterprise-azure",
+   "description": "Microsoft says Axon built its Draft One generative AI report-writing tool on Microsoft Azure and Azure OpenAI Service."
+  }
+ ],
+ "date": {
+  "@value": "2024-10",
+  "@type": "xsd:gYearMonth"
+ }
+}

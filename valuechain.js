@@ -176,7 +176,7 @@
     // outline so crossing lines never run through the letters.
     co.append("text").attr("x", ([id]) => (compact ? rOf(id) + 4 : 0)).attr("y", ([id]) => (compact ? 4 : -rOf(id) - 6)).attr("text-anchor", compact ? "start" : "middle").attr("font-size", compact ? 12 : 13).attr("font-weight", 400).attr("fill", ([id]) => (deg.get(id) ? cssVar("--ink") : cssVar("--ink-soft")))
       .attr("stroke", cssVar("--surface")).attr("stroke-width", 5).attr("stroke-linejoin", "round").attr("paint-order", "stroke").text(([id]) => { const n = name(id), max = compact ? 20 : 26; return n.length > max ? n.slice(0, max - 1) + "…" : n; });
-    untiedCols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", top + Math.max(0, c.ids.length - 1) * c.step + rowH + 4).attr("text-anchor", compact ? "start" : "middle").attr("font-size", 11.5).attr("fill", cssVar("--ink-soft")).text(`+${c.untied} with no sourced tie yet`));
+    untiedCols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", top + Math.max(0, c.ids.length - 1) * c.step + rowH + 4).attr("text-anchor", compact ? "start" : "middle").attr("font-size", 11.5).attr("fill", cssVar("--ink-soft")).text(narrow ? `+${c.untied} untied` : `+${c.untied} with no sourced tie yet`).append("title").text(`${c.untied} more at this stage with no sourced tie yet, listed in the stage's details`));
     // Key: one dash pattern per tie type.
     // Width samples on the same scale as the lines.
     // Two rows, each saying what it encodes (owner, 2026-11-28: "dollars v the type be two separate lines").
@@ -574,7 +574,7 @@
   const INHOUSE = "in-house unit, no separate figure";
   const isEst = (z) => z && z.basis !== "reported" && z.basis !== "converted";
   const valEst = (z) => z && z.usd_bn != null && z.kind !== "market capitalization";
-  const rOf = (id) => { const z = valOf(id); if (!z) return 4.5; if (z.usd_bn == null) return z.kind === INHOUSE ? 4 : 3; return 3 + 15 * Math.sqrt(z.usd_bn / VAL_MAX); };
+  const rOf = (id) => { const z = valOf(id); if (!z) return 4.5; if (z.usd_bn == null) return z.kind === INHOUSE ? 4 : 3; return 3.5 + 19 * Math.sqrt(z.usd_bn / VAL_MAX); };
   const money1 = (v) => (v >= 1000 ? `$${(v / 1000).toFixed(v >= 10000 ? 0 : 2)} trillion` : v >= 1 ? `$${v >= 100 ? Math.round(v) : v.toFixed(1)} billion` : `$${Math.round(v * 1000)} million`);
   const revText = (z) => {
     if (z.usd_bn == null) return z.kind === INHOUSE ? "no separate revenue figure; it is a unit inside its parent company" : "no revenue reported";
@@ -669,6 +669,12 @@ function joinValue(M) {
     if (!data || !data.tiers || !data.ties) { el.innerHTML = `<div class="coming"><h2>AI value chain</h2><p>Being sourced now.</p></div>`; return; }
     V = data;
     CO = new Map((companies || []).map((c) => [c.id, c]));
+    // Companies drawn here without a shareholder-rights record (data/value_chain_companies.json, owner 2026-12-09:
+    // "make sure you include all the big players").
+    const extra = (typeof DATA !== "undefined" && DATA.value_chain_companies && DATA.value_chain_companies.companies) || [];
+    extra.forEach((c) => { if (!CO.has(c.id)) CO.set(c.id, { ...c, value_chain_only: true }); });
+    // Ties stored under the relation registry's wording read here in the chart's wording.
+    (V.ties || []).forEach((t) => { if (PW_TYPE[t.type]) t.type = PW_TYPE[t.type]; });
     mergeLabTies();
     joinFigures(graph);
     joinAmounts(typeof DATA !== "undefined" ? DATA.value_chain_amounts : null);

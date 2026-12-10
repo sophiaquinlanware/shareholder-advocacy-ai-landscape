@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/647aab4c-46bb-4943-bf36-e9b1cd661436.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "647aab4c-46bb-4943-bf36-e9b1cd661436",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/6715b499-170e-4794-8247-87b3b63435dd.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60101ad1-ccaf-44c3-b86d-62ee7b49f673.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://aws.amazon.com/solutions/case-studies/peacock-case-study",
+   "description": "An AWS case study says NBCUniversal's Peacock streaming service, owned by Comcast, built its system on AWS ahead of its 2020 launch and runs its cloud infrastructure on AWS."
+  }
+ ],
+ "date": {
+  "@value": "2020-07",
+  "@type": "xsd:gYearMonth"
+ }
+}

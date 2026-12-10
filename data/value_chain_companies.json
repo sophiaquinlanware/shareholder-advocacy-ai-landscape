@@ -1,0 +1,191 @@
+{
+  "about": "Companies drawn on the AI value chain that are not in data/companies.json (which holds each company's shareholder-proposal rights). Added 2026-12-09 to cover the largest players in data centers and power, consumer and business products, and strategic investors. Each has a sourced reason for inclusion; its ties are in value_chain_ties.json and its market value in value_chain_values.json. 'tier' is this site's reading of its main role.",
+  "companies": [
+    {
+      "id": "equinix",
+      "name": "Equinix",
+      "ticker": "EQIX",
+      "exchange": "Nasdaq",
+      "country": "US",
+      "tier": "datacenters",
+      "sectors": [
+        "data centers & compute"
+      ],
+      "why_included": "Data-center company whose colocation sites host AI compute, including Nebius's Paris GPU cluster.",
+      "source_url": "https://nebius.com/blog/posts/nebius-launches-gpu-cluster-in-paris-france",
+      "quote": "Our first Paris data center presence is a colocation deployment based at Equinix’s PA10 campus"
+    },
+    {
+      "id": "vertiv",
+      "name": "Vertiv",
+      "ticker": "VRT",
+      "exchange": "NYSE",
+      "country": "US",
+      "tier": "datacenters",
+      "sectors": [
+        "data centers & compute"
+      ],
+      "why_included": "Maker of data-center power and liquid-cooling equipment used in GPU deployments such as CoreWeave's NVIDIA GB300 NVL72 racks.",
+      "source_url": "https://www.vertiv.com/en-us/insights/articles/blog-posts/how-vertiv-and-coreweave-are-orchestrating-ai-innovation/",
+      "quote": "Vertiv supported the deployment with pre-validated liquid cooling systems, and engineering expertise"
+    },
+    {
+      "id": "constellation-energy",
+      "name": "Constellation Energy",
+      "ticker": "CEG",
+      "exchange": "Nasdaq",
+      "country": "US",
+      "tier": "datacenters",
+      "sectors": [
+        "data centers & compute"
+      ],
+      "why_included": "Nuclear power producer with long-term power purchase agreements with Microsoft and Meta.",
+      "source_url": "https://www.constellationenergy.com/news/2024/Constellation-to-Launch-Crane-Clean-Energy-Center-Restoring-Jobs-and-Carbon-Free-Power-to-The-Grid.html",
+      "quote": "Constellation (Nasdaq: CEG) announced today the signing of a 20-year power purchase agreement with Microsoft"
+    },
+    {
+      "id": "vistra",
+      "name": "Vistra",
+      "ticker": "VST",
+      "exchange": "NYSE",
+      "country": "US",
+      "tier": "datacenters",
+      "sectors": [
+        "data centers & compute"
+      ],
+      "why_included": "Power generator with 20-year nuclear power purchase agreements with Meta and Amazon Web Services.",
+      "source_url": "https://investor.vistracorp.com/2026-01-09-Vistra-and-Meta-Announce-Agreements-to-Support-Nuclear-Plants-in-PJM-and-Add-New-Nuclear-Generation-to-the-Grid",
+      "quote": "Vistra (NYSE: VST) today announced it has entered into 20-year PPAs to provide more than 2,600 megawatts"
+    },
+    {
+      "id": "nextera-energy",
+      "name": "NextEra Energy",
+      "ticker": "NEE",
+      "exchange": "NYSE",
+      "country": "US",
+      "tier": "datacenters",
+      "sectors": [
+        "data centers & compute"
+      ],
+      "why_included": "Largest US power developer, supplying Google (Duane Arnold nuclear restart) and Meta (about 2.5 GW of clean-energy contracts).",
+      "source_url": "https://www.investor.nexteraenergy.com/news-and-events/news-releases/2025/10-27-2025-203948689",
+      "quote": "Google and NextEra Energy sign a 25-year agreement for Duane Arnold's energy"
+    },
+    {
+      "id": "crusoe",
+      "name": "Crusoe",
+      "ticker": null,
+      "exchange": null,
+      "country": "US",
+      "tier": "datacenters",
+      "sectors": [
+        "data centers & compute"
+      ],
+      "why_included": "Private AI data-center developer that built the Stargate Abilene campus used by Oracle Cloud Infrastructure and is building a 900 MW campus for Microsoft.",
+      "source_url": "https://crusoe.ai/resources/newsroom/crusoe-announces-flagship-abilene-data-center-is-live",
+      "quote": "The Abilene campus is part of a long-term collaboration with Oracle."
+    },
+    {
+      "id": "mgx",
+      "name": "MGX",
+      "ticker": null,
+      "exchange": null,
+      "country": "AE",
+      "tier": "capital",
+      "sectors": [],
+      "why_included": "Abu Dhabi AI investment firm that co-led recent funding rounds of OpenAI and Anthropic and invested in xAI.",
+      "source_url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+      "quote": "SoftBank co-led the round alongside a16z, D. E. Shaw Ventures, MGX, TPG"
+    },
+    {
+      "id": "thrive-capital",
+      "name": "Thrive Capital",
+      "ticker": null,
+      "exchange": null,
+      "country": "US",
+      "tier": "capital",
+      "sectors": [],
+      "why_included": "Venture firm and long-time OpenAI backer; listed among investors in OpenAI's March 2026 round.",
+      "source_url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+      "quote": "Thrive Capital, UC Investments (University of California CIO Office), and Winslow Capital."
+    },
+    {
+      "id": "iconiq",
+      "name": "ICONIQ",
+      "ticker": null,
+      "exchange": null,
+      "country": "US",
+      "tier": "capital",
+      "sectors": [],
+      "why_included": "Investment firm that led Anthropic's $13 billion Series F and co-led its $30 billion Series G.",
+      "source_url": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation",
+      "quote": "Anthropic has completed a Series F fundraising of $13 billion led by ICONIQ."
+    },
+    {
+      "id": "lightspeed-venture-partners",
+      "name": "Lightspeed Venture Partners",
+      "ticker": null,
+      "exchange": null,
+      "country": "US",
+      "tier": "capital",
+      "sectors": [],
+      "why_included": "Venture firm that co-led Anthropic's $13 billion Series F.",
+      "source_url": "https://www.anthropic.com/news/anthropic-raises-series-f-at-usd183b-post-money-valuation",
+      "quote": "Along with ICONIQ, the round was co-led by Fidelity Management & Research Company and Lightspeed Venture Partners."
+    },
+    {
+      "id": "andreessen-horowitz",
+      "name": "Andreessen Horowitz",
+      "ticker": null,
+      "exchange": null,
+      "country": "US",
+      "tier": "capital",
+      "sectors": [],
+      "why_included": "Venture firm (a16z) that co-led OpenAI's $122 billion March 2026 round.",
+      "source_url": "https://openai.com/index/accelerating-the-next-phase-ai/",
+      "quote": "SoftBank co-led the round alongside a16z, D. E. Shaw Ventures, MGX, TPG"
+    },
+    {
+      "id": "snap",
+      "name": "Snap",
+      "ticker": "SNAP",
+      "exchange": "NYSE",
+      "country": "USA",
+      "tier": "deployers",
+      "sectors": [
+        "consumer AI"
+      ],
+      "why_included": "Snapchat's My AI chatbot puts outside labs' language models (first OpenAI's GPT, later Google's Gemini) in front of hundreds of millions of consumer users.",
+      "source_url": "https://newsroom.snap.com/snap-google-gemini-my-ai",
+      "quote": "an expanded strategic partnership with Google Cloud to power generative AI experiences within My AI"
+    },
+    {
+      "id": "sap",
+      "name": "SAP",
+      "ticker": "SAP",
+      "exchange": "NYSE",
+      "country": "Germany",
+      "tier": "deployers",
+      "sectors": [
+        "enterprise AI"
+      ],
+      "why_included": "Enterprise-software maker that embeds AI models from several labs in its business applications and invested directly in Anthropic, Cohere and Aleph Alpha in 2023.",
+      "source_url": "https://news.sap.com/2023/07/generative-ai-investments-aleph-alpha-anthropic-cohere/",
+      "quote": "The investments in Aleph Alpha GmbH, Anthropic PBC and Cohere reinforce SAP's open ecosystem approach to AI."
+    },
+    {
+      "id": "accenture",
+      "name": "Accenture",
+      "ticker": "ACN",
+      "exchange": "NYSE",
+      "country": "Ireland",
+      "tier": "deployers",
+      "sectors": [
+        "enterprise AI"
+      ],
+      "why_included": "Large IT-services and consulting firm that resells and deploys frontier lab models (Anthropic, OpenAI) to enterprise clients and has formed lab-specific business groups.",
+      "source_url": "https://newsroom.accenture.com/news/2025/accenture-and-anthropic-launch-multi-year-partnership-to-drive-enterprise-ai-innovation-and-value-across-industries",
+      "quote": "The companies are forming the Accenture Anthropic Business Group"
+    }
+  ]
+}

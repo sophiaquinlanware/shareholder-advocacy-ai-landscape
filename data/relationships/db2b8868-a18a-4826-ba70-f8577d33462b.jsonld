@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/db2b8868-a18a-4826-ba70-f8577d33462b.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "db2b8868-a18a-4826-ba70-f8577d33462b",
+ "relation": "vocab:distributesModels",
+ "relationLabel": "distributes models",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/71ed7db5-8319-4aae-adf2-166d3f2afd57.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e74b20de-7e92-47a1-a37e-8ec375e77e65.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.globaltimes.cn/page/202502/1327757.shtml",
+   "description": "Tencent Cloud announced in February 2025 that it had deployed DeepSeek's R1 model on its cloud platform for users."
+  }
+ ],
+ "date": {
+  "@value": "2025-02",
+  "@type": "xsd:gYearMonth"
+ }
+}

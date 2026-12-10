@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9b1ea3da-c652-4831-933c-7481843f7841.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "9b1ea3da-c652-4831-933c-7481843f7841",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/48f996f7-8ba1-404d-bb66-247c5a94d804.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.motorolasolutions.com/newsroom/press-releases/motorola-solutions-chooses-microsoft-azure-government-cloud-for-command-cen.html",
+   "description": "Motorola Solutions announced it selected Microsoft Azure Government as the cloud provider for its public safety software suite."
+  }
+ ],
+ "date": {
+  "@value": "2018-11",
+  "@type": "xsd:gYearMonth"
+ }
+}

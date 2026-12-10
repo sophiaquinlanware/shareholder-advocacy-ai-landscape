@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/70fdfeac-62b7-4fcd-89fb-1a92a0d48545.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "70fdfeac-62b7-4fcd-89fb-1a92a0d48545",
+ "relation": "vocab:revenueShareAgreement",
+ "relationLabel": "revenue share/commercial agreement",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://thewaltdisneycompany.com/the-walt-disney-company-and-openai-reach-landmark-agreement-to-bring-beloved-characters-from-across-disneys-brands-to-sora/",
+   "description": "Under a three-year licensing agreement, OpenAI's Sora can generate short social videos using Disney characters. Disney also said it will become a major OpenAI customer, using OpenAI's APIs to build products and deploying ChatGPT for its employees."
+  }
+ ],
+ "date": {
+  "@value": "2025-12",
+  "@type": "xsd:gYearMonth"
+ }
+}

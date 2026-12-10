@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/1c4529be-20fb-48be-84fe-a4011c9cda5c.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "1c4529be-20fb-48be-84fe-a4011c9cda5c",
+ "relation": "vocab:revenueShareAgreement",
+ "relationLabel": "revenue share/commercial agreement",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca9b964-77bb-4c12-bcb2-e4a4da933769.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://openai.com/index/intuit-partnership",
+   "description": "In November 2025 OpenAI and Intuit announced a multi-year partnership, including a new agreement worth more than $100 million. Intuit apps will be available inside ChatGPT, and Intuit will deepen its use of OpenAI's models. The term was not disclosed, so no annual amount is given."
+  }
+ ],
+ "date": {
+  "@value": "2025-11",
+  "@type": "xsd:gYearMonth"
+ }
+}

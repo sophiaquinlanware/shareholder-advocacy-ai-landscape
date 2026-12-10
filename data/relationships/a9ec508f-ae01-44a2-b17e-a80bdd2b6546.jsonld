@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/a9ec508f-ae01-44a2-b17e-a80bdd2b6546.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "a9ec508f-ae01-44a2-b17e-a80bdd2b6546",
+ "relation": "vocab:suppliesChips",
+ "relationLabel": "supplies chips",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/60101ad1-ccaf-44c3-b86d-62ee7b49f673.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.telecompetitor.com/comcast-and-nvidia-partnering-for-edge-computing-ai-inference/",
+   "description": "In March 2026 Comcast announced a field trial of NVIDIA GPUs in regional network facilities close to customers, to run AI workloads at the edge of its network."
+  }
+ ],
+ "date": {
+  "@value": "2026-03",
+  "@type": "xsd:gYearMonth"
+ }
+}

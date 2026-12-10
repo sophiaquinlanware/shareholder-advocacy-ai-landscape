@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/14ed92d8-0b95-49d6-b033-50e320a7bd5b.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "14ed92d8-0b95-49d6-b033-50e320a7bd5b",
+ "relation": "vocab:revenueShareAgreement",
+ "relationLabel": "revenue share/commercial agreement",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/11589752-660a-40cc-81c6-dc8fca80ed4a.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.nbcnews.com/news/amp/rcna168203",
+   "description": "The Associated Press reported that Axon's Draft One police-report tool relies on the same generative AI model that powers ChatGPT, made by OpenAI."
+  }
+ ],
+ "date": {
+  "@value": "2024-08",
+  "@type": "xsd:gYearMonth"
+ }
+}

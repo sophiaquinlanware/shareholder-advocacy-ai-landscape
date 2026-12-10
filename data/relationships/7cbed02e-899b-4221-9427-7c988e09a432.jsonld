@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7cbed02e-899b-4221-9427-7c988e09a432.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "7cbed02e-899b-4221-9427-7c988e09a432",
+ "relation": "vocab:revenueShareAgreement",
+ "relationLabel": "revenue share/commercial agreement",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dd0b01a1-016a-4a28-a0f6-1196e2636d8d.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ac0cb9a7-7747-420c-8260-9eddae72dbd2.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://betakit.com/cohere-announces-partnership-with-thales-canada-amid-defence-tech-push/",
+   "description": "Cohere is partnering with Thales's Canadian subsidiary to provide its AI technology to support Thales as it pursues defence and security clients. (Note: direction here is lab → company because Thales is the customer; flip if the map requires company → lab for commercial agreements.)"
+  }
+ ],
+ "date": {
+  "@value": "2025-12",
+  "@type": "xsd:gYearMonth"
+ }
+}

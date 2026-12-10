@@ -13,7 +13,7 @@ function evidenceFor(p) {
   const SIG = { withdrawal: "mentions a withdrawal", commitment: "mentions a commitment", exclusion: "mentions an exclusion", vote: "mentions a vote", mention: "mentions the proposal" };
   return `<details class="evid"><summary>Public statements found: ${hits.length} <span class="unverified">found automatically, not yet reviewed</span></summary><ul>${hits.slice(0, 6).map((h) => `<li><span class="ticker">${esc(h.date || "date not given")} · ${esc(h.kind)} · ${esc(SIG[h.signal] || h.signal)}</span><br>${h.passage ? `“${esc(h.passage)}” ` : ""}<a class="src" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.source)}</a></li>`).join("")}</ul></details>`;
 }
-const FILES = ["site", "companies", "upcoming", "people", "pathways", "changes", "tracking", "proposals", "causality", "graph", "scorecard", "fund_votes", "asks", "coverage", "value_chain", "value_chain_amounts", "value_chain_sizes", "value_chain_values", "holdings", "pass_through_voting", "public_opinion", "status_evidence"];
+const FILES = ["site", "companies", "upcoming", "people", "pathways", "changes", "tracking", "proposals", "causality", "graph", "scorecard", "fund_votes", "asks", "coverage", "value_chain", "value_chain_amounts", "value_chain_sizes", "value_chain_values", "value_chain_companies", "holdings", "pass_through_voting", "public_opinion", "status_evidence"];
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 

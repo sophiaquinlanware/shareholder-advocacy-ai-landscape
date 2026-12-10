@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/30da1fb1-1237-4091-b0da-5b6064540b92.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "30da1fb1-1237-4091-b0da-5b6064540b92",
+ "relation": "vocab:equityStake",
+ "relationLabel": "equity stake",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/425dace1-fee1-4066-8104-877d3d85bf3b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/c428a0fc-22b0-4c29-b34c-d4dbefa07ccd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://thewaltdisneycompany.com/the-walt-disney-company-and-openai-reach-landmark-agreement-to-bring-beloved-characters-from-across-disneys-brands-to-sora/",
+   "description": "Disney agreed to make a $1 billion equity investment in OpenAI, and received warrants to buy additional equity, as part of a Sora licensing deal announced in December 2025. This was a one-time investment, so no annual amount is given."
+  }
+ ],
+ "date": {
+  "@value": "2025-12",
+  "@type": "xsd:gYearMonth"
+ }
+}

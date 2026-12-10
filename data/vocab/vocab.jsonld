@@ -2145,7 +2145,7 @@
     "owl:ObjectProperty"
    ],
    "rdfs:label": "equity stake",
-   "skos:definition": "Owns equity in the lab.",
+   "skos:definition": "Owns equity in the lab or company.",
    "vocab:registryKey": "equity-stake",
    "rdfs:subPropertyOf": [
     {
@@ -2163,6 +2163,9 @@
    "schema:rangeIncludes": [
     {
      "@id": "vocab:FrontierLab"
+    },
+    {
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -2280,6 +2283,9 @@
    "schema:rangeIncludes": [
     {
      "@id": "vocab:FrontierLab"
+    },
+    {
+     "@id": "vocab:Company"
     }
    ],
    "vocab:relationshipClass": {
@@ -2405,6 +2411,36 @@
    "rdfs:label": "supplies power to",
    "skos:definition": "Supplies electric power for its AI operations.",
    "vocab:registryKey": "supplies-power-to",
+   "rdfs:subPropertyOf": [
+    {
+     "@id": "vocab:aiValueChainTie"
+    }
+   ],
+   "schema:domainIncludes": [
+    {
+     "@id": "vocab:Company"
+    }
+   ],
+   "schema:rangeIncludes": [
+    {
+     "@id": "vocab:Company"
+    },
+    {
+     "@id": "vocab:FrontierLab"
+    }
+   ],
+   "vocab:relationshipClass": {
+    "@id": "vocab:ValueChainTie"
+   }
+  },
+  {
+   "@id": "vocab:suppliesEquipmentTo",
+   "@type": [
+    "owl:ObjectProperty"
+   ],
+   "rdfs:label": "supplies equipment to",
+   "skos:definition": "Supplies power, cooling or other data-center equipment for its AI operations.",
+   "vocab:registryKey": "supplies-equipment-to",
    "rdfs:subPropertyOf": [
     {
      "@id": "vocab:aiValueChainTie"

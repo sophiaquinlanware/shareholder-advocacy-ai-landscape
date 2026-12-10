@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/9cad5a05-7e54-4980-9e50-31529dfb4d5c.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "9cad5a05-7e54-4980-9e50-31529dfb4d5c",
+ "relation": "vocab:revenueShareAgreement",
+ "relationLabel": "revenue share/commercial agreement",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/ddb054ef-431e-434c-bc6a-53b7ee5d004a.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://newsroom.workday.com/2026-10-13-Workday-and-Anthropic-Announce-New-Partnership-to-Connect-Reasoning-to-the-Rules-That-Run-the-Business,-Wherever-People-Choose-to-Work",
+   "description": "Workday and Anthropic announced a partnership connecting Claude with Workday's Sana AI agents and HR and finance data; a Sana plugin is offered in Claude, and Workday has rolled out Claude Enterprise internally."
+  }
+ ],
+ "date": {
+  "@value": "2026-10",
+  "@type": "xsd:gYearMonth"
+ }
+}

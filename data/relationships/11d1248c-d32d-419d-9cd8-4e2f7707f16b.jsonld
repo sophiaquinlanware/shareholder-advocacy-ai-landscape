@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/11d1248c-d32d-419d-9cd8-4e2f7707f16b.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "11d1248c-d32d-419d-9cd8-4e2f7707f16b",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/63003a60-9513-4bd6-902c-2effdac87a3f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/48f996f7-8ba1-404d-bb66-247c5a94d804.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.motorolasolutions.com/newsroom/press-releases/motorola-solutions-and-google-cloud-to-advance-safety-security.html",
+   "description": "Motorola Solutions and Google Cloud announced a strategic, multi-year agreement under which Motorola Solutions will use Google Cloud's infrastructure for video, mapping and AI capabilities in its safety and security products."
+  }
+ ],
+ "date": {
+  "@value": "2024-02",
+  "@type": "xsd:gYearMonth"
+ }
+}

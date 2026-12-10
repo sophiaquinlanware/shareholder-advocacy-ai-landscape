@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5e7b1024-6131-4ac5-a602-05c196c7ebd5.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "5e7b1024-6131-4ac5-a602-05c196c7ebd5",
+ "relation": "vocab:suppliesChips",
+ "relationLabel": "supplies chips",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d152f84-72d4-4c68-9e60-b4358c5cff3b.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/884ecd70-063f-4de0-83bb-5ed679f20fb7.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://nvidianews.nvidia.com/news/naver-ai-infrastructure",
+   "description": "Nvidia announced that NAVER will build AI factories on the NVIDIA DSX platform, starting at 55 megawatts with plans to reach gigawatt scale, and will use NVIDIA full-stack AI platforms for its sovereign AI models and services."
+  }
+ ],
+ "date": {
+  "@value": "2026-06",
+  "@type": "xsd:gYearMonth"
+ }
+}

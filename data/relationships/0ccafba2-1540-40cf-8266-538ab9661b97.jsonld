@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/0ccafba2-1540-40cf-8266-538ab9661b97.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "0ccafba2-1540-40cf-8266-538ab9661b97",
+ "relation": "vocab:revenueShareAgreement",
+ "relationLabel": "revenue share/commercial agreement",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9ca9b964-77bb-4c12-bcb2-e4a4da933769.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1b030386-a3d4-467a-948c-9d31a2a663b1.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://investors.intuit.com/news-events/press-releases/detail/1305/intuit-and-anthropic-partner-to-bring-trusted-financial-intelligence-and-custom-ai-agents-to-consumers-and-businesses",
+   "description": "In February 2026 Intuit and Anthropic announced a multi-year partnership. Intuit will integrate Anthropic's Claude Agent SDK into its platform so mid-market businesses can build custom AI agents, and Intuit tools such as TurboTax and QuickBooks will be available inside Anthropic products."
+  }
+ ],
+ "date": {
+  "@value": "2026-02",
+  "@type": "xsd:gYearMonth"
+ }
+}

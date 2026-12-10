@@ -1,0 +1,24 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3184266c-18c1-4c06-b74f-9f7bea05b7c4.jsonld",
+ "@type": [
+  "vocab:ValueChainTie",
+  "vocab:Relationship"
+ ],
+ "uuid": "3184266c-18c1-4c06-b74f-9f7bea05b7c4",
+ "relation": "vocab:providesComputeTo",
+ "relationLabel": "provides compute to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/973c49db-0997-471d-b097-012f687f3e45.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/1cb184f6-e903-435a-94cf-f11787a19a42.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://prnewswire.com/news-releases/oracle-and-palantir-unlock-new-innovation-in-cloud-and-ai-to-power-businesses-and-governments-around-the-world-302191532.html",
+   "description": "Oracle said Palantir's Foundry and AI Platform (AIP) are certified on Oracle Cloud Infrastructure and generally available across Oracle's distributed cloud."
+  }
+ ],
+ "date": {
+  "@value": "2024-07",
+  "@type": "xsd:gYearMonth"
+ }
+}
