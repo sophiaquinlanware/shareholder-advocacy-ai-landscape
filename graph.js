@@ -262,7 +262,7 @@
     if (!state.axis) return;
     const { width, height } = state.size;
     const narrow = width < 640;
-    const SHORT = { People: "People", Filers: "Filers", Proposals: "Proposals", Asks: "Asks", "AI value chain companies, by stage": "By stage", "Frontier labs": "Labs" };
+    const SHORT = { People: "People", Filers: "Filers", Proposals: "Proposals", Asks: "Asks", "AI value chain companies, by stage": "By stage", "Frontier labs": "Labs", "Research and advocacy": "Research", "Governments and regulators": "Government" };
     state.cols = activeColumns();
     state.axis.selectAll("*").remove();
     state.axis.append("rect").attr("x", 0).attr("y", 0).attr("width", state.size.fullW || width).attr("height", HEADER_H).attr("fill", cssVar("--g-bg"));
@@ -275,7 +275,7 @@
   const axisFollow = (reuse) => {
     if (!state.axis || !state.size) return;
     const t = state.zt || d3.zoomIdentity;
-    if (reuse && state.axisMid) { state.axis.selectAll("text.col").attr("x", (c) => t.applyX(state.axisMid.get(c.label) ?? c.x * state.size.width)); return; }
+    if (reuse && state.axisMid) { state.axis.selectAll("text.col").attr("x", (c) => t.applyX(state.axisMid.get(c.label) ?? c.x * state.size.width)); declutterAxis(); return; }
     const V = vis();
     // Each heading sits over the middle of its column's visible nodes, falling back to the column's target position.
     const mid = (c) => {
@@ -290,7 +290,31 @@
     };
     state.axisMid = new Map();
     state.axis.selectAll("text.col").attr("x", (c) => { const m = mid(c); state.axisMid.set(c.label, m); return t.applyX(m); });
+    declutterAxis();
   };
+  // Headings over neighbouring clusters can collide (e.g. research and government columns close together): swap
+  // in each heading's short form, then push still-touching headings apart, left to right, within the band.
+  function declutterAxis() {
+    if (!state.axis) return;
+    const nodes = state.axis.selectAll("text.col").nodes();
+    if (nodes.length < 2) return;
+    const W = state.size.fullW || state.size.width, GAP = 14;
+    const box = (el) => { const w = el.getComputedTextLength ? el.getComputedTextLength() : 0; const x = +el.getAttribute("x"); return { el, x, w }; };
+    const overlaps = (bs) => bs.some((b, i) => i && b.x - b.w / 2 < bs[i - 1].x + bs[i - 1].w / 2 + GAP);
+    let bs = nodes.map(box).sort((a, b) => a.x - b.x);
+    if (overlaps(bs)) {
+      const SHORTS = { "AI value chain companies, by stage": "By stage", "Frontier labs": "Labs", "Research and advocacy": "Research", "Governments and regulators": "Government" };
+      nodes.forEach((el) => { const c = d3.select(el).datum(); if (SHORTS[c.label]) el.textContent = SHORTS[c.label].toUpperCase(); });
+      bs = nodes.map(box).sort((a, b) => a.x - b.x);
+    }
+    for (let i = 1; i < bs.length; i++) {
+      const min = bs[i - 1].x + bs[i - 1].w / 2 + GAP + bs[i].w / 2;
+      if (bs[i].x < min) bs[i].x = min;
+    }
+    const over = bs[bs.length - 1].x + bs[bs.length - 1].w / 2 - (W - 8);
+    if (over > 0) for (let i = bs.length - 1; i >= 0; i--) { const max = i === bs.length - 1 ? bs[i].x - over : bs[i + 1].x - bs[i + 1].w / 2 - GAP - bs[i].w / 2; if (bs[i].x > max) bs[i].x = max; }
+    bs.forEach((b) => b.el.setAttribute("x", b.x));
+  }
   // Fit the box to the graph once the layout settles (owner, 2026-11-26: "fit the black box to the model so
   // there's a more natural fit"): the box's height shrinks to the nodes' extent, centred, never zoomed in past
   // 100%. Skipped once the viewer has zoomed or panned.
@@ -1666,20 +1690,20 @@
     return o === "won" ? cssVar("--g-window") : o === "lost" ? "#f87171" : null;
   };
   const MARK_KEY = {
-    won: { label: "Green line: the company committed to act (a proposal withdrawn, or after private engagement), or a majority vote", svg: (c) => `<line x1="1" y1="9" x2="23" y2="9" stroke="${c.win}" stroke-width="2.4"/>` },
-    lost: { label: "Red line: voted and not adopted (under 50% support); it can be refiled if support clears the SEC resubmission threshold (5%, 15% or 25%, by attempt)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="#f87171" stroke-width="2.4"/>` },
-    upcoming: { label: "On a ballot not yet held", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.ring}" stroke-width="1.5" stroke-dasharray="3 2"/>` },
-    deadline: { label: "Proposal filing deadline open; the arc shows the time left", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.win}" stroke-width="1.2"/><path d="M12,3A6,6 0 0 1 18,9" fill="none" stroke="${c.win}" stroke-width="2.5" stroke-linecap="round"/>` },
-    risk: { label: "Support near or below the SEC refiling threshold (this site's reading)", svg: (c) => `<circle cx="12" cy="9" r="3" fill="#facc15"/><circle cx="12" cy="9" r="6.5" fill="none" stroke="${c.risk}" stroke-width="1.6" stroke-dasharray="2.5 1.6"/>` },
-    seeking: { label: "Filer seeking co-filers or support", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.seek}" stroke-width="1.5" stroke-dasharray="1 2.5" stroke-linecap="round"/>` },
-    "cov-covered": { label: "Ask already required by a rule in this map", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.ring}" stroke-width="2"/>` },
-    "cov-partial": { label: "Ask partly covered by a rule", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.ring}" stroke-width="1.6" stroke-dasharray="5 2"/>` },
+    won: { short: "Company committed or majority vote", label: "Green line: the company committed to act (a proposal withdrawn, or after private engagement), or a majority vote", svg: (c) => `<line x1="1" y1="9" x2="23" y2="9" stroke="${c.win}" stroke-width="2.4"/>` },
+    lost: { short: "Voted, not adopted", label: "Red line: voted and not adopted (under 50% support); it can be refiled if support clears the SEC resubmission threshold (5%, 15% or 25%, by attempt)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="#f87171" stroke-width="2.4"/>` },
+    upcoming: { short: "On a ballot not yet held", label: "On a ballot not yet held", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.ring}" stroke-width="1.5" stroke-dasharray="3 2"/>` },
+    deadline: { short: "Filing deadline open", label: "Proposal filing deadline open; the arc shows the time left", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.win}" stroke-width="1.2"/><path d="M12,3A6,6 0 0 1 18,9" fill="none" stroke="${c.win}" stroke-width="2.5" stroke-linecap="round"/>` },
+    risk: { short: "Near the refiling bar", label: "Support near or below the SEC refiling threshold (this site's reading)", svg: (c) => `<circle cx="12" cy="9" r="3" fill="#facc15"/><circle cx="12" cy="9" r="6.5" fill="none" stroke="${c.risk}" stroke-width="1.6" stroke-dasharray="2.5 1.6"/>` },
+    seeking: { short: "Seeking co-filers", label: "Filer seeking co-filers or support", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.seek}" stroke-width="1.5" stroke-dasharray="1 2.5" stroke-linecap="round"/>` },
+    "cov-covered": { short: "Ask required by a rule", label: "Ask already required by a rule in this map", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.ring}" stroke-width="2"/>` },
+    "cov-partial": { short: "Ask partly covered", label: "Ask partly covered by a rule", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.ring}" stroke-width="1.6" stroke-dasharray="5 2"/>` },
     // Drawn as a line in the graph, so its key swatch is the same line (rings are keyed as circles).
-    engaged: { label: "Dash-dot line: investor engaged the company directly (reported by the investor; open a node for the steps)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="7 2 2 2"/>` },
-    wrote: { label: "Dash-dot-dot line: wrote to the company (a letter, alone or with other investors, or a request for a meeting; no meeting reported)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="6 2 1 2 1 2"/>` },
-    coalition: { label: "Long dashes: a coalition acted at the company (a focus company, member filings it lists or announced, or a case it made)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="12 4"/>` },
-    siteLink: { label: "Wide dots: this site's link between items on the same issue, not a sourced tie", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="1 7"/>` },
-    "cov-none": { label: "No rule in this map reaches this ask", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.risk}" stroke-width="1.6" stroke-dasharray="1 2.5" stroke-linecap="round"/>` },
+    engaged: { short: "Engaged directly", label: "Dash-dot line: investor engaged the company directly (reported by the investor; open a node for the steps)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="7 2 2 2"/>` },
+    wrote: { short: "Wrote to the company", label: "Dash-dot-dot line: wrote to the company (a letter, alone or with other investors, or a request for a meeting; no meeting reported)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="6 2 1 2 1 2"/>` },
+    coalition: { short: "Coalition acted", label: "Long dashes: a coalition acted at the company (a focus company, member filings it lists or announced, or a case it made)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="12 4"/>` },
+    siteLink: { short: "Site's own link", label: "Wide dots: this site's link between items on the same issue, not a sourced tie", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="1 7"/>` },
+    "cov-none": { short: "No rule reaches this ask", label: "No rule in this map reaches this ask", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.risk}" stroke-width="1.6" stroke-dasharray="1 2.5" stroke-linecap="round"/>` },
   };
   function markKey() {
     const el = document.getElementById("net-marks");
@@ -1694,7 +1718,7 @@
     const list = Object.keys(MARK_KEY).filter((k) => kinds.has(k));
     el.hidden = !list.length;
     const c = { ring: cssVar("--g-ring"), win: cssVar("--g-window"), risk: cssVar("--g-risk"), seek: cssVar("--g-seeking") };
-    el.innerHTML = list.length ? `<span class="status-note">Marks:</span> ${list.map((k) => `<span class="leg static"><svg class="mark-swatch" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="18" rx="3" fill="${cssVar("--g-bg")}"/>${MARK_KEY[k].svg(c)}</svg>${esc(MARK_KEY[k].label)}</span>`).join("")}` : "";
+    el.innerHTML = list.length ? `<span class="status-note">Marks:</span> ${list.map((k) => `<span class="leg static" title="${esc(MARK_KEY[k].label)}"><svg class="mark-swatch" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="18" rx="3" fill="${cssVar("--g-bg")}"/>${MARK_KEY[k].svg(c)}</svg>${esc(MARK_KEY[k].short)}<span class="visually-hidden">: ${esc(MARK_KEY[k].label)}</span></span>`).join("")}` : "";
   }
   // Collision room includes a node's marks (rings reach up to radius + 12), so a small neighbour such as a
   // proposal dot is never hidden under another node's ring (owner, 2026-11-27: "try not to have overlap").
