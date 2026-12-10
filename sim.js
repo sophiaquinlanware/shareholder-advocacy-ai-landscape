@@ -247,7 +247,7 @@
     const naive = (b) => allVotes().filter((s) => s >= b).length / allVotes().length;
     const B = F.backtest.bars || {};
     // A quantile dot plot: each dot is one past miss of the rule applied to this plan's start, stacked in 2-point bins.
-    const W = chartW(), H = 200, m = { l: 16, r: 20, t: 18, b: 34 };
+    const W = chartW(), H = 212, m = { l: 16, r: 20, t: 30, b: 34 };
     const xMax = Math.max(30, Math.ceil(Math.max(...r.dots, r.start) / 10) * 10);
     const x = (v) => m.l + (v / xMax) * (W - m.l - m.r);
     const bin = (W - m.l - m.r) / xMax >= 13 ? 1 : 2, stacks = new Map();
@@ -262,7 +262,8 @@
     });
     bars.forEach((b) => {
       const on = b === nb.bar;
-      svg += `<line x1="${x(b)}" x2="${x(b)}" y1="${m.t - 6}" y2="${H - m.b}" stroke="${on ? "var(--ink)" : "var(--ink-soft)"}" stroke-width="${on ? 2 : 1}" stroke-dasharray="${on ? "" : "4 4"}"/><text x="${x(b) + 4}" y="${m.t + 4}" font-size="12" fill="var(--ink)">${b}%${on ? " bar" : ""}</text>`;
+      // Labels sit above the lines, centred on them, so none overlaps its line.
+      svg += `<line x1="${x(b)}" x2="${x(b)}" y1="${m.t - 6}" y2="${H - m.b}" stroke="${on ? "var(--ink)" : "var(--ink-soft)"}" stroke-width="${on ? 2 : 1}" stroke-dasharray="${on ? "" : "4 4"}"/><text x="${x(b)}" y="${m.t - 12}" text-anchor="middle" font-size="12" font-weight="${on ? 600 : 400}" fill="var(--ink)">${b}%${on ? " bar" : ""}</text>`;
     });
     svg += "</svg>";
     const head = window.figHead ? window.figHead(`${nameOf(plan)}, ${askOf(plan.ask).label}: where support could land in ${season}`, `Percent of votes cast for ÷ (for + against). Start: ${r.basis}. Each dot is one past miss of the same rule (${plural(r.dots.length, r.kind === "refile" ? "refile" : "first filing")}, 2024–2026) applied to that start.`) : "";
@@ -491,7 +492,7 @@
         ${p.board ? `<p class="note">On the board: ${esc(p.board.title)} Your forecast ${Math.round(100 * p.board.p)}%${p.board.posted ? ", posted" : ""}. <a href="#predict">See it on the board</a></p>` : ""}
         <p class="bd-base"><span class="bd-label">Last vote here</span> <strong>${last ? `${pct(last.support, 1)} (${last.season})` : "none: a first filing"}</strong></p>
         ${open1 > S.M.last + 1 ? `<p class="bd-base"><span class="bd-label">Refile</span> <strong>can be excluded until ${open1}</strong> <span class="note">last vote under its bar</span></p>` : ""}
-        ${r ? `<p class="bd-base"><span class="bd-label">${open1 > S.M.last + 1 ? `In ${open1}, clears the` : "Clears the"} ${nb}% bar</span> <strong>${n} of ${r.dots.length}</strong> <span class="note">past misses</span></p>` : ""}
+        ${r ? `<p class="bd-base"><span class="bd-label">${open1 > S.M.last + 1 ? `Vote in ${open1}` : "Next vote"}</span> <strong>${n} of ${r.dots.length}</strong> <span class="note">of the rule's past misses would put support at or above the ${nb}% bar</span></p>` : ""}
         <p class="sim-card-do">${on ? `<span class="bd-pill">Testing below</span>` : `<button type="button" class="bd-btn" data-test="${esc(codeOf(p))}">Test this plan</button>`}
           <a href="?plan=${esc(codeOf(p))}#planner" class="linklike">Edit in Plan an engagement</a>
           ${p.isSaved ? `<button type="button" class="linklike" data-rm="${esc(codeOf(p))}" aria-label="Remove ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)} from your plans">Remove</button>` : `<button type="button" class="linklike" data-save="${esc(codeOf(p))}">Save to your plans</button>`}</p>
@@ -527,7 +528,7 @@
     } else {
       const f = facts(p, t);
       box.innerHTML = `<div class="sim-test-head"><h3 id="sim-h-test" tabindex="-1">Testing: ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)}${p.mine ? ` <span class="ticker">for ${esc(orgName(p.mine))}</span>` : ""}</h3>
-          <p><a href="${back}">Edit this plan in Plan an engagement</a> · Five questions an investor asks before filing, each answered from this site's records. Every figure is computed by this site, not a forecast, not advice.</p></div>
+          <p><a href="${back}">Edit this plan in Plan an engagement</a> · Five questions an investor asks before filing, each answered from this site's records, and a sixth section for an agent role-play. Every figure is computed by this site, not a forecast, not advice.</p></div>
         ${q1(p, t)}${q2(p, t)}${q3(p, t)}${q4(p, t)}${q5(p, t)}
         <section class="pl-card pl-wide sim-q" aria-labelledby="sim-h-rp"><h3 id="sim-h-rp"><span class="sim-qn">6</span>What might the actors say to each other? An agent role-play</h3>
           <p>Each actor gets a brief with only its own records from this site, for this plan. Run them in Claude: the round table plays every actor as a separate agent through one season. Opens claude.ai in a new tab with the brief filled in; you send it there. No key is stored on this site.</p>
