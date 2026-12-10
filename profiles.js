@@ -73,7 +73,7 @@
         ${n.description ? `<p>${esc(n.description)}${src(n.source_url)}</p>` : ""}
         ${topics.get(n.id).length ? `<p><strong>${esc(T.topicLabel)}:</strong> ${esc(topics.get(n.id).join(", "))}</p>` : ""}
         ${n.website ? `<p><a href="${esc(n.website)}" target="_blank" rel="noopener">Website</a></p>` : ""}
-        <p><button type="button" class="chip pf-graph" data-id="${esc(n.id)}">Show in the network graph</button></p>
+        <p><button type="button" class="chip pf-graph" data-id="${esc(n.id)}">Show in the Stakeholder graph</button></p>
         ${sections || `<p class="status-note">No sourced ties recorded yet.</p>`}`;
     };
     el.addEventListener("click", (e) => {

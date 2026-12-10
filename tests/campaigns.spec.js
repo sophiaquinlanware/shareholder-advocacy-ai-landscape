@@ -56,7 +56,7 @@ test("company profiles open with no company picked and no filters", async ({ pag
   await open(page, "/index.html#company");
   await expect(page.locator("#co-pick")).toHaveValue("");
   await expect(page.locator("#co-role")).toHaveValue("");
-  await expect(page.locator("#co-body")).toContainText("Pick a company");
+  await expect(page.locator("#co-body")).toContainText("Or open a company from the Stakeholder graph");
   await page.locator("#co-pick").selectOption({ label: "Microsoft (MSFT)" });
   await page.locator("#tabbtn-investors").click();
   await page.locator("#tabbtn-company").click();

@@ -276,10 +276,10 @@ function renderCompany() {
   el.innerHTML = `
     <h2>Company profiles</h2>
     <p class="intro">Pick a company to see its AI shareholder proposals and how they ended, its next annual meeting and filing deadline, who has filed there, its ties to AI labs, why it is on this site, and what it takes to file a proposal there. The two filters narrow the list.</p>
-    <div class="net-controls">
+    <div class="net-controls co-controls">
+      <select id="co-pick" aria-label="Company"></select>
       ${roleIds.length ? `<select id="co-role" aria-label="Main role in AI"><option value="">Main role in AI: any</option>${roleIds.map((r) => `<option value="${esc(r)}">Main role in AI: ${esc(R.label(r))}</option>`).join("")}</select>` : ""}
       ${bases.length ? `<select id="co-basis" aria-label="Why the company is on this site"><option value="">Why it's on this site: any reason</option>${bases.map((s) => `<option value="${esc(s)}">Why it's on this site: ${esc(BASIS_LABEL[s] || s)}</option>`).join("")}</select>` : ""}
-      <select id="co-pick" aria-label="Company"></select>
     </div>
     <p class="count-line" id="co-count" aria-live="polite"></p>
     <div id="co-body" aria-live="polite"></div>`;
@@ -304,7 +304,7 @@ function factRow(label, obj) {
   return obj && obj.text ? `<div><dt>${esc(label)}</dt><dd>${esc(obj.text)}${src(obj.url)}</dd></div>` : `<div><dt>${esc(label)}</dt><dd><span class="unverified">source pending</span></dd></div>`;
 }
 function drawCompany(key) {
-  if (!key) { document.getElementById("co-body").innerHTML = `<p class="status-note">Pick a company to see its profile, or open one from a company node in the network graph.</p>`; return; }
+  if (!key) { document.getElementById("co-body").innerHTML = `<p class="status-note">Or open a company from the Stakeholder graph.</p>`; return; }
   const entry = companyEntries().find((e) => e.key === key) || { c: { ticker: key, name: key } };
   const c = entry.c;
   const t = realTicker(c.ticker);
@@ -312,6 +312,8 @@ function drawCompany(key) {
     .sort((a, b) => String(b.meeting_date || b.year).localeCompare(String(a.meeting_date || a.year)));
   const h = voteHistory(t);
   const meeting = t ? ((DATA.upcoming && DATA.upcoming.meetings) || []).find((m) => m.ticker === t) : null;
+  // A meeting already held stays in data/upcoming.json until the next refresh: say it was held, not "Ballot is out".
+  const meetingHeld = !!(meeting && /^\d{4}-\d{2}-\d{2}$/.test(meeting.sort || "") && meeting.sort < (window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10)));
   // Filers: organizations linked to this company's proposals in the shared graph.
   const G = DATA.graph && DATA.graph.nodes ? DATA.graph : { nodes: [], edges: [] };
   const byId = new Map(G.nodes.map((n) => [n.id, n]));
@@ -356,7 +358,7 @@ function drawCompany(key) {
       ${window.ROLES && window.ROLES.roleOf(c) ? `<div><dt>Role in AI</dt><dd>${esc(window.ROLES.label(window.ROLES.roleOf(c)))}${window.ROLES.alsoOf(c).length ? `; also ${esc(window.ROLES.alsoOf(c).map(window.ROLES.label).join(", ").toLowerCase())}` : ""} <span class="ticker">(this site's reading)</span></dd></div>` : ""}
       <div><dt>Proposal route</dt><dd>${c.rights_tracked === false ? `<span class="ticker">not yet tracked</span>` : `<span class="pill ${esc(c.route_status || "pending")}">${esc(STATUS_LABEL[c.route_status] || "Being verified")}</span>`}</dd></div>
       <div><dt>AI proposals on file</dt><dd>${props.length}${historyText(h) ? ` · ${esc(historyText(h))}` : ""}</dd></div>
-      <div><dt>Next meeting</dt><dd>${meeting ? `${esc(meeting.meeting_label)}${meeting.status_label && !/^expected/i.test(meeting.meeting_label || "") ? ` · ${esc(meeting.status_label)}` : ""}${meeting.proxy_url ? src(meeting.proxy_url, "proxy") : ""}` : `<span class="ticker">not listed</span>`}</dd></div>
+      <div><dt>${meetingHeld ? "Last meeting" : "Next meeting"}</dt><dd>${meeting ? `${esc(meeting.meeting_label)}${meetingHeld ? " · held; the next is not yet announced" : meeting.status_label && !/^expected/i.test(meeting.meeting_label || "") ? ` · ${esc(meeting.status_label)}` : ""}${meeting.proxy_url ? src(meeting.proxy_url, "proxy") : ""}` : `<span class="ticker">not listed</span>`}</dd></div>
       <div><dt>Next filing deadline</dt><dd>${c.next_proposal_deadline ? `${esc(fmtDate(c.next_proposal_deadline))}${c.next_proposal_deadline_status === "passed" || c.next_proposal_deadline < (window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10)) ? " (passed)" : ""}${src(c.next_proposal_deadline_source, "proxy")}` : `<span class="ticker">not on file</span>`}</dd></div>
       <div><dt>Disclosure score</dt><dd>${sc ? `${scCount("met")} met · ${scCount("partial")} partial · ${scCount("silent")} silent of ${nCrit}` : `<span class="ticker">not scored</span>`}</dd></div>
     </dl>

@@ -1804,3 +1804,6 @@ p.bd-oneline { max-width: none; }
 .vc-guide { flex-basis: 100%; }
 /* The graph's count line reads as the second line of its 13 px subhead, at the same width (it wrapped narrower before). */
 #net-intro { font-size: 13px; max-width: none; margin: 2px 0 var(--s-2); }
+/* Company profiles: the company picker leads the row, wider than the two filters. */
+@media (min-width: 900px) { .co-controls { flex-wrap: nowrap; } .co-controls select { flex: 1 1 0; min-width: 0; } }
+.co-controls #co-pick { flex: 1.6 1 0; font-weight: 500; }
