@@ -1,4 +1,4 @@
-// Support range, logged forecasts and the ask designer (planner-tools.js); seats and the game clock (sim.js);
+// The planner's pointer to Scenario modelling and the ask designer (planner-tools.js); seats and the game clock (sim.js);
 // dataset dates (freshness.js).
 import { expect, test } from "@playwright/test";
 
@@ -7,27 +7,17 @@ async function open(page, path) {
   await page.waitForLoadState("networkidle");
 }
 
-test("the planner gives a support range with its backtest, the dual-class floor and N-PX records", async ({ page }) => {
+test("the planner points to Scenario modelling for the support range instead of computing it", async ({ page }) => {
   await open(page, "/index.html?plan=meta-platforms~ask-ai-training-data#planner");
   const card = page.locator("#pt-h-fc").locator("..");
-  await expect(card).toContainText("Start from what happened before");
-  await expect(card).toContainText("the middle 80% of misses");
-  await expect(card).toContainText("not a forecast of this vote and not advice");
-  await expect(card).toContainText("not yet reviewed");
-  await expect(card).toContainText("Form N-PX");
-  await card.locator("summary", { hasText: "How the rule did on past votes" }).click();
-  await expect(card).toContainText("Middle band:");
-});
-
-test("a logged forecast is kept in this browser and listed", async ({ page }) => {
-  await open(page, "/index.html?plan=meta-platforms~ask-ai-training-data#planner");
-  await page.evaluate(() => localStorage.removeItem("planner-forecasts-v1"));
-  const form = page.locator(".pt-log");
-  await form.locator('[name="lo"]').fill("8");
-  await form.locator('[name="hi"]').fill("14");
-  await form.locator("button[type=submit]").click();
-  await expect(page.locator(".pt-logged")).toContainText("awaiting that season's vote result");
-  await expect(page.locator(".pt-log-msg")).toContainText("Logged in this browser");
+  await expect(page.locator("#pt-h-fc")).toHaveText("How likely is this to pass?");
+  await expect(card).toContainText("Latest vote on this ask at Meta");
+  await expect(card).not.toContainText("Rough range");
+  await expect(page.locator(".pt-log")).toHaveCount(0);
+  const go = card.locator(".pt-model");
+  await expect(go).toHaveAttribute("href", "?plan=META~ask-ai-training-data#simulate");
+  await go.click();
+  await expect(page.locator("#sim-h-q1")).toBeVisible();
 });
 
 test("the ask designer places wording and lists past proposals without judging", async ({ page }) => {
@@ -62,11 +52,11 @@ test("the ask designer leaves filers critical of ESG out of its support span, an
   await expect(page.locator("#pt-ask-out")).toContainText("leaving out filers critical of ESG");
 });
 
-test("a refile at a dual-class company shows a floor, never above 100%", async ({ page }) => {
-  await open(page, "/index.html?plan=meta-platforms~ask-ai-training-data#planner");
-  const card = page.locator("#pt-h-fc").locator("..");
-  await expect(card).toContainText("Dual-class control");
-  const text = await card.innerText();
+test("a refile at a dual-class company shows a floor in Scenario modelling, never above 100%", async ({ page }) => {
+  await open(page, "/index.html?plan=META~ask-ai-training-data#simulate");
+  const q1 = page.locator("#sim-h-q1").locator("..");
+  await expect(q1).toContainText("Dual-class control");
+  const text = await q1.innerText();
   const m = /was at least (\d+)%/.exec(text);
   expect(m && +m[1]).toBeLessThanOrEqual(100);
 });

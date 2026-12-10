@@ -237,6 +237,14 @@
   const chartW = () => { const cw = el.clientWidth || 740; return Math.max(280, Math.min(900, cw - (cw < 600 ? 92 : 80))); };
   const allVotes = () => Object.values(F.by_season).map((v) => v.support);
 
+  // At a dual-class company, with the controlling holders' votes all cast against, support among the other votes
+  // cast at the latest vote was at least s / (1 - c) (more, since not every share votes). Moved from the planner.
+  function dualFloor(t, r) {
+    const ctl = (F.control || {})[t];
+    if (!ctl || !r.last) return "";
+    const floor = Math.min(100, r.last.support / (1 - ctl.pct / 100));
+    return `<p class="ticker"><strong>Dual-class control:</strong> ${esc(ctl.who)}, ${pct(ctl.pct, ctl.pct % 1 ? 1 : 0)} of voting power${ctl.source_url ? ` <a class="src" href="${esc(ctl.source_url)}" target="_blank" rel="noopener">[company]</a>` : ""}. Using that figure from this site's current company record at the ${esc(r.last.season)} vote: if those votes were all cast against, support among all other votes cast was at least ${pct(floor, 0)}.</p>`;
+  }
   function q1(plan, t) {
     const r = rangeFor(t, plan.ask);
     const season = S.M.cells.has(`${t}|${plan.ask}`) ? openSeason(t, plan.ask) : S.M.last + 1;
@@ -274,6 +282,7 @@
       ${blockedNote}<p>${nb.count ? `This ask has gone to a vote here ${plural(nb.count, "time")} in the last five years, so` : "This would be the first vote on this ask here in five years, so"} the ${season} vote must reach <strong>${nb.bar}%</strong> for the company to have to accept a refile the next season. <strong>${above(nb.bar)} of ${r.dots.length}</strong> dots reach it.</p>
       <figure class="card chart-card fig">${head}${key}<div class="chart-scroll">${svg}</div>${src}</figure>
       <div class="table-wrap"><table><caption class="visually-hidden">Chance of clearing each bar, with the naive rule and the backtest</caption><thead><tr><th scope="col">Bar</th><th scope="col">Dots at or above</th><th scope="col">Naive rule: share of all recorded AI votes at or above</th><th scope="col">Backtest (Brier score, lower is better): this rule against the naive rule</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${dualFloor(t, r)}
       <p class="ticker"><strong>Tested how:</strong> each of ${F.backtest.cases} votes in ${F.backtest.seasons.join(" and ")} was scored using only the misses from earlier seasons, against the naive rule. A Brier score is the average squared gap between the chance given and what happened (0 is perfect). ${r.kind === "first" ? "This is a first filing here, the weaker case: first filings landed in the rule's middle band " + F.backtest.by_kind.first.inside + " of " + F.backtest.by_kind.first.n + " times, refiles " + F.backtest.by_kind.refile.inside + " of " + F.backtest.by_kind.refile.n + "." : `Refiles landed in the rule's middle band ${F.backtest.by_kind.refile.inside} of ${F.backtest.by_kind.refile.n} times.`} With this few past votes, read the dots as rough. ${NOTE}</p></section>`;
   }
 
