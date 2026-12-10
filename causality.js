@@ -368,7 +368,8 @@
         if (sc) sc.scrollLeft = 0;
       }
     } else if (C.fitIds) { C.fitIds = null; draw(); }
-    if (fit) { fit.hidden = C.highlight.size <= 1; fit.textContent = C.fitIds ? "Show the full timeline" : "Fit this chain on screen"; fit.setAttribute("aria-pressed", String(!!C.fitIds)); }
+    // The chain lights up on the full timeline; the chain-only view and its button stay off (code kept: set fitOn).
+    if (fit) { fit.hidden = !C.fitOn || C.highlight.size <= 1; fit.textContent = C.fitIds ? "Show the full timeline" : "Fit this chain on screen"; fit.setAttribute("aria-pressed", String(!!C.fitIds)); }
     apply();
     const name = (i) => (C.events.find((x) => x.id === i) || {}).title || i;
     const ins = C.links.filter((l) => l.to === id).map((l) => `<li><button class="linklike" data-ev="${esc(l.from)}">${esc(name(l.from))}</button> <span class="ticker">${esc(rel(l.type))}</span><br>${esc(l.explanation || "")} ${link(l.source_url)}</li>`).join("");
@@ -402,7 +403,7 @@
   window.renderCausality = (data) => {
     const el = document.getElementById("tab-causality");
     if (!data || !data.events || !data.events.length) { el.innerHTML = `<div class="coming"><h2>Policy and causality</h2><p>Being sourced now.</p></div>`; return; }
-    C = { events: data.events, links: data.links || [], mode: "both", highlight: null, juris: "", region: "", status: "", fitOn: true, fitIds: null };
+    C = { events: data.events, links: data.links || [], mode: "both", highlight: null, juris: "", region: "", status: "", fitOn: false, fitIds: null }; // chain-only view off (owner, 2026-12-10: "don't do this narrow screen for any of them")
     const count = (f) => C.events.filter(f).length;
     const regions = [...new Set(C.events.map((e) => e.region).filter(Boolean))].sort((a, b) => (REGION_ORDER.indexOf(a) + 99) % 99 - (REGION_ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b));
     const statuses = [...STATUS.map((x) => x.key), "event"].filter((k) => C.events.some((e) => statusOf(e) === k));
