@@ -103,6 +103,17 @@ ${postFields()}
   }
   window.BOARD_SUGGEST_FORM = suggestForm;
 
+  // "Model this" (owner, 2026-12-10: "a connection button on the prediction board ... model this and it takes to the
+  // scenario modelling section"). A question naming a company and an ask opens that plan in Scenario modelling; one
+  // naming only a company opens Plan an engagement with the company chosen, to pick the ask; others have no plan.
+  function modelLink(q) {
+    if (!q.company) return "";
+    const code = [q.company, q.ask].filter(Boolean).map(encodeURIComponent).join("~");
+    return q.ask
+      ? `<p class="bd-model"><a class="bd-btn bd-btn-quiet" href="?plan=${esc(code)}#simulate" data-model="${esc(code)}">Model this</a> <span class="note">Opens this company and ask in Scenario modelling.</span></p>`
+      : `<p class="bd-model"><a class="bd-btn bd-btn-quiet" href="?plan=${esc(code)}#planner">Model this</a> <span class="note">Opens this company in Plan an engagement: choose an ask, then Test this plan.</span></p>`;
+  }
+
   function card(q) {
     const m = M[q.id];
     const b = q.base || {};
@@ -124,6 +135,7 @@ ${postFields()}
       ${q.context ? `<p class="note">${esc(q.context)} ${(q.context_sources || []).map((u, i) => `<a href="${esc(u)}" rel="noopener" target="_blank">Source ${i + 1}<span class="visually-hidden"> (opens in a new tab)</span></a>`).join(" ")}</p>` : ""}
       <p class="note">Forecasts accepted through ${esc(day(q.closes))} (UTC)${q.resolves_by ? `; resolves by ${esc(day(q.resolves_by))}` : ""}. ${esc(q.resolves)}${q.kind === "season" || q.kind === "conditional" || q.kind === "coverage_gap" ? ` <a href="#feed">All AI proposals on this site</a>` : ""}${q.source_url ? ` <a href="${esc(q.source_url)}" rel="noopener" target="_blank">Source<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}</p>
       ${(q.scenarios || []).map((x) => `<p class="bd-scen"><span class="bd-label">Scenario, ${esc(x.seat)}</span> <strong>${pct(x.p)}</strong> <span class="note">${esc(x.why)} Written by this site; not counted, and not the organization's view.</span></p>`).join("")}
+      ${modelLink(q)}
       <p class="bd-base"><span class="bd-label">This site's starting estimate</span> <strong>${b.p != null ? pct(b.p) : "no base rate yet"}</strong></p>
       <p class="note">${b.start ? `${esc(b.start)} ` : ""}${esc(b.how)}${b.source_url ? ` <a href="${esc(b.source_url)}" rel="noopener" target="_blank">Data<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}</p>
       ${done ? `<p class="bd-out"><strong>${q.resolved === "void" ? "Void: not scored" : `Resolved: ${q.resolved ? "Yes" : "No"}`}</strong>${q.resolution_source ? ` <a href="${esc(q.resolution_source)}" rel="noopener" target="_blank">Source</a>` : ""}${m && q.resolved !== "void" ? `. Your score ${((m.p - q.resolved) ** 2).toFixed(3)} (Brier; 0 is perfect, 0.25 is a coin flip)` : ""}</p>${crowdBlock(q, m && m.p)}` : shut ? `<p class="bd-out"><strong>Forecasting closed; awaiting the result.</strong>${m ? ` Your forecast: ${pct(m.p)}.` : ""}</p>${crowdBlock(q, m && m.p)}` : `
@@ -420,6 +432,8 @@ ${postFields()}
         window.MOTION.glide(el.querySelector("#bd-h-mine"), { block: "start" });
         return;
       }
+      const mo = e.target.closest("[data-model]");
+      if (mo) { try { sessionStorage.setItem("sim-open", JSON.stringify(mo.dataset.model)); } catch (err) { /* the link still carries the plan */ } return; }
       const j = e.target.closest("[data-jump]");
       if (j) {
         const t = document.getElementById(j.dataset.jump);
