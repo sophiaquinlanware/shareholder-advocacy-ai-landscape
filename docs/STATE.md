@@ -58,7 +58,13 @@ From the Granola meeting with Trillium. **Status evidence:** `scripts/status_evi
 - **Government business ties (2026-12-09):** 17 sourced ties from government bodies to companies and labs in `data/stakeholders.json` `ties`, each with one quote and marked "auto-detected, not yet reviewed". Four new relations under the abstract "government business or support tie" in `data/relations.json`: contracted with (CDAO awards of up to $200 million to Anthropic, OpenAI, Alphabet, xAI; GSA OneGov deals with OpenAI, Anthropic, Alphabet), awarded a grant to (CHIPS Act awards from Commerce to TSMC, Samsung, Micron, Intel), took an equity stake in (Commerce in Intel, 2025-08-22, counterparty per Intel's 8-K Exhibit 10.1), tests models of (CAISI with Anthropic and OpenAI; UK AI Security Institute with Anthropic, OpenAI, Google DeepMind). Five new bodies in `data/regulators.json` (74 now): US Department of Defense, CDAO under it, GSA, CAISI under NIST, UK AI Security Institute under DSIT. The Google and xAI CDAO ties cite NBC News (said in each note) because no primary page could be read. The Connections intro sentence in graph.js now names these ties. Not reviewed by agents (rule 27 loop skipped for this data-only task).
 - Plans: docs/plans/2026-11-26-network-views.md (plan R1 68; result R1 76, fixes applied, not re-reviewed).
 
-## Prediction board (`#predict`, Plan and test)
+## Map your engagement (`#mapeng`, Plan and test, added 2026-12-10)
+
+`engage.js`: the Proposals graph moves into this tab under a form to post an engagement (company, ask, Effects of AI area and effect, stage, investor or group or Not affiliated, and optionally the poster's own name, title and profile, which join the People section). Posts go live at once (owner's choice) through Supabase table `engagements` (`supabase/schema.sql`); `graph.js` `window.netPosted(rows)` adds them as proposal nodes with a dashed edge. **Not live until the owner runs the new part of `supabase/schema.sql` in Supabase** (until then the tab says posts could not be loaded and shows the record only). The Proposals graph has a vertical Effects of AI axis (`EFFECT_ROWS` in graph.js).
+
+## Prediction board (`#predict`, switched off 2026-12-10)
+
+Off because forecasting on private knowledge risks looking like insider trading (owner). Code kept: `window.BOARD_ON` in app.js; the tab and panel are an HTML comment in index.html; `tests/board.spec.js` and four board tests in evidence/sim specs are skipped with a note. To restore: set `BOARD_ON = true`, uncomment the tab, unskip the tests.
 
 Owner's request 2026-11-26; plan docs/plans/2026-11-26-prediction-board.md. People give a probability for each question's outcome; the site's base rate comes first; crowd forecasts are public on every question at all times (owner: "votes for the prediction market should always be open to the public"). 22 questions: 4 coming votes (support at or above a benchmark), 3 for the 2027 season (Jan to Jun meetings), the SEC rescission, an if/then pair on it, 12 coverage gaps (US-proxy companies with no AI proposal recorded in 2026).
 - **Store:** `data/forecast-questions.json` is both store and output. A question is fixed when created; results freeze once set (`resolved_on`). `scripts/build_questions.py` only adds questions and updates results and crowd figures. Hand results (the SEC question, a vote postponed over 60 days) go in `data/forecast-resolutions.json` with `source_url` and optional `decided` (forecasts made on or after it don't count).
@@ -193,6 +199,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Owner actions
 
+- **Map your engagement:** paste the new "Map your engagement" part of `supabase/schema.sql` into Supabase > SQL Editor and run it once; posting stays off until then.
 - **Before inviting forecasters beyond a small pilot:** have counsel look at the Prediction board (spec's coordination risk: proxy solicitation and "group" rules).
 - **SEC question:** enter its result by hand in `data/forecast-resolutions.json` (with `source_url`, and `decided` if the vote comes before forecasts close on December 31, 2026); both if/then questions wait on it.
 - Confirm or change the Lighthouse bar (ADR 0002).

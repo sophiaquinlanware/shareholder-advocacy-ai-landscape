@@ -153,11 +153,14 @@
     <p class="group-q">Plan one engagement and test it against past behavior.</p>
     <div class="subtabs" role="tablist" aria-label="Plan and test views">
       <button type="button" role="tab" id="tabbtn-planner" aria-controls="tab-planner" data-tab="planner" aria-selected="true">Plan an engagement</button>
-      <button type="button" role="tab" id="tabbtn-predict" aria-controls="tab-predict" data-tab="predict" aria-selected="false" tabindex="-1">Prediction board</button>
+      <!-- Prediction board, off (owner, 2026-12-10); see window.BOARD_ON in app.js.
+      <button type="button" role="tab" id="tabbtn-predict" aria-controls="tab-predict" data-tab="predict" aria-selected="false" tabindex="-1">Prediction board</button> -->
+      <button type="button" role="tab" id="tabbtn-mapeng" aria-controls="tab-mapeng" data-tab="mapeng" aria-selected="false" tabindex="-1">Map your engagement</button>
       <button type="button" role="tab" id="tabbtn-simulate" aria-controls="tab-simulate" data-tab="simulate" aria-selected="false" tabindex="-1">Scenario modelling</button>
     </div>
     <section id="tab-planner" class="panel" role="tabpanel" aria-labelledby="tabbtn-planner" data-group="plan" hidden></section>
-    <section id="tab-predict" class="panel" role="tabpanel" aria-labelledby="tabbtn-predict" data-group="plan" hidden></section>
+    <!-- <section id="tab-predict" class="panel" role="tabpanel" aria-labelledby="tabbtn-predict" data-group="plan" hidden></section> -->
+    <section id="tab-mapeng" class="panel" role="tabpanel" aria-labelledby="tabbtn-mapeng" data-group="plan" hidden></section>
     <section id="tab-simulate" class="panel" role="tabpanel" aria-labelledby="tabbtn-simulate" data-group="plan" hidden></section>
     <p class="next-section"><a href="#lab">Next: Visual lab →</a></p>
   </div>
@@ -230,7 +233,7 @@
       </nav>
       <nav class="foot-col" aria-label="Plan and test">
         <h2 class="foot-h">Plan and test</h2>
-        <ul><li><a href="#planner">Plan an engagement</a></li><li><a href="#predict">Prediction board</a></li><li><a href="#simulate">Scenario modelling</a></li></ul>
+        <ul><li><a href="#planner">Plan an engagement</a></li><li><a href="#mapeng">Map your engagement</a></li><li><a href="#simulate">Scenario modelling</a></li></ul>
       </nav>
       <nav class="foot-col" aria-label="About the data">
         <h2 class="foot-h">About the data</h2>
@@ -274,6 +277,7 @@
 <script defer src="profiles.js"></script>
 <script defer src="board-live.js"></script>
 <script defer src="board.js"></script>
+<script defer src="engage.js"></script>
 <script defer src="planner-docs.js"></script>
 <script defer src="hdrdrag.js"></script>
 <script defer src="netmark.js"></script>

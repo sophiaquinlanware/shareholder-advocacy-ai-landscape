@@ -478,7 +478,7 @@
   }
   // The pill at the top of a card: how this plan reached the list.
   function pill(p) {
-    if (p.isSaved && p.posted) return `<p class="bd-pill bd-pill-top">Posted to the Prediction board ${esc(DL(p.posted))}</p>`;
+    if (window.BOARD_ON && p.isSaved && p.posted) return `<p class="bd-pill bd-pill-top">Posted to the Prediction board ${esc(DL(p.posted))}</p>`;
     if (p.isSaved) return `<p class="bd-pill bd-pill-top">Saved ${esc(DL(p.saved))}</p>`;
     if (p.board) return `<p class="bd-pill bd-pill-top sim-pill-open">From your Prediction board forecast, not saved</p>`;
     if (p.via === "planner") return `<p class="bd-pill bd-pill-top sim-pill-open">Open in Plan an engagement, not saved</p>`;
@@ -633,7 +633,7 @@
         [P, F, C] = await Promise.all(["data/sim_params.json", "data/forecast.json", "data/commitments.json"].map((u) => fetch(u).then((r) => r.json())));
       } catch (e) { el.innerHTML = `<p class="status-note">The model's data did not load.</p>`; el.removeAttribute("aria-busy"); return; }
       // Prediction board questions, for your board forecasts in Your plans; the view works without them.
-      try { Q = await fetch("data/forecast-questions.json").then((r) => r.json()); } catch (e) { Q = null; }
+      if (window.BOARD_ON) try { Q = await fetch("data/forecast-questions.json").then((r) => r.json()); } catch (e) { Q = null; }
       el.removeAttribute("aria-busy");
       build();
     };

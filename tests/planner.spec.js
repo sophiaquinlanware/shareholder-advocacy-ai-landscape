@@ -13,8 +13,7 @@ test("the planner opens blank, and a plan shows its parts", async ({ page }, inf
   await expect(page.locator(".pl-empty")).toBeVisible();
   await open(page, "?plan=microsoft~ask-dc-climate-energy");
   await expect(page.locator("#tab-planner h2")).toHaveText("Plan an engagement");
-  for (const h of ["#pl-h-time", "#pl-h-rec", "#pl-h-who", "#pl-h-ideas"])
-    await expect(page.locator(h)).toBeVisible();
+  for (const h of ["#pl-h-time", "#pl-h-rec", "#pl-h-who", "#pl-h-ideas"]) await expect(page.locator(h)).toBeVisible();
   await expect(page.locator("#pl-co")).not.toHaveValue("");
   await expect(page.locator("#pl-ask")).not.toHaveValue("");
   await page.screenshot({ path: `tests/screenshots/${info.project.name}/planner-full.png`, fullPage: true });
