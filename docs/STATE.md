@@ -1,6 +1,6 @@
 # Shareholder Advocacy AI Landscape — current state
 
-Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-10 (Scenario modelling rebuilt to test your saved plans; owner feedback round: value chain big players, Routes purpose, network panel sentences, planner simplified, deadlines moved; earlier: rough estimates, agreement signers, Gaps redesign, market-value sizing, government ties, the Trillium feedback).
+Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-10 (overnight polish pass: graph headings, stale "upcoming" votes, phone heatmap, footer by section, Company profiles moved under Stakeholders, voting deadlines; Scenario modelling rebuilt to test your saved plans, with "Model this" on the Prediction board; earlier: owner feedback round, rough estimates, agreement signers, Gaps redesign, market-value sizing, government ties, the Trillium feedback).
 
 ## Sessions and branches (read this first)
 
@@ -16,9 +16,9 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-10 
 
 **Coordination:** both sessions append their own block at the end of `styles.css`; on a merge conflict keep both. Message the other session before editing `index.html` or `app.js` beyond your own view.
 
-## Sections and views (8 sections, read like a book; owner, 2026-11-26)
+## Sections and views (owner, 2026-12-10)
 
-About (cover page, the landing view) · AI value chain · Laws and rules · Company profiles · Proposals and results · Network and contacts · Deadlines and votes · Plan and test. Each ends with a "Next:" link. About explains how investor influence reaches AI, why each company is in scope (from companies.json basis_type), the reading order and the principles. Visible copy says "value-chain stage", not "tier". Note: the UI changes for About, book order, wording, value-chain fit, causal-map lanes and proposal outcome colours were committed under c8d0068, whose message names only the footer.
+Principles · AI value chain (Chips to AI products, Routes to labs) · Effects of AI (Topics, Gaps) · AI governance · **Stakeholders** (Stakeholder graph, Investor profiles, Company profiles, Research and advocacy groups, People) · **Proposals** (Proposals graph, Every AI proposal, Upcoming ballots and deadlines) · Plan and test (Plan an engagement, Prediction board, Scenario modelling) · Visual lab. Renamed 2026-12-10: Stakeholder network → Stakeholders, Proposal network → Proposals, Network of stakeholders → Stakeholder graph; "Look up a company" → Company profiles (moved from Proposals; `#company` still opens it). Each section ends with a "Next:" link; the footer columns follow these sections.
 
 ## Visual lab (`#lab`, added 2026-12-03, proofread 2026-12-04, owner reviewing)
 
@@ -30,13 +30,15 @@ From the Granola meeting with Trillium. **Status evidence:** `scripts/status_evi
 
 ## Owner feedback round (2026-12-09 to 10, all live)
 
-- **Value chain:** `data/value_chain_companies.json` adds 14 companies drawn on the chain without a rights record (Equinix, Vertiv, Constellation, Vistra, NextEra, Crusoe; MGX, Thrive, ICONIQ, Lightspeed, a16z; SAP, Accenture, Snap), with 56 sourced ties (verbatim quotes, read by research agents, not reviewed by a person) and market values read 9 Dec. Relation "supplies equipment to" added. These ties are not yet in the network graph (build_graph warns "not matched"; queue). Circles larger (3.5 + 19·sqrt).
-- **Gaps table:** one flat colour per cell, depth by count; pinned header on desktop.
-- **Routes to labs:** a lead sentence and four steps saying why the page exists; company cell is name then "TICKER · role" on one line; ownership chart under its own heading, aligned, "shareholder in / parent of".
-- **Network panel:** "How it connects" right after what a node is, grouped as sentences ("It issued", "Who holds an equity stake in it").
-- **Planner:** escalation step picks the document (no second chooser); share link at the end; organizations as tags with the record folded; "Other asks and companies to consider"; support range explained in three plain steps from past votes.
-- **Removed:** "What the data shows" cards (each repeated a fuller view). The Plan and test view "Upcoming deadlines" is folded into Proposal network › "Upcoming ballots and deadlines", now the last tab; `#start` opens it.
-- **Open questions to the owner:** whether "Look up a company" should move or merge (it holds the only per-company filing rules and deadline; the network panel links to it); whether to get an Alpha Vantage key. The Andrea emails are Gmail drafts, not sent.
+- **Value chain:** `data/value_chain_companies.json` adds 14 companies without a rights record (Equinix, Vertiv, Constellation, Vistra, NextEra, Crusoe; MGX, Thrive, ICONIQ, Lightspeed, a16z; SAP, Accenture, Snap), 56 sourced ties (quotes read by research agents, not reviewed by a person), market values read 9 Dec. These ties are not yet in the network graph (queue). The 12-line reading guide above the chart is folded under "How to read this chart".
+- **Gaps (Effects of AI):** a compact heatmap of 41 effects, about one screen at 1440 px, every cell one flat colour (orange = 0, blue deeper with the count), "where it stands" as a square after each name. On phone it fits 375 px with all four columns.
+- **Routes to labs, network panel, planner:** see git log 2026-12-09/10 (purpose lead and steps; "How it connects" sentences; escalation picks the document; share link at the end; support range in plain steps; holder values as "$335.1 billion").
+- **Upcoming ballots and deadlines** (last Proposals tab; `#start` opens it): "Voting deadlines" first (vote-by and record dates from `data/upcoming.json` `vote_by`, `vote_by_time`, `record_date`; Cisco's proxy gives no phone or internet cut-off and says so), then filing deadlines, then ballots.
+- **Past votes still marked upcoming:** `voteHeld(p)` in app.js. A proposal whose meeting date has passed but whose result is not yet read reads "Vote held, result not yet filed" (proposals table, planner, company profile "Last meeting"), and is left out of "next ballot" lists. The data is not changed; the weekly refresh sets the result.
+- **Graphs:** column headings never overlap (short forms, then pushed apart); the Marks key uses short labels with the full sentence as tooltip and screen-reader text; the count line under the subhead matches it.
+- **Scenario modelling** (separate session, plan docs/plans/2026-12-10-scenario-modelling-rebuild.md): opens on your plans; five investor questions with stated tests or limits, then an agent role-play brief per actor; "Model this" on every Prediction board card. Polish notes sent to that session (intro says five questions above six sections; "15% bar" label on its line; "Clears the 15% bar 12 of 18 past misses" wording); check whether they landed.
+- **Removed:** "What the data shows" cards; the separate Upcoming deadlines view.
+- **Open questions to the owner:** whether to get an Alpha Vantage key. The Andrea emails are Gmail drafts, not sent.
 
 ## Site-wide decisions in force
 
@@ -182,11 +184,9 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 - **Owner decision pending.** Register a w3id.org namespace, and move the vocabulary and entity IRIs to it before anyone outside links to them.
 - **Not done.** Outside identifiers (Wikidata, LEI, CIK), SHACL, typed quantities, and expansion through a real JSON-LD processor (installing one was blocked here).
 - **iCloud warning.** The repo sits on the iCloud-synced Desktop. iCloud has created " 2" and " 3" duplicates inside `.git` (refs and index) and in `data/entities/`, and the refs broke a `git fetch` once. Move the repo out of iCloud.
-14c. **Network on phones:** the PROPOSALS and AI COMPANIES, BY ROLE column headings overlap each other at 390 px. This was there before 18b388c; the UI session reported it on 2026-11-27.
 14d. **Planner cleanup:** after c306c42 removed the planner grid, the `#pl-mx-box` toggle wiring in planner.js no longer does anything. Remove it in the next planner change.
 14b. **Prediction board follow-ups:** proxy-advisor questions (recommendations aren't reliably public); per-proposal exclusion and withdrawal questions once 2027 filings are recorded; ask A vs ask B conditionals; calibration chart and season write-up; LMSR "scenario" sandbox; a route for forecasters without GitHub (Tally or similar); a structured `withdrawal_reason` instead of keyword matching; a link for the Wolfers and Zitzewitz citation. Pre-existing: `task=fund-votes` also republishes the site.
 15. **People follow-ups:** network.json records for `allianz-global-investors`, `jpmorgan-am`, `dimensional-fund-advisors`, `robeco`; rename "Church of England Pensions Board (National Investing Bodies)" so it isn't read as including the Church Commissioners; own-site source URLs for 11 organizations sourced to agendas; newer profile URLs for olga-hancock, adam-c-t-matthews, richard-manley; AI lines that describe firm work (Green Century, NYC Comptroller staff, CalPERS directors). Not yet covered: Capital Group, Fidelity, BlackRock, State Street, Nuveen, Calvert, Natixis, Generation IM, Columbia Threadneedle, DWS, Nordea, Parnassus staff; labor funds (AFL-CIO, Teamsters, AFSCME, SEIU), LGPS Central, AP7, HESTA, AustralianSuper, Nathan Cummings Foundation; PRI in Person 2024 and CII agendas.
-
 16. **Safety asks follow-ups:** companies tied to labs but not in companies.json (Micron MU, Snowflake SNOW, ASML); the listing month in the filing-routes text is hard-coded until a third lab lists; link the Code of Practice chapter PDF directly; company whistleblower policies not reviewed.
 17. **Lighthouse desktop performance** varies from 77 to 87 on the same code, so an occasional run under the bar of 80 is noise; re-run before chasing it. Polls are dated; recheck public_opinion.json twice a year.
 
@@ -194,7 +194,6 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 - **Before inviting forecasters beyond a small pilot:** have counsel look at the Prediction board (spec's coordination risk: proxy solicitation and "group" rules).
 - **SEC question:** enter its result by hand in `data/forecast-resolutions.json` (with `source_url`, and `decided` if the vote comes before forecasts close on December 31, 2026); both if/then questions wait on it.
-
 - Confirm or change the Lighthouse bar (ADR 0002).
 - Decide on queue item 8.
 - Supply three positioning points with sources for PRODUCT.md, or say to drop that section.
