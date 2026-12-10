@@ -1,6 +1,6 @@
 {
  "about": "Estimated US dollars per year flowing through each supply tie in the AI value chain, from filings and reporting. Method per tie. Where nothing is disclosed, \"rough estimate\" gives an order of magnitude from analyst reports, deal sizes or stated assumptions, drawn paler.",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "unit": "USD billions per year",
  "ties": [
   {
@@ -423,22 +423,34 @@
    "from": "tsmc",
    "to": "nvidia",
    "type": "manufactures for",
-   "usd_bn_per_year": 23,
-   "method": "rough estimate",
-   "basis": "TSMC's largest 2025 customer, widely reported to be Nvidia, was 19% of revenue, NT$727B, about $23B.",
-   "as_of": "2025",
+   "usd_bn_per_year": 39,
+   "method": "computed from share",
+   "basis": "Creative Strategies (Ben Bajarin, January 2026) projects Nvidia at about 22% of TSMC's 2026 revenue. TSMC's 2026 revenue is about $176B: $35.90B, $40.20B and $46.72B reported for the first three quarters plus the $53.3B midpoint of its fourth-quarter guidance. 22% of $176B is about $39B.",
+   "as_of": "2026",
    "source_kind": "secondary",
    "sources": [
     {
-     "url": "https://wccftech.com/nvidia-officially-overtakes-apple-as-tsmc-largest-customer/",
-     "quote": "Nvidia accounted for 19% of TSMC's revenue, NT$726.97 billion (US$23.4 billion)."
+     "url": "https://www.cnbc.com/2026/01/26/nvidia-set-to-supplant-apple-as-tsmcs-largest-customer.html",
+     "quote": "Nvidia to generate $33 billion in TSMC revenue this year, or about 22% of the chip foundry's total."
     },
     {
-     "url": "https://www.tikr.com/blog/tsmc-has-a-problem-if-huang-overcommitted-to-tsmc-nvidia-was-19-of-its-2025-sales",
-     "quote": "widely reported to be Nvidia, made up 19% of revenue"
+     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000199/a1q26e_withguidancexfinal.htm",
+     "quote": "In US dollars, first quarter revenue was $35.90 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000451/a2q26e_withguidancexfinal.htm",
+     "quote": "In US dollars, second quarter revenue was $40.20 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+     "quote": "In US dollars, third quarter revenue was $46.72 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+     "quote": "Revenue is expected to be between US$52.3 billion and US$54.3 billion;"
     }
    ],
-   "note": "Not disclosed; TSMC reports customer shares without names and Nvidia gives no purchase amount by foundry. Rough estimate added 2026-12-09: no disclosed figure, so this is an order of magnitude from analyst reports, deal sizes or stated assumptions.",
+   "note": "Not disclosed: TSMC reports customer shares without names. The share is an analyst projection made in January 2026; the revenue is TSMC's own reported quarters plus its guidance midpoint for the fourth quarter. Updated 2026-12-10 (owner asked for figures closer to 2026). Earlier 2025 estimate: $23B (TSMC's largest 2025 customer, widely reported to be Nvidia, was 19% of revenue, NT$727B, about $23B.)",
    "confidence": "medium"
   },
   {
@@ -497,18 +509,34 @@
    "from": "tsmc",
    "to": "apple",
    "type": "manufactures for",
-   "usd_bn_per_year": 24,
-   "method": "rough estimate",
-   "basis": "Reported estimate of Apple's spending at TSMC in 2025 is about $24bn (roughly a quarter of TSMC revenue at peak).",
-   "as_of": "2025",
+   "usd_bn_per_year": 32,
+   "method": "computed from share",
+   "basis": "Creative Strategies (Ben Bajarin, January 2026) projects Apple at about 18% of TSMC's 2026 revenue. TSMC's 2026 revenue is about $176B: $35.90B, $40.20B and $46.72B reported for the first three quarters plus the $53.3B midpoint of its fourth-quarter guidance. 18% of $176B is about $32B.",
+   "as_of": "2026",
    "source_kind": "secondary",
    "sources": [
     {
-     "url": "https://www.macrumors.com/2026/01/12/ai-corroding-apple-influence-over-tsmc/",
-     "quote": "Apple's annual spending at TSMC grew from roughly $2 billion in 2014 to about $24 billion in 2025."
+     "url": "https://www.cnbc.com/2026/01/26/nvidia-set-to-supplant-apple-as-tsmcs-largest-customer.html",
+     "quote": "Apple, by comparison, is projected to generate about $27 billion, or about 18% of TSMC's revenue."
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1046179/000104617926000199/a1q26e_withguidancexfinal.htm",
+     "quote": "In US dollars, first quarter revenue was $35.90 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000451/a2q26e_withguidancexfinal.htm",
+     "quote": "In US dollars, second quarter revenue was $40.20 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+     "quote": "In US dollars, third quarter revenue was $46.72 billion"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm",
+     "quote": "Revenue is expected to be between US$52.3 billion and US$54.3 billion;"
     }
    ],
-   "note": "Not disclosed; TSMC reports customer shares without names; Apple gives chip volume, not dollars. Rough estimate added 2026-12-09: no disclosed figure, so this is an order of magnitude from analyst reports, deal sizes or stated assumptions.",
+   "note": "Not disclosed: TSMC reports customer shares without names. The share is an analyst projection made in January 2026; the revenue is TSMC's own reported quarters plus its guidance midpoint for the fourth quarter. Updated 2026-12-10 (owner asked for figures closer to 2026). Earlier 2025 estimate: $24B (Reported estimate of Apple's spending at TSMC in 2025 is about $24bn (roughly a quarter of TSMC revenue at peak).)",
    "confidence": "medium"
   },
   {
