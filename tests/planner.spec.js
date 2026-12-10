@@ -33,18 +33,15 @@ test("a shared link opens the same plan", async ({ page }) => {
   await expect(page.locator("#pl-ask")).toHaveValue("ask-child-safety");
 });
 
-test("collaborators come with their reasons and sources, and the shortlist keeps them", async ({ page }) => {
+test("collaborators come with their reasons and sources; the shortlist is switched off", async ({ page }) => {
   await open(page, "?plan=microsoft~ask-ai-misinformation");
   const rows = page.locator("#pl-out .pl-orgs tbody tr");
   await expect(rows.first()).toBeVisible();
   await rows.first().locator(".pl-rec summary").click();
   await expect(rows.first().locator(".pl-why li").first()).toBeVisible();
-  await rows.first().locator(".pl-add").click();
-  await expect(page.locator("#pl-shortlist h3")).toHaveText("Your shortlist (1)");
-  await expect(page.locator("#pl-export")).toBeVisible();
-  await page.reload();
-  await page.waitForSelector("#pl-out h3, #pl-out .pl-empty");
-  await expect(page.locator("#pl-shortlist h3")).toHaveText("Your shortlist (1)");
+  // Shortlist off (owner, 2026-12-10); planner.js SHORTLIST_ON brings it back.
+  await expect(page.locator(".pl-add")).toHaveCount(0);
+  await expect(page.locator("#pl-shortlist")).toHaveCount(0);
 });
 
 test("the planner has no grid of its own; a tracker square opens a plan for that square", async ({ page }) => {
@@ -57,13 +54,8 @@ test("the planner has no grid of its own; a tracker square opens a plan for that
   await expect(page.locator("#pl-ask")).toHaveValue("ask-customer-due-diligence");
 });
 
-test("shortlisting keeps focus on the button, and fund votes carry a source and review status", async ({ page }) => {
+test("fund votes carry a source and review status", async ({ page }) => {
   await open(page, "?plan=microsoft~ask-dc-climate-energy");
-  const btn = page.locator(".pl-add").first();
-  const org = await btn.getAttribute("data-org");
-  await btn.click();
-  await expect(page.locator(`.pl-add[data-org="${org}"]`)).toBeFocused();
-  await expect(page.locator(`.pl-add[data-org="${org}"]`)).toHaveAttribute("aria-pressed", "true");
   const votes = page.locator(".pl-why li", { hasText: "Its funds voted FOR this ask" }).first();
   await expect(votes.locator("a.src")).toHaveCount(1);
 });

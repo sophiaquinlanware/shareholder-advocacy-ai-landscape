@@ -33,6 +33,9 @@
     { id: "holds", short: "Shareholder here", label: "Holds shares in this company" },
     { id: "coal", short: "Shares your coalition", label: "Shares a coalition with your organization" },
   ];
+  // Shortlist switched off (owner, 2026-12-10: "I don't really get the point of it"; the table already lists each
+  // group's engagement leads). Code kept: set true to bring back the Shortlist buttons and the box.
+  const SHORTLIST_ON = false;
   const STORE = "planner-shortlist-v1", MINE = "planner-mine-v1", PLAN = "planner-plan-v1";
   // Settings last for the visit (sessionStorage); the shortlist is saved work and stays in this browser.
   const visit = { get(k, d) { try { const v = sessionStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -364,7 +367,7 @@
       return `<tr class="pl-org"><td data-label="Organization"><strong>${esc(n.label)}</strong><div class="ticker">${esc(n.org_type || n.type)} · ${plural(score(x), "kind")} of record on this ask or company</div>${opp ? `<div class="note">Files from a critical stance on ESG; it can share an ask while seeking a different outcome.</div>` : ""}</td>
         <td data-label="Public record"><details class="pl-rec"><summary><span class="pl-tags">${kinds.map((k) => `<span class="pl-tag pl-tag-${k.id}">${esc(k.short)} <span class="pl-tag-n">${x.kinds.get(k.id).size}</span></span>`).join("")}</span><span class="pl-rec-open">Show the record and sources</span></summary><ul class="pl-why">${reasons}</ul></details></td>
         <td data-label="Engagement leads">${ppl.length ? ppl.map((p) => `<div class="pl-lead">${p.profile_url ? `<a href="${esc(p.profile_url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}<span class="ticker"> · ${esc(p.title)}</span></div>`).join("") : `<span class="ticker">no lead on file</span>`}</td>
-        <td><button type="button" class="chip pl-add" data-org="${esc(x.org)}" aria-pressed="${inList}" aria-label="Shortlist ${esc(n.label)}">Shortlist</button></td></tr>`;
+        ${SHORTLIST_ON ? `<td><button type="button" class="chip pl-add" data-org="${esc(x.org)}" aria-pressed="${inList}" aria-label="Shortlist ${esc(n.label)}">Shortlist</button></td>` : ""}</tr>`;
     }).join("");
     return `<section class="pl-card pl-wide" aria-labelledby="pl-h-who"><h3 id="pl-h-who" tabindex="-1">Investors and advocacy groups with a public record on this ask or at ${esc(c.name)}</h3>
       <p class="status-note">Who has already worked on this ask or at this company. The tags show each kind of public record and how many items; open a row for the full record with sources. A starting list for outreach, not a recommendation.</p>
@@ -372,7 +375,7 @@
       <p class="ticker">The kinds of record: ${KINDS.map((k) => `<strong>${esc(k.short)}</strong> (${esc(k.label.toLowerCase())})`).join("; ")}. Sorted by how many kinds apply (a shared coalition is shown but does not count), then by how many filings of this ask. A record shows what an organization has done, not whether it would work with you.</p>
       <p class="note pl-collab">Investors may talk to each other about an ask, but each must still act on its own fiduciary duty, and joint commitments by investor groups such as Climate Action 100+ have drawn antitrust scrutiny in the US (<a href="https://www.insurancejournal.com/news/national/2024/06/11/778996.htm" target="_blank" rel="noopener">House Judiciary Committee report, June 2024</a>). Check with your own counsel before agreeing a joint position or voting plan.</p></details>
       <p class="count-line">Showing ${list.length} of ${all.length}.${all.length > 20 ? ` <button type="button" class="linklike" id="pl-more">${S.showAll ? "Show the first 20" : "Show all"}</button>` : ""}</p>
-      ${rows ? `<div class="table-wrap"><table class="pl-orgs"><thead><tr><th scope="col">Investor or group</th><th scope="col">Public record</th><th scope="col">Engagement leads</th><th scope="col"><span class="visually-hidden">Shortlist</span></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No organization in this dataset has filed, backed or voted for this ask, or reported holdings here.</p>`}
+      ${rows ? `<div class="table-wrap"><table class="pl-orgs"><thead><tr><th scope="col">Investor or group</th><th scope="col">Public record</th><th scope="col">Engagement leads</th>${SHORTLIST_ON ? `<th scope="col"><span class="visually-hidden">Shortlist</span></th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No organization in this dataset has filed, backed or voted for this ask, or reported holdings here.</p>`}
     </section>`;
   }
 
@@ -430,6 +433,7 @@
   function drawShortlist() {
     const list = getList();
     const box = document.getElementById("pl-shortlist");
+    if (!box) return;
     box.innerHTML = `<h3 id="pl-h-list" tabindex="-1">Your shortlist (${list.length})</h3>
       ${list.length ? `<ul class="steps tight">${list.map((s) => `<li><strong>${esc(s.name)}</strong>${s.people ? ` · ${esc(s.people)}` : ""} <span class="ticker">for ${esc(s.context)}</span> <button type="button" class="linklike pl-remove" data-org="${esc(s.id)}" aria-label="Remove ${esc(s.name)}">Remove</button></li>`).join("")}</ul>
         <p><button type="button" class="chip" id="pl-export">Download as CSV</button> <button type="button" class="chip" id="pl-clear">Clear</button></p>` : `<p class="status-note">Use "Shortlist" in the table to build an outreach list. It is kept in this browser only; nothing is sent anywhere.</p>`}`;
@@ -667,7 +671,7 @@
       <p id="pl-status" class="visually-hidden" role="status"></p>
       <div id="pl-out"></div>
       <div id="pl-docs"></div>
-      <aside id="pl-shortlist" class="pl-card" aria-labelledby="pl-h-list"></aside>
+      ${SHORTLIST_ON ? `<aside id="pl-shortlist" class="pl-card" aria-labelledby="pl-h-list"></aside>` : ""}
       ${window.BOARD_ON ? `      <section class="pl-card" aria-labelledby="pl-h-board">
         <h3 id="pl-h-board">Put this plan on the Prediction board</h3>
         <p>Suggest this company and ask as a question for everyone to forecast, such as whether a proposal would reach a level of support. The company and ask are filled in; the site's maintainer checks the source before it goes on the board.</p>
