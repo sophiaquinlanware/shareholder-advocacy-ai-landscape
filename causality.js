@@ -153,9 +153,10 @@
       e._x = x0; e._off = off; placed.push({ lane: e.lane, x: x0, off });
     });
     // Owner, 2026-11-28/29: spread the lines further apart (36px between stacked events, roomier lanes).
-    const laneHs = lanes.map((l) => Math.max(110, 2 * Math.max(0, ...placed.filter((p) => p.lane === l.key).map((p) => Math.abs(p.off))) + 64));
+    // The public's lane, the last and sparsest, is squeezed (owner, 2026-12-10: "squish the public section a little").
+    const laneHs = lanes.map((l) => Math.max(l.key === lanes.at(-1).key && !C.fitIds ? 62 : 110, 2 * Math.max(0, ...placed.filter((p) => p.lane === l.key).map((p) => Math.abs(p.off))) + 64));
     const laneTop = (i) => top + laneHs.slice(0, i).reduce((a, b) => a + b, 0);
-    const H = laneTop(lanes.length) + 30;
+    const H = laneTop(lanes.length) + 10;
     const laneY = (k) => { const i = Math.max(0, lanes.findIndex((l) => l.key === k)); return laneTop(i) + laneHs[i] / 2; };
     ev.forEach((e) => { e._y = laneY(e.lane) + e._off; });
     const byId = new Map(ev.map((e) => [e.id, e]));
@@ -412,7 +413,7 @@
     el.innerHTML = `
       <h2>Causal map of AI policy and governance</h2>
       <p class="intro">${C.events.length} dated events, ${fmt(d3min(C.events))} to ${fmt(d3max(C.events))}: AI laws, regulation and SEC rule changes, and how companies, investors and labs responded. Each of the ${C.links.length} arrows is a causal link stated in a cited source. Select an event to trace its causes and effects.</p>
-      <div class="net-controls">
+      <div class="net-controls cz-controls">
         <div class="seg" role="group" aria-label="Trace">
           <button type="button" data-mode="both" aria-pressed="true">Antecedents and consequences</button>
           <button type="button" data-mode="causes" aria-pressed="false">Antecedents only</button>

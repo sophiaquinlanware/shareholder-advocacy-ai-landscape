@@ -69,7 +69,11 @@
     return { nodes, orgs, acts, holdsAt, members, people, holdSrc, critical, votes: (D.fundVotes && D.fundVotes.summary) || [] };
   }
 
-  const askOf = (id) => D.asks.find((a) => a.id === id) || { label: id };
+  // Asks with no proposal on record can be planned too (engage.js NEW_ASKS; owner, 2026-12-10).
+  const newAsks = () => (window.NEW_ASKS ? window.NEW_ASKS.list : []);
+  const askOf = (id) => D.asks.find((a) => a.id === id) || newAsks().find((a) => a.id === id) || { label: id };
+  const low = (t) => window.lowFirst(t);
+  const PRIVATE = window.PRIVATE_INVESTOR || "private-investor";
   const coById = (key) => D.companies.find((c) => (c.id || c.ticker) === key || c.ticker === key);
   const tick = (c) => (c && c.ticker && !/^(private|UNVERIFIED)$/i.test(c.ticker) ? c.ticker : "");
   const usCos = () => D.companies.filter((c) => c.shareholder_route === "US proxy rules apply" && tick(c)).sort((a, b) => a.name.localeCompare(b.name));
@@ -136,7 +140,8 @@
   function focus(c, ask) {
     const t = tick(c), me = askStats(ask), cat = askOf(ask).category;
     const peers = new Set(D.proposals.filter((p) => p.company === t).map((p) => p.ask_id));
-    const related = D.asks.filter((a) => a.id !== ask && (a.category === cat || peers.has(a.id))).map((a) => ({ a, x: askStats(a.id) }))
+    const A = askOf(ask), linked = new Set((A.effects || []).flatMap((e) => e.ask_ids || []));
+    const related = D.asks.filter((a) => a.id !== ask && (a.category === cat || peers.has(a.id) || linked.has(a.id))).map((a) => ({ a, x: askStats(a.id) }))
       .filter(({ x }) => x.n >= 2 && (x.wins > me.wins || (x.med != null && (me.med == null || x.med >= me.med + 3))))
       .sort((p, q) => q.x.wins - p.x.wins || (q.x.med ?? 0) - (p.x.med ?? 0)).slice(0, 3);
     const orgs = organizationsData(c).slice(0, 3);
@@ -177,7 +182,37 @@
     const labList = [...byLab];
     const labsLine = labList.length
       ? `<ul>${labList.slice(0, 4).map(([id, types]) => `<li>${esc(labName(id))} (${esc(types.join(", "))})</li>`).join("")}${labList.length > 4 ? `<li>and ${labList.length - 4} more</li>` : ""}</ul><span class="ticker">A proposal here can reach ${labList.length === 1 ? "that lab" : "these labs"} through ${esc(c.name)}.</span>`
-      : `No sourced tie from ${esc(c.name)} to a frontier lab in this dataset.`;
+      : window.ROLES && window.ROLES.roleOf(c) === "labs" ? `${esc(c.name)} is itself a frontier lab.` : `No sourced tie from ${esc(c.name)} to a frontier lab in this dataset.`;
+    const involved = `<section class="pl-band"><h4 class="pl-band-h">Who is involved</h4>
+      <dl class="pl-focus-grid">
+        <div><dt>Already working on it</dt><dd>${orgs.length ? `<ul>${orgs.map((o) => `<li>${esc(o.name)}</li>`).join("")}</ul>${jump("pl-h-who", "All investors and advocacy groups")}` : `No filer on file for this ask or at this company.`}</dd></div>
+        <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? `<ul>${holders.map((h) => `<li>${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}</li>`).join("")}</ul>` : "None reported in this dataset."}</dd></div>
+        <div><dt>Frontier labs this company is tied to</dt><dd>${labsLine}</dd></div>
+      </dl></section>`;
+    const relatedList = `<ul>${related.map(({ a, x }) => `<li><a href="#planner" class="pl-ask" data-ask="${esc(a.id)}">${esc(a.label)}</a>: ${esc(statText(x))}</li>`).join("")}</ul>`;
+    // No proposal on record: say so, then give what the site does have on the subject.
+    if (A.isNew) {
+      const cite = (x) => `<li>${esc(x.text)}${src(x.url)}</li>`;
+      const proof = A.effects.flatMap((e) => (e.evidence || []).slice(0, A.effects.length > 1 ? 1 : 3)).slice(0, 3);
+      return `<section class="pl-card pl-wide pl-focus" aria-labelledby="pl-h-focus"><h3 id="pl-h-focus">Your engagement: ${esc(A.label)} at ${esc(c.name)}</h3>
+      <p class="status-note pl-focus-sub">No proposal on this is on record, so there is no past vote to compare with. Below is what the site does have: the subject, who is involved, and the policy around it.</p>
+      <section class="pl-band"><h4 class="pl-band-h">The ask</h4>
+      <dl class="pl-focus-grid">
+        <div><dt>Precedent</dt><dd>None in this dataset${A.searched ? `. ${esc(A.searched)}` : "."}</dd></div>
+        <div><dt>${A.wording ? "Example wording" : "What companies can do"}</dt><dd>${esc(A.wording || A.about)}</dd></div>
+        <div><dt>Support for any AI proposal</dt><dd><span class="ticker">Median share of votes cast in favor, by year.</span><ul><li>${yrs(allYears)}</li></ul></dd></div>
+        <div><dt>Related asks with a record</dt><dd>${related.length ? `<span class="ticker">At every company in this dataset.</span>${relatedList}` : "None in this dataset."}</dd></div>
+      </dl></section>
+      ${involved}
+      <section class="pl-band"><h4 class="pl-band-h">Evidence and policy</h4>
+      <dl class="pl-focus-grid">
+        <div><dt>Evidence</dt><dd>${proof.length ? `<ul>${proof.map(cite).join("")}</ul>` : "None on file."}</dd></div>
+        <div><dt>Rules and commitments on it</dt><dd>${A.covers.length ? `<ul>${A.covers.slice(0, 3).map(cite).join("")}</ul>` : "None on file."}</dd></div>
+        <div class="pl-policy-env"><dt>Policy environment</dt><dd>${policyEnv(ask)}</dd></div>
+      </dl></section>
+      <p class="note">From this site's records. This is not a recommendation.</p>
+    </section>`;
+    }
     return `<section class="pl-card pl-wide pl-focus" aria-labelledby="pl-h-focus"><h3 id="pl-h-focus">Your engagement: ${esc(askOf(ask).label)} at ${esc(c.name)}</h3>
       <p class="status-note pl-focus-sub">What the record shows for the ask and company you chose, in three parts: its track record, who is involved, and the policy and public opinion around it.</p>
       <section class="pl-band"><h4 class="pl-band-h">Track record</h4>
@@ -188,14 +223,9 @@
           <li>${me.wins} ended in a company commitment or a majority vote</li></ul>${jump("pl-h-rec", "Details")}</dd></div>
         <div><dt>Support over time</dt><dd>${trend}</dd></div>
         <div><dt>This ask at other companies</dt><dd>${othersLine}</dd></div>
-        <div><dt>Related asks with a stronger record</dt><dd><span class="ticker">Same counts, at every company.</span>${related.length ? `<ul>${related.map(({ a, x }) => `<li><a href="#planner" class="pl-ask" data-ask="${esc(a.id)}">${esc(a.label)}</a>: ${esc(statText(x))}</li>`).join("")}</ul>` : "None in this dataset: this ask has the strongest record among related asks."}</dd></div>
+        <div><dt>Related asks with a stronger record</dt><dd><span class="ticker">Same counts, at every company.</span>${related.length ? relatedList : "None in this dataset: this ask has the strongest record among related asks."}</dd></div>
       </dl></section>
-      <section class="pl-band"><h4 class="pl-band-h">Who is involved</h4>
-      <dl class="pl-focus-grid">
-        <div><dt>Already working on it</dt><dd>${orgs.length ? `<ul>${orgs.map((o) => `<li>${esc(o.name)}</li>`).join("")}</ul>${jump("pl-h-who", "All investors and advocacy groups")}` : "No filer on file for this ask or at this company."}</dd></div>
-        <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? `<ul>${holders.map((h) => `<li>${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}</li>`).join("")}</ul>` : "None reported in this dataset."}</dd></div>
-        <div><dt>Frontier labs this company is tied to</dt><dd>${labsLine}</dd></div>
-      </dl></section>
+      ${involved}
       <section class="pl-band"><h4 class="pl-band-h">Policy and public opinion</h4>
       <dl class="pl-focus-grid">
         <div class="pl-policy-env"><dt>Policy environment</dt><dd>${policyEnv(ask)}</dd></div>
@@ -231,7 +261,7 @@
   function timing(c) {
     const t = tick(c);
     const upcoming = D.proposals.filter((p) => p.company === t && p.status === "upcoming" && !(window.voteHeld && window.voteHeld(p)));
-    const route = c.route_status ? { open: "Still open", narrowing: "Narrowing", closed: "Closed" }[c.route_status] || c.route_status : null;
+    const route = c.route_status ? (window.ACT_LABEL || {})[c.route_status] || c.route_status : null;
     const ties = ((D.valueChain && D.valueChain.all_ties) || []).filter((x) => x.from === c.id && x.kind === "lab tie").slice(0, 5);
     // Rule numbers keep their case under the uppercase label style ("Rule 14a-8", not "14A-8").
     const fact = (l, v) => `<div><dt>${esc(l).replace(/\b(\d+[a-z]-\d+)\b/g, '<span class="nocaps">$1</span>')}</dt><dd>${v}</dd></div>`;
@@ -241,7 +271,7 @@
       <dl class="summary">
         ${fact("Next filing deadline", c.next_proposal_deadline ? `${esc(fmt(c.next_proposal_deadline))}${passed ? " (passed)" : ""}${src(c.next_proposal_deadline_source, "proxy")}` : c.next_proposal_deadline_note || (c.bylaw && c.bylaw.text) ? `<span class="ticker">${esc(c.next_proposal_deadline_note || "")}${c.bylaw && /notice/i.test(c.bylaw.text || "") ? ` Advance-notice route: ${esc(c.bylaw.text)}` : ""}</span>${src(c.next_proposal_deadline_source || (c.bylaw && c.bylaw.url))}` : `<span class="ticker">not on file</span>`)}
         ${fact("AI proposals on the next ballot", upcoming.length ? upcoming.map((p) => `${esc(p.title)} (${esc(fmt(p.meeting_date))})${src(p.proxy_url, "proxy")}`).join("<br>") : `<span class="ticker">none on file</span>`)}
-        ${us ? fact("Proposal route if Rule 14a-8 ends", route ? `${esc(route)}.${c.route_status_reason ? ` <span class="ticker">${esc(c.route_status_reason)}</span>` : ""}` : `<span class="ticker">not researched</span>`) : fact("Shareholder route", `${esc((c.shareholder_route || "not researched").replace(/^./, (m) => m.toUpperCase()))}. <span class="ticker">Filing deadlines and the grid above cover US-listed companies under the US proxy rules only.</span>`)}
+        ${us ? fact("Can shareholders still act here if Rule 14a-8 ends?", route ? `${esc(route)}.${c.route_status_reason ? ` <span class="ticker">${esc(c.route_status_reason)}</span>` : ""}` : `<span class="ticker">not researched</span>`) : fact("Shareholder route", `${esc((c.shareholder_route || "not researched").replace(/^./, (m) => m.toUpperCase()))}. <span class="ticker">Filing deadlines and the grid above cover US-listed companies under the US proxy rules only.</span>`)}
         ${us ? fact("SEC review if the company excludes your proposal", secReview()) : ""}
         ${us ? fact("SEC minimum holding to file a Rule 14a-8 proposal", `$2,000 of shares held for 3 years, $15,000 for 2 years, or $25,000 for 1 year${link14a8}`) : ""}
         ${c.threshold && c.threshold.text ? fact("Holding needed under the company's own bylaws (outside Rule 14a-8)", esc(c.threshold.text) + src(c.threshold.url)) : ""}
@@ -288,9 +318,9 @@
     const untouched = usCos().filter((x) => x !== c && !filedAt.has(tick(x)) && deadlineOpen(x))
       .sort((a, b) => String(a.next_proposal_deadline).localeCompare(String(b.next_proposal_deadline))).slice(0, 8);
     return `<section class="pl-card" aria-labelledby="pl-h-ideas"><h3 id="pl-h-ideas">Other asks and companies to consider</h3>
-      <p class="status-note">Two lists from this site's records: other asks you could bring to ${esc(c.name)}, and other companies where you could file ${esc(askOf(ask).label.toLowerCase())}. Click one to switch the plan to it.</p>
+      <p class="status-note">Two lists from this site's records: other asks you could bring to ${esc(c.name)}, and other companies where you could bring this ask. Click one to switch the plan to it.</p>
       <h4>Other asks for ${esc(c.name)}</h4>
-      <p class="ticker">Filed at its peers (other ${esc(roleLabel(c).toLowerCase())} companies) but never at ${esc(c.name)} in this dataset.</p>
+      <p class="ticker">Filed at its peers (${esc(low(roleLabel(c)))}) but never at ${esc(c.name)} in this dataset.</p>
       ${gaps.length ? `<ul class="steps tight">${gaps.map(([a, g]) => `<li><button type="button" class="linklike pl-ask" data-ask="${esc(a)}">${esc(askOf(a).label)}</button>: filed at ${esc([...g.cos].join(", "))}${g.sup.length ? `, median support ${pct(median(g.sup))}` : ""}</li>`).join("")}</ul>` : `<p class="status-note">None in this dataset.</p>`}
       <h4>Other companies for this ask</h4>
       <p class="ticker">US-listed companies whose filing deadline is still open and where this ask has not been filed in this dataset, soonest deadline first.</p>
@@ -401,7 +431,7 @@
   // Where each effect this ask addresses stands in the Gaps heatmap (US, in force), with a link to its row; then the
   // policies on the causal map that require part of the ask, by region, folded (owner, 2026-12-10).
   function policyEnv(ask) {
-    const effects = (((D.effects && D.effects.areas) || []).flatMap((a) => a.effects)).filter((e) => (e.ask_ids || []).includes(ask));
+    const effects = (((D.effects && D.effects.areas) || []).flatMap((a) => a.effects)).filter((e) => (askOf(ask).isNew ? askOf(ask).effects.some((x) => x.id === e.id) : (e.ask_ids || []).includes(ask)));
     const INV = D.inventory, CV = window.COVERAGE;
     const SHORT = { binding_law: "binding", soft_law: "soft law", voluntary_commitment: "voluntary", investor_action: "investor" };
     const stands = INV && CV ? effects.map((e) => ({ e, s: CV.standOf(INV, e.id) })) : [];
@@ -467,7 +497,7 @@
     const out = document.getElementById("pl-out");
     const ready = c && S.ask;
     if (ready && !envLoading) loadEnv();
-    out.innerHTML = ready ? `${focus(c, S.ask)}<p class="note pl-trk-link">Every ask at every company: <a href="#tracker">All AI proposals, each ask by company</a>.</p><div class="pl-grid">${record(c, S.ask)}${timing(c)}</div>${ideas(c, S.ask)}${organizations(c, S.ask, S.mine)}${tools(c, S.ask)}<div class="pl-grid">${yours(c, S.ask, S.mine)}</div>` : "";
+    out.innerHTML = ready ? `${focus(c, S.ask)}<p class="note pl-trk-link">Every ask at every company: <a href="#tracker">All AI proposals, each ask by company</a>.</p><div class="pl-grid">${askOf(S.ask).isNew ? "" : record(c, S.ask)}${timing(c)}</div>${ideas(c, S.ask)}${organizations(c, S.ask, S.mine)}${tools(c, S.ask)}<div class="pl-grid">${yours(c, S.ask, S.mine)}</div>` : "";
     out.querySelectorAll(".pl-add").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.org, n = idx.nodes.get(id), list = getList();
       const row = b.closest("tr"), record = row ? [...row.querySelectorAll(".pl-why > li > strong")].map((s) => s.textContent.replace(/:$/, "")).join("; ") : "";
@@ -555,20 +585,21 @@
     const filings = D.proposals.filter((p) => p.ask_id === S.ask).length;
     if (status) status.textContent = `Plan for ${c.name}, ${askOf(S.ask).label}: ${plural(filings, "filing")} of this ask in this dataset.`;
   }
-  // The planner opens with two choices, company and effect of AI (owner, 2026-12-10); the effect's asks, the
-  // organization box, and the save and next steps appear as each becomes useful.
-  const areaAsks = () => D.asks.filter((a) => a.category === S.area);
+  // The planner opens with its choices only (owner, 2026-12-10): the investor you represent (optional), the company,
+  // and the effect of AI, which brings up its asks: those already filed, and new ones with no proposal on record.
+  // The plan, the save card and the post form appear once there is a company and an ask.
+  const filedAsks = () => { const also = (window.NEW_ASKS && window.NEW_ASKS.linked[S.area]) || []; return D.asks.filter((a) => a.category === S.area || also.includes(a.id)); };
+  const areaAsks = () => filedAsks().concat(newAsks().filter((a) => a.category === S.area));
   function drawChoices() {
-    if (S.ask) S.area = askOf(S.ask).category;
-    const asks = areaAsks(), n = (a) => D.proposals.filter((p) => p.ask_id === a.id).length;
+    if (S.ask && !areaAsks().some((a) => a.id === S.ask)) S.area = askOf(S.ask).category;
+    const n = (a) => D.proposals.filter((p) => p.ask_id === a.id).length, filed = filedAsks(), fresh = newAsks().filter((a) => a.category === S.area);
+    const group = (label, list, text) => (list.length ? `<optgroup label="${esc(label)}">${list.map((a) => `<option value="${esc(a.id)}">${esc(text(a))}</option>`).join("")}</optgroup>` : "");
     document.getElementById("pl-area").value = S.area || "";
-    document.getElementById("pl-ask").innerHTML = `<option value="">Choose an ask</option>${asks.map((a) => `<option value="${esc(a.id)}">${esc(a.label)} · ${plural(n(a), "proposal")} filed</option>`).join("")}`;
-    document.getElementById("pl-ask-l").hidden = !asks.length;
-    const ready = !!(S.co && S.ask);
-    document.getElementById("pl-mine-l").hidden = !ready;
-    document.getElementById("pl-after").hidden = !ready;
-    document.getElementById("pl-noask").hidden = !S.area || asks.length > 0;
+    document.getElementById("pl-ask").innerHTML = `<option value="">Choose an ask</option>${group("Filed before", filed, (a) => `${a.label} · ${plural(n(a), "proposal")} filed`)}${group("New: no proposal on record yet", fresh, (a) => a.label)}`;
+    document.getElementById("pl-ask-l").hidden = !S.area;
+    document.getElementById("pl-after").hidden = !(S.co && S.ask);
   }
+  let postForm = null; // the post form at the bottom of the plan (engage.js)
   let coSearch = null; // the type-to-search box over #pl-co (app.js companySearch)
   function sync(focus, write = true) {
     const cm = document.getElementById("pl-copy-msg");
@@ -577,7 +608,7 @@
     ["pl-co", "pl-ask", "pl-mine"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = { "pl-co": S.co, "pl-ask": S.ask, "pl-mine": S.mine }[id] || ""; });
     if (coSearch) coSearch.show();
     const mq = document.getElementById("pl-mine-q");
-    if (mq && document.activeElement !== mq) mq.value = S.mine && idx.nodes.has(S.mine) ? idx.nodes.get(S.mine).label : "";
+    if (mq && document.activeElement !== mq) mq.value = S.mine === PRIVATE ? "Private investor" : S.mine && idx.nodes.has(S.mine) ? idx.nodes.get(S.mine).label : "";
     visit.set(PLAN, { co: S.co, ask: S.ask, mine: S.mine, area: S.area });
     if (write) try {
       const q = new URLSearchParams(location.search);
@@ -587,7 +618,8 @@
       history.replaceState(null, "", `${location.pathname}${rest || code ? "?" : ""}${rest}${rest && code ? "&" : ""}${code ? `plan=${code}` : ""}${location.hash}`);
     } catch (e) { /* address bar unchanged */ }
     draw(write);
-    if (focus) { const h = document.getElementById("pl-h-rec"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "nearest" }); } }
+    if (postForm) postForm.follow();
+    if (focus) { const h = document.getElementById("pl-h-rec") || document.getElementById("pl-h-focus"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "nearest" }); } }
   }
 
   // Read-only access for planner-docs.js: the current plan and the data it draws from.
@@ -649,12 +681,14 @@
     const el = document.getElementById("tab-planner");
     if (!el) return;
     if (el.hidden) {
-      const mo = new MutationObserver(() => { if (!el.hidden) { mo.disconnect(); build(el, data); } });
+      const mo = new MutationObserver(() => { if (!el.hidden) { mo.disconnect(); ready(el, data); } });
       mo.observe(el, { attributes: true, attributeFilter: ["hidden"] });
       return;
     }
-    build(el, data);
+    ready(el, data);
   };
+  // The asks with no precedent come from two small files, read before the form is drawn.
+  const ready = (el, data) => (window.NEW_ASKS ? window.NEW_ASKS.load() : Promise.resolve()).then(() => build(el, data));
   function build(el, data) {
     init(data);
     const soon = D.proposals.filter((p) => p.status === "upcoming" && p.meeting_date && p.meeting_date >= today()).sort((a, b) => a.meeting_date.localeCompare(b.meeting_date))[0];
@@ -666,27 +700,28 @@
     // enter the website"); what you enter is kept only for this visit, across tabs. A shared link (?plan=) wins.
     try { localStorage.removeItem(PLAN); } catch (e) { /* an older version kept the plan across visits */ }
     const kept = visit.get(PLAN, {});
+    const ret = window.ENGAGE_RETURN; // back from an emailed sign-in link: the plan being posted
+    if (ret && !fromUrl.some(Boolean)) fromUrl.splice(0, 3, ret.plan.co, ret.plan.ask, ret.plan.mine);
     const linked = fromUrl.some(Boolean);
     S = { co: linked ? fromUrl[0] : kept.co || "", ask: linked ? fromUrl[1] : kept.ask || "", mine: linked ? fromUrl[2] || "" : kept.mine || "", area: linked && fromUrl[0] !== kept.co ? "" : kept.area || "", memory: [], showAll: false };
     S.mine = S.mine || visit.get(MINE, "");
     if (S.co && !tick(coById(S.co))) S.co = linked ? (soonCo && (soonCo.id || soonCo.ticker)) || (usCos()[0] || {}).id : "";
-    if (S.ask && !D.asks.some((a) => a.id === S.ask)) S.ask = linked ? (soon && soon.ask_id) || (topAsk && topAsk[0]) : "";
+    if (S.ask && !askOf(S.ask).id) S.ask = linked ? (soon && soon.ask_id) || (topAsk && topAsk[0]) : "";
     // A link with only a company leaves the ask blank; a refresh partway keeps the effect already chosen.
-    if (S.mine && !idx.orgs.some((o) => o.id === S.mine)) S.mine = "";
+    if (S.mine && S.mine !== PRIVATE && !idx.orgs.some((o) => o.id === S.mine)) S.mine = "";
     if (S.co) S.co = (coById(S.co) || {}).id || S.co; // a ticker in a shared link selects the company by its id
     const cos = D.companies.filter((c) => tick(c)).sort((a, b) => a.name.localeCompare(b.name));
     const orgs = idx.orgs.slice().sort((a, b) => a.label.localeCompare(b.label));
     el.innerHTML = `
       <h2>Plan an engagement</h2>
-      <p class="intro">Choose a company, then the effect of AI you want to tackle. The plan shows where the record points, who already works on it and what supports it.</p>
+      <p class="intro">The plan shows what the record says about your ask, who already works on it and what supports it. An ask with no precedent works too.</p>
       <div class="net-controls pl-controls">
-        <label>Company <select id="pl-co"><option value="">Choose a company</option>${cos.map((c) => `<option value="${esc(c.id || c.ticker)}">${esc(c.name)} (${esc(c.ticker)})</option>`).join("")}</select></label>
-        <label>Effect of AI <select id="pl-area"><option value="">Choose an effect</option>${(window.EFFECT_AREAS || []).map(([id, l]) => `<option value="${esc(id)}">${esc(l)}</option>`).join("")}</select></label>
-        <label id="pl-ask-l" hidden>Shareholder ask <span class="pl-hint">(the action a proposal requests of the company)</span> <select id="pl-ask"></select></label>
-        <label id="pl-mine-l" hidden>Your organization (optional) <input id="pl-mine-q" type="search" list="pl-mine-list" placeholder="Type to search" autocomplete="off"><datalist id="pl-mine-list">${orgs.map((o) => `<option value="${esc(o.label)}"></option>`).join("")}</datalist></label>
-        <select id="pl-mine" hidden aria-hidden="true" tabindex="-1"><option value="">Not set</option>${orgs.map((o) => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join("")}</select>
+        <label>1. Investor you represent (optional) <input id="pl-mine-q" type="search" list="pl-mine-list" placeholder="Type to search, or leave blank" autocomplete="off" aria-describedby="pl-mine-note"><datalist id="pl-mine-list"><option value="Private investor" label="Investing for yourself"></option>${orgs.map((o) => `<option value="${esc(o.label)}"></option>`).join("")}</datalist><span class="ticker co-search-note" id="pl-mine-note" role="status"></span></label>
+        <select id="pl-mine" hidden aria-hidden="true" tabindex="-1"><option value="">Not set</option><option value="${PRIVATE}">Private investor</option>${orgs.map((o) => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join("")}</select>
+        <label>2. Company <select id="pl-co"><option value="">Choose a company</option>${cos.map((c) => `<option value="${esc(c.id || c.ticker)}">${esc(c.name)} (${esc(c.ticker)})</option>`).join("")}</select></label>
+        <label>3. Effect of AI to act on <select id="pl-area"><option value="">Choose an effect</option>${(window.EFFECT_AREAS || []).map(([id, l]) => `<option value="${esc(id)}">${esc(l)}</option>`).join("")}</select></label>
+        <label id="pl-ask-l" hidden>The ask <span class="pl-hint">(what you want the company to do)</span> <select id="pl-ask"></select></label>
       </div>
-      <p class="status-note" id="pl-noask" role="status" hidden>No recurring shareholder ask in this dataset covers this effect yet. <a href="#topics">See who is acting on it in Effects of AI</a>.</p>
       <p id="pl-status" class="visually-hidden" role="status"></p>
       <div id="pl-out"></div>
       <div id="pl-docs"></div>
@@ -710,11 +745,12 @@
           <div><button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Copy the link to this plan</button> <span id="pl-copy-msg" class="ticker"></span></div>
         </div>
         <div class="pl-share-row">
-          <p class="ticker pl-copy-note">Or keep it in this browser's list of your plans, which Scenario modelling tests. Nothing is sent anywhere.</p>
+          <p class="ticker pl-copy-note">Or keep it in this browser's list of your plans, to post from Map your engagement later or test in Scenario modelling. Nothing is sent anywhere.</p>
           <div><button type="button" class="chip" id="pl-save">Save to your plans</button> <span id="pl-save-msg" class="ticker" role="status"></span></div>
         </div>
       </section>
-      <p class="next-section"><a id="pl-next" href="#mapeng">Next: put this engagement on the map →</a></p>
+      <section class="pl-card" aria-labelledby="pl-h-post"><h3 id="pl-h-post">Post this engagement to the map</h3><div id="pl-post"></div></section>
+      <p class="next-section"><a id="pl-next" href="#mapeng">Next: the engagement map →</a></p>
       </div>`;
     document.getElementById("pl-co").addEventListener("change", (e) => { S.co = e.target.value; sync(); });
     coSearch = window.companySearch(document.getElementById("pl-co"), "pl-co-q");
@@ -755,14 +791,15 @@
     const mq = document.getElementById("pl-mine-q");
     const pick = () => {
       const v = mq.value.trim().toLowerCase();
-      const o = v ? idx.orgs.find((x) => x.label.toLowerCase() === v) : null;
-      if (v && !o) return;
-      const id = o ? o.id : "";
+      const o = v ? idx.orgs.find((x) => x.label.toLowerCase() === v) : null, priv = v === "private investor";
+      document.getElementById("pl-mine-note").textContent = v && !o && !priv ? "Not in this site's records. Leave it blank; you can type any name on the post form." : "";
+      if (v && !o && !priv) return;
+      const id = priv ? PRIVATE : o ? o.id : "";
       if (id === S.mine) return;
       S.mine = id; visit.set(MINE, S.mine); sync();
     };
     mq.addEventListener("change", pick);
-    mq.addEventListener("input", () => { if (!mq.value.trim() || idx.orgs.some((x) => x.label.toLowerCase() === mq.value.trim().toLowerCase())) pick(); });
+    mq.addEventListener("input", () => { if (!mq.value.trim() || mq.value.trim().toLowerCase() === "private investor" || idx.orgs.some((x) => x.label.toLowerCase() === mq.value.trim().toLowerCase())) pick(); else document.getElementById("pl-mine-note").textContent = ""; });
     document.getElementById("pl-copy").addEventListener("click", async () => {
       const url = location.origin + planUrl();
       const st = document.getElementById("pl-status");
@@ -774,12 +811,14 @@
     document.getElementById("pl-save").addEventListener("click", () => {
       if (!S.co || !S.ask) { document.getElementById("pl-save-msg").textContent = "Choose a company and an ask first."; return; }
       save(); draw();
-      document.getElementById("pl-save-msg").textContent = "Saved. Scenario modelling lists it under Your plans.";
+      document.getElementById("pl-save-msg").textContent = "Saved. It is listed in Map your engagement and Scenario modelling.";
     });
     document.getElementById("pl-next").addEventListener("click", () => {
       save();
       try { if (S.co && S.ask) sessionStorage.setItem("sim-open", JSON.stringify(window.SAVED_PLANS.code(S))); } catch (e) { /* opens the list */ }
     });
+    if (window.ENGAGE) postForm = window.ENGAGE.postForm(document.getElementById("pl-post"), "egp", () => ({ co: S.co, ask: S.ask, mine: S.mine }));
     sync(false, false);
+    if (ret) document.getElementById("pl-h-post").scrollIntoView({ block: "start" });
   }
 })();

@@ -213,9 +213,10 @@
   }
 
   // ---------- Names and lookups ----------
-  const askOf = (id) => D.asks.find((a) => a.id === id) || { id, label: id };
+  const allAsks = () => D.asks.concat(window.NEW_ASKS ? window.NEW_ASKS.list : []); // asks with no precedent too
+  const askOf = (id) => allAsks().find((a) => a.id === id) || { id, label: id };
   const coOf = (key) => D.companies.find((c) => (c.id || c.ticker) === key || c.ticker === key) || null;
-  const orgName = (id) => { const n = D.nodes.get(id); return n ? n.label : id; };
+  const orgName = (id) => { if (id === window.PRIVATE_INVESTOR) return "a private investor"; const n = D.nodes.get(id); return n ? n.label : id; };
   const tickerOf = (plan) => { const c = coOf(plan.co); return c && c.ticker && !/^(private|UNVERIFIED)$/i.test(c.ticker) ? c.ticker : ""; };
   const nameOf = (plan) => (coOf(plan.co) || { name: plan.co }).name;
   // Fund families with Form N-PX records here (fund_votes.json) and the 13F filer each belongs to (holdings.json).
@@ -474,7 +475,7 @@
     // Saved state wins over how a card arrived, so a saved plan shows its date even when it is also the one open.
     const saved = new Map((window.SAVED_PLANS ? window.SAVED_PLANS.list() : []).map((p) => [keyOf(p), p]));
     out.forEach((p) => { const sv = saved.get(keyOf(p)); if (sv) Object.assign(p, { isSaved: true, saved: sv.saved, posted: sv.posted, mine: p.mine || sv.mine }); });
-    return out.filter((p) => coOf(p.co) && D.asks.some((a) => a.id === p.ask));
+    return out.filter((p) => coOf(p.co) && allAsks().some((a) => a.id === p.ask));
   }
   // The pill at the top of a card: how this plan reached the list.
   function pill(p) {
@@ -634,6 +635,7 @@
       } catch (e) { el.innerHTML = `<p class="status-note">The model's data did not load.</p>`; el.removeAttribute("aria-busy"); return; }
       // Prediction board questions, for your board forecasts in Your plans; the view works without them.
       if (window.BOARD_ON) try { Q = await fetch("data/forecast-questions.json").then((r) => r.json()); } catch (e) { Q = null; }
+      if (window.NEW_ASKS) await window.NEW_ASKS.load();
       el.removeAttribute("aria-busy");
       build();
     };

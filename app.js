@@ -49,6 +49,9 @@ window.yearSpan = (isos) => {
 };
 
 const STATUS_LABEL = { open: "Still open", narrowing: "Narrowing", closed: "Closed", pending: "Being verified" };
+// The overall rating per company (owner, 2026-12-10: "Route" made no sense): can shareholders act there?
+const ACT_LABEL = { open: "Yes", narrowing: "With limits", closed: "Mostly blocked", pending: "Being verified" };
+window.ACT_LABEL = ACT_LABEL;
 const PROPOSAL_STATUS = { voted: "Voted", upcoming: "Upcoming", withdrawn: "Withdrawn", excluded: "Excluded" };
 // A proposal still marked upcoming after its meeting date: the vote was held and the weekly refresh has not yet
 // read the result (the company files it on Form 8-K within four business days). Shown as such, not as upcoming.
@@ -428,7 +431,7 @@ function drawCompany(key) {
     <dl class="summary">
       ${c.shareholder_route || c.route_note ? `<div><dt>Shareholder route</dt><dd>${shareholderRoute(c)}</dd></div>` : ""}
       ${window.ROLES && window.ROLES.roleOf(c) ? `<div><dt>Role in AI</dt><dd>${esc(window.ROLES.label(window.ROLES.roleOf(c)))}${window.ROLES.alsoOf(c).length ? `; also ${esc(window.ROLES.alsoOf(c).map(window.ROLES.label).join(", ").toLowerCase())}` : ""} <span class="ticker">(this site's reading)</span></dd></div>` : ""}
-      <div><dt>Proposal route</dt><dd>${c.rights_tracked === false ? `<span class="ticker">not yet tracked</span>` : `<span class="pill ${esc(c.route_status || "pending")}">${esc(STATUS_LABEL[c.route_status] || "Being verified")}</span>`}</dd></div>
+      <div><dt>Can shareholders act here?</dt><dd>${c.rights_tracked === false ? `<span class="ticker">not yet tracked</span>` : `<span class="pill ${esc(c.route_status || "pending")}">${esc(ACT_LABEL[c.route_status] || "Being verified")}</span>`}</dd></div>
       <div><dt>AI proposals on file</dt><dd>${props.length}${historyText(h) ? ` · ${esc(historyText(h))}` : ""}</dd></div>
       <div><dt>${meetingHeld ? "Last meeting" : "Next meeting"}</dt><dd>${meeting ? `${esc(meeting.meeting_label)}${meetingHeld ? " · held; the next is not yet announced" : meeting.status_label && !/^expected/i.test(meeting.meeting_label || "") ? ` · ${esc(meeting.status_label)}` : ""}${meeting.proxy_url ? src(meeting.proxy_url, "proxy") : ""}` : `<span class="ticker">not listed</span>`}</dd></div>
       <div><dt>Next filing deadline</dt><dd>${c.next_proposal_deadline ? `${esc(fmtDate(c.next_proposal_deadline))}${c.next_proposal_deadline_status === "passed" || c.next_proposal_deadline < (window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10)) ? " (passed)" : ""}${src(c.next_proposal_deadline_source, "proxy")}` : `<span class="ticker">not on file</span>`}</dd></div>
@@ -762,14 +765,14 @@ function renderRights() {
   const cols = [
     { key: "company", label: "Company", sortValue: (c) => c.name.toLowerCase(), render: (c) => `<strong>${esc(c.name)}</strong><div class="ticker">${esc(c.ticker)}</div>${realTicker(c.ticker) ? `<button type="button" class="linklike" data-co="${esc(realTicker(c.ticker))}">Full profile</button>` : ""}` },
     ...(roleIds.length ? [{ key: "role", label: "Role in AI", render: (c) => esc(R.label(R.roleOf(c))) }] : []),
-    { key: "route", label: "Route", sortValue: (c) => RANK[c.route_status || "pending"], render: (c) => pill(c.route_status) },
+    { key: "route", label: "Can shareholders act here?", say: ["most open first", "least open first"], sortValue: (c) => RANK[c.route_status || "pending"], render: (c) => pill(c.route_status, ACT_LABEL[c.route_status || "pending"]) },
     ...matrixCols.map((k) => ({ key: "m:" + k, label: k, sortValue: (c) => RANK[((c.matrix || {})[k] || {}).level || "pending"] ?? 9,
       render: (c) => { const v = (c.matrix || {})[k]; return v ? `${pill(v.level, v.label)}${src(v.url)}<div class="ticker">${esc(v.note || "")}</div>` : `<span class="unverified">source pending</span>`; } })),
   ];
   // The per-company detail blocks were cut (module audit, 2026-11-27): each repeated One company in full. The
   // comparison table stays; each row links to that company's full profile.
   el.innerHTML = `
-    <h2>Shareholder rights</h2>
+    <h2>Shareholders' rights</h2>
     <p class="intro">What shareholders can do at each company: file proposals (including if the SEC rescinds Rule 14a-8), vote against directors, and how much a controlling holder decides. From bylaws, state of incorporation and share structure. This site's reading, not a legal opinion.</p>
     ${roleIds.length ? `<div class="net-controls"><select id="rights-sector" aria-label="Main role in AI"><option value="">All roles</option>${roleIds.map((r) => `<option value="${esc(r)}">${esc(R.label(r))}</option>`).join("")}</select></div>` : ""}
     <p class="count-line" id="rights-count" aria-live="polite"></p>
@@ -780,7 +783,7 @@ function renderRights() {
     const box = document.getElementById("rights-table");
     box.innerHTML = sortableTable(cols, rows, sort);
     wireSort(box, sort, draw);
-    document.getElementById("rights-count").textContent = `${plural(rows.length, "company", "companies")}${F.sector ? ` in ${R.label(F.sector).toLowerCase()}` : ""}.`;
+    document.getElementById("rights-count").textContent = `${plural(rows.length, "company", "companies")}${F.sector ? ` in ${window.lowFirst(R.label(F.sector))}` : `: those covered by the US shareholder-proposal rule. The other ${(DATA.companies || []).length - cos.length} with a profile on this site are private, listed outside the US, foreign issuers or not yet researched`}.`;
     wireCompanyLinks(box);
   };
   const s = document.getElementById("rights-sector");
@@ -929,8 +932,9 @@ function applyTab(name, focus = false) {
   else if (name === "network") document.getElementById("tab-people").before(net);
   document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.id !== "tab-" + shown && !(name === "mapeng" && p.id === "tab-mapeng"); });
   if (window.netMode && (name === "proposals" || name === "network" || name === "mapeng")) window.netMode(name === "network" ? "connections" : "proposals");
+  if (net) net.classList.toggle("map-only", name === "mapeng"); // the engagement map shows the graph alone
   if (window.netPostedFocus && (name === "proposals" || name === "network" || name === "mapeng")) window.netPostedFocus(name === "mapeng");
-  if (name === "mapeng" && window.ENGAGE) window.ENGAGE.render();
+  if (window.ENGAGE) { if (name === "mapeng") window.ENGAGE.render(); else window.ENGAGE.leave(); }
   // Plan an engagement ends with its own Next link, so the section's "Next: Visual lab" hides there (owner, 2026-12-10).
   const planNext = document.querySelector("#grp-plan > .next-section");
   if (planNext) planNext.hidden = name === "planner";

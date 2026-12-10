@@ -1427,7 +1427,8 @@
   function baseVisible(n) {
     // Map your engagement (owner, 2026-12-10: "just have the proposals mapped"): proposals, posted engagements and the
     // existing companies, funds and people a post connects to; nothing else from the record.
-    if (state.postedFocus && n.kind !== "proposal" && !n.posted && !(postedReach() || new Set()).has(n.id)) return false;
+    const reached = state.postedFocus && (n.posted || (postedReach() || new Set()).has(n.id));
+    if (state.postedFocus && n.kind !== "proposal" && !reached) return false;
     if (n.kind === "gap") { const c = state.byId.get(n.gapFor); return !!c && baseVisible(c); }
     if (n.kind === "proposal" && state.hiddenCats && state.cfg.catColor && n.category && state.hiddenCats.has(n.category)) return false;
     if (state.upto) {
@@ -1436,7 +1437,8 @@
       if (n.kind === "ask" && !state.data.nodes.some((p) => p.kind === "proposal" && p.ask_id === n.id && Number(p.year) <= state.upto)) return false;
     }
     if (state.hiddenKinds.has(n.kind)) return false;
-    if (mode().hides.has(n.kind)) return false;
+    // The Proposals view leaves frontier labs out; a lab someone posted or planned an engagement at still shows.
+    if (mode().hides.has(n.kind) && !reached) return false;
     if (n.kind === "proposal" && state.pstatus && state.pstatus !== "all" && (state.pstatus === "active") !== isActive(n)) return false;
     if (n.kind === "proposal") {
       if (state.topic && n.topic !== state.topic) return false;
@@ -2787,6 +2789,8 @@
   }
 
   window.focusNetworkNode = (id) => focus(id);
+  // Every node shown right now (tests read it).
+  window.netShown = () => [...vis()].map((id) => state.byId.get(id)).filter(Boolean);
   // The labels in a proposal's lit stream (tests read it).
   window.netStreamOf = (id) => { const s = streamOf(id); return s ? [...s].map((x) => (state.byId.get(x) || {}).label) : null; };
   // Opening the Stakeholder network or Advocacy proposals page starts clear (owner, 2026-11-28: "by default it begins
@@ -2820,7 +2824,7 @@
       if (!co) continue;
       const pid = "posted-" + r.id, year = Number(String(r.created_at || "").slice(0, 4)) || new Date().getFullYear();
       d.nodes.push({ id: pid, kind: "proposal", posted: true, area: r.area, ask_id: r.ask_id || null, company: r.company, year, status: "posted", stage: r.stage,
-        label: `${co.label}, posted ${String(r.created_at || "").slice(0, 10)}: ${r.summary}`, by: r.display_name, degree: 1 });
+        label: r.planned ? `${co.label}, planned by you, not posted: ${r.summary}` : `${co.label}, posted ${String(r.created_at || "").slice(0, 10)}: ${r.summary}`, by: r.display_name, degree: 1 });
       d.links.push({ source: pid, target: co.id, relation: "proposal at", layer: "proposals", posted: true, source_url: null });
       let fund = r.fund_id && state.byId.get(r.fund_id) && !state.byId.get(r.fund_id).posted ? state.byId.get(r.fund_id) : null;
       if (!fund && r.fund_name) {

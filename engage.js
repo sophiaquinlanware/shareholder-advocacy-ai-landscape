@@ -1,13 +1,10 @@
-// Plan and test › Map your engagement (owner, 2026-12-10): a map of where AI shareholder engagement is happening.
-// The map is the Proposals graph (graph.js), moved into this tab by app.js: across, the company's stage in the AI
-// value chain; down, the Effects of AI area. Every proposal on this site's record is on it, and so is every
-// engagement posted here. A post names one company, one area of effect and, unless the poster is not affiliated, the
-// investor or group behind it; the poster may also add their own name, title and public profile, which then appear
-// in the People section. Posts go through the site's Supabase project (board-live.js, supabase/schema.sql) and show
-// at once (owner's choice). Posts cover the poster's own plans and public facts only, never what a company said in
-// confidence. This site informs; it does not coordinate votes.
+// Posting an engagement, and Map your engagement (owner, 2026-12-10: posting belongs at the bottom of Plan an
+// engagement; the map tab lists the engagements you planned, to post from there too, and shows the graph, yours or
+// everyone's). A post is saved in the site's Supabase project (board-live.js, supabase/schema.sql) and drawn on the
+// Proposals graph at once. Plans not posted yet are drawn only for the person who made them, in this browser.
 (() => {
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  // The Effects of AI areas (data/ai_effects.json), in that page's order; the posts table allows these ids.
   const AREAS = [
     ["frontier-safety", "AI safety and alignment of frontier models"],
     ["physical-footprint", "Data centers and the physical footprint"],
@@ -19,22 +16,92 @@
   ];
   window.EFFECT_AREAS = AREAS; // Plan an engagement offers the same effects
   const STAGES = ["planned", "in dialogue with the company", "proposal filed", "withdrawn after a commitment", "voted on"];
-  let rows = null, loading = null, effects = null, shown = -1;
+  const PRIVATE = "private-investor"; // someone investing for themselves, not for a fund or group
+  window.PRIVATE_INVESTOR = PRIVATE;
+
+  // ---------- Asks with no proposal on record ----------
+  // You can plan an engagement without a precedent (owner, 2026-12-10). For AI safety these are the named safety asks
+  // (data/alignment_asks.json); elsewhere, each specific effect that no filed ask in its area covers
+  // (data/ai_effects.json). Ids start "ask-new-", which the posts table accepts.
+  const low = (t) => (/^[A-Z][a-z' ]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t); // "AI bias" keeps its capitals
+  window.lowFirst = low;
+  // How each safety ask reads inside a sentence ("We are writing about …").
+  const SUBJECT = {
+    "safety-framework": "frontier AI safety frameworks", "capability-evals": "testing AI models for dangerous capabilities",
+    "independent-audit": "independent assessment of AI safety commitments", "weight-security": "the security of AI model weights",
+    "incident-reporting": "the reporting of serious AI incidents", whistleblowers: "whistleblower protection on AI safety",
+    "investor-due-diligence": "AI safety due diligence in deals with AI labs", "safety-spend": "spending on AI safety and alignment research",
+  };
+  // The example's request as a verb phrase the drafts can use: "issue a report on …", "publish …".
+  const asVerb = (t) => t.replace(/^Shareholders request /, "").replace(/\.$/, "").replace(/^that the Board /, "")
+    .replace(/^disclosure of /, "disclose ").replace(/^(an? (annual )?report)\b/, "issue $1, at reasonable cost and omitting proprietary information,");
+  window.NEW_ASKS = {
+    list: [], linked: {}, loading: null,
+    load() {
+      if (!this.loading) this.loading = Promise.all(["ai_effects", "alignment_asks"].map((f) => fetch(`data/${f}.json`).then((r) => r.json()).catch(() => null))).then(([E, A]) => {
+        const filed = new Map((((window.DATA || {}).asks || {}).asks || []).map((a) => [a.id, a.category]));
+        const out = [];
+        ((E && E.areas) || []).forEach((area) => {
+          if (area.id === "frontier-safety") ((A && A.asks) || []).forEach((x) => {
+            // An ask that has been filed is planned under its own entry instead.
+            if ((x.precedents || []).length) { this.linked[area.id] = [...(this.linked[area.id] || []), x.planner_ask]; return; }
+            // Closest topics first: those that list this ask earliest, then those with the fewest asks.
+            const at = (e) => (e.alignment_ask_ids || []).indexOf(x.id);
+            const efs = area.effects.filter((e) => at(e) >= 0).sort((a, b) => at(a) - at(b) || a.alignment_ask_ids.length - b.alignment_ask_ids.length);
+            out.push({ id: `ask-new-${x.id}`, label: x.label, subject: SUBJECT[x.id] || low(x.label), category: area.id, isNew: true, effects: efs,
+              searched: x.precedents_note || "", wording: x.example, resolved: asVerb(x.example), about: x.practice, covers: [...(x.required_by || []), ...(x.committed || [])] });
+          });
+          area.effects.filter((e) => !(e.ask_ids || []).some((id) => filed.get(id) === area.id) && (area.id !== "frontier-safety" || !(e.alignment_ask_ids || []).length)).forEach((e) => {
+            out.push({ id: `ask-new-${e.id}`, label: e.label, subject: low(e.label), category: area.id, isNew: true, effects: [e], searched: "",
+              wording: "", resolved: `issue a report, at reasonable cost and omitting proprietary information, on how the Company identifies and addresses risks related to ${low(e.label)}`,
+              about: e.company_levers || e.what, covers: e.policy || [] });
+          });
+        });
+        this.list = out;
+        return out;
+      });
+      return this.loading;
+    },
+  };
+  const D = () => window.DATA || {};
+  const askOf = (id) => ((D().asks && D().asks.asks) || []).concat(window.NEW_ASKS.list).find((a) => a.id === id);
+  const coOf = (k) => (D().companies || []).find((c) => (c.id || c.ticker) === k || c.ticker === k);
+  const orgName = (id) => (id === PRIVATE ? "a private investor" : (((D().graph && D().graph.nodes) || []).find((n) => n.id === id) || {}).label || "");
+  const keyOf = (p) => `${p.co}~${p.ask}`;
+
+  // ---------- Posts ----------
+  let rows = null, loading = null, shown = -1, note = "", scope = "all";
+  const me = () => { const st = window.BOARD_LIVE ? window.BOARD_LIVE.state() : {}; return (st.signedIn && st.name) || ""; };
+  const isMine = (r) => !!me() && r.display_name === me();
 
   // Everyone's posts, loaded once (the map and the People section both use them).
   function load(force) {
     if (!window.BOARD_LIVE) return Promise.resolve([]);
     if (!loading || force) {
-      loading = window.BOARD_LIVE.engagements().then((r) => { rows = r; publish(); return r; })
-        .catch(() => { rows = rows || []; const st = document.getElementById("eg-loadnote"); if (st) st.textContent = "Engagements posted here could not be loaded just now; the map shows the record only."; return rows; });
+      loading = window.BOARD_LIVE.engagements().then((r) => { rows = r; note = ""; publish(); return r; })
+        .catch(() => { rows = rows || []; note = "Engagements posted here could not be loaded just now."; publish(); return rows; });
     }
     return loading;
   }
+  // The engagements planned in this browser: saved ones, and the one open in Plan an engagement.
+  function plans() {
+    const out = window.SAVED_PLANS ? window.SAVED_PLANS.list().slice() : [];
+    const g = window.PLANNER && window.PLANNER.get ? window.PLANNER.get() : null;
+    if (g && g.S.co && g.S.ask && !out.some((p) => keyOf(p) === keyOf(g.S))) out.unshift({ co: g.S.co, ask: g.S.ask, mine: g.S.mine || "", open: true });
+    return out.filter((p) => coOf(p.co) && askOf(p.ask));
+  }
+  // Planned and not posted: drawn under Yours only, from this browser.
+  const unposted = () => plans().filter((p) => !p.posted && !(rows || []).some((r) => isMine(r) && r.company === coOf(p.co).ticker && r.ask_id === p.ask))
+    .map((p) => ({ id: `plan-${p.co}-${p.ask}`, planned: true, company: coOf(p.co).ticker, ask_id: p.ask, area: askOf(p.ask).category, stage: "planned", summary: askOf(p.ask).label,
+      fund_id: p.mine && p.mine !== PRIVATE ? p.mine : null, display_name: "you" }));
   function publish() {
-    const n = window.netPosted ? window.netPosted(rows) : -1;
-    shown = n;
-    const st = document.getElementById("eg-loadnote");
-    if (st) st.textContent = rows.length ? `${rows.length} ${rows.length === 1 ? "engagement" : "engagements"} posted here so far, shown with a dashed edge${n < rows.length ? ` (${rows.length - Math.max(0, n)} name a company not on the map)` : ""}.` : "No engagements posted here yet.";
+    const posts = rows || [], yours = posts.filter(isMine), draft = scope === "yours" ? unposted() : [];
+    shown = window.netPosted ? window.netPosted(scope === "yours" ? yours.concat(draft) : posts) : -1;
+    const n = scope === "yours" ? yours.length : posts.length, st = document.getElementById("eg-loadnote");
+    if (st) st.textContent = [note,
+      scope === "yours" ? `${n} posted by you${draft.length ? `, and ${draft.length} planned but not posted, which only you can see` : ""}.${me() || n ? "" : " Sign in on a post form to see the ones you posted."}`
+        : note ? "" : n ? `${n} ${n === 1 ? "engagement" : "engagements"} posted here so far.` : "No engagements posted here yet.",
+      "Posted engagements have a dashed edge; proposals already on record are faint."].filter(Boolean).join(" ");
     if (window.peopleRefresh) window.peopleRefresh();
   }
   // People who chose to add themselves, for the People section.
@@ -43,103 +110,164 @@
     ai_focus: `Posted on this site: ${r.summary}`, profile_url: r.person_url, posted: true,
   }));
 
-  function form(el) {
-    const D = window.DATA || {};
-    const cos = (D.companies || []).slice().sort((a, b) => a.name.localeCompare(b.name));
-    const asks = (D.asks && D.asks.asks) || [];
-    const funds = ((D.graph && D.graph.nodes) || []).filter((n) => n.type === "investor" || n.type === "organization").sort((a, b) => a.label.localeCompare(b.label));
-    // The plan open in Plan an engagement (?plan=company~ask~organization), if any, fills the form.
-    const plan = (new URLSearchParams(location.search).get("plan") || "").split("~").map(decodeURIComponent);
-    const pc = cos.find((c) => c.id === plan[0] || c.ticker === plan[0]);
-    const pa = asks.find((a) => a.id === plan[1]);
-    const pf = funds.find((f) => f.id === plan[2]);
-    el.innerHTML = `<h2>Map your engagement</h2>
-      <p class="intro">Where AI shareholder engagement is happening. The map below is the Proposals graph: across, each company's stage in the AI value chain; down, the effect of AI an engagement addresses. Every AI proposal on this site's record is on it, and so is every engagement posted here.</p>
-      <details class="pl-card eg-post"${plan[0] ? " open" : ""}><summary class="bd-btn">Post your engagement to the map</summary>
-        <form id="eg-form" class="eg-form" novalidate>
+  // ---------- The emailed sign-in link opens a new tab: carry the plan and what was typed across it ----------
+  const RKEY = "engage-return-v1";
+  let back = null;
+  try {
+    if (/[?&]code=/.test(location.search)) back = JSON.parse(localStorage.getItem(RKEY) || "null");
+    if (back && Date.now() - back.at > 864e5) back = null;
+    if (back) localStorage.removeItem(RKEY);
+  } catch (e) { /* storage blocked: the plan is in Your planned engagements only */ }
+  window.ENGAGE_RETURN = back; // planner.js reopens this plan
+
+  // ---------- The post form, at the bottom of a plan and under a plan on the map tab ----------
+  // uid keeps the two forms' element ids apart; getPlan() gives { co, ask, mine } at the moment of posting.
+  function postForm(box, uid, getPlan) {
+    const funds = ((D().graph && D().graph.nodes) || []).filter((n) => n.type === "investor" || n.type === "coalition").sort((a, b) => a.label.localeCompare(b.label));
+    const inp = `form="${uid}-form"`;
+    box.innerHTML = `<p class="eg-what"></p>
+      <form id="${uid}-form" class="eg-form" novalidate>
+        <label class="eg-wide">What you are asking the company to do <textarea name="summary" required minlength="10" maxlength="400" rows="2"></textarea></label>
+        <div class="eg-grid">
+          <label>Stage <select name="stage">${STAGES.map((s) => `<option value="${esc(s)}">${esc(s[0].toUpperCase() + s.slice(1))}</option>`).join("")}</select></label>
+          <label>Investor shown on the map (optional) <input name="fund" list="${uid}-funds" maxlength="120" placeholder="Blank: no investor shown" autocomplete="off"><datalist id="${uid}-funds">${funds.map((f) => `<option value="${esc(f.label)}"></option>`).join("")}</datalist></label>
+        </div>
+        <details class="eg-me"><summary>Add yourself to the People section (optional)</summary>
+          <p class="note">Shown publicly with this engagement and in the People section.</p>
           <div class="eg-grid">
-            <label>Company <select name="company" required><option value="">Choose a company</option>${cos.map((c) => `<option value="${esc(c.ticker)}"${pc === c ? " selected" : ""}>${esc(c.name)} (${esc(c.ticker)})</option>`).join("")}</select></label>
-            <label>Shareholder ask <select name="ask"><option value="">Another or a new ask</option>${asks.map((a) => `<option value="${esc(a.id)}" data-area="${esc(a.category)}"${pa === a ? " selected" : ""}>${esc(a.label)}</option>`).join("")}</select></label>
-            <label>Effect of AI it addresses <select name="area" required><option value="">Choose an area</option>${AREAS.map(([id, l]) => `<option value="${id}"${pa && pa.category === id ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>
-            <label>Specific effect (optional) <select name="effect"><option value="">Not specified</option></select></label>
-            <label>Stage <select name="stage" required>${STAGES.map((s) => `<option>${esc(s)}</option>`).join("")}</select></label>
-          </div>
-          <label class="eg-wide">What you are asking the company to do <textarea name="summary" required minlength="10" maxlength="400" rows="2" placeholder="For example: report on water use at its data centers, site by site"></textarea></label>
-          <fieldset class="eg-fund"><legend>Investor or group you engage for</legend>
-            <label>Name <input name="fund" list="eg-funds" placeholder="Type to search, or enter a name" value="${pf ? esc(pf.label) : ""}" autocomplete="off"><datalist id="eg-funds">${funds.map((f) => `<option value="${esc(f.label)}"></option>`).join("")}</datalist></label>
-            <label class="bd-check"><input type="checkbox" name="solo"> Not affiliated with a fund or group (the post shows as a single proposal)</label>
-          </fieldset>
-          <fieldset class="eg-me"><legend>Add yourself to the People section (optional)</legend>
-            <p class="note">Shown publicly with this engagement and in the People section. Leave blank to stay off it.</p>
-            <div class="eg-grid">
-              <label>Your name <input name="person_name" maxlength="80" autocomplete="name"></label>
-              <label>Your title <input name="person_title" maxlength="120" autocomplete="organization-title"></label>
-              <label>Public profile link <input name="person_url" type="url" placeholder="https://" autocomplete="url"></label>
-            </div>
-          </fieldset>
-          <label class="bd-check"><input type="checkbox" name="ok" required> This describes my own plan or public facts. It contains nothing a company told me in confidence.</label>
-          <p class="note">Posts appear on the map at once and are public, with the name you sign in under. This site informs; it does not coordinate votes, and a post is not a call for anyone to vote a certain way. If you work at an investment firm, check your firm's policy before posting.</p>
-          <div class="bd-acct" id="eg-acct"></div>
-          <p><button type="submit" class="bd-btn">Post to the map</button> <span id="eg-msg" class="ticker" role="status"></span></p>
-        </form>
-      </details>
-      <p class="ticker" id="eg-loadnote" role="status"></p>`;
-    const f = el.querySelector("#eg-form");
-    window.companySearch(f.querySelector('select[name="company"]'), "eg-co-q");
-    const box = el.querySelector(".eg-post");
-    const mount = () => { if (box.open && window.BOARD_LIVE) window.BOARD_LIVE.mountAccount(document.getElementById("eg-acct")); };
-    box.addEventListener("toggle", mount);
-    mount();
-    // An ask fills in its area; the area lists its effects (data/ai_effects.json, loaded once).
-    const fillEffects = async () => {
-      if (!effects) effects = await fetch("data/ai_effects.json").then((r) => r.json()).catch(() => ({ areas: [] }));
-      const a = (effects.areas || []).find((x) => x.id === f.area.value);
-      f.effect.innerHTML = `<option value="">Not specified</option>${a ? a.effects.map((e) => `<option value="${esc(e.id)}">${esc(e.label)}</option>`).join("") : ""}`;
+            <label>Your name <input name="person_name" maxlength="80" autocomplete="name"></label>
+            <label>Your title <input name="person_title" maxlength="120" autocomplete="organization-title"></label>
+            <label>Public profile link <input name="person_url" type="url" placeholder="https://" autocomplete="url"></label>
+          </div></details>
+        <label class="bd-check"><input type="checkbox" name="ok"> This describes my own plan or public facts. It contains nothing a company told me in confidence.</label>
+      </form>
+      <div class="bd-acct" id="${uid}-acct"></div>
+      <p class="note">Posts are public and appear on the map at once, with the name you sign in under. A post is not a call for anyone to vote a certain way. If you work at an investment firm, check its policy first.</p>
+      <p class="eg-do"><button type="submit" ${inp} class="bd-btn">Post to the map</button> <span class="ticker eg-msg" role="status"></span></p>`;
+    const f = box.querySelector("form"), msg = box.querySelector(".eg-msg"), acct = box.querySelector(".bd-acct"), v = (k) => f.elements[k].value.trim();
+    let key = "";
+    const touched = new Set();
+    f.addEventListener("input", (e) => { touched.add(e.target.name); msg.textContent = ""; });
+    const FIELDS = ["summary", "stage", "fund", "person_name", "person_title", "person_url"];
+    // Follow the plan: its ask and investor fill the form until the reader types over them.
+    const follow = () => {
+      const p = getPlan(), c = p && coOf(p.co), a = p && askOf(p.ask);
+      if (!c || !a) return;
+      box.querySelector(".eg-what").innerHTML = `<strong>${esc(c.name)}: ${esc(a.label)}</strong>${p.mine ? ` <span class="ticker">for ${esc(orgName(p.mine))}</span>` : ""}`;
+      if (keyOf(p) !== key) { key = keyOf(p); touched.delete("summary"); msg.textContent = ""; }
+      if (!touched.has("summary")) f.elements.summary.value = a.isNew ? (a.wording || `Report on how it addresses risks related to ${a.subject}`).replace(/^Shareholders request (that the Board )?/, "").replace(/^./, (x) => x.toUpperCase()).slice(0, 400) : (window.PLANNER_DOCS && window.PLANNER_DOCS.askTitle(a.id, a.label)) || a.label;
+      if (!touched.has("fund")) f.elements.fund.value = p.mine && p.mine !== PRIVATE ? orgName(p.mine) : "";
+      if (back && back.fields && back.key === key) {
+        FIELDS.forEach((k) => { if (back.fields[k] != null) { f.elements[k].value = back.fields[k]; touched.add(k); } });
+        back.fields = null;
+      }
     };
-    f.ask.addEventListener("change", () => { const o = f.ask.selectedOptions[0]; if (o && o.dataset.area) { f.area.value = o.dataset.area; fillEffects(); } });
-    f.area.addEventListener("change", fillEffects);
-    if (f.area.value) fillEffects();
-    f.solo.addEventListener("change", () => { f.fund.disabled = f.solo.checked; });
+    follow();
+    // Sign-in loads a library from outside the site, so wait until the form is nearly on screen.
+    const mount = () => { if (window.BOARD_LIVE) window.BOARD_LIVE.mountAccount(acct); };
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); mount(); } }, { rootMargin: "300px" }); io.observe(box); } else mount();
+    acct.addEventListener("submit", (e) => {
+      if (e.target.dataset.act !== "email") return;
+      const p = getPlan();
+      if (!p || !p.co || !p.ask) return;
+      if (window.SAVED_PLANS) window.SAVED_PLANS.add(p);
+      try { localStorage.setItem(RKEY, JSON.stringify({ at: Date.now(), key: keyOf(p), plan: { co: p.co, ask: p.ask, mine: p.mine || "" }, fields: Object.fromEntries(FIELDS.map((k) => [k, f.elements[k].value])) })); } catch (err) { /* storage blocked */ }
+    }, true);
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const msg = document.getElementById("eg-msg");
-      const st = window.BOARD_LIVE ? window.BOARD_LIVE.state() : {};
-      const v = (k) => f[k].value.trim();
-      const miss = !v("company") ? "Choose a company." : !v("area") ? "Choose the effect of AI it addresses." : v("summary").length < 10 ? "Say in a sentence what you are asking for."
-        : !f.solo.checked && v("fund").length < 2 ? "Name the investor or group, or tick Not affiliated." : !f.ok.checked ? "Tick the box to confirm this contains nothing told to you in confidence."
-        : v("person_url") && !/^https:\/\//.test(v("person_url")) ? "The profile link should start with https://." : !st.signedIn || !st.name ? "Sign in above first." : "";
+      const p = getPlan(), c = p && coOf(p.co), a = p && askOf(p.ask), st = window.BOARD_LIVE ? window.BOARD_LIVE.state() : {};
+      const miss = !c || !a ? "Choose a company and an ask first." : v("summary").length < 10 ? "Say in a sentence what you are asking for."
+        : v("person_url") && !/^https:\/\//.test(v("person_url")) ? "The profile link should start with https://."
+        : !f.elements.ok.checked ? "Tick the box to confirm this contains nothing told to you in confidence."
+        : !st.signedIn ? "Sign in with the box above first." : !st.name ? "Choose your display name in the box above first." : "";
       if (miss) { msg.textContent = miss; return; }
-      const fund = f.solo.checked ? null : funds.find((x) => x.label === v("fund"));
-      const row = {
-        company: v("company"), ask_id: v("ask") || null, area: v("area"), effect: v("effect") || null, summary: v("summary"), stage: f.stage.value,
-        fund_id: fund ? fund.id : null, fund_name: f.solo.checked ? null : fund ? fund.label : v("fund"),
-        person_name: v("person_name") || null, person_title: v("person_title") || null, person_url: v("person_url") || null,
-      };
+      const fund = funds.find((x) => x.label.toLowerCase() === v("fund").toLowerCase());
       msg.textContent = "Posting…";
       try {
-        await window.BOARD_LIVE.engage(row);
-        msg.textContent = "Posted. It is on the map below.";
-        f.summary.value = "";
-        await load(true);
-      } catch (err) { msg.textContent = err.message; }
+        await window.BOARD_LIVE.engage({
+          company: c.ticker, ask_id: a.id, area: a.category, effect: a.isNew && a.effects.length === 1 ? a.effects[0].id : null, summary: v("summary"), stage: v("stage"),
+          fund_id: fund ? fund.id : null, fund_name: v("fund") ? (fund ? fund.label : v("fund")) : null,
+          person_name: v("person_name") || null, person_title: v("person_title") || null, person_url: v("person_url") || null,
+        });
+      } catch (err) { msg.textContent = err.message; return; }
+      if (window.SAVED_PLANS) window.SAVED_PLANS.add({ co: p.co, ask: p.ask, mine: p.mine || "", posted: new Date().toISOString().slice(0, 10) });
+      const say = `Posted. <a href="#mapeng">See it on the map</a>.`;
+      if (msg.isConnected) msg.innerHTML = say;
+      await load(true);
     });
+    return { follow };
+  }
+
+  // ---------- Map your engagement ----------
+  let openKey = "";
+  function drawPlans() {
+    const box = document.getElementById("eg-plans");
+    if (!box) return;
+    const list = plans(), day = (d) => (window.DATES ? window.DATES.long(d) : d);
+    box.innerHTML = list.length ? `<ul class="eg-plans">${list.map((p) => {
+      const k = keyOf(p), name = `${coOf(p.co).name}: ${askOf(p.ask).label}`, open = k === openKey;
+      const code = window.SAVED_PLANS ? window.SAVED_PLANS.code(p) : k;
+      return `<li data-key="${esc(k)}"><div class="eg-plan"><p><strong>${esc(name)}</strong> <span class="ticker">${p.mine ? `for ${esc(orgName(p.mine))} · ` : ""}${p.posted ? `posted ${esc(day(p.posted))}` : "not posted"}</span></p>
+        <p class="eg-plan-do"><button type="button" class="bd-btn${p.posted ? " bd-btn-quiet" : ""}" data-post="${esc(k)}" aria-expanded="${open}" aria-label="${esc(`${p.posted ? "Post an update to" : "Post"} ${name}`)}">${open ? "Close" : p.posted ? "Post an update" : "Post"}</button>
+          <a class="linklike" href="?plan=${esc(code)}#planner" aria-label="${esc(`Edit ${name}`)}">Edit</a>${p.open ? "" : ` <button type="button" class="linklike" data-rm="${esc(k)}" aria-label="${esc(`Remove ${name} from your plans`)}">Remove</button>`}</p></div>${open ? `<div class="eg-slot"></div>` : ""}</li>`;
+    }).join("")}</ul>` : `<p class="status-note">None yet. <a href="#planner">Plan an engagement</a> and it appears here, ready to post.</p>`;
+    const slot = box.querySelector(".eg-slot");
+    if (slot) { const p = list.find((x) => keyOf(x) === openKey); postForm(slot, "egm", () => p); }
+    box.querySelectorAll("[data-post]").forEach((b) => b.addEventListener("click", () => {
+      openKey = openKey === b.dataset.post ? "" : b.dataset.post;
+      drawPlans();
+      const again = box.querySelector(`[data-post="${CSS.escape(b.dataset.post)}"]`);
+      if (again) again.focus({ preventScroll: true });
+    }));
+    box.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {
+      const p = list.find((x) => keyOf(x) === b.dataset.rm);
+      if (p) window.SAVED_PLANS.remove(p);
+      document.getElementById("eg-h-plans").focus({ preventScroll: true });
+    }));
+  }
+  function build(el) {
+    el.innerHTML = `<h2>Map your engagement</h2>
+      <p class="intro">Who is planning which AI engagement: across, each company's stage in the AI value chain; down, the effect of AI it addresses.</p>
+      <section class="pl-card" aria-labelledby="eg-h-plans"><h3 id="eg-h-plans" tabindex="-1">Your planned engagements</h3>
+        <div id="eg-plans"></div></section>
+      <div class="eg-filter"><div class="seg" role="group" aria-label="Whose engagements the map shows">
+        <button type="button" data-scope="all" aria-pressed="true">Everyone's</button><button type="button" data-scope="yours" aria-pressed="false">Yours</button></div>
+        <p class="ticker" id="eg-loadnote" role="status"></p></div>`;
+    if (back && back.fields) openKey = back.key;
+    el.querySelectorAll("[data-scope]").forEach((b) => b.addEventListener("click", () => {
+      scope = b.dataset.scope;
+      el.querySelectorAll("[data-scope]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      publish();
+    }));
+    // A change to the saved plans redraws the list, unless a form is open (it would lose what was typed).
+    document.addEventListener("savedplans", () => { if (!document.querySelector("#eg-plans .eg-slot")) drawPlans(); if (scope === "yours") publish(); });
+    if (window.BOARD_LIVE) window.BOARD_LIVE.on(() => { if (rows) publish(); });
   }
 
   window.ENGAGE = {
     load,
+    // Leaving the tab puts everyone's posts back on the Proposals graph (app.js).
+    leave() {
+      if (scope === "all") return;
+      const b = document.querySelector('#tab-mapeng [data-scope="all"]');
+      if (b) b.click();
+    },
+    postForm,
     render() {
       const el = document.getElementById("tab-mapeng");
       if (!el) return;
-      // The site's data loads after the first view is shown: wait for it (up to 20 s) before building the form.
-      const D = window.DATA || {};
-      if (!(D.companies && D.companies.length && D.asks && D.graph)) {
+      // The site's data loads after the first view is shown: wait for it (up to 20 s) before building the view.
+      if (!(D().companies && D().companies.length && D().asks && D().graph)) {
         el.dataset.waits = String(Number(el.dataset.waits || 0) + 1);
         if (Number(el.dataset.waits) < 100) setTimeout(() => window.ENGAGE.render(), 200);
         return;
       }
-      if (!el.dataset.built) { el.dataset.built = "1"; form(el); }
-      // The graph may be drawn after the posts arrive: add them once it exists.
-      load().then(() => { if (shown < 0) publish(); });
+      window.NEW_ASKS.load().then(() => {
+        if (!el.dataset.built) { el.dataset.built = "1"; build(el); }
+        if (!document.querySelector("#eg-plans .eg-slot")) drawPlans();
+        // The graph may be drawn after the posts arrive: add them once it exists.
+        load().then(() => { if (shown < 0 || scope === "yours") publish(); });
+      });
     },
   };
 })();

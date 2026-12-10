@@ -69,8 +69,7 @@ test("the planner's next step saves the plan, opens it on the map, then in Scena
   await page.waitForSelector("#pl-out h3");
   await page.locator("#pl-next").click();
   await expect(page.locator("#tab-mapeng h2")).toHaveText("Map your engagement");
-  await expect(page.locator('#eg-form select[name="company"]')).toHaveValue("AMZN");
-  await expect(page.locator('#eg-form select[name="area"]')).toHaveValue("physical-footprint");
+  await expect(page.locator("#eg-plans li").first()).toContainText("Amazon: Data center energy");
   await expect(page.locator("#tab-network")).toBeVisible();
   await page.locator("#tabbtn-simulate").click();
   await expect(page.locator("#tab-simulate h2")).toHaveText("Scenario modelling");
@@ -159,4 +158,13 @@ test.skip("your plans list posted plans and board forecasts at the top", async (
   await expect(cards.filter({ hasText: "Amazon" })).toContainText("Posted to the Prediction board");
   await expect(cards.filter({ hasText: "Microsoft" })).toContainText("From your Prediction board forecast");
   await page.evaluate(() => localStorage.removeItem("board-mine-v1"));
+});
+
+test("a plan with no precedent can be tested, from the median of all AI votes", async ({ page }) => {
+  await seedPlans(page, [{ co: "microsoft", ask: "ask-new-capability-evals", mine: "", saved: "2026-12-10" }]);
+  await open(page, "/index.html#simulate");
+  await page.locator("#sim-list [data-test]").first().click();
+  await expect(page.locator("#sim-h-test")).toContainText("Test for dangerous capabilities");
+  await expect(page.locator("#sim-test")).toContainText("this ask has no recorded vote");
+  await expect(page.locator("#sim-test")).not.toContainText("ask-new-");
 });

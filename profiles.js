@@ -47,8 +47,8 @@
     el.innerHTML = `<h2>${esc(T.title)}</h2>
       <p class="intro">${esc(T.intro)} Pick a name for its profile.</p>
       <div class="net-controls pf-controls">
-        <input type="search" class="pf-q" placeholder="Search ${esc(T.title.toLowerCase())}" aria-label="Search ${esc(T.title.toLowerCase())}">
-        <select class="pf-topic" aria-label="${esc(T.topicLabel)}"><option value="">${esc(T.topicLabel)}: ${esc(T.topicAll.toLowerCase())}</option>${topicList.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("")}</select>
+        <input type="search" class="pf-q" placeholder="Search ${esc(window.lowFirst(T.title))}" aria-label="Search ${esc(window.lowFirst(T.title))}">
+        <select class="pf-topic" aria-label="${esc(T.topicLabel)}"><option value="">${esc(T.topicLabel)}: ${esc(window.lowFirst(T.topicAll))}</option>${topicList.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("")}</select>
         <select class="pf-kind" aria-label="Type"><option value="">All types (${items.length})</option>${kinds.map((k) => `<option>${esc(k)}</option>`).join("")}</select>
       </div>
       <div class="pf-wrap"><ul class="pf-list" role="list"></ul><div class="pf-card card" aria-live="polite"><p class="status-note">Pick a name to see its profile.</p></div></div>`;

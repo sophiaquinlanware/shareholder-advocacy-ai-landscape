@@ -40,7 +40,8 @@
     "ask-ai-workforce": { title: "Report on the Impact of AI on the Company's Workforce", resolved: "issue a report, at reasonable cost and omitting proprietary information, on how the Company's use of artificial intelligence affects its workforce, and how it engages workers in decisions about deploying it", items: ["roles affected and the scale of change", "retraining and redeployment", "how workers and their representatives are consulted"] },
     "ask-ai-oversight-reporting": { title: "Report on Board Oversight of Artificial Intelligence", resolved: "issue a report, at reasonable cost and omitting proprietary information, describing the Board's role in overseeing the Company's development and use of artificial intelligence, including how it oversees the related risks and the Company's AI principles", items: ["which committee oversees AI and how often it reviews it", "the directors' relevant expertise", "how the Company reports on AI risks and incidents"] },
   };
-  const askText = (ask, label) => ASK_TEXT[ask] || { title: `Report on ${label}`, resolved: `issue a report, at reasonable cost and omitting proprietary information, on ${label.toLowerCase()}`, items: [] };
+  const low = (t) => window.lowFirst(t); // "AI bias" keeps its capitals
+  const askText = (ask, label, A = {}) => ASK_TEXT[ask] || (A.isNew ? { title: A.wording ? A.label : `Report on ${A.label}`, resolved: A.resolved, items: [] } : null) || { title: `Report on ${label}`, resolved: `issue a report, at reasonable cost and omitting proprietary information, on ${label.toLowerCase()}`, items: [] };
 
   // ---------- The record for this company and ask ----------
   function facts(ctx) {
@@ -74,7 +75,7 @@
     return { c, t, ask, A, now, all, here, votedAll, votedHere, best, model, upcoming, meeting, exempt, direct, cov, ev, famFor, resub, deadline, open,
       nameOf: (tk) => ((D.companies || []).find((x) => x.ticker === tk) || { name: tk }).name,
       daysLeft: deadline && open ? days(now, deadline) : null, med: median(votedAll.map((p) => p.support_pct)), us: c.shareholder_route === "US proxy rules apply",
-      orgs: (ctx.orgsFor ? ctx.orgsFor(c) : []).slice(0, 8), mine: mineNode ? mineNode.label : "", people: idx.people, text: askText(ask, A.label || ask) };
+      orgs: (ctx.orgsFor ? ctx.orgsFor(c) : []).slice(0, 8), mine: mineNode ? mineNode.label : "", private: S.mine === window.PRIVATE_INVESTOR, people: idx.people, text: askText(ask, A.label || ask, A), subject: A.subject || low(A.label || ask) };
   }
 
   // ---------- Evaluate the level of escalation ----------
@@ -123,9 +124,9 @@
       if (i < 0) { src.push({ url, label }); i = src.length - 1; }
       return `<sup class="pd-cite">[${i + 1}]</sup>`;
     };
-    const org = form.org || F.mine || "[Your organization]";
+    const org = form.org || F.mine || (F.private ? "[Your name]" : "[Your organization]");
     const who = form.who ? esc(form.who) : ph("Your name, title");
-    const co = esc(F.c.name), askL = esc(F.A.label), T = F.text;
+    const co = esc(F.c.name), subj = esc(F.subject), T = F.text;
     const askPhrase = `that the Company ${esc(T.resolved.replace(/^issue a report/, "issue a report"))}`;
     const lastHere = F.votedHere[0];
     const evidence = [
@@ -134,16 +135,22 @@
       F.famFor.size ? `${F.famFor.size} of the fund families in this site's records voted for at least one proposal on this subject (Form N-PX).` : "",
       F.cov.length ? `${F.cov.length} ${F.cov.length === 1 ? "law or rule" : "laws and rules"} on this site's policy map already address part of this subject${(() => { const e = F.cov.map((r) => F.ev.get(r.policy_id)).find(Boolean); return e ? `, for example ${esc(e.title)}${cite(e.source_url, e.title)}` : ""; })()}.` : "",
     ].filter(Boolean);
+    // No precedent: the case rests on the evidence and rules this site has on the subject.
+    if (F.A.isNew) {
+      const ev = F.A.effects.flatMap((e) => (e.evidence || []).slice(0, F.A.effects.length > 1 ? 1 : 2)).slice(0, 2), rule = F.A.covers[0];
+      ev.forEach((x) => evidence.push(`${esc(x.text.replace(/\.$/, ""))}${cite(x.url, x.source)}.`));
+      if (rule) evidence.push(`${esc(rule.text.replace(/\.$/, ""))}${cite(rule.url, "Rule or commitment on this subject")}.`);
+    }
     const modelLine = F.model ? `Modeled on ${esc(F.nameOf(F.model.company))} ${esc(F.model.year)}, "${esc(F.model.title)}"${cite(F.model.proxy_url || F.model.plain_summary_source, `${F.model.company} ${F.model.year} proxy statement`)}.` : "";
     const head = (title, meta) => `<header class="pd-head"><p class="pd-meta">${meta}</p><h4 class="pd-title">${title}</h4></header>`;
     const date = fmt(F.now);
     let title = "", body = "";
 
     if (type === "email") {
-      title = `Request for a conversation on ${F.A.label} at ${F.c.name}`;
+      title = `Request for a conversation on ${F.subject} at ${F.c.name}`;
       body = `${head(`Subject: ${esc(title)}`, `Email · ${esc(date)}`)}
         <p>Dear Investor Relations team,</p>
-        <p>${esc(org)} is a shareholder of ${co}${ph("number of shares, held since")}. We are writing about ${askL.toLowerCase()}, and we would like to understand how ${co} is approaching it.</p>
+        <p>${esc(org)} is a shareholder of ${co}${ph("number of shares, held since")}. We are writing about ${subj}, and we would like to understand how ${co} is approaching it.</p>
         <p>Specifically, we would ask ${askPhrase}.</p>
         ${evidence.length ? `<p>Why we are raising it now:</p><ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : ""}
         ${T.items.length ? `<p>In a first conversation we would welcome your view on ${T.items.map(esc).join("; ")}.</p>` : ""}
@@ -154,9 +161,9 @@
       body = `${head(`To the Chair of the Board and the Lead Independent Director, ${co}`, `Letter · ${esc(date)}`)}
         <p>Re: ${esc(T.title)}</p>
         <p>Dear Chair,</p>
-        <p>${esc(org)} is a long-term shareholder of ${co}${ph("number of shares, held since")}. We have raised ${askL.toLowerCase()} with management${ph("dates and form of earlier contact")}, and we are writing to the Board because we believe this is a matter for its oversight.</p>
-        <p>We ask that the Board ${esc(T.resolved.replace(/^issue a report/, "ensure the Company issues a report"))}.</p>
-        ${evidence.length ? `<p>Shareholders have shown sustained interest in this subject:</p><ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : ""}
+        <p>${esc(org)} is a long-term shareholder of ${co}${ph("number of shares, held since")}. We have raised ${subj} with management${ph("dates and form of earlier contact")}, and we are writing to the Board because we believe this is a matter for its oversight.</p>
+        <p>We ask that the Board ${esc(T.resolved.replace(/^issue (an?) /, "ensure the Company issues $1 "))}.</p>
+        ${evidence.length ? `<p>${F.A.isNew ? "Why we are raising it:" : "Shareholders have shown sustained interest in this subject:"}</p><ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : ""}
         ${F.deadline && F.us ? `<p>Under Rule 14a-8, the deadline to submit a proposal on this subject for ${co}'s next annual meeting is ${esc(fmt(F.deadline))}${cite(F.c.next_proposal_deadline_source, `${F.c.name} proxy statement (filing deadline)`)}. We would prefer to make progress through dialogue and would welcome a meeting with the Board's ${ph("responsible committee")} before then.</p>` : `<p>We would welcome a meeting with the Board's ${ph("responsible committee")}.</p>`}
         <p>Yours sincerely,<br>${who}<br>${esc(org)}</p>`;
     } else if (type === "coalition") {
@@ -169,7 +176,7 @@
         F.meeting ? [F.meeting, "Annual meeting"] : null,
       ].filter(Boolean).sort((a, b) => a[0].localeCompare(b[0]));
       body = `${head(esc(title), `Proposal for a coalition · ${esc(date)}`)}
-        <h5 class="pd-sec">The ask</h5><p>We propose that investors jointly ask ${co} ${esc(T.resolved.replace(/^issue a report/, "to issue a report"))}.</p>
+        <h5 class="pd-sec">The ask</h5><p>We propose that investors jointly ask ${co} to ${esc(T.resolved)}.</p>
         <h5 class="pd-sec">Why ${co}, and why now</h5>${evidence.length ? `<ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : `<p>${ph("Why this company")}</p>`}
         <h5 class="pd-sec">What we propose</h5><ul><li><strong>Lead:</strong> ${esc(org)}${ph("lead contact")}.</li><li><strong>Co-signers of the letters:</strong> any shareholder of ${co}.</li><li><strong>Co-filers</strong> if a proposal is filed: shareholders meeting the Rule 14a-8 ownership requirements${cite(SRC.rule.url, SRC.rule.label)}.</li></ul>
         <h5 class="pd-sec">Timeline</h5><table class="pd-table"><tbody>${tl.map(([d, w]) => `<tr><td class="nowrap">${esc(fmt(d))}</td><td>${w}</td></tr>`).join("")}</tbody></table>
@@ -178,11 +185,11 @@
     } else if (type === "proposal") {
       title = T.title;
       const whereas = [
-        F.model && F.model.plain_summary ? `WHEREAS: a ${esc(F.model.year)} shareholder proposal at ${esc(F.nameOf(F.model.company))} asked ${esc(F.model.plain_summary.replace(/^Asks?\s+/i, "").replace(/\.$/, ""))}${cite(F.model.plain_summary_source || F.model.proxy_url, `${F.model.company} ${F.model.year} proxy statement`)};` : `WHEREAS: ${ph("the risk or impact at issue, with a source")};`,
+        F.model && F.model.plain_summary ? `WHEREAS: a ${esc(F.model.year)} shareholder proposal at ${esc(F.nameOf(F.model.company))} asked ${esc(F.model.plain_summary.replace(/^Asks?\s+/i, "").replace(/\.$/, ""))}${cite(F.model.plain_summary_source || F.model.proxy_url, `${F.model.company} ${F.model.year} proxy statement`)};` : F.A.isNew && evidence.length ? "" : `WHEREAS: ${ph("the risk or impact at issue, with a source")};`,
         ...evidence.slice(0, 2).map((e) => `WHEREAS: ${e.replace(/\.$/, ";")}`),
         `WHEREAS: shareholders lack the information needed to assess how ${co} manages these risks;`,
-      ];
-      const support = `${co} faces ${askL.toLowerCase()} risks that can affect its reputation, regulatory position and long-term value. A report would let shareholders judge how these risks are managed.${T.items.length ? ` At the Board's discretion, the report could cover ${T.items.map(esc).join("; ")}.` : ""} ${ph("Closing line, e.g. a request that shareholders vote FOR")}`;
+      ].filter(Boolean);
+      const support = `${co} faces risks related to ${subj} that can affect its reputation, regulatory position and long-term value. A report would let shareholders judge how these risks are managed.${T.items.length ? ` At the Board's discretion, the report could cover ${T.items.map(esc).join("; ")}.` : ""} ${ph("Closing line, e.g. a request that shareholders vote FOR")}`;
       body = `${head(`${esc(title)}`, `Shareholder proposal for ${co}'s next annual meeting${F.deadline && F.open ? ` (filing deadline ${esc(fmt(F.deadline))})` : ""} · ${esc(date)}`)}
         <p class="pd-small">${modelLine}</p>
         <div class="pd-proposal" data-words>
@@ -215,7 +222,7 @@
         F.meeting ? [F.meeting, "Annual meeting: vote, and consider votes against the responsible directors"] : null,
       ].filter(Boolean).sort((a, b) => a[0].localeCompare(b[0]));
       body = `${head(esc(title), `Engagement plan · ${esc(org)} · ${esc(date)}`)}
-        <h5 class="pd-sec">Objective</h5><p>That ${co} ${esc(T.resolved.replace(/^issue a report/, "issues a report"))}.</p>
+        <h5 class="pd-sec">Objective</h5><p>That ${co} ${esc(T.resolved)}.</p>
         <h5 class="pd-sec">Where things stand</h5>${evidence.length ? `<ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : "<p>No public record on this subject at this company in this site's data.</p>"}
         <p>${L.furthest ? `Furthest step on public record here: ${esc(L.R.find((r) => r.id === L.furthest).label.toLowerCase())}.` : "No escalation step is on public record here."} Private engagement is mostly not public.</p>
         ${chosen ? `<p><strong>Chosen starting step:</strong> ${esc(chosen.label)}.</p>` : ""}
@@ -329,5 +336,5 @@
   }
 
   document.addEventListener("plannerdraw", () => render(false));
-  window.PLANNER_DOCS = { render, facts, ladder, draft };
+  window.PLANNER_DOCS = { render, facts, ladder, draft, askTitle: (ask, label) => askText(ask, label).title };
 })();
