@@ -110,6 +110,17 @@ function wireSort(box, state, redraw) {
 }
 
 // ---------- Upcoming votes ----------
+// Last day to vote at each upcoming meeting, from its proxy statement (data/upcoming.json vote_by, record_date):
+// only meetings whose ballot is out and whose vote-by date has not passed (owner, 2026-12-10).
+function voteByHtml(meetings) {
+  const today = window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10);
+  const v = meetings.filter((m) => m.vote_by && m.vote_by >= today).sort((a, b) => a.vote_by.localeCompare(b.vote_by));
+  if (!v.length) return "";
+  return `<h3 class="sub-h">Voting deadlines</h3>
+    <p class="intro">The last day to vote at each meeting whose ballot is out, and the record date: you can vote only if you held shares on that date. If you hold through a bank or broker, its voting instruction form gives the deadline that applies to you.</p>
+    <ul class="steps coming-up">${v.map((m) => `<li><span class="nowrap">${esc(fmtDate(m.vote_by))}</span>: <button type="button" class="linklike" data-co="${esc(m.ticker)}">${esc(m.company)}</button>: ${esc(m.vote_by_time || "vote by the meeting")}${(m.items || []).length ? ` (${plural(m.items.length, "AI proposal")} on the ballot)` : ""}. Record date ${esc(fmtDate(m.record_date))}.${m.vote_by_note ? ` <span class="ticker">${esc(m.vote_by_note)}</span>` : ""}${src(m.proxy_url, "proxy")}</li>`).join("")}</ul>`;
+}
+
 // Open Rule 14a-8 filing deadlines, soonest first: the last day to submit a proposal for each company's next meeting.
 function deadlineHtml() {
   const today = window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10);
@@ -151,6 +162,7 @@ function renderUpcoming() {
   }).join("");
   document.getElementById("tab-upcoming").innerHTML = `
     <h2>Upcoming ballots and deadlines</h2>
+    ${voteByHtml(meetings)}
     ${deadlineHtml()}
     <h3 class="sub-h">AI proposals on upcoming ballots</h3>
     <p class="intro">${plural(items.length, "AI proposal")} on ${plural(meetings.filter((m) => (m.items || []).length).length, "ballot")}, by meeting date. Source: each company's proxy statement.</p>
