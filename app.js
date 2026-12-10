@@ -367,7 +367,7 @@ function drawCompany(key) {
     ${propRows ? `<div class="table-wrap"><table><thead><tr><th scope="col">Meeting</th><th scope="col">Proposal</th><th scope="col">Filed by</th><th scope="col">Status</th><th scope="col">Support</th></tr></thead><tbody>${propRows}</tbody></table></div>${fnList(notes)}<p><button type="button" class="linklike" data-feed="${esc(t)}">See these in All proposals</button></p>` : `<p class="status-note">No AI proposals on file${t ? "" : " (no US-listed shares)"}.</p>`}
     ${t ? `<div class="campaigns-slot" data-co="${esc(t)}"></div>` : ""}
     <h3 class="sub-h">Filers active here</h3>
-    ${filers.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Organization</th><th scope="col">AI proposals here</th><th scope="col"><span class="visually-hidden">Network</span></th></tr></thead><tbody>${filers.map((f) => `<tr><td>${esc(f.node.label)}</td><td class="num">${f.n}</td><td><button type="button" class="linklike" data-net="${esc(f.node.id)}">Show in network</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="status-note">No filers recorded.</p>`}
+    ${filers.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Investor or group</th><th scope="col">AI proposals here</th><th scope="col"><span class="visually-hidden">Network</span></th></tr></thead><tbody>${filers.map((f) => `<tr><td>${esc(f.node.label)}</td><td class="num">${f.n}</td><td><button type="button" class="linklike" data-net="${esc(f.node.id)}">Show in network</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="status-note">No filers recorded.</p>`}
     <h3 class="sub-h">Frontier-lab ties</h3>
     ${ties.length ? `<div class="table-wrap"><table><thead><tr><th scope="col">Lab</th><th scope="col">Tie</th><th scope="col">Strength</th><th scope="col">Detail</th></tr></thead><tbody>${ties.map((x) => `<tr><td>${esc(labName(x.to))}</td><td>${esc(x.type)}</td><td class="num">${esc(x.strength ?? "")}</td><td>${esc(x.description || "")}${src(x.source_url)}</td></tr>`).join("")}</tbody></table></div>` : inbound.length ? "" : `<p class="status-note">No frontier-lab ties recorded.</p>`}
     ${inbound.length ? `<h3 class="sub-h">Public companies tied to this lab</h3><div class="table-wrap"><table><thead><tr><th scope="col">Company</th><th scope="col">Tie</th><th scope="col">Strength</th><th scope="col">Detail</th></tr></thead><tbody>${inbound.map((x) => `<tr><td>${esc(coName(x.from))}</td><td>${esc(x.type)}</td><td class="num">${esc(x.strength ?? "")}</td><td>${esc(x.description || "")}${src(x.source_url)}</td></tr>`).join("")}</tbody></table></div>` : ""}
@@ -724,15 +724,15 @@ function renderPeople() {
   let q = "";
   const cols = [
     { key: "name", label: "Name", sortValue: (p) => p.name.toLowerCase(), render: (p) => `<strong>${esc(p.name)}</strong>` },
-    { key: "org", label: "Organization", sortValue: (p) => (p.org_name || "").toLowerCase(), render: (p) => esc(p.org_name) },
+    { key: "org", label: "Investor or group", sortValue: (p) => (p.org_name || "").toLowerCase(), render: (p) => esc(p.org_name) },
     { key: "title", label: "Title", render: (p) => esc(p.title) },
     { key: "focus", label: "AI work", render: (p) => esc(p.ai_focus || "") },
     { key: "links", label: "Links", render: (p) => `${src(p.profile_url, "profile")}${p.ai_focus_source_url ? src(p.ai_focus_source_url, "AI work") : ""} <button type="button" class="linklike" data-person="person-${esc(p.id)}">Show in network</button>` },
   ];
   el.innerHTML = `
     <h2>Heads of stewardship and engagement</h2>
-    <p class="intro">Stewardship and engagement leads at the organizations in the network, each linked to a public profile.</p>
-    <div class="net-controls"><input type="search" id="people-search" placeholder="Search name, organization or AI work" aria-label="Search people"></div>
+    <p class="intro">Stewardship and engagement leads at the investors and advocacy groups in the network, each linked to a public profile.</p>
+    <div class="net-controls"><input type="search" id="people-search" placeholder="Search name, investor, group or AI work" aria-label="Search people"></div>
     <p class="count-line" id="people-count" aria-live="polite"></p>
     <div class="table-wrap" id="people-table"></div>`;
   const draw = () => {

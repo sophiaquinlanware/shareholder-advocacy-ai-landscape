@@ -183,7 +183,7 @@
           <li>${me.votes ? `${me.votes} went to a shareholder vote; median ${pct(me.med)} of votes cast in favor` : "None has gone to a shareholder vote yet"}</li>
           <li>${me.wins} ended in a company commitment or a majority vote</li></ul>${jump("pl-h-rec", "Details")}</dd></div>
         <div><dt>Related asks with a stronger record</dt><dd><span class="ticker">Same counts, at every company.</span>${related.length ? `<ul>${related.map(({ a, x }) => `<li><a href="#planner" class="pl-ask" data-ask="${esc(a.id)}">${esc(a.label)}</a>: ${esc(statText(x))}</li>`).join("")}</ul>` : "None in this dataset: this ask has the strongest record among related asks."}</dd></div>
-        <div><dt>Already working on it</dt><dd>${orgs.length ? `<ul>${orgs.map((o) => `<li>${esc(o.name)}</li>`).join("")}</ul>${jump("pl-h-who", "All organizations")}` : "No filer on file for this ask or at this company."}</dd></div>
+        <div><dt>Already working on it</dt><dd>${orgs.length ? `<ul>${orgs.map((o) => `<li>${esc(o.name)}</li>`).join("")}</ul>${jump("pl-h-who", "All investors and advocacy groups")}` : "No filer on file for this ask or at this company."}</dd></div>
         <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? `<ul>${holders.map((h) => `<li>${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}</li>`).join("")}</ul>` : "None reported in this dataset."}</dd></div>
         <div><dt>This ask at other companies</dt><dd>${othersLine}</dd></div>
         <div><dt>Support over time</dt><dd>${trend}</dd></div>
@@ -359,13 +359,13 @@
         <td data-label="Engagement leads">${ppl.length ? ppl.map((p) => `<div class="pl-lead">${p.profile_url ? `<a href="${esc(p.profile_url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}<span class="ticker"> · ${esc(p.title)}</span></div>`).join("") : `<span class="ticker">no lead on file</span>`}</td>
         <td><button type="button" class="chip pl-add" data-org="${esc(x.org)}" aria-pressed="${inList}" aria-label="Shortlist ${esc(n.label)}">Shortlist</button></td></tr>`;
     }).join("");
-    return `<section class="pl-card pl-wide" aria-labelledby="pl-h-who"><h3 id="pl-h-who" tabindex="-1">Organizations with a public record on this ask or at ${esc(c.name)}</h3>
+    return `<section class="pl-card pl-wide" aria-labelledby="pl-h-who"><h3 id="pl-h-who" tabindex="-1">Investors and advocacy groups with a public record on this ask or at ${esc(c.name)}</h3>
       <p class="status-note">Who has already worked on this ask or at this company. The tags show each kind of public record and how many items; open a row for the full record with sources. A starting list for outreach, not a recommendation.</p>
       <details class="pl-how-list"><summary>How this list is built, and a note on working with other investors</summary>
       <p class="ticker">The kinds of record: ${KINDS.map((k) => `<strong>${esc(k.short)}</strong> (${esc(k.label.toLowerCase())})`).join("; ")}. Sorted by how many kinds apply (a shared coalition is shown but does not count), then by how many filings of this ask. A record shows what an organization has done, not whether it would work with you.</p>
       <p class="note pl-collab">Investors may talk to each other about an ask, but each must still act on its own fiduciary duty, and joint commitments by investor groups such as Climate Action 100+ have drawn antitrust scrutiny in the US (<a href="https://www.insurancejournal.com/news/national/2024/06/11/778996.htm" target="_blank" rel="noopener">House Judiciary Committee report, June 2024</a>). Check with your own counsel before agreeing a joint position or voting plan.</p></details>
       <p class="count-line">Showing ${list.length} of ${all.length}.${all.length > 20 ? ` <button type="button" class="linklike" id="pl-more">${S.showAll ? "Show the first 20" : "Show all"}</button>` : ""}</p>
-      ${rows ? `<div class="table-wrap"><table class="pl-orgs"><thead><tr><th scope="col">Organization</th><th scope="col">Public record</th><th scope="col">Engagement leads</th><th scope="col"><span class="visually-hidden">Shortlist</span></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No organization in this dataset has filed, backed or voted for this ask, or reported holdings here.</p>`}
+      ${rows ? `<div class="table-wrap"><table class="pl-orgs"><thead><tr><th scope="col">Investor or group</th><th scope="col">Public record</th><th scope="col">Engagement leads</th><th scope="col"><span class="visually-hidden">Shortlist</span></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No organization in this dataset has filed, backed or voted for this ask, or reported holdings here.</p>`}
     </section>`;
   }
 
@@ -430,7 +430,7 @@
     const ex = document.getElementById("pl-export");
     if (ex) ex.addEventListener("click", () => {
       const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const csv = ["Organization,Engagement leads,Planned for,Public record at the time,Network id"].concat(getList().map((s) => [s.name, s.people, s.context, s.record, s.id].map(q).join(","))).join("\n");
+      const csv = ["Investor or group,Engagement leads,Planned for,Public record at the time,Network id"].concat(getList().map((s) => [s.name, s.people, s.context, s.record, s.id].map(q).join(","))).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
       a.download = "engagement-shortlist.csv";

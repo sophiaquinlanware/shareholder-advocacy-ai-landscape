@@ -94,7 +94,7 @@
         record: F.c.director_voting && F.c.director_voting.text ? `Director elections: ${F.c.director_voting.text}` : "Director election rules not on file.", avail: true },
       { id: "coal", label: "Collaborative engagement (coalition or co-filers)", doc: "coalition",
         what: "Bring in other investors to co-sign a letter or co-file a proposal.",
-        record: F.orgs.length ? `${F.orgs.length} organizations in this dataset have a public record on this ask or at this company (listed above).` : "No organization on record yet for this ask.", avail: true },
+        record: F.orgs.length ? `${F.orgs.length} investors and advocacy groups in this dataset have a public record on this ask or at this company (listed above).` : "No investor or advocacy group on record yet for this ask.", avail: true },
       { id: "public", label: "Public step (exempt solicitation, AGM statement)", doc: "plan",
         what: "Write to other shareholders before a vote (Notice of Exempt Solicitation) or speak at the annual meeting.",
         record: F.exempt.length ? `Exempt solicitations on this ask here: ${F.exempt.map((a) => `${a.prop.year}`).join(", ")}.` : F.upcoming.length ? `An AI proposal is on the next ballot (meeting ${fmt(F.meeting)}).` : "No AI proposal on the next ballot on file.",
@@ -173,7 +173,7 @@
         <h5 class="pd-sec">Why ${co}, and why now</h5>${evidence.length ? `<ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : `<p>${ph("Why this company")}</p>`}
         <h5 class="pd-sec">What we propose</h5><ul><li><strong>Lead:</strong> ${esc(org)}${ph("lead contact")}.</li><li><strong>Co-signers of the letters:</strong> any shareholder of ${co}.</li><li><strong>Co-filers</strong> if a proposal is filed: shareholders meeting the Rule 14a-8 ownership requirements${cite(SRC.rule.url, SRC.rule.label)}.</li></ul>
         <h5 class="pd-sec">Timeline</h5><table class="pd-table"><tbody>${tl.map(([d, w]) => `<tr><td class="nowrap">${esc(fmt(d))}</td><td>${w}</td></tr>`).join("")}</tbody></table>
-        ${F.orgs.length ? `<h5 class="pd-sec">Organizations with a public record on this subject</h5><p class="pd-small">From this site's records; a record shows what an organization has done, not whether it will join.</p><ul>${F.orgs.map((o) => `<li><strong>${esc(o.name)}</strong> (${esc(o.type)}): ${o.items.slice(0, 3).map((i) => `${esc(i.text)}${cite(i.url, `${o.name}: ${i.text}`)}`).join("; ")}${o.people.length ? `. Contact on file: ${o.people.map((p) => esc(p.name) + (p.title ? `, ${esc(p.title)}` : "")).join("; ")}` : ""}</li>`).join("")}</ul>` : ""}
+        ${F.orgs.length ? `<h5 class="pd-sec">Investors and advocacy groups with a public record on this subject</h5><p class="pd-small">From this site's records; a record shows what an organization has done, not whether it will join.</p><ul>${F.orgs.map((o) => `<li><strong>${esc(o.name)}</strong> (${esc(o.type)}): ${o.items.slice(0, 3).map((i) => `${esc(i.text)}${cite(i.url, `${o.name}: ${i.text}`)}`).join("; ")}${o.people.length ? `. Contact on file: ${o.people.map((p) => esc(p.name) + (p.title ? `, ${esc(p.title)}` : "")).join("; ")}` : ""}</li>`).join("")}</ul>` : ""}
         <p>Please reply by ${esc(fmt(addDays(F.now, 14)))} if you would like to take part.</p><p>${who}<br>${esc(org)}</p>`;
     } else if (type === "proposal") {
       title = T.title;

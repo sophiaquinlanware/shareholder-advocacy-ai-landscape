@@ -431,7 +431,7 @@
         { id: "blackrock", label: "BlackRock", role: "BlackRock's investment stewardship team, voting index fund shares", own: [`BlackRock: ${fam("BlackRock (iShares)")}.`] },
         { id: "vanguard", label: "Vanguard", role: "Vanguard's investment stewardship team, voting index fund shares", own: [`Vanguard: ${fam("Vanguard")}.`] },
         { id: "advisor", label: "Proxy advisors (ISS, Glass Lewis)", role: "a proxy advisor writing a vote recommendation for clients", own: [`${F.proxy_advisors} Anything you say about your recommendation is an assumption.`] },
-        { id: "cofilers", label: "Co-filers", role: "investors deciding whether to co-file", own: [`Organizations that filed this ask elsewhere and hold ${co} shares: ${filers.filter(([id]) => holders.has(id)).map(([id]) => orgName(id)).join(", ") || "none recorded"}.`, `Leading a coalition: ${P.literature.find((l) => l.id === "lead_investor").label} (a study of investor-network dialogues).`] },
+        { id: "cofilers", label: "Co-filers", role: "investors deciding whether to co-file", own: [`Investors and groups that filed this ask elsewhere and hold ${co} shares: ${filers.filter(([id]) => holders.has(id)).map(([id]) => orgName(id)).join(", ") || "none recorded"}.`, `Leading a coalition: ${P.literature.find((l) => l.id === "lead_investor").label} (a study of investor-network dialogues).`] },
         { id: "lab", label: "Frontier lab reached", role: `the frontier AI lab ${co} owns, funds, hosts or sells (the place the change may be wanted)`, own: [labs.length ? `${co}'s recorded ties to frontier labs: ${labs.map((x) => `${labName(x.to)}: ${x.type}, ${x.description}`).join("; ")}.` : `No tie from ${co} to a frontier lab is recorded on this site.`] },
       ],
     };
