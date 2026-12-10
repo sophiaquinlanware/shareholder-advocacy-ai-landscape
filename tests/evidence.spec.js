@@ -13,7 +13,8 @@ test("proposals with public statements found show them as unreviewed leads", asy
   await expect(box.locator("summary")).toContainText("not yet reviewed");
 });
 
-test("the prediction board carries the compliance note for investment firms", async ({ page }) => {
+// Prediction board is off (window.BOARD_ON in app.js); restore test( when it returns.
+test.skip("the prediction board carries the compliance note for investment firms", async ({ page }) => {
   await page.goto("/index.html#predict");
   await expect(page.locator(".bd-mnpi")).toContainText("material nonpublic information", { timeout: 15000 });
 });

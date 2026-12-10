@@ -212,6 +212,32 @@
     { x: 0.99, label: "Governments and regulators", kinds: ["regulator"] },
   ];
   const TOP_BAND = ["policy", "response", "public"];
+  // Proposals view: a vertical axis of the Effects of AI areas (owner, 2026-12-10: "put a vertical axis that represents
+  // the effects of AI these people are engaging with"). Each proposal sits in the row of its ask's area (data/asks.json
+  // category); a proposal with no recurring ask sits in the last row. Order and names follow the Effects of AI section.
+  const EFFECT_ROWS = [
+    { id: "frontier-safety", label: "AI safety", full: "AI safety and alignment of frontier models" },
+    { id: "physical-footprint", label: "Data centers", full: "Data centers and the physical footprint" },
+    { id: "people-using-ai", label: "User harms", full: "User harms and misuse" },
+    { id: "customer-use", label: "High-risk use", full: "High-risk deployment: military, surveillance and fossil fuels" },
+    { id: "work-economy", label: "Work", full: "Work and the economy" },
+    { id: "information-democracy", label: "Information", full: "Information ecosystem and democracy" },
+    { id: "governance-accountability", label: "Governance", full: "Corporate governance at AI developers and deployers" },
+    { id: "other", label: "No set ask", full: "Proposals without a recurring ask" },
+  ];
+  const AXIS_W = 104; // the left strip the effect labels sit in
+  const areaOfProposal = (d) => {
+    if (d.posted && d.area) return d.area;
+    const a = (state.ctx.asks || []).find((x) => x.id === d.ask_id);
+    return (a && a.category) || "other";
+  };
+  // The rows in use: only areas that have a proposal in the data, spread down the box below the headings.
+  function effectRows() {
+    const present = new Set(state.data.nodes.filter((n) => n.kind === "proposal").map(areaOfProposal));
+    const rows = EFFECT_ROWS.filter((r) => present.has(r.id));
+    return rows.map((r, i) => ({ ...r, y: rows.length === 1 ? 0.5 : 0.14 + (i / (rows.length - 1)) * 0.8 }));
+  }
+  const effectAxisOn = () => state.mode === "proposals" && !state.askY && state.cfg.group > 0;
   // Columns whose node types are all hidden give up their space; the rest spread across the width.
   function activeColumns() {
     const present = new Set(state.data.nodes.map((n) => n.kind));
@@ -270,6 +296,16 @@
       .attr("x", (c) => (state.zt || d3.zoomIdentity).applyX(c.x * width)).attr("y", 30).attr("text-anchor", "middle").attr("font-size", narrow ? 9.5 : 11)
       .text((c) => (narrow ? SHORT[c.label] || c.label : c.label).toUpperCase());
     state.axis.attr("display", state.cfg.group > 0 ? null : "none");
+    // Effects axis, down the left edge on an opaque strip (proposals view only).
+    state.effRows = effectRows();
+    const on = effectAxisOn() && !narrow;
+    state.axis.append("rect").attr("class", "eff-strip").attr("x", 0).attr("y", HEADER_H).attr("width", AXIS_W).attr("height", Math.max(0, height - HEADER_H)).attr("fill", cssVar("--g-bg")).attr("display", on ? null : "none");
+    state.axis.append("text").attr("class", "eff-title").attr("x", 14).attr("y", 30).attr("font-size", 11).attr("display", on ? null : "none").text("EFFECTS OF AI");
+    state.axis.selectAll("line.eff-guide").data(on ? state.effRows : []).join("line").attr("class", "eff-guide")
+      .attr("x1", AXIS_W - 6).attr("x2", state.size.fullW || width).attr("stroke", cssVar("--g-label-soft")).attr("stroke-opacity", 0.18).attr("stroke-dasharray", "2 4");
+    state.axis.selectAll("text.eff").data(on ? state.effRows : []).join("text").attr("class", "eff")
+      .attr("x", 14).attr("y", (r) => (state.zt || d3.zoomIdentity).applyY(r.y * height)).attr("dy", "0.32em").attr("font-size", 11)
+      .text((r) => r.label).append("title").text((r) => r.full);
   }
   // `reuse`: keep the headings' cluster centres from the last call (the nodes haven't moved; only the view has).
   const axisFollow = (reuse) => {
@@ -291,7 +327,18 @@
     state.axisMid = new Map();
     state.axis.selectAll("text.col").attr("x", (c) => { const m = mid(c); state.axisMid.set(c.label, m); return t.applyX(m); });
     declutterAxis();
+    effFollow();
   };
+  // Each effect label sits beside the middle of its row's visible proposals, kept apart and inside the box.
+  function effFollow() {
+    if (!state.axis || !effectAxisOn()) return;
+    const t = state.zt || d3.zoomIdentity, H = state.size.height, V = vis();
+    const has = new Set(state.data.nodes.filter((n) => n.kind === "proposal" && V.has(n.id)).map(areaOfProposal));
+    const y = (r) => Math.max(HEADER_H + 12, t.applyY(r.y * H));
+    state.axis.selectAll("text.eff").attr("y", y).attr("opacity", (r) => (has.has(r.id) ? 1 : 0.45));
+    state.axis.selectAll("line.eff-guide").attr("y1", y).attr("y2", y).attr("display", (r) => (t.applyY(r.y * H) < HEADER_H + 4 ? "none" : null));
+  }
+
   // Headings over neighbouring clusters can collide (e.g. research and government columns close together): swap
   // in each heading's short form, then push still-touching headings apart, left to right, within the band.
   function declutterAxis() {
@@ -470,6 +517,7 @@
     // Policymaker lens: each ask has its own row, and its proposals sit beside it.
     if (state.askY && d.kind === "ask") return state.askY.get(d.id) ?? 0.55;
     if (state.askY && d.kind === "proposal" && state.askY.has(d.ask_id)) return state.askY.get(d.ask_id);
+    if (d.kind === "proposal" && effectAxisOn()) { const r = (state.effRows || []).find((x) => x.id === areaOfProposal(d)); if (r) return r.y; }
     if (d.kind === "gap") { const c = state.byId.get(d.gapFor); return c ? groupY(c) : 0.55; }
     const i = FILER_ROWS.indexOf(d.kind);
     if (i >= 0) return 0.16 + (i / (FILER_ROWS.length - 1)) * 0.76;
@@ -1448,6 +1496,9 @@
   // A node counts as highlighted when no chip is lit, or its type (or, with category colours on, its proposal
   // category) is lit.
   function isLit(d) {
+    const MR = markReach();
+    if (MR && !MR.has(d.id)) return false;
+    if (MR && !(state.litKinds && state.litKinds.size)) return true;
     const anyKind = state.litKinds && state.litKinds.size, anyCat = state.cfg.catColor && state.litCats && state.litCats.size;
     if (!anyKind && !anyCat) return true;
     if (anyKind && state.litKinds.has(d.kind)) return true;
@@ -1497,6 +1548,7 @@
         if (q) return 0.08;
         // Portfolio: the lines from held companies stand out; the rest go quiet.
         if (reach) return l.source.id === you || l.target.id === you ? 0.95 : isHeld(l.source) || isHeld(l.target) ? 0.6 : 0.03;
+        if (state.litMark) return linkMark(l) === state.litMark ? 0.95 : 0.03;
         if (outcomeColor(l)) return 0.85;
         return isLit(l.source) || isLit(l.target) ? 0.45 : 0.04;
       })
@@ -1705,6 +1757,29 @@
     siteLink: { short: "Site's own link", label: "Wide dots: this site's link between items on the same issue, not a sourced tie", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="1 7"/>` },
     "cov-none": { short: "No rule reaches this ask", label: "No rule in this map reaches this ask", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.risk}" stroke-width="1.6" stroke-dasharray="1 2.5" stroke-linecap="round"/>` },
   };
+  // Owner, 2026-12-10: clicking a mark lights every line (or ring) of that kind and the nodes it joins.
+  function linkMark(l) {
+    if (!inMode(l)) return null;
+    if (l.relation === "engaged directly") return "engaged";
+    if (LETTER.has(l.relation)) return "wrote";
+    if (COALITION.has(l.relation)) return "coalition";
+    if (l.relation === SITE_LINK) return "siteLink";
+    if (outcomeColor(l)) return outcomeOf(l.source) || outcomeOf(l.target) || (engagedWon(l) ? "won" : null);
+    return null;
+  }
+  const nodeHasMark = (d, k) => rings(d).some((m) => m.kind === k);
+  // The nodes a lit mark reaches, cached per mark and data version.
+  function markReach() {
+    const k = state.litMark;
+    if (!k) return null;
+    const key = `${k}|${state.dataGen || 0}|${state.mode}`;
+    if (state.markCache && state.markCache.key === key) return state.markCache.set;
+    const set = new Set();
+    state.data.links.forEach((l) => { if (linkMark(l) === k) { set.add(l.source.id); set.add(l.target.id); } });
+    state.data.nodes.forEach((n) => { if (nodeHasMark(n, k)) set.add(n.id); });
+    state.markCache = { key, set };
+    return set;
+  }
   function markKey() {
     const el = document.getElementById("net-marks");
     if (!el) return;
@@ -1718,7 +1793,18 @@
     const list = Object.keys(MARK_KEY).filter((k) => kinds.has(k));
     el.hidden = !list.length;
     const c = { ring: cssVar("--g-ring"), win: cssVar("--g-window"), risk: cssVar("--g-risk"), seek: cssVar("--g-seeking") };
-    el.innerHTML = list.length ? `<span class="status-note">Marks:</span> ${list.map((k) => `<span class="leg static" title="${esc(MARK_KEY[k].label)}"><svg class="mark-swatch" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="18" rx="3" fill="${cssVar("--g-bg")}"/>${MARK_KEY[k].svg(c)}</svg>${esc(MARK_KEY[k].short)}<span class="visually-hidden">: ${esc(MARK_KEY[k].label)}</span></span>`).join("")}` : "";
+    el.innerHTML = list.length ? `<span class="status-note">Marks:</span> ${list.map((k) => `<button type="button" class="leg static mark-btn" data-mark="${esc(k)}" aria-pressed="${state.litMark === k}" title="${esc(MARK_KEY[k].label)}. Click to light every one."><svg class="mark-swatch" viewBox="0 0 24 18" aria-hidden="true"><rect width="24" height="18" rx="3" fill="${cssVar("--g-bg")}"/>${MARK_KEY[k].svg(c)}</svg>${esc(MARK_KEY[k].short)}<span class="visually-hidden">: ${esc(MARK_KEY[k].label)}</span></button>`).join("")}` : "";
+    if (state.litMark && !list.includes(state.litMark)) state.litMark = null;
+    if (!el.dataset.wired) {
+      el.dataset.wired = "1";
+      el.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-mark]");
+        if (!b) return;
+        state.litMark = state.litMark === b.dataset.mark ? null : b.dataset.mark;
+        el.querySelectorAll("[data-mark]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.mark === state.litMark)));
+        applyStyles();
+      });
+    }
   }
   // Collision room includes a node's marks (rings reach up to radius + 12), so a small neighbour such as a
   // proposal dot is never hidden under another node's ring (owner, 2026-11-27: "try not to have overlap").
@@ -2208,6 +2294,16 @@
       .force("employer", employerForce())
       .force("gx", d3.forceX((d) => ovalTarget(d).x * width).strength(Math.min(1, state.cfg.group * 1.8)))
       .force("gy", d3.forceY((d) => ovalTarget(d).y * height).strength(state.cfg.group * 0.8))
+      // Proposals view: each proposal is held on its Effects of AI row (read live, as the view can change).
+      .force("effy", (alpha) => {
+        if (!effectAxisOn() || !state.effRows) return;
+        const rowY = new Map(state.effRows.map((r) => [r.id, r.y * height]));
+        for (const d of state.data.nodes) {
+          if (d.kind !== "proposal" || d.fy != null) continue;
+          const y = rowY.get(areaOfProposal(d));
+          if (y != null) d.vy += (y - d.y) * alpha * 4;
+        }
+      })
       // A soft oval boundary (owner, 2026-11-26: "it doesn't have to go so far to the edge … a bit more naturally
       // circled"): a node outside the oval inscribed in the box is drawn gently back toward the middle, so the cloud
       // rounds off instead of piling up along the edges. The hard limit below is only a safety margin.
@@ -2237,7 +2333,7 @@
       .attr("r", radius)
       .attr("fill", fillOf)
       .attr("stroke", (d) => (d.kind === "gap" ? cssVar("--g-label-soft") : edgeOf(d)))
-      .attr("stroke-dasharray", (d) => (d.kind === "gap" ? "3 2" : null))
+      .attr("stroke-dasharray", (d) => (d.kind === "gap" ? "3 2" : d.posted ? "2 2" : null))
       .style("cursor", "pointer")
       .on("mouseenter", (ev, d) => { state.hover = d.id; applyStyles(); })
       .on("mouseleave", () => { state.hover = null; applyStyles(); })
@@ -2295,7 +2391,8 @@
         // Room for the node's rings (up to r+12) and, at the top, the column header strip.
         const r = radius(d) + 2;
         const top = (state.cfg.group > 0 ? HEADER_H : 0) + radius(d) + 14;
-        d.x = Math.max(r, Math.min(width - r, d.x));
+        const left = effectAxisOn() && width >= 640 ? AXIS_W + r + 6 : r;
+        d.x = Math.max(left, Math.min(width - r, d.x));
         d.y = Math.max(top, Math.min(height - r, d.y));
       });
       state.linkSel.attr("d", arc);
@@ -2677,6 +2774,45 @@
     const ps = document.querySelector('#net-pstatus [data-pstatus="all"]'); if (ps && ps.getAttribute("aria-pressed") !== "true") ps.click();
     const gv = document.querySelector('#tab-network .seg [data-view="graph"]'); if (gv && state.view !== "graph") gv.click();
     if (state.selected) clearSelection();
+  };
+  // Map your engagement (engage.js): engagements posted on this site join the Proposals view. Each is a proposal
+  // node (dashed edge) tied to its company; with a fund, a fund node (an existing investor when the poster chose one
+  // from the list); with a name, a person node at that fund. Called again with the full list, it replaces the last set.
+  window.netPosted = (rows) => {
+    if (!state || !state.data) return -1;
+    const d = state.data;
+    d.nodes.splice(0, d.nodes.length, ...d.nodes.filter((n) => !n.posted));
+    d.links.splice(0, d.links.length, ...d.links.filter((l) => !l.posted));
+    const slug = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+    let added = 0;
+    for (const r of rows || []) {
+      const co = state.byId.get("co-" + r.company);
+      if (!co) continue;
+      const pid = "posted-" + r.id, year = Number(String(r.created_at || "").slice(0, 4)) || new Date().getFullYear();
+      d.nodes.push({ id: pid, kind: "proposal", posted: true, area: r.area, ask_id: r.ask_id || null, company: r.company, year, status: "posted", stage: r.stage,
+        label: `${co.label}, posted ${String(r.created_at || "").slice(0, 10)}: ${r.summary}`, by: r.display_name, degree: 1 });
+      d.links.push({ source: pid, target: co.id, relation: "proposal at", layer: "proposals", posted: true, source_url: null });
+      let fund = r.fund_id && state.byId.get(r.fund_id) && !state.byId.get(r.fund_id).posted ? state.byId.get(r.fund_id) : null;
+      if (!fund && r.fund_name) {
+        const fid = "posted-fund-" + slug(r.fund_name);
+        fund = d.nodes.find((n) => n.id === fid);
+        if (!fund) { fund = { id: fid, kind: "other", posted: true, label: r.fund_name, org_type: "posted on this site", degree: 0 }; d.nodes.push(fund); }
+      }
+      if (fund) d.links.push({ source: fund.id, target: pid, relation: "lead filer", layer: "proposals", posted: true, source_url: null });
+      if (r.person_name) {
+        const ppl = { id: "posted-person-" + r.id, kind: "person", posted: true, label: r.person_name, title: r.person_title || "", profile_url: r.person_url || null, degree: 1 };
+        d.nodes.push(ppl);
+        d.links.push({ source: ppl.id, target: fund ? fund.id : pid, relation: fund ? "works at" : "posted", posted: true, source_url: r.person_url || null });
+      }
+      added += 1;
+    }
+    state.byId = new Map(d.nodes.map((x) => [x.id, x]));
+    state.ctx.byId = state.byId;
+    state.ctx.cache = {};
+    state.dataGen = (state.dataGen || 0) + 1;
+    legend(d);
+    if (state.drawn) { state.sim.stop(); drawGraph(); }
+    return added;
   };
   // The section's two tabs, Stakeholder graph and Proposals, set the graph's view (app.js).
   window.netMode = (m) => {

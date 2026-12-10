@@ -8,8 +8,8 @@ async function open(page, path) {
 
 test("a company profile shows its engagement timeline and commitments ledger, each step sourced", async ({ page }) => {
   await open(page, "/index.html#company");
-  const pick = page.locator("#co-pick");
-  await pick.selectOption({ label: "Walt Disney (DIS)" });
+  await page.locator("#co-q").fill("Walt Disney (DIS)");
+  await page.locator("#co-q").press("Enter");
   const slot = page.locator("#co-body .campaigns-slot");
   await expect(slot).toContainText("Engagement timeline");
   await expect(slot).toContainText("Withdrawn after a company commitment");
@@ -57,8 +57,11 @@ test("company profiles open with no company picked and no filters", async ({ pag
   await expect(page.locator("#co-pick")).toHaveValue("");
   await expect(page.locator("#co-role")).toHaveValue("");
   await expect(page.locator("#co-body")).toContainText("Or open a company from the Stakeholder graph");
-  await page.locator("#co-pick").selectOption({ label: "Microsoft (MSFT)" });
+  await page.locator("#co-q").fill("microsoft");
+  await page.locator("#co-q").press("Enter");
+  await expect(page.locator("#co-q")).toHaveValue("Microsoft (MSFT)");
   await page.locator("#tabbtn-investors").click();
   await page.locator("#tabbtn-company").click();
   await expect(page.locator("#co-pick")).toHaveValue("");
+  await expect(page.locator("#co-q")).toHaveValue("");
 });

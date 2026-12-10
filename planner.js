@@ -524,7 +524,7 @@
     if (window.PLANNER_TOOLS) window.PLANNER_TOOLS.fill(out, { coName: c.name, askLabel: askOf(S.ask).label, proposals: D.proposals, askOf, critical: idx.critical });
     // The last step of the site: the same company and ask, tested forward in Plan and test › Scenario modelling.
     const nx = document.getElementById("pl-next");
-    if (nx) nx.href = planUrl().replace(/#planner$/, "#simulate");
+    if (nx) nx.href = planUrl().replace(/#planner$/, "#mapeng");
     const sv = document.getElementById("pl-save"), sm = document.getElementById("pl-save-msg");
     if (sv && window.SAVED_PLANS) { const kept = window.SAVED_PLANS.has(S); sv.textContent = kept ? "Saved to your plans" : "Save to your plans"; sv.setAttribute("aria-pressed", String(kept)); if (sm) sm.textContent = ""; }
     // The same company and ask, suggested for the Prediction board (board.js builds the GitHub form address).
@@ -661,7 +661,7 @@
       <div id="pl-out"></div>
       <div id="pl-docs"></div>
       <aside id="pl-shortlist" class="pl-card" aria-labelledby="pl-h-list"></aside>
-      <section class="pl-card" aria-labelledby="pl-h-board">
+      ${window.BOARD_ON ? `      <section class="pl-card" aria-labelledby="pl-h-board">
         <h3 id="pl-h-board">Put this plan on the Prediction board</h3>
         <p>Suggest this company and ask as a question for everyone to forecast, such as whether a proposal would reach a level of support. The company and ask are filled in; the site's maintainer checks the source before it goes on the board.</p>
         <details class="bd-suggest" id="pl-board-box"><summary class="bd-btn">Suggest this proposal for the board</summary>
@@ -670,7 +670,7 @@
           <p class="note">Or <a id="pl-board" href="#predict" rel="noopener" target="_blank">use the GitHub form<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
         </details>
         <a href="#predict" class="pl-board-see">See the Prediction board</a>
-      </section>
+      </section>` : ""}
       <!-- At the end, once the plan and its draft are done (owner, 2026-12-09). -->
       <section class="pl-card" aria-labelledby="pl-h-share">
         <h3 id="pl-h-share">Save or share this plan</h3>
@@ -679,7 +679,7 @@
         <p class="ticker pl-copy-note">Or keep it in this browser's list of your plans, which Scenario modelling tests. Nothing is sent anywhere.</p>
         <button type="button" class="chip" id="pl-save">Save to your plans</button> <span id="pl-save-msg" class="ticker" role="status"></span>
       </section>
-      <p class="next-section"><a id="pl-next" href="#simulate">Test this plan: how likely it is to pass →</a></p>`;
+      <p class="next-section"><a id="pl-next" href="#mapeng">Next: put this engagement on the map →</a></p>`;
     document.getElementById("pl-co").addEventListener("change", (e) => { S.co = e.target.value; sync(); });
     // Suggest this plan for the Prediction board, posted from the page once signed in.
     const box = document.getElementById("pl-board-box");

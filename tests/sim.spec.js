@@ -63,11 +63,16 @@ test("choosing a plan shows five questions, each sourced and labelled", async ({
   await expect(page.locator("#sim-list .sim-card-on")).toHaveCount(1);
 });
 
-test("Test this plan in the planner saves the plan and opens it here", async ({ page }) => {
+test("the planner's next step saves the plan, opens it on the map, then in Scenario modelling", async ({ page }) => {
   await seedPlans(page, []);
   await open(page, "/index.html?plan=amazon~ask-dc-climate-energy#planner");
   await page.waitForSelector("#pl-out h3");
   await page.locator("#pl-next").click();
+  await expect(page.locator("#tab-mapeng h2")).toHaveText("Map your engagement");
+  await expect(page.locator('#eg-form select[name="company"]')).toHaveValue("AMZN");
+  await expect(page.locator('#eg-form select[name="area"]')).toHaveValue("physical-footprint");
+  await expect(page.locator("#tab-network")).toBeVisible();
+  await page.locator("#tabbtn-simulate").click();
   await expect(page.locator("#tab-simulate h2")).toHaveText("Scenario modelling");
   await expect(page.locator("#sim-h-test")).toContainText("Amazon");
   await expect(page.locator("#sim-list .sim-card").first()).toContainText("Saved");
@@ -118,7 +123,10 @@ test("the role-play has a brief for every actor, opens in Claude, and keeps a pa
 
 // Owner, 2026-12-10: "a connection button on the prediction board ... model this and it takes to the scenario
 // modelling section", and plans you posted or forecast at the top of Scenario modelling.
-test("Model this on a Prediction board question opens that company and ask in Scenario modelling", async ({ page }) => {
+// Prediction board is off (window.BOARD_ON in app.js); restore test( when it returns.
+test.skip("Model this on a Prediction board question opens that company and ask in Scenario modelling", async ({
+  page,
+}) => {
   await seedPlans(page, []);
   await open(page, "/index.html#predict");
   const q = page.locator('.bd-card a[data-model="MSFT~ask-dc-climate-energy"]').first();
@@ -129,14 +137,16 @@ test("Model this on a Prediction board question opens that company and ask in Sc
   await expect(page.locator("#sim-list .sim-card").first()).toContainText("not saved");
 });
 
-test("a question naming only a company sends Model this to Plan an engagement", async ({ page }) => {
+// Prediction board is off (window.BOARD_ON in app.js); restore test( when it returns.
+test.skip("a question naming only a company sends Model this to Plan an engagement", async ({ page }) => {
   await open(page, "/index.html#predict");
   const link = page.locator('.bd-card .bd-model a[href*="#planner"]').first();
   await expect(link).toHaveText("Model this");
   await expect(link).toHaveAttribute("href", /\?plan=[A-Z]+#planner/);
 });
 
-test("your plans list posted plans and board forecasts at the top", async ({ page }) => {
+// Prediction board is off (window.BOARD_ON in app.js); restore test( when it returns.
+test.skip("your plans list posted plans and board forecasts at the top", async ({ page }) => {
   await seedPlans(page, [
     { co: "amazon", ask: "ask-dc-climate-energy", mine: "", saved: "2026-12-10", posted: "2026-12-10" },
   ]);

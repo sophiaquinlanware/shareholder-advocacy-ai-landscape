@@ -4,6 +4,11 @@
 // Audience: shareholder-advocacy practitioners. Labels are plain; no definitions or explainers.
 
 const DATA = {};
+window.DATA = DATA; // read by engage.js (a top-level const is not a window property)
+// The Prediction board is switched off (owner, 2026-12-10: forecasting on what you know privately risks looking like
+// insider trading). Its code stays (board.js, board-live.js, its tab in index.html as a comment, tests/board.spec.js);
+// set this to true and restore the tab to bring it back.
+window.BOARD_ON = false;
 // Public statements that may show what became of a proposal (scripts/status_evidence.py, Trillium 2026-12-09).
 // Leads for a person to read, never a status: the label says so, and nothing here changes the Status column.
 function evidenceFor(p) {
@@ -240,6 +245,8 @@ function openCompany(ticker) {
     });
   }
   pick.value = key;
+  const q = document.getElementById("co-q"), hit = q && (q._list || []).find((e) => e.key === key);
+  if (q) q.value = hit ? q._label(hit) : "";
   drawCompany(key);
   openingCompany = true;
   showTab("company", true);
@@ -255,6 +262,8 @@ function resetCompany() {
     if (s && s.value) { s.value = ""; s.dispatchEvent(new Event("change")); }
   });
   pick.value = "";
+  const q = document.getElementById("co-q");
+  if (q) q.value = "";
   drawCompany("");
 }
 function renderCompany() {
@@ -266,20 +275,22 @@ function renderCompany() {
   const roleIds = R ? R.list.filter((r) => cos.some((c) => R.roleOf(c) === r.id)).map((r) => r.id) : [];
   const bases = [...new Set(cos.map((c) => c.basis_type).filter(Boolean))].sort();
   // Plain names for why a company is covered (owner, 2026-11-30: "any reason included ... doesn't make sense").
+  // Owner, 2026-12-10: "I don't really get the why it's on the site thing": "Included because" says it plainly.
   const BASIS_LABEL = {
-    "safety commitment": "Signed a public AI safety commitment",
-    "shareholder proposal": "Had an AI shareholder proposal on its ballot",
-    "investor engagement": "Engaged by investors on AI",
-    "compute agreement": "Signed a major AI compute or infrastructure deal",
+    "safety commitment": "it signed a public AI safety commitment",
+    "shareholder proposal": "it had an AI shareholder proposal on its ballot",
+    "investor engagement": "investors engaged it on AI",
+    "compute agreement": "it signed a major AI compute or infrastructure deal",
   };
   const F = { sector: "", basis: "" };
   el.innerHTML = `
     <h2>Company profiles</h2>
-    <p class="intro">Pick a company to see its AI shareholder proposals and how they ended, its next annual meeting and filing deadline, who has filed there, its ties to AI labs, why it is on this site, and what it takes to file a proposal there. The two filters narrow the list.</p>
+    <p class="intro">Pick a company to see its AI shareholder proposals and how they ended, its next annual meeting and filing deadline, who has filed there, its ties to AI labs, why it is included, and what it takes to file a proposal there. Search for any company, or narrow the list with the two filters.</p>
     <div class="net-controls co-controls">
-      <select id="co-pick" aria-label="Company"></select>
+      <input type="search" id="co-q" list="co-list" autocomplete="off" aria-label="Search any company"><datalist id="co-list"></datalist>
+      <select id="co-pick" class="visually-hidden" aria-hidden="true" tabindex="-1"></select>
       ${roleIds.length ? `<select id="co-role" aria-label="Main role in AI"><option value="">Main role in AI: any</option>${roleIds.map((r) => `<option value="${esc(r)}">Main role in AI: ${esc(R.label(r))}</option>`).join("")}</select>` : ""}
-      ${bases.length ? `<select id="co-basis" aria-label="Why the company is on this site"><option value="">Why it's on this site: any reason</option>${bases.map((s) => `<option value="${esc(s)}">Why it's on this site: ${esc(BASIS_LABEL[s] || s)}</option>`).join("")}</select>` : ""}
+      ${bases.length ? `<select id="co-basis" aria-label="Why the company is included"><option value="">Included for any reason</option>${bases.map((s) => `<option value="${esc(s)}">Included because ${esc(BASIS_LABEL[s] || s)}</option>`).join("")}</select>` : ""}
     </div>
     <p class="count-line" id="co-count" aria-live="polite"></p>
     <div id="co-body" aria-live="polite"></div>`;
@@ -291,10 +302,31 @@ function renderCompany() {
     pick.innerHTML = `<option value="">Pick a company (${list.length})</option>` + list.map(({ key, c }) => `<option value="${esc(key)}">${esc(c.name)}${realTicker(c.ticker) ? ` (${esc(c.ticker)})` : ""}</option>`).join("");
     document.getElementById("co-count").textContent = `${plural(list.length, "company", "companies")}${F.sector || F.basis ? ` of ${all.length}` : ""}.`;
     pick.value = keep;
+    // Search box first (owner, 2026-12-10: "just type search any company, and then after that you can category
+    // search"): it suggests the companies the filters leave, and choosing one opens its profile.
+    const label = ({ c }) => `${c.name}${realTicker(c.ticker) ? ` (${c.ticker})` : ""}`;
+    document.getElementById("co-list").innerHTML = list.map((e) => `<option value="${esc(label(e))}"></option>`).join("");
+    const q = document.getElementById("co-q");
+    q.placeholder = `Search any company (${list.length})`;
+    const cur = list.find((e) => e.key === keep);
+    q.value = cur ? label(cur) : "";
+    q._list = list; q._label = label;
     if (!list.length) { document.getElementById("co-body").innerHTML = `<p class="status-note">No company matches both filters. Set one of them back to "any".</p>`; return; }
     drawCompany(keep);
   };
   pick.addEventListener("change", (e) => drawCompany(e.target.value));
+  const q = document.getElementById("co-q");
+  const choose = () => {
+    const v = q.value.trim().toLowerCase();
+    if (!v) return;
+    const list = q._list || [];
+    const hit = list.find((e) => q._label(e).toLowerCase() === v) || list.find((e) => e.c.name.toLowerCase() === v || String(e.c.ticker).toLowerCase() === v)
+      || (list.filter((e) => q._label(e).toLowerCase().includes(v)).length === 1 ? list.find((e) => q._label(e).toLowerCase().includes(v)) : null);
+    if (hit) { pick.value = hit.key; q.value = q._label(hit); drawCompany(hit.key); }
+  };
+  q.addEventListener("change", choose);
+  q.addEventListener("input", () => { if ((q._list || []).some((e) => q._label(e) === q.value)) choose(); });
+  q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); choose(); } });
   const s = document.getElementById("co-role"), b = document.getElementById("co-basis");
   if (s) s.addEventListener("change", (e) => { F.sector = e.target.value; fill(); });
   if (b) b.addEventListener("change", (e) => { F.basis = e.target.value; fill(); });
@@ -665,7 +697,7 @@ const symbolName = (shape) => ({ circle: "symbolCircle", square: "symbolSquare",
 // and the owner's note where the owner chose to include a company.
 function whyIncluded(c) {
   if (!c.engagement_basis || !c.engagement_basis.text) return "";
-  return `<p class="status-note"><strong>Why included${c.basis_type ? ` (${esc(c.basis_type)})` : ""}:</strong> ${esc(c.engagement_basis.text)}${src(c.engagement_basis.url)}${c.source_note ? ` <span class="ticker">${esc(c.source_note)}</span>` : ""}</p>${c.owner_choice_note ? `<p class="status-note">${esc(c.owner_choice_note)}</p>` : ""}`;
+  return `<p class="status-note"><strong>Included because${c.basis_type ? ` (${esc(c.basis_type)})` : ""}:</strong> ${esc(c.engagement_basis.text)}${src(c.engagement_basis.url)}${c.source_note ? ` <span class="ticker">${esc(c.source_note)}</span>` : ""}</p>${c.owner_choice_note ? `<p class="status-note">${esc(c.owner_choice_note)}</p>` : ""}`;
 }
 // Shareholder route: the route and its source; with no route, the data's note says why
 // (notes that start "source pending" are shown in the source-pending style).
@@ -718,7 +750,10 @@ function renderRights() {
 
 // ---------- People ----------
 function renderPeople() {
-  const people = (DATA.people && DATA.people.people) || [];
+  const listed = (DATA.people && DATA.people.people) || [];
+  // People who added themselves when posting on Map your engagement (engage.js) join the list.
+  let people = listed;
+  window.peopleRefresh = () => { people = listed.concat(window.POSTED_PEOPLE ? window.POSTED_PEOPLE() : []); if (document.getElementById("people-table")) draw(); };
   const el = document.getElementById("tab-people");
   const sort = { key: "name", dir: "asc" };
   let q = "";
@@ -727,11 +762,11 @@ function renderPeople() {
     { key: "org", label: "Investor or group", sortValue: (p) => (p.org_name || "").toLowerCase(), render: (p) => esc(p.org_name) },
     { key: "title", label: "Title", render: (p) => esc(p.title) },
     { key: "focus", label: "AI work", render: (p) => esc(p.ai_focus || "") },
-    { key: "links", label: "Links", render: (p) => `${src(p.profile_url, "profile")}${p.ai_focus_source_url ? src(p.ai_focus_source_url, "AI work") : ""} <button type="button" class="linklike" data-person="person-${esc(p.id)}">Show in network</button>` },
+    { key: "links", label: "Links", render: (p) => `${src(p.profile_url, "profile")}${p.ai_focus_source_url ? src(p.ai_focus_source_url, "AI work") : ""} ${p.posted ? `<a href="#mapeng">On the engagement map</a> <span class="ticker">(added by themselves)</span>` : `<button type="button" class="linklike" data-person="person-${esc(p.id)}">Show in network</button>`}` },
   ];
   el.innerHTML = `
     <h2>Heads of stewardship and engagement</h2>
-    <p class="intro">Stewardship and engagement leads at the investors and advocacy groups in the network, each linked to a public profile.</p>
+    <p class="intro intro-line">Stewardship and engagement leads at investors and advocacy groups, each linked to a public profile.</p>
     <div class="net-controls"><input type="search" id="people-search" placeholder="Search name, investor, group or AI work" aria-label="Search people"></div>
     <p class="count-line" id="people-count" aria-live="polite"></p>
     <div class="table-wrap" id="people-table"></div>`;
@@ -846,14 +881,19 @@ function applyTab(name, focus = false) {
   });
   // Network and Proposals are two sections showing one graph in two views (owner, 2026-11-27): the graph's section
   // moves to whichever is open, and the section sets the view.
-  const shown = name === "proposals" ? "network" : name;
+  // Map your engagement (owner, 2026-12-10) shows the same graph, in the Proposals view, under its posting form.
+  const shown = name === "proposals" || name === "mapeng" ? "network" : name;
   const net = document.getElementById("tab-network");
   if (name === "proposals") document.getElementById("tab-proposals").after(net);
+  else if (name === "mapeng") document.getElementById("tab-mapeng").after(net);
   else if (name === "network") document.getElementById("tab-people").before(net);
-  document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.id !== "tab-" + shown; });
-  if (window.netMode && (name === "proposals" || name === "network")) window.netMode(name === "proposals" ? "proposals" : "connections");
+  document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.id !== "tab-" + shown && !(name === "mapeng" && p.id === "tab-mapeng"); });
+  if (window.netMode && (name === "proposals" || name === "network" || name === "mapeng")) window.netMode(name === "network" ? "connections" : "proposals");
+  if (name === "mapeng" && window.ENGAGE) window.ENGAGE.render();
+  // People who added themselves on Map your engagement: fetched only when People is opened.
+  if (name === "people" && window.ENGAGE && window.peopleRefresh) window.ENGAGE.load().then(() => window.peopleRefresh());
   // A later visit to either graph page starts clear; the first view of a visit keeps what its link asked for.
-  if (historyReady && !following && (name === "proposals" || name === "network") && window.netReset) window.netReset();
+  if (historyReady && !following && (name === "proposals" || name === "network" || name === "mapeng") && window.netReset) window.netReset();
   if (historyReady && !openingCompany && name === "company") resetCompany();
   prevView = name;
   const stuck = document.getElementById("sticky-page");

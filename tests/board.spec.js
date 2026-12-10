@@ -4,6 +4,9 @@ import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 // A fixed copy of the questions with every question open, so the tests don't change as votes resolve.
+// The Prediction board is off (owner, 2026-12-10; window.BOARD_ON in app.js). Remove this line when it returns.
+test.skip(true, "Prediction board is switched off");
+
 const FIXTURE = readFileSync(new URL("./fixtures/forecast-questions.json", import.meta.url), "utf8");
 test.beforeEach(async ({ page }) => {
   await page.route("**/data/forecast-questions.json*", (route) =>

@@ -36,7 +36,7 @@
     }
     emit();
   }
-  const here = () => `${location.origin}${location.pathname}${location.hash || "#predict"}`;
+  const here = () => `${location.origin}${location.pathname}${location.hash || "#mapeng"}`;
   const nice = (e) => (e && e.message ? e.message.replace(/^new row violates.*$/i, "That was refused; check the form and try again.") : "Something went wrong; please try again.");
 
   const api = {
@@ -65,6 +65,18 @@
       const { error } = await client.from("suggestions").insert({ ...row, confirmed: true });
       if (error) throw new Error(nice(error));
     },
+    // Map your engagement: post one engagement, and read everyone's (shown on the map straight away).
+    async engage(row) {
+      await load();
+      const { error } = await client.from("engagements").insert({ ...row, no_confidential: true });
+      if (error) throw new Error(nice(error));
+    },
+    async engagements() {
+      await load();
+      const { data, error } = await client.from("engagements_public").select("*").order("created_at").limit(5000);
+      if (error) throw new Error(nice(error));
+      return data || [];
+    },
     // Everyone's posted forecasts (display name, question, figure, group, stake, time), for the live crowd figures.
     async forecasts() {
       await load();
@@ -73,7 +85,7 @@
       return data || [];
     },
   };
-  // The sign-in box, shared by the Prediction board and Plan an engagement. Redraws itself when the state changes.
+  // The sign-in box, shared by the Prediction board, Plan an engagement and Map your engagement. Redraws itself when the state changes.
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   api.mountAccount = (box) => {
     if (!box || box.dataset.mounted) return;
@@ -81,7 +93,7 @@
     let msg = "";
     const draw = () => {
       const st = api.state();
-      box.innerHTML = st.failed ? `<p class="note">Posting from the site isn't available right now; use the GitHub links instead.</p>`
+      box.innerHTML = st.failed ? `<p class="note">Posting from the site isn't available right now.</p>`
         : !st.ready ? `<p class="note">Loading sign-in…</p>`
         : !st.signedIn ? `<form class="bd-acct-form" data-act="email"><label for="${box.id}-email">Sign in to post, with an emailed link (no password)</label>
             <div class="bd-acct-row"><input type="email" id="${box.id}-email" required autocomplete="email" placeholder="you@example.org"><button type="submit" class="bd-btn">Email me a sign-in link</button></div>

@@ -90,3 +90,49 @@ grant select on public.forecasts_public to anon, authenticated;
 grant usage on schema public to anon, authenticated;
 grant select on public.profiles, public.forecasts, public.suggestions to anon, authenticated;
 grant insert on public.profiles, public.forecasts, public.suggestions to authenticated;
+
+-- ---------- Map your engagement (owner, 2026-12-10) ----------
+-- A posted engagement shows on the map straight away (owner's choice): the poster's own planned or filed ask at one
+-- company, on one Effects of AI area. "Not affiliated" posts have no fund. The poster may add their own name, title
+-- and a public profile link, which then appear in the People section; nothing else about them is shown.
+create table if not exists public.engagements (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references public.profiles (user_id) on delete cascade default auth.uid(),
+  company text not null check (company ~ '^[A-Za-z0-9.\-]{1,40}$'),
+  ask_id text check (ask_id is null or ask_id ~ '^ask-[a-z0-9-]{2,80}$'),
+  area text not null check (area in ('frontier-safety', 'physical-footprint', 'people-using-ai', 'customer-use',
+    'work-economy', 'information-democracy', 'governance-accountability')),
+  effect text check (effect is null or effect ~ '^[a-z0-9-]{2,80}$'),
+  summary text not null check (char_length(summary) between 10 and 400 and summary !~ '[<>]'),
+  stage text not null check (stage in ('planned', 'in dialogue with the company', 'proposal filed', 'withdrawn after a commitment', 'voted on')),
+  fund_id text check (fund_id is null or fund_id ~ '^[a-z0-9:_-]{2,120}$'),
+  fund_name text check (fund_name is null or (char_length(fund_name) between 2 and 120 and fund_name !~ '[<>@]')),
+  person_name text check (person_name is null or (char_length(person_name) between 2 and 80 and person_name !~ '[<>@]')),
+  person_title text check (person_title is null or (char_length(person_title) between 2 and 120 and person_title !~ '[<>@]')),
+  person_url text check (person_url is null or person_url ~ '^https://'),
+  no_confidential boolean not null check (no_confidential),
+  created_at timestamptz not null default now()
+);
+alter table public.engagements enable row level security;
+drop policy if exists "read engagements" on public.engagements;
+create policy "read engagements" on public.engagements for select using (true);
+drop policy if exists "add own engagement" on public.engagements;
+create policy "add own engagement" on public.engagements for insert to authenticated with check (user_id = auth.uid());
+
+-- No more than 5 engagements per person per day (spam guard).
+create or replace function public.engagements_limit() returns trigger language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  select count(*) into n from public.engagements where user_id = new.user_id and created_at > now() - interval '1 day';
+  if n >= 5 then raise exception 'Daily limit reached: 5 engagements a day.'; end if;
+  return new;
+end $$;
+drop trigger if exists engagements_limit on public.engagements;
+create trigger engagements_limit before insert on public.engagements for each row execute function public.engagements_limit();
+
+create or replace view public.engagements_public with (security_invoker = true) as
+  select e.id, e.company, e.ask_id, e.area, e.effect, e.summary, e.stage, e.fund_id, e.fund_name,
+         e.person_name, e.person_title, e.person_url, e.created_at, pr.display_name
+  from public.engagements e join public.profiles pr using (user_id);
+grant select on public.engagements, public.engagements_public to anon, authenticated;
+grant insert on public.engagements to authenticated;
