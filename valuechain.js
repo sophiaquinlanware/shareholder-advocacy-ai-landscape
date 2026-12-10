@@ -147,7 +147,7 @@
         const mx = (a.x + b.x) / 2;
         return a.x === b.x ? `M${a.x},${a.y}C${a.x + 60},${a.y} ${b.x + 60},${b.y} ${b.x},${b.y}` : `M${a.x},${a.y}C${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`;
       })
-      .attr("class", "vc-tie").attr("stroke", ink).attr("stroke-opacity", (t) => (t.amt ? 0.8 : 0.6)).attr("stroke-width", wOf).attr("stroke-dasharray", dashOf).attr("stroke-linecap", (t) => CAP[t.type] || "butt")
+      .attr("class", "vc-tie").attr("stroke", ink).attr("stroke-opacity", opOf).attr("stroke-width", wOf).attr("stroke-dasharray", dashOf).attr("stroke-linecap", (t) => CAP[t.type] || "butt")
       .attr("marker-end", (t) => arrowFor(defs, t))
       .append("title").text((t) => `${name(t.from)} ${phrase(t.type)} ${name(t.to)}${t.amt ? `: ${amtText(t.amt)}` : ""}`);
     // Tap (or Enter on) a line to trace it: the tie and every tie upstream of it and downstream of it along the
@@ -180,10 +180,10 @@
     // Key: one dash pattern per tie type.
     // Width samples on the same scale as the lines.
     // Two rows, each saying what it encodes (owner, 2026-11-28: "dollars v the type be two separate lines").
-    const widthKey = V.ties.some((t) => t.amt) ? `<div class="vc-krow"><span class="vc-klabel">Line width: dollars a year</span>${[1, 10, 50].map((bn) => `<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.8" stroke-width="${wBn(bn).toFixed(1)}"></line></svg>${money(bn)}</span>`).join("")}<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.6" stroke-width="${W_MIN}"></line></svg>no amount found</span></div>` : "";
+    const widthKey = V.ties.some((t) => t.amt) ? `<div class="vc-krow"><span class="vc-klabel">Line width: dollars a year</span>${[1, 10, 50].map((bn) => `<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.8" stroke-width="${wBn(bn).toFixed(1)}"></line></svg>${money(bn)}</span>`).join("")}<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.6" stroke-width="${W_MIN}"></line></svg>no amount found</span><span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.38" stroke-width="${wBn(10).toFixed(1)}"></line></svg>paler: rough estimate</span></div>` : "";
     document.getElementById("vc-key").innerHTML = widthKey + `<div class="vc-krow"><span class="vc-klabel">Line pattern: type of tie</span>` + [...new Set(V.ties.map((t) => t.type))].map((k) =>
       `<span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="${ink}" stroke-width="2.5"${DASH[k] ? ` stroke-dasharray="${DASH[k]}"` : ""}${CAP[k] ? ` stroke-linecap="${CAP[k]}"` : ""}></line></svg>${esc(k)}</span>`).join("") + `</div>` + `<div class="vc-krow"><span class="vc-klabel">Arrow: direction</span><span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="34" y2="5" stroke="${ink}" stroke-width="2"></line><path d="M32,1 L42,5 L32,9 Z" fill="${ink}"></path></svg>from supplier to customer (for ownership, from owner to company)</span></div>`
-      + `<span class="status-note">Tap a line to trace its path in orange; tap the chart again to clear. Each line is one sourced tie; open a company to read its ties in words. Circle size: market value in US dollars, on one scale for every company, as a measure of weight in the market. Solid circles are listed companies' market capitalization at one day's close; pale circles are private labs, sized by the valuation from their latest funding round, which is a price agreed by a few investors rather than a market price; dashed circles are units inside a larger company with no separate value; a small hollow circle means no figure was found. Open a company for its value, its annual revenue and their sources. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term; open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Arrows point from supplier to customer (for ownership, from owner to company); a trace draws in orange in that direction. Tapping a company draws its own ties in full orange and its suppliers' and customers' onward ties in pale orange; those onward ties may not involve the company tapped. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Routes to each lab.</span>`;
+      + `<span class="status-note">Tap a line to trace its path in orange; tap the chart again to clear. Each line is one sourced tie; open a company to read its ties in words. Circle size: market value in US dollars, on one scale for every company, as a measure of weight in the market. Solid circles are listed companies' market capitalization at one day's close; pale circles are private labs, sized by the valuation from their latest funding round, which is a price agreed by a few investors rather than a market price; dashed circles are units inside a larger company with no separate value; a small hollow circle means no figure was found. Open a company for its value, its annual revenue and their sources. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term. Where no figure is disclosed, a paler line gives a rough estimate from analyst reports or deal sizes, so the chart shows roughly how big each tie is; treat those as orders of magnitude. Open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Arrows point from supplier to customer (for ownership, from owner to company); a trace draws in orange in that direction. Tapping a company draws its own ties in full orange and its suppliers' and customers' onward ties in pale orange; those onward ties may not involve the company tapped. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Routes to each lab.</span>`;
   }
 
   const REDUCED = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -265,7 +265,7 @@
     const ties = V.ties;
     if (!t) {
       unlight();
-      d3.selectAll("#vc-flow path.vc-tie").attr("stroke", cssVar("--blue-2")).attr("stroke-opacity", (x) => (x.amt ? 0.8 : 0.6)).attr("stroke-width", wOf);
+      d3.selectAll("#vc-flow path.vc-tie").attr("stroke", cssVar("--blue-2")).attr("stroke-opacity", opOf).attr("stroke-width", wOf);
       announce("Trace cleared.");
       return;
     }
@@ -637,6 +637,10 @@ function joinValue(M) {
   const W_MIN = 1.2, W_K = 2.1, W_MAX = 18;
   const wBn = (bn) => Math.min(W_MAX, W_MIN + W_K * Math.sqrt(bn));
   const wOf = (t) => (t.amt ? wBn(t.amt.usd_bn_per_year) : W_MIN);
+  // A rough estimate (owner, 2026-12-09: a hairline read as "small" when the size was only unknown) keeps its width
+  // but draws paler, so readers can tell a guess from a figure.
+  const ROUGH = (a) => a && a.method === "rough estimate";
+  const opOf = (t) => (!t.amt ? 0.6 : ROUGH(t.amt) ? 0.38 : 0.8);
   // Direction (owner, 2026-11-28: "a way to indicate which way the flow of services or products goes"): every tie
   // runs from supplier to customer (for ownership, owner to company), so an arrowhead sits where the line meets the
   // customer, just outside its circle. One marker per arrow size and circle size; it takes the line's colour.
@@ -656,7 +660,7 @@ function joinValue(M) {
   // A tie's dash pattern grows with its width, so the type of tie still reads on a thick line.
   const dashOf = (t) => { const d = DASH[t.type]; if (!d) return null; const k = Math.max(1, wOf(t) / 2.5); return d.split(" ").map((x) => +(x * k).toFixed(1)).join(" "); };
   const money = (bn) => (bn >= 10 ? `$${Math.round(bn)} billion` : bn >= 1 ? `$${Number(bn.toFixed(1))} billion` : `$${Math.round(bn * 1000)} million`);
-  const amtText = (a) => `about ${money(a.usd_bn_per_year)} a year${a.method === "computed from share" ? " (modelled estimate)" : a.method === "reported estimate" || a.source_kind === "secondary" ? " (reported estimate)" : ""}`;
+  const amtText = (a) => ROUGH(a) ? `roughly ${money(a.usd_bn_per_year)} a year (rough estimate)` : `about ${money(a.usd_bn_per_year)} a year${a.method === "computed from share" ? " (modelled estimate)" : a.method === "reported estimate" || a.source_kind === "secondary" ? " (reported estimate)" : ""}`;
   const amtSrc = (a) => (a.sources || []).map((x) => src(x.url)).join("");
   const sizeText = (z) => `${z.value}${z.unit === "%" ? "%" : ` ${z.unit}`} ${z.measure}${z.segment ? `, ${z.segment}` : ""}, ${z.year}${z.period ? ` (${z.period})` : ""}${z.source_kind === "research firm estimate" ? " (an estimate by a research firm)" : ""}`;
   window.renderValueChain = (data, companies, graph) => {
