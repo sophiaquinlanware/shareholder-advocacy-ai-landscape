@@ -891,6 +891,9 @@ function applyTab(name, focus = false) {
   if (window.netMode && (name === "proposals" || name === "network" || name === "mapeng")) window.netMode(name === "network" ? "connections" : "proposals");
   if (window.netPostedFocus && (name === "proposals" || name === "network" || name === "mapeng")) window.netPostedFocus(name === "mapeng");
   if (name === "mapeng" && window.ENGAGE) window.ENGAGE.render();
+  // Plan an engagement ends with its own Next link, so the section's "Next: Visual lab" hides there (owner, 2026-12-10).
+  const planNext = document.querySelector("#grp-plan > .next-section");
+  if (planNext) planNext.hidden = name === "planner";
   // People who added themselves on Map your engagement: fetched only when People is opened.
   if (name === "people" && window.ENGAGE && window.peopleRefresh) window.ENGAGE.load().then(() => window.peopleRefresh());
   // A later visit to either graph page starts clear; the first view of a visit keeps what its link asked for.

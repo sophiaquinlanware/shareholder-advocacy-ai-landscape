@@ -173,3 +173,13 @@ test("Policy environment sits in Your engagement and opens that effect in the Ga
   await expect(page.locator('.cv-row.on[data-cv-area="water"]')).toBeVisible();
   await expect(page.locator("#cv-panel")).toBeVisible();
 });
+
+test("Plan an engagement shows one Next link; the section's Visual lab link returns on the other tabs", async ({
+  page,
+}) => {
+  await open(page, "?plan=microsoft~ask-dc-climate-energy");
+  await expect(page.locator("#pl-next")).toBeVisible();
+  await expect(page.locator("#grp-plan > .next-section")).toBeHidden();
+  await page.click("#tabbtn-simulate");
+  await expect(page.locator("#grp-plan > .next-section")).toBeVisible();
+});
