@@ -729,8 +729,8 @@ function renderRights() {
   // The per-company detail blocks were cut (module audit, 2026-11-27): each repeated One company in full. The
   // comparison table stays; each row links to that company's full profile.
   el.innerHTML = `
-    <h2>Shareholder proposal rights</h2>
-    <p class="intro">Which companies would still allow shareholder proposals if the SEC rescinds Rule 14a-8, and shareholders' say over directors, from bylaws, state of incorporation and share structure. This site's reading, not a legal opinion.</p>
+    <h2>Shareholder rights</h2>
+    <p class="intro">What shareholders can do at each company: file proposals (including if the SEC rescinds Rule 14a-8), vote against directors, and how much a controlling holder decides. From bylaws, state of incorporation and share structure. This site's reading, not a legal opinion.</p>
     ${roleIds.length ? `<div class="net-controls"><select id="rights-sector" aria-label="Main role in AI"><option value="">All roles</option>${roleIds.map((r) => `<option value="${esc(r)}">${esc(R.label(r))}</option>`).join("")}</select></div>` : ""}
     <p class="count-line" id="rights-count" aria-live="polite"></p>
     <div class="table-wrap" id="rights-table"></div>
