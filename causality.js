@@ -67,6 +67,8 @@
     const cap = document.getElementById("cz-window"), ov = document.getElementById("cz-overview");
     const back = document.getElementById("cz-earlier"), fwd = document.getElementById("cz-later");
     if (!sc || !cap || !ov) return;
+    // The strip of years describes the full timeline, so it steps aside while a chain is fitted.
+    ov.hidden = !!C.fitIds;
     const dateAt = (px) => {
       let lo = +t0, hi = +t1;
       for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (xr(new Date(mid)) < px) lo = mid; else hi = mid; }
@@ -96,7 +98,9 @@
       if (back) back.setAttribute("aria-disabled", String(a <= 1));
       if (fwd) fwd.setAttribute("aria-disabled", String(b >= W - 1));
     };
-    const text = (a, b) => `Showing ${D(ym(dateAt(Math.max(a, xr(t0)))))} to ${D(ym(dateAt(Math.min(b, xr(t1)))))}, of events from ${D(day(t0))} to ${D(day(t1))}. Scroll sideways or use Earlier and Later. The time scale gives recent years more room.`;
+    const text = (a, b) => C.fitIds
+      ? `Showing only the selected chain: ${C.fitIds.size} events from ${D(day(t0))} to ${D(day(t1))}, with months that have none of its events left out, so every link fits in view. Months are evenly spaced, not to scale.`
+      : `Showing ${D(ym(dateAt(Math.max(a, xr(t0)))))} to ${D(ym(dateAt(Math.min(b, xr(t1)))))}, of events from ${D(day(t0))} to ${D(day(t1))}. Scroll sideways or use Earlier and Later. The time scale gives recent years more room.`;
     const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     if (back) back.onclick = () => back.getAttribute("aria-disabled") !== "true" && sc.scrollBy({ left: -0.8 * sc.clientWidth, behavior: smooth });
     if (fwd) fwd.onclick = () => fwd.getAttribute("aria-disabled") !== "true" && sc.scrollBy({ left: 0.8 * sc.clientWidth, behavior: smooth });
@@ -112,19 +116,33 @@
     const box = document.getElementById("cz-graph");
     box.innerHTML = "";
     const top = 30, left = 10;
-    const ev = C.events.filter(inView);
+    // Fitted chain (owner, 2026-12-09: "compress the months ... so that when you choose [an event] you can see clearly
+    // what's mapped to what"): only the selected chain's events, on a scale that keeps just the months they fall in.
+    const ev = C.events.filter((e) => inView(e) && (!C.fitIds || C.fitIds.has(e.id)));
     if (!ev.length) { box.innerHTML = `<p class="status-note cz-empty">No events match these filters.</p>`; C.nodeSel = C.labelSel = C.linkSel = null; return; }
     // Room at the right for the latest event's label (owner, 2026-11-30: "make sure you can see the ending dot and what
     // it says").
     const RPAD = 280;
-    const W = Math.max(box.clientWidth || 900, 720, ev.length * 46) + RPAD;
+    const ymOf = (d) => d.toISOString().slice(0, 7);
+    const fitMonths = C.fitIds ? [...new Set(ev.map((e) => String(e.date).slice(0, 7)))].sort() : null;
+    // In the fitted chain, room at the left too, for the first event's label.
+    const LPAD = fitMonths ? 150 : 0;
+    const STEP = fitMonths ? Math.max(84, ((box.clientWidth || 900) - RPAD - LPAD - 40) / fitMonths.length) : 0;
+    const W = fitMonths ? Math.max(box.clientWidth || 900, fitMonths.length * STEP + RPAD + LPAD + 40) : Math.max(box.clientWidth || 900, 720, ev.length * 46) + RPAD;
     // Only lanes that hold events in the current view take space.
     const lanes = LANES.filter((l) => ev.some((e) => e.lane === l.key));
     const dates = ev.map((e) => new Date(e.date));
     // Time runs on a power scale (exponent 1.8) so the crowded recent months get more room than quiet years.
     const [t0, t1] = d3.extent(dates);
     const span = t1 - t0 || 1;
-    const xr = (d) => left + 20 + (W - left - 40 - RPAD) * ((d - t0) / span) ** 1.8;
+    const xr = fitMonths
+      ? (d) => {
+        // Each chain month gets an equal slot; a date falls in its month's slot by day, so order is kept.
+        const k = ymOf(d), i = d3.bisectLeft(fitMonths, k);
+        const frac = fitMonths[i] === k ? (d.getUTCDate() - 1) / 31 : 0;
+        return left + 20 + LPAD + STEP * (i + 0.15 + 0.7 * frac);
+      }
+      : (d) => left + 20 + (W - left - 40 - RPAD) * ((d - t0) / span) ** 1.8;
     // Spread events that land close together in the same lane so they don't overlap (offsets from the lane's
     // middle), then size each lane to its tallest stack, so a busy lane grows instead of spilling into the next.
     const placed = [];
@@ -166,7 +184,19 @@
       timeNav(xr, t0, t1, W);
     };
     // Month labels along the top, placed with the same stretched scale.
-    const months = d3.timeMonth.range(d3.timeMonth.ceil(t0), t1, 1).filter((m, i, all) => i === 0 || xr(m) - xr(all[i - 1]) > 0);
+    if (fitMonths) {
+      // One label per chain month; a dashed line marks where months without chain events were left out.
+      fitMonths.forEach((k, i) => {
+        const m = new Date(k + "-01T00:00:00Z"), x0 = left + 20 + LPAD + STEP * i;
+        svg.append("text").text(d3.utcFormat("%b ’%y")(m)).attr("x", x0 + STEP / 2).attr("y", top - 10)
+          .attr("font-size", 10.5).attr("fill", cssVar("--ink-soft")).attr("text-anchor", "middle");
+        const prev = i ? new Date(fitMonths[i - 1] + "-01T00:00:00Z") : null;
+        const skipped = prev && d3.utcMonth.count(prev, m) > 1;
+        svg.append("line").attr("x1", x0).attr("x2", x0).attr("y1", top).attr("y2", H - 30).attr("stroke", cssVar(skipped ? "--ink-soft" : "--line"))
+          .attr("stroke-width", skipped ? 0.8 : 0.6).attr("stroke-dasharray", skipped ? "3 4" : null);
+      });
+    }
+    const months = fitMonths ? [] : d3.timeMonth.range(d3.timeMonth.ceil(t0), t1, 1).filter((m, i, all) => i === 0 || xr(m) - xr(all[i - 1]) > 0);
     // Every label carries its year ("Jun ’25"), so any part of the chart, scrolled or screenshotted, is dated
     // (owner, 2026-11-26).
     let lastX = -1e9;
@@ -328,6 +358,17 @@
     const up = walk(id, "up"), down = walk(id, "down");
     C.highlight = C.mode === "causes" ? up : C.mode === "effects" ? down : new Set([...up, ...down]);
     C.selected = id;
+    const fit = document.getElementById("cz-fit");
+    if (C.fitOn && C.highlight.size > 1) {
+      const same = C.fitIds && C.fitIds.size === C.highlight.size && [...C.highlight].every((x) => C.fitIds.has(x));
+      if (!same) {
+        C.fitIds = C.highlight;
+        draw();
+        const sc = document.querySelector("#tab-causality .cz-scroll");
+        if (sc) sc.scrollLeft = 0;
+      }
+    } else if (C.fitIds) { C.fitIds = null; draw(); }
+    if (fit) { fit.hidden = C.highlight.size <= 1; fit.textContent = C.fitIds ? "Show the full timeline" : "Fit this chain on screen"; fit.setAttribute("aria-pressed", String(!!C.fitIds)); }
     apply();
     const name = (i) => (C.events.find((x) => x.id === i) || {}).title || i;
     const ins = C.links.filter((l) => l.to === id).map((l) => `<li><button class="linklike" data-ev="${esc(l.from)}">${esc(name(l.from))}</button> <span class="ticker">${esc(rel(l.type))}</span><br>${esc(l.explanation || "")} ${link(l.source_url)}</li>`).join("");
@@ -361,7 +402,7 @@
   window.renderCausality = (data) => {
     const el = document.getElementById("tab-causality");
     if (!data || !data.events || !data.events.length) { el.innerHTML = `<div class="coming"><h2>Policy and causality</h2><p>Being sourced now.</p></div>`; return; }
-    C = { events: data.events, links: data.links || [], mode: "both", highlight: null, juris: "", region: "", status: "" };
+    C = { events: data.events, links: data.links || [], mode: "both", highlight: null, juris: "", region: "", status: "", fitOn: true, fitIds: null };
     const count = (f) => C.events.filter(f).length;
     const regions = [...new Set(C.events.map((e) => e.region).filter(Boolean))].sort((a, b) => (REGION_ORDER.indexOf(a) + 99) % 99 - (REGION_ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b));
     const statuses = [...STATUS.map((x) => x.key), "event"].filter((k) => C.events.some((e) => statusOf(e) === k));
@@ -386,7 +427,7 @@
       <div class="net-legend">${legend}</div>
       <div class="net-legend" id="cz-status-key"></div>
       <p class="count-line" id="cz-count" aria-live="polite"></p>
-      <div class="cz-timebar"><button type="button" class="chip" id="cz-earlier">← Earlier</button> <span id="cz-window" class="ticker" aria-live="polite"></span> <button type="button" class="chip" id="cz-later">Later →</button></div>
+      <div class="cz-timebar"><button type="button" class="chip" id="cz-earlier">← Earlier</button> <span id="cz-window" class="ticker" aria-live="polite"></span> <button type="button" class="chip" id="cz-fit" aria-pressed="false" hidden>Fit this chain on screen</button> <button type="button" class="chip" id="cz-later">Later →</button></div>
       <div class="cz-frame"><div class="cz-lanes" id="cz-lanes" aria-hidden="true"></div><div class="cz-scroll"><div id="cz-graph" class="cz-graph"></div></div></div>
       <div class="cz-overview" id="cz-overview" aria-hidden="true" title="Years covered; the box is the part in view. Click to jump."></div>
       ${window.figSource("official texts, court and agency records, and filings, cited for each event in the list view.")}
@@ -414,7 +455,7 @@
       C.highlight = null;
       // A selected event that the filters now hide (or "Show everything") clears the side panel and the trace.
       const cur = C.selected && C.events.find((x) => x.id === C.selected);
-      if (!cur || !inView(cur)) { C.selected = null; document.getElementById("cz-panel").innerHTML = ""; }
+      if (!cur || !inView(cur)) { C.selected = null; C.fitIds = null; const f = document.getElementById("cz-fit"); if (f) f.hidden = true; document.getElementById("cz-panel").innerHTML = ""; }
       draw();
       if (C.selected) select(C.selected); // an event still in view keeps its trace on the map
       statusKey();
@@ -430,6 +471,14 @@
     if (reg) reg.addEventListener("change", (e) => { C.region = e.target.value; fillJuris(); redraw(); });
     document.getElementById("cz-juris").addEventListener("change", (e) => { C.juris = e.target.value; redraw(); });
     document.getElementById("cz-status").addEventListener("change", (e) => { C.status = e.target.value; redraw(); });
+    // Switches between the fitted chain and the full timeline, keeping the selection.
+    document.getElementById("cz-fit").addEventListener("click", () => {
+      if (!C.selected) return;
+      C.fitOn = !C.fitIds;
+      select(C.selected);
+      const e = C.events.find((x) => x.id === C.selected), sc = el.querySelector(".cz-scroll");
+      if (!C.fitIds && sc && e && e._x != null) sc.scrollLeft = Math.max(0, e._x - sc.clientWidth / 2);
+    });
     // "Show everything" clears the trace and every filter.
     document.getElementById("cz-reset").addEventListener("click", () => {
       C.selected = null; C.region = ""; C.juris = ""; C.status = "";
