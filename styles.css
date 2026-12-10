@@ -1344,7 +1344,6 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 .pl-mx-box > summary::before { content: "\25B8"; color: var(--blue-1); transition: transform var(--dur-micro) var(--ease); }
 .pl-mx-box[open] > summary::before { transform: rotate(90deg); }
 .pl-mx-box[open] > summary { margin-bottom: 10px; }
-.pl-empty { margin: 18px 0; padding: 16px 18px; border: 1px dashed var(--control-edge); border-radius: var(--radius); color: var(--ink-soft); }
 
 /* Prediction board: no question numbers (owner, 2026-11-27). */
 #tab-predict article.bd-card h4::before { content: none; }
@@ -1851,3 +1850,5 @@ p.bd-oneline { max-width: none; }
 .pl-controls label, .eg-grid label { position: relative; }
 .pl-controls select.visually-hidden, .eg-form select.visually-hidden { min-width: 0; width: 1px; height: 1px; padding: 0; border: 0; bottom: 0; left: 0; }
 .pl-controls select:not(.visually-hidden) { min-height: 38px; }
+.pl-controls label[hidden] { display: none; }
+.pl-controls label input[type="search"], .pl-controls select { font-size: 14px; }

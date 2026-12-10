@@ -467,7 +467,7 @@
     const out = document.getElementById("pl-out");
     const ready = c && S.ask;
     if (ready && !envLoading) loadEnv();
-    out.innerHTML = ready ? `${focus(c, S.ask)}<p class="note pl-trk-link">Every ask at every company: <a href="#tracker">All AI proposals, each ask by company</a>.</p><div class="pl-grid">${record(c, S.ask)}${timing(c)}</div>${ideas(c, S.ask)}${organizations(c, S.ask, S.mine)}${tools(c, S.ask)}<div class="pl-grid">${yours(c, S.ask, S.mine)}</div>` : `<p class="pl-empty">Choose a company and an ask above, and the context for that engagement appears here.</p>`;
+    out.innerHTML = ready ? `${focus(c, S.ask)}<p class="note pl-trk-link">Every ask at every company: <a href="#tracker">All AI proposals, each ask by company</a>.</p><div class="pl-grid">${record(c, S.ask)}${timing(c)}</div>${ideas(c, S.ask)}${organizations(c, S.ask, S.mine)}${tools(c, S.ask)}<div class="pl-grid">${yours(c, S.ask, S.mine)}</div>` : "";
     out.querySelectorAll(".pl-add").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.org, n = idx.nodes.get(id), list = getList();
       const row = b.closest("tr"), record = row ? [...row.querySelectorAll(".pl-why > li > strong")].map((s) => s.textContent.replace(/:$/, "")).join("; ") : "";
@@ -555,15 +555,30 @@
     const filings = D.proposals.filter((p) => p.ask_id === S.ask).length;
     if (status) status.textContent = `Plan for ${c.name}, ${askOf(S.ask).label}: ${plural(filings, "filing")} of this ask in this dataset.`;
   }
+  // The planner opens with two choices, company and effect of AI (owner, 2026-12-10); the effect's asks, the
+  // organization box, and the save and next steps appear as each becomes useful.
+  const areaAsks = () => D.asks.filter((a) => a.category === S.area);
+  function drawChoices() {
+    if (S.ask) S.area = askOf(S.ask).category;
+    const asks = areaAsks(), n = (a) => D.proposals.filter((p) => p.ask_id === a.id).length;
+    document.getElementById("pl-area").value = S.area || "";
+    document.getElementById("pl-ask").innerHTML = `<option value="">Choose an ask</option>${asks.map((a) => `<option value="${esc(a.id)}">${esc(a.label)} · ${plural(n(a), "proposal")} filed</option>`).join("")}`;
+    document.getElementById("pl-ask-l").hidden = !asks.length;
+    const ready = !!(S.co && S.ask);
+    document.getElementById("pl-mine-l").hidden = !ready;
+    document.getElementById("pl-after").hidden = !ready;
+    document.getElementById("pl-noask").hidden = !S.area || asks.length > 0;
+  }
   let coSearch = null; // the type-to-search box over #pl-co (app.js companySearch)
   function sync(focus, write = true) {
     const cm = document.getElementById("pl-copy-msg");
     if (cm) cm.textContent = ""; // a copied link belongs to the previous plan
+    drawChoices();
     ["pl-co", "pl-ask", "pl-mine"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = { "pl-co": S.co, "pl-ask": S.ask, "pl-mine": S.mine }[id] || ""; });
     if (coSearch) coSearch.show();
     const mq = document.getElementById("pl-mine-q");
     if (mq && document.activeElement !== mq) mq.value = S.mine && idx.nodes.has(S.mine) ? idx.nodes.get(S.mine).label : "";
-    visit.set(PLAN, { co: S.co, ask: S.ask, mine: S.mine });
+    visit.set(PLAN, { co: S.co, ask: S.ask, mine: S.mine, area: S.area });
     if (write) try {
       const q = new URLSearchParams(location.search);
       q.delete("plan");
@@ -652,24 +667,26 @@
     try { localStorage.removeItem(PLAN); } catch (e) { /* an older version kept the plan across visits */ }
     const kept = visit.get(PLAN, {});
     const linked = fromUrl.some(Boolean);
-    S = { co: linked ? fromUrl[0] : kept.co || "", ask: linked ? fromUrl[1] : kept.ask || "", mine: linked ? fromUrl[2] || "" : kept.mine || "", memory: [], showAll: false };
+    S = { co: linked ? fromUrl[0] : kept.co || "", ask: linked ? fromUrl[1] : kept.ask || "", mine: linked ? fromUrl[2] || "" : kept.mine || "", area: linked && fromUrl[0] !== kept.co ? "" : kept.area || "", memory: [], showAll: false };
     S.mine = S.mine || visit.get(MINE, "");
     if (S.co && !tick(coById(S.co))) S.co = linked ? (soonCo && (soonCo.id || soonCo.ticker)) || (usCos()[0] || {}).id : "";
     if (S.ask && !D.asks.some((a) => a.id === S.ask)) S.ask = linked ? (soon && soon.ask_id) || (topAsk && topAsk[0]) : "";
-    if (linked && !S.ask) S.ask = (soon && soon.ask_id) || (topAsk && topAsk[0]);
+    // A link with only a company leaves the ask blank; a refresh partway keeps the effect already chosen.
     if (S.mine && !idx.orgs.some((o) => o.id === S.mine)) S.mine = "";
     if (S.co) S.co = (coById(S.co) || {}).id || S.co; // a ticker in a shared link selects the company by its id
     const cos = D.companies.filter((c) => tick(c)).sort((a, b) => a.name.localeCompare(b.name));
     const orgs = idx.orgs.slice().sort((a, b) => a.label.localeCompare(b.label));
     el.innerHTML = `
       <h2>Plan an engagement</h2>
-      <p class="intro">Choose a company and an ask. The plan shows where the record points, who already works on it and what supports it.</p>
+      <p class="intro">Choose a company, then the effect of AI you want to tackle. The plan shows where the record points, who already works on it and what supports it.</p>
       <div class="net-controls pl-controls">
         <label>Company <select id="pl-co"><option value="">Choose a company</option>${cos.map((c) => `<option value="${esc(c.id || c.ticker)}">${esc(c.name)} (${esc(c.ticker)})</option>`).join("")}</select></label>
-        <label>Shareholder ask <span class="pl-hint">(the action a proposal requests of the company)</span> <select id="pl-ask"><option value="">Choose an ask</option>${D.asks.map((a) => `<option value="${esc(a.id)}">${esc(a.label)} · ${askCount.get(a.id) || 0} ${(askCount.get(a.id) || 0) === 1 ? "proposal" : "proposals"} filed</option>`).join("")}</select></label>
-        <label>Your organization (optional) <input id="pl-mine-q" type="search" list="pl-mine-list" placeholder="Type to search" autocomplete="off"><datalist id="pl-mine-list">${orgs.map((o) => `<option value="${esc(o.label)}"></option>`).join("")}</datalist></label>
+        <label>Effect of AI <select id="pl-area"><option value="">Choose an effect</option>${(window.EFFECT_AREAS || []).map(([id, l]) => `<option value="${esc(id)}">${esc(l)}</option>`).join("")}</select></label>
+        <label id="pl-ask-l" hidden>Shareholder ask <span class="pl-hint">(the action a proposal requests of the company)</span> <select id="pl-ask"></select></label>
+        <label id="pl-mine-l" hidden>Your organization (optional) <input id="pl-mine-q" type="search" list="pl-mine-list" placeholder="Type to search" autocomplete="off"><datalist id="pl-mine-list">${orgs.map((o) => `<option value="${esc(o.label)}"></option>`).join("")}</datalist></label>
         <select id="pl-mine" hidden aria-hidden="true" tabindex="-1"><option value="">Not set</option>${orgs.map((o) => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join("")}</select>
       </div>
+      <p class="status-note" id="pl-noask" role="status" hidden>No recurring shareholder ask in this dataset covers this effect yet. <a href="#topics">See who is acting on it in Effects of AI</a>.</p>
       <p id="pl-status" class="visually-hidden" role="status"></p>
       <div id="pl-out"></div>
       <div id="pl-docs"></div>
@@ -684,7 +701,8 @@
         </details>
         <a href="#predict" class="pl-board-see">See the Prediction board</a>
       </section>` : ""}
-      <!-- At the end, once the plan and its draft are done (owner, 2026-12-09). -->
+      <!-- At the end, once the plan and its draft are done (owner, 2026-12-09); hidden until there is a plan. -->
+      <div id="pl-after" hidden>
       <section class="pl-card" aria-labelledby="pl-h-share">
         <h3 id="pl-h-share">Save or share this plan</h3>
         <div class="pl-share-row">
@@ -696,7 +714,8 @@
           <div><button type="button" class="chip" id="pl-save">Save to your plans</button> <span id="pl-save-msg" class="ticker" role="status"></span></div>
         </div>
       </section>
-      <p class="next-section"><a id="pl-next" href="#mapeng">Next: put this engagement on the map →</a></p>`;
+      <p class="next-section"><a id="pl-next" href="#mapeng">Next: put this engagement on the map →</a></p>
+      </div>`;
     document.getElementById("pl-co").addEventListener("change", (e) => { S.co = e.target.value; sync(); });
     coSearch = window.companySearch(document.getElementById("pl-co"), "pl-co-q");
     // Suggest this plan for the Prediction board, posted from the page once signed in.
@@ -724,6 +743,12 @@
         } catch (err) { msg.textContent = err.message; }
       });
     }
+    document.getElementById("pl-area").addEventListener("change", (e) => {
+      S.area = e.target.value;
+      const asks = areaAsks();
+      S.ask = asks.length === 1 ? asks[0].id : "";
+      sync();
+    });
     document.getElementById("pl-ask").addEventListener("change", (e) => { S.ask = e.target.value; sync(); });
     // Search by name (owner, 2026-11-27: "make it so you can search for your org"): a typed name that matches an
     // organization sets it; clearing the box clears it.

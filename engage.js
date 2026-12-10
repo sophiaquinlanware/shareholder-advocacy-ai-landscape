@@ -17,6 +17,7 @@
     ["information-democracy", "Information ecosystem and democracy"],
     ["governance-accountability", "Corporate governance at AI developers and deployers"],
   ];
+  window.EFFECT_AREAS = AREAS; // Plan an engagement offers the same effects
   const STAGES = ["planned", "in dialogue with the company", "proposal filed", "withdrawn after a commitment", "voted on"];
   let rows = null, loading = null, effects = null, shown = -1;
 

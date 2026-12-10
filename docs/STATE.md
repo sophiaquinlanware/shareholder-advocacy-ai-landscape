@@ -42,6 +42,7 @@ From the Granola meeting with Trillium. **Status evidence:** `scripts/status_evi
 
 ## Site-wide decisions in force
 
+- **Copyright (owner, 2026-12-10):** all rights reserved, Sophia Ware. Footer, page source, figure source lines, `LICENSE`, README. The claim leaves out facts, public records, quotes, the font and libraries.
 - **Look:** black and white, plain white page, **one blue #1f4e98** (tints where two blues must differ). Full-width hairlines under the header, section bar and views; the network graph is a full-width black band.
 - **Type:** Schibsted Grotesk (self-hosted, preloaded, measured Arial fallback), regular weight throughout, grey uppercase tracked labels, site title "Shareholder advocacy towards responsible AI" (owner, 2026-11-26) at 48px since 2026-12-09 (it is the page's largest paint; keep it still and large).
 - **Names:** say which chain ("AI value chain, from chips to AI products"), never "the chain"; people are "Heads of stewardship and engagement".
@@ -89,6 +90,8 @@ Rule 14a-8(j) notices (the SEC's list; the official record of planned exclusions
 - Review: data, content and securities wording R1 72, R2 87 PASS (`docs/reviews/2026-11-26 safety asks and listed labs R1-R2.md`).
 
 ## Plan an engagement (`#planner`)
+
+Opens with two choices only (owner, 2026-12-10): company (type to search, `companySearch` in app.js) and effect of AI (`#pl-area`, the Effects of AI areas). The effect brings up its asks, or picks the only one; the organization box, plan, save/share card and Next link appear once there is a plan. No ask covers AI safety and alignment yet, and the page says so. The shortlist is off (`SHORTLIST_ON` in planner.js).
 
 **Public opinion (data/public_opinion.json, 2026-11-27):** 18 polls across 11 asks, each figure checked against the pollster's own page (data review R1 88 PASS); `fit_note` where a poll only partly matches the ask; `not_found` lists AI sold to oil and gas (no poll). The UI session's "Where to focus" card reads it; planner.js is the UI session's until they push.
 

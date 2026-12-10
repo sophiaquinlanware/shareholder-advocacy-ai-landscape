@@ -4,13 +4,18 @@ import { expect, test } from "@playwright/test";
 async function open(page, query = "") {
   await page.goto(`/index.html${query}#planner`);
   await page.waitForLoadState("networkidle");
-  await page.waitForSelector("#pl-out h3, #pl-out .pl-empty");
+  await page.waitForSelector("#pl-co-q");
 }
 
 test("the planner opens blank, and a plan shows its parts", async ({ page }, info) => {
   await open(page);
   await expect(page.locator("#pl-co")).toHaveValue("");
-  await expect(page.locator(".pl-empty")).toBeVisible();
+  // Only two choices at first (owner, 2026-12-10): company, then effect of AI. The rest appears as it becomes useful.
+  await expect(page.locator("#pl-co-q")).toBeVisible();
+  await expect(page.locator("#pl-area")).toBeVisible();
+  for (const id of ["#pl-ask", "#pl-mine-q", "#pl-h-share", "#pl-next", "#pl-noask"])
+    await expect(page.locator(id)).toBeHidden();
+  await expect(page.locator("#pl-out")).toBeEmpty();
   await open(page, "?plan=microsoft~ask-dc-climate-energy");
   await expect(page.locator("#tab-planner h2")).toHaveText("Plan an engagement");
   for (const h of ["#pl-h-time", "#pl-h-rec", "#pl-h-who", "#pl-h-ideas"]) await expect(page.locator(h)).toBeVisible();
@@ -24,7 +29,10 @@ test("changing the company or ask redraws the plan and keeps it in the address",
   await page.fill("#pl-co-q", "alphabet");
   await page.press("#pl-co-q", "Enter");
   await expect(page.locator("#pl-co-q")).toHaveValue("Alphabet (GOOGL)");
+  await page.selectOption("#pl-area", "physical-footprint");
+  await expect(page.locator("#pl-ask option")).toHaveCount(4); // the blank option and this effect's three asks
   await page.selectOption("#pl-ask", "ask-dc-water");
+  for (const id of ["#pl-mine-q", "#pl-h-share", "#pl-next"]) await expect(page.locator(id)).toBeVisible();
   await expect(page.locator("#pl-h-time")).toContainText("Alphabet");
   await expect(page).toHaveURL(/plan=alphabet~ask-dc-water/);
 });
@@ -113,6 +121,7 @@ test("where to focus shows a sourced poll for the ask, and the not-found note wh
   const polls = page.locator("#pl-out .pl-focus .pl-poll");
   await expect(polls.first()).toContainText("79%");
   await expect(polls.first().locator("a.src")).toHaveAttribute("href", /^https:\/\//);
+  await page.selectOption("#pl-area", "customer-use");
   await page.selectOption("#pl-ask", "ask-ai-fossil-fuels");
   await expect(page.locator("#pl-out .pl-focus")).toContainText("No poll found");
 });
@@ -211,4 +220,28 @@ test("type a company by name, ticker or a brand it owns; an unclear entry says s
   await expect(note).toHaveText("No company by that name on this site.");
   await expect(pick).toHaveValue("meta-platforms");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("an effect with one ask opens its plan at once; one with no ask says so", async ({ page }) => {
+  await open(page);
+  await page.fill("#pl-co-q", "amazon");
+  await page.press("#pl-co-q", "Enter");
+  await page.selectOption("#pl-area", "work-economy");
+  await expect(page.locator("#pl-ask")).toHaveValue("ask-ai-workforce");
+  await expect(page.locator("#pl-h-focus")).toContainText("at Amazon");
+  await page.selectOption("#pl-area", "frontier-safety");
+  await expect(page.locator("#pl-noask")).toBeVisible();
+  await expect(page.locator("#pl-h-focus")).toHaveCount(0);
+  await expect(page.locator("#pl-h-share")).toBeHidden();
+});
+
+test("a link or refresh with only a company leaves the ask for the reader to choose", async ({ page }) => {
+  await open(page, "?plan=alphabet");
+  await expect(page.locator("#pl-co-q")).toHaveValue("Alphabet (GOOGL)");
+  await expect(page.locator("#pl-ask")).toHaveValue("");
+  await page.selectOption("#pl-area", "physical-footprint");
+  await page.reload();
+  await expect(page.locator("#pl-area")).toHaveValue("physical-footprint");
+  await expect(page.locator("#pl-ask")).toHaveValue("");
+  await expect(page.locator("#pl-h-focus")).toHaveCount(0);
 });
