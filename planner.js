@@ -12,7 +12,8 @@
   const median = (v) => { if (!v.length) return null; const s = [...v].sort((a, b) => a - b), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const fmtMonth = (ym) => { const [y, m] = String(ym || "").split("-"); return m ? `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+m - 1]} ${y}` : String(ym || ""); };
   const pct = (x) => (x == null ? "" : `${Math.round(x * 10) / 10}%`);
-  const money = (usd) => (usd < 1e6 ? "under $1M" : `$${Math.round(usd / 1e6).toLocaleString("en-US")}M`);
+  // Same wording as the value chain: "$335.1 billion", "$4.2 billion", "$420 million".
+  const money = (usd) => (usd < 1e6 ? "under $1 million" : usd >= 1e9 ? `$${Number((usd / 1e9).toFixed(1)).toLocaleString("en-US")} billion` : `$${Math.round(usd / 1e6)} million`);
   // A deadline marked open when the data was built may have passed since.
   const today = () => (window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10)); // in the deadline time zone, not UTC
   const deadlineOpen = (c) => c.next_proposal_deadline_status === "open" && String(c.next_proposal_deadline || "") >= today();
@@ -86,7 +87,7 @@
       if (idx.critical.has(p.id)) x.crit += 1;
       // Highest support leaves out filings from filers critical of ESG, as the record below does.
       if (p.support_pct != null && !idx.critical.has(p.id)) x.best = Math.max(x.best ?? 0, p.support_pct);
-      if (p.status === "upcoming") x.up = true;
+      if (p.status === "upcoming" && !(window.voteHeld && window.voteHeld(p))) x.up = true;
       cell.set(k, x);
     });
     const totals = new Map(D.asks.map((a) => [a.id, D.proposals.filter((p) => p.ask_id === a.id).length]));
@@ -207,7 +208,7 @@
     const best = voted.slice().sort((a, b) => b.support_pct - a.support_pct)[0];
     const cos = [...new Set(all.map((p) => p.company))];
     const thr = window.RULES && window.RULES.RESUBMISSION_THRESHOLDS;
-    const row = (p) => `<li><strong>${esc(p.company)}</strong> ${esc(p.year)}: ${esc(p.title)}${p.reviewed === false ? ` <span class="unverified">found automatically in the SEC record, not yet reviewed</span>` : ""} · ${esc(p.status)}${p.support_pct != null ? ` · ${esc(p.support_pct)}%` : ""}${idx.critical.has(p.id) ? ` <span class="ticker">filed by a filer critical of ESG</span>` : ""}${src(p.results_url || p.proxy_url || p.source_url, p.results_url ? "results" : p.proxy_url ? "proxy" : "source")}</li>`;
+    const row = (p) => `<li><strong>${esc(p.company)}</strong> ${esc(p.year)}: ${esc(p.title)}${p.reviewed === false ? ` <span class="unverified">found automatically in the SEC record, not yet reviewed</span>` : ""} · ${esc(window.statusLabel ? window.statusLabel(p).toLowerCase() : p.status)}${p.support_pct != null ? ` · ${esc(p.support_pct)}%` : ""}${idx.critical.has(p.id) ? ` <span class="ticker">filed by a filer critical of ESG</span>` : ""}${src(p.results_url || p.proxy_url || p.source_url, p.results_url ? "results" : p.proxy_url ? "proxy" : "source")}</li>`;
     const critNote = crit.length ? ` ${plural(crit.length, "filing")} came from ${crit.length === 1 ? "a filer" : "filers"} critical of ESG and ${crit.length === 1 ? "is" : "are"} left out of the support figures${voted.length ? "" : ", which leaves no vote to summarize"}.` : "";
     return `<section class="pl-card" aria-labelledby="pl-h-rec"><h3 id="pl-h-rec">How this ask has gone</h3>
       <p>${all.length ? `Filed ${plural(all.length, "time")} at ${plural(cos.length, "company", "companies")} in this dataset since ${Math.min(...all.map((p) => p.year))}${voted.length ? `; median support ${pct(med)} across ${plural(voted.length, "vote")}${best ? `, highest ${pct(best.support_pct)} at ${esc(best.company)} ${esc(best.year)}` : ""}` : ""}.${critNote}` : "Not filed at any company in this dataset."}</p>
@@ -221,7 +222,7 @@
   // ---------- Timing and rights ----------
   function timing(c) {
     const t = tick(c);
-    const upcoming = D.proposals.filter((p) => p.company === t && p.status === "upcoming");
+    const upcoming = D.proposals.filter((p) => p.company === t && p.status === "upcoming" && !(window.voteHeld && window.voteHeld(p)));
     const route = c.route_status ? { open: "Still open", narrowing: "Narrowing", closed: "Closed" }[c.route_status] || c.route_status : null;
     const ties = ((D.valueChain && D.valueChain.all_ties) || []).filter((x) => x.from === c.id && x.kind === "lab tie").slice(0, 5);
     // Rule numbers keep their case under the uppercase label style ("Rule 14a-8", not "14A-8").
@@ -256,7 +257,7 @@
   function tools(c, ask) {
     if (c.shareholder_route !== "US proxy rules apply" || !window.PLANNER_TOOLS) return "";
     const t = tick(c);
-    const up = D.proposals.filter((p) => p.company === t && p.ask_id === ask && p.status === "upcoming").map((p) => `${p.title} (${fmt(p.meeting_date)})`).join("; ");
+    const up = D.proposals.filter((p) => p.company === t && p.ask_id === ask && p.status === "upcoming" && !(window.voteHeld && window.voteHeld(p))).map((p) => `${p.title} (${fmt(p.meeting_date)})`).join("; ");
     return `<div class="pl-grid"><div class="pltools-slot" data-kind="forecast" data-co="${esc(t)}" data-ask="${esc(ask)}" data-name="${esc(c.name)}" data-upcoming="${esc(up)}"></div><div class="pltools-slot" data-kind="designer" data-ask="${esc(ask)}"></div></div>`;
   }
 
@@ -589,7 +590,7 @@
   };
   function build(el, data) {
     init(data);
-    const soon = D.proposals.filter((p) => p.status === "upcoming" && p.meeting_date).sort((a, b) => a.meeting_date.localeCompare(b.meeting_date))[0];
+    const soon = D.proposals.filter((p) => p.status === "upcoming" && p.meeting_date && p.meeting_date >= today()).sort((a, b) => a.meeting_date.localeCompare(b.meeting_date))[0];
     const askCount = new Map(); D.proposals.forEach((p) => p.ask_id && askCount.set(p.ask_id, (askCount.get(p.ask_id) || 0) + 1));
     const topAsk = [...askCount.entries()].sort((a, b) => b[1] - a[1])[0];
     const fromUrl = (new URLSearchParams(location.search).get("plan") || "").split("~").map((s) => { try { return decodeURIComponent(s); } catch (e) { return ""; } });

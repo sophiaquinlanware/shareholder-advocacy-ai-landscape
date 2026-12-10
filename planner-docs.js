@@ -54,7 +54,7 @@
     const votedHere = here.filter((p) => p.support_pct != null && !crit(p));
     const best = votedAll.slice().sort((a, b) => b.support_pct - a.support_pct)[0] || null;
     const model = (here.find((p) => p.plain_summary) || all.filter((p) => p.plain_summary && !crit(p)).sort((a, b) => (b.support_pct ?? -1) - (a.support_pct ?? -1))[0]) || null;
-    const upcoming = D.proposals.filter((p) => p.company === t && p.status === "upcoming" && p.meeting_date).sort((a, b) => a.meeting_date.localeCompare(b.meeting_date));
+    const upcoming = D.proposals.filter((p) => p.company === t && p.status === "upcoming" && p.meeting_date && !(window.voteHeld && window.voteHeld(p))).sort((a, b) => a.meeting_date.localeCompare(b.meeting_date));
     const meeting = upcoming[0] ? upcoming[0].meeting_date : null;
     const exempt = idx.acts.filter((a) => /exempt solicitation/.test(a.type) && a.prop.company === t && a.prop.ask_id === ask);
     const coNode = D.graph.nodes.find((n) => n.type === "company" && (n.ticker === t || n.id === "co-" + t));

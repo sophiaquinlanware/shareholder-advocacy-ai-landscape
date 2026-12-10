@@ -45,6 +45,12 @@ window.yearSpan = (isos) => {
 
 const STATUS_LABEL = { open: "Still open", narrowing: "Narrowing", closed: "Closed", pending: "Being verified" };
 const PROPOSAL_STATUS = { voted: "Voted", upcoming: "Upcoming", withdrawn: "Withdrawn", excluded: "Excluded" };
+// A proposal still marked upcoming after its meeting date: the vote was held and the weekly refresh has not yet
+// read the result (the company files it on Form 8-K within four business days). Shown as such, not as upcoming.
+const voteHeld = (p) => p.status === "upcoming" && !!p.meeting_date && p.meeting_date < (window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10));
+const statusLabel = (p) => (voteHeld(p) ? "Vote held, result not yet filed" : PROPOSAL_STATUS[p.status] || p.status);
+window.voteHeld = voteHeld;
+window.statusLabel = statusLabel;
 
 // "topic" on proposals carries what the proposal asks about: the Effects of AI areas, as categories in
 // data/asks.json (owner, 2026-11-30: the topic filter matches the Effects of AI sections). One spelling across files.
@@ -340,7 +346,7 @@ function drawCompany(key) {
       <td class="nowrap">${p.meeting_date ? esc(fmtDate(p.meeting_date, true)) : `${esc(p.year)}`}</td>
       <td>${esc(p.title)}${p.results_url ? src(p.results_url, "results") : p.proxy_url ? src(p.proxy_url, "proxy") : p.source_url ? src(p.source_url) : ""}${(p.status === "withdrawn" || p.status === "excluded") ? `<div class="reason"><strong>Reason:</strong> ${p.status_reason ? esc(p.status_reason) + src(p.status_source_url) : "Reason not yet recorded."}</div>` : ""}${evidenceFor(p)}</td>
       <td>${p.proponent && !/UNVERIFIED/.test(p.proponent) ? esc(p.proponent) : `<span class="ticker">not recorded</span>`}</td>
-      <td><span class="pill st-${esc(p.status)}">${esc(PROPOSAL_STATUS[p.status] || p.status)}</span>${p.status === "upcoming" && boardRec(p) ? `<div class="ticker">Board: ${esc(boardRec(p))}</div>` : ""}</td>
+      <td><span class="pill st-${esc(voteHeld(p) ? "held" : p.status)}">${esc(statusLabel(p))}</span>${p.status === "upcoming" && !voteHeld(p) && boardRec(p) ? `<div class="ticker">Board: ${esc(boardRec(p))}</div>` : ""}</td>
       <td class="num">${p.support_pct != null ? `${esc(p.support_pct)}%${fnMark(notes, p)}${p.results_url ? "" : `<div class="note">Vote-results filing not recorded</div>`}` : ""}</td></tr>`).join("");
 
   document.getElementById("co-body").innerHTML = `
@@ -449,7 +455,7 @@ function renderFeed() {
         const auto = p.reviewed === false ? ` <span class="unverified">found automatically in the SEC record, not yet reviewed</span>` : "";
         return `<span class="feed-t">${esc(p.title)}</span>${auto}${links}<div class="ticker">${filerOf(p)}</div><div>${topicTag(p.topic)}</div>${reason}${evidenceFor(p)}`;
       } },
-    { key: "status", label: "Status", render: (p) => `<span class="pill st-${esc(p.status)}">${esc(PROPOSAL_STATUS[p.status] || p.status)}</span>` },
+    { key: "status", label: "Status", render: (p) => `<span class="pill st-${esc(voteHeld(p) ? "held" : p.status)}">${esc(statusLabel(p))}</span>` },
     { key: "support", label: "Support", sortValue: (p) => (p.support_pct == null ? -1 : p.support_pct), cls: "num",
       render: (p) => {
         if (p.support_pct == null) return "";

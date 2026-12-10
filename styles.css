@@ -132,6 +132,7 @@ td.wide { min-width: 300px; }
 .pill.pending { border-color: var(--control-edge); color: var(--ink-soft); }
 .pill.st-voted { border-color: var(--control-edge); }
 .pill.st-upcoming { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.pill.st-held { border-style: dashed; border-color: var(--control-edge); color: var(--ink-soft); }
 .pill.st-withdrawn { border-style: dashed; }
 .pill.st-excluded { background: var(--ink); color: #ffffff; }
 
@@ -795,8 +796,13 @@ button:active:not([disabled]) { transform: scale(.98); }
 /* Marks key on one line on wide screens (owner, 2026-11-26: "make these marks all on the same plane"). */
 @media (min-width: 900px) {
   .net-marks { flex-wrap: nowrap; max-width: 100%; min-width: 0; overflow-x: auto; }
-  .net-marks .leg.static { white-space: nowrap; }
+  .net-marks .leg.static { white-space: nowrap; flex: none; }
 }
+/* Mark swatches never shrink away in the one-row key (they were squeezed to 0 px wide). */
+.net-marks .mark-swatch { flex: none; width: 24px; height: 18px; }
+/* Each mark anchors its screen-reader text, so that text never widens the page past the scrolling strip. */
+.net-marks { position: relative; }
+.net-marks .leg.static { position: relative; }
 
 
 /* ---------- Scenario modelling (sim.js): your plans as cards, five questions, the role-play ---------- */
@@ -1643,7 +1649,14 @@ p.bd-oneline { max-width: none; }
 .cv-sw-gap { display: inline-block; width: 14px; height: 12px; background: #fbd5b5; vertical-align: -1px; margin-right: 4px; }
 .cv-sw-scale { display: inline-flex; gap: 1px; margin-right: 4px; vertical-align: -1px; }
 .cv-sw-scale i { width: 12px; height: 12px; background: color-mix(in oklab, #e4ecf8, #1f4e98 calc(var(--d) * 100%)); }
-@media (max-width: 640px) { .cv-heat .cv-area { white-space: normal; } .cv-heat td.cv-c { width: 44px; } }
+/* Phone: four 40 px columns leave the names ~170 px, so the whole heatmap fits without sideways scrolling. */
+@media (max-width: 640px) {
+  .cv-heat .cv-area { white-space: normal; font-size: 12px; line-height: 1.25; display: inline-block; padding: 2px 0; }
+  .cv-heat th, .cv-heat td { padding: 0 3px; line-height: 1.25; }
+  .cv-heat td.cv-c { width: 40px; min-width: 40px; }
+  .cv-heat thead th { font-size: 10.5px; line-height: 1.2; vertical-align: bottom; }
+  .cv-heat .cv-standc { width: 12px; padding: 0 2px; }
+}
 /* Lined up with the section headings above it, with no inset (owner, 2026-12-09). */
 .fig.pw-so { margin: 0 0 var(--s-4, 24px); padding-left: 0; padding-right: 0; border: 0; background: none; box-shadow: none; }
 .pw-co-meta { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; white-space: nowrap; }
@@ -1788,3 +1801,10 @@ p.bd-oneline { max-width: none; }
 .tp-tlist li { padding: 8px 0; border-top: 1px solid var(--line); }
 .tp-kind { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 4px; }
 .tp-target { margin: 3px 0; font-weight: 600; color: var(--blue-1); }
+/* Value chain reading guide folded under one line (owner, 2026-12-10: less text above the chart). */
+.vc-guide { margin: 4px 0 8px; font-size: 13px; }
+.vc-guide summary { cursor: pointer; color: var(--ink-soft); }
+.vc-tapnote { margin: 8px 0 2px; flex-basis: 100%; }
+.vc-guide { flex-basis: 100%; }
+/* The graph's count line reads as the second line of its 13 px subhead, at the same width (it wrapped narrower before). */
+#net-intro { font-size: 13px; max-width: none; margin: 2px 0 var(--s-2); }
