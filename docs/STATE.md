@@ -37,7 +37,7 @@ From the Granola meeting with Trillium. **Status evidence:** `scripts/status_evi
 - **Past votes still marked upcoming:** `voteHeld(p)` in app.js. A proposal whose meeting date has passed but whose result is not yet read reads "Vote held, result not yet filed" (proposals table, planner, company profile "Last meeting"), and is left out of "next ballot" lists. The data is not changed; the weekly refresh sets the result.
 - **Graphs:** column headings never overlap (short forms, then pushed apart); the Marks key uses short labels with the full sentence as tooltip and screen-reader text; the count line under the subhead matches it.
 - **Scenario modelling** (separate session, plan docs/plans/2026-12-10-scenario-modelling-rebuild.md): opens on your plans; five investor questions with stated tests or limits, then an agent role-play brief per actor; "Model this" on every Prediction board card. Polish notes sent to that session (intro says five questions above six sections; "15% bar" label on its line; "Clears the 15% bar 12 of 18 past misses" wording); check whether they landed.
-- **Removed:** "What the data shows" cards; the separate Upcoming deadlines view.
+- **Removed:** "What the data shows" cards; the separate Upcoming deadlines view; the planner's support range card and "Log your own forecast" (the range, backtest and dual-class floor are in Scenario modelling Q1; the planner keeps "How likely is this to pass?" with a link).
 - **Open questions to the owner:** whether to get an Alpha Vantage key. The Andrea emails are Gmail drafts, not sent.
 
 ## Site-wide decisions in force
