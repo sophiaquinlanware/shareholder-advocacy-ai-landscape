@@ -41,15 +41,6 @@ test("the planner shows the ladder for the chosen ask and the SEC's role in excl
   await expect(time).toContainText("$2,000 of shares held for 3 years");
 });
 
-test("the simulator's exclusion setting names the first season without SEC review", async ({ page }) => {
-  await open(page, "/index.html#simulate");
-  await expect(page.locator("#sim-status")).toContainText(/updated below|unchanged/);
-  await expect(page.locator('#sim-settings select[data-s="exclRegime"]')).toHaveValue("latest");
-  await expect(page.locator('#sim-settings select[data-s="exclRegime"] option').first()).toContainText(
-    "did not review most exclusions",
-  );
-});
-
 test("fund family votes are a fold under Every AI proposal, not a tab", async ({ page }) => {
   await open(page, "/index.html#votes");
   await expect(page.locator("#tabbtn-votes")).toHaveCount(0);

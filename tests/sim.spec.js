@@ -26,98 +26,90 @@ test("sections run from context to planning, each pointing to the next", async (
   await expect(page.locator("#tab-planner")).toBeVisible();
 });
 
-test("a plan from the planner runs as a scenario with labelled results", async ({ page }) => {
-  await open(page, "/index.html?plan=microsoft~ask-ai-oversight-reporting#simulate");
-  await expect(page.locator("#tab-simulate h2")).toHaveText("Scenario modelling");
-  await expect(page.locator('#sim-plans select[data-f="co"]').first()).toHaveValue("MSFT");
-  await page.locator("#sim-run").click();
-  await expect(page.locator("#sim-status")).toContainText(/updated below|unchanged/);
-  await expect(page.locator("#sim-out")).toContainText("Not a forecast; not advice.");
-  await expect(page.locator("#sim-out")).toContainText(
-    "Microsoft, Board oversight and AI transparency reporting: commits by",
-  );
-  await expect(page.locator("#sim-chart svg.sim-svg")).toBeVisible();
-  // "One run" and "The field" are closed by default (module audit, 2026-11-27); open them to check.
-  // The results can redraw once more just after a run (the planner's plan arriving), which closes the fold, so open
-  // it until it stays open.
-  const runFold = page.locator("details.sim-more", { has: page.locator("#sim-h-log") });
-  await expect(async () => {
-    if (!(await runFold.evaluate((d) => d.open))) await runFold.locator("summary").click();
-    await expect(page.locator(".sim-log li").first()).toBeVisible({ timeout: 1000 });
-  }).toPass({ timeout: 10000 });
-  await page.locator("#sim-field-box > summary").click();
-  // The field moves back to a recorded season.
-  await page.locator("#sim-season").fill("2024");
-  await expect(page.locator("#sim-field")).toContainText("Recorded season 2024");
-});
+// Owner, 2026-12-10: Scenario modelling tests the plans you made in Plan an engagement; no form to re-enter them.
+async function seedPlans(page, plans) {
+  await page.goto("/index.html#start");
+  await page.evaluate((p) => {
+    localStorage.setItem("planner-plans-v1", JSON.stringify(p));
+    sessionStorage.clear();
+  }, plans);
+}
 
-test("plans compare side by side, and the same plan gives the same result", async ({ page }) => {
-  await open(page, "/index.html?plan=amazon~ask-dc-climate-energy#simulate");
-  await expect(page.locator("#sim-status")).toContainText(/updated below|unchanged/);
-  await page.locator("#sim-addplan").click();
-  await page.locator("#sim-run").click();
-  await expect(page.locator("#sim-status")).toContainText(/updated below|unchanged/);
-  const cards = page.locator("#sim-out .pl-grid .pl-card");
-  await expect(cards).toHaveCount(2);
-  const a = await cards.nth(0).locator("li").first().innerText();
-  const b = await cards.nth(1).locator("li").first().innerText();
-  expect(a).toBe(b);
-});
-
-test("the ranking lists company-and-ask pairs and adds one to the plan", async ({ page }) => {
-  test.setTimeout(60000);
+test("the view opens on your saved plans, with no form to re-enter them", async ({ page }) => {
+  await seedPlans(page, [
+    { co: "microsoft", ask: "ask-ai-oversight-reporting", mine: "", saved: "2026-12-10" },
+    { co: "amazon", ask: "ask-dc-climate-energy", mine: "", saved: "2026-12-09" },
+  ]);
   await open(page, "/index.html#simulate");
-  await page.locator("#sim-sweep").click();
-  await expect(page.locator("#sim-sweep-out table tbody tr")).toHaveCount(12, { timeout: 45000 });
-  await page.locator("#sim-sweep-out [data-co]").first().click();
-  await expect(page.locator("#sim-plans .sim-plan").first().locator(".sim-target")).toHaveCount(2);
+  await expect(page.locator("#tab-simulate h2")).toHaveText("Scenario modelling");
+  await expect(page.locator("#sim-list .sim-card")).toHaveCount(2);
+  await expect(page.locator("#sim-list .sim-card").first()).toContainText("Microsoft");
+  await expect(page.locator("#tab-simulate select")).toHaveCount(0);
+  await expect(page.locator("#sim-test")).toBeEmpty();
 });
 
-test("the planner hands its company and ask to the simulator", async ({ page }) => {
+test("choosing a plan shows five questions, each sourced and labelled", async ({ page }) => {
+  await seedPlans(page, [{ co: "microsoft", ask: "ask-ai-oversight-reporting", mine: "", saved: "2026-12-10" }]);
+  await open(page, "/index.html#simulate");
+  await page.locator("#sim-list [data-test]").first().click();
+  const test1 = page.locator("#sim-test");
+  await expect(test1.locator(".sim-q")).toHaveCount(6);
+  await expect(test1.locator("#sim-h-q1")).toContainText("clear the bar");
+  await expect(test1.locator("#sim-h-q1").locator("..")).toContainText("Brier score");
+  await expect(test1.locator("#sim-h-q3").locator("..")).toContainText("BlackRock");
+  await expect(test1.locator("#sim-h-q5").locator("..")).toContainText("Leading a coalition");
+  await expect(test1).toContainText("not a forecast, not advice");
+  await expect(test1.locator(".fig-src")).toHaveCount(4);
+  await expect(page.locator("#sim-list .sim-card-on")).toHaveCount(1);
+});
+
+test("Test this plan in the planner saves the plan and opens it here", async ({ page }) => {
+  await seedPlans(page, []);
   await open(page, "/index.html?plan=amazon~ask-dc-climate-energy#planner");
-  await page.waitForSelector("#pl-out h3, #pl-out .pl-empty");
+  await page.waitForSelector("#pl-out h3");
   await page.locator("#pl-next").click();
   await expect(page.locator("#tab-simulate h2")).toHaveText("Scenario modelling");
-  await expect(page.locator('#sim-plans select[data-f="co"]').first()).toHaveValue("AMZN");
-  await expect(page.locator('#sim-plans select[data-f="ask"]').first()).toHaveValue("ask-dc-climate-energy");
-  // A scenario is shown on arrival.
-  await expect(page.locator("#sim-out")).toContainText("Not a forecast; not advice.");
+  await expect(page.locator("#sim-h-test")).toContainText("Amazon");
+  await expect(page.locator("#sim-list .sim-card").first()).toContainText("Saved");
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("planner-plans-v1")));
+  expect(saved.map((p) => p.ask)).toContain("ask-dc-climate-energy");
 });
 
-test("a refile the rule allows is not blocked by a vote on a proposal from a filer critical of ESG", async ({
-  page,
-}) => {
+test("a refile the rule allows is not shown as blocked by a vote from a filer critical of ESG", async ({ page }) => {
   // Amazon, data center energy: 20.11% in 2025, then 18.39% and an anti-ESG 1.23% in 2026. 18.39% clears the 15% bar.
-  await open(page, "/index.html?plan=amazon~ask-dc-climate-energy#simulate");
-  await expect(page.locator("#sim-out")).toContainText("Amazon, Data center energy, emissions and costs: commits by");
-  await expect(page.locator("#sim-out .pl-grid li").first()).not.toContainText(
-    "blocked by the SEC rule at least once in 100%",
-  );
+  await seedPlans(page, [{ co: "amazon", ask: "ask-dc-climate-energy", mine: "", saved: "2026-12-10" }]);
+  await open(page, "/index.html#simulate");
+  await page.locator("#sim-list [data-test]").first().click();
+  const path = page.locator("#sim-h-q5").locator("..");
+  await expect(path.locator(".sim-path-bar").first()).not.toHaveAttribute("aria-label", /Blocked from refiling 100%/);
 });
 
-test("running the same plans again says so, and a changed plan takes the reader to the results", async ({ page }) => {
-  await open(page, "/index.html?plan=amazon~ask-dc-climate-energy#simulate");
-  await expect(page.locator("#sim-status")).toContainText("Results");
-  await page.locator("#sim-run").click();
-  await expect(page.locator("#sim-status")).toContainText("Same plans and assumptions as the last run");
-  await page.waitForFunction(() => !window.MOTION?.gliding?.());
-  await page.locator('#sim-plans input[data-f="lead"]').first().uncheck();
-  await page.locator("#sim-run").click();
-  await expect(page.locator("#sim-status")).toContainText("Results updated below");
-  await expect(page.locator("#sim-out h3").first()).toBeFocused();
-});
-
-test("the role-play brief names the plan's company, ask, facts and every actor, and opens in Claude", async ({
+test("the role-play has a brief for every actor, opens in Claude, and keeps a pasted transcript as text", async ({
   page,
 }) => {
-  await page.goto("/index.html?plan=microsoft~ask-ai-oversight-reporting#simulate");
-  await page.waitForLoadState("networkidle");
+  await seedPlans(page, [{ co: "microsoft", ask: "ask-ai-oversight-reporting", mine: "", saved: "2026-12-10" }]);
+  await open(page, "/index.html#simulate");
+  await page.locator("#sim-list [data-test]").first().click();
   const brief = page.locator("#sim-rp-brief");
   await expect(brief).toContainText("Microsoft (MSFT)");
   await expect(brief).toContainText("Board oversight and AI transparency reporting");
-  await expect(brief).toContainText("Frontier lab reached");
-  await expect(brief).toContainText("Do not give investment advice");
-  const [popup] = await Promise.all([page.waitForEvent("popup"), page.locator("#sim-rp-open").click()]);
+  for (const who of [
+    "BlackRock",
+    "Vanguard",
+    "Proxy advisors",
+    "Co-filers",
+    "Frontier lab reached",
+    "board and management",
+  ])
+    await expect(brief).toContainText(who);
+  await expect(brief).toContainText("not a prediction");
+  await expect(page.locator(".sim-actors > li")).toHaveCount(7);
+  const [popup] = await Promise.all([page.waitForEvent("popup"), page.locator('[data-rp-open="round"]').click()]);
   expect(popup.url()).toContain("claude.ai/new?q=");
   await popup.close();
+  await page.locator(".sim-paste > summary").click();
+  await page.locator("#sim-rp-text").fill("<b>Company:</b> we would engage.");
+  await page.locator("#sim-rp-save").click();
+  await expect(page.locator(".sim-transcript")).toContainText("Not data");
+  await expect(page.locator(".sim-transcript pre")).toHaveText("<b>Company:</b> we would engage.");
 });

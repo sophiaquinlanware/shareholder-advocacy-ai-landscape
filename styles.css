@@ -799,29 +799,51 @@ button:active:not([disabled]) { transform: scale(.98); }
 }
 
 
-/* ---------- Test plans over time (sim.js) ---------- */
+/* ---------- Scenario modelling (sim.js): your plans as cards, five questions, the role-play ---------- */
 .next-section { margin: 28px 0 8px; font-size: 14px; }
 .next-section a { font-weight: 500; }
-.sim-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.sim-plan { margin: 0; min-width: 0; } /* fieldsets default to min-content width; long ask names would push the page sideways */
-.sim-plan legend { font-weight: 600; padding: 0 4px; }
-.sim-plan label, .sim-grid label { display: block; margin: 6px 0; font-size: 14px; }
-.sim-plan select, .sim-grid select { width: 100%; max-width: 100%; }
-.sim-plans { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
-.sim-grid input[type="number"] { width: 5em; }
-.sim-target { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 6px; }
-.sim-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: baseline; }
-.sim-settings { margin: 12px 0; }
-.sim-field { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; }
-.sim-cell { position: relative; font-size: 11px; text-align: center; padding: 8px 2px; border-radius: 3px; border: 1px solid var(--control-edge);
-  background: color-mix(in srgb, var(--accent) calc(var(--fill) * 100%), var(--surface)); color: var(--ink);
-  box-shadow: inset 0 0 0 calc(var(--ring) * 3px) var(--ink); }
-/* Scenario cells: green up to 60% strength, so dark text keeps at least 4.5:1 on every cell. */
-.sim-cell.scen { background: color-mix(in srgb, var(--scenario) calc(var(--fill) * 60%), var(--surface)); color: var(--ink); }
-.sim-cell.mine span[aria-hidden] { text-decoration: underline; text-decoration-thickness: 2px; }
-.sim-log { font-size: 13px; padding-left: 20px; max-height: 360px; overflow: auto; }
-.sim-log li { margin: 2px 0; }
-.sim-log li.strong { font-weight: 600; }
+.sim-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--control-edge); }
+/* Your plans: cards like the Prediction board's, two or three across; the plan being tested is ringed in blue. */
+.sim-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+.sim-cards .sim-card { margin: 0; border-left: 4px solid var(--blue-1); border-radius: 0 var(--radius) var(--radius) 0; }
+.sim-card h3 { margin: 6px 0; font-size: 16px; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.sim-card-on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.sim-pill-open { background: var(--surface); color: var(--ink); border: 1px dashed var(--control-edge); }
+.sim-card-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 0; }
+.sim-test-head { margin: 28px 0 8px; }
+.sim-test-head h3 { font-size: 20px; margin: 0 0 4px; }
+.sim-q h3 { display: flex; align-items: baseline; gap: 10px; }
+.sim-qn { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; }
+.sim-svg { display: block; max-width: none; height: auto; }
+.sim-row-on th, .sim-row-on td { background: var(--accent-soft); }
+/* Horizontal bars inside a table cell: FOR share (blue) and stake (lighter blue). */
+.sim-bar { display: inline-block; width: 90px; height: 10px; background: var(--accent-soft); vertical-align: middle; margin-right: 6px; }
+.sim-bar i { display: block; height: 100%; }
+.sim-bar-for { background: var(--accent); }
+.sim-bar-own { background: var(--blue-mid); }
+.sim-fam th[scope="row"], .sim-q table th[scope="row"] { font: 500 14px/1.4 var(--sans); text-transform: none; letter-spacing: normal; color: var(--ink); }
+/* Question 5: one stacked bar per season, alone and leading a coalition (scenario greens; grey for the rule's block). */
+.sim-paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px 28px; }
+.sim-path-h { margin: 0 0 6px; font-size: 13px; color: var(--ink-soft); }
+.sim-path-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.sim-path-y { flex: none; width: 3em; font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.sim-path-bar { flex: 1; display: flex; height: 22px; border: 1px solid var(--control-edge); }
+.sim-path-bar i { display: block; height: 100%; }
+.sim-st-commit { background: var(--scenario); }
+.sim-st-voteOk { background: var(--scenario-2); }
+.sim-st-voteLow { background: var(--scenario-soft); }
+.sim-st-excluded { background: var(--blue-light); }
+.sim-st-blocked { background: var(--ink-soft); }
+.sim-st-none { background: var(--surface); }
+.sim-actors { list-style: none; padding: 0; margin: 8px 0; }
+.sim-actors > li { padding: 8px 0; border-top: 1px solid var(--line); }
+.sim-actors .ticker { display: block; }
+.sim-actor-do { display: inline-flex; gap: 12px; margin-top: 4px; }
+.sim-rp-round { margin: 8px 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); }
+.sim-rp-round h4 { margin: 0 0 4px; }
+.sim-paste textarea { display: block; width: 100%; max-width: 80ch; font: 14px/1.5 var(--sans); margin: 4px 0 8px; }
+.sim-transcript { border: 1px dashed var(--control-edge); border-radius: var(--radius); padding: 10px 12px; max-width: 80ch; }
+.sim-transcript pre { white-space: pre-wrap; font: 13px/1.5 var(--sans); margin: 4px 0 0; }
 
 /* Figure frame (owner, 2026-11-26: every chart screenshot-ready): title, subtitle with measure, count and years,
    key, chart, source line naming the site, all inside one box. */
@@ -887,10 +909,6 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 .cp-states li.cp-escalation::before { background: var(--ink); border-radius: 0; }
 .sim-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink-soft); margin: 0 0 8px; }
 .sim-key span { display: inline-flex; align-items: center; gap: 6px; }
-/* A run that redrew the results marks them briefly (not when motion is reduced). */
-@keyframes sim-updated { from { box-shadow: 0 0 0 3px var(--scenario); } to { box-shadow: 0 0 0 0 transparent; } }
-.sim-updated { animation: sim-updated 1.6s ease-out 1; }
-@media (prefers-reduced-motion: reduce) { .sim-updated { animation: none; outline: 2px solid var(--scenario); outline-offset: 2px; } }
 /* Key docked on the left of the band (owner, 2026-11-26: it should not block the graph; the graph moves to fit
    beside it). The panel fills the band's height above the button, one column, scrolling if it must. */
 @media (min-width: 900px) {
@@ -929,7 +947,6 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 /* The ask designer's spectrum is a reading aid, not buttons: plain text steps with the main one marked. */
 .pt-spectrum { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 8px 0; font-size: 13px; color: var(--ink-soft); }
 .pt-spectrum li.on { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.sim-inuse { display: inline-block; font-size: 13px; color: var(--scenario); font-weight: 500; margin-top: 4px; }
 /* Anything marked hidden stays hidden, whatever display a class gives it (the "View as" row showed through). */
 [hidden] { display: none !important; }
 /* Causal map across the whole screen, like the network band (owner, 2026-11-26): the chart, time bar and year strip
@@ -1112,9 +1129,6 @@ button.bd-btn { border: 0; font: inherit; font-weight: 500; cursor: pointer; }
   #net-play.glow { animation: play-glow 1.6s ease-in-out 3; }
   @keyframes play-glow { 50% { box-shadow: 0 0 0 6px rgba(31, 78, 152, .10), 0 0 24px rgba(31, 78, 152, .6); } }
 }
-/* Collapsed model-checking sections in Test plans over time (module audit, 2026-11-27) */
-details.sim-more > summary { cursor: pointer; list-style: revert; }
-details.sim-more > summary h3 { display: inline; margin: 0; }
 
 /* Stage table: decision figures, not shading. */
 .vc-stage-t td, .vc-stage-t th { vertical-align: top; }
@@ -1289,11 +1303,6 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 .pl-focus-grid li.pl-poll { display: list-item; }
 .pl-focus-grid ul + a, .pl-focus-grid ul + .ticker { display: inline-block; margin-top: 2px; }
 
-/* Support over time: play and scrub through seasons (owner, 2026-11-27). */
-.sim-play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 4px 0 10px; }
-.sim-play label { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
-.sim-play input[type="range"] { width: 220px; accent-color: #e8590c; }
-.sim-read { flex: 1 1 100%; margin: 0; font-size: 13px; color: var(--ink); min-height: 1.5em; }
 .pl-controls label input[type="search"] { flex: none; height: auto; }
 .pl-poll { display: block; margin: 0 0 8px; }
 .pl-poll .note { display: block; margin-top: 2px; }
