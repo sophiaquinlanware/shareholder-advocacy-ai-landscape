@@ -407,7 +407,7 @@
       <div class="lab-waffle-pair"></div>
       <div class="lab-support"><p class="pw-label">Average support for AI proposals by year</p><ol>${S.support.map((s) => `<li><span>${s.year}</span><span class="lab-sbar" style="--w:${s.mean * 4}px"></span><span>${s.mean}% <span class="ticker">${s.n} votes</span></span></li>`).join("")}</ol></div>
       <p class="note">How to read: compare the two grids. Where the left is larger, the three managers together hold more of the company than AI proposals there have won in votes. This sets a stake beside a result; it does not show how any manager voted; the fund family vote records under ${a("#votes", "Advocacy proposals")} show that. Support is votes for over votes for and against; proposals lead-filed by filers critical of ESG are left out, as elsewhere on the site.</p>
-      ${src(`SEC Form 13F filings and company 10-K/10-Q cover pages (holdings); this site's AI proposal records (support); lab ownership from ${a("#pathways", "Routes to each lab")}.`)}`;
+      ${src(`SEC Form 13F filings and company 10-K/10-Q cover pages (holdings); this site's AI proposal records (support); lab ownership from ${a("#pathways", "Routes to labs")}.`)}`;
     draw(first);
     box.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => {
       box.querySelectorAll("[data-t]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));

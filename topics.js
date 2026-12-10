@@ -67,7 +67,7 @@
         ${ak ? `<ul class="tp-list">${ak}</ul><p class="tp-go"><a href="#tracker">Each filing and its result, in Proposal network</a></p>` : `<p class="note">No recurring shareholder ask covers this yet in this dataset.</p>`}
         ${al ? `<h6>Safety asks for frontier labs</h6><ul class="tp-list">${al}</ul>` : ""}
         ${ef.company_levers ? `<p class="note">${esc(ef.company_levers)}</p>` : ""}
-        ${ev ? `<details class="tp-ev"><summary>Evidence of this effect (${(ef.evidence || []).length})</summary><ul class="tp-list">${ev}</ul></details>` : ""}`;
+        ${ev ? `<details class="tp-ev"><summary>Evidence of this effect</summary><ul class="tp-list">${ev}</ul></details>` : ""}`;
     };
     // Two views (owner, 2026-11-30): Topics, one box per area of responsible AI with its effects as chips, for
     // learning the field (a chip opens that effect's record); then Gaps, the governance coverage view (coverage.js),
@@ -79,8 +79,7 @@
     const targets = (a) => {
       const g = ASKS[a.id];
       if (!g || !(g.items || []).length) return "";
-      const n = g.items.filter((i) => i.target).length;
-      return `<details class="fold tp-targets"><summary>Asks and targets (${g.items.length}${n ? `, ${n} with a number or date` : ""})</summary>
+      return `<details class="fold tp-targets"><summary>Asks and targets</summary>
         <ul class="tp-tlist">${g.items.map((i) => `<li><span class="tp-kind">${esc(KIND[i.kind] || i.kind)}</span> <strong>${esc(i.ask)}</strong>${i.target ? `<div class="tp-target">Target: ${esc(i.target)}</div>` : ""}
           <div class="ticker">${esc(i.by)}. <a href="${esc(i.source_url)}" rel="noopener" target="_blank">${esc(i.source_name)}</a>: “${esc(i.quote)}”${i.note ? ` ${esc(i.note)}` : ""}</div></li>`).join("")}</ul>
         ${g.thin ? `<p class="status-note">${esc(g.thin)}</p>` : ""}</details>`;

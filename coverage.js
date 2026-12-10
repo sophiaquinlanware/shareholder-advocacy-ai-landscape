@@ -72,8 +72,9 @@
         };
       }).sort((x, y) => x.stand - y.stand || x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
     }
-    // Each column on its own sequential scale: 0 is white, the column's largest count is the darkest of five steps.
-    const shade = (n, max) => (n <= 0 ? 0 : Math.min(5, 1 + Math.floor((4 * (n - 1)) / Math.max(1, max - 1))));
+    // Each column on its own scale (owner, 2026-12-09: "colour gradients ... from blue to orange with orange being gaps"):
+    // a count is a blue gradient whose depth runs from pale at 1 to deep at the column's largest count; none is orange.
+    const depth = (n, max) => (max <= 1 ? 1 : 0.15 + (0.85 * (n - 1)) / (max - 1));
     // Binding law whose penalties are not yet recorded reads "Binding law", not "no penalties".
     const tierBadge = (m) => `<span class="cv-tier cv-t${m.tier}">${m.unconfirmed ? `Binding law<span class="cv-tier-note">penalties not yet recorded</span>` : esc(TIERS[m.tier].label)}</span>`;
     const standBadge = (m) => `<span class="cv-stand cv-stand-${STAND[m.stand].cls}">${esc(STAND[m.stand].label)}</span>`;
@@ -101,16 +102,18 @@
         const label = `aria-label="${esc(m.a.label)}, ${esc(t.label)}: ${n}"`;
         const laterNote = later ? `<span class="cv-later-n">${later} not yet in force</span>` : "";
         if (t.id === "investor_action" && n > 0) {
-          const pct = Math.round((100 * n) / max[t.id]);
+          // A bar with no track behind it, so it reads as a length, not as a share of some total.
+          const pct = Math.max(8, Math.round((78 * n) / max[t.id]));
           return `<td class="cv-c cv-eng" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}>
-            <span class="cv-bar"><span class="cv-bar-fill" style="width:${pct}%"></span></span><span class="cv-n cv-eng-n">${n}</span>${laterNote}</td>`;
+            <span class="cv-barrow"><span class="cv-bar" style="width:${pct}%"></span><span class="cv-n cv-eng-n">${n}</span></span>${laterNote}</td>`;
         }
         if (n === 0) {
           const eng = t.id === "investor_action";
           return `<td class="cv-c cv-gap${t.id === "binding_law" ? " cv-gap-law" : ""}${eng ? " cv-eng" : ""}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}>
             <span class="cv-n">None</span></td>`;
         }
-        return `<td class="cv-c cv-s${shade(n, max[t.id])}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}>
+        const d = depth(n, max[t.id]);
+        return `<td class="cv-c cv-fill${d > 0.55 ? " cv-deep" : ""}" style="--d:${d.toFixed(2)}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}>
           <span class="cv-n">${n}</span>${laterNote}</td>`;
       };
       box.innerHTML = `<h3 class="cv-title">Where AI is governed, and where investors are engaged</h3>
@@ -127,7 +130,7 @@
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table">
           <thead><tr class="cv-group-h"><td colspan="2"></td><th scope="colgroup" colspan="3" class="cv-gov-h">Governance in force</th><th scope="colgroup" class="cv-eng-h">Investor engagement</th></tr>
           <tr><th scope="col">${S.rows === "effects" ? "Effect" : "Area"}</th><th scope="col" class="cv-tier-h">Where it stands</th>${TYPES.map((t) => `<th scope="col"><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.label)}</span></th>`).join("")}</tr>
-          <tr class="cv-subhead"><td></td><td>Binding law in force? Investors acting?</td><td colspan="3"><span class="cv-key-gap">None</span> no instrument of this type: a gap. Blue: darker means more, each column on its own scale, because commitments are far easier to make than laws.</td><td>Bar: shareholder proposals and investor statements.</td></tr></thead>
+          <tr class="cv-subhead"><td></td><td>Binding law in force? Investors acting?</td><td colspan="3"><span class="cv-key-gap">None</span> orange: no instrument of this type, a gap. <span class="cv-key-blue">Blue</span>: deeper means more, each column on its own scale, because commitments are far easier to make than laws.</td><td>Bar length: shareholder proposals and investor statements, longest for the row with the most.</td></tr></thead>
           <tbody>${rows.map((m) => `<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button>${m.a.area ? `<span class="ticker cv-of">${esc(m.a.area)}</span>` : ""}${tags(m)}</th><td>${standBadge(m)}</td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No ${S.rows === "effects" ? "effect" : "area"} matches.</td></tr>`}</tbody>
         </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
         <div class="cv-tip" id="cv-tip" hidden></div>
