@@ -1840,3 +1840,8 @@ p.bd-oneline { max-width: none; }
 .leg.static.mark-btn { cursor: pointer; border-color: transparent; padding: 3px 9px 3px 4px; }
 .leg.static.mark-btn:hover { border-color: var(--control-edge); }
 .leg.static.mark-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+/* Save or share: each explanation sits above its button with room between (owner, 2026-12-10: "more spacing"). */
+.pl-share-row { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.pl-share-row > p { margin: 0; }
+.pl-share-row + .pl-share-row { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }

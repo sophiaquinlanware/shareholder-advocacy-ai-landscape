@@ -246,7 +246,8 @@
   const effectAxisOn = () => state.mode === "proposals" && !state.askY && state.cfg.group > 0;
   // Columns whose node types are all hidden give up their space; the rest spread across the width.
   function activeColumns() {
-    const present = new Set(state.data.nodes.map((n) => n.kind));
+    const PR = state.postedFocus ? postedReach() || new Set() : null;
+    const present = new Set(state.data.nodes.filter((n) => !PR || n.kind === "proposal" || n.posted || PR.has(n.id)).map((n) => n.kind));
     const cols = COLUMNS.filter((c) => c.kinds.some((k) => present.has(k) && !state.hiddenKinds.has(k) && !mode().hides.has(k)));
     return cols.map((c, i) => ({ ...c, x: cols.length === 1 ? 0.5 : 0.1 + (i * 0.8) / (cols.length - 1) }));
   }
@@ -342,8 +343,9 @@
   // Each effect label sits beside the middle of its row's visible proposals, kept apart and inside the box.
   function effFollow() {
     if (!state.axis || !effectAxisOn()) return;
-    const t = state.zt || d3.zoomIdentity, H = state.size.height, V = vis();
-    const has = new Set(state.data.nodes.filter((n) => n.kind === "proposal" && V.has(n.id)).map(areaOfProposal));
+    const t = state.zt || d3.zoomIdentity, H = state.size.height;
+    // A label dims only when its row has no proposal drawn: the same test that decides whether a node is shown.
+    const has = new Set(state.data.nodes.filter((n) => n.kind === "proposal" && visible(n)).map(areaOfProposal));
     const y = (r) => Math.max(HEADER_H + 12, t.applyY(r.y * H));
     state.axis.selectAll("text.eff").attr("y", y).attr("opacity", (r) => (has.has(r.id) ? 1 : 0.45));
     state.axis.selectAll("line.eff-guide").attr("y1", y).attr("y2", y).attr("display", (r) => (t.applyY(r.y * H) < HEADER_H + 4 ? "none" : null));
@@ -1423,6 +1425,9 @@
     if (announce) document.getElementById("net-lens-status").textContent = `${mode().label} view: ${counts().shown} of ${counts().total} nodes shown${counts().extra}.`;
   }
   function baseVisible(n) {
+    // Map your engagement (owner, 2026-12-10: "just have the proposals mapped"): proposals, posted engagements and the
+    // existing companies, funds and people a post connects to; nothing else from the record.
+    if (state.postedFocus && n.kind !== "proposal" && !n.posted && !(postedReach() || new Set()).has(n.id)) return false;
     if (n.kind === "gap") { const c = state.byId.get(n.gapFor); return !!c && baseVisible(c); }
     if (n.kind === "proposal" && state.hiddenCats && state.cfg.catColor && n.category && state.hiddenCats.has(n.category)) return false;
     if (state.upto) {
@@ -1442,7 +1447,7 @@
   // With "Orphans" off, a node shows only if at least one of its links has both ends shown.
   // Everything that decides what is shown, as one string. The shown set, the index of drawn lines and the lit
   // neighbourhoods are rebuilt only when it changes, so a click or a zoom frame doesn't rescan every line.
-  const visKey = () => `${state.mode}|${state.lens}|${state.upto || ""}|${state.pstatus || ""}|${state.topic}|${state.year}|${state.cfg.catColor ? 1 : 0}|${state.cfg.orphans ? 1 : 0}|${[...state.hiddenKinds].join(",")}|${state.cfg.catColor ? [...state.hiddenCats].join(",") : ""}|${state.dataGen || 0}|${state.data.nodes.length}|${state.data.links.length}`;
+  const visKey = () => `${state.postedFocus ? "P" : ""}|${state.mode}|${state.lens}|${state.upto || ""}|${state.pstatus || ""}|${state.topic}|${state.year}|${state.cfg.catColor ? 1 : 0}|${state.cfg.orphans ? 1 : 0}|${[...state.hiddenKinds].join(",")}|${state.cfg.catColor ? [...state.hiddenCats].join(",") : ""}|${state.dataGen || 0}|${state.data.nodes.length}|${state.data.links.length}`;
   function refreshConnected() {
     const key = visKey();
     if (key === state.visKey) return;
@@ -1462,7 +1467,7 @@
   }
   // In the Proposals view a filer or company shows only when a proposal links it in (orphans never show there).
   function visible(n) {
-    return baseVisible(n) && ((state.cfg.orphans && state.mode !== "proposals") || state.connected.has(n.id));
+    return baseVisible(n) && ((state.cfg.orphans && state.mode !== "proposals") || state.connected.has(n.id) || (state.postedFocus && n.kind === "proposal"));
   }
   // The ids shown right now (kept current), for loops over every node.
   const vis = () => { refreshConnected(); return state.visSet; };
@@ -2846,7 +2851,8 @@
     if (!state) { window.netWantPostedFocus = on; return; }
     if (!!state.postedFocus === !!on) return;
     state.postedFocus = !!on;
-    if (state.drawn) applyStyles();
+    state.visKey = null;
+    if (state.drawn) { applyStyles(); regroup(); }
   };
   // The section's two tabs, Stakeholder graph and Proposals, set the graph's view (app.js).
   window.netMode = (m) => {

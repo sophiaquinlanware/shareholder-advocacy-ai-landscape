@@ -685,10 +685,14 @@
       <!-- At the end, once the plan and its draft are done (owner, 2026-12-09). -->
       <section class="pl-card" aria-labelledby="pl-h-share">
         <h3 id="pl-h-share">Save or share this plan</h3>
-        <p class="ticker pl-copy-note" id="pl-copy-note">Copies a web address for this page with your company, ask and organization already chosen. Paste it into an email to a colleague, or save it as a bookmark, to come back to this same plan. It is a link, not a file, and nothing is saved on a server. Your edits to the draft are not in the link: save the draft as a PDF or copy its text.</p>
-        <button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Copy the link to this plan</button> <span id="pl-copy-msg" class="ticker"></span>
-        <p class="ticker pl-copy-note">Or keep it in this browser's list of your plans, which Scenario modelling tests. Nothing is sent anywhere.</p>
-        <button type="button" class="chip" id="pl-save">Save to your plans</button> <span id="pl-save-msg" class="ticker" role="status"></span>
+        <div class="pl-share-row">
+          <p class="ticker pl-copy-note" id="pl-copy-note">Copies a web address for this page with your company, ask and organization already chosen. Paste it into an email to a colleague, or save it as a bookmark, to come back to this same plan. It is a link, not a file, and nothing is saved on a server. Your edits to the draft are not in the link: save the draft as a PDF or copy its text.</p>
+          <div><button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Copy the link to this plan</button> <span id="pl-copy-msg" class="ticker"></span></div>
+        </div>
+        <div class="pl-share-row">
+          <p class="ticker pl-copy-note">Or keep it in this browser's list of your plans, which Scenario modelling tests. Nothing is sent anywhere.</p>
+          <div><button type="button" class="chip" id="pl-save">Save to your plans</button> <span id="pl-save-msg" class="ticker" role="status"></span></div>
+        </div>
       </section>
       <p class="next-section"><a id="pl-next" href="#mapeng">Next: put this engagement on the map →</a></p>`;
     document.getElementById("pl-co").addEventListener("change", (e) => { S.co = e.target.value; sync(); });
