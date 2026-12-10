@@ -603,8 +603,8 @@
         <label>Shareholder ask <span class="pl-hint">(the action a proposal requests of the company)</span> <select id="pl-ask"><option value="">Choose an ask</option>${D.asks.map((a) => `<option value="${esc(a.id)}">${esc(a.label)} · ${askCount.get(a.id) || 0} ${(askCount.get(a.id) || 0) === 1 ? "proposal" : "proposals"} filed</option>`).join("")}</select></label>
         <label>Your organization (optional) <input id="pl-mine-q" type="search" list="pl-mine-list" placeholder="Type to search" autocomplete="off"><datalist id="pl-mine-list">${orgs.map((o) => `<option value="${esc(o.label)}"></option>`).join("")}</datalist></label>
         <select id="pl-mine" hidden aria-hidden="true" tabindex="-1"><option value="">Not set</option>${orgs.map((o) => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join("")}</select>
-        <button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Copy a link to this plan</button> <span id="pl-copy-msg" class="ticker"></span>
-        <p class="ticker pl-copy-note" id="pl-copy-note">Not a file or PDF: a web address that opens this planner with the same company, ask and organization. Bookmark it or send it to a colleague; nothing is stored on a server.</p>
+        <button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Share this plan: copy its link</button> <span id="pl-copy-msg" class="ticker"></span>
+        <p class="ticker pl-copy-note" id="pl-copy-note">Copies a web address for this page with your company, ask and organization already chosen. Paste it into an email to a colleague, or save it as a bookmark, to come back to this same plan. It is a link, not a file, and nothing is saved on a server.</p>
       </div>
       <p id="pl-status" class="visually-hidden" role="status"></p>
       <div id="pl-out"></div>
@@ -663,7 +663,7 @@
       const url = location.origin + planUrl();
       const st = document.getElementById("pl-status");
       const msg = document.getElementById("pl-copy-msg");
-      try { await navigator.clipboard.writeText(url); st.textContent = msg.textContent = "Link copied to your clipboard. Opening it reopens this planner with the same company, ask and organization."; } catch (e) { st.textContent = msg.textContent = `Copy this link: ${url}`; }
+      try { await navigator.clipboard.writeText(url); st.textContent = msg.textContent = "Link copied. Paste it into an email or a bookmark."; } catch (e) { st.textContent = msg.textContent = `Copy this link: ${url}`; }
     });
     sync(false, false);
   }
