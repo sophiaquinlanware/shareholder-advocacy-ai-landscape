@@ -147,6 +147,8 @@
     Object.entries(LINK_VAR).forEach(([k, v]) => defs.append("marker").attr("id", "arr-" + k.replace(/\W/g, ""))
       .attr("viewBox", "0 -4 8 8").attr("refX", 12).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto")
       .append("path").attr("d", "M0,-4L8,0L0,4").attr("fill", cssVar(v)));
+    defs.append("marker").attr("id", "arr-pick").attr("viewBox", "0 -4 8 8").attr("refX", 12).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto")
+      .append("path").attr("d", "M0,-4L8,0L0,4").attr("fill", PICK);
 
     lanes.forEach((l, i) => {
       svg.append("rect").attr("x", 0).attr("y", laneTop(i)).attr("width", W).attr("height", laneHs[i])
@@ -207,7 +209,8 @@
   function keyPaint() {
     if (!C.nodeSel) return;
     C.nodeSel.selectAll(".cz-keyhi").remove();
-    C.linkSel.attr("stroke", (l) => cssVar(LINK_VAR[l.type] || "--cz-link")).attr("stroke-width", 1.3);
+    C.linkSel.attr("stroke", (l) => cssVar(LINK_VAR[l.type] || "--cz-link")).attr("stroke-width", 1.3)
+      .attr("marker-end", (l) => `url(#arr-${(LINK_VAR[l.type] ? l.type : "cited by").replace(/\W/g, "")})`);
     const k = C.keyHi;
     document.querySelectorAll(".cz-keybtn").forEach((b) => { const on = !!k && b.dataset.keyKind === k.kind && b.dataset.key === k.key; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
     if (!k) return;
@@ -255,7 +258,7 @@
   }
   // Selected chain (owner, 2026-11-27: "make sure … you can read all text when you select certain causal chains …
   // the selected event orange and the connection points to it blue"): the chosen event gets an orange ring and an
-  // orange, bold label; its chain stays blue. Labels are placed in order (chosen event, then direct links, then the
+  // orange, bold label; its chain's events stay blue and the lines between them turn orange. Labels are placed in order (chosen event, then direct links, then the
   // rest) and any label that would overlap one already placed is left to its tooltip, so no two labels collide.
   const PICK = "#e8590c";
   function apply() {
@@ -265,6 +268,9 @@
     C.linkSel.attr("stroke-opacity", (l) => (!hi ? 0.55 : hi.has(l.from) && hi.has(l.to) ? 1 : 0.06));
     C.nodeSel.selectAll(".cz-pick").remove();
     keyPaint();
+    // The chain's lines light up in orange, arrows too (owner, 2026-12-09: "so it's more obvious where the lines go and
+    // what connects to what, even when you scroll beyond the node you clicked"); the events themselves stay blue.
+    if (hi) C.linkSel.filter((l) => hi.has(l.from) && hi.has(l.to)).attr("stroke", PICK).attr("stroke-width", 2.2).attr("marker-end", "url(#arr-pick)").raise();
     C.labelSel.attr("fill", cssVar("--ink")).attr("font-weight", 400).attr("font-size", 10.5);
     if (!hi) { C.labelSel.attr("opacity", 0); d3.select(C.nodeSel.node().ownerSVGElement).selectAll("g.cz-top").remove(); return; }
     if (sel) {
