@@ -1797,3 +1797,10 @@ p.bd-oneline { max-width: none; }
 .tp-tlist li { padding: 8px 0; border-top: 1px solid var(--line); }
 .tp-kind { display: inline-block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-right: 4px; }
 .tp-target { margin: 3px 0; font-weight: 600; color: var(--blue-1); }
+/* Value chain reading guide folded under one line (owner, 2026-12-10: less text above the chart). */
+.vc-guide { margin: 4px 0 8px; font-size: 13px; }
+.vc-guide summary { cursor: pointer; color: var(--ink-soft); }
+.vc-tapnote { margin: 8px 0 2px; flex-basis: 100%; }
+.vc-guide { flex-basis: 100%; }
+/* The graph's count line reads as the second line of its 13 px subhead, at the same width (it wrapped narrower before). */
+#net-intro { font-size: 13px; max-width: none; margin: 2px 0 var(--s-2); }
