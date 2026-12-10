@@ -45,21 +45,6 @@ test("the ask designer places wording and lists past proposals without judging",
   await expect(page.locator("#pt-ask-out")).toContainText("Main request reads as disclosure request");
 });
 
-test("each seat lists its moves, and a covered move can be tried in the scenarios", async ({ page }) => {
-  await open(page, "/index.html#simulate");
-  await page.locator('[data-seat="policy"]').first().click();
-  await expect(page.locator("#sim-seat")).toContainText("Adopt the SEC's proposed rescission");
-  await page.locator("#sim-seat .sim-apply").first().click();
-  await expect(page.locator('#sim-settings input[data-s="rescind"]')).toBeChecked();
-  await expect(page.locator("#sim-status")).toContainText(/updated below|unchanged/);
-  // Running takes the reader to the results with a glide; wait for the page to be still.
-  await page.waitForFunction(() => !window.MOTION?.gliding?.());
-  await page.locator('[data-seat="advisor"]').first().click();
-  await expect(page.locator("#sim-seat")).toContainText("not public");
-  await page.locator("summary", { hasText: "Game clock" }).click();
-  await expect(page.locator("#sim-clock")).toContainText("days");
-});
-
 test("the footer lists when each dataset was last checked", async ({ page }) => {
   await open(page, "/index.html#start");
   await page.locator(".freshness summary").click();

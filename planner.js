@@ -486,6 +486,8 @@
     // The last step of the site: the same company and ask, tested forward in Plan and test › Scenario modelling.
     const nx = document.getElementById("pl-next");
     if (nx) nx.href = planUrl().replace(/#planner$/, "#simulate");
+    const sv = document.getElementById("pl-save"), sm = document.getElementById("pl-save-msg");
+    if (sv && window.SAVED_PLANS) { const kept = window.SAVED_PLANS.has(S); sv.textContent = kept ? "Saved to your plans" : "Save to your plans"; sv.setAttribute("aria-pressed", String(kept)); if (sm) sm.textContent = ""; }
     // The same company and ask, suggested for the Prediction board (board.js builds the GitHub form address).
     const bd = document.getElementById("pl-board");
     if (bd) bd.href = window.BOARD_SUGGEST ? window.BOARD_SUGGEST(c.name, askOf(S.ask).label)
@@ -635,8 +637,10 @@
         <h3 id="pl-h-share">Save or share this plan</h3>
         <p class="ticker pl-copy-note" id="pl-copy-note">Copies a web address for this page with your company, ask and organization already chosen. Paste it into an email to a colleague, or save it as a bookmark, to come back to this same plan. It is a link, not a file, and nothing is saved on a server. Your edits to the draft are not in the link: save the draft as a PDF or copy its text.</p>
         <button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Copy the link to this plan</button> <span id="pl-copy-msg" class="ticker"></span>
+        <p class="ticker pl-copy-note">Or keep it in this browser's list of your plans, which Scenario modelling tests. Nothing is sent anywhere.</p>
+        <button type="button" class="chip" id="pl-save">Save to your plans</button> <span id="pl-save-msg" class="ticker" role="status"></span>
       </section>
-      <p class="next-section"><a id="pl-next" href="#simulate">Next: test this plan over time →</a></p>`;
+      <p class="next-section"><a id="pl-next" href="#simulate">Test this plan: how likely it is to pass →</a></p>`;
     document.getElementById("pl-co").addEventListener("change", (e) => { S.co = e.target.value; sync(); });
     // Suggest this plan for the Prediction board, posted from the page once signed in.
     const box = document.getElementById("pl-board-box");
@@ -680,6 +684,17 @@
       const st = document.getElementById("pl-status");
       const msg = document.getElementById("pl-copy-msg");
       try { await navigator.clipboard.writeText(url); st.textContent = msg.textContent = "Link copied. Paste it into an email or a bookmark."; } catch (e) { st.textContent = msg.textContent = `Copy this link: ${url}`; }
+    });
+    // Save the plan to this browser's list (plans.js); "Test this plan" saves it too and opens it in Scenario modelling.
+    const save = () => { if (window.SAVED_PLANS && S.co && S.ask) window.SAVED_PLANS.add({ co: S.co, ask: S.ask, mine: S.mine }); };
+    document.getElementById("pl-save").addEventListener("click", () => {
+      if (!S.co || !S.ask) { document.getElementById("pl-save-msg").textContent = "Choose a company and an ask first."; return; }
+      save(); draw();
+      document.getElementById("pl-save-msg").textContent = "Saved. Scenario modelling lists it under Your plans.";
+    });
+    document.getElementById("pl-next").addEventListener("click", () => {
+      save();
+      try { if (S.co && S.ask) sessionStorage.setItem("sim-open", JSON.stringify(window.SAVED_PLANS.code(S))); } catch (e) { /* opens the list */ }
     });
     sync(false, false);
   }

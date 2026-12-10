@@ -107,6 +107,25 @@ def main():
         by_kind[k] = {"n": len(rr), "inside": sum(1 for r in rr if r["range"][0] <= r["actual"] <= r["range"][1])}
     bands = {k: band(k) for k in ("refile", "first")}
 
+    # Chance of clearing each Rule 14a-8(i)(12) bar (5, 15, 25%), as Scenario modelling shows it: the share of past
+    # errors of the same rule that would put this vote at or above the bar. Backtested the same strict way: each vote
+    # scored with errors from earlier seasons only, against a naive rule (the share of earlier votes at or above the
+    # bar). Brier score: mean of (chance - outcome)^2; 0 is perfect, lower is better.
+    bars = {}
+    for b in (5, 15, 25):
+        rule_sq, base_sq, hits, n = [], [], 0, 0
+        for r in tested:
+            lr = errs(r["kind"], r["season"])
+            p_rule = sum(1 for e in lr if r["start"] * math.exp(e) >= b) / len(lr)
+            earlier = [q["support_pct"] for q in votes if q["year"] < r["season"]]
+            p_base = sum(1 for s in earlier if s >= b) / len(earlier)
+            y = 1 if r["actual"] >= b else 0
+            rule_sq.append((p_rule - y) ** 2)
+            base_sq.append((p_base - y) ** 2)
+            hits += y
+            n += 1
+        bars[str(b)] = {"n": n, "cleared": hits, "brier_rule": round(st.mean(rule_sq), 3), "brier_base": round(st.mean(base_sq), 3)}
+
     # Fund families' FOR record by ask (Form N-PX), counted as the planner counts it (every matched row), with how
     # many matches a person has not yet reviewed.
     pid_ask = {p["id"]: p.get("ask_id") for p in P}
@@ -144,7 +163,7 @@ def main():
         "backtest": {"cases": len(tested), "inside_80": inside, "coverage": round(inside / len(tested), 3) if tested else None,
                      "inside_full": inside_full, "full_coverage": round(inside_full / len(tested), 3) if tested else None,
                      "median_abs_error_points": round(st.median(abs_err), 1) if abs_err else None, "by_kind": by_kind,
-                     "seasons": sorted({r["season"] for r in tested}), "worst_misses": [{k: r[k] for k in ("id", "company", "ask", "season", "kind", "start", "actual", "range")} for r in misses[:5]]},
+                     "seasons": sorted({r["season"] for r in tested}), "bars": bars, "worst_misses": [{k: r[k] for k in ("id", "company", "ask", "season", "kind", "start", "actual", "range")} for r in misses[:5]]},
         "latest": latest, "by_season": by_season,
         "ask_votes": {a: sorted(v) for a, v in ask_votes.items()},
         "all_votes_median": st.median([p["support_pct"] for p in votes]) if votes else None,
