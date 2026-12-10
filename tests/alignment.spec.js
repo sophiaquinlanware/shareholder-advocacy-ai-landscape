@@ -93,7 +93,9 @@ test("Effects of AI governance coverage: least governed first, toggles recompute
   // Hovering a cell lists its instruments.
   await page.locator("#tab-topics .cv-c").last().hover();
   await expect(page.locator("#cv-tip")).toBeVisible();
-  // Rows can be the areas instead.
+  // Rows can be the areas instead. Close the panel first: on phones it covers the row toggle.
+  await page.locator("#cv-panel [data-cv-close]").click();
+  await expect(panel).toBeHidden();
   await page.locator('#tab-topics [data-cv-rows="areas"]').click();
   await expect(rows).toHaveCount(7);
   // The raw tables can be downloaded.
