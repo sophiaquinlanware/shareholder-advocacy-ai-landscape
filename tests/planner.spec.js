@@ -13,7 +13,7 @@ test("the planner opens blank, and a plan shows its parts", async ({ page }, inf
   await expect(page.locator(".pl-empty")).toBeVisible();
   await open(page, "?plan=microsoft~ask-dc-climate-energy");
   await expect(page.locator("#tab-planner h2")).toHaveText("Plan an engagement");
-  for (const h of ["#pl-h-time", "#pl-h-rec", "#pl-h-who", "#pl-h-pol", "#pl-h-ideas"])
+  for (const h of ["#pl-h-time", "#pl-h-rec", "#pl-h-who", "#pl-h-ideas"])
     await expect(page.locator(h)).toBeVisible();
   await expect(page.locator("#pl-co")).not.toHaveValue("");
   await expect(page.locator("#pl-ask")).not.toHaveValue("");
@@ -163,11 +163,22 @@ test("a new visit opens the planner blank, even if an earlier visit kept a plan"
   await expect(page.locator("#pl-ask")).toHaveValue("");
 });
 
-test("Where to focus lists the same ask at other companies, with no grid in the planner", async ({ page }) => {
+test("Your engagement lists the same ask at other companies, with no grid in the planner", async ({ page }) => {
   await page.goto("/index.html?plan=microsoft~ask-customer-due-diligence#planner");
   await page.waitForLoadState("networkidle");
   const focus = page.locator(".pl-focus");
   await expect(focus).toContainText("This ask at other companies");
   await expect(focus).toContainText("Amazon: 37%");
   await expect(page.locator("#tab-planner .pl-mx")).toHaveCount(0);
+});
+
+test("Policy environment sits in Your engagement and opens that effect in the Gaps heatmap", async ({ page }) => {
+  await page.goto("/index.html?plan=alphabet~ask-dc-water#planner");
+  await expect(page.locator("#pl-h-focus")).toHaveText("Your engagement: Data center water use at Alphabet");
+  const env = page.locator(".pl-policy-env");
+  await expect(env).toContainText("Policy environment");
+  await expect(env.locator(".pl-gap")).toHaveText("Water use");
+  await env.locator(".pl-gap").click();
+  await expect(page.locator('.cv-row.on[data-cv-area="water"]')).toBeVisible();
+  await expect(page.locator("#cv-panel")).toBeVisible();
 });

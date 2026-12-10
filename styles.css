@@ -621,6 +621,9 @@ select { -webkit-appearance: none; appearance: none; background-image: url("data
 .pl-card { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin: 16px 0; background: var(--surface); }
 .pl-grid .pl-card { margin: 0; }
 .pl-card h3 { margin-top: 0; }
+/* Every box heading has the same rule under it (owner, 2026-12-10: "consistent aesthetics between like boxes"). */
+.pl-card > h3, .card > h3, .card > h2 { padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.pl-card > h3 + dl.summary, .card > h3 + dl.summary { border-top: 0; padding-top: 0; margin-top: 0; }
 .pl-card h4 { margin: 14px 0 6px; font-size: 14px; font-weight: 500; }
 .pl-why { margin: 0; padding-left: 16px; font-size: 13px; }
 .pl-why li { margin: 2px 0; }

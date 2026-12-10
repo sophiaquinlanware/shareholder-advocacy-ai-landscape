@@ -133,8 +133,17 @@
           <p class="cv-key">${TYPES.map((t) => `<span class="cv-key-i"><span class="cv-sw cv-ty-${t.id}"></span>${esc(t.label)}</span>`).join("")}</p>
           <div class="cv-multiples">${rows.map((m) => spark(m)).join("")}</div></section>
         ${method()}`;
+      // Opened from Plan an engagement's Policy environment: show that effect's row and its panel.
+      const want = window.COVERAGE.pending;
+      if (want) {
+        if (S.rows !== "effects") { S.rows = "effects"; render(); return; }
+        window.COVERAGE.pending = null;
+        S.area = want;
+        setTimeout(() => { const row = box.querySelector(`.cv-row[data-cv-area="${CSS.escape(want)}"]`); if (row) window.MOTION.glide(row, { block: "center" }); }, 120);
+      }
       if (S.area) openPanel(S.area);
     }
+    box.cvRender = render;
 
     // Small multiple: cumulative instruments by year, stacked by type, drawn as steps.
     function spark(m) {
@@ -217,5 +226,16 @@
       }
     });
   }
-  window.COVERAGE = { draw };
+  // Where one effect stands under the heatmap's default view (US, in force): the same rule as its rows, for other
+  // views that quote it (Plan an engagement › Policy environment).
+  function standOf(inv, effectId, juris = "US") {
+    const list = (inv.instruments || []).filter((i) => (i.jurisdictions || []).includes(juris) && i.status === "in_force"
+      && (i.areas || []).some((t) => (t.effect_ids || []).includes(effectId)));
+    const n = (t) => list.filter((i) => i.instrument_type === t).length;
+    const counts = Object.fromEntries(TYPES.map((t) => [t.id, n(t.id)]));
+    const law = counts.binding_law > 0, eng = counts.investor_action > 0;
+    const stand = !law && !eng ? 1 : !law ? 2 : !eng ? 3 : 4;
+    return { stand, cls: STAND[stand].cls, label: STAND[stand].label, counts };
+  }
+  window.COVERAGE = { draw, standOf, types: TYPES, pending: null };
 })();

@@ -74,7 +74,7 @@
 
   // ---------- Grid: asks × companies (brainstorm) ----------
   // The tracker in Proposals and results draws this with target = false. The planner stopped showing it
-  // (owner, 2026-11-30); "This ask at other companies" in Where to focus carries the chosen ask's row instead.
+  // (owner, 2026-11-30); "This ask at other companies" in Your engagement carries the chosen ask's row instead.
   function grid(target = true) {
     const sel = target && S ? S : {};
     const cos = usCos();
@@ -117,7 +117,7 @@
       <div class="table-wrap pl-mx-wrap"><table class="pl-mx-table"><thead><tr><th scope="col"><span class="visually-hidden">Ask</span></th>${head}</tr></thead><tbody>${rows}</tbody></table></div>${o2}`;
   }
 
-  // ---------- Where to focus (owner, 2026-11-27: "help investors make asks that are optimized for collaboration and
+  // ---------- Your engagement, formerly Where to focus (owner, 2026-11-27: "help investors make asks that are optimized for collaboration and
   // political and business receptiveness … guide you to a more productive space") ----------
   // A summary computed from the records below: the ask's record, related asks with a stronger record, who already
   // works on it, who holds the company, what policy covers, and public polling where a sourced poll is on file.
@@ -139,9 +139,6 @@
     const orgs = organizationsData(c).slice(0, 3);
     const holders = idx.holdsAt.filter((h) => h.co === t).sort((a, b) => (b.value || 0) - (a.value || 0))
       .filter((h, i, arr) => arr.findIndex((y) => y.org === h.org) === i).slice(0, 3);
-    const cov = ((D.coverage && D.coverage.entries) || []).filter((r) => r.ask_id === ask && r.coverage !== "none");
-    const ev = new Map(((D.causality && D.causality.events) || []).map((e) => [e.id, e]));
-    const regions = [...new Set(cov.map((r) => (ev.get(r.policy_id) || {}).region).filter(Boolean))];
     const polls = ((D.opinion && D.opinion.polls) || []).filter((p) => p.ask_id === ask).slice(0, 2);
     const jump = (id, text) => `<a href="#${id}" class="pl-jump" data-to="${id}">${text}</a>`;
     // The site's findings ("What the data shows"), applied to this plan (owner, 2026-11-29): support for this ask by
@@ -178,7 +175,8 @@
     const labsLine = labList.length
       ? `<ul>${labList.slice(0, 4).map(([id, types]) => `<li>${esc(labName(id))} (${esc(types.join(", "))})</li>`).join("")}${labList.length > 4 ? `<li>and ${labList.length - 4} more</li>` : ""}</ul><span class="ticker">A proposal here can reach ${labList.length === 1 ? "that lab" : "these labs"} through ${esc(c.name)}.</span>`
       : `No sourced tie from ${esc(c.name)} to a frontier lab in this dataset.`;
-    return `<section class="pl-card pl-wide pl-focus" aria-labelledby="pl-h-focus"><h3 id="pl-h-focus">Where to focus: ${esc(askOf(ask).label)} at ${esc(c.name)}</h3>
+    return `<section class="pl-card pl-wide pl-focus" aria-labelledby="pl-h-focus"><h3 id="pl-h-focus">Your engagement: ${esc(askOf(ask).label)} at ${esc(c.name)}</h3>
+      <p class="status-note pl-focus-sub">What the record shows for the ask and company you chose: past results, who is involved, policy and public opinion.</p>
       <dl class="pl-focus-grid">
         <div><dt>Record of this ask</dt><dd><span class="ticker">At every company in this dataset, not only ${esc(c.name)}.</span><ul>
           <li>${plural(me.n, "proposal")} filed</li>
@@ -187,11 +185,11 @@
         <div><dt>Related asks with a stronger record</dt><dd><span class="ticker">Same counts, at every company.</span>${related.length ? `<ul>${related.map(({ a, x }) => `<li><a href="#planner" class="pl-ask" data-ask="${esc(a.id)}">${esc(a.label)}</a>: ${esc(statText(x))}</li>`).join("")}</ul>` : "None in this dataset: this ask has the strongest record among related asks."}</dd></div>
         <div><dt>Already working on it</dt><dd>${orgs.length ? `<ul>${orgs.map((o) => `<li>${esc(o.name)}</li>`).join("")}</ul>${jump("pl-h-who", "All organizations")}` : "No filer on file for this ask or at this company."}</dd></div>
         <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? `<ul>${holders.map((h) => `<li>${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}</li>`).join("")}</ul>` : "None reported in this dataset."}</dd></div>
-        <div><dt>Policy support</dt><dd>${cov.length ? `<span class="ticker">${plural(cov.length, "policy", "policies")} already require part of this ask${regions.length ? ", in:" : "."}</span>${regions.length ? `<ul>${regions.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}${jump("pl-h-pol", "Details")}` : "No policy on the map requires part of this ask yet."}</dd></div>
         <div><dt>This ask at other companies</dt><dd>${othersLine}</dd></div>
         <div><dt>Support over time</dt><dd>${trend}</dd></div>
         <div><dt>Frontier labs this company is tied to</dt><dd>${labsLine}</dd></div>
         <div><dt>Public opinion (polls)</dt><dd>${polls.length ? `<ul>${polls.map((p) => `<li class="pl-poll"><strong>${esc(p.result)}</strong> <span class="ticker">${esc(p.population || "")}${p.n ? `, n = ${Number(p.n).toLocaleString("en-US")}` : ""}; ${esc(p.pollster)}, fieldwork from ${esc(fmtMonth(p.fielded))}</span>${src(p.url)}${p.fit_note ? `<span class="note">${esc(p.fit_note)}</span>` : ""}</li>`).join("")}</ul>` : ((D.opinion && D.opinion.not_found) || {})[ask] ? esc(D.opinion.not_found[ask]) : "No sourced poll on file for this ask yet."}</dd></div>
+        <div class="pl-policy-env"><dt>Policy environment</dt><dd>${policyEnv(ask)}</dd></div>
       </dl>
       <p class="note">Computed by this site from the records on this page. A record shows what has happened, not what will; this is not a recommendation.</p>
     </section>`;
@@ -389,18 +387,34 @@
       </ul></section>`;
   }
 
-  // ---------- Policy ----------
-  function policy(ask) {
+  // ---------- Policy environment (in Your engagement, beside the polls) ----------
+  // Where each effect this ask addresses stands in the Gaps heatmap (US, in force), with a link to its row; then the
+  // policies on the causal map that require part of the ask, by region, folded (owner, 2026-12-10).
+  function policyEnv(ask) {
+    const effects = (((D.effects && D.effects.areas) || []).flatMap((a) => a.effects)).filter((e) => (e.ask_ids || []).includes(ask));
+    const INV = D.inventory, CV = window.COVERAGE;
+    const SHORT = { binding_law: "binding", soft_law: "soft law", voluntary_commitment: "voluntary", investor_action: "investor" };
+    const stands = INV && CV ? effects.map((e) => ({ e, s: CV.standOf(INV, e.id) })) : [];
+    const gaps = stands.filter((x) => x.s.stand <= 2).length;
+    const head = stands.length
+      ? `<p class="pl-env-lead"><strong>${gaps === stands.length ? (stands.length === 1 ? "A policy gap" : "Policy gaps") : gaps ? `${gaps} of ${stands.length} effects are policy gaps` : "Binding law covers part of this"}</strong> <span class="ticker">in the US, laws in force${gaps === stands.length ? ": no binding law reaches " + (stands.length === 1 ? "this effect" : "these effects") : ""}.</span></p>
+        <ul class="pl-env">${stands.map(({ e, s }) => `<li><span class="cv-stand cv-stand-${esc(s.cls)} cv-dot" aria-hidden="true"></span> <a href="#topics" class="pl-gap" data-gap="${esc(e.id)}">${esc(e.label)}</a>: ${esc(s.label.toLowerCase())} <span class="ticker">(${Object.entries(s.counts).map(([k, n]) => `${n} ${SHORT[k]}`).join(" · ")})</span></li>`).join("")}</ul>
+        <span class="ticker">From the Gaps heatmap in Effects of AI; open an effect to see its row.</span>`
+      : !D.effects && !envLoaded ? `<p class="ticker">Loading…</p>` : !effects.length ? `<p class="ticker">No Effects of AI area is linked to this ask.</p>` : `<p class="ticker">The governance inventory did not load.</p>`;
+    return head + policyMap(ask);
+  }
+  function policyMap(ask) {
     const ev = new Map(((D.causality && D.causality.events) || []).map((e) => [e.id, e]));
     const rows = ((D.coverage && D.coverage.entries) || []).filter((r) => r.ask_id === ask);
     const byRegion = new Map();
     rows.forEach((r) => { const e = ev.get(r.policy_id) || {}; const k = e.region || "Checked, none found"; if (!byRegion.has(k)) byRegion.set(k, []); byRegion.get(k).push({ r, e }); });
     const covering = rows.filter((r) => r.coverage !== "none");
     const full = rows.filter((r) => r.coverage === "full").length;
-    return `<section class="pl-card" aria-labelledby="pl-h-pol"><h3 id="pl-h-pol">What policy already requires</h3>
-      <p>${covering.length ? `${plural(covering.length, "policy", "policies")} on the map cover part of this ask; ${full ? `${full} in full` : "none in full"}.` : "No policy on the map requires any part of this ask."} This site's reading of each text, not yet confirmed by a person.</p>
+    if (!rows.length) return "";
+    return `<details class="pl-env-map"><summary>Policies on the causal map that require part of this ask (${covering.length})</summary>
+      <p class="ticker">${covering.length ? `${plural(covering.length, "policy", "policies")} on the map cover part of this ask; ${full ? `${full} in full` : "none in full"}.` : "No policy on the map requires any part of this ask."} This site's reading of each text, not yet confirmed by a person.</p>
       ${[...byRegion.entries()].map(([reg, list]) => `<details><summary>${esc(reg)} (${list.length})</summary><ul class="steps tight">${list.map(({ r, e }) => `<li><strong>${esc(e.title || "No policy found")}</strong>${e.status && !String(r.note || "").toLowerCase().startsWith(String(e.status).toLowerCase()) ? ` <span class="ticker">(${esc(e.status)})</span>` : ""}: ${esc(r.note)}${src(r.source_url)}</li>`).join("")}</ul></details>`).join("")}
-    </section>`;
+    </details>`;
   }
 
   // ---------- Shortlist (this browser only) ----------
@@ -430,11 +444,19 @@
   // ---------- Page ----------
   const planCode = () => [S.co, S.ask, S.mine].map((v) => encodeURIComponent(v || "")).join("~").replace(/~+$/, "");
   const planUrl = () => `${location.pathname}${planCode() ? `?plan=${planCode()}` : ""}#planner`;
+  // The effects list and the governance inventory (480 KB) load only once a plan is open, for Policy environment.
+  let envLoading = null, envLoaded = false;
+  function loadEnv() {
+    if (!envLoading) envLoading = Promise.all(["ai_effects", "inventory"].map((f) => fetch(`data/${f}.json`).then((r) => r.json()).catch(() => null)))
+      .then(([e, i]) => { envLoaded = true; D.effects = e; D.inventory = i; if (document.getElementById("pl-h-focus")) draw(); });
+    return envLoading;
+  }
   function draw(reveal = false) {
     const c = coById(S.co);
     const out = document.getElementById("pl-out");
     const ready = c && S.ask;
-    out.innerHTML = ready ? `${focus(c, S.ask)}<p class="note pl-trk-link">Every ask at every company: <a href="#tracker">All AI proposals, each ask by company</a>.</p><div class="pl-grid">${record(c, S.ask)}${timing(c)}</div>${ideas(c, S.ask)}${organizations(c, S.ask, S.mine)}${tools(c, S.ask)}<div class="pl-grid">${yours(c, S.ask, S.mine)}${policy(S.ask)}</div>` : `<p class="pl-empty">Choose a company and an ask above, and the context for that engagement appears here.</p>`;
+    if (ready && !envLoading) loadEnv();
+    out.innerHTML = ready ? `${focus(c, S.ask)}<p class="note pl-trk-link">Every ask at every company: <a href="#tracker">All AI proposals, each ask by company</a>.</p><div class="pl-grid">${record(c, S.ask)}${timing(c)}</div>${ideas(c, S.ask)}${organizations(c, S.ask, S.mine)}${tools(c, S.ask)}<div class="pl-grid">${yours(c, S.ask, S.mine)}</div>` : `<p class="pl-empty">Choose a company and an ask above, and the context for that engagement appears here.</p>`;
     out.querySelectorAll(".pl-add").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.org, n = idx.nodes.get(id), list = getList();
       const row = b.closest("tr"), record = row ? [...row.querySelectorAll(".pl-why > li > strong")].map((s) => s.textContent.replace(/:$/, "")).join("; ") : "";
@@ -444,6 +466,23 @@
       if (again) again.focus({ preventScroll: true });
     }));
     out.querySelectorAll(".pl-ask").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); S.ask = b.dataset.ask; sync(true); }));
+    // Policy environment: open Effects of AI on the Gaps heatmap at this effect's row.
+    out.querySelectorAll(".pl-gap").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!window.COVERAGE) { location.hash = "#topics"; return; }
+      window.COVERAGE.pending = a.dataset.gap;
+      location.hash = "#topics";
+      // Effects of AI builds itself when first shown, so wait (up to 5 s) for its Gaps button.
+      let tries = 0;
+      const go = () => {
+        const heat = document.querySelector('#tab-topics [data-view="heat"]'), box = document.querySelector("#tab-topics .tp-heat");
+        if (!heat || !box) { if (++tries < 50) setTimeout(go, 100); return; }
+        const built = box.dataset.built && box.cvRender;
+        heat.click();
+        if (built) box.cvRender();
+      };
+      setTimeout(go, 100);
+    }));
     out.querySelectorAll(".pl-co").forEach((b) => b.addEventListener("click", () => { S.co = b.dataset.co; sync(true); }));
     out.querySelectorAll(".pl-jump").forEach((a) => a.addEventListener("click", (e) => { const h = document.getElementById(a.dataset.to); if (!h) return; e.preventDefault(); h.tabIndex = -1; h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "start" }); }));
     const more = document.getElementById("pl-more");
