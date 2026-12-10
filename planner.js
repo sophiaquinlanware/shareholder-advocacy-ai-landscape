@@ -661,6 +661,8 @@
           await live.suggest({ company: fd.get("company"), ask: fd.get("ask"), standing: fd.get("standing"), question: fd.get("question"),
             source_url: fd.get("source_url") || null, stake: fd.get("stake") === "on" });
           f.elements.question.value = ""; f.elements.source_url.value = "";
+          // The posted plan joins Your plans in Scenario modelling, marked as posted to the board.
+          if (window.SAVED_PLANS && S.co && S.ask) window.SAVED_PLANS.add({ co: S.co, ask: S.ask, mine: S.mine, posted: new Date().toISOString().slice(0, 10) });
           msg.textContent = "Thank you: your suggestion is in. The site's maintainer checks its source before adding it to the Prediction board.";
         } catch (err) { msg.textContent = err.message; }
       });

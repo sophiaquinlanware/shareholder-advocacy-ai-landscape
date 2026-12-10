@@ -90,6 +90,8 @@ test("the role-play has a brief for every actor, opens in Claude, and keeps a pa
   await seedPlans(page, [{ co: "microsoft", ask: "ask-ai-oversight-reporting", mine: "", saved: "2026-12-10" }]);
   await open(page, "/index.html#simulate");
   await page.locator("#sim-list [data-test]").first().click();
+  // Opening a plan glides to it; wait for the page to be still before clicking inside it.
+  await page.waitForFunction(() => !window.MOTION?.gliding?.());
   const brief = page.locator("#sim-rp-brief");
   await expect(brief).toContainText("Microsoft (MSFT)");
   await expect(brief).toContainText("Board oversight and AI transparency reporting");
@@ -112,4 +114,39 @@ test("the role-play has a brief for every actor, opens in Claude, and keeps a pa
   await page.locator("#sim-rp-save").click();
   await expect(page.locator(".sim-transcript")).toContainText("Not data");
   await expect(page.locator(".sim-transcript pre")).toHaveText("<b>Company:</b> we would engage.");
+});
+
+// Owner, 2026-12-10: "a connection button on the prediction board ... model this and it takes to the scenario
+// modelling section", and plans you posted or forecast at the top of Scenario modelling.
+test("Model this on a Prediction board question opens that company and ask in Scenario modelling", async ({ page }) => {
+  await seedPlans(page, []);
+  await open(page, "/index.html#predict");
+  const q = page.locator('.bd-card a[data-model="MSFT~ask-dc-climate-energy"]').first();
+  await q.click();
+  await expect(page.locator("#tab-simulate h2")).toHaveText("Scenario modelling");
+  await expect(page.locator("#sim-h-test")).toContainText("Microsoft");
+  await expect(page.locator("#sim-h-test")).toContainText("Data center energy");
+  await expect(page.locator("#sim-list .sim-card").first()).toContainText("not saved");
+});
+
+test("a question naming only a company sends Model this to Plan an engagement", async ({ page }) => {
+  await open(page, "/index.html#predict");
+  const link = page.locator('.bd-card .bd-model a[href*="#planner"]').first();
+  await expect(link).toHaveText("Model this");
+  await expect(link).toHaveAttribute("href", /\?plan=[A-Z]+#planner/);
+});
+
+test("your plans list posted plans and board forecasts at the top", async ({ page }) => {
+  await seedPlans(page, [
+    { co: "amazon", ask: "ask-dc-climate-energy", mine: "", saved: "2026-12-10", posted: "2026-12-10" },
+  ]);
+  await page.evaluate(() =>
+    localStorage.setItem("board-mine-v1", JSON.stringify({ "q-msft-2026-4-bar": { p: 0.4, made: "2026-12-10" } })),
+  );
+  await open(page, "/index.html#simulate");
+  const cards = page.locator("#sim-list .sim-card");
+  await expect(cards).toHaveCount(2);
+  await expect(cards.filter({ hasText: "Amazon" })).toContainText("Posted to the Prediction board");
+  await expect(cards.filter({ hasText: "Microsoft" })).toContainText("From your Prediction board forecast");
+  await page.evaluate(() => localStorage.removeItem("board-mine-v1"));
 });

@@ -24,7 +24,7 @@
   const median = (v) => { if (!v.length) return null; const s = [...v].sort((a, b) => a - b), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
   const NOTE = "Computed by this site, not a forecast, not advice.";
 
-  let P, F, C, D, el, S;
+  let P, F, C, Q, D, el, S;
 
   // ---------- Random numbers (seeded, so a run can be repeated) ----------
   function rng(seed) {
@@ -444,28 +444,51 @@
     return null;
   }
   const codeOf = (p) => (window.SAVED_PLANS ? window.SAVED_PLANS.code(p) : `${p.co}~${p.ask}`);
+  // Your plans, at the top (owner, 2026-12-10: "connections to the proposal that I made or the plans I made that I then
+  // posted"): saved plans (posted ones marked), the plan open in the planner, and board questions you forecast that
+  // name a company and an ask. One card per company and ask, whichever way it arrived.
+  const keyOf = (p) => `${tickerOf(p) || p.co}|${p.ask}`;
+  function boardForecasts() {
+    let mine = {};
+    try { mine = JSON.parse(localStorage.getItem("board-mine-v1") || "{}") || {}; } catch (e) { /* none */ }
+    return ((Q && Q.questions) || []).filter((q) => q.company && q.ask && mine[q.id]).map((q) => ({ co: q.company, ask: q.ask, mine: "", board: { id: q.id, p: mine[q.id].p, posted: mine[q.id].posted, title: q.title } }));
+  }
   function plansShown() {
-    const saved = window.SAVED_PLANS ? window.SAVED_PLANS.list() : [];
+    const out = [], seen = new Map();
+    const put = (p) => { const k = keyOf(p); if (seen.has(k)) { Object.assign(seen.get(k), { board: seen.get(k).board || p.board }); return; } seen.set(k, p); out.push(p); };
+    if (S.open) put({ ...S.open, via: "open" });
     const cur = currentPlannerPlan();
-    const out = saved.map((p) => ({ ...p, isSaved: true }));
-    if (cur && !saved.some((p) => p.co === cur.co && p.ask === cur.ask)) out.unshift({ ...cur, isSaved: false });
-    if (S.open && !out.some((p) => p.co === S.open.co && p.ask === S.open.ask)) out.unshift({ ...S.open, isSaved: false });
+    if (cur) put({ ...cur, via: "planner" });
+    (window.SAVED_PLANS ? window.SAVED_PLANS.list() : []).forEach((p) => put({ ...p, isSaved: true }));
+    boardForecasts().forEach((p) => put({ ...p, via: "board" }));
+    // Saved state wins over how a card arrived, so a saved plan shows its date even when it is also the one open.
+    const saved = new Map((window.SAVED_PLANS ? window.SAVED_PLANS.list() : []).map((p) => [keyOf(p), p]));
+    out.forEach((p) => { const sv = saved.get(keyOf(p)); if (sv) Object.assign(p, { isSaved: true, saved: sv.saved, posted: sv.posted, mine: p.mine || sv.mine }); });
     return out.filter((p) => coOf(p.co) && D.asks.some((a) => a.id === p.ask));
+  }
+  // The pill at the top of a card: how this plan reached the list.
+  function pill(p) {
+    if (p.isSaved && p.posted) return `<p class="bd-pill bd-pill-top">Posted to the Prediction board ${esc(DL(p.posted))}</p>`;
+    if (p.isSaved) return `<p class="bd-pill bd-pill-top">Saved ${esc(DL(p.saved))}</p>`;
+    if (p.board) return `<p class="bd-pill bd-pill-top sim-pill-open">From your Prediction board forecast, not saved</p>`;
+    if (p.via === "planner") return `<p class="bd-pill bd-pill-top sim-pill-open">Open in Plan an engagement, not saved</p>`;
+    return `<p class="bd-pill bd-pill-top sim-pill-open">Opened from a link, not saved</p>`;
   }
   function drawList() {
     const box = el.querySelector("#sim-list");
     const list = plansShown();
     box.innerHTML = list.length ? `<div class="sim-cards">${list.map((p) => {
       const t = tickerOf(p), last = t ? F.latest[`${t}|${p.ask}`] : null;
-      const on = S.open && S.open.co === p.co && S.open.ask === p.ask;
+      const on = S.open && keyOf(S.open) === keyOf(p);
       const has = t && S.M.cells.has(`${t}|${p.ask}`), open1 = has ? openSeason(t, p.ask) : S.M.last + 1;
       const nb = has ? nextBar(t, p.ask, open1).bar : 5;
       const r = t ? rangeFor(t, p.ask) : null;
       const n = r ? r.dots.filter((d) => d >= nb).length : 0;
       return `<article class="bd-card sim-card${on ? " sim-card-on" : ""}" aria-labelledby="sim-c-${esc(codeOf(p))}">
-        ${p.isSaved ? `<p class="bd-pill bd-pill-top">Saved ${esc(DL(p.saved))}</p>` : `<p class="bd-pill bd-pill-top sim-pill-open">Open in Plan an engagement, not saved</p>`}
+        ${pill(p)}
         <h3 id="sim-c-${esc(codeOf(p))}">${esc(nameOf(p))}: ${esc(askOf(p.ask).label)}</h3>
         ${p.mine ? `<p class="note">For ${esc(orgName(p.mine))}</p>` : ""}
+        ${p.board ? `<p class="note">On the board: ${esc(p.board.title)} Your forecast ${Math.round(100 * p.board.p)}%${p.board.posted ? ", posted" : ""}. <a href="#predict">See it on the board</a></p>` : ""}
         <p class="bd-base"><span class="bd-label">Last vote here</span> <strong>${last ? `${pct(last.support, 1)} (${last.season})` : "none: a first filing"}</strong></p>
         ${open1 > S.M.last + 1 ? `<p class="bd-base"><span class="bd-label">Refile</span> <strong>can be excluded until ${open1}</strong> <span class="note">last vote under its bar</span></p>` : ""}
         ${r ? `<p class="bd-base"><span class="bd-label">${open1 > S.M.last + 1 ? `In ${open1}, clears the` : "Clears the"} ${nb}% bar</span> <strong>${n} of ${r.dots.length}</strong> <span class="note">past misses</span></p>` : ""}
@@ -478,12 +501,12 @@
     box.querySelectorAll("[data-test]").forEach((b) => b.addEventListener("click", () => openPlan(find(b.dataset.test), true)));
     box.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {
       const p = find(b.dataset.rm);
-      window.SAVED_PLANS.remove(p);
-      if (S.open && S.open.co === p.co && S.open.ask === p.ask) closePlan();
+      window.SAVED_PLANS.list().filter((x) => keyOf(x) === keyOf(p)).forEach((x) => window.SAVED_PLANS.remove(x));
+      if (S.open && keyOf(S.open) === keyOf(p)) closePlan();
       drawList();
       el.querySelector("#sim-h-list").focus({ preventScroll: true });
     }));
-    box.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => { window.SAVED_PLANS.add(find(b.dataset.save)); drawList(); }));
+    box.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", () => { const p = find(b.dataset.save), c = coOf(p.co); window.SAVED_PLANS.add({ ...p, co: (c && (c.id || c.ticker)) || p.co }); drawList(); }));
   }
 
   function closePlan() {
@@ -599,6 +622,8 @@
       try {
         [P, F, C] = await Promise.all(["data/sim_params.json", "data/forecast.json", "data/commitments.json"].map((u) => fetch(u).then((r) => r.json())));
       } catch (e) { el.innerHTML = `<p class="status-note">The model's data did not load.</p>`; el.removeAttribute("aria-busy"); return; }
+      // Prediction board questions, for your board forecasts in Your plans; the view works without them.
+      try { Q = await fetch("data/forecast-questions.json").then((r) => r.json()); } catch (e) { Q = null; }
       el.removeAttribute("aria-busy");
       build();
     };
