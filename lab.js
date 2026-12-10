@@ -233,9 +233,12 @@
     const box = document.getElementById("lab-frontier");
     const E = L.epoch;
     const pts = E.points.filter((p) => p.c !== "Not recorded");
-    const W = 960, H = 400, m = { t: 16, r: 20, b: 34, l: 56 };
-    const x = d3.scaleUtc([new Date(`${E.years[0]}-01-01`), new Date(L.built)], [m.l, W - m.r]);
-    const y = d3.scaleLog([1e23, d3.max(pts, (p) => p.f) * 1.6], [H - m.b, m.t]);
+    const W = 960, H = 410, m = { t: 30, r: 20, b: 34, l: 56 };
+    // Dots keep clear of both axes (owner, 2026-12-09: no data on or below the axis): the plot area is inset by
+    // PAD from each axis line, and every dot is clamped inside it.
+    const PAD = 9;
+    const x = d3.scaleUtc([new Date(`${E.years[0]}-01-01`), new Date(L.built)], [m.l + PAD, W - m.r - PAD]).clamp(true);
+    const y = d3.scaleLog([1e23, d3.max(pts, (p) => p.f) * 1.6], [H - m.b - PAD, m.t + PAD]).clamp(true);
     const col = { "United States": css("--blue"), China: css("--blue-mid"), Elsewhere: css("--ink-soft") };
     const yrs = E.years;
     const lastYr = yrs[yrs.length - 1];
