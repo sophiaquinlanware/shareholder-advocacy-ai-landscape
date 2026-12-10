@@ -24,13 +24,13 @@
   const BACK = new Set(["supported by", "exempt solicitation", "exempt solicitation for"]);
   // Kinds of public record, in the order shown. The table sorts by how many kinds apply, then by number of filings.
   const KINDS = [
-    { id: "lead", label: "Lead-filed this ask elsewhere" },
-    { id: "co", label: "Co-filed this ask elsewhere" },
-    { id: "back", label: "Backed this ask elsewhere" },
-    { id: "here", label: "Filed or backed at this company" },
-    { id: "votes", label: "Its funds voted FOR this ask" },
-    { id: "holds", label: "Holds shares in this company" },
-    { id: "coal", label: "Shares a coalition with your organization" },
+    { id: "lead", short: "Lead filer elsewhere", label: "Lead-filed this ask elsewhere" },
+    { id: "co", short: "Co-filer elsewhere", label: "Co-filed this ask elsewhere" },
+    { id: "back", short: "Backer elsewhere", label: "Backed this ask elsewhere" },
+    { id: "here", short: "Active at this company", label: "Filed or backed at this company" },
+    { id: "votes", short: "Funds voted for", label: "Its funds voted FOR this ask" },
+    { id: "holds", short: "Shareholder here", label: "Holds shares in this company" },
+    { id: "coal", short: "Shares your coalition", label: "Shares a coalition with your organization" },
   ];
   const STORE = "planner-shortlist-v1", MINE = "planner-mine-v1", PLAN = "planner-plan-v1";
   // Settings last for the visit (sessionStorage); the shortlist is saved work and stays in this browser.
@@ -278,10 +278,13 @@
     const filedAt = new Set(D.proposals.filter((p) => p.ask_id === ask).map((p) => p.company));
     const untouched = usCos().filter((x) => x !== c && !filedAt.has(tick(x)) && deadlineOpen(x))
       .sort((a, b) => String(a.next_proposal_deadline).localeCompare(String(b.next_proposal_deadline))).slice(0, 8);
-    return `<section class="pl-card" aria-labelledby="pl-h-ideas"><h3 id="pl-h-ideas">Ideas to explore</h3>
-      <h4>Asks filed at other companies in the same role (${esc(roleLabel(c).toLowerCase())}) but not at ${esc(c.name)} (in this dataset)</h4>
+    return `<section class="pl-card" aria-labelledby="pl-h-ideas"><h3 id="pl-h-ideas">Other asks and companies to consider</h3>
+      <p class="status-note">Two lists from this site's records: other asks you could bring to ${esc(c.name)}, and other companies where you could file ${esc(askOf(ask).label.toLowerCase())}. Click one to switch the plan to it.</p>
+      <h4>Other asks for ${esc(c.name)}</h4>
+      <p class="ticker">Filed at its peers (other ${esc(roleLabel(c).toLowerCase())} companies) but never at ${esc(c.name)} in this dataset.</p>
       ${gaps.length ? `<ul class="steps tight">${gaps.map(([a, g]) => `<li><button type="button" class="linklike pl-ask" data-ask="${esc(a)}">${esc(askOf(a).label)}</button>: filed at ${esc([...g.cos].join(", "))}${g.sup.length ? `, median support ${pct(median(g.sup))}` : ""}</li>`).join("")}</ul>` : `<p class="status-note">None in this dataset.</p>`}
-      <h4>Other US-listed companies with an open filing deadline and no filing of this ask in this dataset</h4>
+      <h4>Other companies for this ask</h4>
+      <p class="ticker">US-listed companies whose filing deadline is still open and where this ask has not been filed in this dataset, soonest deadline first.</p>
       ${untouched.length ? `<ul class="steps tight">${untouched.map((x) => `<li><button type="button" class="linklike pl-co" data-co="${esc(x.id || x.ticker)}">${esc(x.name)}</button>: deadline ${esc(fmt(x.next_proposal_deadline))}${src(x.next_proposal_deadline_source, "proxy")}</li>`).join("")}</ul>` : `<p class="status-note">None on file.</p>`}
     </section>`;
   }
@@ -350,15 +353,18 @@
       const ppl = (idx.people.get(x.org) || []).slice(0, 2);
       const inList = shortlist.some((s) => s.id === x.org);
       const opp = /anti-ESG/i.test(n.org_type || "");
+      const kinds = KINDS.filter((k) => x.kinds.has(k.id));
       const reasons = KINDS.filter((k) => x.kinds.has(k.id)).map((k) => `<li><strong>${esc(k.label)}:</strong> ${[...x.kinds.get(k.id).entries()].map(([it, u]) => `${esc(it)}${src(u)}`).join("; ")}${k.id === "votes" && x.unrev ? unrev(x.unrev) : ""}</li>`).join("");
       return `<tr class="pl-org"><td data-label="Organization"><strong>${esc(n.label)}</strong><div class="ticker">${esc(n.org_type || n.type)} · ${plural(score(x), "kind")} of record on this ask or company</div>${opp ? `<div class="note">Files from a critical stance on ESG; it can share an ask while seeking a different outcome.</div>` : ""}</td>
-        <td data-label="Public record"><ul class="pl-why">${reasons}</ul></td>
-        <td data-label="Engagement leads">${ppl.length ? ppl.map((p) => `${esc(p.name)}<div class="ticker">${esc(p.title)}</div>${src(p.profile_url, "profile")}`).join("<br>") : `<span class="ticker">no lead on file</span>`}</td>
+        <td data-label="Public record"><details class="pl-rec"><summary><span class="pl-tags">${kinds.map((k) => `<span class="pl-tag pl-tag-${k.id}">${esc(k.short)} <span class="pl-tag-n">${x.kinds.get(k.id).size}</span></span>`).join("")}</span><span class="pl-rec-open">Show the record and sources</span></summary><ul class="pl-why">${reasons}</ul></details></td>
+        <td data-label="Engagement leads">${ppl.length ? ppl.map((p) => `<div class="pl-lead">${p.profile_url ? `<a href="${esc(p.profile_url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}<span class="ticker"> · ${esc(p.title)}</span></div>`).join("") : `<span class="ticker">no lead on file</span>`}</td>
         <td><button type="button" class="chip pl-add" data-org="${esc(x.org)}" aria-pressed="${inList}" aria-label="Shortlist ${esc(n.label)}">Shortlist</button></td></tr>`;
     }).join("");
     return `<section class="pl-card pl-wide" aria-labelledby="pl-h-who"><h3 id="pl-h-who" tabindex="-1">Organizations with a public record on this ask or at ${esc(c.name)}</h3>
-      <p class="status-note">Each organization is listed with the kinds of public record that apply: ${KINDS.map((k) => k.label.toLowerCase()).join("; ")}. Sorted by how many kinds apply (a shared coalition is shown but does not count), then by how many filings of this ask. A record shows what an organization has done, not whether it would work with you; this is a starting list for outreach, not a recommendation.</p>
-      <p class="note pl-collab">Investors may talk to each other about an ask, but each must still act on its own fiduciary duty, and joint commitments by investor groups such as Climate Action 100+ have drawn antitrust scrutiny in the US (<a href="https://www.insurancejournal.com/news/national/2024/06/11/778996.htm" target="_blank" rel="noopener">House Judiciary Committee report, June 2024</a>). Check with your own counsel before agreeing a joint position or voting plan.</p>
+      <p class="status-note">Who has already worked on this ask or at this company. The tags show each kind of public record and how many items; open a row for the full record with sources. A starting list for outreach, not a recommendation.</p>
+      <details class="pl-how-list"><summary>How this list is built, and a note on working with other investors</summary>
+      <p class="ticker">The kinds of record: ${KINDS.map((k) => `<strong>${esc(k.short)}</strong> (${esc(k.label.toLowerCase())})`).join("; ")}. Sorted by how many kinds apply (a shared coalition is shown but does not count), then by how many filings of this ask. A record shows what an organization has done, not whether it would work with you.</p>
+      <p class="note pl-collab">Investors may talk to each other about an ask, but each must still act on its own fiduciary duty, and joint commitments by investor groups such as Climate Action 100+ have drawn antitrust scrutiny in the US (<a href="https://www.insurancejournal.com/news/national/2024/06/11/778996.htm" target="_blank" rel="noopener">House Judiciary Committee report, June 2024</a>). Check with your own counsel before agreeing a joint position or voting plan.</p></details>
       <p class="count-line">Showing ${list.length} of ${all.length}.${all.length > 20 ? ` <button type="button" class="linklike" id="pl-more">${S.showAll ? "Show the first 20" : "Show all"}</button>` : ""}</p>
       ${rows ? `<div class="table-wrap"><table class="pl-orgs"><thead><tr><th scope="col">Organization</th><th scope="col">Public record</th><th scope="col">Engagement leads</th><th scope="col"><span class="visually-hidden">Shortlist</span></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No organization in this dataset has filed, backed or voted for this ask, or reported holdings here.</p>`}
     </section>`;
@@ -608,8 +614,6 @@
         <label>Shareholder ask <span class="pl-hint">(the action a proposal requests of the company)</span> <select id="pl-ask"><option value="">Choose an ask</option>${D.asks.map((a) => `<option value="${esc(a.id)}">${esc(a.label)} · ${askCount.get(a.id) || 0} ${(askCount.get(a.id) || 0) === 1 ? "proposal" : "proposals"} filed</option>`).join("")}</select></label>
         <label>Your organization (optional) <input id="pl-mine-q" type="search" list="pl-mine-list" placeholder="Type to search" autocomplete="off"><datalist id="pl-mine-list">${orgs.map((o) => `<option value="${esc(o.label)}"></option>`).join("")}</datalist></label>
         <select id="pl-mine" hidden aria-hidden="true" tabindex="-1"><option value="">Not set</option>${orgs.map((o) => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join("")}</select>
-        <button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Share this plan: copy its link</button> <span id="pl-copy-msg" class="ticker"></span>
-        <p class="ticker pl-copy-note" id="pl-copy-note">Copies a web address for this page with your company, ask and organization already chosen. Paste it into an email to a colleague, or save it as a bookmark, to come back to this same plan. It is a link, not a file, and nothing is saved on a server.</p>
       </div>
       <p id="pl-status" class="visually-hidden" role="status"></p>
       <div id="pl-out"></div>
@@ -624,6 +628,12 @@
           <p class="note">Or <a id="pl-board" href="#predict" rel="noopener" target="_blank">use the GitHub form<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
         </details>
         <a href="#predict" class="pl-board-see">See the Prediction board</a>
+      </section>
+      <!-- At the end, once the plan and its draft are done (owner, 2026-12-09). -->
+      <section class="pl-card" aria-labelledby="pl-h-share">
+        <h3 id="pl-h-share">Save or share this plan</h3>
+        <p class="ticker pl-copy-note" id="pl-copy-note">Copies a web address for this page with your company, ask and organization already chosen. Paste it into an email to a colleague, or save it as a bookmark, to come back to this same plan. It is a link, not a file, and nothing is saved on a server. Your edits to the draft are not in the link: save the draft as a PDF or copy its text.</p>
+        <button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Copy the link to this plan</button> <span id="pl-copy-msg" class="ticker"></span>
       </section>
       <p class="next-section"><a id="pl-next" href="#simulate">Next: test this plan over time →</a></p>`;
     document.getElementById("pl-co").addEventListener("change", (e) => { S.co = e.target.value; sync(); });

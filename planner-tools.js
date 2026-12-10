@@ -43,6 +43,14 @@
     return { kind, basis, last, cap, lo: at(b.lo), mid: at(b.mid), hi: at(b.hi), min: at(b.min), max: at(b.max) };
   }
 
+  // The record itself, before any arithmetic: what this ask got when it went to a vote.
+  function pastHtml(r, ask) {
+    if (r.kind === "refile") return `<h4>What this ask got here before</h4><p>Latest vote here: <strong>${pct(r.last.support)}</strong> in ${esc(r.last.season)}.${link(r.last.source_url, "8-K")}</p>`;
+    const v = (F.ask_votes[ask] || []).slice().sort((a, b) => a - b);
+    if (!v.length) return `<h4>What this ask got elsewhere</h4><p>No recorded vote on this ask yet. Across all recorded AI votes the median was ${pct(F.all_votes_median)}.</p>`;
+    return `<h4>What this ask got at other companies</h4><p><strong>${v.length} recorded ${v.length === 1 ? "vote" : "votes"}</strong>: ${v.length === 1 ? pct(v[0]) : `lowest ${pct(v[0])}, median ${pct(median(v))}, highest ${pct(v[v.length - 1])}`}.</p>`;
+  }
+
   function forecastHtml(co, ask, coName, upcoming) {
     const r = rangeFor(co, ask);
     const bt = F.backtest;
@@ -54,9 +62,16 @@
     const floor = ctl && r.last ? Math.min(100, r.last.support / (1 - ctl.pct / 100)) : null;
     return `<section class="pl-card" aria-labelledby="pt-h-fc"><h3 id="pt-h-fc">Support range if this ask is filed here</h3>
       ${upcoming ? `<p class="status-note">On the ballot already: ${esc(upcoming)}.</p>` : ""}
-      <p class="pt-range">Scenario: <strong>${pct(r.lo, 0)} to ${pct(r.hi, 0)}</strong> <span class="ticker">(the middle 80% of past errors)</span></p>
-      <p class="ticker">Full spread of past errors: ${pct(r.min, 0)} to ${pct(r.max, 0)}${r.max >= r.cap - 0.05 ? ` (capped at ${pct(r.cap, 0)}, a little above the highest AI-proposal vote recorded here)` : ""}. In a strict test on past votes the middle band held only ${bt.inside_80} of ${bt.cases} times (${pct(100 * bt.coverage, 0)}) and the full spread ${bt.inside_full} of ${bt.cases} (${pct(100 * bt.full_coverage, 0)}): there is too little history for a true 80% range, so read both as narrower than the actual uncertainty.</p>
-      <p class="ticker">Starts from ${esc(r.basis)}${r.last ? link(r.last.source_url, "8-K") : ""}. Support is for ÷ (for + against), leaving out proposals from filers critical of ESG. Computed by this site; not a forecast of this vote and not advice.</p>
+      ${pastHtml(r, ask)}
+      <h4>A rough range, and how it is worked out</h4>
+      <p class="pt-range">Rough range: <strong>${pct(r.lo, 0)} to ${pct(r.hi, 0)}</strong></p>
+      <ol class="steps tight pt-how">
+        <li><strong>Start from what happened before.</strong> ${r.kind === "refile" ? "This ask has gone to a vote here before, so the start is " : "This ask has not gone to a vote here, so the start is "}${esc(r.basis)}${r.last ? link(r.last.source_url, "8-K") : ""}.</li>
+        <li><strong>Check how far off that start has been.</strong> The same rule was run on ${bt.cases} past votes in ${bt.seasons.join(" and ")}, using only the seasons before each one. It missed by ${bt.median_abs_error_points} percentage points in a typical case.</li>
+        <li><strong>Widen the start by those past misses.</strong> The range runs from a typical low miss to a typical high one (the middle 80% of misses, measured as a share of the start, so a low start gets a narrow range).</li>
+      </ol>
+      <p class="ticker"><strong>How well it has held:</strong> real results landed inside this kind of range ${bt.inside_80} times out of ${bt.cases} (${pct(100 * bt.coverage, 0)}). Treat it as narrower than the true uncertainty: there are few past votes to learn from. The widest past misses give ${pct(r.min, 0)} to ${pct(r.max, 0)}${r.max >= r.cap - 0.05 ? ` (capped at ${pct(r.cap, 0)}, a little above the highest AI-proposal vote recorded here)` : ""}, which held ${bt.inside_full} times out of ${bt.cases}.</p>
+      <p class="ticker">Support is votes for ÷ (for + against), leaving out proposals from filers critical of ESG. This is arithmetic on past results, computed by this site. It is not a model of who will vote how, not a forecast of this vote and not advice.</p>
       ${floor != null ? `<p class="ticker">Dual-class control: ${esc(ctl.who)}, ${pct(ctl.pct, ctl.pct % 1 ? 1 : 0)} of voting power${link(ctl.source_url, "company")}. Using that figure from this site's current company record at the ${r.last.season} vote: if those votes were all cast against, support among all other votes cast was at least ${pct(floor, 0)}.</p>` : ""}
       ${fam.length ? `<h4>Fund families on this ask (Form N-PX)</h4><ul class="steps tight pt-fam">${fam.map(([f, v]) => `<li>${esc(f)}: FOR on ${v.for} of ${v.n} proposals</li>`).join("")}</ul><p class="ticker"><span class="unverified">Matched automatically; ${unrev} of ${all} not yet reviewed by a person.</span></p>` : `<p class="ticker">No Form N-PX record on this ask in this dataset.</p>`}
       <p class="ticker">Proxy advisors: ${esc(F.proxy_advisors)}</p>

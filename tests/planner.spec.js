@@ -38,6 +38,7 @@ test("collaborators come with their reasons and sources, and the shortlist keeps
   await open(page, "?plan=microsoft~ask-ai-misinformation");
   const rows = page.locator("#pl-out .pl-orgs tbody tr");
   await expect(rows.first()).toBeVisible();
+  await rows.first().locator(".pl-rec summary").click();
   await expect(rows.first().locator(".pl-why li").first()).toBeVisible();
   await rows.first().locator(".pl-add").click();
   await expect(page.locator("#pl-shortlist h3")).toHaveText("Your shortlist (1)");

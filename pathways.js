@@ -100,7 +100,13 @@
     const cos = byTier(data.public_companies).map((c) => `<label class="chip"><input type="checkbox" value="${esc(c.id)}"> ${esc(c.name)}${tierOf(c)[1] ? `<span class="ticker"> · ${esc(tierOf(c)[1])}</span>` : ""}</label>`).join("");
     el.innerHTML = `
       <h2>Routes to a frontier lab</h2>
-      <p class="intro">Routes to each frontier lab through the companies tied to it: ${data.ties.length} sourced ties between ${data.public_companies.length} companies and ${data.labs.length} labs, with shareholder rights, filing deadlines and the filers on record at each company.</p>
+      <p class="intro">Most frontier labs are private or controlled by their founders, so shareholders cannot file a proposal at them. They can at the listed companies around each lab: the ones that own or invest in it, supply its chips and computing, or sell its models. This page lists those companies for each lab, with ${data.ties.length} sourced ties between ${data.public_companies.length} companies and ${data.labs.length} labs, and the shareholder rights, filing deadlines and filers on record at each.</p>
+      <ol class="pw-how" aria-label="How to read this page">
+        <li><strong>Pick a lab.</strong> <span>The lab you want to reach.</span></li>
+        <li><strong>See the companies tied to it.</strong> <span>How each is tied (owner, investor, cloud, chips, customer) and how strongly.</span></li>
+        <li><strong>See where you can act.</strong> <span>Where a proposal can be filed now, who already files there, and what has been asked.</span></li>
+        <li><strong>See who holds those companies.</strong> <span>The large asset managers whose votes carry the most weight on proposals there.</span></li>
+      </ol>
       <p class="pw-label" id="pw-labs-h">Lab</p>
       <div class="chips" role="group" aria-labelledby="pw-labs-h">${labs}</div>
       <div id="pw-lab-about" class="pw-about"></div>
@@ -136,7 +142,9 @@
     const role = tierOf(r.pc)[1];
     const has = r.rec && ctx().hasCompany && ctx().hasCompany(r.rec.ticker);
     const name = has ? `<button type="button" class="linklike" data-open-co="${esc(r.rec.ticker)}">${esc(r.pc.name)}</button>` : `<strong>${esc(r.pc.name)}</strong>`;
-    return `${name}${r.pc.ticker ? ` <span class="ticker">${esc(r.pc.ticker)}</span>` : ""}${role ? `<br><span class="ticker">${esc(role)}</span>` : ""}`;
+    // Name on its own line, then ticker and role together on one grey line, the same for every company (owner, 2026-12-09).
+    const meta = [r.pc.ticker, role].filter(Boolean).map(esc).join(" · ");
+    return `${name}${meta ? `<span class="pw-co-meta">${meta}</span>` : ""}`;
   }
   // Tie text the data marks as reported or unverified keeps that flag next to the group.
   const flagged = (t) => /unverified|reported/i.test(t.description || "");
@@ -323,8 +331,9 @@
     S.data.ties.filter((t) => OWN_TIES.has(t.type)).forEach((t) => {
       const pc = S.data.public_companies.find((c) => c.id === t.from);
       if (!pc) return;
-      if (!owners.has(pc.id)) owners.set(pc.id, { pc, labs: new Set() });
+      if (!owners.has(pc.id)) owners.set(pc.id, { pc, labs: new Set(), parent: new Set() });
       owners.get(pc.id).labs.add(t.to);
+      if (t.type === "parent company") owners.get(pc.id).parent.add(t.to);
     });
     const rows = [...owners.values()].map((o) => {
       const tic = tickersOf(o.pc);
@@ -332,7 +341,7 @@
         const h = H.holdings.find((x) => x.investor === id && tic.includes(x.company) && x.ownership_pct != null);
         return { id, name, col, pct: h ? h.ownership_pct : 0, h };
       });
-      return { ...o, seg, total: seg.reduce((t, x) => t + x.pct, 0), mine: o.labs.has(lab.id) };
+      return { ...o, seg, total: seg.reduce((t, x) => t + x.pct, 0), mine: o.labs.has(lab.id), parentOf: [...o.parent], investsIn: [...o.labs].filter((l) => !o.parent.has(l)) };
     }).filter((r) => r.total > 0).sort((a, b) => b.total - a.total);
     if (!rows.length || !have.length) { box.innerHTML = ""; return; }
     const max = Math.max(5, Math.ceil(Math.max(...rows.map((r) => r.total)) / 5) * 5);
@@ -350,19 +359,20 @@
       }).join("");
     };
     box.innerHTML = `
+      <h3 class="sub-h">Who holds the companies that own ${esc(labName(lab.id))} and other labs</h3>
       <figure class="fig pw-so" aria-labelledby="pw-so-t">
         <div class="fig-head"><p class="fig-title" id="pw-so-t">Share of each lab owner held by BlackRock, Vanguard and State Street</p>
-        <p class="fig-sub">${rows.length} listed companies with an equity stake in, or parent of, a frontier lab; ${nMine} own part of ${esc(labName(lab.id))} (marked in orange). Percent of shares outstanding, from 13F filings for ${esc(when)}.</p></div>
-        <p class="chart-key">${have.map(([, name, col]) => `<span><span class="pw-so-sw" style="background:${col}"></span>${esc(name)}</span>`).join("")}<span><span class="pw-so-sw pw-so-sw-mine"></span>Owns part of ${esc(labName(lab.id))}</span></p>
+        <p class="fig-sub">${rows.length} listed companies that are shareholders in a frontier lab (they invested in it) or its parent company. ${nMine} of them are shareholders in or the parent of ${esc(labName(lab.id))}, marked in orange. Each bar is the share of that company's own stock held by the three largest index managers, whose votes weigh heavily on any proposal filed there. Percent of shares outstanding, from 13F filings for ${esc(when)}.</p></div>
+        <p class="chart-key">${have.map(([, name, col]) => `<span><span class="pw-so-sw" style="background:${col}"></span>${esc(name)}</span>`).join("")}<span><span class="pw-so-sw pw-so-sw-mine"></span>Shareholder in, or parent of, ${esc(labName(lab.id))}</span></p>
         <ol class="pw-so-rows">
           ${rows.map((r) => `<li class="pw-so-row${r.mine ? " mine" : ""}">
-            <span class="pw-so-name">${esc(r.pc.name)}<span class="ticker"> ${[...r.labs].map(labName).map(esc).join(", ")}</span></span>
+            <span class="pw-so-name">${esc(r.pc.name)}${r.parentOf.length ? `<span class="ticker">Parent of ${r.parentOf.map(labName).map(esc).join(", ")}</span>` : ""}${r.investsIn.length ? `<span class="ticker">Shareholder in ${r.investsIn.map(labName).map(esc).join(", ")}</span>` : ""}</span>
             <span class="pw-so-track">${bar(r)}</span>
             <span class="pw-so-n num">${r.total.toFixed(1)}%</span>
           </li>`).join("")}
         </ol>
         <div class="pw-so-axis" aria-hidden="true"><span></span><span class="pw-so-ticks">${ticks.map((t) => `<span style="left:${(t / max) * 100}%">${t}%</span>`).join("")}</span><span></span></div>
-        <p class="note">The grey text after each name lists the labs it owns part of. Shares in each manager's 13F over the shares outstanding on the company's latest 10-K or 10-Q cover, all share classes added together. For companies with dual-class shares (Alphabet, Meta), voting power differs from this share. Vanguard's figure adds up the two advisers that have filed its 13F since 2026. ${have.map(([id, name]) => { const i = inv.get(id) || {}; const us = i.filing_urls || [i.filing_url]; return us.map((u, k) => link(u, `${name} filing${us.length > 1 ? " " + (k + 1) : ""}`)).join(" "); }).join(" ")}</p>
+        <p class="note">Under each name: the labs it is the parent company of, and the labs it holds shares in as an investor. Shares in each manager's 13F over the shares outstanding on the company's latest 10-K or 10-Q cover, all share classes added together. For companies with dual-class shares (Alphabet, Meta), voting power differs from this share. Vanguard's figure adds up the two advisers that have filed its 13F since 2026. ${have.map(([id, name]) => { const i = inv.get(id) || {}; const us = i.filing_urls || [i.filing_url]; return us.map((u, k) => link(u, `${name} filing${us.length > 1 ? " " + (k + 1) : ""}`)).join(" "); }).join(" ")}</p>
         ${window.figSource ? window.figSource("SEC Form 13F filings and company 10-K/10-Q cover pages; lab ownership from this site's lab ties,") : ""}
       </figure>`;
   }

@@ -127,8 +127,8 @@
     <div class="subtabs" role="tablist" aria-label="Proposal network views">
       <button type="button" role="tab" id="tabbtn-proposals" aria-controls="tab-network" data-tab="proposals" aria-selected="true">Proposals graph</button>
       <button type="button" role="tab" id="tabbtn-feed" aria-controls="tab-feed" data-tab="feed" aria-selected="false" tabindex="-1">Every AI proposal</button>
-      <button type="button" role="tab" id="tabbtn-upcoming" aria-controls="tab-upcoming" data-tab="upcoming" aria-selected="false" tabindex="-1">Upcoming ballots</button>
       <button type="button" role="tab" id="tabbtn-company" aria-controls="tab-company" data-tab="company" aria-selected="false" tabindex="-1">Look up a company</button>
+      <button type="button" role="tab" id="tabbtn-upcoming" aria-controls="tab-upcoming" data-tab="upcoming" aria-selected="false" tabindex="-1">Upcoming ballots and deadlines</button>
     </div>
     <!-- Names the graph view; the graph section is placed right after it while it is open. -->
     <section id="tab-proposals" class="panel" data-group="proposals" hidden></section>
@@ -153,12 +153,10 @@
     <p class="group-q">Plan one engagement and test it against past behavior.</p>
     <div class="subtabs" role="tablist" aria-label="Plan and test views">
       <button type="button" role="tab" id="tabbtn-planner" aria-controls="tab-planner" data-tab="planner" aria-selected="true">Plan an engagement</button>
-      <button type="button" role="tab" id="tabbtn-start" aria-controls="tab-start" data-tab="start" aria-selected="false" tabindex="-1">Upcoming deadlines</button>
       <button type="button" role="tab" id="tabbtn-predict" aria-controls="tab-predict" data-tab="predict" aria-selected="false" tabindex="-1">Prediction board</button>
       <button type="button" role="tab" id="tabbtn-simulate" aria-controls="tab-simulate" data-tab="simulate" aria-selected="false" tabindex="-1">Scenario modelling</button>
     </div>
     <section id="tab-planner" class="panel" role="tabpanel" aria-labelledby="tabbtn-planner" data-group="plan" hidden></section>
-    <section id="tab-start" class="panel" role="tabpanel" aria-labelledby="tabbtn-start" data-group="plan" hidden></section>
     <section id="tab-predict" class="panel" role="tabpanel" aria-labelledby="tabbtn-predict" data-group="plan" hidden></section>
     <section id="tab-simulate" class="panel" role="tabpanel" aria-labelledby="tabbtn-simulate" data-group="plan" hidden></section>
     <p class="next-section"><a href="#lab">Next: Visual lab →</a></p>
@@ -228,11 +226,11 @@
       </nav>
       <nav class="foot-col" aria-label="Proposals and network">
         <h2 class="foot-h">Proposals and network</h2>
-        <ul><li><a href="#feed">All AI proposals</a></li><li><a href="#upcoming">Upcoming ballots</a></li><li><a href="#network">Network of stakeholders</a></li><li><a href="#proposals">Proposals graph</a></li><li><a href="#investors">Investor profiles</a></li><li><a href="#groups">Research and advocacy groups</a></li><li><a href="#people">People</a></li></ul>
+        <ul><li><a href="#feed">All AI proposals</a></li><li><a href="#upcoming">Upcoming ballots and deadlines</a></li><li><a href="#network">Network of stakeholders</a></li><li><a href="#proposals">Proposals graph</a></li><li><a href="#investors">Investor profiles</a></li><li><a href="#groups">Research and advocacy groups</a></li><li><a href="#people">People</a></li></ul>
       </nav>
       <nav class="foot-col" aria-label="Plan and test">
         <h2 class="foot-h">Plan and test</h2>
-        <ul><li><a href="#planner">Plan an engagement</a></li><li><a href="#start">Upcoming deadlines</a></li><li><a href="#predict">Prediction board</a></li><li><a href="#simulate">Scenario modelling</a></li></ul>
+        <ul><li><a href="#planner">Plan an engagement</a></li><li><a href="#predict">Prediction board</a></li><li><a href="#simulate">Scenario modelling</a></li></ul>
       </nav>
       <nav class="foot-col" aria-label="About the data">
         <h2 class="foot-h">About the data</h2>

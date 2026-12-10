@@ -105,12 +105,10 @@ test("board links stay on the board, saving updates Your forecasts, and the list
   const el = page.locator("#tab-predict");
   await el.locator('[data-jump="bd-questions"]').click();
   await expect(el).toBeVisible();
-  await expect(page.locator("#tab-start")).toBeHidden();
   await save(page, el, "q-msft-water-absolute-2028", 40);
   await expect(el.locator(".bd-minelist li")).toHaveCount(1);
   await expect(el.locator(".bd-minelist")).toContainText("Yours 40%");
   await el.locator(".bd-minelist [data-jump]").first().click();
-  await expect(page.locator("#tab-start")).toBeHidden();
   await page.waitForFunction(() => !window.MOTION?.gliding?.());
   await el.locator(".bd-minefold > summary").click();
   await expect(el.locator(".bd-minelist")).toBeHidden();

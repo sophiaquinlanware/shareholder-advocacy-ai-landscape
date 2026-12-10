@@ -255,12 +255,12 @@
     Q.key = key;
     if (changed && !Q.org) Q.org = F.mine || "";
     const ladderHtml = `<section class="pl-card pl-wide" aria-labelledby="pd-h-esc"><h3 id="pd-h-esc">Evaluate the level of escalation: ${esc(F.c.name)}, ${esc(F.A.label)}</h3>
-      <p class="status-note">Escalation options investors have used, from private dialogue to the ballot (after the <a href="${SRC.pri.url}" target="_blank" rel="noopener">PRI</a> and <a href="${SRC.ppf.url}" target="_blank" rel="noopener">PPF</a> guides), with what this site's records show at ${esc(F.c.name)} for this ask. Choose the step you are at; the draft below follows it. ${L.furthest ? `<strong>Furthest step on public record here: ${esc(L.R.find((r) => r.id === L.furthest).label.toLowerCase())}.</strong>` : "<strong>No escalation step on public record here.</strong>"} Private engagement is mostly not public.</p>
+      <p class="status-note">Escalation options investors have used, from private dialogue to the ballot (after the <a href="${SRC.pri.url}" target="_blank" rel="noopener">PRI</a> and <a href="${SRC.ppf.url}" target="_blank" rel="noopener">PPF</a> guides), with what this site's records show at ${esc(F.c.name)} for this ask. Choose the step you are at; the draft below is the document for that step. ${L.furthest ? `<strong>Furthest step on public record here: ${esc(L.R.find((r) => r.id === L.furthest).label.toLowerCase())}.</strong>` : "<strong>No escalation step on public record here.</strong>"} Private engagement is mostly not public.</p>
       <ol class="pd-ladder" role="radiogroup" aria-label="Escalation step">${L.R.map((r, i) => `<li class="pd-rung${r.id === L.furthest ? " on-record" : ""}${r.avail ? "" : " unavailable"}">
         <label><input type="radio" name="pd-rung" value="${r.id}"${Q.rung === r.id ? " checked" : ""}> <span class="pd-n">${i + 1}</span> <strong>${esc(r.label)}</strong>${r.id === L.furthest ? ` <span class="pill">on record here</span>` : ""}${r.avail ? "" : ` <span class="pill pending">not available now</span>`}</label>
         <p>${esc(r.what)}</p><p class="ticker">${esc(r.record)}</p></li>`).join("")}</ol></section>`;
-    const docHtml = `<section class="pl-card pl-wide" aria-labelledby="pd-h-doc"><h3 id="pd-h-doc">Draft a document and save it as a PDF</h3>
-      <div class="pd-choose" role="radiogroup" aria-label="Document">${DOCS.map((d) => `<label class="pd-opt"><input type="radio" name="pd-type" value="${d.id}"${Q.type === d.id ? " checked" : ""}><span><strong>${esc(d.label)}</strong><br><span class="ticker">${esc(d.note)}</span></span></label>`).join("")}</div>
+    const docHtml = `<section class="pl-card pl-wide" aria-labelledby="pd-h-doc"><h3 id="pd-h-doc">Draft the document for this step</h3>
+      <p class="pd-which" id="pd-which"></p>
       <div class="net-controls pd-inputs">
         <label>Your organization <input type="text" id="pd-org" value="${esc(Q.org)}" placeholder="Organization name"></label>
         <label>Signed by <input type="text" id="pd-who" value="${esc(Q.who)}" placeholder="Name, title"></label>
@@ -274,7 +274,19 @@
     const keep = !force && !changed && sheetBefore && sheetBefore.dataset.edited === "1" ? sheetBefore.innerHTML : null;
     box.innerHTML = ladderHtml + docHtml;
     const sheet = document.getElementById("pd-sheet");
+    // The step chosen on the ladder above picks the document; there is no second chooser (owner, 2026-12-09:
+    // the ladder and a separate document list said the same thing twice).
+    const which = () => {
+      const rung = L.R.find((x) => x.id === Q.rung);
+      const doc = DOCS.find((d) => d.id === Q.type) || DOCS[DOCS.length - 1];
+      const el = document.getElementById("pd-which");
+      el.innerHTML = `${rung ? `Step ${L.R.indexOf(rung) + 1} chosen above. ` : "No step chosen above. "}Drafting: <strong>${esc(doc.label)}</strong> <span class="ticker">(${esc(doc.note)})</span>${Q.type !== "plan" ? ` <button type="button" class="linklike" id="pd-as-plan">Draft the full engagement plan instead</button>` : (rung && rung.doc !== "plan" ? ` <button type="button" class="linklike" id="pd-as-step">Draft the ${esc((DOCS.find((d) => d.id === rung.doc) || {}).label.toLowerCase())} instead</button>` : "")}`;
+      const a = document.getElementById("pd-as-plan"), b = document.getElementById("pd-as-step");
+      if (a) a.addEventListener("click", () => { Q.type = "plan"; write(); });
+      if (b) b.addEventListener("click", () => { Q.type = rung.doc; write(); });
+    };
     const write = () => {
+      which();
       const d = draft(Q.type, F, Q);
       sheet.innerHTML = d.html;
       sheet.dataset.title = d.title;
@@ -289,14 +301,12 @@
       out.textContent = `${n} words in the proposal and supporting statement (Rule 14a-8 limit: 500).${n > 500 ? " Over the limit: shorten before filing." : ""}`;
       out.classList.toggle("pd-over", n > 500);
     };
-    if (keep) { sheet.innerHTML = keep; sheet.dataset.edited = "1"; sheet.dataset.title = (sheetBefore && sheetBefore.dataset.title) || ""; count(); } else write();
+    if (keep) { which(); sheet.innerHTML = keep; sheet.dataset.edited = "1"; sheet.dataset.title = (sheetBefore && sheetBefore.dataset.title) || ""; count(); } else write();
     sheet.addEventListener("input", () => { sheet.dataset.edited = "1"; count(); });
-    box.querySelectorAll('input[name="pd-type"]').forEach((r) => r.addEventListener("change", () => { Q.type = r.value; write(); }));
     box.querySelectorAll('input[name="pd-rung"]').forEach((r) => r.addEventListener("change", () => {
       Q.rung = r.value;
       const rung = L.R.find((x) => x.id === r.value);
       Q.type = rung ? rung.doc : Q.type;
-      box.querySelectorAll('input[name="pd-type"]').forEach((x) => { x.checked = x.value === Q.type; });
       write();
     }));
     document.getElementById("pd-org").addEventListener("input", (e) => { Q.org = e.target.value; if (sheet.dataset.edited !== "1") write(); });

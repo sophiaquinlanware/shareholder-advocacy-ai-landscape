@@ -110,9 +110,22 @@ function wireSort(box, state, redraw) {
 }
 
 // ---------- Upcoming votes ----------
+// Open Rule 14a-8 filing deadlines, soonest first: the last day to submit a proposal for each company's next meeting.
+function deadlineHtml() {
+  const today = window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10);
+  const open = (DATA.companies || []).filter((c) => c.next_proposal_deadline && c.next_proposal_deadline >= today)
+    .sort((a, b) => a.next_proposal_deadline.localeCompare(b.next_proposal_deadline));
+  if (!open.length) return `<h3 class="sub-h">Filing deadlines</h3><p class="status-note">No open filing deadlines on file.</p>`;
+  const row = (c) => `<li><span class="nowrap">${esc(fmtDate(c.next_proposal_deadline))}</span>: <button type="button" class="linklike" data-co="${esc(realTicker(c.ticker) || c.id)}">${esc(c.name)}</button>${src(c.next_proposal_deadline_source, "proxy")}</li>`;
+  return `<h3 class="sub-h">Filing deadlines</h3>
+    <p class="intro">The last day to submit a proposal for each company's next annual meeting, soonest first. <a href="#planner">Plan an engagement at any of these companies</a>.</p>
+    <ul class="steps coming-up">${open.slice(0, 8).map(row).join("")}</ul>
+    ${open.length > 8 ? `<details class="fold-inline"><summary>${open.length - 8} more open deadlines</summary><ul class="steps coming-up">${open.slice(8).map(row).join("")}</ul></details>` : ""}`;
+}
+
 function renderUpcoming() {
   const up = DATA.upcoming || {};
-  // Meetings already held drop off before the next data refresh, as on Upcoming deadlines.
+  // Meetings already held drop off before the next data refresh.
   const todayIso = window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10);
   const meetings = [...(up.meetings || [])].filter((m) => !/^\d{4}-\d{2}-\d{2}$/.test(m.sort || "") || m.sort >= todayIso)
     .sort((a, b) => String(a.sort || "").localeCompare(String(b.sort || "")));
@@ -137,7 +150,9 @@ function renderUpcoming() {
       <td class="num">${!firstForCo ? `<span class="ticker">as above</span>` : historyText(h) ? `<button type="button" class="linklike" data-co="${esc(m.ticker)}">${esc(historyText(h))}</button>` : `<span class="ticker">none on file</span>`}</td></tr>`;
   }).join("");
   document.getElementById("tab-upcoming").innerHTML = `
-    <h2>AI proposals on upcoming ballots</h2>
+    <h2>Upcoming ballots and deadlines</h2>
+    ${deadlineHtml()}
+    <h3 class="sub-h">AI proposals on upcoming ballots</h3>
     <p class="intro">${plural(items.length, "AI proposal")} on ${plural(meetings.filter((m) => (m.items || []).length).length, "ballot")}, by meeting date. Source: each company's proxy statement.</p>
     ${rows ? `<div class="table-wrap"><table><thead><tr><th scope="col">Meeting</th><th scope="col">Company</th><th scope="col">Item</th><th scope="col">Proposal</th><th scope="col">Filed by</th><th scope="col">Topic</th><th scope="col">Board</th><th scope="col">Earlier AI votes at this company</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No AI proposals on announced ballots.</p>`}
     ${empty.length ? `<h3 class="sub-h">Meetings with no AI proposals on the ballot, or ballot not yet filed</h3>
@@ -746,43 +761,14 @@ function renderAbout() {
   });
 }
 
-function renderStart() {
-  const el = document.getElementById("tab-start");
-  const s = DATA.site || {};
-  const today = (window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10));
-  const findings = (s.findings || []).map((f) => `<li class="finding">
-      <h4>${esc(f.title)}</h4><p>${esc(f.text)}</p>
-      <p class="note">${esc(f.basis)}${f.link ? ` <a href="${esc(f.link)}" aria-label="See the data: ${esc(f.title)}">See the data</a>` : ""}</p></li>`).join("");
-  // Coming up: ballots with AI proposals, then open Rule 14a-8 filing deadlines, soonest first.
-  // Ballots: upcoming AI proposals grouped by company and meeting (the same records as All proposals).
-  const upc = ((DATA.proposals && DATA.proposals.proposals) || []).filter((p) => p.status === "upcoming" && p.meeting_date && p.meeting_date >= today);
-  const byMeeting = new Map();
-  upc.forEach((p) => { const k = p.company + "|" + p.meeting_date; if (!byMeeting.has(k)) byMeeting.set(k, []); byMeeting.get(k).push(p); });
-  const ballots = [...byMeeting.values()].map((ps) => ({ date: ps[0].meeting_date, ticker: ps[0].company, kind: "Vote",
-    html: `<strong>${esc(companyName(ps[0].company))}</strong> votes on ${plural(ps.length, "AI proposal")}: ${esc(fmtDate(ps[0].meeting_date))}${src(ps[0].proxy_url, "proxy")}` }));
-  const deadlines = (DATA.companies || []).filter((c) => c.next_proposal_deadline && c.next_proposal_deadline >= today)
-    .map((c) => ({ date: c.next_proposal_deadline, html: `<strong>${esc(c.name)}</strong>: last day to submit a proposal for the next meeting, ${esc(fmtDate(c.next_proposal_deadline))}${src(c.next_proposal_deadline_source, "proxy")}`, ticker: realTicker(c.ticker), kind: "Filing deadline" }));
-  const coming = [...ballots, ...deadlines].sort((a, b) => String(a.date).localeCompare(String(b.date)));
-  const shown = coming.slice(0, 8);
-  const comingList = shown.map((x) => `<li><span class="kind">${esc(x.kind)}</span> ${x.html}${x.ticker ? ` <button type="button" class="linklike" data-co="${esc(x.ticker)}">${esc(companyName(x.ticker))} profile</button>` : ""}</li>`).join("");
-  // No weekly-filings block (module audit, 2026-11-27): new SEC records flow into the proposal tables, marked
-  // "not yet reviewed", instead of a separate feed.
-  el.innerHTML = `
-    <h2>Upcoming deadlines</h2>
-    <p class="intro">Upcoming ballots and filing deadlines.</p>
-    <h3 class="sub-h">Coming up</h3>
-    ${comingList ? `<ul class="steps coming-up">${comingList}</ul>` : `<p class="status-note">No ballots or open filing deadlines on file.</p>`}
-    <p><a href="#upcoming">All upcoming votes</a> · <a href="#planner">Plan an engagement at any of these companies</a>${coming.length > shown.length ? ` · ${coming.length - shown.length} more open filing deadlines are on the company profiles` : ""}</p>
-    <h3 class="sub-h">What the data shows</h3>
-    ${findings ? `<ul class="findings">${findings}</ul>` : `<p class="status-note">No findings recorded.</p>`}`;
-  wireCompanyLinks(el);
-}
+// Upcoming deadlines (was a view of Plan and test) moved into Upcoming ballots and deadlines (owner, 2026-12-10:
+// one place for what is coming up); #start opens it.
 
 // ---------- Sections and views (WAI-ARIA tabs pattern: arrow keys, Home/End, roving tabindex) ----------
 // Six sections in the order of an engagement cycle, each holding one or more views (index.html). Every view
 // keeps its own address (#feed, #network, ...), so old links and the tests open the right place.
 // Old addresses for views that were renamed or folded into another view.
-const TAB_ALIASES = { tracker: "feed", votes: "feed", outcomes: "feed", parnassus: "company", rights: "company", companies: "company", asks: "topics", "listed-labs": "topics", effects: "topics", why: "causality", "weigh-in": "upcoming", water: "upcoming", overview: "start", new: "upcoming" };
+const TAB_ALIASES = { start: "upcoming", tracker: "feed", votes: "feed", outcomes: "feed", parnassus: "company", rights: "company", companies: "company", asks: "topics", "listed-labs": "topics", effects: "topics", why: "causality", "weigh-in": "upcoming", water: "upcoming", overview: "start", new: "upcoming" };
 const lastView = {}; // per section, the view last open in it
 let prevView = "";
 // Tab switches crossfade with the View Transitions API (motion brief stage 7) where the browser has it, except
@@ -998,7 +984,6 @@ async function main() {
   renderUpcoming();
   renderFeed();
   renderAbout(); // needs only companies.json, so it draws with the first data, before the rest loads
-  renderStart();
   renderRights();
   await rest;
   header();

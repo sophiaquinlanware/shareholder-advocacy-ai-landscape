@@ -10,7 +10,8 @@ async function open(page, path) {
 test("the planner gives a support range with its backtest, the dual-class floor and N-PX records", async ({ page }) => {
   await open(page, "/index.html?plan=meta-platforms~ask-ai-training-data#planner");
   const card = page.locator("#pt-h-fc").locator("..");
-  await expect(card).toContainText("middle 80% of past errors");
+  await expect(card).toContainText("Start from what happened before");
+  await expect(card).toContainText("the middle 80% of misses");
   await expect(card).toContainText("not a forecast of this vote and not advice");
   await expect(card).toContainText("not yet reviewed");
   await expect(card).toContainText("Form N-PX");

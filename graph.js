@@ -1023,21 +1023,48 @@
     say("Selection cleared");
   }
 
+  // Each relation as a verb phrase, so a connection reads as a sentence in either direction: "Amazon holds an equity
+  // stake in" (outgoing) and "Who holds an equity stake in Anthropic" (incoming). Owner, 2026-12-09: "make it
+  // immediately clear how the node you click is related to the other nodes".
+  const PHRASE = {
+    "equity stake": "holds an equity stake in", "supplies chips": "supplies chips to", "distributes models": "distributes the models of",
+    "revenue share/commercial agreement": "has a commercial agreement with", "parent company": "is the parent company of",
+    "board seat or observer": "has a board seat or observer at", "part of": "is part of", "member of": "is a member of",
+    "co-filer": "is a co-filer of", "lead filer": "is the lead filer of", "proposal at": "is a proposal at", "colleague": "is a colleague of",
+    "coalition role": "has a named role at", "focus company of": "is a focus company of", "filing representative": "is the filing representative for",
+    "filed (named in proxy)": "filed (named in the proxy)", "cited by": "is cited by", "exempt solicitation": "filed an exempt solicitation on",
+    "exempt solicitation for": "filed an exempt solicitation for", "exempt solicitation against": "filed an exempt solicitation against",
+    "exempt solicitation support": "filed an exempt solicitation supporting", "engaged directly": "engaged directly with",
+    "sought engagement": "sought engagement with", "coordinated": "coordinated with", "co-authored": "co-authored with", "co-presented": "co-presented with",
+  };
+  const phraseOf = (l) => l.relation === "coverage" ? (l.coverage === "full" ? "covers (this site's reading)" : "partly covers (this site's reading)")
+    : l.relation === SITE_LINK ? "addresses the same issue as (this site's link)" : (PHRASE[l.relation] || l.relation);
+  const LATER_KINDS = new Set(["policy", "response", "public", "proposal", "ask", "gap"]);
+
   function showPanel(n) {
     if (state.path && state.path.from !== n.id) state.path = null;
-    const rel = state.data.links.filter((l) => l.source.id === n.id || l.target.id === n.id).map((l) => {
+    const groups = new Map();
+    const addTo = (key, g, item, kind) => { if (!groups.has(key)) groups.set(key, { ...g, items: [], kinds: new Set() }); groups.get(key).items.push(item); groups.get(key).kinds.add(kind); };
+    state.data.links.filter((l) => l.source.id === n.id || l.target.id === n.id).forEach((l) => {
       const other = l.source.id === n.id ? l.target : l.source;
-      const rel = l.relation === "coverage" ? (l.coverage === "full" ? "covers (this site's reading)" : "partially covers (this site's reading)") : l.relation === SITE_LINK ? "addresses the same issue as (this site's link, not a sourced tie)" : l.relation;
-      const dir = l.source.id === n.id ? rel : `${rel} (from)`;
       const c = conf(l);
       // Memberships and focus lists carry the date the source listed them, so they don't read as current.
       const asOf = l.as_of ? ` <span class="ticker">(${l.relation === "member of" ? "listed as a member" : "listed"} as of ${esc(window.DATES.long(String(l.as_of).slice(0, 7)))}${l.note ? "; " + esc(l.note) : ""})</span>` : "";
-      if (l.relation === "missing") return `<li><button type="button" class="linklike" data-id="${esc(other.id)}">${esc(other.label)}</button> <span class="ticker">topic not filed</span> <span class="conf">· none in this dataset</span></li>`;
+      if (l.relation === "missing") { addTo("missing", { out: true, ph: "has no proposal filed in this dataset on", fixed: true }, `<li><button type="button" class="linklike" data-id="${esc(other.id)}">${esc(other.label)}</button></li>`, other.kind); return; }
       // Direct engagements reported by the investor list their steps (date, what happened, source and page).
       const steps = Array.isArray(l.steps) && l.steps.length
         ? `<ol class="eng-steps">${l.steps.map((st) => `<li><span class="nowrap">${esc(st.date || "")}</span>: ${esc(st.title || "")} ${link(st.source_url)}${st.source_page ? ` <span class="ticker">${/[,-]/.test(st.source_page) ? "pp." : "p."} ${esc(String(st.source_page).replace("-", "–"))}</span>` : ""}</li>`).join("")}</ol>${l.reported_by ? `<span class="ticker">Reported by ${esc(l.reported_by)}; not independently confirmed.</span>` : ""}`
         : "";
-      return `<li><button type="button" class="linklike" data-id="${esc(other.id)}">${esc(other.label)}</button> <span class="ticker">${esc(dir)}</span> <span class="conf conf-${c.level}">· ${c.level === "inferred" ? "no source, " + esc(c.text) : "source: " + esc(c.text)}</span>${asOf}${l.source_url ? " " + link(l.source_url) : ""}${steps}</li>`;
+      const item = `<li><button type="button" class="linklike" data-id="${esc(other.id)}">${esc(other.label)}</button> <span class="conf conf-${c.level}">${c.level === "inferred" ? "no source, " + esc(c.text) : "source: " + esc(c.text)}</span>${asOf}${l.source_url ? " " + link(l.source_url) : ""}${steps}</li>`;
+      // Grouped by relation and direction, headed by a plain sentence naming this node.
+      const out = l.source.id === n.id, ph = phraseOf(l);
+      addTo((out ? "o:" : "i:") + ph, { out, ph }, item, other.kind);
+    });
+    const relHtml = [...groups.values()].sort((a, b) => b.items.length - a.items.length).map((g) => {
+      const who = [...g.kinds].every((k) => LATER_KINDS.has(k)) ? "What" : "Who";
+      // "It" stands for the node named just above, so each heading stays short.
+      const head = g.out ? `It ${esc(g.ph)}` : `${who} ${esc(g.ph)} it`;
+      return `<li class="conn-g"><p class="conn-h">${head} <span class="conn-n">${g.items.length}</span></p><ul class="conn">${g.items.join("")}</ul></li>`;
     }).join("");
     // "What you can do": from the active lens; left out when the lens has nothing for this node.
     const acts = actions(n);
@@ -1068,13 +1095,14 @@
     // For an ask, its name and coverage mark come first, so the long figures below are clearly about it.
     // Name and type, then who they are, then ways to engage (owner, 2026-11-30: "put who they are before the
     // engagement levers ... for all profiles").
-    const top = `${head}${facts}${actHtml}`;
+    // How it connects comes straight after what it is, before ways to engage (owner, 2026-12-09).
+    const connHtml = `<section class="net-how" aria-labelledby="net-how-h"><h4 id="net-how-h">How it connects</h4>${relHtml ? `<ul class="conn-groups">${relHtml}</ul>` : `<p class="status-note">No connections yet.</p>`}</section>`;
+    const top = `${head}${facts}${connHtml}${actHtml}`;
     document.getElementById("net-panel").innerHTML = `
       <button type="button" class="net-close" id="net-close" aria-label="Close details">Close ×</button>
       ${top}
       <p class="ticker net-depth" id="net-depth">Showing direct connections. Click the node again to reach one step further.</p>
-      ${pathFinderHtml(n)}
-      <h4 style="margin:14px 0 4px;font-size:14px">Connections</h4><ul class="conn">${rel || "<li>None yet</li>"}</ul>`;
+      ${pathFinderHtml(n)}`;
     document.querySelectorAll("#net-panel .conn .linklike").forEach((b) => b.addEventListener("click", () => focus(b.dataset.id)));
     wireActions(document.getElementById("net-panel"));
     document.getElementById("net-close").addEventListener("click", clearSelection);
