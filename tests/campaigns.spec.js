@@ -67,7 +67,7 @@ test("company profiles open with no company picked and no filters", async ({ pag
   await expect(page.locator("#co-role")).toHaveValue("");
   await expect(page.locator("#co-body")).toContainText("Pick a company");
   await page.locator("#co-pick").selectOption({ label: "Microsoft (MSFT)" });
-  await page.locator("#tabbtn-upcoming").click();
+  await page.locator("#tabbtn-investors").click();
   await page.locator("#tabbtn-company").click();
   await expect(page.locator("#co-pick")).toHaveValue("");
 });

@@ -227,7 +227,7 @@ function openCompany(ticker) {
   showTab("company", true);
   openingCompany = false;
 }
-// Look up a company opens blank, with no filters (owner, 2026-11-28), unless a company was asked for.
+// Company profiles opens blank, with no filters (owner, 2026-11-28), unless a company was asked for.
 let openingCompany = false;
 function resetCompany() {
   const pick = document.getElementById("co-pick");
@@ -256,7 +256,7 @@ function renderCompany() {
   };
   const F = { sector: "", basis: "" };
   el.innerHTML = `
-    <h2>Look up a company</h2>
+    <h2>Company profiles</h2>
     <p class="intro">Pick a company to see its AI shareholder proposals and how they ended, its next annual meeting and filing deadline, who has filed there, its ties to AI labs, why it is on this site, and what it takes to file a proposal there. The two filters narrow the list.</p>
     <div class="net-controls">
       ${roleIds.length ? `<select id="co-role" aria-label="Main role in AI"><option value="">Main role in AI: any</option>${roleIds.map((r) => `<option value="${esc(r)}">Main role in AI: ${esc(R.label(r))}</option>`).join("")}</select>` : ""}
@@ -616,7 +616,7 @@ function renderFeed() {
     const svg = document.querySelector("#feed-chart svg");
     if (svg && window.d3) d3.select(svg).selectAll("path").filter((q) => q && q.id).attr("fill", (q) => (q.id === pickedProp ? "#e8590c" : topicColor(q.topic))).attr("class", (q) => (q.id === pickedProp ? "feed-pick" : null));
   });
-  // A filter set while the view is hidden (for example from Look up a company) redraws the chart when it is next shown.
+  // A filter set while the view is hidden (for example from Company profiles) redraws the chart when it is next shown.
   const redraw = () => { drawStatus(); drawTable(); if (!el.hidden) drawChart(); else delete el.dataset.drawn; };
 
   // Company lookup's "Open in Proposals" sets the company filter here.

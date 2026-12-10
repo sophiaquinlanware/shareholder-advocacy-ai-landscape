@@ -14,8 +14,8 @@ test("sections run from context to planning, each pointing to the next", async (
     "AI value chain",
     "Effects of AI",
     "AI governance",
-    "Stakeholder network",
-    "Proposal network",
+    "Stakeholders",
+    "Proposals",
     "Plan and test",
     "Visual lab",
   ]);

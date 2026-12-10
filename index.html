@@ -44,8 +44,8 @@
     <button type="button" role="tab" id="gbtn-chain" aria-controls="grp-chain" data-group="chain" aria-selected="false" tabindex="-1">AI value chain</button>
     <button type="button" role="tab" id="gbtn-effects" aria-controls="grp-effects" data-group="effects" aria-selected="false" tabindex="-1">Effects of AI</button>
     <button type="button" role="tab" id="gbtn-policy" aria-controls="grp-policy" data-group="policy" aria-selected="false" tabindex="-1">AI governance</button>
-    <button type="button" role="tab" id="gbtn-engaging" aria-controls="grp-engaging" data-group="engaging" aria-selected="false" tabindex="-1">Stakeholder network</button>
-    <button type="button" role="tab" id="gbtn-proposals" aria-controls="grp-proposals" data-group="proposals" aria-selected="false" tabindex="-1">Proposal network</button>
+    <button type="button" role="tab" id="gbtn-engaging" aria-controls="grp-engaging" data-group="engaging" aria-selected="false" tabindex="-1">Stakeholders</button>
+    <button type="button" role="tab" id="gbtn-proposals" aria-controls="grp-proposals" data-group="proposals" aria-selected="false" tabindex="-1">Proposals</button>
     <button type="button" role="tab" id="gbtn-plan" aria-controls="grp-plan" data-group="plan" aria-selected="false" tabindex="-1">Plan and test</button>
     <button type="button" role="tab" id="gbtn-lab" aria-controls="grp-lab" data-group="lab" aria-selected="false" tabindex="-1">Visual lab</button>
   </div>
@@ -101,15 +101,16 @@
     <h2 class="group-title">AI governance</h2>
     <p class="group-q">AI laws, SEC rule changes and how companies and investors responded.</p>
     <section id="tab-causality" class="panel" data-group="policy" hidden></section>
-    <p class="next-section"><a href="#network">Next: Stakeholder network →</a></p>
+    <p class="next-section"><a href="#network">Next: Stakeholders →</a></p>
   </div>
 
   <div id="grp-engaging" class="group" role="tabpanel" aria-labelledby="gbtn-engaging" hidden>
-    <h2 class="group-title">Stakeholder network</h2>
+    <h2 class="group-title">Stakeholders</h2>
     <p class="group-q">Everyone with a stake in how AI is built and used, and who engages whom: investors, companies and labs, researchers, nonprofits, advocacy and consumer groups, and the people leading the work. Click a node for its record.</p>
     <div class="subtabs" role="tablist" aria-label="Network views">
-      <button type="button" role="tab" id="tabbtn-network" aria-controls="tab-network" data-tab="network" aria-selected="true">Network of stakeholders</button>
+      <button type="button" role="tab" id="tabbtn-network" aria-controls="tab-network" data-tab="network" aria-selected="true">Stakeholder graph</button>
       <button type="button" role="tab" id="tabbtn-investors" aria-controls="tab-investors" data-tab="investors" aria-selected="false" tabindex="-1">Investor profiles</button>
+      <button type="button" role="tab" id="tabbtn-company" aria-controls="tab-company" data-tab="company" aria-selected="false" tabindex="-1">Company profiles</button>
       <button type="button" role="tab" id="tabbtn-groups" aria-controls="tab-groups" data-tab="groups" aria-selected="false" tabindex="-1">Research and advocacy groups</button>
       <button type="button" role="tab" id="tabbtn-people" aria-controls="tab-people" data-tab="people" aria-selected="false" tabindex="-1">People: heads of stewardship and engagement</button>
     </div>
@@ -118,28 +119,27 @@
     <section id="tab-investors" class="panel" role="tabpanel" aria-labelledby="tabbtn-investors" data-group="engaging" hidden></section>
     <section id="tab-groups" class="panel" role="tabpanel" aria-labelledby="tabbtn-groups" data-group="engaging" hidden></section>
     <section id="tab-people" class="panel" role="tabpanel" aria-labelledby="tabbtn-people" data-group="engaging" hidden></section>
-    <p class="next-section"><a href="#proposals">Next: Proposal network →</a></p>
+    <!-- Company profiles sit beside the other profile lookups (owner, 2026-12-10; was "Look up a company" under Proposal network). A company node's "Open company profile" opens it. -->
+    <section id="tab-company" class="panel" role="tabpanel" aria-labelledby="tabbtn-company" data-group="engaging" hidden></section>
+    <div class="company-extra">
+      <details class="fold" id="fold-parnassus"><summary>Compare all companies: AI disclosure scores</summary><section id="tab-parnassus" class="fold-body" hidden></section></details>
+      <details class="fold" id="fold-rights"><summary>Compare all companies: shareholder proposal rights</summary><section id="tab-rights" class="fold-body" hidden></section></details>
+    </div>
+    <p class="next-section"><a href="#proposals">Next: Proposals →</a></p>
   </div>
 
   <div id="grp-proposals" class="group" role="tabpanel" aria-labelledby="gbtn-proposals" hidden>
-    <h2 class="group-title">Proposal network</h2>
+    <h2 class="group-title">Proposals</h2>
     <p class="group-q">Every AI proposal since 2023 with its filers, companies and outcome, and engagement outside the ballot. Click a node for its record.</p>
     <div class="subtabs" role="tablist" aria-label="Proposal network views">
       <button type="button" role="tab" id="tabbtn-proposals" aria-controls="tab-network" data-tab="proposals" aria-selected="true">Proposals graph</button>
       <button type="button" role="tab" id="tabbtn-feed" aria-controls="tab-feed" data-tab="feed" aria-selected="false" tabindex="-1">Every AI proposal</button>
-      <button type="button" role="tab" id="tabbtn-company" aria-controls="tab-company" data-tab="company" aria-selected="false" tabindex="-1">Look up a company</button>
       <button type="button" role="tab" id="tabbtn-upcoming" aria-controls="tab-upcoming" data-tab="upcoming" aria-selected="false" tabindex="-1">Upcoming ballots and deadlines</button>
     </div>
     <!-- Names the graph view; the graph section is placed right after it while it is open. -->
     <section id="tab-proposals" class="panel" data-group="proposals" hidden></section>
     <section id="tab-feed" class="panel" role="tabpanel" aria-labelledby="tabbtn-feed" data-group="proposals" hidden></section>
     <section id="tab-upcoming" class="panel" role="tabpanel" aria-labelledby="tabbtn-upcoming" data-group="proposals" hidden></section>
-    <!-- One company's proposals, deadline and filing rights sit with the proposals (owner, 2026-12-09); a company node's "Open company profile" opens it. -->
-    <section id="tab-company" class="panel" role="tabpanel" aria-labelledby="tabbtn-company" data-group="proposals" hidden></section>
-    <div class="company-extra">
-      <details class="fold" id="fold-parnassus"><summary>Compare all companies: AI disclosure scores</summary><section id="tab-parnassus" class="fold-body" hidden></section></details>
-      <details class="fold" id="fold-rights"><summary>Compare all companies: shareholder proposal rights</summary><section id="tab-rights" class="fold-body" hidden></section></details>
-    </div>
     <!-- Fund votes and results are views of the same proposals (owner, 2026-11-28): folds under Every AI proposal, not tabs. -->
     <div class="feed-extra">
       <details class="fold" id="fold-outcomes"><summary>Results: votes, withdrawals, exclusions and company commitments</summary><section id="tab-outcomes" class="fold-body" hidden></section></details>
@@ -222,11 +222,11 @@
       </nav>
       <nav class="foot-col" aria-label="Companies">
         <h2 class="foot-h">Companies</h2>
-        <ul><li><a href="#company">Look up a company</a></li></ul>
+        <ul><li><a href="#company">Company profiles</a></li></ul>
       </nav>
       <nav class="foot-col" aria-label="Proposals and network">
         <h2 class="foot-h">Proposals and network</h2>
-        <ul><li><a href="#feed">All AI proposals</a></li><li><a href="#upcoming">Upcoming ballots and deadlines</a></li><li><a href="#network">Network of stakeholders</a></li><li><a href="#proposals">Proposals graph</a></li><li><a href="#investors">Investor profiles</a></li><li><a href="#groups">Research and advocacy groups</a></li><li><a href="#people">People</a></li></ul>
+        <ul><li><a href="#feed">All AI proposals</a></li><li><a href="#upcoming">Upcoming ballots and deadlines</a></li><li><a href="#network">Stakeholder graph</a></li><li><a href="#proposals">Proposals graph</a></li><li><a href="#investors">Investor profiles</a></li><li><a href="#groups">Research and advocacy groups</a></li><li><a href="#people">People</a></li></ul>
       </nav>
       <nav class="foot-col" aria-label="Plan and test">
         <h2 class="foot-h">Plan and test</h2>

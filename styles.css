@@ -101,6 +101,8 @@ strong, b { font-weight: 500; }
 /* flow-root: a section's first margin stays inside main, so main's top doesn't move when the section changes. */
 main.wrap { min-height: 100vh; display: flow-root; }
 .panel { padding: var(--s-1) 0 var(--s-2); }
+/* More room between a view heading and its intro (owner, 2026-12-10, on the causal map). */
+h2 + .intro { margin-top: var(--s-2); }
 .intro { max-width: 72ch; color: var(--ink-soft); margin: 0 0 12px; font-size: 15px; line-height: 1.55; }
 .note { font-size: 12px; color: var(--ink-soft); margin: 4px 0 0; }
 .count-line { font-size: 13px; color: var(--ink-soft); margin: 8px 0 0; }
@@ -826,7 +828,7 @@ button:active:not([disabled]) { transform: scale(.98); }
 .fig { padding: 16px 18px 12px; }
 .fig-head { margin: 0 0 10px; }
 .fig-title { margin: 0; font-size: 16px; color: var(--ink); }
-.fig-sub { margin: 2px 0 0; font-size: 13px; color: var(--ink-soft); max-width: 90ch; }
+.fig-sub { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); max-width: 90ch; }
 .fig-src { margin: 10px 0 0; font-size: 11px; color: var(--ink-soft); }
 .fig .net-legend { margin-bottom: 8px; }
 @media (max-width: 640px) { .fig { padding: 12px 12px 10px; } .fig-title { font-size: 15px; } }
@@ -1607,6 +1609,28 @@ p.bd-oneline { max-width: none; }
 
 /* Shared owners (pathways.js sharedOwners): stacked bars of the three largest managers' share of each lab owner. */
 .pw-so-rows { list-style: none; margin: 8px 0 0; padding: 0; }
+/* Gaps as a compact heatmap (owner, 2026-12-10): short rows, flat cells with a thin white gap between them. */
+.cv-table.cv-heat { width: auto; min-width: 0; border-spacing: 2px 1px; font-size: 12.5px; }
+.cv-heat th, .cv-heat td { border-bottom: 0; padding: 0 6px; height: 18px; line-height: 18px; }
+.cv-heat thead th { font-size: 12px; font-weight: 600; padding-bottom: 6px; }
+.cv-heat thead th:first-child { width: auto; }
+.cv-heat .cv-area { font-size: 12.5px; text-decoration: none; white-space: nowrap; }
+.cv-heat .cv-area:hover { text-decoration: underline; }
+.cv-heat td.cv-c { border-left: 0; width: 70px; min-width: 70px; padding: 0; }
+.cv-heat .cv-n { font-size: 12px; font-weight: 500; }
+.cv-heat td.cv-gap { background: #fbd5b5; }
+.cv-heat td.cv-gap .cv-n { color: #b4541a; opacity: .7; font-size: 11px; }
+.cv-heat .cv-standc { width: 18px; padding: 0 4px; }
+.cv-heat .cv-tier-h { width: 18px; }
+.cv-heat .cv-eng-h, .cv-heat td.cv-c:last-child { border-left: 0; }
+.cv-heat td.cv-c:last-child { box-shadow: inset 2px 0 0 var(--surface, #fff); }
+.cv-heat th.cv-eng-h { box-shadow: inset 2px 0 0 var(--ink-soft); }
+.cv-dot { display: inline-block; width: 12px; height: 12px; padding: 0; border-radius: 2px; vertical-align: -1px; box-shadow: none; }
+.cv-hkey { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin: 6px 0 8px; }
+.cv-sw-gap { display: inline-block; width: 14px; height: 12px; background: #fbd5b5; vertical-align: -1px; margin-right: 4px; }
+.cv-sw-scale { display: inline-flex; gap: 1px; margin-right: 4px; vertical-align: -1px; }
+.cv-sw-scale i { width: 12px; height: 12px; background: color-mix(in oklab, #e4ecf8, #1f4e98 calc(var(--d) * 100%)); }
+@media (max-width: 640px) { .cv-heat .cv-area { white-space: normal; } .cv-heat td.cv-c { width: 44px; } }
 /* Lined up with the section headings above it, with no inset (owner, 2026-12-09). */
 .fig.pw-so { margin: 0 0 var(--s-4, 24px); padding-left: 0; padding-right: 0; border: 0; background: none; box-shadow: none; }
 .pw-co-meta { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; white-space: nowrap; }

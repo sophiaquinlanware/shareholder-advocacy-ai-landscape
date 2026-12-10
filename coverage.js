@@ -97,24 +97,14 @@
       const seg = (name, opts, cur) => `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v, l]) => `<button type="button" data-cv-${esc(name.toLowerCase())}="${esc(v)}" aria-pressed="${v === cur}">${esc(l)}</button>`).join("")}</div>`;
       // Gaps and engagement read at a glance (owner, 2026-12-09: "obviously visible where the gaps are and where there's
       // engagement"): a governance type with nothing in force is an orange "None" cell; investor action is a bar.
+      // A compact heatmap (owner, 2026-12-10: "see it in one go", "each block one solid colour"): every cell is one
+      // flat colour, orange where there is nothing, blue deeper with the count on each column's own scale.
       const cell = (m, t) => {
         const n = m.by[t.id].length, later = m.later(t.id);
-        const label = `aria-label="${esc(m.a.label)}, ${esc(t.label)}: ${n}"`;
-        const laterNote = later ? `<span class="cv-later-n">${later} not yet in force</span>` : "";
-        if (t.id === "investor_action" && n > 0) {
-          // A bar with no track behind it, so it reads as a length, not as a share of some total.
-          const pct = Math.max(8, Math.round((78 * n) / max[t.id]));
-          return `<td class="cv-c cv-eng" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}>
-            <span class="cv-barrow"><span class="cv-bar" style="width:${pct}%"></span><span class="cv-n cv-eng-n">${n}</span></span>${laterNote}</td>`;
-        }
-        if (n === 0) {
-          const eng = t.id === "investor_action";
-          return `<td class="cv-c cv-gap${t.id === "binding_law" ? " cv-gap-law" : ""}${eng ? " cv-eng" : ""}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}>
-            <span class="cv-n">None</span></td>`;
-        }
+        const label = `aria-label="${esc(m.a.label)}, ${esc(t.label)}: ${n}${later ? `, ${later} not yet in force` : ""}"`;
+        if (n === 0) return `<td class="cv-c cv-gap" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">0</span></td>`;
         const d = depth(n, max[t.id]);
-        return `<td class="cv-c cv-fill${d > 0.55 ? " cv-deep" : ""}" style="--d:${d.toFixed(2)}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}>
-          <span class="cv-n">${n}</span>${laterNote}</td>`;
+        return `<td class="cv-c cv-fill${d > 0.55 ? " cv-deep" : ""}" style="--d:${d.toFixed(2)}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">${n}</span></td>`;
       };
       box.innerHTML = `<h3 class="cv-title">Where AI is governed, and where investors are engaged</h3>
         <p class="status-note">Rows are ${S.rows === "effects" ? "the effects inside each Effects of AI area" : "the Effects of AI areas"}, least governed first. Each number counts the instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} in ${S.juris === "Any" ? "any jurisdiction, each counted once" : esc(jLabel)}. Select a row for every instrument behind it.</p>
@@ -127,11 +117,10 @@
         </div>
         <div class="cv-summary" role="list">${[1, 2, 3, 4].map((k) => { const n = rows.filter((m) => m.stand === k).length; return `<div class="cv-sum cv-stand-${STAND[k].cls}" role="listitem"><span class="cv-sum-n">${n}</span><span class="cv-sum-l">${esc(STAND[k].short)}</span></div>`; }).join("")}</div>
         <p class="status-note cv-sum-note">Out of ${rows.length} ${S.rows === "effects" ? "effects" : "areas"} in ${S.juris === "Any" ? "any jurisdiction" : esc(jLabel)}. Soft law and company commitments count as governance in the table but not as binding law here.</p>
-        <div class="cv-wrap"><div class="table-wrap"><table class="cv-table">
-          <thead><tr class="cv-group-h"><td colspan="2"></td><th scope="colgroup" colspan="3" class="cv-gov-h">Governance in force</th><th scope="colgroup" class="cv-eng-h">Investor engagement</th></tr>
-          <tr><th scope="col">${S.rows === "effects" ? "Effect" : "Area"}</th><th scope="col" class="cv-tier-h">Where it stands</th>${TYPES.map((t) => `<th scope="col"><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.label)}</span></th>`).join("")}</tr>
-          <tr class="cv-subhead"><td></td><td>Binding law in force? Investors acting?</td><td colspan="3"><span class="cv-key-gap">None</span> orange: no instrument of this type, a gap. <span class="cv-key-blue">Blue</span>: deeper means more, each column on its own scale, because commitments are far easier to make than laws.</td><td>Bar length: shareholder proposals and investor statements, longest for the row with the most.</td></tr></thead>
-          <tbody>${rows.map((m) => `<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button>${m.a.area ? `<span class="ticker cv-of">${esc(m.a.area)}</span>` : ""}${tags(m)}</th><td>${standBadge(m)}</td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No ${S.rows === "effects" ? "effect" : "area"} matches.</td></tr>`}</tbody>
+        <p class="cv-key cv-hkey"><span class="cv-key-i"><span class="cv-sw cv-sw-gap"></span>0: none of this type, a gap</span><span class="cv-key-i"><span class="cv-sw cv-sw-scale"><i style="--d:.15"></i><i style="--d:.45"></i><i style="--d:.75"></i><i style="--d:1"></i></span>fewer to more, each column on its own scale</span></p><p class="cv-key cv-hkey"><span>Square after each name, where it stands:</span>${[1, 2, 3, 4].map((k) => `<span class="cv-key-i"><span class="cv-stand cv-stand-${STAND[k].cls} cv-dot" aria-hidden="true"></span> ${esc(STAND[k].short.toLowerCase())}</span>`).join("")}</p>
+        <div class="cv-wrap"><div class="table-wrap"><table class="cv-table cv-heat">
+          <thead><tr><th scope="col">${S.rows === "effects" ? "Effect" : "Area"}</th><th scope="col" class="cv-tier-h"><span class="visually-hidden">Where it stands</span></th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
+          <tbody>${rows.map((m) => `<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}"${m.a.area ? ` title="${esc(m.a.area)}"` : ""}>${esc(m.a.label)}</button></th><td class="cv-standc"><span class="cv-stand cv-stand-${STAND[m.stand].cls} cv-dot" title="${esc(STAND[m.stand].label)}"></span><span class="visually-hidden">${esc(STAND[m.stand].label)}</span></td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No ${S.rows === "effects" ? "effect" : "area"} matches.</td></tr>`}</tbody>
         </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
         <div class="cv-tip" id="cv-tip" hidden></div>
         <section class="cv-sec"><h3 class="cv-title">Engagement priorities</h3>

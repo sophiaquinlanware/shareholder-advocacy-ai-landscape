@@ -64,7 +64,7 @@
         <h6>Rules</h6>
         ${pol ? `<ul class="tp-list">${pol}</ul>` : `<p class="note">No rule found that reaches this yet.</p>`}
         <h6>Shareholder proposals</h6>
-        ${ak ? `<ul class="tp-list">${ak}</ul><p class="tp-go"><a href="#tracker">Each filing and its result, in Proposal network</a></p>` : `<p class="note">No recurring shareholder ask covers this yet in this dataset.</p>`}
+        ${ak ? `<ul class="tp-list">${ak}</ul><p class="tp-go"><a href="#tracker">Each filing and its result, in Proposals</a></p>` : `<p class="note">No recurring shareholder ask covers this yet in this dataset.</p>`}
         ${al ? `<h6>Safety asks for frontier labs</h6><ul class="tp-list">${al}</ul>` : ""}
         ${ef.company_levers ? `<p class="note">${esc(ef.company_levers)}</p>` : ""}
         ${ev ? `<details class="tp-ev"><summary>Evidence of this effect</summary><ul class="tp-list">${ev}</ul></details>` : ""}`;

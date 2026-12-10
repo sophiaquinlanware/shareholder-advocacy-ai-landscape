@@ -1290,7 +1290,7 @@
   // Switch the graph between its two views; the layout is rebuilt so it only uses that view's links.
   // Each page names its own graph (owner, 2026-11-28: under Proposals it should say proposals, not advocacy network).
   const HEAD = {
-    connections: ["Network of stakeholders", "Sourced relationships among investors, coalitions, companies and frontier labs, and the people leading the work. Company–lab ties alone: AI value chain › Routes to labs."],
+    connections: ["Stakeholder graph", "Sourced relationships among investors, coalitions, companies and frontier labs, and the people leading the work. Company–lab ties alone: AI value chain › Routes to labs."],
     proposals: ["AI shareholder proposals", "Every AI shareholder proposal at each company with its filers, and engagement outside the ballot: meetings, letters and coalition work."],
   };
   function setMode(m, announce = true) {
@@ -2654,7 +2654,7 @@
     const gv = document.querySelector('#tab-network .seg [data-view="graph"]'); if (gv && state.view !== "graph") gv.click();
     if (state.selected) clearSelection();
   };
-  // The section's two tabs, Network of stakeholders and Proposals, set the graph's view (app.js).
+  // The section's two tabs, Stakeholder graph and Proposals, set the graph's view (app.js).
   window.netMode = (m) => {
     window.netWantMode = m;
     const b = document.querySelector(`#net-mode [data-mode="${m}"]`);
