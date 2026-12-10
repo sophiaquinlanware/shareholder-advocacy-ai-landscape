@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c94e8eb0-127b-4c17-8b15-9e776c8a0e4b.jsonld",
+ "@type": [
+  "vocab:Signature",
+  "vocab:Relationship"
+ ],
+ "uuid": "c94e8eb0-127b-4c17-8b15-9e776c8a0e4b",
+ "relation": "vocab:signed",
+ "relationLabel": "signed",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5e98f8e9-1051-4d9a-8b89-143977814ea5.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d4c21de-5b2b-4de9-9cb8-5e085198cb7b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://agora.eto.tech/instrument/1831",
+   "note": "On ETO AGORA's list of first signatories. Signed as Beijing Volcano Engine Technology Co., Ltd.",
+   "quote": "List of the first companies to sign the \"Artificial Intelligence Safety Commitments\":",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-12-01",
+  "@type": "xsd:date"
+ }
+}

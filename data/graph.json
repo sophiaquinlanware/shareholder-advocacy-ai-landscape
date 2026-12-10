@@ -918,7 +918,7 @@
    "basis_type": "safety commitment",
    "description": "Undated: MiniMax signed the Frontier AI Safety Commitments as an added signatory (gov.uk Frontier AI Safety Commitments page)",
    "source_url": "https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024",
-   "degree": 1,
+   "degree": 2,
    "uuid": "76690665-eff3-4d0b-9d46-9c6b02ecef27"
   },
   {
@@ -1000,7 +1000,7 @@
    "basis_type": "safety commitment",
    "description": "2024: Beijing Volcano Engine Technology signed China's AI Safety Commitments as a first signatory (China AI Industry Alliance; ETO AGORA)",
    "source_url": "https://agora.eto.tech/instrument/1831",
-   "degree": 0,
+   "degree": 1,
    "uuid": "5e98f8e9-1051-4d9a-8b89-143977814ea5"
   },
   {
@@ -1561,7 +1561,7 @@
    "basis_type": "safety commitment",
    "description": "2024: Beijing Baidu Network Technology signed China's AI Safety Commitments as a first signatory (China AI Industry Alliance; ETO AGORA)",
    "source_url": "https://agora.eto.tech/instrument/1831",
-   "degree": 1,
+   "degree": 2,
    "uuid": "0ef3c8b5-8b3f-41e4-8ae1-bb1a667b25db"
   },
   {
@@ -1586,7 +1586,7 @@
    "basis_type": "safety commitment",
    "description": "2024: Alibaba (China) Co., Ltd. signed China's AI Safety Commitments as a first signatory (China AI Industry Alliance; ETO AGORA)",
    "source_url": "https://agora.eto.tech/instrument/1831",
-   "degree": 5,
+   "degree": 6,
    "uuid": "96280666-e11d-4be8-9eb5-944bbeab8064"
   },
   {
@@ -1609,7 +1609,7 @@
    "basis_type": "safety commitment",
    "description": "2024: Shenzhen Tencent Computer Systems Co., Ltd. signed China's AI Safety Commitments as a first signatory (China AI Industry Alliance; ETO AGORA)",
    "source_url": "https://agora.eto.tech/instrument/1831",
-   "degree": 3,
+   "degree": 4,
    "uuid": "71ed7db5-8319-4aae-adf2-166d3f2afd57"
   },
   {
@@ -1630,7 +1630,7 @@
    "basis_type": "safety commitment",
    "description": "2024: Huawei Technologies Co., Ltd. signed China's AI Safety Commitments as a first signatory (China AI Industry Alliance; ETO AGORA)",
    "source_url": "https://agora.eto.tech/instrument/1831",
-   "degree": 0,
+   "degree": 1,
    "uuid": "069da20c-6bf5-4b4d-aa26-9945fca9cd62"
   },
   {
@@ -1650,7 +1650,7 @@
    "basis_type": "safety commitment",
    "description": "2024: Shanghai SenseTime Intelligent Technology signed China's AI Safety Commitments as a first signatory (China AI Industry Alliance; ETO AGORA)",
    "source_url": "https://agora.eto.tech/instrument/1831",
-   "degree": 0,
+   "degree": 1,
    "uuid": "f26e6f53-ca3a-4dd7-b1b4-ba6e92fd0a05"
   },
   {
@@ -20462,7 +20462,7 @@
    "jurisdiction": "China",
    "description": "Voluntary industry commitments, closely modelled on the Seoul Frontier AI Safety Commitments, covering red-teaming, transparency about frontier model capabilities and limits, safety organization, risk research, data and infrastructure security and safety measures for open-source releases.",
    "source_url": "https://carnegieendowment.org/research/2025/01/deepseek-and-other-chinese-firms-converge-with-western-companies-on-ai-promises",
-   "degree": 1,
+   "degree": 8,
    "uuid": "9d4c21de-5b2b-4de9-9cb8-5e085198cb7b"
   },
   {
@@ -55181,6 +55181,111 @@
    "relation": "tests-models-of",
    "relation_label": "tests models of",
    "rel_uuid": "7ccd80b5-1945-4aa1-a33f-226a69bfdcb3"
+  },
+  {
+   "source": "co-BABA",
+   "target": "ev-cn-aiia-safety-commitments",
+   "type": "signed",
+   "layer": "organizations",
+   "source_url": "https://agora.eto.tech/instrument/1831",
+   "quote": "List of the first companies to sign the \"Artificial Intelligence Safety Commitments\":",
+   "date": "2024-12-01",
+   "note": "On ETO AGORA's list of first signatories. Signed as Alibaba (China) Co., Ltd., an Alibaba Group subsidiary.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "signed",
+   "relation_label": "signed",
+   "rel_uuid": "ed195b36-647c-4f63-aaae-337d60cb6e00"
+  },
+  {
+   "source": "co-beijing-baidu-network-technology",
+   "target": "ev-cn-aiia-safety-commitments",
+   "type": "signed",
+   "layer": "organizations",
+   "source_url": "https://agora.eto.tech/instrument/1831",
+   "quote": "List of the first companies to sign the \"Artificial Intelligence Safety Commitments\":",
+   "date": "2024-12-01",
+   "note": "On ETO AGORA's list of first signatories. Signed as Beijing Baidu Network Technology Co., Ltd.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "signed",
+   "relation_label": "signed",
+   "rel_uuid": "3cfc586a-79df-4cc3-8464-302647c32f73"
+  },
+  {
+   "source": "co-beijing-volcano-engine-technology",
+   "target": "ev-cn-aiia-safety-commitments",
+   "type": "signed",
+   "layer": "organizations",
+   "source_url": "https://agora.eto.tech/instrument/1831",
+   "quote": "List of the first companies to sign the \"Artificial Intelligence Safety Commitments\":",
+   "date": "2024-12-01",
+   "note": "On ETO AGORA's list of first signatories. Signed as Beijing Volcano Engine Technology Co., Ltd.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "signed",
+   "relation_label": "signed",
+   "rel_uuid": "c94e8eb0-127b-4c17-8b15-9e776c8a0e4b"
+  },
+  {
+   "source": "co-huawei-technologies",
+   "target": "ev-cn-aiia-safety-commitments",
+   "type": "signed",
+   "layer": "organizations",
+   "source_url": "https://agora.eto.tech/instrument/1831",
+   "quote": "List of the first companies to sign the \"Artificial Intelligence Safety Commitments\":",
+   "date": "2024-12-01",
+   "note": "On ETO AGORA's list of first signatories. Signed as Huawei Technologies Co., Ltd.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "signed",
+   "relation_label": "signed",
+   "rel_uuid": "31a18642-c731-4ae2-bf8f-ce8e0f9777fe"
+  },
+  {
+   "source": "co-shanghai-sensetime-intelligent-technology",
+   "target": "ev-cn-aiia-safety-commitments",
+   "type": "signed",
+   "layer": "organizations",
+   "source_url": "https://agora.eto.tech/instrument/1831",
+   "quote": "List of the first companies to sign the \"Artificial Intelligence Safety Commitments\":",
+   "date": "2024-12-01",
+   "note": "On ETO AGORA's list of first signatories. Signed as Shanghai SenseTime Intelligent Technology Co., Ltd.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "signed",
+   "relation_label": "signed",
+   "rel_uuid": "5a598213-ffb8-4e41-9fa5-73ebb2d36825"
+  },
+  {
+   "source": "co-00100",
+   "target": "ev-cn-aiia-safety-commitments",
+   "type": "signed",
+   "layer": "organizations",
+   "source_url": "https://agora.eto.tech/instrument/1831",
+   "quote": "List of the first companies to sign the \"Artificial Intelligence Safety Commitments\":",
+   "date": "2024-12-01",
+   "note": "On ETO AGORA's list of first signatories. Signed as Shanghai Xiyu Technology Co., Ltd., the legal name of MiniMax.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "signed",
+   "relation_label": "signed",
+   "rel_uuid": "8da672ca-5f16-4a80-be30-a9ed6c3d8264"
+  },
+  {
+   "source": "co-0700",
+   "target": "ev-cn-aiia-safety-commitments",
+   "type": "signed",
+   "layer": "organizations",
+   "source_url": "https://agora.eto.tech/instrument/1831",
+   "quote": "List of the first companies to sign the \"Artificial Intelligence Safety Commitments\":",
+   "date": "2024-12-01",
+   "note": "On ETO AGORA's list of first signatories. Signed as Shenzhen Tencent Computer Systems Co., Ltd., Tencent's operating company in China.",
+   "basis": "sourced",
+   "review_status": "auto-detected, not yet reviewed",
+   "relation": "signed",
+   "relation_label": "signed",
+   "rel_uuid": "3e81ed46-8d19-4fd6-bd49-1fbb7c011037"
   },
   {
    "source": "co-NVDA",

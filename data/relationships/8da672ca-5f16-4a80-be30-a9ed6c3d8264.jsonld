@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/8da672ca-5f16-4a80-be30-a9ed6c3d8264.jsonld",
+ "@type": [
+  "vocab:Signature",
+  "vocab:Relationship"
+ ],
+ "uuid": "8da672ca-5f16-4a80-be30-a9ed6c3d8264",
+ "relation": "vocab:signed",
+ "relationLabel": "signed",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/76690665-eff3-4d0b-9d46-9c6b02ecef27.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d4c21de-5b2b-4de9-9cb8-5e085198cb7b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://agora.eto.tech/instrument/1831",
+   "note": "On ETO AGORA's list of first signatories. Signed as Shanghai Xiyu Technology Co., Ltd., the legal name of MiniMax.",
+   "quote": "List of the first companies to sign the \"Artificial Intelligence Safety Commitments\":",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-12-01",
+  "@type": "xsd:date"
+ }
+}

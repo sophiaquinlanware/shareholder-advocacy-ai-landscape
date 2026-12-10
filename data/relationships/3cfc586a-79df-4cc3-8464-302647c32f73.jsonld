@@ -1,0 +1,27 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3cfc586a-79df-4cc3-8464-302647c32f73.jsonld",
+ "@type": [
+  "vocab:Signature",
+  "vocab:Relationship"
+ ],
+ "uuid": "3cfc586a-79df-4cc3-8464-302647c32f73",
+ "relation": "vocab:signed",
+ "relationLabel": "signed",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0ef3c8b5-8b3f-41e4-8ae1-bb1a667b25db.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9d4c21de-5b2b-4de9-9cb8-5e085198cb7b.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://agora.eto.tech/instrument/1831",
+   "note": "On ETO AGORA's list of first signatories. Signed as Beijing Baidu Network Technology Co., Ltd.",
+   "quote": "List of the first companies to sign the \"Artificial Intelligence Safety Commitments\":",
+   "basis": "sourced",
+   "reviewStatus": "auto-detected, not yet reviewed"
+  }
+ ],
+ "date": {
+  "@value": "2024-12-01",
+  "@type": "xsd:date"
+ }
+}
