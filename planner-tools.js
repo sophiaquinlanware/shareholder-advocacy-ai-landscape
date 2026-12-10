@@ -1,7 +1,7 @@
 // Planner tools (Plan and test › Plan an engagement), built only from this site's records:
 //   - How likely is this to pass?: the latest vote here and a link to Scenario modelling, where the support range,
 //     its backtest, the dual-class floor and the fund-family record are worked out (moved 2026-12-10);
-//   - Ask designer: where a draft "resolved" clause's main request sits, from disclosure request to operational
+//   - Check your wording (was "Ask designer"): where a draft "resolved" clause's main request sits, from disclosure request to operational
 //     mandate, next to past proposals and their results. It describes the wording; it does not judge the draft.
 // The planner draws .pltools-slot elements; window.PLANNER_TOOLS.fill(root, ctx) fills them.
 (() => {
@@ -49,10 +49,10 @@
   // Levels from asking for information to requiring an operational change. The main request is the first listed
   // word or phrase after "request" (or after "resolved"); other levels the text mentions are listed too.
   const LEVELS = [
-    { n: 1, label: "Disclosure request", words: ["report", "reports", "reported", "issue reports", "reporting", "disclose", "disclosing", "disclosure", "publish", "issue a report", "transparency report", "describe", "explain"] },
-    { n: 2, label: "Assessment or policy", words: ["assess", "assessment", "audit", "due diligence", "evaluate", "conduct a", "adopt a policy", "adopt policies", "establish a framework", "set targets"] },
-    { n: 3, label: "Board oversight or governance change", words: ["audit committee", "committee oversee", "board committee", "committee of the board", "new committee", "nominate a director", "director with", "amend the charter", "amend the bylaws", "amend its charter", "amend its bylaws", "create a committee", "create an ai committee", "board-level committee", "board oversight", "governance structure"] },
-    { n: 4, label: "Operational mandate", words: ["cease", "stop", "halt", "suspend", "terminate", "prohibit", "discontinue", "phase out", "end the", "refrain", "shall not", "must not", "require that", "only use", "ban", "limit sales", "not sell"] },
+    { n: 1, label: "Asks for a report", words: ["report", "reports", "reported", "issue reports", "reporting", "disclose", "disclosing", "disclosure", "publish", "issue a report", "transparency report", "describe", "explain"] },
+    { n: 2, label: "Asks for an assessment or a policy", words: ["assess", "assessment", "audit", "due diligence", "evaluate", "conduct a", "adopt a policy", "adopt policies", "establish a framework", "set targets"] },
+    { n: 3, label: "Asks for board oversight", words: ["audit committee", "committee oversee", "board committee", "committee of the board", "new committee", "nominate a director", "director with", "amend the charter", "amend the bylaws", "amend its charter", "amend its bylaws", "create a committee", "create an ai committee", "board-level committee", "board oversight", "governance structure"] },
+    { n: 4, label: "Asks the company to stop or limit something", words: ["cease", "stop", "halt", "suspend", "terminate", "prohibit", "discontinue", "phase out", "end the", "refrain", "shall not", "must not", "require that", "only use", "ban", "limit sales", "not sell"] },
   ];
   const rx = (w) => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`);
   function level(text) {
@@ -71,18 +71,20 @@
     return main ? { ...main, mentioned: mentioned.filter((x) => x.n !== main.n).sort((a, b) => a.n - b.n) } : null;
   }
   function designerHtml(ask) {
-    return `<section class="pl-card" aria-labelledby="pt-h-ask"><h3 id="pt-h-ask">Ask designer</h3>
-      <p class="ticker">Paste or write a draft "resolved" clause. This places its main request from disclosure request to operational mandate and lists past proposals for comparison. It describes the wording; it does not judge the draft.</p>
-      <label class="pt-ask-label" for="pt-ask-text">Draft resolved clause</label>
+    return `<section class="pl-card" aria-labelledby="pt-h-ask"><h3 id="pt-h-ask">Check your wording</h3>
+      <p>Paste the request you want shareholders to vote on. You will see:</p>
+      <ul class="steps tight"><li>how much it asks of the company, from 1 (a report) to 4 (stop or limit something)</li><li>similar past proposals and how much support they got</li></ul>
+      <p class="ticker">It only looks at which words you use. It does not say whether the draft is good or legally valid.</p>
+      <label class="pt-ask-label" for="pt-ask-text">Your request (the "Resolved" paragraph)</label>
       <textarea id="pt-ask-text" rows="4" placeholder="Resolved: shareholders request that the board publish a report…"></textarea>
-      <p><button type="button" class="chip" id="pt-ask-go" data-ask="${esc(ask)}">Place this wording</button></p>
+      <p><button type="button" class="chip" id="pt-ask-go" data-ask="${esc(ask)}">Check my wording</button></p>
       <div id="pt-ask-out" aria-live="polite"></div>
-      <details><summary>The word rules used</summary><p class="ticker">The main request is the first of these words after "request". Past proposals are placed from their titles and this site's summaries, not their full resolved clauses.</p><ul class="steps tight">${LEVELS.map((L) => `<li><strong>${L.n}. ${esc(L.label)}</strong>: ${L.words.map(esc).join(", ")}</li>`).join("")}</ul></details></section>`;
+      <details><summary>How it decides</summary><p class="ticker">It finds the first of these words after "request". Past proposals are placed from their titles and this site's summaries, not their full resolved clauses.</p><ul class="steps tight">${LEVELS.map((L) => `<li><strong>${L.n}. ${esc(L.label)}</strong>: ${L.words.map(esc).join(", ")}</li>`).join("")}</ul></details></section>`;
   }
   function placeAsk(text, ask, proposals, askOf, critical) {
-    if (!String(text).trim()) return `<p class="status-note">Write or paste a resolved clause first.</p>`;
+    if (!String(text).trim()) return `<p class="status-note">Write or paste your request first.</p>`;
     const L = level(text);
-    const spec = `<ol class="pt-spectrum" aria-label="${L ? `Main request at level ${L.n} of 4: ${esc(L.label)}` : "No level matched"}">${LEVELS.map((x) => `<li class="${L && x.n === L.n ? "on" : ""}">${x.n}. ${esc(x.label)}</li>`).join("")}</ol>`;
+    const spec = `<ol class="pt-spectrum" aria-label="${L ? `Your request is at level ${L.n} of 4: ${esc(L.label)}` : "No level"}">${LEVELS.map((x) => `<li class="${L && x.n === L.n ? "on" : ""}">${x.n}. ${esc(x.label)}</li>`).join("")}</ol>`;
     const words = new Set(String(text).toLowerCase().match(/[a-z]{5,}/g) || []);
     const comp = proposals.filter((p) => p.ask_id).map((p) => {
       const body = `${p.title} ${p.plain_summary || ""}`;
@@ -90,8 +92,8 @@
       return { p, lv: level(`request ${body}`), crit: critical.has(p.id), score: (p.ask_id === ask ? 5 : 0) + overlap };
     }).filter((x) => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 8);
     const sameLevel = L ? comp.filter((x) => x.lv && x.lv.n === L.n && x.p.support_pct != null && !x.crit) : [];
-    return `${spec}<p>${L ? `Main request reads as <strong>${esc(window.lowFirst(L.label))}</strong>, from "${esc(L.word)}".${L.mentioned.length ? ` Also mentions: ${L.mentioned.map((m) => `${esc(window.lowFirst(m.label))} ("${esc(m.word)}")`).join("; ")}.` : ""}` : "No rule matched: the wording does not use the listed words."}</p>
-      ${comp.length ? `<h4>Past proposals for comparison</h4><ul class="steps tight">${comp.map(({ p, lv, crit }) => `<li><strong>${esc(p.company)} ${esc(p.year)}</strong>: ${esc(p.title)} <span class="ticker">${lv ? esc(lv.label.toLowerCase()) : "no level matched"}; ${esc(p.status)}${p.support_pct != null ? `, ${pct(p.support_pct)}` : ""}${crit ? "; filed by a filer critical of ESG" : ""}; ${esc((askOf(p.ask_id) || {}).label || "")}</span>${link(p.results_url || p.proxy_url || p.source_url, p.results_url ? "results" : "source")}</li>`).join("")}</ul>
+    return `${spec}<p>${L ? `Your request is at <strong>level ${L.n} of 4: ${esc(window.lowFirst(L.label))}</strong>, because it says "${esc(L.word)}".${L.mentioned.length ? ` It also ${L.mentioned.map((m) => `${esc(window.lowFirst(m.label))} ("${esc(m.word)}")`).join("; ")}.` : ""}` : "This wording uses none of the words it looks for, so it has no level."}</p>
+      ${comp.length ? `<h4>Similar past proposals</h4><ul class="steps tight">${comp.map(({ p, lv, crit }) => `<li><strong>${esc(p.company)} ${esc(p.year)}</strong>: ${esc(p.title)} <span class="ticker">${lv ? esc(lv.label) : "No level"}; ${esc(p.status)}${p.support_pct != null ? `, ${pct(p.support_pct)}` : ""}${crit ? "; filed by a filer critical of ESG" : ""}; ${esc((askOf(p.ask_id) || {}).label || "")}</span>${link(p.results_url || p.proxy_url || p.source_url, p.results_url ? "results" : "source")}</li>`).join("")}</ul>
         ${sameLevel.length ? `<p class="ticker">Of these, ${sameLevel.length} at the same level went to a vote (leaving out filers critical of ESG)${sameLevel.length === 1 ? `, with ${pct(sameLevel[0].p.support_pct)} support` : `, with support from ${pct(Math.min(...sameLevel.map((x) => x.p.support_pct)))} to ${pct(Math.max(...sameLevel.map((x) => x.p.support_pct)))}`}.</p>` : ""}
         ${comp.filter((x) => x.crit).length > comp.length / 2 ? `<p class="ticker">Most of these came from filers critical of ESG, so few comparable proposals remain.</p>` : ""}` : `<p class="status-note">No past proposal shares this ask or these words.</p>`}`;
   }
@@ -110,6 +112,11 @@
     const go = r.querySelector("#pt-ask-go");
     if (go && !go.dataset.wired) {
       go.dataset.wired = "1";
+      const box = r.querySelector("#pt-ask-text"), plan = () => window.PLANNER.get().S; // kept as you type (plans.js WORK)
+      if (window.WORK) {
+        box.value = window.WORK.of(plan()).wording || "";
+        box.addEventListener("input", () => window.WORK.save(plan(), { wording: box.value }));
+      }
       go.addEventListener("click", () => {
         r.querySelector("#pt-ask-out").innerHTML = placeAsk(r.querySelector("#pt-ask-text").value, go.dataset.ask, ctx.proposals, ctx.askOf, ctx.critical || new Set());
       });

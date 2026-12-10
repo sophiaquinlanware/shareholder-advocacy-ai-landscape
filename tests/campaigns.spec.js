@@ -36,9 +36,9 @@ test("the planner shows the ladder for the chosen ask and the SEC's role in excl
   await page.waitForSelector("#pl-co-q");
   await expect(page.locator("#pl-out .campaigns-slot")).toContainText("The engagement ladder here");
   const time = page.locator("#pl-h-time").locator("..");
-  await expect(time).toContainText("SEC review if the company excludes your proposal");
+  await expect(time).toContainText("SEC review if your proposal is excluded");
   await expect(time).toContainText("until the Division announces otherwise");
-  await expect(time).toContainText("$2,000 of shares held for 3 years");
+  await expect(time).toContainText("$2,000 held for 3 years");
 });
 
 test("fund family votes are a fold under Every AI proposal, not a tab", async ({ page }) => {

@@ -52,6 +52,14 @@ const STATUS_LABEL = { open: "Still open", narrowing: "Narrowing", closed: "Clos
 // The overall rating per company (owner, 2026-12-10: "Route" made no sense): can shareholders act there?
 const ACT_LABEL = { open: "Yes", narrowing: "With limits", closed: "Mostly blocked", pending: "Being verified" };
 window.ACT_LABEL = ACT_LABEL;
+// One pattern for every grid of facts (owner, 2026-12-10: "consistent capitalization and color and layout"): a label,
+// a short answer in black, then the detail in smaller grey. Both arguments are HTML that is already escaped.
+window.factText = (answer, detail) => `<span class="fact-a">${answer}</span>${detail ? `<span class="fact-d">${detail}</span>` : ""}`;
+// Splits a sourced sentence into its short answer and the rest ("Plurality voting: a director wins …").
+window.factSplit = (t) => {
+  const m = /^(.{4,60}?)(?:: |\. )(.+)$/s.exec(String(t || ""));
+  return m ? [m[1], m[2][0].toUpperCase() + m[2].slice(1)] : [String(t || "").replace(/\.$/, ""), ""];
+};
 const PROPOSAL_STATUS = { voted: "Voted", upcoming: "Upcoming", withdrawn: "Withdrawn", excluded: "Excluded" };
 // A proposal still marked upcoming after its meeting date: the vote was held and the weekly refresh has not yet
 // read the result (the company files it on Form 8-K within four business days). Shown as such, not as upcoming.
@@ -376,7 +384,9 @@ window.companySearch = (select, id) => {
   return { show };
 };
 function factRow(label, obj) {
-  return obj && obj.text ? `<div><dt>${esc(label)}</dt><dd>${esc(obj.text)}${src(obj.url)}</dd></div>` : `<div><dt>${esc(label)}</dt><dd><span class="unverified">source pending</span></dd></div>`;
+  if (!obj || !obj.text) return `<div><dt>${esc(label)}</dt><dd><span class="unverified">Source pending</span></dd></div>`;
+  const [a, d] = window.factSplit(obj.text);
+  return `<div><dt>${esc(label)}</dt><dd>${d ? window.factText(esc(a), esc(d) + src(obj.url)) : window.factText(esc(a) + src(obj.url))}</dd></div>`;
 }
 function drawCompany(key) {
   if (!key) { document.getElementById("co-body").innerHTML = `<p class="status-note">Or open a company from the Stakeholder graph.</p>`; return; }
@@ -429,13 +439,13 @@ function drawCompany(key) {
   document.getElementById("co-body").innerHTML = `
     <h3 class="co-title">${esc(c.name)} <span class="ticker">${esc(t || (c.shareholder_route === "private" ? "private" : ""))}</span></h3>
     <dl class="summary">
-      ${c.shareholder_route || c.route_note ? `<div><dt>Shareholder route</dt><dd>${shareholderRoute(c)}</dd></div>` : ""}
+      ${c.shareholder_route || c.route_note ? `<div><dt>Which rules apply</dt><dd>${shareholderRoute(c)}</dd></div>` : ""}
       ${window.ROLES && window.ROLES.roleOf(c) ? `<div><dt>Role in AI</dt><dd>${esc(window.ROLES.label(window.ROLES.roleOf(c)))}${window.ROLES.alsoOf(c).length ? `; also ${esc(window.ROLES.alsoOf(c).map(window.ROLES.label).join(", ").toLowerCase())}` : ""} <span class="ticker">(this site's reading)</span></dd></div>` : ""}
-      <div><dt>Can shareholders act here?</dt><dd>${c.rights_tracked === false ? `<span class="ticker">not yet tracked</span>` : `<span class="pill ${esc(c.route_status || "pending")}">${esc(ACT_LABEL[c.route_status] || "Being verified")}</span>`}</dd></div>
-      <div><dt>AI proposals on file</dt><dd>${props.length}${historyText(h) ? ` · ${esc(historyText(h))}` : ""}</dd></div>
-      <div><dt>${meetingHeld ? "Last meeting" : "Next meeting"}</dt><dd>${meeting ? `${esc(meeting.meeting_label)}${meetingHeld ? " · held; the next is not yet announced" : meeting.status_label && !/^expected/i.test(meeting.meeting_label || "") ? ` · ${esc(meeting.status_label)}` : ""}${meeting.proxy_url ? src(meeting.proxy_url, "proxy") : ""}` : `<span class="ticker">not listed</span>`}</dd></div>
-      <div><dt>Next filing deadline</dt><dd>${c.next_proposal_deadline ? `${esc(fmtDate(c.next_proposal_deadline))}${c.next_proposal_deadline_status === "passed" || c.next_proposal_deadline < (window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10)) ? " (passed)" : ""}${src(c.next_proposal_deadline_source, "proxy")}` : `<span class="ticker">not on file</span>`}</dd></div>
-      <div><dt>Disclosure score</dt><dd>${sc ? `${scCount("met")} met · ${scCount("partial")} partial · ${scCount("silent")} silent of ${nCrit}` : `<span class="ticker">not scored</span>`}</dd></div>
+      <div><dt>Can shareholders act here?</dt><dd>${c.rights_tracked === false ? `Not yet tracked` : `<span class="pill ${esc(c.route_status || "pending")}">${esc(ACT_LABEL[c.route_status] || "Being verified")}</span>`}</dd></div>
+      <div><dt>AI proposals on file</dt><dd>${window.factText(props.length, esc(historyText(h) || ""))}</dd></div>
+      <div><dt>${meetingHeld ? "Last meeting" : "Next meeting"}</dt><dd>${meeting ? window.factText(esc(meeting.meeting_label) + (meeting.proxy_url ? src(meeting.proxy_url, "proxy") : ""), meetingHeld ? "The next one is not yet announced" : meeting.status_label && !/^expected/i.test(meeting.meeting_label || "") ? esc(meeting.status_label) : "") : `Not listed`}</dd></div>
+      <div><dt>Next filing deadline</dt><dd>${c.next_proposal_deadline ? `${esc(fmtDate(c.next_proposal_deadline))}${c.next_proposal_deadline_status === "passed" || c.next_proposal_deadline < (window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10)) ? " (passed)" : ""}${src(c.next_proposal_deadline_source, "proxy")}` : `Not on file`}</dd></div>
+      <div><dt>Disclosure score</dt><dd>${sc ? `${scCount("met")} met · ${scCount("partial")} partial · ${scCount("silent")} silent of ${nCrit}` : `Not scored`}</dd></div>
     </dl>
     ${whyIncluded(c)}
     <h3 class="sub-h">AI proposal history</h3>

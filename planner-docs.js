@@ -75,7 +75,7 @@
     return { c, t, ask, A, now, all, here, votedAll, votedHere, best, model, upcoming, meeting, exempt, direct, cov, ev, famFor, resub, deadline, open,
       nameOf: (tk) => ((D.companies || []).find((x) => x.ticker === tk) || { name: tk }).name,
       daysLeft: deadline && open ? days(now, deadline) : null, med: median(votedAll.map((p) => p.support_pct)), us: c.shareholder_route === "US proxy rules apply",
-      orgs: (ctx.orgsFor ? ctx.orgsFor(c) : []).slice(0, 8), mine: mineNode ? mineNode.label : "", private: S.mine === window.PRIVATE_INVESTOR, people: idx.people, text: askText(ask, A.label || ask, A), subject: A.subject || low(A.label || ask) };
+      orgs: (ctx.orgsFor ? ctx.orgsFor(c) : []).slice(0, 8), mates: ctx.matesFor ? ctx.matesFor(c) : { near: [], list: [] }, mine: mineNode ? mineNode.label : "", private: S.mine === window.PRIVATE_INVESTOR, people: idx.people, text: askText(ask, A.label || ask, A), subject: A.subject || low(A.label || ask) };
   }
 
   // ---------- Evaluate the level of escalation ----------
@@ -95,7 +95,7 @@
         record: F.c.director_voting && F.c.director_voting.text ? `Director elections: ${F.c.director_voting.text}` : "Director election rules not on file.", avail: true },
       { id: "coal", label: "Collaborative engagement (coalition or co-filers)", doc: "coalition",
         what: "Bring in other investors to co-sign a letter or co-file a proposal.",
-        record: F.orgs.length ? `${F.orgs.length} investors and advocacy groups in this dataset have a public record on this ask or at this company (listed above).` : "No investor or advocacy group on record yet for this ask.", avail: true },
+        record: F.mates.list.length ? `${F.mates.list.length} investors and groups have a public record on this ask, a related one or at this company.` : "No investor or group on record yet for this ask or a related one.", avail: true },
       { id: "public", label: "Public step (exempt solicitation, AGM statement)", doc: "plan",
         what: "Write to other shareholders before a vote (Notice of Exempt Solicitation) or speak at the annual meeting.",
         record: F.exempt.length ? `Exempt solicitations on this ask here: ${F.exempt.map((a) => `${a.prop.year}`).join(", ")}.` : F.upcoming.length ? `An AI proposal is on the next ballot (meeting ${fmt(F.meeting)}).` : "No AI proposal on the next ballot on file.",
@@ -113,6 +113,22 @@
     // Furthest step on record at this company for this ask (public record only).
     const furthest = F.exempt.length ? "public" : F.here.length ? "prop" : F.direct.length ? "meet" : null;
     return { R, furthest };
+  }
+
+  // The people to approach, shown under the coalition step once it is chosen.
+  function matesHtml(F) {
+    const link = (url) => (url ? ` <a class="src" href="${esc(url)}" target="_blank" rel="noopener">[source]</a>` : "");
+    const { list, near } = F.mates;
+    if (!list.length) return "";
+    const item = (o) => `<li class="pd-mate"><div><strong>${esc(o.name)}</strong> <span class="ticker">${esc(o.type)}${o.holds ? `; reported shareholder here${link(o.holds.url)}` : ""}</span></div>
+      <div class="pd-mate-why">${o.items.slice(0, 2).map((i) => `${esc(i.text)}${link(i.url)}`).join("<br>")}${o.items.length > 2 ? `<br>and ${o.items.length - 2} more on record` : ""}</div>
+      ${o.people.length ? `<div class="pd-mate-who">Contact: ${o.people.map((p) => `${p.profile_url ? `<a href="${esc(p.profile_url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}${p.title ? `, ${esc(p.title)}` : ""}`).join("; ")}</div>` : ""}</li>`;
+    const block = (title, note, l) => l.length ? `<h5>${title} <span class="ticker">${l.length}</span></h5><p class="ticker">${note}</p><ul class="pd-mates-list">${l.slice(0, 5).map(item).join("")}</ul>${l.length > 5 ? `<details><summary>Show ${l.length - 5} more</summary><ul class="pd-mates-list">${l.slice(5).map(item).join("")}</ul></details>` : ""}` : "";
+    return `<div class="pd-mates"><h4>Who might be interested</h4>
+      <p class="ticker">People who have already worked on this ask or at ${esc(F.c.name)} come first, then those who worked on a related ask${near.length ? ` (${near.map((n) => esc(n)).join("; ")})` : ""}. A record shows what they have done, not whether they would join.</p>
+      ${block("Investors", "To co-file a proposal, each needs to hold enough of the company's shares.", list.filter((o) => !o.group))}
+      ${block("Coalitions and advocacy groups", "They can connect you with investors or support the campaign.", list.filter((o) => o.group))}
+      <p class="ticker">Investors may discuss an ask, but each must decide for itself. Check with your own counsel before agreeing a joint position or voting plan.</p></div>`;
   }
 
   // ---------- Drafts ----------
@@ -180,7 +196,7 @@
         <h5 class="pd-sec">Why ${co}, and why now</h5>${evidence.length ? `<ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : `<p>${ph("Why this company")}</p>`}
         <h5 class="pd-sec">What we propose</h5><ul><li><strong>Lead:</strong> ${esc(org)}${ph("lead contact")}.</li><li><strong>Co-signers of the letters:</strong> any shareholder of ${co}.</li><li><strong>Co-filers</strong> if a proposal is filed: shareholders meeting the Rule 14a-8 ownership requirements${cite(SRC.rule.url, SRC.rule.label)}.</li></ul>
         <h5 class="pd-sec">Timeline</h5><table class="pd-table"><tbody>${tl.map(([d, w]) => `<tr><td class="nowrap">${esc(fmt(d))}</td><td>${w}</td></tr>`).join("")}</tbody></table>
-        ${F.orgs.length ? `<h5 class="pd-sec">Investors and advocacy groups with a public record on this subject</h5><p class="pd-small">From this site's records; a record shows what an organization has done, not whether it will join.</p><ul>${F.orgs.map((o) => `<li><strong>${esc(o.name)}</strong> (${esc(o.type)}): ${o.items.slice(0, 3).map((i) => `${esc(i.text)}${cite(i.url, `${o.name}: ${i.text}`)}`).join("; ")}${o.people.length ? `. Contact on file: ${o.people.map((p) => esc(p.name) + (p.title ? `, ${esc(p.title)}` : "")).join("; ")}` : ""}</li>`).join("")}</ul>` : ""}
+        ${F.mates.list.length ? `<h5 class="pd-sec">Investors and advocacy groups with a public record on this subject or a related one</h5><p class="pd-small">From this site's records; a record shows what an organization has done, not whether it will join.</p><ul>${F.mates.list.slice(0, 8).map((o) => `<li><strong>${esc(o.name)}</strong> (${esc(o.type)}): ${o.items.slice(0, 3).map((i) => `${esc(i.text)}${cite(i.url, `${o.name}: ${i.text}`)}`).join("; ")}${o.people.length ? `. Contact on file: ${o.people.map((p) => esc(p.name) + (p.title ? `, ${esc(p.title)}` : "")).join("; ")}` : ""}</li>`).join("")}</ul>` : ""}
         <p>Please reply by ${esc(fmt(addDays(F.now, 14)))} if you would like to take part.</p><p>${who}<br>${esc(org)}</p>`;
     } else if (type === "proposal") {
       title = T.title;
@@ -233,7 +249,7 @@
           ${F.c.threshold && F.c.threshold.text ? `<li>Ownership threshold: ${esc(F.c.threshold.text)}${cite(F.c.threshold.url, `${F.c.name} threshold`)}</li>` : ""}
           ${F.c.director_voting && F.c.director_voting.text ? `<li>Director elections: ${esc(F.c.director_voting.text)}${cite(F.c.director_voting.url, `${F.c.name} director elections`)}</li>` : ""}
         </ul>
-        ${F.orgs.length ? `<h5 class="pd-sec">Possible partners (public record)</h5><ul>${F.orgs.slice(0, 6).map((o) => `<li>${esc(o.name)}: ${o.items.slice(0, 2).map((i) => `${esc(i.text)}${cite(i.url, `${o.name}: ${i.text}`)}`).join("; ")}</li>`).join("")}</ul>` : ""}
+        ${F.mates.list.length ? `<h5 class="pd-sec">Possible partners (public record)</h5><ul>${F.mates.list.slice(0, 6).map((o) => `<li>${esc(o.name)}: ${o.items.slice(0, 2).map((i) => `${esc(i.text)}${cite(i.url, `${o.name}: ${i.text}`)}`).join("; ")}</li>`).join("")}</ul>` : ""}
         ${F.here.length ? `<h5 class="pd-sec">Past proposals on this subject at ${co}</h5><ul>${F.here.map((p) => `<li>${esc(p.year)}: ${esc(p.title)} · ${esc(p.status)}${p.support_pct != null ? `, ${pct(p.support_pct)}` : ""}${cite(p.results_url || p.proxy_url, `${F.c.name} ${p.year}`)}</li>`).join("")}</ul>` : ""}`;
     }
     const sources = src.length ? `<section class="pd-sources"><h5 class="pd-sec">Sources</h5><ol>${src.map((s) => `<li>${esc(s.label)}: <a href="${esc(s.url)}">${esc(s.url)}</a></li>`).join("")}</ol></section>` : "";
@@ -250,6 +266,11 @@
     { id: "plan", label: "Engagement plan", note: "Objective, record, escalation path with dates, partners, sources." },
   ];
   const Q = { type: "plan", rung: "", key: "", org: "", who: "" };
+  // The step, the edited draft and who signs are saved as you go (plans.js WORK).
+  const me = (window.WORK && window.WORK.get().me) || {};
+  Q.org = me.org || ""; Q.who = me.who || "";
+  const keep1 = (patch) => { const g = window.PLANNER && window.PLANNER.get(); if (g && window.WORK) window.WORK.save(g.S, patch); };
+  const keepMe = () => { if (window.WORK) window.WORK.set({ me: { org: Q.org, who: Q.who } }); };
 
   function render(force) {
     const ctx = window.PLANNER && window.PLANNER.get();
@@ -261,11 +282,13 @@
     const changed = key !== Q.key;
     Q.key = key;
     if (changed && !Q.org) Q.org = F.mine || "";
+    const saved = changed && window.WORK ? window.WORK.of(ctx.S) : {};
+    if (saved.rung) { Q.rung = saved.rung; Q.type = saved.type || Q.type; }
     const ladderHtml = `<section class="pl-card pl-wide" aria-labelledby="pd-h-esc"><h3 id="pd-h-esc">Evaluate the level of escalation: ${esc(F.c.name)}, ${esc(F.A.label)}</h3>
       <p class="status-note">Escalation options investors have used, from private dialogue to the ballot (after the <a href="${SRC.pri.url}" target="_blank" rel="noopener">PRI</a> and <a href="${SRC.ppf.url}" target="_blank" rel="noopener">PPF</a> guides), with what this site's records show at ${esc(F.c.name)} for this ask. Choose the step you are at; the draft below is the document for that step. ${L.furthest ? `<strong>Furthest step on public record here: ${esc(L.R.find((r) => r.id === L.furthest).label.toLowerCase())}.</strong>` : "<strong>No escalation step on public record here.</strong>"} Private engagement is mostly not public.</p>
       <ol class="pd-ladder" role="radiogroup" aria-label="Escalation step">${L.R.map((r, i) => `<li class="pd-rung${r.id === L.furthest ? " on-record" : ""}${r.avail ? "" : " unavailable"}">
         <label><input type="radio" name="pd-rung" value="${r.id}"${Q.rung === r.id ? " checked" : ""}> <span class="pd-n">${i + 1}</span> <strong>${esc(r.label)}</strong>${r.id === L.furthest ? ` <span class="pill">on record here</span>` : ""}${r.avail ? "" : ` <span class="pill pending">not available now</span>`}</label>
-        <p>${esc(r.what)}</p><p class="ticker">${esc(r.record)}</p></li>`).join("")}</ol></section>`;
+        <p>${esc(r.what)}</p><p class="ticker">${esc(r.record)}</p>${r.id === "coal" ? matesHtml(F) : ""}</li>`).join("")}</ol></section>`;
     const docHtml = `<section class="pl-card pl-wide" aria-labelledby="pd-h-doc"><h3 id="pd-h-doc">Draft the document for this step</h3>
       <p class="pd-which" id="pd-which"></p>
       <div class="net-controls pd-inputs">
@@ -278,7 +301,7 @@
     </section>`;
     // Keep the reader's edits while only the planner around it redraws.
     const sheetBefore = document.getElementById("pd-sheet");
-    const keep = !force && !changed && sheetBefore && sheetBefore.dataset.edited === "1" ? sheetBefore.innerHTML : null;
+    const keep = !force && !changed && sheetBefore && sheetBefore.dataset.edited === "1" ? sheetBefore.innerHTML : (!force && saved.sheet) || null;
     box.innerHTML = ladderHtml + docHtml;
     const sheet = document.getElementById("pd-sheet");
     // The step chosen on the ladder above picks the document; there is no second chooser (owner, 2026-12-09:
@@ -289,8 +312,8 @@
       const el = document.getElementById("pd-which");
       el.innerHTML = `${rung ? `Step ${L.R.indexOf(rung) + 1} chosen above. ` : "No step chosen above. "}Drafting: <strong>${esc(doc.label)}</strong> <span class="ticker">(${esc(doc.note)})</span>${Q.type !== "plan" ? ` <button type="button" class="linklike" id="pd-as-plan">Draft the full engagement plan instead</button>` : (rung && rung.doc !== "plan" ? ` <button type="button" class="linklike" id="pd-as-step">Draft the ${esc((DOCS.find((d) => d.id === rung.doc) || {}).label.toLowerCase())} instead</button>` : "")}`;
       const a = document.getElementById("pd-as-plan"), b = document.getElementById("pd-as-step");
-      if (a) a.addEventListener("click", () => { Q.type = "plan"; write(); });
-      if (b) b.addEventListener("click", () => { Q.type = rung.doc; write(); });
+      if (a) a.addEventListener("click", () => { Q.type = "plan"; write(); keep1({ type: Q.type, sheet: "", title: "" }); });
+      if (b) b.addEventListener("click", () => { Q.type = rung.doc; write(); keep1({ type: Q.type, sheet: "", title: "" }); });
     };
     const write = () => {
       which();
@@ -308,17 +331,18 @@
       out.textContent = `${n} words in the proposal and supporting statement (Rule 14a-8 limit: 500).${n > 500 ? " Over the limit: shorten before filing." : ""}`;
       out.classList.toggle("pd-over", n > 500);
     };
-    if (keep) { which(); sheet.innerHTML = keep; sheet.dataset.edited = "1"; sheet.dataset.title = (sheetBefore && sheetBefore.dataset.title) || ""; count(); } else write();
-    sheet.addEventListener("input", () => { sheet.dataset.edited = "1"; count(); });
+    if (keep) { which(); sheet.innerHTML = keep; sheet.dataset.edited = "1"; sheet.dataset.title = saved.title || (sheetBefore && sheetBefore.dataset.title) || ""; count(); } else write();
+    sheet.addEventListener("input", () => { sheet.dataset.edited = "1"; count(); keep1({ sheet: sheet.innerHTML, title: sheet.dataset.title, type: Q.type, rung: Q.rung }); });
     box.querySelectorAll('input[name="pd-rung"]').forEach((r) => r.addEventListener("change", () => {
       Q.rung = r.value;
       const rung = L.R.find((x) => x.id === r.value);
       Q.type = rung ? rung.doc : Q.type;
       write();
+      keep1({ rung: Q.rung, type: Q.type, sheet: "", title: "" });
     }));
-    document.getElementById("pd-org").addEventListener("input", (e) => { Q.org = e.target.value; if (sheet.dataset.edited !== "1") write(); });
-    document.getElementById("pd-who").addEventListener("input", (e) => { Q.who = e.target.value; if (sheet.dataset.edited !== "1") write(); });
-    document.getElementById("pd-reset").addEventListener("click", () => { write(); document.getElementById("pd-msg").textContent = "Draft rewritten from the data."; });
+    document.getElementById("pd-org").addEventListener("input", (e) => { Q.org = e.target.value; keepMe(); if (sheet.dataset.edited !== "1") write(); });
+    document.getElementById("pd-who").addEventListener("input", (e) => { Q.who = e.target.value; keepMe(); if (sheet.dataset.edited !== "1") write(); });
+    document.getElementById("pd-reset").addEventListener("click", () => { write(); keep1({ sheet: "", title: "" }); document.getElementById("pd-msg").textContent = "Draft rewritten from the data."; });
     document.getElementById("pd-copy").addEventListener("click", async () => {
       const msg = document.getElementById("pd-msg");
       try { await navigator.clipboard.writeText(sheet.innerText); msg.textContent = "Text copied."; } catch (e) { msg.textContent = "Copy failed: select the draft and copy it."; }
@@ -335,6 +359,17 @@
     });
   }
 
+  // "Who might be interested" links elsewhere in the plan choose the coalition step and go to its list.
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("[data-mates]")) return;
+    e.preventDefault();
+    const r = document.querySelector('input[name="pd-rung"][value="coal"]');
+    if (!r) return;
+    if (!r.checked) r.click();
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    r.closest("li").scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+    r.focus({ preventScroll: true });
+  });
   document.addEventListener("plannerdraw", () => render(false));
   window.PLANNER_DOCS = { render, facts, ladder, draft, askTitle: (ask, label) => askText(ask, label).title };
 })();

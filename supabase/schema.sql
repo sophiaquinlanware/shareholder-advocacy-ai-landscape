@@ -136,3 +136,27 @@ create or replace view public.engagements_public with (security_invoker = true) 
   from public.engagements e join public.profiles pr using (user_id);
 grant select on public.engagements, public.engagements_public to anon, authenticated;
 grant insert on public.engagements to authenticated;
+
+-- ---------- Posting an engagement with a name only (owner, 2026-12-10) ----------
+-- Goes with Authentication > Sign In / Providers > "Allow anonymous sign-ins". A person who posts without an email still
+-- gets an account of their own, so the rules above apply. Two more: forecasts and suggestions still need an email,
+-- and all no-email posters together can add at most 40 engagements a day.
+drop policy if exists "forecasts need an email" on public.forecasts;
+create policy "forecasts need an email" on public.forecasts as restrictive for insert to authenticated
+  with check (coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) = false);
+drop policy if exists "suggestions need an email" on public.suggestions;
+create policy "suggestions need an email" on public.suggestions as restrictive for insert to authenticated
+  with check (coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) = false);
+
+create or replace function public.engagements_limit() returns trigger language plpgsql security definer set search_path = public as $$
+declare n int;
+begin
+  select count(*) into n from public.engagements where user_id = new.user_id and created_at > now() - interval '1 day';
+  if n >= 5 then raise exception 'Daily limit reached: 5 engagements a day.'; end if;
+  if coalesce((auth.jwt() ->> 'is_anonymous')::boolean, false) then
+    select count(*) into n from public.engagements e join auth.users u on u.id = e.user_id
+      where u.is_anonymous and e.created_at > now() - interval '1 day';
+    if n >= 40 then raise exception 'The site has reached its daily limit for posts without an email. Sign in by email, or try again tomorrow.'; end if;
+  end if;
+  return new;
+end $$;

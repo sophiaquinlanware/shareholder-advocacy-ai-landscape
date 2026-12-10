@@ -111,14 +111,11 @@
   }));
 
   // ---------- The emailed sign-in link opens a new tab: carry the plan and what was typed across it ----------
-  const RKEY = "engage-return-v1";
-  let back = null;
-  try {
-    if (/[?&]code=/.test(location.search)) back = JSON.parse(localStorage.getItem(RKEY) || "null");
-    if (back && Date.now() - back.at > 864e5) back = null;
-    if (back) localStorage.removeItem(RKEY);
-  } catch (e) { /* storage blocked: the plan is in Your planned engagements only */ }
-  window.ENGAGE_RETURN = back; // planner.js reopens this plan
+  // What was typed is saved as you go (plans.js WORK); this only remembers that a post was under way, so the page
+  // opens at the post form. It does not depend on the sign-in code in the address: an expired link has none.
+  let back = window.WORK ? window.WORK.get().posting || null : null;
+  if (back) { window.WORK.set({ posting: null }); if (Date.now() - back.at > 864e5) back = null; }
+  window.ENGAGE_RETURN = back;
 
   // ---------- The post form, at the bottom of a plan and under a plan on the map tab ----------
   // uid keeps the two forms' element ids apart; getPlan() gives { co, ask, mine } at the moment of posting.
@@ -142,48 +139,56 @@
         <label class="bd-check"><input type="checkbox" name="ok"> This describes my own plan or public facts. It contains nothing a company told me in confidence.</label>
       </form>
       <div class="bd-acct" id="${uid}-acct"></div>
-      <p class="note">Posts are public and appear on the map at once, with the name you sign in under. A post is not a call for anyone to vote a certain way. If you work at an investment firm, check its policy first.</p>
+      <p class="note">Posts are public and appear on the map at once, with the name you give. Names are not checked by this site. A post is not a call for anyone to vote a certain way. If you work at an investment firm, check its policy first.</p>
       <p class="eg-do"><button type="submit" ${inp} class="bd-btn">Post to the map</button> <span class="ticker eg-msg" role="status"></span></p>`;
     const f = box.querySelector("form"), msg = box.querySelector(".eg-msg"), acct = box.querySelector(".bd-acct"), v = (k) => f.elements[k].value.trim();
     let key = "";
     const touched = new Set();
-    f.addEventListener("input", (e) => { touched.add(e.target.name); msg.textContent = ""; });
+    f.addEventListener("input", (e) => {
+      touched.add(e.target.name); msg.textContent = "";
+      // Saved as you type; the confidentiality tick is asked for again each time.
+      if (window.WORK) window.WORK.save(getPlan(), { fields: Object.fromEntries(FIELDS.filter((k) => touched.has(k)).map((k) => [k, f.elements[k].value])) });
+    });
     const FIELDS = ["summary", "stage", "fund", "person_name", "person_title", "person_url"];
     // Follow the plan: its ask and investor fill the form until the reader types over them.
     const follow = () => {
       const p = getPlan(), c = p && coOf(p.co), a = p && askOf(p.ask);
       if (!c || !a) return;
       box.querySelector(".eg-what").innerHTML = `<strong>${esc(c.name)}: ${esc(a.label)}</strong>${p.mine ? ` <span class="ticker">for ${esc(orgName(p.mine))}</span>` : ""}`;
-      if (keyOf(p) !== key) { key = keyOf(p); touched.delete("summary"); msg.textContent = ""; }
+      if (keyOf(p) !== key) {
+        key = keyOf(p); touched.delete("summary"); msg.textContent = "";
+        const saved = (window.WORK && window.WORK.of(p).fields) || {};
+        FIELDS.forEach((k) => { if (saved[k] != null) { f.elements[k].value = saved[k]; touched.add(k); } });
+        if (["person_name", "person_title", "person_url"].some((k) => saved[k])) box.querySelector(".eg-me").open = true;
+      }
       if (!touched.has("summary")) f.elements.summary.value = a.isNew ? (a.wording || `Report on how it addresses risks related to ${a.subject}`).replace(/^Shareholders request (that the Board )?/, "").replace(/^./, (x) => x.toUpperCase()).slice(0, 400) : (window.PLANNER_DOCS && window.PLANNER_DOCS.askTitle(a.id, a.label)) || a.label;
       if (!touched.has("fund")) f.elements.fund.value = p.mine && p.mine !== PRIVATE ? orgName(p.mine) : "";
-      if (back && back.fields && back.key === key) {
-        FIELDS.forEach((k) => { if (back.fields[k] != null) { f.elements[k].value = back.fields[k]; touched.add(k); } });
-        back.fields = null;
-      }
     };
     follow();
     // Sign-in loads a library from outside the site, so wait until the form is nearly on screen.
-    const mount = () => { if (window.BOARD_LIVE) window.BOARD_LIVE.mountAccount(acct); };
+    const mount = () => { if (window.BOARD_LIVE) window.BOARD_LIVE.mountAccount(acct, { quick: true }); };
     if ("IntersectionObserver" in window) { const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); mount(); } }, { rootMargin: "300px" }); io.observe(box); } else mount();
     acct.addEventListener("submit", (e) => {
       if (e.target.dataset.act !== "email") return;
       const p = getPlan();
       if (!p || !p.co || !p.ask) return;
       if (window.SAVED_PLANS) window.SAVED_PLANS.add(p);
-      try { localStorage.setItem(RKEY, JSON.stringify({ at: Date.now(), key: keyOf(p), plan: { co: p.co, ask: p.ask, mine: p.mine || "" }, fields: Object.fromEntries(FIELDS.map((k) => [k, f.elements[k].value])) })); } catch (err) { /* storage blocked */ }
+      if (window.WORK) { window.WORK.save(p, {}); window.WORK.set({ posting: { at: Date.now(), key: keyOf(p) } }); }
     }, true);
+    const typedName = () => { const i = acct.querySelector("[data-quick]"); return i ? i.value.trim() : ""; };
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       const p = getPlan(), c = p && coOf(p.co), a = p && askOf(p.ask), st = window.BOARD_LIVE ? window.BOARD_LIVE.state() : {};
       const miss = !c || !a ? "Choose a company and an ask first." : v("summary").length < 10 ? "Say in a sentence what you are asking for."
         : v("person_url") && !/^https:\/\//.test(v("person_url")) ? "The profile link should start with https://."
         : !f.elements.ok.checked ? "Tick the box to confirm this contains nothing told to you in confidence."
+        : st.quick && !st.name ? window.BOARD_LIVE.nameProblem(typedName())
         : !st.signedIn ? "Sign in with the box above first." : !st.name ? "Choose your display name in the box above first." : "";
       if (miss) { msg.textContent = miss; return; }
       const fund = funds.find((x) => x.label.toLowerCase() === v("fund").toLowerCase());
       msg.textContent = "Posting…";
       try {
+        if (st.quick && !st.name) await window.BOARD_LIVE.postAs(typedName());
         await window.BOARD_LIVE.engage({
           company: c.ticker, ask_id: a.id, area: a.category, effect: a.isNew && a.effects.length === 1 ? a.effects[0].id : null, summary: v("summary"), stage: v("stage"),
           fund_id: fund ? fund.id : null, fund_name: v("fund") ? (fund ? fund.label : v("fund")) : null,
@@ -233,7 +238,7 @@
       <div class="eg-filter"><div class="seg" role="group" aria-label="Whose engagements the map shows">
         <button type="button" data-scope="all" aria-pressed="true">Everyone's</button><button type="button" data-scope="yours" aria-pressed="false">Yours</button></div>
         <p class="ticker" id="eg-loadnote" role="status"></p></div>`;
-    if (back && back.fields) openKey = back.key;
+    if (back) openKey = back.key;
     el.querySelectorAll("[data-scope]").forEach((b) => b.addEventListener("click", () => {
       scope = b.dataset.scope;
       el.querySelectorAll("[data-scope]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));

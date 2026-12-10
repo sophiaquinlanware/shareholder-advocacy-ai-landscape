@@ -306,6 +306,8 @@
     // Effects axis, down the left edge on an opaque strip (proposals view only).
     state.effRows = effectRows();
     const on = effectAxisOn() && !narrow;
+    const wrap = document.querySelector(".net-graph-wrap");
+    if (wrap) wrap.classList.toggle("eff-on", on); // moves the Key button clear of the row labels
     state.axis.append("rect").attr("class", "eff-strip").attr("x", 0).attr("y", HEADER_H).attr("width", AXIS_W).attr("height", Math.max(0, height - HEADER_H)).attr("fill", cssVar("--g-bg")).attr("display", on ? null : "none");
     state.axis.append("text").attr("class", "eff-title").attr("x", 14).attr("y", 30).attr("font-size", 11).attr("display", on ? null : "none").text("EFFECTS OF AI");
     state.axis.selectAll("line.eff-guide").data(on ? state.effRows : []).join("line").attr("class", "eff-guide")
@@ -344,10 +346,8 @@
   function effFollow() {
     if (!state.axis || !effectAxisOn()) return;
     const t = state.zt || d3.zoomIdentity, H = state.size.height;
-    // A label dims only when its row has no proposal drawn: the same test that decides whether a node is shown.
-    const has = new Set(state.data.nodes.filter((n) => n.kind === "proposal" && visible(n)).map(areaOfProposal));
     const y = (r) => Math.max(HEADER_H + 12, t.applyY(r.y * H));
-    state.axis.selectAll("text.eff").attr("y", y).attr("opacity", (r) => (has.has(r.id) ? 1 : 0.45));
+    state.axis.selectAll("text.eff").attr("y", y); // every row reads the same, with or without proposals (owner, 2026-12-10)
     state.axis.selectAll("line.eff-guide").attr("y1", y).attr("y2", y).attr("display", (r) => (t.applyY(r.y * H) < HEADER_H + 4 ? "none" : null));
   }
 

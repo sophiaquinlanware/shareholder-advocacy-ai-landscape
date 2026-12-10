@@ -26,13 +26,13 @@ test("the ask designer places wording and lists past proposals without judging",
     .locator("#pt-ask-text")
     .fill("Resolved: shareholders request that the company cease using user data to train AI models.");
   await page.locator("#pt-ask-go").click();
-  await expect(page.locator("#pt-ask-out")).toContainText("Main request reads as operational mandate");
-  await expect(page.locator("#pt-ask-out")).toContainText("Past proposals for comparison");
+  await expect(page.locator("#pt-ask-out")).toContainText("level 4 of 4");
+  await expect(page.locator("#pt-ask-out")).toContainText("Similar past proposals");
   await page
     .locator("#pt-ask-text")
     .fill("Resolved: shareholders request a report on how the company assesses risks from AI.");
   await page.locator("#pt-ask-go").click();
-  await expect(page.locator("#pt-ask-out")).toContainText("Main request reads as disclosure request");
+  await expect(page.locator("#pt-ask-out")).toContainText("level 1 of 4");
 });
 
 test("the footer lists when each dataset was last checked", async ({ page }) => {
@@ -45,7 +45,7 @@ test("the footer lists when each dataset was last checked", async ({ page }) => 
 test("the ask designer leaves filers critical of ESG out of its support span, and needs text", async ({ page }) => {
   await open(page, "/index.html?plan=meta-platforms~ask-ai-training-data#planner");
   await page.locator("#pt-ask-go").click();
-  await expect(page.locator("#pt-ask-out")).toContainText("Write or paste a resolved clause first");
+  await expect(page.locator("#pt-ask-out")).toContainText("Write or paste your request first");
   await page.locator("#pt-ask-text").fill("Resolved: shareholders request a report on AI data usage oversight.");
   await page.locator("#pt-ask-go").click();
   await expect(page.locator("#pt-ask-out")).toContainText("filed by a filer critical of ESG");

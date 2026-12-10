@@ -100,7 +100,7 @@ test("a company outside the US proxy rules shows its route, and a link to a comp
   page,
 }) => {
   await open(page, "?plan=tencent-holdings~ask-dc-climate-energy");
-  await expect(page.locator("#pl-h-time").locator("..")).toContainText("Listed outside the US.");
+  await expect(page.locator("#pl-h-time").locator("..")).toContainText("Listed outside the US");
   await expect(page.locator("#pl-h-time").locator("..")).not.toContainText("Rule 14a-8 ends");
   await open(page, "?plan=no-such-company~no-such-ask");
   await expect(page.locator("#pl-co")).not.toHaveValue("");
@@ -148,7 +148,7 @@ test("the tracker in Proposals and results is keyboard reachable and opens a squ
   expect(await page.locator("#pl-h-trk").count()).toBe(1);
 });
 
-test("a new visit opens the planner blank, even if an earlier visit kept a plan", async ({ page }) => {
+test("the planner ignores a plan kept by a much older version of the site", async ({ page }) => {
   await page.addInitScript(() => {
     try {
       if (!sessionStorage.getItem("seeded")) {
@@ -244,6 +244,9 @@ test("an ask with no precedent can be planned, says so, and drafts from cited ev
   const focus = page.locator(".pl-focus");
   await expect(focus).toContainText("None found in SEC full-text search");
   await expect(focus).toContainText("Anthropic is itself a frontier lab.");
+  // Rules and the policy environment are one box (owner, 2026-12-10: "are these two sections redundant?").
+  await expect(page.locator(".pl-policy-env .pl-env-rules li").first()).toBeVisible();
+  await expect(focus).not.toContainText("Rules and commitments on it");
   await expect(page.locator("#pl-h-rec")).toHaveCount(0);
   const sheet = page.locator("#pd-sheet");
   await expect(sheet).toContainText("frontier AI safety framework");
@@ -308,4 +311,98 @@ test("a link or refresh with only a company leaves the ask for the reader to cho
   await expect(page.locator("#pl-area")).toHaveValue("physical-footprint");
   await expect(page.locator("#pl-ask")).toHaveValue("");
   await expect(page.locator("#pl-h-focus")).toHaveCount(0);
+});
+
+// Owner, 2026-12-10: choosing the coalition step "helps you find filers or investors who might also be interested".
+test("the coalition step lists investors and groups with a record, even for an ask with no precedent", async ({
+  page,
+}) => {
+  await open(page, "?plan=anthropic~ask-new-safety-framework");
+  await expect(page.locator(".pd-mates")).toBeHidden();
+  await page.locator("#pl-out [data-mates]").first().click();
+  const mates = page.locator(".pd-mates");
+  await expect(mates).toBeVisible();
+  await expect(mates).toContainText("Board oversight and AI transparency reporting");
+  expect(await mates.locator(".pd-mate").count()).toBeGreaterThan(5);
+  await expect(mates.locator(".pd-mate").first().locator("a.src").first()).toHaveAttribute("href", /^https:/);
+  await expect(mates).not.toContainText("anti-ESG");
+  await expect(page.locator("#pd-sheet")).toContainText("public record on this subject or a related one");
+  // With a precedent, whoever filed the same ask comes first.
+  await page.goto("/index.html?plan=meta-platforms~ask-child-safety#planner");
+  await page.locator('input[name="pd-rung"][value="coal"]').check();
+  await expect(page.locator(".pd-mate").first()).toContainText("Child safety and AI");
+});
+
+// Owner, 2026-12-10: "when you come back your work is saved". A new tab has no session of its own, as when an emailed
+// sign-in link opens one, and the address has no sign-in code, as when that link has expired.
+test("your work is there when you come back in a new tab, until you start a new plan", async ({ page, context }) => {
+  await open(page);
+  await page.fill("#pl-co-q", "microsoft");
+  await page.press("#pl-co-q", "Enter");
+  await page.selectOption("#pl-area", "physical-footprint");
+  await page.selectOption("#pl-ask", "ask-dc-water");
+  await page.locator('input[name="pd-rung"][value="board"]').check();
+  await page.locator("#pd-sheet").evaluate((el) => {
+    el.insertAdjacentHTML("beforeend", "<p>A line of my own.</p>");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await page.fill("#pt-ask-text", "Resolved: my own request");
+  await page.fill("#egp-form [name=summary]", "Report water use at each data center");
+
+  const again = await context.newPage();
+  await open(again);
+  await expect(again.locator("#pl-co-q")).toHaveValue("Microsoft (MSFT)");
+  await expect(again.locator("#pl-ask")).toHaveValue("ask-dc-water");
+  await expect(again.locator('input[name="pd-rung"][value="board"]')).toBeChecked();
+  await expect(again.locator("#pd-sheet")).toContainText("A line of my own.");
+  await expect(again.locator("#pt-ask-text")).toHaveValue("Resolved: my own request");
+  await expect(again.locator("#egp-form [name=summary]")).toHaveValue("Report water use at each data center");
+
+  // A shared link opens its own plan and leaves yours alone.
+  const shared = await context.newPage();
+  await open(shared, "?plan=meta-platforms~ask-child-safety");
+  await expect(shared.locator("#pl-co")).toHaveValue("meta-platforms");
+  await expect(shared.locator("#pd-sheet")).not.toContainText("A line of my own.");
+
+  await again.locator("#pl-fresh").click();
+  await expect(again.locator("#pl-kept")).toBeHidden();
+  await expect(again.locator("#pl-co")).toHaveValue("");
+  await again.goto("/index.html#mapeng");
+  await expect(again.locator("#eg-plans li[data-key]")).toContainText("Microsoft");
+});
+
+// A stand-in for the sign-in library, so nothing is sent: it records what would be posted.
+async function fakePosting(page, anonymous) {
+  await page.route("**/auth/v1/settings", (r) => r.fulfill({ json: { external: { anonymous_users: anonymous } } }));
+  await page.route("**/cdn.jsdelivr.net/npm/@supabase/**", (r) =>
+    r.fulfill({
+      contentType: "text/javascript",
+      headers: { "access-control-allow-origin": "*" },
+      body: `window.SENT = []; let name = null;
+        const read = (t) => { const q = { select: () => q, eq: () => q, order: () => q, limit: async () => ({ data: [] }), maybeSingle: async () => ({ data: name && { display_name: name } }), insert: async (row) => { window.SENT.push([t, row]); if (t === "profiles") name = row.display_name; return {}; } }; return q; };
+        export const createClient = () => ({ from: read, auth: { onAuthStateChange() {}, getSession: async () => ({ data: {} }), signInAnonymously: async () => ({ data: { user: { id: "u1", is_anonymous: true } } }), signInWithOtp: async () => ({}), signOut: async () => ({}) } });`,
+    }),
+  );
+}
+test("an engagement can be posted with a name and no email, where the project allows it", async ({ page }) => {
+  await fakePosting(page, true);
+  await open(page, "?plan=microsoft~ask-dc-water");
+  await page.locator("#egp-acct").scrollIntoViewIfNeeded();
+  await expect(page.locator("#egp-acct input[type=email]")).toHaveCount(0);
+  await page.locator("#egp-form [name=ok]").check();
+  await page.locator(".eg-do .bd-btn").click();
+  await expect(page.locator(".eg-msg")).toContainText("Add the name to show");
+  await page.fill("#egp-acct-quick", "J. Rivera");
+  await page.locator(".eg-do .bd-btn").click();
+  await expect(page.locator(".eg-msg")).toContainText("Posted.");
+  const sent = await page.evaluate(() => window.SENT);
+  expect(sent.map(([t]) => t)).toEqual(["profiles", "engagements"]);
+  expect(sent[1][1]).toMatchObject({ company: "MSFT", ask_id: "ask-dc-water" });
+  await expect(page.locator("#egp-acct")).toContainText("Posting as J. Rivera");
+});
+test("where the project does not allow it, the emailed link is offered", async ({ page }) => {
+  await fakePosting(page, false);
+  await open(page, "?plan=microsoft~ask-dc-water");
+  await page.locator("#egp-acct").scrollIntoViewIfNeeded();
+  await expect(page.locator("#egp-acct input[type=email]")).toBeVisible();
 });

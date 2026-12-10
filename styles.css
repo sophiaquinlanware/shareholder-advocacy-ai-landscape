@@ -1313,7 +1313,6 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
    line-coloured background draw the same rules around every cell however many there are. */
 .pl-focus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 0 0 8px; }
 .pl-focus-grid > div { background: var(--surface); padding: 10px 14px; min-width: 0; }
-.pl-focus-grid dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: 0 0 4px; }
 .pl-focus-grid dd { margin: 0; line-height: 1.5; }
 .pl-focus-grid ul { margin: 0; padding-left: 18px; }
 .pl-controls input[type="search"] { min-width: 260px; font: inherit; color: var(--ink); padding: 8px 12px; border: 1px solid var(--control-edge); border-radius: var(--radius); background: var(--surface); }
@@ -1348,15 +1347,25 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 /* Prediction board: no question numbers (owner, 2026-11-27). */
 #tab-predict article.bd-card h4::before { content: none; }
 /* Network timeline: the year shows large on the graph while it plays; Play glows while playing. */
-/* Bottom left, above the Key button: the emptiest corner of the band, so the graph keeps its full size (owner, 2026-11-27: "dont shrink the graph"). */
-#net-year-big { position: absolute; bottom: 64px; left: 24px; max-width: 170px; text-shadow: 0 0 6px var(--g-bg), 0 0 2px var(--g-bg); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s ease; color: #fff; }
+/* Bottom right, in the hint's place while it shows: the bottom left holds the row labels and the Key button (owner,
+   2026-12-10: "no text overlaps"). With a details panel open it moves to the panel's left. */
+#net-year-big { position: absolute; top: calc(var(--strip-h) - 14px); transform: translateY(-100%); right: 24px; text-align: right; white-space: nowrap; text-shadow: 0 0 6px var(--g-bg), 0 0 2px var(--g-bg); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s ease; color: #fff; }
+.net-body.is-graph:has(#net-year-big.on) .net-panel:has(> .status-note:only-child) { visibility: hidden; }
+@media (min-width: 900px) { .net-body.is-graph:has(.net-panel > :not(.status-note)) #net-year-big { right: 364px; } }
+@media (min-width: 640px) { .net-graph-wrap.eff-on .net-keybox { left: max(164px, calc(50vw - 600px)); } }
 #net-year-big.on { opacity: 1; }
 #net-year-big .ny-y { display: block; font-size: 52px; line-height: 1; font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 #net-year-big .ny-l { display: block; margin-top: 6px; font-size: 13px; color: var(--g-label-soft); }
 #net-year-big.playing .ny-y { color: #e8590c; }
 #net-play.playing { background: #e8590c; border-color: #e8590c; color: #fff; box-shadow: 0 0 0 4px rgba(232, 89, 12, .2), 0 0 18px rgba(232, 89, 12, .55); }
 @media (prefers-reduced-motion: no-preference) { #net-play.playing { animation: net-play-pulse 1.5s ease-in-out infinite alternate; } @keyframes net-play-pulse { from { box-shadow: 0 0 0 3px rgba(232, 89, 12, .15), 0 0 8px rgba(232, 89, 12, .3); } to { box-shadow: 0 0 0 5px rgba(232, 89, 12, .25), 0 0 22px rgba(232, 89, 12, .6); } } }
-@media (max-width: 640px) { #net-year-big { bottom: 60px; left: 16px; } #net-year-big .ny-y { font-size: 34px; } #net-year-big .ny-l { font-size: 12px; } }
+/* Below 900px the Key button has its own black row under the graph; the year sits in that row, on one line. */
+@media (max-width: 899px) {
+  #net-year-big { top: calc(clamp(420px, 70vh, 680px) + 8px); transform: none; right: 16px; display: flex; flex-direction: row-reverse; align-items: baseline; gap: 10px; }
+  #net-year-big .ny-y { font-size: 28px; }
+  #net-year-big .ny-l { font-size: 12px; margin: 0; }
+}
+@media (max-width: 350px) { #net-year-big .ny-l { display: none; } }
 
 /* Header play: hubs open their section; the ranges re-shape on a click; small easter eggs (netmark.js). */
 .hdr-art { pointer-events: auto; cursor: pointer; }
@@ -1875,3 +1884,24 @@ p.bd-oneline { max-width: none; }
 /* On Map your engagement only the graph shows; the Proposals view's heading, filters and keys stay on that tab. */
 .map-only #net-h2, .map-only #net-h2-sub, .map-only #net-intro, .map-only .net-controls, .map-only .net-tools, .map-only #net-hold, .map-only #net-hold-status,
 .map-only #net-legend, .map-only #net-catkey, .map-only #net-marks, .map-only #net-settings, .map-only .net-views, .map-only #net-scrub { display: none; }
+.pl-env-rules { margin-bottom: 10px !important; }
+/* Every grid of facts looks the same (owner, 2026-12-10: "consistent capitalization and color and layout"): label in
+   sentence case, the answer in black, the detail smaller and grey, even cells with hairlines. */
+dl.facts, dl.summary, .pl-card > h3 + dl.summary, .card > h3 + dl.summary, .pl-focus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1px; margin: 8px 0 12px; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pl-focus-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+dl.facts > div, dl.summary > div, .pl-focus-grid > div { background: var(--surface); padding: 12px 16px 14px; min-width: 0; outline: 1px solid var(--line); }
+dl.facts dt, dl.summary dt, .pl-focus-grid dt { margin: 0 0 6px; font: 600 13px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+.fact-a { display: block; }
+.fact-d { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.pl-band-h { font: 400 16px var(--sans); }
+/* Coalition step: who might be interested, shown once the step is chosen (owner, 2026-12-10). */
+.pd-mates { display: none; margin: 12px 0 4px 28px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pd-rung:has(input:checked) .pd-mates { display: block; }
+.pd-mates p { margin: 0 0 8px; }
+.pd-mates h4 { margin: 0 0 4px; }
+.pd-mates h5 { margin: 14px 0 2px; font: 600 14px var(--sans); }
+.pd-mates-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pd-mate { padding: 10px 14px 12px; outline: 1px solid var(--line); font-size: 14px; }
+.pd-mate-why, .pd-mate-who { margin-top: 4px; font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 640px) { .pd-mates { margin-left: 0; } }

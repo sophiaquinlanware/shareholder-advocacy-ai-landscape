@@ -11,6 +11,28 @@
   // The same code the planner puts in the address (?plan=co~ask~org).
   const code = (p) => [p.co, p.ask, p.mine].map((v) => encodeURIComponent(v || "")).join("~").replace(/~+$/, "");
   const parse = (s) => { const [co, ask, mine] = String(s || "").split("~").map((x) => { try { return decodeURIComponent(x); } catch (e) { return ""; } }); return { co: co || "", ask: ask || "", mine: mine || "" }; };
+  // Work in progress, saved as you go (owner, 2026-12-10: "when you come back your work is saved"): the plan open in the
+  // planner and, for each company and ask, the step, the edited draft, the wording and the post form. This browser only.
+  const WORK = "planner-work-v1";
+  const keyOf = (p) => `${p.co}~${p.ask}`;
+  const readWork = () => { try { const v = JSON.parse(localStorage.getItem(WORK) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; } };
+  const writeWork = (v) => { try { localStorage.setItem(WORK, JSON.stringify(v)); } catch (e) { /* storage blocked or full: kept for this visit only */ } };
+  window.WORK = {
+    get: readWork,
+    of: (p) => (readWork().plans || {})[keyOf(p)] || {},
+    setPlan(p) { const w = readWork(); w.plan = { co: p.co || "", ask: p.ask || "", mine: p.mine || "", area: p.area || "" }; writeWork(w); },
+    // Add to what is kept for one company and ask; the 20 most recently edited are kept.
+    save(p, patch) {
+      if (!p || !p.co || !p.ask) return;
+      const w = readWork(), k = keyOf(p), now = { ...((w.plans || {})[k] || {}), ...patch };
+      const rest = Object.entries(w.plans || {}).filter(([x]) => x !== k).slice(0, 19);
+      w.plans = Object.fromEntries([[k, now], ...rest]);
+      if (!w.plan || keyOf(w.plan) !== k) w.plan = { co: p.co, ask: p.ask, mine: p.mine || "", area: p.area || "" };
+      writeWork(w);
+    },
+    set(patch) { writeWork({ ...readWork(), ...patch }); },
+    forget(p) { const w = readWork(); if (w.plans) delete w.plans[keyOf(p)]; writeWork(w); },
+  };
   window.SAVED_PLANS = {
     list: read,
     has: (p) => read().some((x) => same(x, p)),
@@ -24,7 +46,7 @@
       write([{ co: p.co, ask: p.ask, mine: p.mine || "", saved: day, ...(posted ? { posted } : {}) }].concat(read().filter((x) => !same(x, p))).slice(0, 30));
       document.dispatchEvent(new CustomEvent("savedplans"));
     },
-    remove(p) { write(read().filter((x) => !same(x, p))); document.dispatchEvent(new CustomEvent("savedplans")); },
+    remove(p) { window.WORK.forget(p); write(read().filter((x) => !same(x, p))); document.dispatchEvent(new CustomEvent("savedplans")); },
     code,
     parse,
   };

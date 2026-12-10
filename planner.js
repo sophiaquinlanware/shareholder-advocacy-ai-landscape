@@ -185,7 +185,7 @@
       : window.ROLES && window.ROLES.roleOf(c) === "labs" ? `${esc(c.name)} is itself a frontier lab.` : `No sourced tie from ${esc(c.name)} to a frontier lab in this dataset.`;
     const involved = `<section class="pl-band"><h4 class="pl-band-h">Who is involved</h4>
       <dl class="pl-focus-grid">
-        <div><dt>Already working on it</dt><dd>${orgs.length ? `<ul>${orgs.map((o) => `<li>${esc(o.name)}</li>`).join("")}</ul>${jump("pl-h-who", "All investors and advocacy groups")}` : `No filer on file for this ask or at this company.`}</dd></div>
+        <div><dt>Already working on it</dt><dd>${orgs.length ? `<ul>${orgs.map((o) => `<li>${esc(o.name)}</li>`).join("")}</ul>${jump("pl-h-who", "All investors and advocacy groups")}` : `No filer on file for this ask or at this company. <button type="button" class="linklike" data-mates>Who works on related asks</button>`}</dd></div>
         <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? `<ul>${holders.map((h) => `<li>${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}</li>`).join("")}</ul>` : "None reported in this dataset."}</dd></div>
         <div><dt>Frontier labs this company is tied to</dt><dd>${labsLine}</dd></div>
       </dl></section>`;
@@ -207,8 +207,7 @@
       <section class="pl-band"><h4 class="pl-band-h">Evidence and policy</h4>
       <dl class="pl-focus-grid">
         <div><dt>Evidence</dt><dd>${proof.length ? `<ul>${proof.map(cite).join("")}</ul>` : "None on file."}</dd></div>
-        <div><dt>Rules and commitments on it</dt><dd>${A.covers.length ? `<ul>${A.covers.slice(0, 3).map(cite).join("")}</ul>` : "None on file."}</dd></div>
-        <div class="pl-policy-env"><dt>Policy environment</dt><dd>${policyEnv(ask)}</dd></div>
+        <div class="pl-policy-env"><dt>Policy environment</dt><dd>${A.covers.length ? `<span class="ticker">Rules and commitments that already ask for this:</span><ul class="pl-env-rules">${A.covers.slice(0, 3).map(cite).join("")}</ul>` : ""}${policyEnv(ask)}</dd></div>
       </dl></section>
       <p class="note">From this site's records. This is not a recommendation.</p>
     </section>`;
@@ -263,20 +262,25 @@
     const upcoming = D.proposals.filter((p) => p.company === t && p.status === "upcoming" && !(window.voteHeld && window.voteHeld(p)));
     const route = c.route_status ? (window.ACT_LABEL || {})[c.route_status] || c.route_status : null;
     const ties = ((D.valueChain && D.valueChain.all_ties) || []).filter((x) => x.from === c.id && x.kind === "lab tie").slice(0, 5);
-    // Rule numbers keep their case under the uppercase label style ("Rule 14a-8", not "14A-8").
-    const fact = (l, v) => `<div><dt>${esc(l).replace(/\b(\d+[a-z]-\d+)\b/g, '<span class="nocaps">$1</span>')}</dt><dd>${v}</dd></div>`;
+    const fact = (l, answer, detail) => `<div><dt>${esc(l)}</dt><dd>${window.factText(answer, detail)}</dd></div>`;
+    // A sourced sentence as answer and detail, with the source link after whichever comes last.
+    const said = (l, x) => { const [a, d] = window.factSplit(x.text); return d ? fact(l, esc(a), esc(d) + src(x.url)) : fact(l, esc(a) + src(x.url)); };
+    const notice = c.bylaw && /notice/i.test(c.bylaw.text || "") ? c.bylaw : null;
     const us = c.shareholder_route === "US proxy rules apply";
     const passed = c.next_proposal_deadline && !deadlineOpen(c) && (c.next_proposal_deadline_status === "passed" || String(c.next_proposal_deadline) < today());
     return `<section class="pl-card" aria-labelledby="pl-h-time"><h3 id="pl-h-time">Timing and rights at ${esc(c.name)}</h3>
       <dl class="summary">
-        ${fact("Next filing deadline", c.next_proposal_deadline ? `${esc(fmt(c.next_proposal_deadline))}${passed ? " (passed)" : ""}${src(c.next_proposal_deadline_source, "proxy")}` : c.next_proposal_deadline_note || (c.bylaw && c.bylaw.text) ? `<span class="ticker">${esc(c.next_proposal_deadline_note || "")}${c.bylaw && /notice/i.test(c.bylaw.text || "") ? ` Advance-notice route: ${esc(c.bylaw.text)}` : ""}</span>${src(c.next_proposal_deadline_source || (c.bylaw && c.bylaw.url))}` : `<span class="ticker">not on file</span>`)}
-        ${fact("AI proposals on the next ballot", upcoming.length ? upcoming.map((p) => `${esc(p.title)} (${esc(fmt(p.meeting_date))})${src(p.proxy_url, "proxy")}`).join("<br>") : `<span class="ticker">none on file</span>`)}
-        ${us ? fact("Can shareholders still act here if Rule 14a-8 ends?", route ? `${esc(route)}.${c.route_status_reason ? ` <span class="ticker">${esc(c.route_status_reason)}</span>` : ""}` : `<span class="ticker">not researched</span>`) : fact("Shareholder route", `${esc((c.shareholder_route || "not researched").replace(/^./, (m) => m.toUpperCase()))}. <span class="ticker">Filing deadlines and the grid above cover US-listed companies under the US proxy rules only.</span>`)}
-        ${us ? fact("SEC review if the company excludes your proposal", secReview()) : ""}
-        ${us ? fact("SEC minimum holding to file a Rule 14a-8 proposal", `$2,000 of shares held for 3 years, $15,000 for 2 years, or $25,000 for 1 year${link14a8}`) : ""}
-        ${c.threshold && c.threshold.text ? fact("Holding needed under the company's own bylaws (outside Rule 14a-8)", esc(c.threshold.text) + src(c.threshold.url)) : ""}
-        ${c.director_voting && c.director_voting.text ? fact("Director elections", esc(c.director_voting.text) + src(c.director_voting.url)) : ""}
-        ${ties.length ? fact("Ties to frontier labs", ties.map((x) => `${esc(x.to_label || x.to)}: ${esc(x.type)}${src(x.source_url)}`).join("<br>")) : ""}
+        ${c.next_proposal_deadline
+          ? fact("Next filing deadline", `${esc(fmt(c.next_proposal_deadline))}${passed ? " (passed)" : ""}${src(c.next_proposal_deadline_source, "proxy")}`)
+          : fact("Next filing deadline", c.next_proposal_deadline_note || notice ? "No Rule 14a-8 date yet" : "Not on file",
+            [c.next_proposal_deadline_note ? esc(c.next_proposal_deadline_note) + src(c.next_proposal_deadline_source) : "", notice ? `Advance notice under the bylaws: ${esc(window.lowFirst(notice.text))}${src(notice.url)}` : ""].filter(Boolean).join("<br>"))}
+        ${us ? fact("Shares needed under SEC rules", "$2,000 held for 3 years", `Or $15,000 for 2 years, or $25,000 for 1 year${link14a8}`) : ""}
+        ${c.threshold && c.threshold.text ? said("Shares needed under the company's bylaws", c.threshold) : ""}
+        ${upcoming.length ? fact("AI proposals on the next ballot", upcoming.length, upcoming.map((p) => `${esc(p.title)} (${esc(fmt(p.meeting_date))})${src(p.proxy_url, "proxy")}`).join("<br>")) : fact("AI proposals on the next ballot", "None on file")}
+        ${us ? fact("Can shareholders still act if Rule 14a-8 ends?", route ? esc(route) : "Not researched", esc(c.route_status_reason || "")) : fact("Which rules apply", esc((c.shareholder_route || "not researched").replace(/^./, (m) => m.toUpperCase())), "Filing deadlines here cover US-listed companies under the US proxy rules only.")}
+        ${us ? fact("SEC review if your proposal is excluded", ...secReview()) : ""}
+        ${c.director_voting && c.director_voting.text ? said("Director elections", c.director_voting) : ""}
+        ${ties.length ? fact("Ties to frontier labs", ties.length, ties.map((x) => `${esc(x.to_label || x.to)}: ${esc(x.type)}${src(x.source_url)}`).join("<br>")) : ""}
       </dl></section>`;
   }
 
@@ -286,9 +290,9 @@
     const ev = new Map(((D.causality && D.causality.events) || []).map((e) => [e.id, e]));
     const e1 = ev.get("sec-noaction-pause"), e2 = ev.get("sec-aug14-statement");
     const courts = ["bjs-14a8-injunction-2026", "chubb-14a8-pi-denied-2026"].map((id) => ev.get(id)).filter(Boolean);
-    if (!e1 && !e2) return `<span class="ticker">not on file</span>`;
-    return `None at present. Staff stopped answering most no-action requests on ${esc(fmt(e1 && e1.date))}${src(e1 && e1.source_url, "SEC")} and all of them, including (i)(1), on ${esc(fmt(e2 && e2.date))}, until the Division announces otherwise${src(e2 && e2.source_url, "SEC")}.
-      <span class="ticker">A company that excludes must still send its Rule 14a-8(j) notice to the SEC and to you 80 days before filing its definitive proxy; a proponent's remedy is in court${courts.length ? `, where 2026 rulings went both ways: ${courts.map((e) => `${esc(e.title)}${src(e.source_url, "order")}`).join("; ")}` : ""}.</span>`;
+    if (!e1 && !e2) return ["Not on file"];
+    return ["None at present", `SEC staff stopped answering most requests on ${esc(fmt(e1 && e1.date))}${src(e1 && e1.source_url, "SEC")} and all of them on ${esc(fmt(e2 && e2.date))}${src(e2 && e2.source_url, "SEC")}, until the Division announces otherwise.
+      <br>The company must still notify the SEC and you 80 days before it files its definitive proxy. A proponent's remedy is in court${courts.length ? `, where 2026 rulings went both ways: ${courts.map((e) => `${esc(e.title)}${src(e.source_url, "order")}`).join("; ")}` : ""}.`];
   }
 
   // ---------- Support range, logged forecasts and the ask designer (planner-tools.js) ----------
@@ -405,7 +409,7 @@
       <p class="ticker">The kinds of record: ${KINDS.map((k) => `<strong>${esc(k.short)}</strong> (${esc(k.label.toLowerCase())})`).join("; ")}. Sorted by how many kinds apply (a shared coalition is shown but does not count), then by how many filings of this ask. A record shows what an organization has done, not whether it would work with you.</p>
       <p class="note pl-collab">Investors may talk to each other about an ask, but each must still act on its own fiduciary duty, and joint commitments by investor groups such as Climate Action 100+ have drawn antitrust scrutiny in the US (<a href="https://www.insurancejournal.com/news/national/2024/06/11/778996.htm" target="_blank" rel="noopener">House Judiciary Committee report, June 2024</a>). Check with your own counsel before agreeing a joint position or voting plan.</p></details>
       <p class="count-line">Showing ${list.length} of ${all.length}.${all.length > 20 ? ` <button type="button" class="linklike" id="pl-more">${S.showAll ? "Show the first 20" : "Show all"}</button>` : ""}</p>
-      ${rows ? `<div class="table-wrap"><table class="pl-orgs"><thead><tr><th scope="col">Investor or group</th><th scope="col">Public record</th><th scope="col">Engagement leads</th>${SHORTLIST_ON ? `<th scope="col"><span class="visually-hidden">Shortlist</span></th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No organization in this dataset has filed, backed or voted for this ask, or reported holdings here.</p>`}
+      ${rows ? `<div class="table-wrap"><table class="pl-orgs"><thead><tr><th scope="col">Investor or group</th><th scope="col">Public record</th><th scope="col">Engagement leads</th>${SHORTLIST_ON ? `<th scope="col"><span class="visually-hidden">Shortlist</span></th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No organization in this dataset has filed, backed or voted for this ask, or reported holdings here. <button type="button" class="linklike" data-mates>See who works on related asks</button></p>`}
     </section>`;
   }
 
@@ -437,9 +441,9 @@
     const stands = INV && CV ? effects.map((e) => ({ e, s: CV.standOf(INV, e.id) })) : [];
     const gaps = stands.filter((x) => x.s.stand <= 2).length;
     const head = stands.length
-      ? `<p class="pl-env-lead"><strong>${gaps === stands.length ? (stands.length === 1 ? "A policy gap" : "Policy gaps") : gaps ? `${gaps} of ${stands.length} effects are policy gaps` : "Binding law covers part of this"}</strong> <span class="ticker">in the US, laws in force${gaps === stands.length ? ": no binding law reaches " + (stands.length === 1 ? "this effect" : "these effects") : ""}.</span></p>
-        <ul class="pl-env">${stands.map(({ e, s }) => `<li><span class="cv-stand cv-stand-${esc(s.cls)} cv-dot" aria-hidden="true"></span> <a href="#topics" class="pl-gap" data-gap="${esc(e.id)}">${esc(e.label)}</a>: ${esc(s.label.toLowerCase())} <span class="ticker">(${Object.entries(s.counts).map(([k, n]) => `${n} ${SHORT[k]}`).join(" · ")})</span></li>`).join("")}</ul>
-        <span class="ticker">From the Gaps heatmap in Effects of AI; open an effect to see its row.</span>`
+      ? `${stands.length === 1 ? "" : `<p class="pl-env-lead"><strong>${gaps === stands.length ? "Policy gaps" : gaps ? `${gaps} of ${stands.length} effects are policy gaps` : "Binding law covers part of this"}</strong> <span class="ticker">in the US, laws in force${gaps === stands.length ? ": no binding law reaches these effects" : ""}.</span></p>`}
+        <ul class="pl-env">${stands.map(({ e, s }) => `<li><span class="cv-stand cv-stand-${esc(s.cls)} cv-dot" aria-hidden="true"></span> <a href="#topics" class="pl-gap" data-gap="${esc(e.id)}">${esc(e.label)}</a>: ${esc(s.label.toLowerCase())} ${Object.values(s.counts).some(Boolean) ? `<span class="ticker">(${Object.entries(s.counts).filter(([, n]) => n).map(([k, n]) => `${n} ${SHORT[k]}`).join(" · ")})</span>` : ""}</li>`).join("")}</ul>
+        <span class="ticker">${stands.length === 1 ? "US, laws in force. " : ""}From the Gaps heatmap in Effects of AI; open an effect to see its row.</span>`
       : !D.effects && !envLoaded ? `<p class="ticker">Loading…</p>` : !effects.length ? `<p class="ticker">No Effects of AI area is linked to this ask.</p>` : `<p class="ticker">The governance inventory did not load.</p>`;
     return head + policyMap(ask);
   }
@@ -610,6 +614,9 @@
     const mq = document.getElementById("pl-mine-q");
     if (mq && document.activeElement !== mq) mq.value = S.mine === PRIVATE ? "Private investor" : S.mine && idx.nodes.has(S.mine) ? idx.nodes.get(S.mine).label : "";
     visit.set(PLAN, { co: S.co, ask: S.ask, mine: S.mine, area: S.area });
+    if (write) window.WORK.setPlan(S);
+    const kept = document.getElementById("pl-kept");
+    if (kept) kept.hidden = !(S.co || S.ask || S.area || S.mine);
     if (write) try {
       const q = new URLSearchParams(location.search);
       q.delete("plan");
@@ -624,10 +631,42 @@
 
   // Read-only access for planner-docs.js: the current plan and the data it draws from.
   window.PLANNER = {
-    get: () => (S && D ? { S, D, idx, coById, askOf, tick, deadlineOpen, today, orgsFor: (c) => organizationsData(c) } : null),
+    get: () => (S && D ? { S, D, idx, coById, askOf, tick, deadlineOpen, today, orgsFor: (c) => organizationsData(c), matesFor: (c) => matesData(c) } : null),
   };
   // Organizations with a public record on this ask or at this company, as data (filers critical of ESG left out),
   // for the coalition draft.
+  // Who might join (owner, 2026-12-10: "helps you find filers or investors who might also be interested"): everyone whose
+  // public record shows work on this ask, on a closely related ask, or at this company. Filers critical of ESG are left
+  // out. Order: this ask first, then fund votes for it, then this company, then related asks. A record, not an endorsement.
+  function matesData(c) {
+    const t = tick(c), A = askOf(S.ask), byEffect = new Set((A.effects || []).flatMap((e) => e.ask_ids || []));
+    const near = new Set(D.asks.filter((a) => a.id !== S.ask && (a.category === A.category || byEffect.has(a.id))).map((a) => a.id));
+    if (!near.size && S.ask !== "ask-ai-oversight-reporting") near.add("ask-ai-oversight-reporting"); // AI safety: the closest ask anyone has filed
+    const out = new Map(), nameOf = (tk) => (D.companies.find((x) => x.ticker === tk) || {}).name || tk;
+    const get = (org) => {
+      const n = idx.nodes.get(org);
+      if (!n || org === S.mine || /anti-ESG/i.test(n.org_type || "")) return null;
+      if (!out.has(org)) out.set(org, { id: org, name: n.label, type: n.org_type || n.type, group: n.type === "coalition" || /nonprofit/i.test(n.org_type || ""), why: new Map(), rank: 0, people: (idx.people.get(org) || []).slice(0, 2), holds: null });
+      return out.get(org);
+    };
+    idx.acts.forEach((a) => {
+      const role = LEAD.has(a.type) ? "Lead-filed" : CO.has(a.type) ? "Co-filed" : BACK.has(a.type) ? "Backed" : "";
+      const same = a.prop.ask_id === S.ask, here = a.prop.company === t && !!t, rel = near.has(a.prop.ask_id);
+      if (!role || !(same || here || rel)) return;
+      const o = get(a.org);
+      if (!o) return;
+      const w = same ? 8 : here ? 4 : 1, k = a.prop.id;
+      if (!o.why.has(k) || o.why.get(k).role === "Backed") o.why.set(k, { role, w, url: a.url, text: `${role} "${askOf(a.prop.ask_id).label}" at ${nameOf(a.prop.company)}, ${a.prop.year}` });
+    });
+    familyVotes(S.ask).forEach((f, fam) => {
+      const o = f.for && FAMILY_ORG[fam] ? get(FAMILY_ORG[fam]) : null;
+      if (o) o.why.set("votes", { role: "Voted", w: 6, url: f.items[0] && f.items[0].url, text: `Its funds voted for this ask at ${f.for} of ${plural(f.n, "company meeting")}` });
+    });
+    idx.holdsAt.filter((h) => h.co === t).forEach((h) => { if (out.has(h.org) && !out.get(h.org).holds) out.get(h.org).holds = { url: h.url }; });
+    const list = [...out.values()];
+    list.forEach((o) => { o.items = [...o.why.values()].sort((a, b) => b.w - a.w); o.rank = o.items[0].w * 10 + Math.min(o.items.length, 9) + (o.holds ? 5 : 0); });
+    return { near: [...near].map((id) => askOf(id).label), list: list.sort((a, b) => b.rank - a.rank || a.name.localeCompare(b.name)) };
+  }
   function organizationsData(c) {
     const t = tick(c);
     const out = new Map();
@@ -696,12 +735,12 @@
     const topAsk = [...askCount.entries()].sort((a, b) => b[1] - a[1])[0];
     const fromUrl = (new URLSearchParams(location.search).get("plan") || "").split("~").map((s) => { try { return decodeURIComponent(s); } catch (e) { return ""; } });
     const soonCo = soon ? coById(soon.company) : null;
-    // The planner opens blank on each new visit (owner, 2026-11-28: "make sure the filters are clear when you first
-    // enter the website"); what you enter is kept only for this visit, across tabs. A shared link (?plan=) wins.
+    // Blank the first time; after that it opens where you left off, even in a new tab or on another day (owner,
+    // 2026-12-10: "when you come back your work is saved"). A shared link (?plan=) wins; "Start a new plan" clears it.
     try { localStorage.removeItem(PLAN); } catch (e) { /* an older version kept the plan across visits */ }
-    const kept = visit.get(PLAN, {});
+    const now = visit.get(PLAN, {});
+    const kept = now.co || now.ask || now.area || now.mine ? now : window.WORK.get().plan || {};
     const ret = window.ENGAGE_RETURN; // back from an emailed sign-in link: the plan being posted
-    if (ret && !fromUrl.some(Boolean)) fromUrl.splice(0, 3, ret.plan.co, ret.plan.ask, ret.plan.mine);
     const linked = fromUrl.some(Boolean);
     S = { co: linked ? fromUrl[0] : kept.co || "", ask: linked ? fromUrl[1] : kept.ask || "", mine: linked ? fromUrl[2] || "" : kept.mine || "", area: linked && fromUrl[0] !== kept.co ? "" : kept.area || "", memory: [], showAll: false };
     S.mine = S.mine || visit.get(MINE, "");
@@ -722,6 +761,7 @@
         <label>3. Effect of AI to act on <select id="pl-area"><option value="">Choose an effect</option>${(window.EFFECT_AREAS || []).map(([id, l]) => `<option value="${esc(id)}">${esc(l)}</option>`).join("")}</select></label>
         <label id="pl-ask-l" hidden>The ask <span class="pl-hint">(what you want the company to do)</span> <select id="pl-ask"></select></label>
       </div>
+      <p id="pl-kept" class="ticker" hidden>Your work is saved in this browser as you go. <button type="button" class="linklike" id="pl-fresh">Start a new plan</button></p>
       <p id="pl-status" class="visually-hidden" role="status"></p>
       <div id="pl-out"></div>
       <div id="pl-docs"></div>
@@ -813,12 +853,20 @@
       save(); draw();
       document.getElementById("pl-save-msg").textContent = "Saved. It is listed in Map your engagement and Scenario modelling.";
     });
+    // Start a new plan: the one on screen goes to your plans (with its edits), and the page opens blank.
+    document.getElementById("pl-fresh").addEventListener("click", () => {
+      save();
+      window.WORK.setPlan({});
+      try { sessionStorage.removeItem(PLAN); sessionStorage.removeItem(MINE); } catch (e) { /* storage blocked */ }
+      history.replaceState(null, "", `${location.pathname}#planner`);
+      location.reload();
+    });
     document.getElementById("pl-next").addEventListener("click", () => {
       save();
       try { if (S.co && S.ask) sessionStorage.setItem("sim-open", JSON.stringify(window.SAVED_PLANS.code(S))); } catch (e) { /* opens the list */ }
     });
     if (window.ENGAGE) postForm = window.ENGAGE.postForm(document.getElementById("pl-post"), "egp", () => ({ co: S.co, ask: S.ask, mine: S.mine }));
     sync(false, false);
-    if (ret) document.getElementById("pl-h-post").scrollIntoView({ block: "start" });
+    if (ret && S.co && S.ask) document.getElementById("pl-h-post").scrollIntoView({ block: "start" });
   }
 })();

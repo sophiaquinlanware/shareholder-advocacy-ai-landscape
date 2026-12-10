@@ -145,19 +145,23 @@
       : (d) => left + 20 + (W - left - 40 - RPAD) * ((d - t0) / span) ** 1.8;
     // Spread events that land close together in the same lane so they don't overlap (offsets from the lane's
     // middle), then size each lane to its tallest stack, so a busy lane grows instead of spilling into the next.
+    // The labs' lane stacks closer and is sized to its stack's real top and bottom (owner, 2026-12-10: shorter chart).
+    const tight = (lane) => lane === "labs" && !C.fitIds;
     const placed = [];
     ev.sort((a, b) => (a.date < b.date ? -1 : 1)).forEach((e) => {
       const x0 = xr(new Date(e.date));
+      const gap = tight(e.lane) ? 28 : 36;
       let off = 0, k = 0;
-      while (placed.some((p) => p.lane === e.lane && Math.abs(p.x - x0) < 22 && Math.abs(p.off - off) < 34)) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 36; }
+      while (placed.some((p) => p.lane === e.lane && Math.abs(p.x - x0) < 22 && Math.abs(p.off - off) < gap - 2)) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * gap; }
       e._x = x0; e._off = off; placed.push({ lane: e.lane, x: x0, off });
     });
     // Owner, 2026-11-28/29: spread the lines further apart (36px between stacked events, roomier lanes).
     // The public's lane, the last and sparsest, is squeezed (owner, 2026-12-10: "squish the public section a little").
-    const laneHs = lanes.map((l) => Math.max(l.key === lanes.at(-1).key && !C.fitIds ? 62 : 110, 2 * Math.max(0, ...placed.filter((p) => p.lane === l.key).map((p) => Math.abs(p.off))) + 64));
+    const offs = (lane) => placed.filter((p) => p.lane === lane).map((p) => p.off);
+    const laneHs = lanes.map((l) => tight(l.key) ? Math.max(90, Math.max(...offs(l.key)) - Math.min(...offs(l.key)) + 60) : Math.max(l.key === lanes.at(-1).key && !C.fitIds ? 62 : 110, 2 * Math.max(0, ...offs(l.key).map(Math.abs)) + 64));
     const laneTop = (i) => top + laneHs.slice(0, i).reduce((a, b) => a + b, 0);
     const H = laneTop(lanes.length) + 10;
-    const laneY = (k) => { const i = Math.max(0, lanes.findIndex((l) => l.key === k)); return laneTop(i) + laneHs[i] / 2; };
+    const laneY = (k) => { const i = Math.max(0, lanes.findIndex((l) => l.key === k)); const mid = tight(k) ? (Math.max(...offs(k)) + Math.min(...offs(k))) / 2 - 4 : 0; return laneTop(i) + laneHs[i] / 2 - mid; };
     ev.forEach((e) => { e._y = laneY(e.lane) + e._off; });
     const byId = new Map(ev.map((e) => [e.id, e]));
 
