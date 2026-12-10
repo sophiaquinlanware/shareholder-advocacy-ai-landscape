@@ -167,6 +167,6 @@ test("Where to focus lists the same ask at other companies, with no grid in the 
   await page.waitForLoadState("networkidle");
   const focus = page.locator(".pl-focus");
   await expect(focus).toContainText("This ask at other companies");
-  await expect(focus).toContainText("Amazon 37%");
+  await expect(focus).toContainText("Amazon: 37%");
   await expect(page.locator("#tab-planner .pl-mx")).toHaveCount(0);
 });

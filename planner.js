@@ -125,7 +125,10 @@
     const voted = all.filter((p) => p.status === "voted" && p.support_pct != null && !idx.critical.has(p.id)).map((p) => p.support_pct);
     return { n: all.length, votes: voted.length, med: median(voted), wins: all.filter((p) => p.outcome === "commitment" || p.outcome === "majority").length };
   }
-  const statText = (x) => `${x.med != null ? `median support ${pct(x.med)} across ${plural(x.votes, "vote")}` : "no recorded vote"}; ${plural(x.wins, "commitment or majority", "commitments or majorities")} in ${plural(x.n, "filing")}`;
+  // Plain counts, saying where each number comes from (owner, 2026-12-09: "it's not clear what the support is coming
+  // from"): proposals filed, how many reached a shareholder vote and the median share of votes cast in favor, and how
+  // many ended in a company commitment or a majority vote.
+  const statText = (x) => `${x.n} filed; ${x.votes ? `${x.votes} voted, median ${pct(x.med)} in favor` : "none voted yet"}; ${plural(x.wins, "commitment or majority", "commitments or majorities")}`;
   function focus(c, ask) {
     const t = tick(c), me = askStats(ask), cat = askOf(ask).category;
     const peers = new Set(D.proposals.filter((p) => p.company === t).map((p) => p.ask_id));
@@ -148,9 +151,8 @@
       return new Map([...m].sort().map(([y, v]) => [y, median(v)]));
     };
     const askYears = byYear(D.proposals.filter((p) => p.ask_id === ask)), allYears = byYear(D.proposals);
-    const trend = askYears.size
-      ? `${[...askYears].map(([y, v]) => `${esc(y)}: ${pct(v)}`).join(", ")} (median support for this ask). All AI proposals: ${[...allYears].map(([y, v]) => `${esc(y)} ${pct(v)}`).join(", ")}.`
-      : `No vote on this ask yet. All AI proposals: ${[...allYears].map(([y, v]) => `${esc(y)} ${pct(v)}`).join(", ")}.`;
+    const yrs = (m) => [...m].map(([y, v]) => `${esc(y)} ${pct(v)}`).join(", ");
+    const trend = `<span class="ticker">Median share of votes cast in favor, by year.</span><ul><li>This ask: ${askYears.size ? yrs(askYears) : "no vote yet"}</li><li>All AI proposals: ${yrs(allYears)}</li></ul>`;
     // The same ask at other companies (owner, 2026-11-30: folded in from the grid that used to sit in the planner):
     // highest support at each, leaving out filers critical of ESG; withdrawn, excluded or upcoming counted as filed.
     const elsewhere = new Map();
@@ -163,7 +165,7 @@
     const coName = (tk) => (D.companies.find((x) => x.ticker === tk) || {}).name || tk;
     const otherList = [...elsewhere].sort((a, b) => (b[1].best ?? -1) - (a[1].best ?? -1));
     const othersLine = otherList.length
-      ? `${otherList.slice(0, 6).map(([tk, x]) => `${esc(coName(tk))} ${x.best != null ? `${Math.round(x.best)}%` : "filed, not voted"}`).join("; ")}${otherList.length > 6 ? `; and ${otherList.length - 6} more` : ""} (highest support at each). ${'<a href="#tracker">Every company</a>'}`
+      ? `<span class="ticker">Highest share of votes in favor at each.</span><ul>${otherList.slice(0, 6).map(([tk, x]) => `<li>${esc(coName(tk))}: ${x.best != null ? `${Math.round(x.best)}%` : "filed, not voted"}</li>`).join("")}${otherList.length > 6 ? `<li>and ${otherList.length - 6} more</li>` : ""}</ul><a href="#tracker">Every company</a>`
       : "Not filed at any other company in this dataset.";
     const PW = D.pathways || {};
     const pc = (PW.public_companies || []).find((x) => String(x.ticker || "").split(/\s*\/\s*/).includes(t));
@@ -173,19 +175,22 @@
     labTies.forEach((x) => { if (!byLab.has(x.to)) byLab.set(x.to, []); if (!byLab.get(x.to).includes(x.type)) byLab.get(x.to).push(x.type); });
     const labList = [...byLab];
     const labsLine = labList.length
-      ? `${labList.slice(0, 4).map(([id, types]) => `${esc(labName(id))} (${esc(types.join(", "))})`).join("; ")}${labList.length > 4 ? `; and ${labList.length - 4} more` : ""}. A proposal here can reach ${labList.length === 1 ? "that lab" : "these labs"} through ${esc(c.name)}.`
+      ? `<ul>${labList.slice(0, 4).map(([id, types]) => `<li>${esc(labName(id))} (${esc(types.join(", "))})</li>`).join("")}${labList.length > 4 ? `<li>and ${labList.length - 4} more</li>` : ""}</ul><span class="ticker">A proposal here can reach ${labList.length === 1 ? "that lab" : "these labs"} through ${esc(c.name)}.</span>`
       : `No sourced tie from ${esc(c.name)} to a frontier lab in this dataset.`;
     return `<section class="pl-card pl-wide pl-focus" aria-labelledby="pl-h-focus"><h3 id="pl-h-focus">Where to focus: ${esc(askOf(ask).label)} at ${esc(c.name)}</h3>
       <dl class="pl-focus-grid">
-        <div><dt>Record of this ask</dt><dd>${esc(statText(me))}. ${jump("pl-h-rec", "Details")}</dd></div>
-        <div><dt>Related asks with a stronger record</dt><dd>${related.length ? `<ul>${related.map(({ a, x }) => `<li><button type="button" class="linklike pl-ask" data-ask="${esc(a.id)}">${esc(a.label)}</button>: ${esc(statText(x))}</li>`).join("")}</ul>` : "None in this dataset: this ask has the strongest record among related asks."}</dd></div>
-        <div><dt>Already working on it</dt><dd>${orgs.length ? `${orgs.map((o) => esc(o.name)).join(", ")}. ${jump("pl-h-who", "All organizations")}` : "No filer on file for this ask or at this company."}</dd></div>
-        <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? holders.map((h) => `${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}`).join("; ") : "None reported in this dataset."}</dd></div>
-        <div><dt>Policy support</dt><dd>${cov.length ? `${plural(cov.length, "policy", "policies")} already require part of this ask${regions.length ? ` (${esc(regions.join(", "))})` : ""}. ${jump("pl-h-pol", "Details")}` : "No policy on the map requires part of this ask yet."}</dd></div>
+        <div><dt>Record of this ask</dt><dd><span class="ticker">At every company in this dataset, not only ${esc(c.name)}.</span><ul>
+          <li>${plural(me.n, "proposal")} filed</li>
+          <li>${me.votes ? `${me.votes} went to a shareholder vote; median ${pct(me.med)} of votes cast in favor` : "None has gone to a shareholder vote yet"}</li>
+          <li>${me.wins} ended in a company commitment or a majority vote</li></ul>${jump("pl-h-rec", "Details")}</dd></div>
+        <div><dt>Related asks with a stronger record</dt><dd><span class="ticker">Same counts, at every company.</span>${related.length ? `<ul>${related.map(({ a, x }) => `<li><a href="#planner" class="pl-ask" data-ask="${esc(a.id)}">${esc(a.label)}</a>: ${esc(statText(x))}</li>`).join("")}</ul>` : "None in this dataset: this ask has the strongest record among related asks."}</dd></div>
+        <div><dt>Already working on it</dt><dd>${orgs.length ? `<ul>${orgs.map((o) => `<li>${esc(o.name)}</li>`).join("")}</ul>${jump("pl-h-who", "All organizations")}` : "No filer on file for this ask or at this company."}</dd></div>
+        <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? `<ul>${holders.map((h) => `<li>${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}</li>`).join("")}</ul>` : "None reported in this dataset."}</dd></div>
+        <div><dt>Policy support</dt><dd>${cov.length ? `<span class="ticker">${plural(cov.length, "policy", "policies")} already require part of this ask${regions.length ? ", in:" : "."}</span>${regions.length ? `<ul>${regions.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}${jump("pl-h-pol", "Details")}` : "No policy on the map requires part of this ask yet."}</dd></div>
         <div><dt>This ask at other companies</dt><dd>${othersLine}</dd></div>
         <div><dt>Support over time</dt><dd>${trend}</dd></div>
         <div><dt>Frontier labs this company is tied to</dt><dd>${labsLine}</dd></div>
-        <div><dt>Public opinion (polls)</dt><dd>${polls.length ? polls.map((p) => `<span class="pl-poll"><strong>${esc(p.result)}</strong> <span class="ticker">${esc(p.population || "")}${p.n ? `, n = ${Number(p.n).toLocaleString("en-US")}` : ""}; ${esc(p.pollster)}, fieldwork from ${esc(fmtMonth(p.fielded))}</span>${src(p.url)}${p.fit_note ? `<span class="note">${esc(p.fit_note)}</span>` : ""}</span>`).join("") : ((D.opinion && D.opinion.not_found) || {})[ask] ? esc(D.opinion.not_found[ask]) : "No sourced poll on file for this ask yet."}</dd></div>
+        <div><dt>Public opinion (polls)</dt><dd>${polls.length ? `<ul>${polls.map((p) => `<li class="pl-poll"><strong>${esc(p.result)}</strong> <span class="ticker">${esc(p.population || "")}${p.n ? `, n = ${Number(p.n).toLocaleString("en-US")}` : ""}; ${esc(p.pollster)}, fieldwork from ${esc(fmtMonth(p.fielded))}</span>${src(p.url)}${p.fit_note ? `<span class="note">${esc(p.fit_note)}</span>` : ""}</li>`).join("")}</ul>` : ((D.opinion && D.opinion.not_found) || {})[ask] ? esc(D.opinion.not_found[ask]) : "No sourced poll on file for this ask yet."}</dd></div>
       </dl>
       <p class="note">Computed by this site from the records on this page. A record shows what has happened, not what will; this is not a recommendation.</p>
     </section>`;
@@ -431,7 +436,7 @@
       const again = document.querySelector(`.pl-add[data-org="${CSS.escape(id)}"]`);
       if (again) again.focus({ preventScroll: true });
     }));
-    out.querySelectorAll(".pl-ask").forEach((b) => b.addEventListener("click", () => { S.ask = b.dataset.ask; sync(true); }));
+    out.querySelectorAll(".pl-ask").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); S.ask = b.dataset.ask; sync(true); }));
     out.querySelectorAll(".pl-co").forEach((b) => b.addEventListener("click", () => { S.co = b.dataset.co; sync(true); }));
     out.querySelectorAll(".pl-jump").forEach((a) => a.addEventListener("click", (e) => { const h = document.getElementById(a.dataset.to); if (!h) return; e.preventDefault(); h.tabIndex = -1; h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "start" }); }));
     const more = document.getElementById("pl-more");

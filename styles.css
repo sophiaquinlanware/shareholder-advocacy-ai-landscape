@@ -1260,6 +1260,11 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 .pl-controls input[type="search"] { min-width: 260px; font: inherit; color: var(--ink); padding: 8px 12px; border: 1px solid var(--control-edge); border-radius: var(--radius); background: var(--surface); }
 @media (max-width: 640px) { .pl-controls input[type="search"] { min-width: 0; width: 100%; } }
 .pl-focus-grid li .linklike { display: inline; text-align: left; padding: 0; }
+/* Every Where to focus column reads as a list (owner, 2026-12-09), with a short line above saying what the numbers count. */
+.pl-focus-grid dd > .ticker { display: block; margin: 0 0 4px; }
+.pl-focus-grid li { margin: 0 0 4px; }
+.pl-focus-grid li.pl-poll { display: list-item; }
+.pl-focus-grid ul + a, .pl-focus-grid ul + .ticker { display: inline-block; margin-top: 2px; }
 
 /* Support over time: play and scrub through seasons (owner, 2026-11-27). */
 .sim-play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 4px 0 10px; }
