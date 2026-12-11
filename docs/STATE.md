@@ -134,7 +134,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
-`npm run check` steps on sim-rebuild after "Model this" (2026-12-10; Playwright on port 4199 because another session held 4173): lint, build and test:entities pass. Playwright 427 passed and 3 failed under load: two were the role-play test clicking mid-glide (now fixed; it passed twice alone) and one a Lab pathways load timeout (passed alone). Lighthouse accessibility, best practices and SEO 100; performance mobile 83, desktop 67. Desktop is under the 80 bar, and current `main` measured 76 that afternoon on this busy machine (queue 17).
+`npm run check` on ask-the-site (2026-12-10), run on the merged code. Lint, build and test:entities pass. Playwright: 484 passed, 46 skipped, 2 timed out (header drag on desktop-light, profiles filter on phone-dark), so the check stopped there and Lighthouse was run by hand. Both tests passed when repeated, apart from about 1 run in 60 where Chrome failed to start; `main` without this work did the same. Lighthouse accessibility, best practices and SEO 100. Desktop performance was 76 once, then 82, 82 and 81 (bar 80); `main` beside it measured 81, 82 and 71 (queue 17). Mobile 87 to 91.
 
 ## Queue (found, not picked up)
 
