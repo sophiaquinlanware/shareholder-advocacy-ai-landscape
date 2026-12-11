@@ -1275,7 +1275,8 @@
     }));
   }
 
-  function focus(id) {
+  // `whole`: keep the whole map in view rather than zooming to the node (a post opened on Map your engagement).
+  function focus(id, whole = false) {
     const n = state.data.nodes.find((x) => x.id === id);
     if (!n) return;
     // A node the current view doesn't show: switch to the view that does, and say so.
@@ -1309,6 +1310,7 @@
     if (state.zoom) afterLayout(() => {
       if (n.x == null) return;
       const { width, height } = state.size;
+      if (whole) { state.userZoomed = false; fitToContent(true); return; }
       state.userZoomed = true;
       glideZoom(d3.zoomIdentity.translate(width / 2, (state.fitH || height) / 2).scale(1.6).translate(-n.x, -n.y), 500, d3.easeExpOut);
     });
@@ -2816,7 +2818,7 @@
     }));
   }
 
-  window.focusNetworkNode = (id) => focus(id);
+  window.focusNetworkNode = (id, whole) => focus(id, whole === true);
   // Every node shown right now (tests read it).
   window.netShown = () => [...vis()].map((id) => state.byId.get(id)).filter(Boolean);
   // The labels in a proposal's lit stream (tests read it).

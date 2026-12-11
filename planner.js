@@ -218,8 +218,8 @@
       <span class="fact-d">${esc(p.title)}${crit(p) ? "; filed by a filer critical of ESG" : ""}${p.reviewed === false ? "; found automatically in the SEC record, not yet reviewed" : ""}</span></li>`;
     const lists = (l, name) => `<ul class="pl-votes">${l.slice(0, 4).map((p) => row(p, name)).join("")}</ul>${l.length > 4 ? `<details><summary>${l.length - 4} more</summary><ul class="pl-votes">${l.slice(4).map((p) => row(p, name)).join("")}</ul></details>` : ""}`;
     const lead = all.length
-      ? `Filed ${plural(all.length, "time")} at ${plural(new Set(all.map((p) => p.company)).size, "company", "companies")} since ${Math.min(...all.map((p) => Number(p.year)))}. ${voted.length ? `Median support is ${pct(median(voted.map((p) => p.support_pct)))} across ${plural(voted.length, "vote")}; ${passed ? `${passed} passed` : "none passed"}.` : "No vote to summarize yet."}${agreed ? ` ${plural(agreed, "company", "companies")} agreed to act in return for a withdrawal.` : ""}${nCrit ? ` Support figures leave out ${plural(nCrit, "filing")} by filers critical of ESG.` : ""}`
-      : "Not filed at any company in this dataset.";
+      ? `${plural(all.length, "shareholder proposal")} with this ask ${all.length === 1 ? "has" : "have"} been filed since ${Math.min(...all.map((p) => Number(p.year)))}, across ${plural(new Set(all.map((p) => p.company)).size, "company", "companies")}${t ? `: ${here.length || "none"} at ${esc(c.name)}${away.length ? `, ${away.length} elsewhere` : ""}` : ""}. ${voted.length ? `${voted.length === 1 ? "One vote is" : `${voted.length} votes are`} counted here, with median support of ${pct(median(voted.map((p) => p.support_pct)))}; ${passed ? `${passed} won a majority` : "none won a majority"}.` : "No vote to summarize yet."}${agreed ? ` ${plural(agreed, "company", "companies")} agreed to act in return for a withdrawal.` : ""}${nCrit ? ` Support figures leave out ${plural(nCrit, "filing")} by filers critical of ESG.` : ""}`
+      : "No shareholder proposal with this ask is on record at any company on this site.";
     // Can a similar proposal be filed here again? (Rule 14a-8(i)(12), worked out in planner-docs.js for the drafts too.)
     const F = here.length && window.PLANNER_DOCS && window.PLANNER ? window.PLANNER_DOCS.facts(window.PLANNER.get()) : null;
     const again = F && F.us && F.resub ? `<p class="fact-d">${F.resub.ok ? "A similar proposal can be filed again" : "A similar proposal may be excluded for three years"}: the last vote was ${pct(F.resub.last.support_pct)} and the SEC threshold is ${F.resub.need}% (this site's reading).</p>` : "";
@@ -315,14 +315,17 @@
     const fv = fam ? familyVotes(ask).get(fam) : null;
     const holds = idx.holdsAt.filter((h) => h.org === mine && h.co === t);
     const filed = idx.acts.filter((a) => a.org === mine && (LEAD.has(a.type) || CO.has(a.type) || BACK.has(a.type)) && (a.prop.ask_id === ask || a.prop.company === t));
+    // Says what the investor did on each proposal: supporting one is not filing it (owner, 2026-12-11).
+    const ROLE = (a) => (LEAD.has(a.type) ? "Filed" : CO.has(a.type) ? "Co-filed" : a.type === "supported by" ? "Supported" : "Wrote to shareholders about");
+    const did = ["Filed", "Co-filed", "Supported", "Wrote to shareholders about"].map((r) => [r, new Set(filed.filter((a) => ROLE(a) === r).map((a) => a.prop.id)).size]).filter(([, k]) => k).map(([r, k], i) => `${r.toLowerCase()} ${i ? k : plural(k, "proposal")}`);
     const coal = [...(idx.members.get(mine) || [])].map((k) => idx.nodes.get(k)).filter(Boolean);
     const box = (label, answer, detail) => `<div><dt>${esc(label)}</dt><dd>${window.factText(answer, detail)}</dd></div>`;
     return `<section class="pl-band"><h4 class="pl-band-h" id="pl-h-mine">${esc(n.label)}: your own record</h4>
       <dl class="pl-focus-grid">
-        ${holds.length ? box(`Shares in ${c.name}`, holds[0].value ? money(holds[0].value) : "Held", holds.map((h) => `${esc(idx.holdSrc.get(h.url) || "Holdings filing")}${src(h.url)}`).join("<br>")) : box(`Shares in ${c.name}`, "None reported", "In the holdings filings on this site")}
-        ${fv ? box("Your funds' votes on this ask", `For, at ${fv.for} of ${plural(fv.n, "proposal")}`, `${esc([...fv.years].sort().join(", "))}, Form N-PX${src(fv.items[0] && fv.items[0].url)}${unrev(fv)}`) : box("Your funds' votes on this ask", "None on file")}
-        ${filed.length ? box("Your filings on this ask or here", plural(filed.length, "filing"), filed.map((a) => `${esc(coNameOf(a.prop.company))} ${esc(a.prop.year)}: ${esc(a.type)}${src(a.url)}`).join("<br>")) : box("Your filings on this ask or here", "None on file")}
-        ${coal.length ? box("Your coalitions", coal.length, coal.map((k) => esc(k.label)).join("<br>")) : box("Your coalitions", "None on file")}
+        ${holds.length ? box(`Shares in ${c.name}`, holds[0].value ? money(holds[0].value) : "Held", holds.map((h) => `${esc(idx.holdSrc.get(h.url) || "Holdings filing")}${src(h.url)}`).join("<br>")) : box(`Shares in ${c.name}`, "None found", "In the holdings filings this site reads")}
+        ${fv ? box("Your funds' votes on this ask", `For, at ${fv.for} of ${plural(fv.n, "proposal")}`, `${esc([...fv.years].sort().join(", "))}, Form N-PX${src(fv.items[0] && fv.items[0].url)}${unrev(fv)}`) : (fam ? box("Your funds' votes on this ask", "None found", "In the Form N-PX filings this site reads") : box("Your funds' votes on this ask", "Not tracked on this site", window.FundVotes ? window.FundVotes.otherFunds : ""))}
+        ${box(`Proposals you filed or supported, on this ask or at ${c.name}`, did.length ? did.join(", ").replace(/^./, (m) => m.toUpperCase()) : "None recorded on this site", filed.map((a) => `${ROLE(a)}: “${esc((D.proposals.find((p) => p.id === a.prop.id) || {}).title || a.prop.label)}”, ${esc(coNameOf(a.prop.company))} ${esc(a.prop.year)}${src(a.url)}`).join("<br>"))}
+        ${coal.length ? box("Your coalitions", coal.length, coal.map((k) => esc(k.label)).join("<br>")) : box("Your coalitions", "None recorded on this site")}
       </dl></section>`;
   }
 

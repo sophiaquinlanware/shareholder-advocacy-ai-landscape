@@ -294,7 +294,7 @@
     const saved = changed && window.WORK ? window.WORK.of(ctx.S) : {};
     // A plan opens with no step chosen; its document, and what to do with it, appear once one is (owner, 2026-12-10).
     if (changed) { Q.rung = saved.rung || ""; Q.type = saved.type || "email"; Q.request = saved.request || ""; }
-    const ladderHtml = `<section class="pl-card pl-wide" aria-labelledby="pd-h-esc"><h3 id="pd-h-esc">1. Choose your step</h3>
+    const ladderHtml = `<section class="pl-card pl-wide" aria-labelledby="pd-h-esc"><h3 id="pd-h-esc">1. Choose your mode of engagement</h3>
       <p class="status-note">From private contact to the ballot. Choose one and its document appears below, filled in for you. ${L.furthest === "meet" ? `Investors report meeting ${esc(F.c.name)} directly, though not necessarily about this ask.` : L.furthest ? `Furthest step on public record for this ask at ${esc(F.c.name)}: <strong>${esc(low(L.R.find((r) => r.id === L.furthest).label))}</strong>.` : `No step on this ask is on public record at ${esc(F.c.name)}; private contact rarely is.`} <span class="ticker">Steps follow the <a href="${SRC.pri.url}" target="_blank" rel="noopener">PRI</a> and <a href="${SRC.ppf.url}" target="_blank" rel="noopener">PPF</a> guides.</span></p>
       <ol class="pd-ladder" role="radiogroup" aria-label="Escalation step">${L.R.map((r, i) => `<li class="pd-rung${r.id === L.furthest ? " on-record" : ""}${r.avail ? "" : " unavailable"}">
         <label><input type="radio" name="pd-rung" value="${r.id}"${Q.rung === r.id ? " checked" : ""}> <span class="pd-n">${i + 1}</span> <strong>${esc(r.label)}</strong>${r.id === L.furthest ? ` <span class="pill">on record here</span>` : ""}${r.avail ? "" : ` <span class="pill pending">not available now</span>`}</label>

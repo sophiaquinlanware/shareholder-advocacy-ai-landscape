@@ -126,7 +126,7 @@
   function showDot(id) {
     const g = document.querySelector(".net-graph-wrap");
     if (g) g.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    if (window.focusNetworkNode) window.focusNetworkNode(id);
+    if (window.focusNetworkNode) window.focusNetworkNode(id, true); // the whole map, not zoomed in (owner, 2026-12-11)
   }
   // People who chose to add themselves, for the People section.
   window.POSTED_PEOPLE = () => (rows || []).filter((r) => r.person_name && r.person_url).map((r) => ({

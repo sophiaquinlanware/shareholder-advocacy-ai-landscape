@@ -503,3 +503,19 @@ test("where the project does not allow it, the emailed link is offered", async (
   await page.locator("#egp-acct").scrollIntoViewIfNeeded();
   await expect(page.locator("#egp-acct input[type=email]")).toBeVisible();
 });
+
+test("an investor's own record says what it did on each proposal: supporting one is not filing it", async ({
+  page,
+}) => {
+  await open(page, "?plan=palantir-technologies~ask-customer-due-diligence~nia-impact-capital");
+  const first = page.locator(".pl-focus .pl-band").first();
+  await expect(first).toContainText("Proposals you filed or supported, on this ask or at Palantir");
+  await expect(first).toContainText("Supported 1 proposal");
+  await expect(first).toContainText("Supported: “Human Rights");
+  await expect(first).not.toContainText("1 filing");
+  await expect(first).toContainText("Not tracked on this site");
+  await expect(page.locator(".pl-lead-line")).toContainText(
+    /shareholder proposals with this ask have been filed since 2023/,
+  );
+  await expect(page.locator("#pd-h-esc")).toHaveText("1. Choose your mode of engagement");
+});
