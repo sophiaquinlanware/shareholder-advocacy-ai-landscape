@@ -468,6 +468,7 @@
     const out = [], seen = new Map();
     const put = (p) => { const k = keyOf(p); if (seen.has(k)) { Object.assign(seen.get(k), { board: seen.get(k).board || p.board }); return; } seen.set(k, p); out.push(p); };
     if (S.open) put({ ...S.open, via: "open" });
+    if (S.link) put({ ...S.link, via: "link" });
     const cur = currentPlannerPlan();
     if (cur) put({ ...cur, via: "planner" });
     (window.SAVED_PLANS ? window.SAVED_PLANS.list() : []).forEach((p) => put({ ...p, isSaved: true }));
@@ -503,12 +504,19 @@
           ${r ? `<div><dt>${open1 > S.M.last + 1 ? `Vote in ${open1}` : "Next vote"}</dt><dd>${n} of ${r.dots.length}<span class="fact-d">past vote swings would put support at or above the ${nb}% bar for filing again</span></dd></div>` : ""}
         </dl>
         <p class="sim-card-do"><a class="bd-btn" href="?plan=${esc(codeOf(p))}#planner">Open your plan</a>
-          ${on ? `<span class="note">Testing below</span>` : `<button type="button" class="bd-btn" data-test="${esc(codeOf(p))}">Test this plan</button>`}
+          <button type="button" class="bd-btn" data-test="${esc(codeOf(p))}" aria-expanded="${on ? "true" : "false"}" aria-controls="sim-test">${on ? "Close the test" : "Test this plan"}</button>
           ${p.isSaved ? `<button type="button" class="linklike" data-rm="${esc(codeOf(p))}" aria-label="Remove ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)} from your plans">Remove</button>` : `<button type="button" class="linklike" data-save="${esc(codeOf(p))}">Save in this browser</button>`}</p>
       </article>`;
     }).join("")}</div>` : `<p class="pl-empty">No plans yet. Make one in <a href="#planner">Plan an engagement</a>, then choose "Test it" or "Save in this browser" there. Plans are kept in this browser only.</p>`;
     const find = (c) => list.find((p) => codeOf(p) === c);
-    box.querySelectorAll("[data-test]").forEach((b) => b.addEventListener("click", () => openPlan(find(b.dataset.test), true)));
+    box.querySelectorAll("[data-test]").forEach((b) => b.addEventListener("click", () => {
+      const p = find(b.dataset.test), code = b.dataset.test;
+      if (!(S.open && keyOf(S.open) === keyOf(p))) { openPlan(p, true); return; }
+      closePlan();
+      drawList();
+      const again = [...box.querySelectorAll("[data-test]")].find((x) => x.dataset.test === code);
+      if (again) again.focus({ preventScroll: true });
+    }));
     box.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {
       const p = find(b.dataset.rm);
       window.SAVED_PLANS.list().filter((x) => keyOf(x) === keyOf(p)).forEach((x) => window.SAVED_PLANS.remove(x));
@@ -527,7 +535,6 @@
   function openPlan(p, scroll) {
     if (!p) return;
     S.open = { co: p.co, ask: p.ask, mine: p.mine || "" };
-    try { sessionStorage.setItem("sim-open", JSON.stringify(codeOf(S.open))); } catch (e) { /* not kept */ }
     drawList();
     const t = tickerOf(p);
     const box = el.querySelector("#sim-test");
@@ -536,8 +543,7 @@
       box.innerHTML = `<section class="pl-card pl-wide"><h3 id="sim-h-test" tabindex="-1">Testing: ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)}</h3><p>These tests cover US-listed companies under the SEC's proposal rule. ${esc(nameOf(p))} is not one, so there is nothing to test here. <a href="${back}">Back to the plan</a>.</p></section>`;
     } else {
       const f = facts(p, t);
-      box.innerHTML = `<div class="sim-test-head"><h3 id="sim-h-test" tabindex="-1">Testing: ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)}${p.mine ? ` <span class="ticker">for ${esc(orgName(p.mine))}</span>` : ""}</h3>
-          <p><a href="${back}">Edit this plan in Plan an engagement</a> · Five questions an investor asks before filing, each answered from this site's records, and a sixth section for an agent role-play. Every figure is computed by this site, not a forecast, not advice.</p></div>
+      box.innerHTML = `<div class="sim-test-head"><h3 id="sim-h-test" tabindex="-1">Testing: ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)}${p.mine ? ` <span class="ticker">for ${esc(orgName(p.mine))}</span>` : ""}</h3></div>
         ${q1(p, t)}${q2(p, t)}${q3(p, t)}${q4(p, t)}${q5(p, t)}
         <section class="pl-card pl-wide sim-q" aria-labelledby="sim-h-rp"><h3 id="sim-h-rp"><span class="sim-qn">6</span>What might the actors say to each other? An agent role-play</h3>
           <p>Each actor gets a brief with only its own records from this site, for this plan. Run them in Claude: the round table plays every actor as a separate agent through one season. Opens claude.ai in a new tab with the brief filled in; you send it there. No key is stored on this site.</p>
@@ -561,7 +567,7 @@
     }
     // Bar widths from data-w (no inline styles in the markup; as board.js does).
     box.querySelectorAll("[data-w]").forEach((i) => { i.style.width = `${i.dataset.w}%`; });
-    if (scroll) { const h = box.querySelector("#sim-h-test"); if (h) { h.focus({ preventScroll: true }); if (window.MOTION) window.MOTION.glide(h, { block: "start" }); } }
+    if (scroll) { const h = box.querySelector("#sim-h-test"); if (h) { h.focus({ preventScroll: true }); if (window.MOTION) window.MOTION.glide(h, { block: "start", offset: -96 }); } }
   }
 
   function wireRoleplay(p, f) {
@@ -588,17 +594,18 @@
   const loadTranscripts = () => { try { return JSON.parse(localStorage.getItem(TKEY) || "{}") || {}; } catch (e) { return {}; } };
   const saveTranscripts = () => { try { localStorage.setItem(TKEY, JSON.stringify(S.transcripts)); } catch (e) { /* not kept */ } };
 
-  // Which plan to open: one sent by "Test this plan" in the planner (sessionStorage), else one in a shared link
-  // opened straight at #simulate; otherwise the list alone, and the visitor chooses.
+  // The view opens on the plan cards alone (owner, 2026-12-11); the tests open when a card's button is clicked.
+  // The one exception is "Test it" in the planner, which asks for that plan's tests; it counts once.
   function pending() {
     let c = null;
-    try { c = JSON.parse(sessionStorage.getItem("sim-open") || "null"); } catch (e) { /* none */ }
+    try { c = JSON.parse(sessionStorage.getItem("sim-open") || "null"); sessionStorage.removeItem("sim-open"); } catch (e) { /* none */ }
     return c && window.SAVED_PLANS ? window.SAVED_PLANS.parse(c) : null;
   }
   function refresh() {
-    drawList();
     const p = pending();
-    if (p && p.co && (!S.open || S.open.co !== p.co || S.open.ask !== p.ask || (S.open.mine || "") !== p.mine)) openPlan(p, false);
+    if (p && p.co) { openPlan(p, false); return; }
+    closePlan();
+    drawList();
   }
 
   function build() {
@@ -606,13 +613,11 @@
     S = { M: setup(), open: null, cache: {}, transcripts: loadTranscripts() };
     el.innerHTML = `
       <h2>Scenario modelling</h2>
-      <p class="intro">Test a plan you made in Plan an engagement: would its proposal clear the bar to file again, what did the same ask get elsewhere, how did the big fund families vote, how likely is a commitment, and what might each actor say. Every figure is computed by this site from its records, with its test or limit stated. Not a forecast, not advice.</p>
-      <section aria-labelledby="sim-h-list"><h3 id="sim-h-list" tabindex="-1">Your plans</h3><div id="sim-list"></div></section>
+      <p class="intro">Test a plan you made in Plan an engagement against past votes and company commitments. Every figure is computed by this site from its records: not a forecast, not advice.</p>
+      <section aria-labelledby="sim-h-list"><h3 id="sim-h-list" class="visually-hidden" tabindex="-1">Your plans</h3><div id="sim-list"></div></section>
       <div id="sim-test"></div>`;
-    if (!pending()) {
-      const q = new URLSearchParams(location.search).get("plan");
-      if (q && location.hash === "#simulate" && window.SAVED_PLANS) { const p = window.SAVED_PLANS.parse(q); if (p.co && p.ask) try { sessionStorage.setItem("sim-open", JSON.stringify(window.SAVED_PLANS.code(p))); } catch (e) { S.open = p; } }
-    }
+    const q = new URLSearchParams(location.search).get("plan");
+    if (q && window.SAVED_PLANS) { const p = window.SAVED_PLANS.parse(q); if (p.co && p.ask) S.link = p; }
     refresh();
     document.addEventListener("savedplans", () => drawList());
     document.addEventListener("plannerdraw", () => { if (!el.hidden) drawList(); });

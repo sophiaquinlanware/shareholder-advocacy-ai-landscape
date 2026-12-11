@@ -48,6 +48,21 @@ test("the view opens on your saved plans, with no form to re-enter them", async 
   await expect(page.locator("#sim-test")).toBeEmpty();
 });
 
+// Owner, 2026-12-11: "when you first open this tab it should only have the title, a quick description, with the boxes
+// of your plans under"; a plan in the link, or one tested earlier, does not open its charts by itself.
+test("coming back to the view shows only the plan cards", async ({ page }) => {
+  await seedPlans(page, [{ co: "microsoft", ask: "ask-ai-oversight-reporting", mine: "", saved: "2026-12-10" }]);
+  await open(page, "/index.html?plan=amazon~ask-dc-climate-energy#simulate");
+  await expect(page.locator("#sim-list .sim-card")).toHaveCount(2);
+  await expect(page.locator("#sim-test")).toBeEmpty();
+  await page.locator("#sim-list [data-test]").first().click();
+  await expect(page.locator("#sim-h-test")).toBeVisible();
+  await page.waitForFunction(() => !window.MOTION?.gliding?.());
+  await page.locator("#tabbtn-planner").click();
+  await page.locator("#tabbtn-simulate").click();
+  await expect(page.locator("#sim-test")).toBeEmpty();
+});
+
 test("choosing a plan shows five questions, each sourced and labelled", async ({ page }) => {
   await seedPlans(page, [{ co: "microsoft", ask: "ask-ai-oversight-reporting", mine: "", saved: "2026-12-10" }]);
   await open(page, "/index.html#simulate");
@@ -58,9 +73,14 @@ test("choosing a plan shows five questions, each sourced and labelled", async ({
   await expect(test1.locator("#sim-h-q1").locator("..")).toContainText("Brier score");
   await expect(test1.locator("#sim-h-q3").locator("..")).toContainText("BlackRock");
   await expect(test1.locator("#sim-h-q5").locator("..")).toContainText("Leading a coalition");
-  await expect(test1).toContainText("not a forecast, not advice");
+  // Said once, in the view's description (owner, 2026-12-11).
+  await expect(page.locator("#tab-simulate .intro")).toContainText("not a forecast, not advice");
+  await expect(test1.locator(".sim-test-head p")).toHaveCount(0);
   await expect(test1.locator(".fig-src")).toHaveCount(4);
   await expect(page.locator("#sim-list .sim-card-on")).toHaveCount(1);
+  await page.waitForFunction(() => !window.MOTION?.gliding?.());
+  await page.getByRole("button", { name: "Close the test" }).click();
+  await expect(test1).toBeEmpty();
 });
 
 test("the planner's next step saves the plan, opens it in Scenario modelling, and lists it on the map", async ({

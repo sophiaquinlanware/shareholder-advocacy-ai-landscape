@@ -28,6 +28,7 @@ test("the footer lists when each dataset was last checked", async ({ page }) => 
 
 test("a refile at a dual-class company shows a floor in Scenario modelling, never above 100%", async ({ page }) => {
   await open(page, "/index.html?plan=META~ask-ai-training-data#simulate");
+  await page.locator("#sim-list [data-test]").first().click();
   const q1 = page.locator("#sim-h-q1").locator("..");
   await expect(q1).toContainText("Dual-class control");
   const text = await q1.innerText();

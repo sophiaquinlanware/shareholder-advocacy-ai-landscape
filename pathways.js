@@ -162,7 +162,7 @@
     const d = r.deadline;
     if (!d) return `${route}<br>Deadline: none on record`;
     const when = d.open ? `<strong>open</strong>, ${d.days} day${d.days === 1 ? "" : "s"} left` : "passed";
-    return `${route}<br>Deadline <span class="nowrap">${esc(window.DATES.long(d.date))}</span>: ${when} ${link(d.source)}`;
+    return `${route}<br>Deadline <span class="nowrap">${esc(window.DATES.long(d.date))}:</span> ${when} ${link(d.source)}`;
   }
   function cellFilers(r) {
     if (!r.inScope) return `<span class="unverified">not tracked here (AI proposals are tracked at companies under US proxy rules)</span>`;
@@ -170,13 +170,13 @@
     const names = r.filers.map((f) => {
       const p = f.proposals[0];
       const k = f.proposals.length;
-      return `${extLink(p.edge_source || p.source_url, f.org.name)}${k > 1 ? ` <span class="ticker">(${k} filings; first linked)</span>` : ""}`;
+      return `${extLink(p.edge_source || p.source_url, f.org.name)}${k > 1 ? ` <span class="ticker">(${k} filings)</span>` : ""}`;
     });
     const n = r.props.length;
     const lead = `${n} AI proposal${n === 1 ? "" : "s"} on record`;
     // Long lists fold after six names, so a row stays readable.
     const list = names.length > 6 ? `${names.slice(0, 6).join(", ")} <details class="pw-more"><summary>${names.length - 6} more</summary>${names.slice(6).join(", ")}</details>` : names.join(", ");
-    return names.length ? `<strong>${names.length}</strong> filer${names.length === 1 ? "" : "s"}: ${list}<br><span class="ticker">${lead}</span>` : `${lead}; no filer named in the data`;
+    return names.length ? `<strong>${names.length}</strong> filer${names.length === 1 ? "" : "s"}: ${list}<span class="ticker pw-lead">${lead}</span>` : `${lead}; no filer named in the data`;
   }
   const cellAsks = (r) => {
     const n = (k) => (r.inScope ? ` <span class="ticker">(${k} filed here)</span>` : "");
@@ -230,8 +230,52 @@
     box.querySelectorAll("[data-open-co]").forEach((b) => b.addEventListener("click", () => ctx().openCompany && ctx().openCompany(b.dataset.openCo)));
     // Phones: each cell carries its column name, so a row reads as a card.
     box.querySelectorAll("tbody tr").forEach((tr) => [...tr.children].forEach((td, i) => td.setAttribute("data-col", COLS[i] ? COLS[i].label : "")));
+    balance();
+    box.querySelectorAll("details").forEach((d) => d.addEventListener("toggle", () => spread(d)));
     return rows;
   }
+
+  // Column widths follow what is in them (owner, 2026-12-11: "evenly spread ... so you don't see any white space"). A row
+  // is as tall as its tallest cell, so width is handed out in small steps, each to the column that shortens the rows
+  // most. A fold opens across the whole table, under its row (spread), so no column has to stretch for it.
+  const COL_MIN = [104, 170, 120, 140, 130, 112, 120];
+  function textSize(td) {
+    const c = td.cloneNode(true);
+    c.querySelectorAll("details:not([open])").forEach((d) => [...d.childNodes].forEach((n) => { if (n.nodeName !== "SUMMARY") n.remove(); }));
+    return c.textContent.trim().length;
+  }
+  function balance() {
+    const box = document.getElementById("pw-routes"), table = box && box.querySelector(".pw-routes-t");
+    if (!table || !box.clientWidth) return;
+    const old = table.querySelector("colgroup");
+    if (old) old.remove();
+    if (matchMedia("(max-width: 640px)").matches) { table.style.width = ""; return; }
+    const w = [...COL_MIN], total = Math.max(box.clientWidth, w.reduce((a, b) => a + b, 0));
+    const rows = [...table.tBodies[0].rows].filter((r) => !r.classList.contains("pw-open")).map((r) => [...r.cells].map(textSize));
+    for (let left = total - w.reduce((a, b) => a + b, 0); left > 0; left -= 6) {
+      const gain = w.map(() => 0);
+      rows.forEach((r) => { const i = r.reduce((m, n, j) => (n / w[j] > r[m] / w[m] ? j : m), 0); gain[i] += r[i] / (w[i] * w[i]); });
+      w[gain.indexOf(Math.max(...gain))] += Math.min(6, left);
+    }
+    const g = document.createElement("colgroup");
+    w.forEach((n) => { const c = document.createElement("col"); c.style.width = `${n}px`; g.append(c); });
+    table.querySelector("caption").after(g);
+    table.style.width = `${total}px`;
+  }
+  function spread(d) {
+    if (d.panel) { d.append(...d.panel.firstChild.childNodes); d.panel.remove(); d.panel = null; }
+    const tr = d.closest("tr");
+    if (!d.open || !tr || matchMedia("(max-width: 640px)").matches) return;
+    d.panel = document.createElement("tr");
+    d.panel.className = "pw-open";
+    const td = document.createElement("td");
+    td.colSpan = COLS.length;
+    td.append(...[...d.childNodes].filter((n) => n.nodeName !== "SUMMARY"));
+    d.panel.append(td);
+    tr.after(d.panel);
+  }
+  let seenW = 0;
+  new ResizeObserver((es) => { const n = Math.round(es[0].contentRect.width); if (n && n !== seenW) { seenW = n; balance(); } }).observe(document.getElementById("tab-pathways") || document.body);
 
   function findings(rows, lab) {
     const none = rows.filter((r) => r.inScope && !r.props.length).sort((a, b) => a.pc.name.localeCompare(b.pc.name));

@@ -1,6 +1,6 @@
 # Shareholder Advocacy AI Landscape — current state
 
-Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-10 (overnight polish pass: graph headings, stale "upcoming" votes, phone heatmap, footer by section, Company profiles moved under Stakeholders, voting deadlines; Scenario modelling rebuilt to test your saved plans, with "Model this" on the Prediction board; earlier: owner feedback round, rough estimates, agreement signers, Gaps redesign, market-value sizing, government ties, the Trillium feedback).
+Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-11 (demo-day feedback round; see "Demo feedback" below).
 
 ## Sessions and branches (read this first)
 
@@ -19,6 +19,13 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-10 
 ## Sections and views (owner, 2026-12-10)
 
 Principles · AI value chain (Chips to AI products, Routes to labs) · Effects of AI (Topics, Gaps) · AI governance · **Stakeholders** (Stakeholder graph, Investor profiles, Company profiles, Research and advocacy groups, People) · **Proposals** (Proposals graph, Every AI proposal, Upcoming ballots and deadlines) · Plan and test (Plan an engagement, Prediction board, Scenario modelling) · Visual lab. Renamed 2026-12-10: Stakeholder network → Stakeholders, Proposal network → Proposals, Network of stakeholders → Stakeholder graph; "Look up a company" → Company profiles (moved from Proposals; `#company` still opens it). Each section ends with a "Next:" link; the footer columns follow these sections.
+
+## Demo feedback (2026-12-11, all live)
+
+- **Design decisions:** DESIGN.md, "Owner feedback, 2026-12-11" (record wording, mode of engagement, map at normal size, Scenario modelling opens on cards, value chain key as a pop-up, Routes table widths, search band). Also: no counts under the lookups, Effects of AI boxes packed in two level columns, the support chart full width.
+- **Center for Active Stewardship:** linked from the footer and the fund votes note. Its database needs a free sign-in to keep scrapers out, so the site links and copies nothing (SOURCES.md).
+- **Holdings in the search box:** `holdings.json` names ten investors by a longer id than the organization list; ask.js matches by id, then name, then id prefix, as graph.js does.
+- **Waiting on the owner:** delete the DEMO posts (Supabase, Table Editor, `engagements`); a person to review the 62 value chain reliance rows and 24 company-response events before they are cited; whether search answers should be written by AI (needs an account, key and spending limit).
 
 ## Visual lab (`#lab`, added 2026-12-03, proofread 2026-12-04, owner reviewing)
 

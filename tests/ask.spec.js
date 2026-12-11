@@ -31,6 +31,9 @@ const QUESTIONS = [
     "Who has filed at Alphabet?",
     [`${total((p) => p.company === "GOOGL")} AI proposals`, "Trillium Asset Management", "may be incomplete"],
   ],
+  // holdings.json and the organization list name these two differently.
+  ["what are parnassus holdings", ["Parnassus Investments reports holdings in", "billion"]],
+  ["what are trillium holdings", ["Trillium Asset Management reports holdings in"]],
   ["who filed at apple", [`${total((p) => p.company === "AAPL")} AI proposals`, "Tulipshare"]],
   ["What laws cover deepfakes?", ["TAKE IT DOWN Act", "in force", "not legal advice"]],
   ["How much of CoreWeave’s revenue comes from Microsoft?", ["67%", "30% and 24%", "No person has reviewed"]],
@@ -246,7 +249,8 @@ function cssEscape(id) {
 test("nothing sits under the question box until a question is asked", async ({ page }) => {
   await page.goto("/#about");
   await expect(page.locator("#ask-q")).toBeVisible();
-  await expect(page.locator("#ask button")).toHaveCount(1);
+  await expect(page.locator("#ask button")).toHaveCount(0);
+  await expect(page.locator("#ask-q")).toHaveAttribute("placeholder", "Ask the site’s data");
   await expect(page.locator("#ask p")).toHaveCount(0);
 });
 

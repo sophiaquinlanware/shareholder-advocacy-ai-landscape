@@ -27,3 +27,24 @@ test("Shared owners: each lab owner's share held by the three largest managers, 
   await expect(fig.locator("a.src").first()).toBeVisible();
   await expect(fig.locator(".fig-src")).toContainText("SEC Form 13F");
 });
+
+// Owner, 2026-12-11: "evenly spread ... so you don't see any white space or gaps like there are now".
+test("Routes table: widths follow the content, and a long list opens across the whole table", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name.startsWith("phone"), "on phones each row is a card");
+  await page.goto("/index.html#pathways");
+  await page.click('#tab-pathways [data-lab="anthropic"]');
+  const table = page.locator(".pw-routes-t");
+  const tall = () => table.locator("tbody tr").evaluateAll((rs) => Math.max(...rs.map((r) => r.offsetHeight)));
+  await expect(table.locator("col")).toHaveCount(7);
+  expect(await tall()).toBeLessThan(400);
+  const row = table.locator("tbody tr", { hasText: "GOOGL" }).first();
+  const more = row.locator("td:nth-child(5) summary");
+  await more.click();
+  const strip = table.locator("tr.pw-open");
+  await expect(strip).toContainText("Trillium Asset Management");
+  expect(await tall()).toBeLessThan(400);
+  await more.click();
+  await expect(strip).toHaveCount(0);
+});

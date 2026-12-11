@@ -22,8 +22,14 @@ test("value chain: line width follows dollars a year on one scale, and a trace l
 }) => {
   await page.goto("/index.html#value-chain");
   await page.waitForLoadState("networkidle");
-  await expect(page.locator("#vc-key .vc-krow").first()).toContainText("orange: sells to it");
+  // The key opens as a pop-up, so the chart comes first (owner, 2026-12-11).
+  await expect(page.locator("#vc-key")).toBeHidden();
+  await page.locator("#vc-keybtn").click();
+  await expect(page.locator("#vc-key")).toBeVisible();
+  await expect(page.locator("#vc-key .vc-krow").first()).toContainText("sells to it");
   await expect(page.locator("#vc-key .vc-krow").nth(1)).toContainText("Line width: dollars a year");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#vc-key")).toBeHidden();
   const widths = await page.evaluate(() =>
     [...document.querySelectorAll("#vc-flow path.vc-tie")].map((p) => +p.getAttribute("stroke-width")),
   );
