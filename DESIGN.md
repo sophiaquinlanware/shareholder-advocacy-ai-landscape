@@ -123,7 +123,9 @@ One vocabulary: company roles from `roles.js` everywhere (the value-chain tiers 
 - **Graph pages start clear:** opening Stakeholder network or Advocacy proposals again resets search, topic, year, timeline, type and category chips, Active/Past, selection and Graph/List; the first view of a visit keeps what its link asked for.
 - **Sortable table:** `<th aria-sort>` with a `<button class="th-sort">`; the active column shows ↑ or ↓.
 - **Status filter:** buttons with counts (`.status-btn`, `aria-pressed`).
-- **Count line:** `.count-line`, `aria-live="polite"`; it states what the filters show.
+- **Count line:** `aria-live="polite"`; it states what the filters show. On the lookups, People and Every AI proposal it is read aloud only (`.visually-hidden`), because the search box, status buttons or chart already show the number (owner, 2026-12-11). Nothing sits under an unused lookup.
+- **Effects of AI boxes:** two packed columns (`.tp-col`, topics.js), split so both end as level as possible; one column in the original order below 936px (owner, 2026-12-11).
+- **Support chart:** runs the full width of the screen like the causal map, with its words on the page's text edge; redrawn when the window's width changes (owner, 2026-12-11).
 - **Company detail:** `<details class="co-detail">`, with summary "Company TICKER: status".
 - **Summary list:** `dl.summary` on Company lookup.
 - **Reason box:** `.reason`, on withdrawn and excluded proposals, with the reason and source or "Reason not yet recorded".

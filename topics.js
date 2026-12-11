@@ -99,6 +99,29 @@
       // The safety asks for labs belong with the AI safety area (owner, 2026-11-30), so the fold moves into that box.
       const fold = document.getElementById("fold-asks"), safe = el.querySelector(".tp-safety");
       if (fold && safe) safe.appendChild(fold);
+      // Two columns, each packed without gaps (owner, 2026-12-11: "more compact together neatly, reorganize"): of every
+      // way to split the boxes, the one whose columns end closest together. Narrow screens keep the original order.
+      // Only a change in the number of columns moves boxes, so opening one never shuffles the rest.
+      const cards = [...grid.children];
+      let nCols = 0;
+      const pack = () => {
+        const w = grid.clientWidth, want = w >= 936 ? 2 : 1;
+        if (!w || want === nCols) return;
+        nCols = want;
+        const cols = Array.from({ length: want }, () => Object.assign(document.createElement("div"), { className: "tp-col" }));
+        cols[0].append(...cards);
+        grid.replaceChildren(...cols);
+        if (want === 1) return;
+        const h = cards.map((c) => c.offsetHeight + 16), all = h.reduce((a, b) => a + b, 0);
+        let best = 0, gap = Infinity;
+        for (let set = 1; set < 2 ** cards.length; set += 2) { // odd sets keep the first box top left
+          const d = Math.abs(all - 2 * h.reduce((a, b, i) => a + (set & (1 << i) ? b : 0), 0));
+          if (d < gap) { gap = d; best = set; }
+        }
+        cards.forEach((c, i) => { if (!(best & (1 << i))) cols[1].append(c); });
+      };
+      pack();
+      new ResizeObserver(pack).observe(grid);
       el.addEventListener("click", (e) => {
         const v = e.target.closest("[data-view]");
         if (v) {

@@ -187,7 +187,6 @@ function renderUpcoming() {
     ${voteByHtml(meetings)}
     ${deadlineHtml()}
     <h3 class="sub-h">AI proposals on upcoming ballots</h3>
-    <p class="intro">${plural(items.length, "AI proposal")} on ${plural(meetings.filter((m) => (m.items || []).length).length, "ballot")}, by meeting date. Source: each company's proxy statement.</p>
     ${rows ? `<div class="table-wrap"><table><thead><tr><th scope="col">Meeting</th><th scope="col">Company</th><th scope="col">Item</th><th scope="col">Proposal</th><th scope="col">Filed by</th><th scope="col">Topic</th><th scope="col">Board</th><th scope="col">Earlier AI votes at this company</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No AI proposals on announced ballots.</p>`}
     ${empty.length ? `<h3 class="sub-h">Meetings with no AI proposals on the ballot, or ballot not yet filed</h3>
       <ul class="steps">${empty.map((m) => `<li><button type="button" class="linklike" data-co="${esc(m.ticker)}">${esc(m.company)}</button>, ${esc(m.meeting_label)}${m.status_label && !/^expected/i.test(m.meeting_label || "") ? `: ${esc(m.status_label)}` : ""}${m.proxy_url ? src(m.proxy_url, "proxy") : ""}</li>`).join("")}</ul>` : ""}`;
@@ -303,7 +302,7 @@ function renderCompany() {
       ${roleIds.length ? `<select id="co-role" aria-label="Main role in AI"><option value="">Main role in AI: any</option>${roleIds.map((r) => `<option value="${esc(r)}">Main role in AI: ${esc(R.label(r))}</option>`).join("")}</select>` : ""}
       ${bases.length ? `<select id="co-basis" aria-label="Main reason this site covers the company"><option value="">Main reason covered: any</option>${bases.map((s) => `<option value="${esc(s)}">Main reason covered: ${esc(BASIS_LABEL[s] || s)}</option>`).join("")}</select>` : ""}
     </div>
-    <p class="count-line" id="co-count" aria-live="polite"></p>
+    <p class="visually-hidden" id="co-count" aria-live="polite"></p>
     <div id="co-body" aria-live="polite"></div>`;
   const pick = document.getElementById("co-pick");
   const fill = () => {
@@ -389,7 +388,7 @@ function factRow(label, obj) {
   return `<div><dt>${esc(label)}</dt><dd>${d ? window.factText(esc(a), esc(d) + src(obj.url)) : window.factText(esc(a) + src(obj.url))}</dd></div>`;
 }
 function drawCompany(key) {
-  if (!key) { document.getElementById("co-body").innerHTML = `<p class="status-note">Or open a company from the Stakeholder graph.</p>`; return; }
+  if (!key) { document.getElementById("co-body").innerHTML = ""; return; }
   const entry = companyEntries().find((e) => e.key === key) || { c: { ticker: key, name: key } };
   const c = entry.c;
   const t = realTicker(c.ticker);
@@ -497,7 +496,6 @@ function renderFeed() {
 
   el.innerHTML = `
     <h2>All AI proposals</h2>
-    <p class="intro">${plural(all.length, "proposal")}, meetings ${years[0]}–${years.at(-1)}. Support = for ÷ (for + against); where a filing gives counts only or another basis applies, a numbered note says so.</p>
     <div class="status-filter" role="group" aria-label="Filter by status" id="feed-status"></div>
     <div class="net-controls">
       <select id="feed-co" aria-label="Company"><option value="">All companies</option>${companies.map((c) => `<option value="${esc(c)}">${esc(companyName(c))}</option>`).join("")}</select>
@@ -506,7 +504,7 @@ function renderFeed() {
       <button type="button" class="chip" id="feed-clear" hidden>Clear filters</button>
     </div>
     ${catNote ? `<p class="status-note">${esc(catNote)}</p>` : ""}
-    <p class="count-line" id="feed-count" aria-live="polite"></p>
+    <p class="visually-hidden" id="feed-count" aria-live="polite"></p>
     <div class="seg feed-views" role="group" aria-label="Chart">
       <button type="button" data-fv="time" aria-pressed="true">Support over time</button>
       <button type="button" data-fv="grid" aria-pressed="false">Each ask by company</button>
@@ -589,13 +587,15 @@ function renderFeed() {
     // there"; years labelled on the visual, as on the network timeline): title, subtitle with the measure and n,
     // calendar-year bands with their year, axis titles, the topic key and the source all sit inside the SVG.
     const W = Math.max(320, box.clientWidth || 800), narrow = W < 640;
+    // The plot runs the width of the screen, like the causal map (owner, 2026-12-11); words keep to the page's text edge.
+    const X0 = Math.max(0, Math.round(el.getBoundingClientRect().left - box.getBoundingClientRect().left)), textW = W - 2 * X0;
     // Lay the topic key out first, so the figure grows by however many rows it needs.
     const keyPos = [];
     { let kx = 0, row = 0;
-      topics.forEach((t) => { const w = 22 + t.length * 6.6; if (kx && kx + w > W) { kx = 0; row++; } keyPos.push({ t, x: kx, row }); kx += w + 10; }); }
+      topics.forEach((t) => { const w = 22 + t.length * 6.6; if (kx && kx + w > textW) { kx = 0; row++; } keyPos.push({ t, x: kx, row }); kx += w + 10; }); }
     const keyRows = keyPos.length ? keyPos[keyPos.length - 1].row + 1 : 0;
     const top = narrow ? 140 : 78, foot = narrow ? 90 : 76;
-    const m = { t: top, r: 16, b: foot + keyRows * 18, l: 58 }, H = top + (narrow ? 220 : 240) + foot + keyRows * 18;
+    const m = { t: top, r: 16, b: foot + keyRows * 18, l: 58 }, H = top + (narrow ? 220 : W > 1200 ? 320 : 240) + foot + keyRows * 18;
     const dates = all_pts.map((p) => new Date(p.meeting_date + "T12:00:00"));
     const x = d3.scaleTime().domain(d3.extent(dates)).nice().range([m.l + 10, W - m.r - 10]);
     const yMax = Math.max(60, Math.ceil((d3.max(all_pts, (p) => p.support_pct) + 5) / 10) * 10);
@@ -606,7 +606,7 @@ function renderFeed() {
     const svg = d3.select(box).append("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).attr("height", H)
       .attr("role", "img").attr("font-family", font)
       .attr("aria-label", `Support for ${plural(pts.length, "voted proposal")}, ${d3.min(pts, (p) => p.support_pct)}% to ${d3.max(pts, (p) => p.support_pct)}%, by meeting date. The table below lists every proposal.`);
-    const lines = (arr, y0, size, fill, gap) => arr.forEach((t, i) => svg.append("text").attr("x", 0).attr("y", y0 + i * gap).attr("font-size", size).attr("fill", fill).text(t));
+    const lines = (arr, y0, size, fill, gap) => arr.forEach((t, i) => svg.append("text").attr("x", X0).attr("y", y0 + i * gap).attr("font-size", size).attr("fill", fill).text(t));
     const title = `Support for AI shareholder proposals, ${yrs[0] === yrs[1] ? yrs[0] : yrs[0] + "–" + yrs[1]}${filt ? ` (${filt})` : ""}`;
     const sub1 = `Each mark is one voted proposal (${pts.length}), placed at its meeting date.`, sub2 = "Support = votes for ÷ (for + against).";
     if (narrow) {
@@ -634,7 +634,7 @@ function renderFeed() {
     svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(50)).attr("y2", y(50)).attr("stroke", soft).attr("stroke-dasharray", "4 4");
     svg.append("text").attr("x", W - m.r).attr("y", y(50) - 6).attr("text-anchor", "end").attr("font-size", 11).attr("fill", soft).text(narrow ? "Majority (50%)" : "Majority: 50% of for + against");
     // Topic key and source inside the figure, so a screenshot carries them.
-    const keyG = svg.append("g").attr("transform", `translate(0,${H - m.b + 62})`);
+    const keyG = svg.append("g").attr("transform", `translate(${X0},${H - m.b + 62})`);
     keyPos.forEach(({ t, x: kx, row }) => {
       const g = keyG.append("g").attr("transform", `translate(${kx},${row * 18})`);
       g.append("path").attr("transform", "translate(6,-4)").attr("d", d3.symbol(d3[symbolName(topicStyle(t).shape)], 50)()).attr("fill", topicColor(t));
@@ -740,6 +740,14 @@ function renderFeed() {
   });
   drawStatus(); drawTable();
   const once = () => { if (!el.hidden && !el.dataset.drawn) { el.dataset.drawn = "1"; drawChart(); } };
+  // The chart fits the window, so it is drawn again when the window's width changes.
+  let wide = innerWidth, again = 0;
+  addEventListener("resize", () => {
+    if (innerWidth === wide) return;
+    wide = innerWidth;
+    clearTimeout(again);
+    again = setTimeout(() => { delete el.dataset.drawn; once(); }, 200);
+  });
   new MutationObserver(once).observe(el, { attributes: true, attributeFilter: ["hidden"] });
   once();
 }
@@ -822,8 +830,8 @@ function renderPeople() {
     <p class="intro intro-line">Stewardship and engagement leads at investors and advocacy groups, each linked to a public profile.</p>
     <div class="seg" role="group" aria-label="Which people to show"><button type="button" data-who="all" aria-pressed="true">Everyone</button><button type="button" data-who="open" aria-pressed="false">Open to meeting</button></div>
     <p class="note" id="people-who"></p>
-    <div class="net-controls"><input type="search" id="people-search" placeholder="Search name, investor, group or AI work" aria-label="Search people"></div>
-    <p class="count-line" id="people-count" aria-live="polite"></p>
+    <div class="net-controls"><input type="search" id="people-search" placeholder="Search ${listed.length} people by name, investor, group or AI work" aria-label="Search people"></div>
+    <p class="visually-hidden" id="people-count" aria-live="polite"></p>
     <div class="table-wrap" id="people-table"></div>`;
   const draw = () => {
     const added = people.filter((p) => p.posted).length;

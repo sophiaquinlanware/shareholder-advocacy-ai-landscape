@@ -76,3 +76,19 @@ test("every local link on every tab points at a file that exists", async ({ page
   }
   expect(broken, "broken local links").toEqual([]);
 });
+
+test("Effects of AI boxes pack into level columns, and the support chart spans the screen", async ({ page }) => {
+  await page.goto("/index.html#topics");
+  await expect(page.locator(".tp-card").first()).toBeVisible();
+  const cols = await page.evaluate(() => [...document.querySelectorAll(".tp-col")].map((c) => c.offsetHeight));
+  const wide = page.viewportSize().width > 1000;
+  expect(cols.length).toBe(wide ? 2 : 1);
+  if (wide) expect(Math.abs(cols[0] - cols[1])).toBeLessThan(60);
+  await expect(page.locator(".tp-card")).toHaveCount(7);
+  await page.goto("/index.html#feed");
+  const fig = page.locator("#feed-fig");
+  await expect(fig.locator("svg")).toBeVisible();
+  const box = await fig.boundingBox();
+  expect(box.x).toBeLessThanOrEqual(1);
+  expect(box.width).toBeGreaterThanOrEqual(page.viewportSize().width - 20);
+});

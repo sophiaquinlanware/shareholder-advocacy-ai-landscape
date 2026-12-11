@@ -58,12 +58,15 @@
     const topic = el.querySelector(".pf-topic"), card = el.querySelector(".pf-card"), q = el.querySelector(".pf-q"), kind = el.querySelector(".pf-kind"), count = el.querySelector(".pf-count");
     let shown = items;
     const many = (n) => `${n} ${n === 1 ? T.one : T.many}`;
-    const blank = () => { card.className = "pf-card"; card.innerHTML = `<p class="status-note">Or open one from the Stakeholder graph.</p>`; };
+    const blank = () => { card.className = "pf-card"; card.innerHTML = ""; };
+    // The search box already says how many names it holds, so the count is only read aloud; a search that finds no
+    // single name is shown.
+    const tell = (text, seen) => { count.textContent = text; count.classList.toggle("visually-hidden", !seen); };
     const draw = () => {
       shown = items.filter((n) => (!kind.value || T.kindOf(n) === kind.value) && (!topic.value || topics.get(n.id).includes(topic.value)));
       el.querySelector("datalist").innerHTML = shown.map((n) => `<option value="${esc(n.label)}"></option>`).join("");
       q.placeholder = `Search any ${T.one} (${shown.length})`;
-      count.textContent = `${many(shown.length)}${shown.length < items.length ? ` of ${items.length}` : ""}.${shown.length ? "" : " Set one of the filters back to \"any\"."}`;
+      tell(`${many(shown.length)}${shown.length < items.length ? ` of ${items.length}` : ""}.${shown.length ? "" : " Set one of the filters back to \"any\"."}`, !shown.length);
       if (q.value && !shown.some((n) => n.label === q.value)) { q.value = ""; blank(); }
     };
     const choose = (typing) => {
@@ -71,7 +74,7 @@
       if (!v) { draw(); return blank(); }
       const exact = shown.find((n) => n.label.toLowerCase() === v), near = exact ? [exact] : shown.filter((n) => n.label.toLowerCase().includes(v));
       if (exact || (!typing && near.length === 1)) { q.value = near[0].label; draw(); return profile(near[0]); }
-      if (!typing) count.textContent = near.length ? `${many(near.length)} match "${q.value.trim()}". Keep typing, or pick one from the list.` : `No ${T.one} called "${q.value.trim()}" here.`;
+      if (!typing) tell(near.length ? `${many(near.length)} match "${q.value.trim()}". Keep typing, or pick one from the list.` : `No ${T.one} called "${q.value.trim()}" here.`, true);
     };
     const profile = (n) => {
       const groups = new Map();
