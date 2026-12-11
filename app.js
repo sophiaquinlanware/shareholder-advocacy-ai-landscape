@@ -809,31 +809,42 @@ function renderPeople() {
   window.peopleRefresh = () => { people = listed.concat(window.POSTED_PEOPLE ? window.POSTED_PEOPLE() : []); if (document.getElementById("people-table")) draw(); };
   const el = document.getElementById("tab-people");
   const sort = { key: "name", dir: "asc" };
-  let q = "";
+  let q = "", who = "all";
   const cols = [
-    { key: "name", label: "Name", sortValue: (p) => p.name.toLowerCase(), render: (p) => `<strong>${esc(p.name)}</strong>` },
+    { key: "name", label: "Name", sortValue: (p) => (p.posted && sort.dir === "asc" ? " " : "") + p.name.toLowerCase(), render: (p) => `<strong>${esc(p.name)}</strong>${p.posted ? ` <span class="pill open">Open to meeting</span>` : ""}` },
     { key: "org", label: "Investor or group", sortValue: (p) => (p.org_name || "").toLowerCase(), render: (p) => esc(p.org_name) },
     { key: "title", label: "Title", render: (p) => esc(p.title) },
     { key: "focus", label: "AI work", render: (p) => esc(p.ai_focus || "") },
-    { key: "links", label: "Links", render: (p) => `${src(p.profile_url, "profile")}${p.ai_focus_source_url ? src(p.ai_focus_source_url, "AI work") : ""} ${p.posted ? `<a href="#mapeng">On the engagement map</a> <span class="ticker">(added by themselves)</span>` : `<button type="button" class="linklike" data-person="person-${esc(p.id)}">Show in network</button>`}` },
+    { key: "links", label: "Links", render: (p) => `${p.posted ? `<a href="${esc(p.profile_url)}" target="_blank" rel="noopener nofollow">Reach out</a><br>` : src(p.profile_url, "profile")}${p.ai_focus_source_url ? src(p.ai_focus_source_url, "AI work") : ""} ${p.posted ? `<a href="#mapeng">On the engagement map</a>` : `<button type="button" class="linklike" data-person="person-${esc(p.id)}">Show in network</button>`}` },
   ];
   el.innerHTML = `
     <h2>Heads of stewardship and engagement</h2>
     <p class="intro intro-line">Stewardship and engagement leads at investors and advocacy groups, each linked to a public profile.</p>
+    <div class="seg" role="group" aria-label="Which people to show"><button type="button" data-who="all" aria-pressed="true">Everyone</button><button type="button" data-who="open" aria-pressed="false">Open to meeting</button></div>
+    <p class="note" id="people-who"></p>
     <div class="net-controls"><input type="search" id="people-search" placeholder="Search name, investor, group or AI work" aria-label="Search people"></div>
     <p class="count-line" id="people-count" aria-live="polite"></p>
     <div class="table-wrap" id="people-table"></div>`;
   const draw = () => {
-    const rows = people.filter((p) => !q || [p.name, p.org_name, p.title, p.ai_focus].join(" ").toLowerCase().includes(q));
+    const added = people.filter((p) => p.posted).length;
+    document.getElementById("people-who").innerHTML = added
+      ? `${plural(added, "person has", "people have")} added themselves as open to meeting, listed first. Everyone else is here from public sources, and may not use this site.`
+      : `No one has added themselves as open to meeting yet. <a href="#planner">Plan an engagement</a>, post it, and choose "Let other investors reach you". Everyone listed here is from public sources, and may not use this site.`;
+    const rows = people.filter((p) => (who === "all" || p.posted) && (!q || [p.name, p.org_name, p.title, p.ai_focus].join(" ").toLowerCase().includes(q)));
     const box = document.getElementById("people-table");
     box.innerHTML = sortableTable(cols, rows, sort);
     wireSort(box, sort, draw);
-    document.getElementById("people-count").textContent = `${plural(rows.length, "person", "people")}${q ? ` of ${people.length}` : ""}.`;
+    document.getElementById("people-count").textContent = `${plural(rows.length, "person", "people")}${q || who !== "all" ? ` of ${people.length}` : ""}.`;
     box.querySelectorAll("[data-person]").forEach((b) => b.addEventListener("click", () => {
       showTab("network");
       setTimeout(() => window.focusNetworkNode(b.dataset.person), 400);
     }));
   };
+  el.querySelectorAll("[data-who]").forEach((b) => b.addEventListener("click", () => {
+    who = b.dataset.who;
+    el.querySelectorAll("[data-who]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    draw();
+  }));
   draw();
   document.getElementById("people-search").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); draw(); });
 }

@@ -1125,9 +1125,26 @@
     "exempt solicitation support": "filed an exempt solicitation supporting", "engaged directly": "engaged directly with",
     "sought engagement": "sought engagement with", "coordinated": "coordinated with", "co-authored": "co-authored with", "co-presented": "co-presented with",
   };
-  const phraseOf = (l) => l.relation === "coverage" ? (l.coverage === "full" ? "covers (this site's reading)" : "partly covers (this site's reading)")
+  // Posts made on this site say so; they are not filings.
+  const POSTED_PHRASE = { "proposal at": "is a posted engagement with", "lead filer": "is the investor named on", "works at": "is listed by the poster as working at", posted: "posted" };
+  const phraseOf = (l) => l.posted && POSTED_PHRASE[l.relation] ? POSTED_PHRASE[l.relation] : l.relation === "coverage" ? (l.coverage === "full" ? "covers (this site's reading)" : "partly covers (this site's reading)")
     : l.relation === SITE_LINK ? "addresses the same issue as (this site's link)" : (PHRASE[l.relation] || l.relation);
   const LATER_KINDS = new Set(["policy", "response", "public", "proposal", "ask", "gap"]);
+
+  // An engagement posted on this site: who posted it, at what stage, how to reach them, and others on the same effect.
+  function postedFacts(n) {
+    const area = (EFFECT_ROWS.find((r) => r.id === n.area) || {}).label || "";
+    const others = state.data.nodes.filter((x) => x.kind === "proposal" && x.posted && !x.planned && x.id !== n.id && x.area === n.area);
+    const who = n.person_name ? [n.person_name, n.person_title].filter(Boolean).join(", ") : "";
+    const reach = n.planned ? `<p class="status-note">Your plan. Only you can see it until you post it.</p>`
+      : n.person_url ? `<p>${esc(who || n.by)} is open to meeting.</p><p><a class="bd-btn" href="${esc(n.person_url)}" target="_blank" rel="noopener nofollow">Reach out</a></p>`
+      : `<p class="status-note">No contact link given with this post.</p>`;
+    return `<p><strong>Stage:</strong> ${esc(n.stage)}${n.fund_name ? ` · <strong>Investor:</strong> ${esc(n.fund_name)}` : ""}</p>
+      ${n.planned ? "" : `<p><strong>Posted by:</strong> ${esc(n.by)}, ${esc(window.DATES.long(new Date(n.posted_at || Date.now()).toLocaleDateString("en-CA")))}</p>`}
+      <p><strong>Effects of AI area:</strong> ${esc(area)}</p>${reach}
+      ${n.ask_id && !n.planned ? `<p><a href="?plan=${encodeURIComponent(`${n.company}~${n.ask_id}`)}#planner">Plan one on the same issue</a></p>` : ""}
+      ${others.length ? `<section><h4>Also posted on this effect</h4><ul class="conn">${others.slice(0, 8).map((x) => `<li><button type="button" class="linklike" data-id="${esc(x.id)}">${esc(x.label)}</button></li>`).join("")}</ul></section>` : ""}`;
+  }
 
   function showPanel(n) {
     if (state.path && state.path.from !== n.id) state.path = null;
@@ -1159,7 +1176,11 @@
     const actHtml = acts.length ? `<section class="net-actions" aria-labelledby="net-actions-h"><h4 id="net-actions-h">${esc((lens().actionsHeadingFor && lens().actionsHeadingFor(n)) || lens().actionsHeading || "Ways to engage")}</h4><ul>${acts.map((a, i) => `<li>${actionHtml(a, n.id, i)}</li>`).join("")}</ul></section>` : "";
     const ringHtml = rings(n).map((r) => `<p class="ring-note ring-${esc(r.kind)}">${esc(r.text)}</p>`).join("");
     let facts = "";
-    if (n.kind === "proposal") {
+    if (n.kind === "proposal" && n.posted) {
+      facts = postedFacts(n);
+    } else if (n.kind === "person" && n.posted) {
+      facts = `<p>${esc([n.title, n.org_name].filter(Boolean).join(", ") || "Not affiliated")}</p><p>Added themselves as open to meeting with other investors.</p>${n.profile_url ? `<p><a class="bd-btn" href="${esc(n.profile_url)}" target="_blank" rel="noopener nofollow">Reach out</a></p>` : ""}`;
+    } else if (n.kind === "proposal") {
       facts = `<p><strong>Status:</strong> ${esc(n.status)}${n.support_pct != null ? ` · <strong>Support:</strong> ${esc(n.support_pct)}%` : ""}</p>
                <p><strong>Effects of AI area:</strong> ${esc(n.topic)} ${link(n.source_url, "filing")}</p>`;
     } else if (n.kind === "person") {
@@ -1179,7 +1200,7 @@
       facts = `<p>${esc(n.description || "")} ${link(n.source_url)}</p>${n.website ? `<p><a href="${esc(n.website)}" target="_blank" rel="noopener">Website</a></p>` : ""}`;
     }
     facts += recordHtml(n);
-    const head = `<p class="eyebrow" style="margin:0 0 4px">${esc(TYPE_LABEL[n.kind])}</p><h3>${esc(n.label)}</h3>${ringHtml}`;
+    const head = `<p class="eyebrow" style="margin:0 0 4px">${n.posted && !n.planned && n.kind === "proposal" ? "Engagement posted on this site" : esc(TYPE_LABEL[n.kind])}</p><h3>${esc(n.label)}</h3>${ringHtml}`;
     // For an ask, its name and coverage mark come first, so the long figures below are clearly about it.
     // Name and type, then who they are, then ways to engage (owner, 2026-11-30: "put who they are before the
     // engagement levers ... for all profiles").
@@ -2831,7 +2852,7 @@
       if (!co) continue;
       const pid = "posted-" + r.id, year = Number(String(r.created_at || "").slice(0, 4)) || new Date().getFullYear();
       d.nodes.push({ id: pid, kind: "proposal", posted: true, area: r.area, ask_id: r.ask_id || null, company: r.company, year, status: "posted", stage: r.stage,
-        label: r.planned ? `${co.label}, planned by you, not posted: ${r.summary}` : `${co.label}, posted ${String(r.created_at || "").slice(0, 10)}: ${r.summary}`, by: r.display_name, degree: 1 });
+        label: r.planned ? `${co.label}, planned by you, not posted: ${r.summary}` : `${co.label}: ${r.summary}`, by: r.display_name, planned: !!r.planned, summary: r.summary, posted_at: r.created_at, fund_name: r.fund_name || "", person_name: r.person_name || "", person_title: r.person_title || "", person_url: r.person_url || null, degree: 1 });
       d.links.push({ source: pid, target: co.id, relation: "proposal at", layer: "proposals", posted: true, source_url: null });
       let fund = r.fund_id && state.byId.get(r.fund_id) && !state.byId.get(r.fund_id).posted ? state.byId.get(r.fund_id) : null;
       if (!fund && r.fund_name) {
@@ -2841,7 +2862,7 @@
       }
       if (fund) d.links.push({ source: fund.id, target: pid, relation: "lead filer", layer: "proposals", posted: true, source_url: null });
       if (r.person_name) {
-        const ppl = { id: "posted-person-" + r.id, kind: "person", posted: true, label: r.person_name, title: r.person_title || "", profile_url: r.person_url || null, degree: 1 };
+        const ppl = { id: "posted-person-" + r.id, kind: "person", posted: true, label: r.person_name, title: r.person_title || "", org_name: fund ? fund.label : "", profile_url: r.person_url || null, degree: 1 };
         d.nodes.push(ppl);
         d.links.push({ source: ppl.id, target: fund ? fund.id : pid, relation: fund ? "works at" : "posted", posted: true, source_url: r.person_url || null });
       }

@@ -442,7 +442,7 @@ async function fakePosting(page, anonymous) {
       contentType: "text/javascript",
       headers: { "access-control-allow-origin": "*" },
       body: `window.SENT = []; let name = null;
-        const read = (t) => { const q = { select: () => q, eq: () => q, order: () => q, limit: async () => ({ data: [] }), maybeSingle: async () => ({ data: name && { display_name: name } }), insert: async (row) => { window.SENT.push([t, row]); if (t === "profiles") name = row.display_name; return {}; } }; return q; };
+        const read = (t) => { const q = { select: () => q, eq: () => q, order: () => q, limit: async () => ({ data: t === "engagements_public" ? window.SENT.filter(([x]) => x === "engagements").map(([, r], i) => ({ id: i + 1, created_at: new Date().toISOString(), display_name: name, ...r })) : [] }), maybeSingle: async () => ({ data: name && { display_name: name } }), insert: async (row) => { window.SENT.push([t, row]); if (t === "profiles") name = row.display_name; return {}; } }; return q; };
         export const createClient = () => ({ from: read, auth: { onAuthStateChange() {}, getSession: async () => ({ data: {} }), signInAnonymously: async () => ({ data: { user: { id: "u1", is_anonymous: true } } }), signInWithOtp: async () => ({}), signOut: async () => ({}) } });`,
     }),
   );
@@ -463,6 +463,34 @@ test("an engagement can be posted with a name and no email, where the project al
   expect(sent.map(([t]) => t)).toEqual(["profiles", "engagements"]);
   expect(sent[1][1]).toMatchObject({ company: "MSFT", ask_id: "ask-dc-water" });
   await expect(page.locator("#egp-acct")).toContainText("Posting as J. Rivera");
+});
+// Owner, 2026-12-10: someone with the link posts, sees it on the map, and others can reach them.
+test("a post opens on the map, in the list and in People, with a way to reach the poster", async ({ page }) => {
+  await fakePosting(page, true);
+  await open(page, "?plan=alphabet~ask-ai-training-data");
+  await page.locator('input[name="pd-rung"][value="ir"]').check();
+  await page.locator("#egp-acct").scrollIntoViewIfNeeded();
+  await page.locator("#egp-form .eg-me summary").click();
+  await page.fill("#egp-form [name=person_name]", "J. Rivera");
+  await page.locator("#egp-form [name=ok]").check();
+  await page.fill("#egp-acct-quick", "J. Rivera");
+  await page.locator(".eg-do .bd-btn").click();
+  await expect(page.locator(".eg-msg")).toContainText("both your name and a profile link");
+  await page.fill("#egp-form [name=person_url]", "https://example.org/jr");
+  await page.locator(".eg-do .bd-btn").click();
+  await expect(page.locator(".eg-msg")).toContainText("Posted.");
+  await page.locator(".eg-msg a").click();
+  await expect(page.locator("#net-panel")).toContainText("J. Rivera is open to meeting", { timeout: 15000 });
+  await expect(page.locator("#net-panel a.bd-btn")).toHaveAttribute("href", "https://example.org/jr");
+  await expect(page.locator("#eg-loadnote")).toContainText("1 engagement posted here so far");
+  await page.locator("#eg-posted summary").click();
+  await expect(page.locator("#eg-posted li")).toContainText("Reach out");
+  await page.evaluate(() => {
+    location.hash = "#people";
+  });
+  await page.locator('[data-who="open"]').click();
+  await expect(page.locator("#people-count")).toContainText("1 person");
+  await expect(page.locator("#people-table")).toContainText("J. Rivera");
 });
 test("where the project does not allow it, the emailed link is offered", async ({ page }) => {
   await fakePosting(page, false);

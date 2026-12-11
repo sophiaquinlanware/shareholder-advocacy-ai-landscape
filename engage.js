@@ -102,10 +102,31 @@
       scope === "yours" ? `${n} posted by you${draft.length ? `, and ${draft.length} planned but not posted, which only you can see` : ""}.${me() || n ? "" : " Sign in on a post form to see the ones you posted."}`
         : note ? "" : n ? `${n} ${n === 1 ? "engagement" : "engagements"} posted here so far.` : "No engagements posted here yet.",
       "Posted engagements have a dashed edge; proposals already on record are faint."].filter(Boolean).join(" ");
+    drawPosted(scope === "yours" ? yours : posts);
     if (window.peopleRefresh) window.peopleRefresh();
   }
+  // The same posts in words, newest first, so a poster can be found and contacted without hunting for a dot.
+  function drawPosted(list) {
+    const box = document.getElementById("eg-posted");
+    if (!box) return;
+    box.hidden = !list.length;
+    if (!list.length) return;
+    box.querySelector("summary").textContent = `See ${list.length === 1 ? "it" : `all ${list.length}`} as a list`;
+    box.querySelector("ul").innerHTML = list.slice().reverse().map((r) => {
+      const c = coOf(r.company), who = [r.fund_name, `posted by ${r.display_name}`, r.stage].filter(Boolean).join(" · ");
+      return `<li><div class="eg-plan"><p><strong>${esc(c ? c.name : r.company)}: ${esc(r.summary)}</strong><br><span class="ticker">${esc(who)}</span></p>
+        <p class="eg-plan-do">${r.person_url ? `<a class="bd-btn bd-btn-quiet" href="${esc(r.person_url)}" target="_blank" rel="noopener nofollow" aria-label="${esc(`Reach out to ${r.person_name || r.display_name}`)}">Reach out</a>` : ""}<button type="button" class="linklike" data-dot="posted-${esc(r.id)}">Show on the map</button></p></div></li>`;
+    }).join("");
+    box.querySelectorAll("[data-dot]").forEach((b) => b.addEventListener("click", () => showDot(b.dataset.dot)));
+  }
+  // Bring the map into view and open one post on it.
+  function showDot(id) {
+    const g = document.querySelector(".net-graph-wrap");
+    if (g) g.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (window.focusNetworkNode) window.focusNetworkNode(id);
+  }
   // People who chose to add themselves, for the People section.
-  window.POSTED_PEOPLE = () => (rows || []).filter((r) => r.person_name).map((r) => ({
+  window.POSTED_PEOPLE = () => (rows || []).filter((r) => r.person_name && r.person_url).map((r) => ({
     id: "posted-" + r.id, name: r.person_name, org_name: r.fund_name || (r.fund_id ? r.fund_id : "Not affiliated"), title: r.person_title || "",
     ai_focus: `Posted on this site: ${r.summary}`, profile_url: r.person_url, posted: true,
   }));
@@ -129,12 +150,12 @@
           <label>Stage <select name="stage">${STAGES.map((s) => `<option value="${esc(s)}">${esc(s[0].toUpperCase() + s.slice(1))}</option>`).join("")}</select></label>
           <label>Investor shown on the map (optional) <input name="fund" list="${uid}-funds" maxlength="120" placeholder="Blank: no investor shown" autocomplete="off"><datalist id="${uid}-funds">${funds.map((f) => `<option value="${esc(f.label)}"></option>`).join("")}</datalist></label>
         </div>
-        <details class="eg-me"><summary>Add yourself to the People section (optional)</summary>
-          <p class="note">Shown publicly with this engagement and in the People section.</p>
+        <details class="eg-me"><summary>Let other investors reach you (optional)</summary>
+          <p class="note">Lists you in the People section as open to meeting. Your name and link are public, and other investors use the link to contact you.</p>
           <div class="eg-grid">
             <label>Your name <input name="person_name" maxlength="80" autocomplete="name"></label>
             <label>Your title <input name="person_title" maxlength="120" autocomplete="organization-title"></label>
-            <label>Public profile link <input name="person_url" type="url" placeholder="https://" autocomplete="url"></label>
+            <label>Profile link, for example LinkedIn <input name="person_url" type="url" placeholder="https://" autocomplete="url"></label>
           </div></details>
         <label class="bd-check"><input type="checkbox" name="ok"> This describes my own plan or public facts. It contains nothing a company told me in confidence.</label>
       </form>
@@ -181,6 +202,7 @@
       e.preventDefault();
       const p = getPlan(), c = p && coOf(p.co), a = p && askOf(p.ask), st = window.BOARD_LIVE ? window.BOARD_LIVE.state() : {};
       const miss = !c || !a ? "Choose a company and an ask first." : v("summary").length < 10 ? "Say in a sentence what you are asking for."
+        : (v("person_name") || v("person_title") || v("person_url")) && !(v("person_name") && v("person_url")) ? "To let others reach you, add both your name and a profile link, or leave all three boxes blank."
         : v("person_url") && !/^https:\/\//.test(v("person_url")) ? "The profile link should start with https://."
         : !f.elements.ok.checked ? "Tick the box to confirm this contains nothing told to you in confidence."
         : st.quick && !st.name ? window.BOARD_LIVE.nameProblem(typedName())
@@ -196,10 +218,24 @@
           person_name: v("person_name") || null, person_title: v("person_title") || null, person_url: v("person_url") || null,
         });
       } catch (err) { msg.textContent = err.message; return; }
-      if (window.SAVED_PLANS) window.SAVED_PLANS.add({ co: p.co, ask: p.ask, mine: p.mine || "", posted: new Date().toISOString().slice(0, 10) });
-      const say = `Posted. <a href="#mapeng">See it on the map</a>.`;
-      if (msg.isConnected) msg.innerHTML = say;
+      if (window.SAVED_PLANS) window.SAVED_PLANS.add({ co: p.co, ask: p.ask, mine: p.mine || "", posted: new Date().toLocaleDateString("en-CA") });
+      const say = `Posted. <a href="#mapeng" data-seen>See it on the map</a>, where other investors can find it${v("person_url") ? " and reach you" : ""}.`;
       await load(true);
+      const mine = (rows || []).filter((r) => isMine(r) && r.company === c.ticker && r.ask_id === a.id).pop();
+      if (msg.isConnected) {
+        msg.innerHTML = say;
+        // The link opens the map at this post: once the tab and its graph are drawn (tried for up to 8 s).
+        msg.querySelector("[data-seen]").addEventListener("click", () => {
+          if (!mine) return;
+          let n = 0;
+          const go = () => {
+            const g = document.querySelector(".net-graph-wrap");
+            if (shown > 0 && g && g.offsetParent && document.getElementById("eg-loadnote")) setTimeout(() => showDot(`posted-${mine.id}`), 700);
+            else if (n++ < 40) setTimeout(go, 200);
+          };
+          setTimeout(go, 200);
+        });
+      }
     });
     return { follow };
   }
@@ -238,7 +274,8 @@
         <div id="eg-plans"></div></section>
       <div class="eg-filter"><div class="seg" role="group" aria-label="Whose engagements the map shows">
         <button type="button" data-scope="all" aria-pressed="true">Everyone's</button><button type="button" data-scope="yours" aria-pressed="false">Yours</button></div>
-        <p class="ticker" id="eg-loadnote" role="status"></p></div>`;
+        <p class="ticker" id="eg-loadnote" role="status"></p></div>
+      <details class="eg-posted" id="eg-posted" hidden><summary></summary><ul class="eg-plans"></ul></details>`;
     if (back) openKey = back.key;
     el.querySelectorAll("[data-scope]").forEach((b) => b.addEventListener("click", () => {
       scope = b.dataset.scope;
@@ -272,7 +309,8 @@
         if (!el.dataset.built) { el.dataset.built = "1"; build(el); }
         if (!document.querySelector("#eg-plans .eg-slot")) drawPlans();
         // The graph may be drawn after the posts arrive: add them once it exists.
-        load().then(() => { if (shown < 0 || scope === "yours") publish(); });
+        // Posts loaded before this tab was built (after posting from the planner) still need its count and list filled in.
+        load().then(() => { if (shown < 0 || scope === "yours" || !document.getElementById("eg-loadnote").textContent) publish(); });
       });
     },
   };
