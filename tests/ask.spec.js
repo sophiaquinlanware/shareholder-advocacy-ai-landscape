@@ -71,6 +71,25 @@ QUESTIONS.push(
   ],
   ["Which companies have dual-class shares?", ["special class of shares", "Alphabet", "Meta"]],
 );
+// Found by the second review: ranges of years, names joined by "or", and which way a tie between companies runs.
+const customers = data("value_chain").all_ties.filter(
+  (t) => t.from === "broadcom" && /supplies chips|chip supplier/.test(t.type),
+);
+QUESTIONS.push(
+  [
+    "How many proposals were there from 2023 to 2025?",
+    [`${total((p) => p.year >= 2023 && p.year <= 2025)} AI proposals`],
+  ],
+  ["AI proposals 2023-2026", [`${total((p) => p.year >= 2023 && p.year <= 2026)} AI proposals`]],
+  ["Is Microsoft an investor in Anthropic?", ["Microsoft has an equity tie to Anthropic"]],
+  ["What shares does Alphabet hold?", ["Alphabet has an equity tie to", "Anthropic"]],
+  ["Who gets chips from Broadcom?", ["Broadcom supplies", `${new Set(customers.map((t) => t.to)).size} companies`]],
+  ["Which companies have Nvidia as a supplier?", ["Nvidia supplies"]],
+  ["AI laws in California and Texas", ["in California or Texas"]],
+  ["Proposals on child safety or misinformation", ["on child safety or misinformation"]],
+  ["Is the Colorado AI Act in force?", ["in Colorado"]],
+  ["What is the latest AI law?", ["The most recent by recorded date"]],
+);
 // A word the answer can't use must never be dropped quietly: these may show close records, never a direct answer.
 const NOT_DIRECT = [
   "How much of Nvidia’s revenue comes from China?",
@@ -85,6 +104,12 @@ const NOT_DIRECT = [
   "What is Apple’s revenue?",
   "Who enforces the EU AI Act?",
   "How many shares do I need to file a proposal?",
+  "Has Meta ever lost a vote?",
+  "Did Meta support the child safety proposal?",
+  "When was the Amazon proposal filed?",
+  "Do people trust AI?",
+  "Who passed the EU AI Act?",
+  "Who owns Instagram?",
 ];
 const DECLINED = [
   ["How should I vote at Alphabet?", "does not recommend how to vote"],
@@ -111,7 +136,7 @@ test("answers match the data, with a source and a way to open each record", asyn
   for (const [q, has] of QUESTIONS) {
     const said = await ask(page, q);
     for (const h of has) expect(said, q).toContain(plain(h));
-    await expect(page.locator("#ask-say"), q).not.toContainText("Closest matches");
+    await expect(page.locator("#ask-say"), q).not.toContainText(/Closest matches|Not answered/);
     const n = await page.locator(".ask-rec").count();
     if (said.includes("does not answer this")) continue;
     if (!q.startsWith("Which votes")) expect(n, q).toBeGreaterThan(0);
@@ -129,7 +154,7 @@ test("it declines advice and forecasts, and says when the data holds no answer",
   }
   for (const q of UNKNOWN) {
     await ask(page, q);
-    await expect(page.locator(".ask-head"), q).toHaveText("Not in the data");
+    await expect(page.locator(".ask-head"), q).toHaveText(/^(Not in the data|Not answered)$/);
   }
 });
 
@@ -137,7 +162,7 @@ test("a word it can't use stops it from giving a direct answer", async ({ page }
   test.setTimeout(60000);
   for (const q of NOT_DIRECT) {
     await ask(page, q);
-    await expect(page.locator(".ask-head"), q).toHaveText(/^(Closest matches|Not in the data)$/);
+    await expect(page.locator(".ask-head"), q).toHaveText(/^(Closest matches|Not in the data|Not answered)$/);
   }
 });
 

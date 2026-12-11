@@ -6,7 +6,7 @@
   const box = form.querySelector("input"), esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const curly = (s) => esc(String(s).replace(/(\w)'/g, "$1’")); // records mix straight and curly apostrophes
   const FIRST = 5, sleep = (ms) => new Promise((done) => { setTimeout(done, ms); });
-  const HEAD = { none: "Not in the data", declined: "Not something this site answers", closest: "Closest matches" };
+  const HEAD = { none: "Not in the data", unread: "Not answered", declined: "Not something this site answers", closest: "Closest matches" };
 
   // Three files the rest of the site does not load up front, fetched when someone first uses the box.
   let extra = null;
