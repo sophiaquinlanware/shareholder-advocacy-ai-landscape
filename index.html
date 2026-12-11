@@ -62,6 +62,20 @@
       <!-- Written into the page so it paints at once; app.js fills #about-body from the data. -->
         <section class="ab-sec">
           <p class="ab-lede">This site maps who holds power across the AI value chain, so that advocates for responsible AI can see where to act and maximize their impact.</p>
+          <!-- Ask the site (owner, 2026-12-10): ask.js answers from data/, ask-view.js draws it. -->
+          <form id="ask" class="ask" aria-label="Ask the site’s data">
+            <label class="ask-l" for="ask-q">Ask the site’s data</label>
+            <div class="ask-bar"><input id="ask-q" type="text" maxlength="300" autocomplete="off" enterkeyhint="search" aria-describedby="ask-note"><button type="submit" class="ask-btn">Ask</button></div>
+            <p class="ask-note" id="ask-note">Answers are worked out in your browser from this site’s records, each shown with its source. Your question is not sent or saved.</p>
+            <ul class="ask-eg" aria-label="Example questions">
+              <li><button type="button" class="tool" data-ask>Which AI proposals got the most support?</button></li>
+              <li><button type="button" class="tool" data-ask>Who has filed at Alphabet?</button></li>
+              <li><button type="button" class="tool" data-ask>What laws cover deepfakes?</button></li>
+              <li><button type="button" class="tool" data-ask>How much of CoreWeave’s revenue comes from Microsoft?</button></li>
+            </ul>
+            <div id="ask-say" class="ask-say" role="status"></div>
+            <div id="ask-out"></div>
+          </form>
           <ol class="ab-principles">
             <li>The site informs and does not coordinate: it makes no vote recommendations and does not organize investors to act together.</li>
             <li>Nothing on the site is investment, legal or tax advice.</li>
@@ -283,6 +297,8 @@
 <script defer src="planner-docs.js"></script>
 <script defer src="hdrdrag.js"></script>
 <script defer src="netmark.js"></script>
+<script defer src="ask.js"></script>
+<script defer src="ask-view.js"></script>
 <script defer src="app.js"></script>
 <!-- Motion libraries (docs/plans/2026-11-26-motion.md): GSAP, ScrollTrigger and Lenis, pinned. Last in order, so the
      site's own scripts and the heading reveal never wait for them; smooth scrolling starts once the page has loaded. -->
