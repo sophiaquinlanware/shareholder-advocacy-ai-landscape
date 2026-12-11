@@ -35,8 +35,14 @@
 
   // Shared with the Individual investor feed (lenses.js), so the two views word and join votes the same way.
   // index(data) builds the lookups once; row(ix, family, proposalId) returns the summary row or null.
+  // Any other fund: a nonprofit's free database of every US fund's N-PX votes (owner, 2026-12-11). Linked, never copied.
+  const out = (url, text) => `<a href="${url}" target="_blank" rel="noopener" aria-label="${text}${NEW_TAB}">${text}</a>`;
+  const CAS_DATA = out("https://proxydata.org/table", "Center for Active Stewardship’s database");
+  const CAS_AI = out("https://scorecards.proxydata.org/artificial-intelligence-67b2fe0f/results?level=institution", "AI scorecard");
+
   window.FundVotes = {
     LABEL,
+    otherFunds: `Any other US fund: look it up in the ${CAS_DATA} (free, needs a sign-in).`,
     voteText,
     periodFor,
     index(data) {
@@ -161,6 +167,7 @@
       <h2>Fund family votes on AI proposals</h2>
       <p class="intro">Form N-PX votes by ${families.length} fund families on AI proposals at tracked companies, meetings ${esc(longDate(data.first_meeting_covered))} to ${esc(longDate(data.last_meeting_covered))}. Each vote links to its filing. No vote is rated; nothing here suggests how to vote. Not affiliated with any fund shown.</p>
       ${rateHtml}
+      <p class="note fv-other"><strong>Looking for a fund not shown here?</strong> The ${CAS_DATA} holds every US mutual fund and ETF’s Form N-PX votes, on all topics, from July 2023 to June 2026 (free, needs a sign-in). Its ${CAS_AI} compares institutions on AI proposals from 2023 to 2025. The grades there are the Center’s own; this site rates no vote and is not affiliated with it.</p>
       <details class="fv-defs"><summary>How to read the vote table</summary>
       <ul class="steps">
         <li><strong>Split</strong> means the family reported more than one way of voting on that proposal. The numbers count fund records: different funds can vote differently, and a single fund can split its own shares, as pass-through voting programs do.</li>

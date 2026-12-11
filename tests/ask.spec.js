@@ -242,3 +242,19 @@ function plain(s) {
 function cssEscape(id) {
   return id.replace(/[^\w-]/g, "\\$&");
 }
+
+test("nothing sits under the question box until a question is asked", async ({ page }) => {
+  await page.goto("/#about");
+  await expect(page.locator("#ask-q")).toBeVisible();
+  await expect(page.locator("#ask button")).toHaveCount(1);
+  await expect(page.locator("#ask p")).toHaveCount(0);
+});
+
+test("fund votes link to the Center for Active Stewardship for any fund not tracked here", async ({ page }) => {
+  await page.goto("/#feed");
+  await page.locator("#fold-votes > summary").click();
+  const other = page.locator(".fv-other");
+  await expect(other.locator('a[href="https://proxydata.org/table"]')).toBeVisible();
+  await expect(other.locator('a[href^="https://scorecards.proxydata.org/artificial-intelligence"]')).toBeVisible();
+  await expect(other).toContainText("not affiliated");
+});

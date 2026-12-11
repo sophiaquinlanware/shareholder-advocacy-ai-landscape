@@ -691,14 +691,14 @@ function renderFeed() {
     const FV = window.FundVotes;
     if (!voteIx && FV && DATA.fund_votes) voteIx = FV.index(DATA.fund_votes);
     if (!p.meeting_date || p.status !== "voted") return `<p class="note">Fund family votes appear once a proposal has gone to a vote.</p>`;
-    if (!voteIx || !voteIx.usable(p.id)) return `<p class="note">No fund family votes recorded for this proposal yet.</p>`;
+    if (!voteIx || !voteIx.usable(p.id)) return `<p class="note">No fund family votes recorded for this proposal yet. ${FV ? FV.otherFunds : ""}</p>`;
     const items = voteIx.families.map((f) => {
       const r = voteIx.byKey.get(`${f}|${p.id}`);
       if (!r) return `<li><strong>${esc(f)}:</strong> ${FV.coverage(voteIx, f, p.meeting_date) ? "no vote found" : "not checked"}</li>`;
       const u = (r.sources || [])[0];
       return `<li><strong>${esc(f)}:</strong> ${esc(FV.voteText(r))}${u ? src(u, "N-PX") : ""}${r.reviewed ? "" : " <span class=\"note\">(not yet checked by a person)</span>"}</li>`;
     }).join("");
-    return `<h4 class="feed-more-h">How fund families voted</h4><ul class="feed-votes">${items}</ul><p class="note">From SEC Form N-PX. No vote is rated; nothing here suggests how to vote.</p>`;
+    return `<h4 class="feed-more-h">How fund families voted</h4><ul class="feed-votes">${items}</ul><p class="note">From SEC Form N-PX. No vote is rated; nothing here suggests how to vote. ${FV.otherFunds}</p>`;
   }
   function pinRow() {
     document.querySelectorAll("#feed-table tr.hit").forEach((r) => r.classList.remove("hit"));

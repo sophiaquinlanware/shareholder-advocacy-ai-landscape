@@ -22,7 +22,8 @@ test("value chain: line width follows dollars a year on one scale, and a trace l
 }) => {
   await page.goto("/index.html#value-chain");
   await page.waitForLoadState("networkidle");
-  await expect(page.locator("#vc-key .vc-krow").first()).toContainText("Line width: dollars a year");
+  await expect(page.locator("#vc-key .vc-krow").first()).toContainText("orange: sells to it");
+  await expect(page.locator("#vc-key .vc-krow").nth(1)).toContainText("Line width: dollars a year");
   const widths = await page.evaluate(() =>
     [...document.querySelectorAll("#vc-flow path.vc-tie")].map((p) => +p.getAttribute("stroke-width")),
   );

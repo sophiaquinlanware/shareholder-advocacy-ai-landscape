@@ -96,5 +96,4 @@
   }
   form.addEventListener("submit", (e) => { e.preventDefault(); if (matchMedia("(pointer: coarse)").matches) box.blur(); ask(); });
   box.addEventListener("focus", () => load().catch(() => {}), { once: true });
-  form.querySelectorAll("[data-ask]").forEach((b) => b.addEventListener("click", () => { box.value = b.textContent; ask(); }));
 })();

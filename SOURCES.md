@@ -49,6 +49,8 @@ Selection rule, as applied. A company is included when a source shows one of the
 
 **Linked, never copied.** The PRI Resolution Database is the most complete cross-topic list of resolutions. Its terms do not allow republishing its content, so the site links to it and does not copy from it.
 
+The Center for Active Stewardship's proxy voting database (proxydata.org) holds every US fund's Form N-PX votes since July 2023, behind a free sign-in meant to keep scrapers out. The site links to it, and to its AI scorecard, for funds not tracked here. Nothing is copied from it: this site's fund votes are read from the SEC filings themselves, and the scorecard's grades are not shown. Its license allows free republishing with attribution, but not charging for it.
+
 **Rules every row follows.**
 - Every fact links to its source.
 - Anything found automatically is marked "auto-detected, not yet reviewed" until a person confirms it.

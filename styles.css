@@ -1922,9 +1922,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .ask-bar input { flex: 1 1 auto; min-width: 0; box-sizing: border-box; height: 44px; padding: 8px 12px; font: 16px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--control-edge); border-radius: var(--radius); }
 .ask-btn { flex: none; min-width: 72px; height: 44px; padding: 0 18px; font: 500 15px var(--sans); color: #ffffff; background: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius); cursor: pointer; }
 .ask-btn:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
-.ask-note, .ask-read { margin: 6px 0 10px; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
-.ask-eg { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ask-eg .tool { text-align: left; }
+.ask-read { margin: 6px 0 10px; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
 .ask-say:not(:empty) { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); }
 .ask-say p, .ask-line { margin: 0 0 8px; line-height: 1.5; overflow-wrap: anywhere; }
 .ask-say .ask-lead { font-size: 18px; }
