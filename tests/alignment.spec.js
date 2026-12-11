@@ -41,22 +41,22 @@ test("Stakeholder network: research and advocacy group and investor profiles ope
   await page.goto("/index.html#groups");
   await page.waitForLoadState("networkidle");
   await page.locator("#tab-groups .pf-q").fill("METR");
-  await page.locator("#tab-groups .pf-item", { hasText: "METR" }).first().click();
+  await page.locator("#tab-groups .pf-q").press("Enter");
   await expect(page.locator("#tab-groups .pf-card h3")).toHaveText("METR");
   await expect(page.locator("#tab-groups .pf-card")).toContainText(/evaluated/i);
   await page.goto("/index.html#investors");
   await page.waitForLoadState("networkidle");
   await page.waitForFunction(() => !window.MOTION?.gliding?.());
-  await page.locator("#tab-investors .pf-item", { hasText: "Parnassus Investments" }).first().click();
+  await page.locator("#tab-investors .pf-q").fill("Parnassus Investments");
   await expect(page.locator("#tab-investors .pf-card")).toContainText(/engaged directly/i);
 });
 
 test("profiles filter by what each works on within responsible AI", async ({ page }) => {
   await page.goto("/index.html#groups");
   await page.waitForLoadState("networkidle");
-  const all = await page.locator("#tab-groups .pf-item").count();
+  const all = await page.locator("#tab-groups datalist option").count();
   await page.locator("#tab-groups .pf-topic").selectOption("Safety and alignment");
-  const n = await page.locator("#tab-groups .pf-item").count();
+  const n = await page.locator("#tab-groups datalist option").count();
   expect(n).toBeGreaterThan(0);
   expect(n).toBeLessThan(all);
   await page.goto("/index.html#investors");

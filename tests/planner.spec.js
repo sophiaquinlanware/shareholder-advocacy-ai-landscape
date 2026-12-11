@@ -355,7 +355,7 @@ test("the map lists your plans, posts from there, and filters yours or everyone'
   await expect(page.locator("#eg-loadnote")).toContainText("2 planned but not posted, which only you can see");
   // Both companies are on the graph, so both plans are drawn; leaving the tab puts everyone's view back.
   await page.locator("#net-graph").scrollIntoViewIfNeeded(); // the graph draws once it is on screen
-  await expect(page.locator("#net-graph text", { hasText: "planned by you, not posted" })).toHaveCount(2, {
+  await expect(page.locator("#net-graph text", { hasText: ", not posted:" })).toHaveCount(2, {
     timeout: 15000,
   });
   // A frontier lab is left out of the Proposals view, but not out of a plan made there.
@@ -459,11 +459,15 @@ test("an engagement can be posted with a name and no email, where the project al
   await expect(page.locator(".eg-msg")).toContainText("Add the name to show");
   await page.fill("#egp-acct-quick", "J. Rivera");
   await page.locator(".eg-do .bd-btn").click();
-  await expect(page.locator(".eg-msg")).toContainText("Posted.");
+  // Posted: the page is blank again for the next plan (owner, 2026-12-10).
+  await expect(page.locator("#pl-done")).toContainText("Posted.");
+  for (const id of ["#pl-co-q", "#pl-mine-q", "#pl-area"]) await expect(page.locator(id)).toHaveValue("");
+  await expect(page.locator("#pl-after")).toBeHidden();
   const sent = await page.evaluate(() => window.SENT);
   expect(sent.map(([t]) => t)).toEqual(["profiles", "engagements"]);
   expect(sent[1][1]).toMatchObject({ company: "MSFT", ask_id: "ask-dc-water" });
-  await expect(page.locator("#egp-acct")).toContainText("Posting as J. Rivera");
+  await page.selectOption("#pl-area", "physical-footprint");
+  await expect(page.locator("#pl-done")).toBeHidden();
 });
 // Owner, 2026-12-10: someone with the link posts, sees it on the map, and others can reach them.
 test("a post opens on the map, in the list and in People, with a way to reach the poster", async ({ page }) => {
@@ -479,8 +483,7 @@ test("a post opens on the map, in the list and in People, with a way to reach th
   await expect(page.locator(".eg-msg")).toContainText("both your name and a profile link");
   await page.fill("#egp-form [name=person_url]", "https://example.org/jr");
   await page.locator(".eg-do .bd-btn").click();
-  await expect(page.locator(".eg-msg")).toContainText("Posted.");
-  await page.locator(".eg-msg a").click();
+  await page.locator("#pl-done a").click();
   await expect(page.locator("#net-panel")).toContainText("J. Rivera is open to meeting", { timeout: 15000 });
   await expect(page.locator("#net-panel a.bd-btn")).toHaveAttribute("href", "https://example.org/jr");
   await expect(page.locator("#eg-loadnote")).toContainText("1 engagement posted here so far");

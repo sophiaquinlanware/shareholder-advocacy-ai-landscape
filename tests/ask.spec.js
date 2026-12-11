@@ -15,7 +15,7 @@ async function ask(page, q) {
   await page.locator("#ask-q").press("Enter");
   await expect(page.locator("#ask-say")).not.toContainText("Looking through", { timeout: 20000 });
   await expect(page.locator("#ask-say p").first()).toBeVisible();
-  return page.locator("#ask-say").innerText();
+  return plain((await page.locator("#ask-say, #ask-out .ask-line").allInnerTexts()).join("\n"));
 }
 
 // [question, words the answer must hold, words it must not hold]
@@ -110,7 +110,7 @@ test("answers match the data, with a source and a way to open each record", asyn
   test.setTimeout(90000);
   for (const [q, has] of QUESTIONS) {
     const said = await ask(page, q);
-    for (const h of has) expect(said, q).toContain(h);
+    for (const h of has) expect(said, q).toContain(plain(h));
     await expect(page.locator("#ask-say"), q).not.toContainText("Closest matches");
     const n = await page.locator(".ask-rec").count();
     if (said.includes("does not answer this")) continue;
@@ -124,7 +124,7 @@ test("answers match the data, with a source and a way to open each record", asyn
 test("it declines advice and forecasts, and says when the data holds no answer", async ({ page }) => {
   test.setTimeout(60000);
   for (const [q, has] of DECLINED) {
-    expect(await ask(page, q), q).toContain(has);
+    expect(await ask(page, q), q).toContain(plain(has));
     await expect(page.locator(".ask-head"), q).toHaveText("Not something this site answers");
   }
   for (const q of UNKNOWN) {
@@ -161,6 +161,28 @@ test("it works by keyboard alone and opens the record on the site", async ({ pag
   await page.keyboard.press("Enter");
   await expect(page.locator("#tab-feed")).toBeVisible();
   await expect(page.locator(`#feed-table #prop-${cssEscape(ranked[0].id)}`)).toBeInViewport({ timeout: 10000 });
+  // The keyboard follows to the record, and Back returns it to the button it was opened from.
+  await expect(page.locator(`#feed-table #prop-${cssEscape(ranked[0].id)} td`).first()).toBeFocused();
+  await page.goBack();
+  await expect(page.locator(".ask-rec [data-open]").first()).toBeFocused();
+  await expect(page.locator(".ask-rec [data-open]").first()).toBeInViewport();
+});
+
+test("each kind of record opens in its place, with the keyboard on it", async ({ page }) => {
+  test.setTimeout(90000);
+  for (const [q, spot] of [
+    ["microsoft", "#tab-company .co-title"],
+    ["Who does CoreWeave depend on?", "#vc-power-t"],
+    ["What laws cover deepfakes?", "#cz-panel"],
+    ["Who leads stewardship at Parnassus?", "#net-panel h3"],
+    ["Which votes are coming up?", "#tab-upcoming h2"],
+  ]) {
+    await page.goto("/index.html");
+    await ask(page, q);
+    await page.locator(".ask-rec [data-open]").first().press("Enter");
+    await expect(page.locator(spot).first(), q).toBeFocused({ timeout: 10000 });
+    await expect(page.locator(spot).first(), q).toBeInViewport();
+  }
 });
 
 test("an answer fits the page, with no overlapping text", async ({ page }) => {
@@ -188,6 +210,10 @@ test("it says so when the data does not load", async ({ page }) => {
   expect(await ask(page, "Who has filed at Alphabet?")).toContain("did not load");
 });
 
+// Answers are shown with curly apostrophes, whichever kind the record uses.
+function plain(s) {
+  return s.replace(/’/g, "'");
+}
 function cssEscape(id) {
   return id.replace(/[^\w-]/g, "\\$&");
 }

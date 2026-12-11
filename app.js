@@ -286,22 +286,22 @@ function renderCompany() {
   const roleIds = R ? R.list.filter((r) => cos.some((c) => R.roleOf(c) === r.id)).map((r) => r.id) : [];
   const bases = [...new Set(cos.map((c) => c.basis_type).filter(Boolean))].sort();
   // Plain names for why a company is covered (owner, 2026-11-30: "any reason included ... doesn't make sense").
-  // Owner, 2026-12-10: "I don't really get the why it's on the site thing": "Included because" says it plainly.
+  // Owner, 2026-12-10: "this included section is not very clear": named like the filter beside it, "Main reason covered: …".
   const BASIS_LABEL = {
-    "safety commitment": "it signed a public AI safety commitment",
-    "shareholder proposal": "it had an AI shareholder proposal on its ballot",
-    "investor engagement": "investors engaged it on AI",
-    "compute agreement": "it signed a major AI compute or infrastructure deal",
+    "safety commitment": "AI safety commitment",
+    "shareholder proposal": "AI shareholder proposal",
+    "investor engagement": "investor engagement",
+    "compute agreement": "AI compute deal",
   };
   const F = { sector: "", basis: "" };
   el.innerHTML = `
     <h2>Company profiles</h2>
-    <p class="intro">Pick a company to see its AI shareholder proposals and how they ended, its next annual meeting and filing deadline, who has filed there, its ties to AI labs, why it is included, and what it takes to file a proposal there. Search for any company, or narrow the list with the two filters.</p>
+    <p class="intro">Pick a company to see its AI shareholder proposals and how they ended, its next annual meeting and filing deadline, who has filed there, its ties to AI labs, the main reason this site covers it, and what it takes to file a proposal there. Search for any company, or narrow the list with the two filters.</p>
     <div class="net-controls co-controls">
       <input type="search" id="co-q" list="co-list" autocomplete="off" aria-label="Search any company"><datalist id="co-list"></datalist>
       <select id="co-pick" class="visually-hidden" aria-hidden="true" tabindex="-1"></select>
       ${roleIds.length ? `<select id="co-role" aria-label="Main role in AI"><option value="">Main role in AI: any</option>${roleIds.map((r) => `<option value="${esc(r)}">Main role in AI: ${esc(R.label(r))}</option>`).join("")}</select>` : ""}
-      ${bases.length ? `<select id="co-basis" aria-label="Why the company is included"><option value="">Included for any reason</option>${bases.map((s) => `<option value="${esc(s)}">Included because ${esc(BASIS_LABEL[s] || s)}</option>`).join("")}</select>` : ""}
+      ${bases.length ? `<select id="co-basis" aria-label="Main reason this site covers the company"><option value="">Main reason covered: any</option>${bases.map((s) => `<option value="${esc(s)}">Main reason covered: ${esc(BASIS_LABEL[s] || s)}</option>`).join("")}</select>` : ""}
     </div>
     <p class="count-line" id="co-count" aria-live="polite"></p>
     <div id="co-body" aria-live="polite"></div>`;
@@ -750,7 +750,7 @@ const symbolName = (shape) => ({ circle: "symbolCircle", square: "symbolSquare",
 // and the owner's note where the owner chose to include a company.
 function whyIncluded(c) {
   if (!c.engagement_basis || !c.engagement_basis.text) return "";
-  return `<p class="status-note"><strong>Included because${c.basis_type ? ` (${esc(c.basis_type)})` : ""}:</strong> ${esc(c.engagement_basis.text)}${src(c.engagement_basis.url)}${c.source_note ? ` <span class="ticker">${esc(c.source_note)}</span>` : ""}</p>${c.owner_choice_note ? `<p class="status-note">${esc(c.owner_choice_note)}</p>` : ""}`;
+  return `<p class="status-note"><strong>Main reason covered${c.basis_type ? ` (${esc(c.basis_type)})` : ""}:</strong> ${esc(c.engagement_basis.text)}${src(c.engagement_basis.url)}${c.source_note ? ` <span class="ticker">${esc(c.source_note)}</span>` : ""}</p>${c.owner_choice_note ? `<p class="status-note">${esc(c.owner_choice_note)}</p>` : ""}`;
 }
 // Shareholder route: the route and its source; with no route, the data's note says why
 // (notes that start "source pending" are shown in the source-pending style).

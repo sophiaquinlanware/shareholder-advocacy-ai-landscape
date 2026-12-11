@@ -1418,14 +1418,9 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 .tp-gov { font-size: 13px; }
 .tab-row.spread { justify-content: space-between; flex-wrap: nowrap; }
 /* Investor and research-group profiles: a searchable list beside the chosen profile. */
-.pf-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
-.pf-controls input { flex: 1 1 260px; }
-.pf-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; align-items: start; }
-@media (max-width: 899px) { .pf-wrap { grid-template-columns: 1fr; } }
-.pf-list { list-style: none; padding: 0; margin: 0; max-height: 70vh; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-.pf-list li { padding: 6px 10px; border-bottom: 1px solid var(--line); }
-.pf-item[aria-current="true"] { color: #c2410c; font-weight: 500; }
-.pf-card { padding: 14px 16px; position: sticky; top: 64px; }
+.pf-controls { margin: 8px 0 12px; }
+.pf-card.card { margin-top: 12px; padding: 14px 16px; }
+.pl-done { margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--blue); background: var(--bg); }
 .pf-quote { color: var(--ink-soft); font-size: 13px; }
 /* Header art: mesh points can be dragged to reshape the mountains (hdrdrag.js). A wide transparent stroke makes the
    small points easy to catch; the rest of the art still lets clicks through. */
@@ -1922,26 +1917,30 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .vc-band { width: 100vw; margin-left: calc(50% - 50vw); background: var(--surface); position: relative; }
 /* Ask the site (owner, 2026-12-10): the question box on the Principles page and its answer. */
 .ask { max-width: 80ch; margin: 0 0 var(--s-5); }
-.ask-l { display: block; margin: 0 0 6px; font-size: 16px; font-weight: 600; }
+.ask-l { display: block; margin: 0 0 6px; font-size: 16px; font-weight: 500; }
 .ask-bar { display: flex; gap: 8px; }
 .ask-bar input { flex: 1 1 auto; min-width: 0; box-sizing: border-box; height: 44px; padding: 8px 12px; font: 16px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--control-edge); border-radius: var(--radius); }
-.ask-btn { flex: none; min-width: 72px; height: 44px; padding: 0 18px; font: 600 15px var(--sans); color: #ffffff; background: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius); cursor: pointer; }
-.ask-btn:focus-visible { outline-offset: 2px; }
+.ask-btn { flex: none; min-width: 72px; height: 44px; padding: 0 18px; font: 500 15px var(--sans); color: #ffffff; background: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius); cursor: pointer; }
+.ask-btn:focus-visible { outline-color: var(--ink); outline-offset: 2px; }
 .ask-note, .ask-read { margin: 6px 0 10px; font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
 .ask-eg { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .ask-eg .tool { text-align: left; }
 .ask-say:not(:empty) { margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); }
-.ask-say p { margin: 0 0 8px; line-height: 1.5; overflow-wrap: anywhere; }
+.ask-say p, .ask-line { margin: 0 0 8px; line-height: 1.5; overflow-wrap: anywhere; }
 .ask-say .ask-lead { font-size: 18px; }
-.ask-head { margin: 0 0 6px; font-size: 15px; }
-.ask-h { margin: var(--s-3) 0 0; font-size: 15px; }
+.ask-head { margin: 0 0 6px; font-size: 17px; }
+.ask-h { margin: var(--s-3) 0 0; font-size: 17px; }
 .ask-recs { margin: 8px 0 12px; padding: 0; list-style: none; }
 .ask-rec { padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .ask-rec p { margin: 0 0 4px; }
 .ask-kind { font-size: 12px; color: var(--ink-soft); }
-.ask-t { font-weight: 600; line-height: 1.4; }
+.ask-t { font-weight: 500; line-height: 1.4; }
 .ask-f, .ask-more { font-size: 14px; line-height: 1.45; }
 .ask-more { margin: 4px 0; } .ask-more summary { cursor: pointer; } .ask-more .ask-f { margin-top: 4px; }
 .ask-rec .ask-go { margin: 8px 0 0; }
 .ask-go .src { white-space: normal; }
-@media (max-width: 640px) { .ask-say .ask-lead { font-size: 16px; } .ask .tool { min-height: 36px; } }
+@media (max-width: 640px) { .ask-say .ask-lead { font-size: 16px; } .ask .tool { min-height: 44px; } .ask-more summary { padding: 10px 0; } .ask-go .src { display: inline-block; padding: 10px 0; } }
+
+
+/* Room between the value chain's key and its chart (owner, 2026-12-10). */
+#tab-value-chain .vc-band { margin-top: 44px; }

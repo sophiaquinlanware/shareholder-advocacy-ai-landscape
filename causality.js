@@ -145,12 +145,19 @@
       : (d) => left + 20 + (W - left - 40 - RPAD) * ((d - t0) / span) ** 1.8;
     // Spread events that land close together in the same lane so they don't overlap (offsets from the lane's
     // middle), then size each lane to its tallest stack, so a busy lane grows instead of spilling into the next.
-    // The labs' lane stacks closer and is sized to its stack's real top and bottom (owner, 2026-12-10: shorter chart).
+    // The labs' lane is as short as the public's (owner, 2026-12-10: "as small as the other smaller sections like the
+    // public"): its events sit in three close rows, each taking the row with the most room.
     const tight = (lane) => lane === "labs" && !C.fitIds;
     const placed = [];
     ev.sort((a, b) => (a.date < b.date ? -1 : 1)).forEach((e) => {
       const x0 = xr(new Date(e.date));
-      const gap = tight(e.lane) ? 28 : 36;
+      if (tight(e.lane)) {
+        const room = (off) => Math.min(1e6, ...placed.filter((p) => p.lane === e.lane && p.off === off).map((p) => Math.abs(p.x - x0)));
+        const rows = [0, 17, -17], off = rows.find((o) => room(o) >= 17) ?? rows.slice().sort((a, b) => room(b) - room(a))[0];
+        e._x = x0; e._off = off; placed.push({ lane: e.lane, x: x0, off });
+        return;
+      }
+      const gap = 36;
       let off = 0, k = 0;
       while (placed.some((p) => p.lane === e.lane && Math.abs(p.x - x0) < 22 && Math.abs(p.off - off) < gap - 2)) { k++; off = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * gap; }
       e._x = x0; e._off = off; placed.push({ lane: e.lane, x: x0, off });
@@ -158,10 +165,10 @@
     // Owner, 2026-11-28/29: spread the lines further apart (36px between stacked events, roomier lanes).
     // The public's lane, the last and sparsest, is squeezed (owner, 2026-12-10: "squish the public section a little").
     const offs = (lane) => placed.filter((p) => p.lane === lane).map((p) => p.off);
-    const laneHs = lanes.map((l) => tight(l.key) ? Math.max(90, Math.max(...offs(l.key)) - Math.min(...offs(l.key)) + 60) : Math.max(l.key === lanes.at(-1).key && !C.fitIds ? 62 : 110, 2 * Math.max(0, ...offs(l.key).map(Math.abs)) + 64));
+    const laneHs = lanes.map((l) => tight(l.key) ? 68 : Math.max(l.key === lanes.at(-1).key && !C.fitIds ? 62 : 110, 2 * Math.max(0, ...offs(l.key).map(Math.abs)) + 64));
     const laneTop = (i) => top + laneHs.slice(0, i).reduce((a, b) => a + b, 0);
     const H = laneTop(lanes.length) + 10;
-    const laneY = (k) => { const i = Math.max(0, lanes.findIndex((l) => l.key === k)); const mid = tight(k) ? (Math.max(...offs(k)) + Math.min(...offs(k))) / 2 - 4 : 0; return laneTop(i) + laneHs[i] / 2 - mid; };
+    const laneY = (k) => { const i = Math.max(0, lanes.findIndex((l) => l.key === k)); return laneTop(i) + laneHs[i] / 2; };
     ev.forEach((e) => { e._y = laneY(e.lane) + e._off; });
     const byId = new Map(ev.map((e) => [e.id, e]));
 
@@ -228,7 +235,7 @@
 
     C.nodeSel = svg.append("g").selectAll("g").data(ev).join("g").attr("transform", (e) => `translate(${e._x},${e._y})`)
       .style("cursor", "pointer").on("click", (evt, e) => select(e.id));
-    const rOf = (e) => 5 + Math.min(5, C.links.filter((l) => l.from === e.id || l.to === e.id).length);
+    const rOf = (e) => 5 + Math.min(tight(e.lane) ? 2 : 5, C.links.filter((l) => l.from === e.id || l.to === e.id).length);
     C.nodeSel.each(function (e) { mark(d3.select(this), statusOf(e), rOf(e)); });
     C.nodeSel.append("title").text((e) => `${evDate(e)}: ${e.title}`);
     C.labelSel = C.nodeSel.append("text").text((e) => (e.title.length > 34 ? e.title.slice(0, 33) + "…" : e.title))
@@ -300,7 +307,8 @@
     if (!C.nodeSel) return;
     const hi = C.highlight, sel = C.selected;
     C.nodeSel.attr("opacity", (e) => (!hi || hi.has(e.id) ? 1 : 0.15));
-    C.linkSel.attr("stroke-opacity", (l) => (!hi ? 0.55 : hi.has(l.from) && hi.has(l.to) ? 1 : 0.06));
+    C.linkSel.attr("stroke-opacity", (l) => (!hi ? 0.55 : hi.has(l.from) && hi.has(l.to) ? 1 : 0.5))
+      .attr("opacity", (l) => (!hi || (hi.has(l.from) && hi.has(l.to)) ? 1 : 0.08)); // opacity, so arrowheads fade with their lines
     C.nodeSel.selectAll(".cz-pick").remove();
     keyPaint();
     // The chain's lines light up in orange, arrows too (owner, 2026-12-09: "so it's more obvious where the lines go and
@@ -317,43 +325,68 @@
     }
     const direct = new Set(C.links.filter((l) => l.from === sel || l.to === sel).flatMap((l) => [l.from, l.to]));
     const rank = (e) => (e.id === sel ? 0 : direct.has(e.id) ? 1 : 2);
-    // Labels go on a layer above every event, at the first of four positions (right, left, above, below) that
-    // covers no other label and no event mark; a label with no clear position is left to its tooltip.
+    // Labels go on a layer above every event (owner, 2026-12-10: "make sure it's all legible when you click on
+    // things"): full titles, wrapped, on a white panel. Each takes the nearest spot that covers no other label, no event
+    // of the chain and as little of its lines as possible, inside the part of the chart on screen; a label that has to
+    // sit further away gets a thin line back to its event.
     C.labelSel.attr("opacity", 0);
-    const svg = d3.select(C.nodeSel.node().ownerSVGElement);
+    const svgN = C.nodeSel.node().ownerSVGElement, svg = d3.select(svgN);
     svg.selectAll("g.cz-top").remove();
     const top = svg.append("g").attr("class", "cz-top").style("pointer-events", "none");
-    const marks = C.nodeSel.filter((e) => hi.has(e.id)).data().map((e) => ({ x0: e._x - 9, x1: e._x + 9, y0: e._y - 9, y1: e._y + 9 }));
-    const hit = (b, list) => list.some((p) => b.x0 < p.x1 && p.x0 < b.x1 && b.y0 < p.y1 && p.y0 < b.y1);
+    const lit = C.nodeSel.filter((e) => hi.has(e.id)).data();
+    const H = Number(svgN.getAttribute("height")), W = Number(svgN.getAttribute("width"));
+    const sc = document.querySelector("#tab-causality .cz-scroll"), vx0 = sc ? sc.scrollLeft : 0, vx1 = sc ? vx0 + sc.clientWidth : W;
+    const hit = (p, q) => p.x0 < q.x1 && q.x0 < p.x1 && p.y0 < q.y1 && q.y0 < p.y1;
+    const marks = lit.map((e) => ({ id: e.id, x0: e._x - 13, x1: e._x + 11, y0: e._y - 11, y1: e._y + 11 }));
+    // Points along the chain's lines, so a label can keep clear of them.
+    const pts = [];
+    C.linkSel.filter((l) => hi.has(l.from) && hi.has(l.to)).each(function () {
+      const n = this.getTotalLength();
+      for (let d = 0; d <= n; d += 9) { const p = this.getPointAtLength(d); pts.push([p.x, p.y]); }
+    });
+    const probe = top.append("text").attr("visibility", "hidden");
+    const wrap = (t, size, weight, max) => {
+      probe.attr("font-size", size).attr("font-weight", weight);
+      const wide = (x) => probe.text(x).node().getComputedTextLength();
+      const lines = [""];
+      t.split(" ").forEach((w) => { const x = lines.at(-1) ? `${lines.at(-1)} ${w}` : w; if (lines.at(-1) && wide(x) > max) lines.push(w); else lines[lines.length - 1] = x; });
+      return { lines, w: Math.max(...lines.map(wide)) };
+    };
+    // How far a box is from a point, and whether the line from an event to its label would cross something.
+    const gapTo = (b, x, y) => Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.y0 - y, 0, y - b.y1));
+    const edge = (b, e) => [Math.max(b.x0, Math.min(e._x, b.x1)), Math.max(b.y0, Math.min(e._y, b.y1))];
+    const crosses = (b, e, boxes) => { const [x, y] = edge(b, e); return boxes.some((q) => [0.25, 0.5, 0.75, 0.95].some((t) => hit(q, { x0: e._x + t * (x - e._x) - 1, x1: e._x + t * (x - e._x) + 1, y0: e._y + t * (y - e._y) - 1, y1: e._y + t * (y - e._y) + 1 }))); };
     const placed = [];
-    const probe = top.append("text").attr("font-size", 11).attr("visibility", "hidden");
-    const evs = C.nodeSel.filter((e) => hi.has(e.id)).data().slice().sort((a, b) => rank(a) - rank(b));
-    for (const e of evs) {
-      const isSel = e.id === sel;
-      const txt = e.title.length > 40 ? e.title.slice(0, 39) + "…" : e.title;
-      probe.attr("font-size", isSel ? 12 : 11).attr("font-weight", isSel ? 600 : 400).text(txt);
-      const w = probe.node().getComputedTextLength(), h = isSel ? 13 : 12;
-      const spots = [
-        { x: e._x + 12, y: e._y + 4, anchor: "start" },
-        { x: e._x - 12, y: e._y + 4, anchor: "end" },
-        { x: e._x, y: e._y - 13, anchor: "middle" },
-        { x: e._x, y: e._y + 20, anchor: "middle" },
-      ];
-      const own = { x0: e._x - 9, x1: e._x + 9, y0: e._y - 9, y1: e._y + 9 };
-      const others = marks.filter((m) => !(m.x0 === own.x0 && m.y0 === own.y0));
-      let chosen = null;
-      for (const sp of spots) {
-        const x0 = sp.anchor === "start" ? sp.x : sp.anchor === "end" ? sp.x - w : sp.x - w / 2;
-        const b = { x0: x0 - 2, x1: x0 + w + 2, y0: sp.y - h + 2, y1: sp.y + 3 };
-        if (!hit(b, placed) && !hit(b, others)) { chosen = { ...sp, b }; break; }
+    for (const e of lit.slice().sort((a, b) => rank(a) - rank(b) || a._x - b._x)) {
+      const isSel = e.id === sel, size = isSel ? 14 : 13, lh = size + 3, weight = isSel ? 600 : 400;
+      const onScreen = e._x > vx0 && e._x < vx1, lo = (onScreen ? vx0 : 0) + 4, up = (onScreen ? vx1 : W) - 4;
+      const reach = rank(e) < 2 ? 260 : 120; // how far a label may sit from its event
+      let best = null;
+      for (const max of [210, 150]) {
+        const t = wrap(e.title, size, weight, max), w = t.w + 10, h = t.lines.length * lh + 6;
+        for (let d = 0; d <= reach && !(best && best.cost < d); d += 14) {
+          const spots = [[e._x + 15 + d, e._y - h / 2], [e._x - 17 - d - w, e._y - h / 2], [e._x - w / 2, e._y - 15 - h - d], [e._x - w / 2, e._y + 15 + d],
+            [e._x + 12, e._y - 12 - h - d], [e._x + 12, e._y + 12 + d], [e._x - 12 - w, e._y - 12 - h - d], [e._x - 12 - w, e._y + 12 + d]];
+          for (const [x, y] of spots) {
+            const b = { x0: x, x1: x + w, y0: y, y1: y + h };
+            if (b.x0 < lo || b.x1 > up || b.y0 < 24 || b.y1 > H - 2) continue;
+            if (placed.some((p) => hit(p, b)) || marks.some((m) => m.id !== e.id && hit(m, b))) continue;
+            // A label nearer to another event than to its own would be read as that event's.
+            const own = gapTo(b, e._x, e._y), other = Math.min(1e6, ...lit.filter((m) => m !== e).map((m) => gapTo(b, m._x, m._y)));
+            const cost = d + ((own > 20 ? other < 16 : other < own + 8) ? 500 : 0) + (crosses(b, e, placed.concat(marks.filter((m) => m.id !== e.id))) ? 60 : 0) + 9 * pts.filter(([px, py]) => px > b.x0 && px < b.x1 && py > b.y0 && py < b.y1).length + (max < 210 ? 6 : 0);
+            if (!best || cost < best.cost) best = { cost, d, b, t };
+          }
+        }
       }
-      if (!chosen) continue;
-      placed.push(chosen.b);
-      top.append("text").attr("x", chosen.x).attr("y", chosen.y).attr("text-anchor", chosen.anchor)
-        .attr("font-size", isSel ? 12 : 11).attr("font-weight", isSel ? 600 : 400)
-        .attr("fill", isSel ? PICK : cssVar("--ink"))
-        .attr("stroke", cssVar("--surface")).attr("stroke-width", 4).attr("stroke-linejoin", "round").attr("paint-order", "stroke")
-        .text(txt);
+      if (!best) continue; // left to its tooltip and the list beside the chart
+      const { b, t } = best, [lx, ly] = edge(b, e);
+      placed.push({ x0: b.x0 - 3, x1: b.x1 + 3, y0: b.y0 - 3, y1: b.y1 + 3 });
+      if (gapTo(b, e._x, e._y) > 20) top.insert("line", ":first-child").attr("x1", e._x).attr("y1", e._y).attr("x2", lx).attr("y2", ly)
+        .attr("stroke", cssVar("--ink-soft")).attr("stroke-width", 0.8);
+      top.append("rect").attr("x", b.x0).attr("y", b.y0).attr("width", b.x1 - b.x0).attr("height", b.y1 - b.y0).attr("rx", 3)
+        .attr("fill", cssVar("--surface")).attr("fill-opacity", 0.94).attr("stroke", isSel ? PICK : cssVar("--line")).attr("stroke-width", isSel ? 1.2 : 0.8);
+      const text = top.append("text").attr("class", "cz-label").attr("font-size", size).attr("font-weight", weight).attr("fill", isSel ? PICK : cssVar("--ink"));
+      t.lines.forEach((x, i) => text.append("tspan").attr("x", b.x0 + 5).attr("y", b.y0 + 3 + lh * (i + 0.78)).text(x));
     }
     probe.remove();
   }
@@ -375,6 +408,9 @@
     } else if (C.fitIds) { C.fitIds = null; draw(); }
     // The chain lights up on the full timeline; the chain-only view and its button stay off (code kept: set fitOn).
     if (fit) { fit.hidden = !C.fitOn || C.highlight.size <= 1; fit.textContent = C.fitIds ? "Show the full timeline" : "Fit this chain on screen"; fit.setAttribute("aria-pressed", String(!!C.fitIds)); }
+    // An event opened from the list, or near an edge, is brought into view so its label and neighbours can be read.
+    const at = C.nodeSel && C.nodeSel.data().find((x) => x.id === id), win = document.querySelector("#tab-causality .cz-scroll");
+    if (at && win && (at._x < win.scrollLeft + 60 || at._x > win.scrollLeft + win.clientWidth - 60)) win.scrollLeft = at._x - win.clientWidth / 2;
     apply();
     const name = (i) => (C.events.find((x) => x.id === i) || {}).title || i;
     const ins = C.links.filter((l) => l.to === id).map((l) => `<li><button class="linklike" data-ev="${esc(l.from)}">${esc(name(l.from))}</button> <span class="ticker">${esc(rel(l.type))}</span><br>${esc(l.explanation || "")} ${link(l.source_url)}</li>`).join("");

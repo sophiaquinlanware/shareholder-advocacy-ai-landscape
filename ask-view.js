@@ -4,6 +4,7 @@
   const form = document.getElementById("ask"), out = document.getElementById("ask-out"), say = document.getElementById("ask-say");
   if (!form || !out || !window.ASK) return;
   const box = form.querySelector("input"), esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const curly = (s) => esc(String(s).replace(/(\w)'/g, "$1’")); // records mix straight and curly apostrophes
   const FIRST = 5, sleep = (ms) => new Promise((done) => { setTimeout(done, ms); });
   const HEAD = { none: "Not in the data", declined: "Not something this site answers", closest: "Closest matches" };
 
@@ -29,20 +30,22 @@
   function record(r, i) {
     const links = r.sources.map(link).join("");
     const rest = r.facts.slice(2);
-    return `<li class="ask-rec"${i >= FIRST ? " hidden" : ""}><p class="ask-kind">${esc(r.type)}</p><p class="ask-t" id="ask-t${i}" tabindex="-1">${esc(r.title)}</p>
+    return `<li class="ask-rec"${i >= FIRST ? " hidden" : ""}><p class="ask-kind">${esc(r.type)}</p><p class="ask-t" id="ask-t${i}" tabindex="-1">${curly(r.title)}</p>
       ${r.facts.slice(0, 2).map((f) => `<p class="ask-f">${esc(f)}</p>`).join("")}
       ${r.tags.map((t) => `<p class="ask-f unverified">${esc(t[0].toUpperCase() + t.slice(1))}</p>`).join("")}
       ${rest.length ? `<details class="ask-more"><summary>More on this record<span class="visually-hidden">: ${esc(r.title)}</span></summary>${rest.map((f) => `<p class="ask-f">${esc(f)}</p>`).join("")}</details>` : ""}
       <p class="ask-go"><button type="button" class="tool" data-open="${i}" aria-describedby="ask-t${i}">${esc(r.open.label)}</button>${links || (r.type === "Page" || r.type === "Effect of AI" ? "" : ` <span class="unverified">source pending</span>`)}</p></li>`;
   }
   function draw(a) {
-    out.innerHTML = `${a.read ? `<p class="ask-read">Read as: ${esc(a.read)}</p>` : ""}
-      ${a.records.length ? `<h3 class="ask-h">${a.records.length === 1 ? "The record behind this" : `The ${a.records.length} records behind this`}</h3><ul class="ask-recs">${a.records.map(record).join("")}</ul>` : ""}
-      ${a.records.length > FIRST ? `<button type="button" class="tool" id="ask-all">Show all ${a.records.length}</button>` : ""}`;
-    say.innerHTML = `${HEAD[a.kind] ? `<h3 class="ask-head">${HEAD[a.kind]}</h3>` : ""}${a.lines.map((l, i) => `<p${i ? "" : ' class="ask-lead"'}>${esc(l)}</p>`).join("")}`;
-    // On a phone the answer starts below the fold, so bring it up; on a desktop it is already in view.
-    if (say.getBoundingClientRect().top > innerHeight * 0.75) window.MOTION.glide(say, { block: "start" });
-    out.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => open(a.records[b.dataset.open].open)));
+    // The status line is read aloud whole, so it holds only the first sentence and the count; the rest follows in `out`.
+    const n = a.records.length;
+    say.innerHTML = `${HEAD[a.kind] ? `<h3 class="ask-head">${HEAD[a.kind]}</h3>` : ""}<p class="ask-lead">${curly(a.lines[0] || "")}</p>${n ? `<span class="visually-hidden">${n} ${n === 1 ? "record" : "records"} below.</span>` : ""}`;
+    out.innerHTML = `${a.lines.slice(1).map((l) => `<p class="ask-line">${curly(l)}</p>`).join("")}${a.read ? `<p class="ask-read">Read as: ${esc(a.read)}</p>` : ""}
+      ${n ? `<h3 class="ask-h">${a.kind === "answer" ? (n === 1 ? "The record behind this" : `The ${n} records behind this`) : n === 1 ? "The record below is for reference" : `${n} records for reference`}</h3><ul class="ask-recs">${a.records.map(record).join("")}</ul>` : ""}
+      ${n > FIRST ? `<button type="button" class="tool" id="ask-all">Show all ${n}</button>` : ""}`;
+    // An answer that starts low on the screen is brought up with its question box, so both are in view.
+    if (say.getBoundingClientRect().top > innerHeight * 0.75) window.MOTION.glide(form, { block: "start", duration: 0.6 });
+    out.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { opened = b; open(a.records[b.dataset.open].open); }));
     const all = document.getElementById("ask-all");
     if (all) all.addEventListener("click", () => {
       out.querySelectorAll(".ask-rec[hidden]").forEach((li) => { li.hidden = false; });
@@ -53,17 +56,29 @@
 
   // ---------- Opening a record where it lives on the site ----------
   const when = async (find, then) => { for (let i = 0; i < 40; i += 1) { const x = find(); if (x) { then(x); return; } await sleep(100); } };
+  // Opening a tab puts the keyboard on the tab's button, so once the record is drawn it is moved to the record itself.
+  const land = (find) => setTimeout(() => when(find, (el) => { if (el.tabIndex < 0) el.tabIndex = -1; el.focus({ preventScroll: true }); window.MOTION.glide(el, { block: "nearest" }); }), 450);
+  const shown = (...sels) => () => { for (const s of sels) { const el = [...document.querySelectorAll(s)].find((x) => x.offsetParent); if (el) return el; } return null; };
   function open(o) {
-    if (o.how === "company") window.LENS_CTX.openCompany(o.id);
-    else if (o.how === "node") { window.showTab("network", true); setTimeout(() => window.focusNetworkNode(o.id), 400); }
-    else if (o.how === "event") { window.showTab("causality", true); when(() => window.czOpen, (go) => go(o.id)); }
-    else if (o.how === "power") { window.showTab("value-chain", true); when(() => document.getElementById("vc-power"), (el) => el.scrollIntoView({ block: "start" })); }
+    if (o.how === "company") { window.LENS_CTX.openCompany(o.id); land(shown("#tab-company .co-title")); }
+    else if (o.how === "node") { window.showTab("network", true); setTimeout(() => { window.focusNetworkNode(o.id); land(shown("#net-panel h3", "#net-panel")); }, 400); }
+    else if (o.how === "event") { window.showTab("causality", true); when(() => window.czOpen, (go) => { go(o.id); land(shown("#cz-panel")); }); }
+    else if (o.how === "power") { window.showTab("value-chain", true); when(shown("#vc-power"), (el) => { el.scrollIntoView({ block: "start" }); land(shown("#vc-power-t")); }); }
     else if (o.how === "proposal") {
       window.filterFeedCompany(o.company);
       window.showTab("feed", true);
-      when(() => document.querySelector(`#feed-table #${CSS.escape(`prop-${o.id}`)} td`), (td) => { td.click(); setTimeout(() => window.MOTION.glide(td, { block: "center" }), 400); });
-    } else window.showTab(o.id, true);
+      const cell = () => document.querySelector(`#feed-table #${CSS.escape(`prop-${o.id}`)} td`);
+      when(cell, (td) => { td.click(); setTimeout(() => window.MOTION.glide(cell(), { block: "center" }), 400); land(cell); });
+    } else { window.showTab(o.id, true); land(shown(`#tab-${o.id} h2`, `#tab-${o.id} h3`, `#tab-${o.id}`)); }
   }
+  // The browser's Back button returns to the same "Open" button, so checking several records keeps its place.
+  let opened = null;
+  window.addEventListener("popstate", () => setTimeout(() => {
+    if (!opened || !opened.offsetParent) return;
+    opened.focus({ preventScroll: true });
+    window.MOTION.glide(opened, { block: "center" });
+    opened = null;
+  }, 450));
 
   let turn = 0;
   async function ask() {

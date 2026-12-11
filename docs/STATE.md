@@ -212,7 +212,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Owner actions
 
-- **Map your engagement:** posting works on the live site (three posts by "Practice example", 2026-12-10, for the owner's demo: Alphabet, Anthropic, Microsoft). Remove them after the demo in Supabase > Table Editor > engagements.
+- **Map your engagement:** posting works on the live site (three posts named DEMO, 2026-12-10, for the owner's demo: Alphabet, Anthropic, Microsoft). Remove them after the demo in Supabase > Table Editor > engagements.
 - **Before inviting forecasters beyond a small pilot:** have counsel look at the Prediction board (spec's coordination risk: proxy solicitation and "group" rules).
 - **SEC question:** enter its result by hand in `data/forecast-resolutions.json` (with `source_url`, and `decided` if the vote comes before forecasts close on December 31, 2026); both if/then questions wait on it.
 - Confirm or change the Lighthouse bar (ADR 0002).

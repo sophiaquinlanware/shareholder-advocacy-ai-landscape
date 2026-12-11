@@ -508,6 +508,8 @@
     if (write) window.WORK.setPlan(S);
     const kept = document.getElementById("pl-kept");
     if (kept) kept.hidden = !(S.co || S.ask || S.area || S.mine);
+    const done = document.getElementById("pl-done");
+    if (done && (S.co || S.ask || S.area || S.mine)) done.hidden = true; // the next plan is under way
     if (write) try {
       const q = new URLSearchParams(location.search);
       q.delete("plan");
@@ -638,6 +640,7 @@
         <label>3. Effect of AI to act on <select id="pl-area"><option value="">Choose an effect</option>${(window.EFFECT_AREAS || []).map(([id, l]) => `<option value="${esc(id)}">${esc(l)}</option>`).join("")}</select></label>
         <label id="pl-ask-l" hidden>The ask <span class="pl-hint">(what you want the company to do)</span> <select id="pl-ask"></select></label>
       </div>
+      <p id="pl-done" class="pl-done" role="status" tabindex="-1" hidden></p>
       <p id="pl-kept" class="ticker" hidden>Your work is saved in this browser as you go. <button type="button" class="linklike" id="pl-fresh">Start a new plan</button></p>
       <p id="pl-status" class="visually-hidden" role="status"></p>
       <div id="pl-out"></div>
@@ -741,6 +744,18 @@
       try { if (S.co && S.ask) sessionStorage.setItem("sim-open", JSON.stringify(window.SAVED_PLANS.code(S))); } catch (e) { /* opens the list */ }
     });
     if (window.ENGAGE) postForm = window.ENGAGE.postForm(document.getElementById("pl-post"), "egp", () => ({ co: S.co, ask: S.ask, mine: S.mine }));
+    // Posted: the plan is kept in Your plans, and the page goes back to blank for the next one (owner, 2026-12-10).
+    document.addEventListener("engagementposted", (e) => {
+      if (`${S.co}~${S.ask}` !== e.detail.key) return;
+      Object.assign(S, { co: "", ask: "", mine: "", area: "" });
+      visit.set(MINE, "");
+      if (postForm) postForm.reset();
+      sync();
+      const done = document.getElementById("pl-done");
+      e.detail.tell(done);
+      done.hidden = false;
+      if (done.offsetParent) { done.focus({ preventScroll: true }); document.querySelector("#tab-planner h2").scrollIntoView({ block: "start" }); }
+    });
     document.addEventListener("planrequest", () => { if (postForm) postForm.follow(); });
     sync(false, false);
     if (ret && S.co && S.ask) document.getElementById("pl-h-post").scrollIntoView({ block: "start" });

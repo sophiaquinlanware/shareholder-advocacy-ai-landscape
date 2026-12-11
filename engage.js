@@ -68,6 +68,9 @@
   const coOf = (k) => (D().companies || []).find((c) => (c.id || c.ticker) === k || c.ticker === k);
   const orgName = (id) => (id === PRIVATE ? "a private investor" : (((D().graph && D().graph.nodes) || []).find((n) => n.id === id) || {}).label || "");
   const keyOf = (p) => `${p.co}~${p.ask}`;
+  // A post is named like every proposal on record: "Microsoft 2026: Report on …" (owner, 2026-12-10: "make all the names
+  // be in the same formatting").
+  window.postedName = (co, r) => `${co} ${new Date(r.created_at || Date.now()).getFullYear()}${r.planned ? ", not posted" : ""}: ${String(r.summary || "").replace(/^./, (x) => x.toUpperCase()).replace(/\.$/, "")}`;
 
   // ---------- Posts ----------
   let rows = null, loading = null, shown = -1, note = "", scope = "all";
@@ -114,7 +117,7 @@
     box.querySelector("summary").textContent = `See ${list.length === 1 ? "it" : `all ${list.length}`} as a list`;
     box.querySelector("ul").innerHTML = list.slice().reverse().map((r) => {
       const c = coOf(r.company), who = [r.fund_name, `posted by ${r.display_name}`, r.stage].filter(Boolean).join(" · ");
-      return `<li><div class="eg-plan"><p><strong>${esc(c ? c.name : r.company)}: ${esc(r.summary)}</strong><br><span class="ticker">${esc(who)}</span></p>
+      return `<li><div class="eg-plan"><p><strong>${esc(window.postedName(c ? c.name : r.company, r))}</strong><br><span class="ticker">${esc(who)}</span></p>
         <p class="eg-plan-do">${r.person_url ? `<a class="bd-btn bd-btn-quiet" href="${esc(r.person_url)}" target="_blank" rel="noopener nofollow" aria-label="${esc(`Reach out to ${r.person_name || r.display_name}`)}">Reach out</a>` : ""}<button type="button" class="linklike" data-dot="posted-${esc(r.id)}">Show on the map</button></p></div></li>`;
     }).join("");
     box.querySelectorAll("[data-dot]").forEach((b) => b.addEventListener("click", () => showDot(b.dataset.dot)));
@@ -222,10 +225,10 @@
       const say = `Posted. <a href="#mapeng" data-seen>See it on the map</a>, where other investors can find it${v("person_url") ? " and reach you" : ""}.`;
       await load(true);
       const mine = (rows || []).filter((r) => isMine(r) && r.company === c.ticker && r.ask_id === a.id).pop();
-      if (msg.isConnected) {
-        msg.innerHTML = say;
-        // The link opens the map at this post: once the tab and its graph are drawn (tried for up to 8 s).
-        msg.querySelector("[data-seen]").addEventListener("click", () => {
+      // The link opens the map at this post: once the tab and its graph are drawn (tried for up to 8 s).
+      const tell = (el) => {
+        el.innerHTML = say;
+        el.querySelector("[data-seen]").addEventListener("click", () => {
           if (!mine) return;
           let n = 0;
           const go = () => {
@@ -235,9 +238,13 @@
           };
           setTimeout(go, 200);
         });
-      }
+      };
+      if (msg.isConnected) tell(msg);
+      // Plan an engagement clears for the next plan and repeats this message at its top (planner.js).
+      document.dispatchEvent(new CustomEvent("engagementposted", { detail: { key: keyOf(p), tell } }));
     });
-    return { follow };
+    const reset = () => { f.reset(); touched.clear(); key = ""; msg.textContent = ""; box.querySelector(".eg-me").open = false; };
+    return { follow, reset };
   }
 
   // ---------- Map your engagement ----------
