@@ -1903,4 +1903,20 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .pl-go p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; }
 .pl-go [role="status"] { font-weight: 600; }
 @media (max-width: 640px) { .pl-go li { grid-template-columns: 1fr; } }
+/* Who each company answers to: bars share one 0 to 100% scale. */
+.vc-power-t { table-layout: fixed; }
+.vc-power-t th, .vc-power-t td { vertical-align: top; text-align: left; font-size: 14px; }
+.vc-power-t th:first-child { width: 15%; }
+.vc-power-t tbody th { font-weight: 500; border-bottom-color: var(--line); }
+.vc-bar { display: block; height: 8px; max-width: 260px; margin: 4px 0 6px; background: var(--accent-soft); border-radius: 2px; overflow: hidden; }
+.vc-bar i { display: block; height: 100%; background: var(--blue-1); }
+.vc-bar-in i { background: var(--ink); }
+.vc-power-t .fact-d, .vc-power-co .fact-d { display: block; }
+.vc-plain { list-style: none; margin: 0; padding: 0; }
+.vc-plain li + li { margin-top: 6px; }
+.vc-more { margin-top: 4px; font-size: 13px; } .vc-more summary { cursor: pointer; } .vc-more ul { margin: 4px 0 0; padding-left: 18px; }
+.vc-relied-h { margin: 0 0 4px; font-weight: 600; }
+.vc-relied { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 4px 24px; }
+.vc-power-co { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px 24px; }
+.vc-power-l { margin: 0 0 4px; font-size: 13px; color: var(--ink-soft); }
 .vc-band { width: 100vw; margin-left: calc(50% - 50vw); background: var(--surface); position: relative; }

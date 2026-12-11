@@ -43,6 +43,28 @@ test("value chain: line width follows dollars a year on one scale, and a trace l
   expect(await lit()).toBeGreaterThan(early);
 });
 
+// Owner, 2026-12-10: "clearly see where power flows": who sells, who buys, and who each company relies on.
+test("value chain: picking a company marks its sellers and buyers, and the table shows who it answers to", async ({
+  page,
+}) => {
+  await page.goto("/index.html#value-chain");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator("#vc-flow .vc-ring").first()).toBeAttached();
+  await page.locator('#vc-flow g[role=button][aria-label^="Microsoft:"]').focus();
+  await page.keyboard.press("Enter");
+  const tag = (n) => page.locator(`#vc-flow g[role=button][aria-label^="${n}:"] .vc-tag`);
+  await expect(tag("Nvidia")).toContainText("seller");
+  await expect(tag("OpenAI")).toContainText("buyer");
+  await expect(page.locator("#vc-panel")).toContainText("Who Microsoft answers to");
+  const first = page.locator("#vc-power-t tbody tr").first();
+  await expect(first).toContainText("Broadcom");
+  await expect(first).toContainText("50%");
+  await page.locator('[data-psort="holders"]').click();
+  await expect(first).toContainText("Votes are spread out");
+  await page.locator("#vc-power-all").click();
+  expect(await page.locator("#vc-power-t tbody tr").count()).toBeGreaterThan(25);
+});
+
 test("header: dragging a mesh point reshapes the mountains; a double-click puts it back", async ({ page }, info) => {
   test.skip(info.project.name.startsWith("phone"), "drag checked on desktop");
   await page.goto("/index.html#about");

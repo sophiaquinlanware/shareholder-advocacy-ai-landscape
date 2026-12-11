@@ -105,6 +105,7 @@ test("the request above the document fills it wherever it appears and leaves oth
 });
 
 test("Map your engagement shows proposals on record as a shadow, without the year count", async ({ page }) => {
+  await fakePosting(page, true); // no posts: the site's real ones would fill the empty row
   await page.goto("/index.html#mapeng");
   await page.waitForSelector("#net-graph svg");
   const shown = () =>

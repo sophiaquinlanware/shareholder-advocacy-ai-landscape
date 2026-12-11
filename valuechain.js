@@ -69,6 +69,13 @@
       </figure>
       <p class="visually-hidden" id="vc-status" aria-live="polite"></p>
       <section id="vc-panel" class="net-panel vc-panel" aria-label="Details"><p class="status-note">Choose a stage or a company to see what it reaches, the asks made there and who is engaging.</p></section>
+      <figure class="card chart-card fig" id="vc-power">
+        ${window.figHead("Who each company answers to", "Three sources of pressure: one big customer, a supplier it cannot easily replace, and its shareholders. Longer bar = more concentrated. From each company's own filings.")}
+        <div id="vc-relied"></div>
+        <div class="seg" role="group" aria-label="Sort by"><button type="button" data-psort="customer" aria-pressed="true">Biggest customer</button><button type="button" data-psort="supplier" aria-pressed="false">Key suppliers</button><button type="button" data-psort="holders" aria-pressed="false">Shareholders' say</button></div>
+        <div class="table-wrap" id="vc-power-t" tabindex="0" role="region" aria-label="Who each company answers to"></div>
+        ${window.figSource("company annual and quarterly reports and proxy statements, linked on each row. Read by this site, not yet reviewed by a person.")}
+      </figure>
       <details class="cz-list"><summary>List view: the same ${V.ties.length} ties as text</summary><div class="table-wrap" id="vc-ties"></div></details>
             <figure class="card chart-card fig">
         ${window.figHead("Engagement record by value-chain stage", "AI proposals since 2023 at companies under US proxy rules. Median support: votes for ÷ (for + against), proposals lead-filed by filers critical of ESG left out; range = lowest to highest; n = proposals with recorded votes. Support by year: median per meeting year. Commitments won: company commitments that ended an engagement or proposal. Next filing deadline: within 90 days. AI proposals counts each proposal once, at its company's main stage; the other columns count every company active at the stage, so a company at several stages appears in each. Select a figure for its records. Not a recommendation.")}
@@ -104,10 +111,11 @@
     });
     orderColumns(cols);
     const longest = Math.max(1, ...cols.map((c) => c.ids.length));
-    const avail = Math.max(380, (window.innerHeight || 900) - 260);
+    const avail = Math.max(380, (window.innerHeight || 900) - 280);
     const rowH = Math.max(30, Math.min(58, Math.floor(avail / longest)));
     const compact = rowH < 44;
-    const top = compact ? 56 : 80;
+    S.compact = compact;
+    const top = compact ? 74 : 100;
     const H = top + longest * rowH + 48;
     const pos = new Map();
     // Shorter columns spread down the height of the longest (owner, 2026-11-29: "spread the other lines that have
@@ -125,6 +133,11 @@
       .attr("role", "group").attr("aria-label", `Value chain: ${V.ties.length} sourced ties between companies, by stage. Each company is a button; the same ties are in the list view below.`);
     cols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", 24).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 400).attr("fill", cssVar("--ink-soft"))
       .text((narrow ? SHORT_TIER[c.tid] || tierLabel(c.tid) : c.tid === "business" ? "Business and government" : tierLabel(c.tid)).toUpperCase()));
+    // Goods and services run left to right, money the other way: said once, across the top.
+    const ax = svg.append("g").attr("class", "vc-axis"), ay = 46, x1 = cols[0].x, x2 = cols[cols.length - 2].x;
+    ax.append("line").attr("x1", x1 + 48).attr("x2", x2 - 58).attr("y1", ay).attr("y2", ay).attr("stroke", cssVar("--control-edge")).attr("stroke-width", 1);
+    ax.append("path").attr("d", `M${x2 - 58},${ay - 4}l8,4l-8,4z`).attr("fill", cssVar("--control-edge"));
+    [[x1, "Sellers"], [x2, "Buyers"]].forEach(([x, t]) => ax.append("text").attr("x", x).attr("y", ay + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 600).attr("fill", cssVar("--ink")).text(t));
     const ink = cssVar("--blue-2");
     // Drawn in as the reader scrolls (owner, 2026-11-26: "animate it to be liquid as you scroll … filled out across
     // the value chain so you can see it being drawn"): a soft-edged mask sweeps from chips to AI products, tied to
@@ -176,9 +189,14 @@
     co.append("circle").attr("class", "vc-dot").attr("r", ([id]) => rOf(id))
       .attr("fill", ([id]) => { const z = valOf(id); return !z || z.usd_bn == null ? cssVar("--surface") : valEst(z) ? cssVar("--blue-mid") : cssVar("--blue-1"); })
       .attr("stroke", cssVar("--blue-1")).attr("stroke-width", 1.4).attr("stroke-dasharray", ([id]) => (valOf(id) && valOf(id).kind === INHOUSE ? "1.5 1.5" : null));
+    // Ring: the share of this company's revenue that comes from its biggest customer, from its own filing.
+    const ring = co.filter(([id]) => mainCustomer(id)).append("g").attr("class", "vc-ring").attr("pointer-events", "none");
+    ring.append("circle").attr("r", ([id]) => rOf(id) + 4.5).attr("fill", "none").attr("stroke", cssVar("--ink")).attr("stroke-opacity", 0.15).attr("stroke-width", 3);
+    ring.append("path").attr("fill", cssVar("--ink")).attr("d", ([id]) => d3.arc()({ innerRadius: rOf(id) + 3, outerRadius: rOf(id) + 6, startAngle: 0, endAngle: (mainCustomer(id).share_pct / 100) * 2 * Math.PI }));
+    ring.append("title").text(([id]) => mainCustomer(id).statement);
     // Names sit just above each circle, clear of the lines that leave it sideways, larger and with a wide white
     // outline so crossing lines never run through the letters.
-    co.append("text").attr("x", ([id]) => (compact ? rOf(id) + 4 : 0)).attr("y", ([id]) => (compact ? 4 : -rOf(id) - 6)).attr("text-anchor", compact ? "start" : "middle").attr("font-size", compact ? 12 : 13).attr("font-weight", 400).attr("fill", ([id]) => (deg.get(id) ? cssVar("--ink") : cssVar("--ink-soft")))
+    co.append("text").attr("class", "vc-name").attr("x", ([id]) => (compact ? rOf(id) + (mainCustomer(id) ? 9 : 4) : 0)).attr("y", ([id]) => (compact ? 4 : -rOf(id) - (mainCustomer(id) ? 11 : 6))).attr("text-anchor", compact ? "start" : "middle").attr("font-size", compact ? 12 : 13).attr("font-weight", 400).attr("fill", ([id]) => (deg.get(id) ? cssVar("--ink") : cssVar("--ink-soft")))
       .attr("stroke", cssVar("--surface")).attr("stroke-width", 5).attr("stroke-linejoin", "round").attr("paint-order", "stroke").text(([id]) => { const n = name(id), max = compact ? 20 : Math.max(26, Math.floor(gap / 7.5)); return n.length > max ? n.slice(0, max - 1) + "…" : n; });
     untiedCols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", top + Math.max(0, c.ids.length - 1) * c.step + rowH + 4).attr("text-anchor", compact ? "start" : "middle").attr("font-size", 11.5).attr("fill", cssVar("--ink-soft")).text(narrow ? `+${c.untied} untied` : `+${c.untied} with no sourced tie yet`).append("title").text(`${c.untied} more at this stage with no sourced tie yet, listed in the stage's details`));
     // Key: one dash pattern per tie type.
@@ -187,7 +205,8 @@
     const widthKey = V.ties.some((t) => t.amt) ? `<div class="vc-krow"><span class="vc-klabel">Line width: dollars a year</span>${[1, 10, 50].map((bn) => `<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.8" stroke-width="${wBn(bn).toFixed(1)}"></line></svg>${money(bn)}</span>`).join("")}<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.6" stroke-width="${W_MIN}"></line></svg>no amount found</span><span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.38" stroke-width="${wBn(10).toFixed(1)}"></line></svg>paler: rough estimate</span></div>` : "";
     document.getElementById("vc-key").innerHTML = widthKey + `<div class="vc-krow"><span class="vc-klabel">Line pattern: type of tie</span>` + [...new Set(V.ties.map((t) => t.type))].map((k) =>
       `<span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="${ink}" stroke-width="2.5"${DASH[k] ? ` stroke-dasharray="${DASH[k]}"` : ""}${CAP[k] ? ` stroke-linecap="${CAP[k]}"` : ""}></line></svg>${esc(k)}</span>`).join("") + `</div>` + `<div class="vc-krow"><span class="vc-klabel">Arrow: direction</span><span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="34" y2="5" stroke="${ink}" stroke-width="2"></line><path d="M32,1 L42,5 L32,9 Z" fill="${ink}"></path></svg>from supplier to customer (for ownership, from owner to company)</span></div>`
-      + `<p class="status-note vc-tapnote">Tap a line or a company to trace its ties in orange; tap the chart again to clear.</p><details class="vc-guide"><summary>How to read this chart</summary><p class="status-note">Each line is one sourced tie; open a company to read its ties in words. Circle size: market value in US dollars, on one scale for every company, as a measure of weight in the market. Solid circles are listed companies' market capitalization at one day's close; pale circles are private labs, sized by the valuation from their latest funding round, which is a price agreed by a few investors rather than a market price; dashed circles are units inside a larger company with no separate value; a small hollow circle means no figure was found. Open a company for its value, its annual revenue and their sources. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term. Where no figure is disclosed, a paler line gives a rough estimate from analyst reports or deal sizes, so the chart shows roughly how big each tie is; treat those as orders of magnitude. Open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Arrows point from supplier to customer (for ownership, from owner to company); a trace draws in orange in that direction. Tapping a company draws its own ties in full orange and its suppliers' and customers' onward ties in pale orange; those onward ties may not involve the company tapped. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Routes to labs.</p></details>`;
+      + `<div class="vc-krow"><span class="vc-klabel">Black ring: reliance on one customer</span><span class="leg static"><svg class="mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="3"></circle><path d="M10,2.5 A7.5,7.5 0 0 1 10,17.5" fill="none" stroke="currentColor" stroke-width="3"></path></svg>half filled: half its revenue comes from its biggest customer. No ring: no figure given, or no customer over 10%</span></div>`
+      + `<p class="status-note vc-tapnote">Tap a company: who sells to it turns orange, who buys from it turns blue. Tap a line to trace its path; tap the chart again to clear.</p><details class="vc-guide"><summary>How to read this chart</summary><p class="status-note">Each line is one sourced tie; open a company to read its ties in words. Circle size: market value in US dollars, on one scale for every company, as a measure of weight in the market. Solid circles are listed companies' market capitalization at one day's close; pale circles are private labs, sized by the valuation from their latest funding round, which is a price agreed by a few investors rather than a market price; dashed circles are units inside a larger company with no separate value; a small hollow circle means no figure was found. Open a company for its value, its annual revenue and their sources. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term. Where no figure is disclosed, a paler line gives a rough estimate from analyst reports or deal sizes, so the chart shows roughly how big each tie is; treat those as orders of magnitude. Open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Arrows point from supplier to customer (for ownership, from owner to company); a trace draws in orange in that direction. Tapping a company draws the ties that feed it in orange and the ties it feeds in blue, and the onward ties beyond them pale; those onward ties may not involve the company tapped. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Routes to labs.</p></details>`;
   }
 
   const REDUCED = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -222,7 +241,7 @@
   const STEP = 420;
   // `direct`: ties drawn in full orange; the rest of `on` are onward ties, drawn pale (owner, 2026-11-28: clicking
   // CoreWeave lit Microsoft's own deal with OpenAI, which need not run on CoreWeave; "everything should flow from" it).
-  function lightUp(on, widthOf, picked, direct = on) {
+  function lightUp(on, widthOf, picked, direct = on, colorOf = () => TRACE, dotOf = () => TRACE) {
     const pale = (x) => !direct.has(x);
     const strong = new Set([...picked, ...[...direct].flatMap((x) => [x.from, x.to])]);
     const stage = (id) => (S.stageOf && S.stageOf.has(id) ? S.stageOf.get(id) : 0);
@@ -235,18 +254,18 @@
     });
     picked.forEach((id) => reached.set(id, Math.min(reached.get(id) ?? 1e9, stage(id))));
     const ties = d3.selectAll("#vc-flow path.vc-tie").interrupt();
-    ties.attr("stroke", cssVar("--blue-2")).attr("stroke-opacity", (x) => (on.has(x) ? 0.55 : 0.4)).attr("stroke-width", (x) => (on.has(x) ? widthOf(x) : Math.max(wOf(x), 1.2)));
+    ties.attr("stroke", cssVar("--blue-2")).attr("stroke-opacity", (x) => (on.has(x) ? 0.55 : direct !== on ? 0.16 : 0.4)).attr("stroke-width", (x) => (on.has(x) ? widthOf(x) : Math.max(wOf(x), 1.2)));
     const GROW = REDUCED() ? 0 : 380;
     ties.filter((x) => on.has(x)).raise()
       .transition().delay((x) => delay(stage(x.from)) + GROW).duration(REDUCED() ? 0 : 120)
-      .attr("stroke", TRACE).attr("stroke-opacity", (x) => (pale(x) ? 0.3 : 1)).attr("stroke-width", (x) => (pale(x) ? 1.6 : widthOf(x)));
+      .attr("stroke", colorOf).attr("stroke-opacity", (x) => (pale(x) ? 0.3 : 1)).attr("stroke-width", (x) => (pale(x) ? 1.6 : widthOf(x)));
     // The orange draws from supplier to customer along each lit line (owner, 2026-11-28: "have the orange also grow in
     // the direction that it's connecting in the value chain"), then the line itself turns orange.
     d3.selectAll("#vc-flow path.vc-grow").remove();
     if (GROW) ties.filter((x) => on.has(x)).each(function (x) {
       const L = this.getTotalLength();
       d3.select(this.parentNode).append("path").attr("class", "vc-grow").attr("d", this.getAttribute("d")).attr("fill", "none")
-        .attr("stroke", TRACE).attr("stroke-width", pale(x) ? 1.6 : widthOf(x)).attr("stroke-opacity", pale(x) ? 0.3 : 1).attr("stroke-linecap", "butt").attr("pointer-events", "none")
+        .attr("stroke", colorOf(x)).attr("stroke-width", pale(x) ? 1.6 : widthOf(x)).attr("stroke-opacity", pale(x) ? 0.3 : 1).attr("stroke-linecap", "butt").attr("pointer-events", "none")
         .attr("stroke-dasharray", `${L} ${L}`).attr("stroke-dashoffset", L)
         .transition().delay(delay(stage(x.from))).duration(GROW).ease(d3.easeCubicInOut).attr("stroke-dashoffset", 0)
         .transition().duration(160).attr("stroke-opacity", 0).remove();
@@ -254,11 +273,12 @@
     d3.selectAll("#vc-flow circle.vc-dot").interrupt().attr("stroke", cssVar("--blue-1")).attr("stroke-width", 1.4).attr("stroke-opacity", 1)
       .filter(([id]) => reached.has(id))
       .transition().delay(([id]) => delay(reached.get(id))).duration(REDUCED() ? 0 : 320)
-      .attr("stroke", TRACE).attr("stroke-width", ([id]) => (picked.has(id) ? 3.2 : strong.has(id) ? 2.2 : 1.4))
+      .attr("stroke", ([id]) => dotOf(id)).attr("stroke-width", ([id]) => (picked.has(id) ? 3.2 : strong.has(id) ? 2.2 : 1.4))
       .attr("stroke-opacity", ([id]) => (strong.has(id) ? 1 : 0.45));
   }
   function unlight() {
     if (typeof d3 === "undefined") return;
+    d3.selectAll("#vc-flow .vc-tag").remove();
     d3.selectAll("#vc-flow path.vc-grow").interrupt().remove();
     d3.selectAll("#vc-flow path.vc-tie").interrupt();
     d3.selectAll("#vc-flow circle.vc-dot").interrupt().attr("stroke", cssVar("--blue-1")).attr("stroke-width", 1.4).attr("stroke-opacity", 1);
@@ -303,13 +323,86 @@
       }
     };
     walk(id, (x) => x.from, "to");
+    const sells = new Set(on); // everything upstream: who sells to it, and who sells to them
     walk(id, (x) => x.to, "from");
     S.traced = { company: id };
     const direct = new Set([...on].filter((x) => x.from === id || x.to === id));
-    lightUp(on, (x) => Math.max(wOf(x), 3.2), new Set([id]), direct);
+    lightUp(on, (x) => Math.max(wOf(x), 3.2), new Set([id]), direct, (x) => (sells.has(x) ? TRACE : cssVar("--blue-1")), (k) => (k === id || [...sells].some((x) => x.from === k) ? TRACE : cssVar("--blue-1")));
+    tagSides(id, direct);
     S.directN = direct.size;
     return on.size;
   }
+  // Says beside each company tied to the one picked what it is to it: a seller, a buyer, an owner or a partner.
+  const OWNS = "owns or invests in", DEAL = "commercial agreement with";
+  function tagSides(id, direct) {
+    d3.selectAll("#vc-flow .vc-tag").remove();
+    const role = new Map();
+    direct.forEach((t) => {
+      const other = t.from === id ? t.to : t.from, into = t.to === id;
+      const w = t.type === OWNS ? (into ? "investor" : "part-owned") : t.type === DEAL ? "partner" : into ? "seller" : "buyer";
+      (role.get(other) || role.set(other, new Map()).get(other)).set(w, into);
+    });
+    // Beside the name, so it never runs into the row below.
+    const ORDER = ["seller", "buyer", "investor", "part-owned", "partner"];
+    d3.selectAll("#vc-flow g[role=button]").filter(([k]) => role.has(k)).select("text.vc-name").append("tspan").attr("class", "vc-tag").attr("font-weight", 600)
+      .attr("fill", ([k]) => { const r = role.get(k); return r.has("seller") || (!r.has("buyer") && [...r.values()].some(Boolean)) ? "#c2410c" : cssVar("--blue-1"); })
+      .text(([k]) => ` · ${ORDER.filter((w) => role.get(k).has(w)).slice(0, 2).join(", ")}`);
+  }
+
+  // ---------- Who each company answers to (owner, 2026-12-10: "clearly see where power flows … how vulnerable companies
+  // are to being pressured by the companies in their value chain", and how much say shareholders have) ----------
+  // data/value_chain_dependence.json: customer and supplier reliance from each company's filings, with quotes.
+  let DEP = { rows: [], insider_vote: {} };
+  const mainCustomer = (id) => DEP.rows.find((r) => r.company === id && r.main);
+  const depOf = (id, side) => DEP.rows.filter((r) => r.company === id && r.side === side);
+  const bar = (pct, cls = "") => `<span class="vc-bar ${cls}" aria-hidden="true"><i style="width:${Math.min(100, pct)}%"></i></span>`;
+  function customerCell(id) {
+    const rs = depOf(id, "customer"), m = mainCustomer(id), none = rs.find((r) => r.measure === "none over 10%");
+    const rest = rs.filter((r) => r !== m && (m || r !== none));
+    const line = (r) => `<li>${esc(r.statement)} <span class="ticker">${esc(r.period)}</span>${src(r.source_url)}</li>`;
+    const head = m ? `${bar(m.share_pct)}<strong>${esc(+m.share_pct.toFixed(1))}%</strong> ${esc(m.unit || "of revenue")}<span class="fact-d">${esc(m.counterparty_label)}. ${esc(m.period)}${src(m.source_url)}</span>`
+      : none ? `<strong>No customer over 10%</strong><span class="fact-d">${esc(none.period)}${src(none.source_url)}</span>` : rs.length ? "" : `<span class="ticker">No figure found</span>`;
+    return head + (rest.length ? (head ? `<details class="vc-more"><summary>${rest.length} more</summary><ul>${rest.map(line).join("")}</ul></details>` : `<ul class="vc-plain">${rest.map(line).join("")}</ul>`) : "");
+  }
+  function supplierCell(id) {
+    const rs = depOf(id, "supplier");
+    if (!rs.length) return `<span class="ticker">None named in the filings read</span>`;
+    const label = (r) => (r.counterparty && CO.has(r.counterparty) ? `<button type="button" class="linklike" data-co="${esc(r.counterparty)}">${esc(name(r.counterparty))}</button>` : esc(r.counterparty_label));
+    return `<ul class="vc-plain">${rs.map((r) => `<li><strong>${label(r)}</strong>${r.share_pct ? `: ${esc(r.share_pct)}% of wafers or purchases` : ""}<span class="fact-d">${esc(r.statement)}${src(r.source_url)}</span></li>`).join("")}</ul>`.replace("95% of wafers or purchases", "95% of wafers").replace("31.7% of wafers or purchases", "31.7% of purchases");
+  }
+  function holderCell(id) {
+    const c = CO.get(id) || {}, v = (c.matrix || {})["Voting control"], iv = DEP.insider_vote[id], url = (c.control || {}).url || (v || {}).url;
+    if (iv) return `${bar(iv[0], "vc-bar-in")}<strong>${id === "palantir-technologies" ? "Just under 50" : id === "spacex" ? "About 86" : esc(iv[0])}%</strong> of votes held by insiders<span class="fact-d">${esc(iv[1][0].toUpperCase() + iv[1].slice(1))}. ${iv[0] >= 49 ? "Hardly anything passes without them" : "Other shareholders can win a vote, against a large block"}${src(url)}</span>`;
+    if (v && v.level === "open") return `<strong>Votes are spread out</strong><span class="fact-d">No controlling holder, so other shareholders can win a vote${src(url)}</span>`;
+    return `<span class="ticker">Not researched here</span>`;
+  }
+  const holderRank = (id) => { const iv = DEP.insider_vote[id]; return iv ? iv[0] : ((CO.get(id) || {}).matrix || {})["Voting control"] ? 0 : 999; };
+  let psort = "customer", pall = false;
+  function drawPower() {
+    const box = document.getElementById("vc-power-t");
+    if (!box) return;
+    if (!DEP.rows.length) { document.getElementById("vc-power").hidden = true; return; }
+    const on = new Set(V.ties.flatMap((t) => [t.from, t.to]));
+    const ids = [...new Set([...DEP.rows.map((r) => r.company), ...Object.keys(DEP.insider_vote)])].filter((id) => CO.has(id) && on.has(id));
+    const cust = (id) => { const m = mainCustomer(id); return m ? m.share_pct : depOf(id, "customer").some((r) => r.measure === "none over 10%") ? -1 : -0.5; };
+    const by = { customer: (a, b) => cust(b) - cust(a), supplier: (a, b) => depOf(b, "supplier").length - depOf(a, "supplier").length || cust(b) - cust(a), holders: (a, b) => holderRank(a) - holderRank(b) }[psort];
+    ids.sort((a, b) => by(a, b) || name(a).localeCompare(name(b)));
+    const N = 10, show = pall ? ids : ids.slice(0, N);
+    box.innerHTML = `<table class="vc-power-t"><caption class="visually-hidden">Reliance on one customer, on key suppliers, and shareholders' voting power, by company</caption><thead><tr><th scope="col">Company</th><th scope="col">Biggest customer</th><th scope="col">Key suppliers it says it relies on</th><th scope="col">Shareholders' say</th></tr></thead><tbody>${show.map((id) => `<tr><th scope="row"><button type="button" class="linklike" data-co="${esc(id)}">${esc(name(id))}</button></th><td>${customerCell(id)}</td><td>${supplierCell(id)}</td><td>${holderCell(id)}</td></tr>`).join("")}</tbody></table>
+      ${ids.length > N ? `<p><button type="button" class="tool" id="vc-power-all">${pall ? `Show the first ${N}` : `Show all ${ids.length} companies`}</button></p>` : ""}`;
+    const all = document.getElementById("vc-power-all");
+    if (all) all.addEventListener("click", () => { pall = !pall; drawPower(); document.getElementById("vc-power-all").focus(); });
+    // The other side of reliance: who is relied on, counted from the same rows.
+    const held = new Map();
+    DEP.rows.filter((r) => r.counterparty && CO.has(r.counterparty)).forEach((r) => (held.get(r.counterparty) || held.set(r.counterparty, new Set()).get(r.counterparty)).add(r.company));
+    const top = [...held].sort((a, b) => b[1].size - a[1].size || name(a[0]).localeCompare(name(b[0]))).filter(([, s]) => s.size > 1);
+    document.getElementById("vc-relied").innerHTML = `<p class="vc-relied-h">Who the others rely on most</p><ul class="vc-relied">${top.map(([id, s]) => `<li><button type="button" class="linklike" data-co="${esc(id)}">${esc(name(id))}</button> <span class="ticker">named by ${esc([...s].map(name).join(", "))}</span></li>`).join("")}</ul>`;
+  }
+  function powerHtml(id) {
+    if (!DEP.rows.some((r) => r.company === id) && !DEP.insider_vote[id]) return "";
+    return `<h4 class="vc-sub">Who ${esc(name(id))} answers to</h4><div class="vc-power-co"><div><p class="vc-power-l">Biggest customer</p>${customerCell(id)}</div><div><p class="vc-power-l">Key suppliers</p>${supplierCell(id)}</div><div><p class="vc-power-l">Shareholders' say</p>${holderCell(id)}</div></div>`;
+  }
+
   // A slow, eased glide to the details (about 1.6 s), after the stage-by-stage light-up has played (about 3.4 s) (owner, 2026-11-27: "a second
   // slower so they have time to look at the graph"), through the page's smooth scroller when it is running.
   // MOTION.glide (motion.js) gives way to the reader: scrolling, a key or a press during the trace cancels it.
@@ -424,13 +517,14 @@
       ${valOf(id) ? `<p><strong>Circle size, market value:</strong> ${esc(valText(valOf(id)))}${valOf(id).note ? ` <span class="ticker">${esc(valOf(id).note)}</span>` : ""}${valOf(id).source_url ? src(valOf(id).source_url) : ""}${valOf(id).source_name ? ` <span class="ticker">${esc(valOf(id).source_name)}</span>` : ""}</p>` : "<p><strong>Circle size, market value:</strong> no figure found yet, so its circle is small and hollow.</p>"}
       ${revOf(id) && revOf(id).usd_bn != null ? `<p><strong>Annual revenue:</strong> ${esc(revText(revOf(id)))}${revOf(id).note ? ` <span class="ticker">${esc(revOf(id).note)}</span>` : ""}${revOf(id).source_url ? src(revOf(id).source_url) : ""}</p>` : ""}
       ${SIZE.has(id) ? `<p><strong>Market position:</strong> ${esc(sizeText(SIZE.get(id)))}${src(SIZE.get(id).source_url)}</p>` : ""}
-      <h4 class="vc-sub">What ${esc(c.name || id)} supplies, makes or owns (${outs.length})</h4>${tieList(outs, `No tie from ${c.name || id} to another company is recorded in this dataset yet.`)}
-      <h4 class="vc-sub">Who supplies, makes for or owns ${esc(c.name || id)} (${ins.length})</h4>${tieList(ins, `No supplier, manufacturer or owner of ${c.name || id} is recorded in this dataset yet; that is a gap in the data, not a finding that none exists.`)}
+      ${powerHtml(id)}
+      <h4 class="vc-sub">Its customers: what ${esc(c.name || id)} supplies, makes or owns (${outs.length})</h4>${tieList(outs, `No tie from ${c.name || id} to another company is recorded in this dataset yet.`)}
+      <h4 class="vc-sub">Its suppliers: who supplies, makes for or owns ${esc(c.name || id)} (${ins.length})</h4>${tieList(ins, `No supplier, manufacturer or owner of ${c.name || id} is recorded in this dataset yet; that is a gap in the data, not a finding that none exists.`)}
       ${c.ticker && window.LENS_CTX && window.LENS_CTX.hasCompany && window.LENS_CTX.hasCompany(c.ticker) ? `<button type="button" class="chip" id="vc-open-co">Open company profile</button>` : ""}`;
     const b = document.getElementById("vc-open-co");
     if (b) b.addEventListener("click", () => window.LENS_CTX.openCompany(c.ticker));
     const n = traceCompany(id);
-    announce(`${c.name || id}: its own ${plural(S.directN || 0, "tie")} in full orange; ${plural(Math.max(0, n - (S.directN || 0)), "onward tie")} of its suppliers and customers in pale orange, which may not involve ${c.name || id}. Details below the chart; tap the chart again to clear.`);
+    announce(`${c.name || id}: its own ${plural(S.directN || 0, "tie")} drawn in full, orange for who sells to it and blue for who buys from it; ${plural(Math.max(0, n - (S.directN || 0)), "onward tie")} of its suppliers and customers drawn pale, which may not involve ${c.name || id}. Details below the chart; tap the chart again to clear.`);
     const h = document.getElementById("vc-panel-h");
     h.focus({ preventScroll: true });
     // The details light in the same orange as the stream, so the eye finds them after the glide.
@@ -684,7 +778,14 @@ function joinValue(M) {
     joinAmounts(typeof DATA !== "undefined" ? DATA.value_chain_amounts : null);
     joinRevenue(typeof DATA !== "undefined" ? DATA.value_chain_sizes : null);
     joinValue(typeof DATA !== "undefined" ? DATA.value_chain_values : null);
+    DEP = (typeof DATA !== "undefined" && DATA.value_chain_dependence) || DEP;
     shell(el);
+    drawPower();
+    el.querySelectorAll("[data-psort]").forEach((b) => b.addEventListener("click", () => {
+      psort = b.dataset.psort;
+      el.querySelectorAll("[data-psort]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      drawPower();
+    }));
     drawTieTable();
     drawHeat();
     el.addEventListener("click", (e) => {
