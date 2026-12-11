@@ -477,13 +477,11 @@
     out.forEach((p) => { const sv = saved.get(keyOf(p)); if (sv) Object.assign(p, { isSaved: true, saved: sv.saved, posted: sv.posted, mine: p.mine || sv.mine }); });
     return out.filter((p) => coOf(p.co) && allAsks().some((a) => a.id === p.ask));
   }
-  // The pill at the top of a card: how this plan reached the list.
-  function pill(p) {
-    if (window.BOARD_ON && p.isSaved && p.posted) return `<p class="bd-pill bd-pill-top">Posted to the Prediction board ${esc(DL(p.posted))}</p>`;
-    if (p.isSaved) return `<p class="bd-pill bd-pill-top">Saved ${esc(DL(p.saved))}</p>`;
-    if (p.board) return `<p class="bd-pill bd-pill-top sim-pill-open">From your Prediction board forecast, not saved</p>`;
-    if (p.via === "planner") return `<p class="bd-pill bd-pill-top sim-pill-open">Open in Plan an engagement, not saved</p>`;
-    return `<p class="bd-pill bd-pill-top sim-pill-open">Opened from a link, not saved</p>`;
+  // How a plan reached the list, in words.
+  function howHere(p) {
+    if (window.BOARD_ON && p.isSaved && p.posted) return `Posted to the Prediction board ${DL(p.posted)}`;
+    if (p.isSaved) return `Saved ${DL(p.saved)}`;
+    return p.board ? "From your Prediction board forecast, not saved" : p.via === "planner" ? "Not saved yet" : "Opened from a link, not saved";
   }
   function drawList() {
     const box = el.querySelector("#sim-list");
@@ -496,18 +494,19 @@
       const r = t ? rangeFor(t, p.ask) : null;
       const n = r ? r.dots.filter((d) => d >= nb).length : 0;
       return `<article class="bd-card sim-card${on ? " sim-card-on" : ""}" aria-labelledby="sim-c-${esc(codeOf(p))}">
-        ${pill(p)}
         <h3 id="sim-c-${esc(codeOf(p))}">${esc(nameOf(p))}: ${esc(askOf(p.ask).label)}</h3>
-        ${p.mine ? `<p class="note">For ${esc(orgName(p.mine))}</p>` : ""}
+        <p class="note">${p.mine ? `For ${esc(orgName(p.mine))} · ` : ""}${esc(howHere(p))}</p>
         ${p.board ? `<p class="note">On the board: ${esc(p.board.title)} Your forecast ${Math.round(100 * p.board.p)}%${p.board.posted ? ", posted" : ""}. <a href="#predict">See it on the board</a></p>` : ""}
-        <p class="bd-base"><span class="bd-label">Last vote here</span> <strong>${last ? `${pct(last.support, 1)} (${last.season})` : "none: a first filing"}</strong></p>
-        ${open1 > S.M.last + 1 ? `<p class="bd-base"><span class="bd-label">Refile</span> <strong>can be excluded until ${open1}</strong> <span class="note">last vote under its bar</span></p>` : ""}
-        ${r ? `<p class="bd-base"><span class="bd-label">${open1 > S.M.last + 1 ? `Vote in ${open1}` : "Next vote"}</span> <strong>${n} of ${r.dots.length}</strong> <span class="note">of the rule's past misses would put support at or above the ${nb}% bar</span></p>` : ""}
-        <p class="sim-card-do">${on ? `<span class="bd-pill">Testing below</span>` : `<button type="button" class="bd-btn" data-test="${esc(codeOf(p))}">Test this plan</button>`}
-          <a href="?plan=${esc(codeOf(p))}#planner" class="linklike">Edit in Plan an engagement</a>
-          ${p.isSaved ? `<button type="button" class="linklike" data-rm="${esc(codeOf(p))}" aria-label="Remove ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)} from your plans">Remove</button>` : `<button type="button" class="linklike" data-save="${esc(codeOf(p))}">Save to your plans</button>`}</p>
+        <dl class="sim-card-facts">
+          <div><dt>Last vote here</dt><dd>${last ? `${pct(last.support, 1)} (${last.season})` : "None: a first filing"}</dd></div>
+          ${open1 > S.M.last + 1 ? `<div><dt>Filing again</dt><dd>Can be excluded until ${open1}<span class="fact-d">The last vote was under its bar.</span></dd></div>` : ""}
+          ${r ? `<div><dt>${open1 > S.M.last + 1 ? `Vote in ${open1}` : "Next vote"}</dt><dd>${n} of ${r.dots.length}<span class="fact-d">past vote swings would put support at or above the ${nb}% bar for filing again</span></dd></div>` : ""}
+        </dl>
+        <p class="sim-card-do"><a class="bd-btn" href="?plan=${esc(codeOf(p))}#planner">Open your plan</a>
+          ${on ? `<span class="note">Testing below</span>` : `<button type="button" class="bd-btn" data-test="${esc(codeOf(p))}">Test this plan</button>`}
+          ${p.isSaved ? `<button type="button" class="linklike" data-rm="${esc(codeOf(p))}" aria-label="Remove ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)} from your plans">Remove</button>` : `<button type="button" class="linklike" data-save="${esc(codeOf(p))}">Save in this browser</button>`}</p>
       </article>`;
-    }).join("")}</div>` : `<p class="pl-empty">No plans yet. Make one in <a href="#planner">Plan an engagement</a>, then choose "Test this plan" or "Save to your plans" there. Plans are kept in this browser only.</p>`;
+    }).join("")}</div>` : `<p class="pl-empty">No plans yet. Make one in <a href="#planner">Plan an engagement</a>, then choose "Test it" or "Save in this browser" there. Plans are kept in this browser only.</p>`;
     const find = (c) => list.find((p) => codeOf(p) === c);
     box.querySelectorAll("[data-test]").forEach((b) => b.addEventListener("click", () => openPlan(find(b.dataset.test), true)));
     box.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {

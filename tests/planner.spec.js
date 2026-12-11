@@ -116,6 +116,15 @@ test("Map your engagement shows proposals on record as a shadow, without the yea
     );
   await expect.poll(shown, { timeout: 15000 }).toBeGreaterThan(50);
   await expect(page.locator("#net-year-big.on")).toHaveCount(0);
+  // Every effect has a row, AI safety included, even with nothing filed on it.
+  if ((page.viewportSize()?.width || 0) > 700) {
+    const areas = await page.evaluate(async () =>
+      (await (await fetch("data/ai_effects.json")).json()).areas.map((a) => a.label.replace(/\s/g, "")),
+    );
+    const rows = (await page.locator("#net-graph text.eff").allTextContents()).map((x) => x.replace(/\s/g, ""));
+    expect(rows.slice(0, areas.length)).toEqual(areas);
+    await expect(page.locator("#net-graph text.eff-none")).toHaveText(["No proposal on record"]);
+  }
 });
 
 test("filings from filers critical of ESG are marked and left out of the support figures", async ({ page }) => {

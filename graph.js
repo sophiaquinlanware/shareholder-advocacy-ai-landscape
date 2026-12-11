@@ -237,11 +237,12 @@
     const a = (state.ctx.asks || []).find((x) => x.id === d.ask_id);
     return (a && a.category) || "other";
   };
-  // The rows in use: only areas that have a proposal in the data, spread down the box below the headings.
+  // Every Effects of AI area gets a row, spread down the box below the headings, so an area nobody has filed on shows as
+  // a gap instead of going missing (owner, 2026-12-10: "where is AI safety"). "Not linked" shows only when it is used.
   function effectRows() {
     const present = new Set(state.data.nodes.filter((n) => n.kind === "proposal").map(areaOfProposal));
-    const rows = EFFECT_ROWS.filter((r) => present.has(r.id));
-    return rows.map((r, i) => ({ ...r, y: rows.length === 1 ? 0.5 : 0.14 + (i / (rows.length - 1)) * 0.8 }));
+    const rows = EFFECT_ROWS.filter((r) => r.id !== "other" || present.has(r.id));
+    return rows.map((r, i) => ({ ...r, empty: !present.has(r.id), y: rows.length === 1 ? 0.5 : 0.14 + (i / (rows.length - 1)) * 0.8 }));
   }
   const effectAxisOn = () => state.mode === "proposals" && !state.askY && state.cfg.group > 0;
   // Columns whose node types are all hidden give up their space; the rest spread across the width.
@@ -319,6 +320,8 @@
         d3.select(this).selectAll("tspan").data(lines).join("tspan").attr("x", 14)
           .attr("dy", (_, i) => (i ? "1.2em" : `${0.32 - (lines.length - 1) * 0.6}em`)).text((l) => l);
       });
+    state.axis.selectAll("text.eff-none").data(on ? state.effRows.filter((r) => r.empty) : []).join("text").attr("class", "eff-none")
+      .attr("x", AXIS_W + 8).attr("font-size", 11).attr("fill", cssVar("--g-label-soft")).text("No proposal on record");
   }
   // `reuse`: keep the headings' cluster centres from the last call (the nodes haven't moved; only the view has).
   const axisFollow = (reuse) => {
@@ -346,8 +349,9 @@
   function effFollow() {
     if (!state.axis || !effectAxisOn()) return;
     const t = state.zt || d3.zoomIdentity, H = state.size.height;
-    const y = (r) => Math.max(HEADER_H + 12, t.applyY(r.y * H));
+    const y = (r) => Math.max(HEADER_H + 26, t.applyY(r.y * H)); // room for a three-line label under the headings
     state.axis.selectAll("text.eff").attr("y", y); // every row reads the same, with or without proposals (owner, 2026-12-10)
+    state.axis.selectAll("text.eff-none").attr("y", (r) => y(r) - 6);
     state.axis.selectAll("line.eff-guide").attr("y1", y).attr("y2", y).attr("display", (r) => (t.applyY(r.y * H) < HEADER_H + 4 ? "none" : null));
   }
 

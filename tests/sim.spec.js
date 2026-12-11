@@ -79,6 +79,11 @@ test("the planner's next step saves the plan, opens it in Scenario modelling, an
   await page.locator("#tabbtn-mapeng").click();
   await expect(page.locator("#eg-plans li").first()).toContainText("Amazon: Data center energy");
   await expect(page.locator("#tab-network")).toBeVisible();
+  // The blue button on a plan card goes back to the plan.
+  await page.locator("#tabbtn-simulate").click();
+  await page.locator("#sim-list .sim-card a.bd-btn").first().click();
+  await expect(page.locator("#pl-co")).toHaveValue("amazon");
+  await expect(page.locator("#pl-ask")).toHaveValue("ask-dc-climate-energy");
 });
 
 test("a refile the rule allows is not shown as blocked by a vote from a filer critical of ESG", async ({ page }) => {
