@@ -2850,9 +2850,9 @@
     for (const r of rows || []) {
       const co = state.byId.get("co-" + r.company);
       if (!co) continue;
-      const pid = "posted-" + r.id, year = Number(String(r.created_at || "").slice(0, 4)) || new Date().getFullYear();
+      const pid = "posted-" + r.id, year = new Date(r.created_at || Date.now()).getFullYear();
       d.nodes.push({ id: pid, kind: "proposal", posted: true, area: r.area, ask_id: r.ask_id || null, company: r.company, year, status: "posted", stage: r.stage,
-        label: r.planned ? `${co.label}, planned by you, not posted: ${r.summary}` : `${co.label}: ${r.summary}`, by: r.display_name, planned: !!r.planned, summary: r.summary, posted_at: r.created_at, fund_name: r.fund_name || "", person_name: r.person_name || "", person_title: r.person_title || "", person_url: r.person_url || null, degree: 1 });
+        label: window.postedName(co.label, r), by: r.display_name, planned: !!r.planned, summary: r.summary, posted_at: r.created_at, fund_name: r.fund_name || "", person_name: r.person_name || "", person_title: r.person_title || "", person_url: r.person_url || null, degree: 1 });
       d.links.push({ source: pid, target: co.id, relation: "proposal at", layer: "proposals", posted: true, source_url: null });
       let fund = r.fund_id && state.byId.get(r.fund_id) && !state.byId.get(r.fund_id).posted ? state.byId.get(r.fund_id) : null;
       if (!fund && r.fund_name) {

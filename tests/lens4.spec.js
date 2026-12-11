@@ -298,3 +298,34 @@ test("Opening the Stakeholder network again starts clear: every type shown, no s
   await expect(page.locator("#net-search")).toHaveValue("");
   await expect(page.locator("#net-legend .leg[data-state='off'], #net-legend .leg[data-state='lit']")).toHaveCount(0);
 });
+
+// Owner, 2026-12-10: "make sure it's all legible when you click on things".
+test("causal map: the labels of a chosen chain are whole and never overlap", async ({ page }) => {
+  await page.goto("/index.html#causality");
+  await page.locator("#cz-graph svg").waitFor();
+  const bad = await page.evaluate(() => {
+    const nodes = [...document.querySelectorAll("#cz-graph svg g")].filter((g) => g.__data__?.title && g.style.cursor);
+    const out = [];
+    nodes
+      .filter((_, i) => i % 9 === 0)
+      .forEach((g) => {
+        const title = g.__data__.title;
+        const now = [...document.querySelectorAll("#cz-graph svg g")].find(
+          (x) => x.__data__?.title === title && x.style.cursor,
+        );
+        now.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        const boxes = [...document.querySelectorAll("#cz-graph .cz-top rect")].map((r) => r.getBoundingClientRect());
+        const text = document.querySelector("#cz-graph .cz-label");
+        if (!text || [...text.querySelectorAll("tspan")].map((t) => t.textContent).join(" ") !== title)
+          out.push(`${title}: no whole label`);
+        boxes.forEach((a, i) => {
+          if (
+            boxes.slice(i + 1).some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+          )
+            out.push(`${title}: overlap`);
+        });
+      });
+    return out;
+  });
+  expect(bad).toEqual([]);
+});

@@ -1418,14 +1418,9 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 .tp-gov { font-size: 13px; }
 .tab-row.spread { justify-content: space-between; flex-wrap: nowrap; }
 /* Investor and research-group profiles: a searchable list beside the chosen profile. */
-.pf-controls { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
-.pf-controls input { flex: 1 1 260px; }
-.pf-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; align-items: start; }
-@media (max-width: 899px) { .pf-wrap { grid-template-columns: 1fr; } }
-.pf-list { list-style: none; padding: 0; margin: 0; max-height: 70vh; overflow-y: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-.pf-list li { padding: 6px 10px; border-bottom: 1px solid var(--line); }
-.pf-item[aria-current="true"] { color: #c2410c; font-weight: 500; }
-.pf-card { padding: 14px 16px; position: sticky; top: 64px; }
+.pf-controls { margin: 8px 0 12px; }
+.pf-card.card { margin-top: 12px; padding: 14px 16px; }
+.pl-done { margin: 10px 0; padding: 10px 14px; border-left: 3px solid var(--blue); background: var(--bg); }
 .pf-quote { color: var(--ink-soft); font-size: 13px; }
 /* Header art: mesh points can be dragged to reshape the mountains (hdrdrag.js). A wide transparent stroke makes the
    small points easy to catch; the rest of the art still lets clicks through. */
@@ -1920,3 +1915,6 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .vc-power-co { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px 24px; }
 .vc-power-l { margin: 0 0 4px; font-size: 13px; color: var(--ink-soft); }
 .vc-band { width: 100vw; margin-left: calc(50% - 50vw); background: var(--surface); position: relative; }
+
+/* Room between the value chain's key and its chart (owner, 2026-12-10). */
+#tab-value-chain .vc-band { margin-top: 44px; }

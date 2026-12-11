@@ -19,11 +19,11 @@
   const WORKED = new Set(["lead filer", "co-filer", "filed (named in proxy)", "filing representative", "exempt solicitation"]);
   const cap = (t) => t[0].toUpperCase() + t.slice(1);
   const TYPES = {
-    investors: { title: "Investor profiles", intro: "Asset managers, pensions, faith investors, labor funds, foundations and coalitions: what each has filed, engaged on, joined and holds, with sources.", match: (n) => n.type === "investor" || n.type === "coalition", kindOf: (n) => (n.type === "coalition" ? "Coalition" : KIND_LABEL[n.org_type] || "Other investor"),
-      topicLabel: "Filed or campaigned on", topicAll: "Any AI ask",
+    investors: { title: "Investor profiles", one: "investor", many: "investors", intro: "Asset managers, pensions, faith investors, labor funds, foundations and coalitions: what each has filed, engaged on, joined and holds, with sources.", match: (n) => n.type === "investor" || n.type === "coalition", kindOf: (n) => (n.type === "coalition" ? "Coalition" : KIND_LABEL[n.org_type] || "Other investor"),
+      topicLabel: "Filed or campaigned on",
       topicsOf: (n, G, nodes, askName) => [...new Set(G.edges.filter((e) => e.source === n.id && WORKED.has(e.type)).map((e) => nodes.get(e.target)).filter((p) => p && p.type === "proposal" && p.ask_id).map((p) => askName.get(p.ask_id) || p.ask_id))] },
-    research: { title: "Research and advocacy groups", intro: "Research institutes, university centres, government AI safety institutes, standards bodies, and civil-society and advocacy groups outside investing: what each has published, signed, evaluated or criticised, with sources.", match: (n) => n.type === "organization", kindOf: (n) => n.kind || "Organization",
-      topicLabel: "Works on", topicAll: "Any topic", topicsOf: (n) => (n.focus || []).map(cap) },
+    research: { title: "Research and advocacy groups", one: "group", many: "groups", intro: "Research institutes, university centres, government AI safety institutes, standards bodies, and civil-society and advocacy groups outside investing: what each has published, signed, evaluated or criticised, with sources.", match: (n) => n.type === "organization", kindOf: (n) => n.kind || "Organization",
+      topicLabel: "Works on", topicsOf: (n) => (n.focus || []).map(cap) },
   };
 
   function build(el, key, G, askName) {
@@ -44,20 +44,34 @@
     }
     const ties = (id) => tieMap.get(id) || [];
     const kinds = [...new Set(items.map(T.kindOf))].sort();
+    // The same layout as Company profiles (owner, 2026-12-10): a search box that lists every name, two filters, a count,
+    // and the chosen profile below.
     el.innerHTML = `<h2>${esc(T.title)}</h2>
-      <p class="intro">${esc(T.intro)} Pick a name for its profile.</p>
-      <div class="net-controls pf-controls">
-        <input type="search" class="pf-q" placeholder="Search ${esc(window.lowFirst(T.title))}" aria-label="Search ${esc(window.lowFirst(T.title))}">
-        <select class="pf-topic" aria-label="${esc(T.topicLabel)}"><option value="">${esc(T.topicLabel)}: ${esc(window.lowFirst(T.topicAll))}</option>${topicList.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("")}</select>
-        <select class="pf-kind" aria-label="Type"><option value="">All types (${items.length})</option>${kinds.map((k) => `<option>${esc(k)}</option>`).join("")}</select>
+      <p class="intro">${esc(T.intro)} Pick a name from the search box, or narrow its list with the two filters.</p>
+      <div class="net-controls co-controls pf-controls">
+        <input type="search" class="pf-q" list="${esc(key)}-list" autocomplete="off" aria-label="Search any ${esc(T.one)}"><datalist id="${esc(key)}-list"></datalist>
+        <select class="pf-topic" aria-label="${esc(T.topicLabel)}"><option value="">${esc(T.topicLabel)}: any</option>${topicList.map(([t, c]) => `<option value="${esc(t)}">${esc(t)} (${c})</option>`).join("")}</select>
+        <select class="pf-kind" aria-label="Type"><option value="">Type: any</option>${kinds.map((k) => `<option value="${esc(k)}">Type: ${esc(k)}</option>`).join("")}</select>
       </div>
-      <div class="pf-wrap"><ul class="pf-list" role="list"></ul><div class="pf-card card" aria-live="polite"><p class="status-note">Pick a name to see its profile.</p></div></div>`;
-    const topic = el.querySelector(".pf-topic");
-    const list = el.querySelector(".pf-list"), card = el.querySelector(".pf-card"), q = el.querySelector(".pf-q"), kind = el.querySelector(".pf-kind");
+      <p class="count-line pf-count" role="status"></p>
+      <div class="pf-card" aria-live="polite"></div>`;
+    const topic = el.querySelector(".pf-topic"), card = el.querySelector(".pf-card"), q = el.querySelector(".pf-q"), kind = el.querySelector(".pf-kind"), count = el.querySelector(".pf-count");
+    let shown = items;
+    const many = (n) => `${n} ${n === 1 ? T.one : T.many}`;
+    const blank = () => { card.className = "pf-card"; card.innerHTML = `<p class="status-note">Or open one from the Stakeholder graph.</p>`; };
     const draw = () => {
-      const t = q.value.trim().toLowerCase(), k = kind.value, w = topic.value;
-      const shown = items.filter((n) => (!t || n.label.toLowerCase().includes(t)) && (!k || T.kindOf(n) === k) && (!w || topics.get(n.id).includes(w)));
-      list.innerHTML = shown.map((n) => `<li><button type="button" class="linklike pf-item" data-id="${esc(n.id)}">${esc(n.label)}</button> <span class="ticker">${esc(T.kindOf(n))} · ${ties(n.id).length} ties</span></li>`).join("") || `<li class="status-note">No match.</li>`;
+      shown = items.filter((n) => (!kind.value || T.kindOf(n) === kind.value) && (!topic.value || topics.get(n.id).includes(topic.value)));
+      el.querySelector("datalist").innerHTML = shown.map((n) => `<option value="${esc(n.label)}"></option>`).join("");
+      q.placeholder = `Search any ${T.one} (${shown.length})`;
+      count.textContent = `${many(shown.length)}${shown.length < items.length ? ` of ${items.length}` : ""}.${shown.length ? "" : " Set one of the filters back to \"any\"."}`;
+      if (q.value && !shown.some((n) => n.label === q.value)) { q.value = ""; blank(); }
+    };
+    const choose = (typing) => {
+      const v = q.value.trim().toLowerCase();
+      if (!v) { draw(); return blank(); }
+      const exact = shown.find((n) => n.label.toLowerCase() === v), near = exact ? [exact] : shown.filter((n) => n.label.toLowerCase().includes(v));
+      if (exact || (!typing && near.length === 1)) { q.value = near[0].label; draw(); return profile(near[0]); }
+      if (!typing) count.textContent = near.length ? `${many(near.length)} match "${q.value.trim()}". Keep typing, or pick one from the list.` : `No ${T.one} called "${q.value.trim()}" here.`;
     };
     const profile = (n) => {
       const groups = new Map();
@@ -69,6 +83,7 @@
         groups.get(rel).push(`<li>${esc(other.label)}${e.date ? ` <span class="ticker">${esc(e.date)}</span>` : ""}${e.quote ? ` <span class="pf-quote">“${esc(e.quote)}”</span>` : ""}${src(e.source_url)}${e.review_status && /not yet reviewed/.test(e.review_status) ? ' <span class="unverified">auto-detected, not yet reviewed</span>' : ""}</li>`);
       });
       const sections = [...groups].sort((a, b) => b[1].length - a[1].length).map(([rel, li]) => `<h4 class="net-rec-h">${esc(rel)} (${li.length})</h4><ul class="conn">${li.join("")}</ul>`).join("");
+      card.className = "pf-card card";
       card.innerHTML = `<p class="eyebrow">${esc(T.kindOf(n))}</p><h3>${esc(n.label)}</h3>
         ${n.description ? `<p>${esc(n.description)}${src(n.source_url)}</p>` : ""}
         ${topics.get(n.id).length ? `<p><strong>${esc(T.topicLabel)}:</strong> ${esc(topics.get(n.id).join(", "))}</p>` : ""}
@@ -77,21 +92,16 @@
         ${sections || `<p class="status-note">No sourced ties recorded yet.</p>`}`;
     };
     el.addEventListener("click", (e) => {
-      const it = e.target.closest(".pf-item");
-      if (it) {
-        el.querySelectorAll(".pf-item[aria-current]").forEach((x) => x.removeAttribute("aria-current"));
-        it.setAttribute("aria-current", "true");
-        profile(nodes.get(it.dataset.id));
-        if (innerWidth < 900) window.MOTION.glide(card, { block: "start" });
-        return;
-      }
       const g = e.target.closest(".pf-graph");
       if (g && window.showTab) { window.showTab("network", true); setTimeout(() => window.focusNetworkNode && window.focusNetworkNode(g.dataset.id), 300); }
     });
-    q.addEventListener("input", draw);
+    q.addEventListener("input", () => choose(true));
+    q.addEventListener("change", () => choose(false));
+    q.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); choose(false); } });
     kind.addEventListener("change", draw);
     topic.addEventListener("change", draw);
     draw();
+    blank();
   }
 
   window.renderProfiles = (data) => {
