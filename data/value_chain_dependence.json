@@ -1,47 +1,67 @@
 {
- "about": "How much each AI value chain company depends on one customer or one supplier, from its own filings, and the share of the vote its insiders or largest holder control. A quote sits beside every row. Read by this site's research on December 10, 2026; not yet reviewed by a person.",
+ "about": "How much each AI value chain company depends on one customer or one supplier, from its own filings, and who holds the most votes at each company and how. A quote sits beside every row. Read by this site's research on December 10, 2026; not yet reviewed by a person.",
  "updated": "2026-12-10",
- "insider_vote": {
-  "alphabet": [
-   52.7,
-   "Larry Page and Sergey Brin"
-  ],
-  "meta-platforms": [
-   60.8,
-   "Mark Zuckerberg"
-  ],
-  "anthropic": [
-   50.1,
-   "Anthropic Founders, LLC"
-  ],
-  "spacex": [
-   86,
-   "Elon Musk, computed by this site"
-  ],
-  "workday": [
-   69,
-   "co-founders Bhusri and Duffield"
-  ],
-  "palantir-technologies": [
-   50,
-   "the founders, fixed at just under 50%"
-  ],
-  "oracle": [
-   38.2,
-   "Larry Ellison"
-  ],
-  "coreweave": [
-   72.3,
-   "directors and officers"
-  ],
-  "comcast": [
-   33.3,
-   "Brian Roberts"
-  ],
-  "tesla": [
-   19.8,
-   "Elon Musk"
-  ]
+ "vote_holders": {
+  "alphabet": {
+   "pct": 52.7,
+   "share": "52.7%",
+   "holder": "Larry Page and Sergey Brin",
+   "how": "The co-founders, through Class B shares with 10 votes each"
+  },
+  "meta-platforms": {
+   "pct": 60.8,
+   "share": "60.8%",
+   "holder": "Mark Zuckerberg",
+   "how": "The founder and CEO, through Class B shares with 10 votes each"
+  },
+  "anthropic": {
+   "pct": 50.1,
+   "share": "50.1%",
+   "holder": "Anthropic's seven co-founders",
+   "how": "Dario Amodei, Daniela Amodei and five others, through one special Class F share owned by their company, Anthropic Founders, LLC. It does not vote on the Class T directors"
+  },
+  "spacex": {
+   "pct": 86,
+   "share": "About 86%",
+   "holder": "Elon Musk",
+   "how": "Through Class B shares with 10 votes each; computed by this site from share counts"
+  },
+  "workday": {
+   "pct": 69,
+   "share": "69%",
+   "holder": "Aneel Bhusri and David Duffield",
+   "how": "The co-founders, through Class B shares with 10 votes each and an agreement to vote together"
+  },
+  "palantir-technologies": {
+   "pct": 50,
+   "share": "Just under 50%",
+   "holder": "Alex Karp, Peter Thiel and Stephen Cohen",
+   "how": "The founders, through Class F shares whose votes adjust to keep their total there"
+  },
+  "oracle": {
+   "pct": 38.2,
+   "share": "38.2%",
+   "holder": "Larry Ellison",
+   "how": "The co-founder, through ordinary shares with one vote each"
+  },
+  "coreweave": {
+   "pct": 72.3,
+   "share": "72.3%",
+   "holder": "CoreWeave's directors and officers",
+   "how": "Mostly Michael Intrator (38.7%), Brian Venturo (20.3%) and Brannin McBee (14.6%), through Class B shares with 10 votes each"
+  },
+  "comcast": {
+   "pct": 33.3,
+   "share": "One third",
+   "holder": "Brian Roberts",
+   "how": "Through Class B shares, which always carry a third of the vote"
+  },
+  "tesla": {
+   "pct": 19.8,
+   "share": "19.8%",
+   "holder": "Elon Musk",
+   "how": "The CEO, through ordinary shares with one vote each"
+  }
  },
  "rows": [
   {

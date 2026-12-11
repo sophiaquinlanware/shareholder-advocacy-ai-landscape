@@ -352,7 +352,7 @@
   // ---------- Who each company answers to (owner, 2026-12-10: "clearly see where power flows … how vulnerable companies
   // are to being pressured by the companies in their value chain", and how much say shareholders have) ----------
   // data/value_chain_dependence.json: customer and supplier reliance from each company's filings, with quotes.
-  let DEP = { rows: [], insider_vote: {} };
+  let DEP = { rows: [], vote_holders: {} };
   const mainCustomer = (id) => DEP.rows.find((r) => r.company === id && r.main);
   const depOf = (id, side) => DEP.rows.filter((r) => r.company === id && r.side === side);
   const bar = (pct, cls = "") => `<span class="vc-bar ${cls}" aria-hidden="true"><i style="width:${Math.min(100, pct)}%"></i></span>`;
@@ -371,19 +371,19 @@
     return `<ul class="vc-plain">${rs.map((r) => `<li><strong>${label(r)}</strong>${r.share_pct ? `: ${esc(r.share_pct)}% of wafers or purchases` : ""}<span class="fact-d">${esc(r.statement)}${src(r.source_url)}</span></li>`).join("")}</ul>`.replace("95% of wafers or purchases", "95% of wafers").replace("31.7% of wafers or purchases", "31.7% of purchases");
   }
   function holderCell(id) {
-    const c = CO.get(id) || {}, v = (c.matrix || {})["Voting control"], iv = DEP.insider_vote[id], url = (c.control || {}).url || (v || {}).url;
-    if (iv) return `${bar(iv[0], "vc-bar-in")}<strong>${id === "palantir-technologies" ? "Just under 50" : id === "spacex" ? "About 86" : esc(iv[0])}%</strong> of votes held by insiders<span class="fact-d">${esc(iv[1][0].toUpperCase() + iv[1].slice(1))}. ${iv[0] >= 49 ? "Hardly anything passes without them" : "Other shareholders can win a vote, against a large block"}${src(url)}</span>`;
+    const c = CO.get(id) || {}, v = (c.matrix || {})["Voting control"], iv = DEP.vote_holders[id], url = (c.control || {}).url || (v || {}).url;
+    if (iv) return `${bar(iv.pct, "vc-bar-in")}<strong>${esc(iv.share)}</strong> of votes held by <strong>${esc(iv.holder)}</strong><span class="fact-d">${esc(iv.how)}. ${iv.pct >= 49 ? "Hardly any shareholder vote passes without them" : "Other shareholders can win a vote, against a large block"}${src(url)}</span>`;
     if (v && v.level === "open") return `<strong>Votes are spread out</strong><span class="fact-d">No controlling holder, so other shareholders can win a vote${src(url)}</span>`;
     return `<span class="ticker">Not researched here</span>`;
   }
-  const holderRank = (id) => { const iv = DEP.insider_vote[id]; return iv ? iv[0] : ((CO.get(id) || {}).matrix || {})["Voting control"] ? 0 : 999; };
+  const holderRank = (id) => { const iv = DEP.vote_holders[id]; return iv ? iv.pct : ((CO.get(id) || {}).matrix || {})["Voting control"] ? 0 : 999; };
   let psort = "customer", pall = false;
   function drawPower() {
     const box = document.getElementById("vc-power-t");
     if (!box) return;
     if (!DEP.rows.length) { document.getElementById("vc-power").hidden = true; return; }
     const on = new Set(V.ties.flatMap((t) => [t.from, t.to]));
-    const ids = [...new Set([...DEP.rows.map((r) => r.company), ...Object.keys(DEP.insider_vote)])].filter((id) => CO.has(id) && on.has(id));
+    const ids = [...new Set([...DEP.rows.map((r) => r.company), ...Object.keys(DEP.vote_holders)])].filter((id) => CO.has(id) && on.has(id));
     const cust = (id) => { const m = mainCustomer(id); return m ? m.share_pct : depOf(id, "customer").some((r) => r.measure === "none over 10%") ? -1 : -0.5; };
     const by = { customer: (a, b) => cust(b) - cust(a), supplier: (a, b) => depOf(b, "supplier").length - depOf(a, "supplier").length || cust(b) - cust(a), holders: (a, b) => holderRank(a) - holderRank(b) }[psort];
     ids.sort((a, b) => by(a, b) || name(a).localeCompare(name(b)));
@@ -399,7 +399,7 @@
     document.getElementById("vc-relied").innerHTML = `<p class="vc-relied-h">Who the others rely on most</p><ul class="vc-relied">${top.map(([id, s]) => `<li><button type="button" class="linklike" data-co="${esc(id)}">${esc(name(id))}</button> <span class="ticker">named by ${esc([...s].map(name).join(", "))}</span></li>`).join("")}</ul>`;
   }
   function powerHtml(id) {
-    if (!DEP.rows.some((r) => r.company === id) && !DEP.insider_vote[id]) return "";
+    if (!DEP.rows.some((r) => r.company === id) && !DEP.vote_holders[id]) return "";
     return `<h4 class="vc-sub">Who ${esc(name(id))} answers to</h4><div class="vc-power-co"><div><p class="vc-power-l">Biggest customer</p>${customerCell(id)}</div><div><p class="vc-power-l">Key suppliers</p>${supplierCell(id)}</div><div><p class="vc-power-l">Shareholders' say</p>${holderCell(id)}</div></div>`;
   }
 
