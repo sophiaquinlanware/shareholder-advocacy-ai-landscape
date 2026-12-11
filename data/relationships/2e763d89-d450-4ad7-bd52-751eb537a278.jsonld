@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2e763d89-d450-4ad7-bd52-751eb537a278.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "2e763d89-d450-4ad7-bd52-751eb537a278",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/dc7e7ff7-171a-4c35-9103-0d07ccf24fbc.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12c18a0-8ca9-4742-94e1-be328a3d46bf.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://blogs.microsoft.com/on-the-issues/?p=64904",
+   "explanation": "Microsoft said it received the request before its annual meeting, agreed the question needed more attention, and hired an independent reviewer."
+  }
+ ]
+}

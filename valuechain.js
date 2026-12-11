@@ -64,7 +64,7 @@
       <figure class="card chart-card fig">
         ${window.figHead(`The value chain model: sourced ties between companies, by stage`, `${plural(V.ties.length, "sourced tie")} among ${nCos} companies, dated ${window.yearSpan(V.ties.map((t) => t.as_of))}. Columns are each company's main role (this site's reading); circle size = market value, on one scale; line pattern = type of tie.`)}
         <div class="net-legend" id="vc-key"></div>
-        <div class="chart-scroll" tabindex="0" role="region" aria-label="Value chain chart (scrolls sideways on small screens)"><div id="vc-flow" class="vc-flow"></div></div>
+        <div class="chart-scroll vc-band" tabindex="0" role="region" aria-label="Value chain chart (scrolls sideways on small screens)"><div id="vc-flow" class="vc-flow"></div></div>
         ${window.figSource("company filings and announcements, cited for each tie in the list view.")}
       </figure>
       <p class="visually-hidden" id="vc-status" aria-live="polite"></p>
@@ -87,9 +87,13 @@
     const inTies = new Set(V.ties.flatMap((t) => [t.from, t.to]));
     const everyone = new Set([...CO.keys()].filter((id) => FLOW.includes(roleOfId(id))));
     const W = Math.max(720, box.clientWidth || 900);
-    const colX = (i) => 70 + (i * (W - 220)) / (FLOW.length - 1);
+    // The chart runs edge to edge (owner, 2026-12-10: "span the entire length of the screen"), so wide screens get
+    // more room between columns. The right margin holds the last column's names, which sit beside their circles on shorter screens.
+    const [padL, padR] = W >= 1100 ? [85, 165] : [70, 150];
+    const gap = (W - padL - padR) / (FLOW.length - 1);
+    const colX = (i) => padL + i * gap;
     // Short column headings whenever the full ones would run into each other.
-    const narrow = (W - 220) / (FLOW.length - 1) < 175;
+    const narrow = gap < 175;
     // Whole map on one screen (owner, 2026-11-26: "rethink the spacing so that on one computer screen you can see
     // the whole visual … I do like the left to right"). Columns hold only companies with a sourced tie; the rest are
     // counted at the foot of their column. Row spacing fits the window height, between 30 and 58 px.
@@ -175,7 +179,7 @@
     // Names sit just above each circle, clear of the lines that leave it sideways, larger and with a wide white
     // outline so crossing lines never run through the letters.
     co.append("text").attr("x", ([id]) => (compact ? rOf(id) + 4 : 0)).attr("y", ([id]) => (compact ? 4 : -rOf(id) - 6)).attr("text-anchor", compact ? "start" : "middle").attr("font-size", compact ? 12 : 13).attr("font-weight", 400).attr("fill", ([id]) => (deg.get(id) ? cssVar("--ink") : cssVar("--ink-soft")))
-      .attr("stroke", cssVar("--surface")).attr("stroke-width", 5).attr("stroke-linejoin", "round").attr("paint-order", "stroke").text(([id]) => { const n = name(id), max = compact ? 20 : 26; return n.length > max ? n.slice(0, max - 1) + "…" : n; });
+      .attr("stroke", cssVar("--surface")).attr("stroke-width", 5).attr("stroke-linejoin", "round").attr("paint-order", "stroke").text(([id]) => { const n = name(id), max = compact ? 20 : Math.max(26, Math.floor(gap / 7.5)); return n.length > max ? n.slice(0, max - 1) + "…" : n; });
     untiedCols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", top + Math.max(0, c.ids.length - 1) * c.step + rowH + 4).attr("text-anchor", compact ? "start" : "middle").attr("font-size", 11.5).attr("fill", cssVar("--ink-soft")).text(narrow ? `+${c.untied} untied` : `+${c.untied} with no sourced tie yet`).append("title").text(`${c.untied} more at this stage with no sourced tie yet, listed in the stage's details`));
     // Key: one dash pattern per tie type.
     // Width samples on the same scale as the lines.
@@ -692,6 +696,9 @@ function joinValue(M) {
     // The flow needs a visible container to measure, so it draws the first time the tab opens.
     let drawn = false;
     const draw = () => { if (!drawn && !el.hidden) { drawn = true; drawFlow(); wireReveal(); } };
+    // Edge to edge, so it is redrawn when the window's width changes (not over a trace the reader has open).
+    let wide = innerWidth, later = 0;
+    window.addEventListener("resize", () => { clearTimeout(later); later = setTimeout(() => { if (!drawn || el.hidden || S.traced || innerWidth === wide) return; wide = innerWidth; drawFlow(); }, 200); });
     new MutationObserver(draw).observe(el, { attributes: true, attributeFilter: ["hidden"] });
     draw();
   };

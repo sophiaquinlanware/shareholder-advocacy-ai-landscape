@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d3dbf15f-ca8f-4bdc-9bc7-120df7f21dd7.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "d3dbf15f-ca8f-4bdc-9bc7-120df7f21dd7",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d44375ba-9b37-4a37-9499-92b954c23c34.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Summary-of-2025-External-Investigation-Follow-Up.pdf",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

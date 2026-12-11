@@ -63,20 +63,22 @@ test("choosing a plan shows five questions, each sourced and labelled", async ({
   await expect(page.locator("#sim-list .sim-card-on")).toHaveCount(1);
 });
 
-test("the planner's next step saves the plan, opens it on the map, then in Scenario modelling", async ({ page }) => {
+test("the planner's next step saves the plan, opens it in Scenario modelling, and lists it on the map", async ({
+  page,
+}) => {
   await seedPlans(page, []);
   await open(page, "/index.html?plan=amazon~ask-dc-climate-energy#planner");
   await page.waitForSelector("#pl-out h3");
+  await page.locator('input[name="pd-rung"][value="ir"]').check();
   await page.locator("#pl-next").click();
-  await expect(page.locator("#tab-mapeng h2")).toHaveText("Map your engagement");
-  await expect(page.locator("#eg-plans li").first()).toContainText("Amazon: Data center energy");
-  await expect(page.locator("#tab-network")).toBeVisible();
-  await page.locator("#tabbtn-simulate").click();
   await expect(page.locator("#tab-simulate h2")).toHaveText("Scenario modelling");
   await expect(page.locator("#sim-h-test")).toContainText("Amazon");
   await expect(page.locator("#sim-list .sim-card").first()).toContainText("Saved");
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("planner-plans-v1")));
   expect(saved.map((p) => p.ask)).toContain("ask-dc-climate-energy");
+  await page.locator("#tabbtn-mapeng").click();
+  await expect(page.locator("#eg-plans li").first()).toContainText("Amazon: Data center energy");
+  await expect(page.locator("#tab-network")).toBeVisible();
 });
 
 test("a refile the rule allows is not shown as blocked by a vote from a filer critical of ESG", async ({ page }) => {

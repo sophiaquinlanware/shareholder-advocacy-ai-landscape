@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/da9fdc5b-7770-45c5-8426-9da1a8832b52.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "da9fdc5b-7770-45c5-8426-9da1a8832b52",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12c18a0-8ca9-4742-94e1-be328a3d46bf.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://openmic.org/news/2021/facing-investor-pressure-microsoft-agrees-to-publish-independent-human-rights-impact-assessment-including-review-of-surveillance-and-law-enforcement-contracts",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

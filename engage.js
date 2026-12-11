@@ -161,7 +161,8 @@
         FIELDS.forEach((k) => { if (saved[k] != null) { f.elements[k].value = saved[k]; touched.add(k); } });
         if (["person_name", "person_title", "person_url"].some((k) => saved[k])) box.querySelector(".eg-me").open = true;
       }
-      if (!touched.has("summary")) f.elements.summary.value = a.isNew ? (a.wording || `Report on how it addresses risks related to ${a.subject}`).replace(/^Shareholders request (that the Board )?/, "").replace(/^./, (x) => x.toUpperCase()).slice(0, 400) : (window.PLANNER_DOCS && window.PLANNER_DOCS.askTitle(a.id, a.label)) || a.label;
+      const asked = (window.WORK && window.WORK.of(p).request) || ""; // what the reader wrote above the document
+      if (!touched.has("summary")) f.elements.summary.value = asked ? (asked[0].toUpperCase() + asked.slice(1)).slice(0, 400) : a.isNew ? (a.wording || `Report on how it addresses risks related to ${a.subject}`).replace(/^Shareholders request (that the Board )?/, "").replace(/^./, (x) => x.toUpperCase()).slice(0, 400) : (window.PLANNER_DOCS && window.PLANNER_DOCS.askTitle(a.id, a.label)) || a.label;
       if (!touched.has("fund")) f.elements.fund.value = p.mine && p.mine !== PRIVATE ? orgName(p.mine) : "";
     };
     follow();

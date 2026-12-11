@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/f9d68ded-bf90-4790-8dc6-feb5dc05b5ac.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "f9d68ded-bf90-4790-8dc6-feb5dc05b5ac",
+ "relation": "vocab:citedBy",
+ "relationLabel": "cited by",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2c0dd508-3fbb-4f0c-a907-06898ded805e.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/d44375ba-9b37-4a37-9499-92b954c23c34.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/Summary-of-2025-External-Investigation-Follow-Up.pdf",
+   "explanation": "The 2026 report cites the September 2025 decision and sets out follow-up steps."
+  }
+ ]
+}

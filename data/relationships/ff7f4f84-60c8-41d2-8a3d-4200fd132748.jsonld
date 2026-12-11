@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/ff7f4f84-60c8-41d2-8a3d-4200fd132748.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "ff7f4f84-60c8-41d2-8a3d-4200fd132748",
+ "relation": "vocab:citedBy",
+ "relationLabel": "cited by",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/e79bd273-0c58-4daa-80c1-9773e68811c7.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/eca6d650-601e-4869-97de-47cefde02074.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+   "explanation": "The filers cited Alphabet's October 2025 charter changes as a reason for their proposal, calling them a rollback of human rights oversight."
+  }
+ ]
+}

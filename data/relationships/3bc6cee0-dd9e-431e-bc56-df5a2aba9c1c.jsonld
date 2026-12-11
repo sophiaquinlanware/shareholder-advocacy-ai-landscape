@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3bc6cee0-dd9e-431e-bc56-df5a2aba9c1c.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "3bc6cee0-dd9e-431e-bc56-df5a2aba9c1c",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0bae9941-4c38-412e-ae34-feed4fad4e05.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/70f5eeb5-7b14-4dbc-9fd5-196bf4ae1c01.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://content.parnassus.com/094ee837-48bb-001c-6959-053670061ebf/91360fd7-d84f-4f28-bc04-01cf1e43bcae/Parnassus%20Investments_Stewardship%20Report_2025_Web.pdf",
+   "explanation": "Parnassus says the investor engagement prompted Nvidia to commit to the assessment. Nvidia's report does not credit investors."
+  }
+ ]
+}

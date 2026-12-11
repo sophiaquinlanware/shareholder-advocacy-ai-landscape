@@ -33,12 +33,12 @@
     const title = s.title && (s.state === "filed" || many.has(String(s.date).slice(0, 4))) ? ` <span class="ticker">"${esc(s.title)}"</span>` : "";
     return `<li class="cp-${esc(s.state)}"><span class="cp-date">${esc(when(s))}</span> <strong>${esc(s.label)}</strong>${title}${by}${co}${sup}${crit}${link(s.source_url, s.state === "voted" ? "8-K results" : s.state === "campaign" ? "PX14A6G" : "source")}${det}</li>`;
   }
-  function campaignHtml(c, open, hasOutside) {
+  function campaignHtml(c, open, hasOutside, title) {
     const perYear = {};
     c.states.filter((s) => s.state === "filed").forEach((s) => { perYear[s.date] = (perYear[s.date] || 0) + 1; });
     const many = new Set(Object.keys(perYear).filter((y) => perYear[y] > 1));
     const votes = c.votes ? `; ${c.votes} vote${c.votes === 1 ? "" : "s"}${c.best_support != null ? `, highest ${pct(c.best_support)}` : ""}` : "";
-    return `<details class="cp-camp"${open ? " open" : ""}><summary><strong>${esc(c.ask_label || "Other AI ask")}</strong> <span class="ticker">${c.filings} filing${c.filings === 1 ? "" : "s"}${votes}; stage: ${esc(c.stage_label)}${c.critical_only ? "; filed only from a critical stance on ESG" : ""}</span></summary>
+    return `<details class="cp-camp"${open ? " open" : ""}><summary><strong>${esc(title || c.ask_label || "Other AI ask")}</strong> <span class="ticker">${c.filings} filing${c.filings === 1 ? "" : "s"}${votes}; stage: ${esc(c.stage_label)}${c.critical_only ? "; filed only from a critical stance on ESG" : ""}</span></summary>
       ${ladder(c.stage)}<p class="ticker">Stage from ${esc(c.stage_basis)}. Counts this ask's proposal records only${hasOutside ? "; engagement outside a proposal has its own ladder below" : ""}.</p>
       <ol class="cp-states">${c.states.map((s) => stateLine(s, many)).join("")}</ol></details>`;
   }
@@ -71,7 +71,7 @@
   function planHtml(co, ask) {
     const c = data.campaigns.find((x) => x.company === co && x.ask === ask);
     const led = data.commitments.filter((x) => x.company === co);
-    return `<h4>The engagement ladder here</h4>${c ? campaignHtml(c, true, false) : `<p class="status-note">No campaign on this ask at this company yet: it would start at "${esc(data.stages[0])}".</p>`}
+    return `${c ? campaignHtml(c, false, false, "Every step here, with dates and filers") : ""}
       ${led.length ? `<p class="ticker">${led.length} company commitment${led.length === 1 ? "" : "s"} on AI on record here: <a href="#company" class="cp-open-co" data-co="${esc(co)}">see the commitments ledger on the company profile</a>.</p>` : ""}`;
   }
   // Results (fold under Every AI proposal): what engagement has produced across the companies tracked.

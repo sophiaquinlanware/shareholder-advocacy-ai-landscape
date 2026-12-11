@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/591f2f3b-3c59-40b2-bddc-66c743d11665.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "591f2f3b-3c59-40b2-bddc-66c743d11665",
+ "siteId": "ev-amazon-rekognition-indefinite",
+ "label": "Amazon extends its Rekognition police pause indefinitely",
+ "description": "AWS extended, with no end date, its 2020 moratorium on police use of Rekognition face comparison in criminal investigations.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465922045572/tm223357-5_def14a.htm",
+ "date": "2021-05-01",
+ "lane": "companies",
+ "kind": "response",
+ "actor": "Amazon",
+ "jurisdiction": "US federal",
+ "citedBy": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b08f1fc-1760-44bc-9775-ed15e5e0654e.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/86b980ab-8a86-4b8d-b1bf-acdacd40cc66.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3da5e99a-e708-4a54-a00e-f15df96058d2.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/7f3d027e-16f5-412a-8258-4ded41bc3e88.jsonld"
+  }
+ ]
+}

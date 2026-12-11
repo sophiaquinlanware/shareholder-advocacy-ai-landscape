@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/49db5156-8901-473c-8d15-620293af16d0.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "49db5156-8901-473c-8d15-620293af16d0",
+ "relation": "vocab:ledTo",
+ "relationLabel": "led to",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/b12c18a0-8ca9-4742-94e1-be328a3d46bf.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3995d8b3-4be6-4e01-b3f0-4b81760c56cd.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.foleyhoag.com/news-and-insights/news/2023/june/foley-hoag-conducts-independent-human-rights-impact-assessment-commissioned-by-microsoft/",
+   "explanation": "Foley Hoag says it did the review Microsoft commissioned after shareholders raised concerns and planned a resolution."
+  }
+ ]
+}

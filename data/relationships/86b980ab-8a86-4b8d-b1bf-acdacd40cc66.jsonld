@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/86b980ab-8a86-4b8d-b1bf-acdacd40cc66.jsonld",
+ "@type": [
+  "vocab:Influence",
+  "vocab:Relationship"
+ ],
+ "uuid": "86b980ab-8a86-4b8d-b1bf-acdacd40cc66",
+ "relation": "vocab:citedBy",
+ "relationLabel": "cited by",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/591f2f3b-3c59-40b2-bddc-66c743d11665.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/0b08f1fc-1760-44bc-9775-ed15e5e0654e.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465922045572/tm223357-5_def14a.htm",
+   "explanation": "Amazon's 2022 proxy statement cited the indefinite extension in its case against the surveillance proposals."
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/2b7f2788-8d04-49fe-9e46-bbefae4f41ff.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "2b7f2788-8d04-49fe-9e46-bbefae4f41ff",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/428526ff-fca9-4edf-bc75-5a886dc932da.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/2c0dd508-3fbb-4f0c-a907-06898ded805e.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://blogs.microsoft.com/on-the-issues/2025/09/25/update-on-ongoing-microsoft-review/",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

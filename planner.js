@@ -23,16 +23,6 @@
     "Impax (Pax)": "impax", "Praxis": "praxis-mutual-funds-everence-financial", "TIAA-CREF": "nuveen-tiaa", "Vanguard": "vanguard", "BlackRock (iShares)": "blackrock" };
   const LEAD = new Set(["lead filer", "filed (named in proxy)"]), CO = new Set(["co-filer", "coordinated by"]);
   const BACK = new Set(["supported by", "exempt solicitation", "exempt solicitation for"]);
-  // Kinds of public record, in the order shown. The table sorts by how many kinds apply, then by number of filings.
-  const KINDS = [
-    { id: "lead", short: "Lead filer elsewhere", label: "Lead-filed this ask elsewhere" },
-    { id: "co", short: "Co-filer elsewhere", label: "Co-filed this ask elsewhere" },
-    { id: "back", short: "Backer elsewhere", label: "Backed this ask elsewhere" },
-    { id: "here", short: "Active at this company", label: "Filed or backed at this company" },
-    { id: "votes", short: "Funds voted for", label: "Its funds voted FOR this ask" },
-    { id: "holds", short: "Shareholder here", label: "Holds shares in this company" },
-    { id: "coal", short: "Shares your coalition", label: "Shares a coalition with your organization" },
-  ];
   // Shortlist switched off (owner, 2026-12-10: "I don't really get the point of it"; the table already lists each
   // group's engagement leads). Code kept: set true to bring back the Shortlist buttons and the box.
   const SHORTLIST_ON = false;
@@ -131,24 +121,22 @@
   function askStats(a) {
     const all = D.proposals.filter((p) => p.ask_id === a);
     const voted = all.filter((p) => p.status === "voted" && p.support_pct != null && !idx.critical.has(p.id)).map((p) => p.support_pct);
-    return { n: all.length, votes: voted.length, med: median(voted), wins: all.filter((p) => p.outcome === "commitment" || p.outcome === "majority").length };
+    return { n: all.length, votes: voted.length, med: median(voted), agreed: all.filter((p) => p.outcome === "commitment").length };
   }
-  // Plain counts, saying where each number comes from (owner, 2026-12-09: "it's not clear what the support is coming
-  // from"): proposals filed, how many reached a shareholder vote and the median share of votes cast in favor, and how
-  // many ended in a company commitment or a majority vote.
-  const statText = (x) => `${x.n} filed; ${x.votes ? `${x.votes} voted, median ${pct(x.med)} in favor` : "none voted yet"}; ${plural(x.wins, "commitment or majority", "commitments or majorities")}`;
+  // A related ask's votes in a few words; companies that agreed to act are named as such, not mixed with majority votes.
+  const statText = (x) => [x.votes ? `median ${pct(x.med)} in favor (${plural(x.votes, "vote")})` : "not voted yet", x.agreed ? `${plural(x.agreed, "company", "companies")} agreed to act` : ""].filter(Boolean).join("; ");
   function focus(c, ask) {
     const t = tick(c), me = askStats(ask), cat = askOf(ask).category;
-    const peers = new Set(D.proposals.filter((p) => p.company === t).map((p) => p.ask_id));
     const A = askOf(ask), linked = new Set((A.effects || []).flatMap((e) => e.ask_ids || []));
-    const related = D.asks.filter((a) => a.id !== ask && (a.category === cat || peers.has(a.id) || linked.has(a.id))).map((a) => ({ a, x: askStats(a.id) }))
-      .filter(({ x }) => x.n >= 2 && (x.wins > me.wins || (x.med != null && (me.med == null || x.med >= me.med + 3))))
-      .sort((p, q) => q.x.wins - p.x.wins || (q.x.med ?? 0) - (p.x.med ?? 0)).slice(0, 3);
-    const orgs = organizationsData(c).slice(0, 3);
+    // Same subject, and higher support than this ask (owner, 2026-12-10: only what is relevant). An ask that merely shares
+    // the company is not related: that put a 0.6% ask under "stronger record" for one with 10%.
+    const related = D.asks.filter((a) => a.id !== ask && (a.category === cat || linked.has(a.id))).map((a) => ({ a, x: askStats(a.id) }))
+      .filter(({ x }) => (x.med != null ? me.med == null || x.med >= me.med + 1 : me.med == null && x.agreed))
+      .sort((p, q) => (q.x.med ?? -1) - (p.x.med ?? -1)).slice(0, 3);
+    const mates = matesData(c).list;
     const holders = idx.holdsAt.filter((h) => h.co === t).sort((a, b) => (b.value || 0) - (a.value || 0))
       .filter((h, i, arr) => arr.findIndex((y) => y.org === h.org) === i).slice(0, 3);
     const polls = ((D.opinion && D.opinion.polls) || []).filter((p) => p.ask_id === ask).slice(0, 2);
-    const jump = (id, text) => `<a href="#${id}" class="pl-jump" data-to="${id}">${text}</a>`;
     // The site's findings ("What the data shows"), applied to this plan (owner, 2026-11-29): support for this ask by
     // year against all AI proposals, and the frontier labs this company is tied to.
     const byYear = (list) => {
@@ -156,23 +144,8 @@
       list.filter((p) => p.status === "voted" && p.support_pct != null && !idx.critical.has(p.id)).forEach((p) => { const y = String(p.meeting_date || p.year).slice(0, 4); if (!m.has(y)) m.set(y, []); m.get(y).push(p.support_pct); });
       return new Map([...m].sort().map(([y, v]) => [y, median(v)]));
     };
-    const askYears = byYear(D.proposals.filter((p) => p.ask_id === ask)), allYears = byYear(D.proposals);
+    const allYears = byYear(D.proposals);
     const yrs = (m) => [...m].map(([y, v]) => `${esc(y)} ${pct(v)}`).join(", ");
-    const trend = `<span class="ticker">Median share of votes cast in favor, by year.</span><ul><li>This ask: ${askYears.size ? yrs(askYears) : "no vote yet"}</li><li>All AI proposals: ${yrs(allYears)}</li></ul>`;
-    // The same ask at other companies (owner, 2026-11-30: folded in from the grid that used to sit in the planner):
-    // highest support at each, leaving out filers critical of ESG; withdrawn, excluded or upcoming counted as filed.
-    const elsewhere = new Map();
-    D.proposals.filter((p) => p.ask_id === ask && p.company && p.company !== t && !idx.critical.has(p.id)).forEach((p) => {
-      const x = elsewhere.get(p.company) || { n: 0, best: null };
-      x.n += 1;
-      if (p.support_pct != null) x.best = Math.max(x.best ?? 0, p.support_pct);
-      elsewhere.set(p.company, x);
-    });
-    const coName = (tk) => (D.companies.find((x) => x.ticker === tk) || {}).name || tk;
-    const otherList = [...elsewhere].sort((a, b) => (b[1].best ?? -1) - (a[1].best ?? -1));
-    const othersLine = otherList.length
-      ? `<span class="ticker">Highest share of votes in favor at each.</span><ul>${otherList.slice(0, 6).map(([tk, x]) => `<li>${esc(coName(tk))}: ${x.best != null ? `${Math.round(x.best)}%` : "filed, not voted"}</li>`).join("")}${otherList.length > 6 ? `<li>and ${otherList.length - 6} more</li>` : ""}</ul><a href="#tracker">Every company</a>`
-      : "Not filed at any other company in this dataset.";
     const PW = D.pathways || {};
     const pc = (PW.public_companies || []).find((x) => String(x.ticker || "").split(/\s*\/\s*/).includes(t));
     const labName = (id) => ((PW.labs || []).find((l) => l.id === id) || {}).name || id;
@@ -185,7 +158,7 @@
       : window.ROLES && window.ROLES.roleOf(c) === "labs" ? `${esc(c.name)} is itself a frontier lab.` : `No sourced tie from ${esc(c.name)} to a frontier lab in this dataset.`;
     const involved = `<section class="pl-band"><h4 class="pl-band-h">Who is involved</h4>
       <dl class="pl-focus-grid">
-        <div><dt>Already working on it</dt><dd>${orgs.length ? `<ul>${orgs.map((o) => `<li>${esc(o.name)}</li>`).join("")}</ul>${jump("pl-h-who", "All investors and advocacy groups")}` : `No filer on file for this ask or at this company. <button type="button" class="linklike" data-mates>Who works on related asks</button>`}</dd></div>
+        <div><dt>Who might join you</dt><dd>${mates.length ? `<ul>${mates.slice(0, 3).map((o) => `<li>${esc(o.name)}<span class="fact-d">${esc(o.items[0].text)}</span></li>`).join("")}</ul><button type="button" class="linklike" data-mates>${mates.length > 3 ? `See all ${mates.length}, with contacts` : "See their record and contacts"}</button>` : "No investor or group on record for this ask or a related one."}</dd></div>
         <div><dt>Largest reported holders of ${esc(c.name)}</dt><dd>${holders.length ? `<ul>${holders.map((h) => `<li>${esc((idx.nodes.get(h.org) || {}).label || h.org)}${h.value ? ` (${money(h.value)})` : ""}${src(h.url)}</li>`).join("")}</ul>` : "None reported in this dataset."}</dd></div>
         <div><dt>Frontier labs this company is tied to</dt><dd>${labsLine}</dd></div>
       </dl></section>`;
@@ -195,6 +168,7 @@
       const cite = (x) => `<li>${esc(x.text)}${src(x.url)}</li>`;
       const proof = A.effects.flatMap((e) => (e.evidence || []).slice(0, A.effects.length > 1 ? 1 : 3)).slice(0, 3);
       return `<section class="pl-card pl-wide pl-focus" aria-labelledby="pl-h-focus"><h3 id="pl-h-focus">Your engagement: ${esc(A.label)} at ${esc(c.name)}</h3>
+      ${yours(c, ask, S.mine)}
       <p class="status-note pl-focus-sub">No proposal on this is on record, so there is no past vote to compare with. Below is what the site does have: the subject, who is involved, and the policy around it.</p>
       <section class="pl-band"><h4 class="pl-band-h">The ask</h4>
       <dl class="pl-focus-grid">
@@ -209,51 +183,67 @@
         <div><dt>Evidence</dt><dd>${proof.length ? `<ul>${proof.map(cite).join("")}</ul>` : "None on file."}</dd></div>
         <div class="pl-policy-env"><dt>Policy environment</dt><dd>${A.covers.length ? `<span class="ticker">Rules and commitments that already ask for this:</span><ul class="pl-env-rules">${A.covers.slice(0, 3).map(cite).join("")}</ul>` : ""}${policyEnv(ask)}</dd></div>
       </dl></section>
+      ${timing(c)}
       <p class="note">From this site's records. This is not a recommendation.</p>
     </section>`;
     }
     return `<section class="pl-card pl-wide pl-focus" aria-labelledby="pl-h-focus"><h3 id="pl-h-focus">Your engagement: ${esc(askOf(ask).label)} at ${esc(c.name)}</h3>
-      <p class="status-note pl-focus-sub">What the record shows for the ask and company you chose, in three parts: its track record, who is involved, and the policy and public opinion around it.</p>
-      <section class="pl-band"><h4 class="pl-band-h">Track record</h4>
-      <dl class="pl-focus-grid">
-        <div><dt>Record of this ask</dt><dd><span class="ticker">At every company in this dataset, not only ${esc(c.name)}.</span><ul>
-          <li>${plural(me.n, "proposal")} filed</li>
-          <li>${me.votes ? `${me.votes} went to a shareholder vote; median ${pct(me.med)} of votes cast in favor` : "None has gone to a shareholder vote yet"}</li>
-          <li>${me.wins} ended in a company commitment or a majority vote</li></ul>${jump("pl-h-rec", "Details")}</dd></div>
-        <div><dt>Support over time</dt><dd>${trend}</dd></div>
-        <div><dt>This ask at other companies</dt><dd>${othersLine}</dd></div>
-        <div><dt>Related asks with a stronger record</dt><dd><span class="ticker">Same counts, at every company.</span>${related.length ? relatedList : "None in this dataset: this ask has the strongest record among related asks."}</dd></div>
-      </dl></section>
+      ${yours(c, ask, S.mine)}
+      ${trackRecord(c, ask, related.length ? relatedList : "", allYears)}
       ${involved}
       <section class="pl-band"><h4 class="pl-band-h">Policy and public opinion</h4>
       <dl class="pl-focus-grid">
         <div class="pl-policy-env"><dt>Policy environment</dt><dd>${policyEnv(ask)}</dd></div>
         <div><dt>Public opinion (polls)</dt><dd>${polls.length ? `<ul>${polls.map((p) => `<li class="pl-poll"><strong>${esc(p.result)}</strong> <span class="ticker">${esc(p.population || "")}${p.n ? `, n = ${Number(p.n).toLocaleString("en-US")}` : ""}; ${esc(p.pollster)}, fieldwork from ${esc(fmtMonth(p.fielded))}</span>${src(p.url)}${p.fit_note ? `<span class="note">${esc(p.fit_note)}</span>` : ""}</li>`).join("")}</ul>` : ((D.opinion && D.opinion.not_found) || {})[ask] ? esc(D.opinion.not_found[ask]) : "No sourced poll on file for this ask yet."}</dd></div>
       </dl></section>
+      ${timing(c)}
       <p class="note">Computed by this site from the records on this page. A record shows what has happened, not what will; this is not a recommendation.</p>
     </section>`;
   }
 
-  // ---------- How this ask has gone ----------
-  function record(c, ask) {
-    const t = tick(c);
-    const all = D.proposals.filter((p) => p.ask_id === ask);
-    const here = all.filter((p) => p.company === t).sort((a, b) => String(b.meeting_date || b.year).localeCompare(String(a.meeting_date || a.year)));
-    const crit = all.filter((p) => idx.critical.has(p.id));
-    const voted = all.filter((p) => p.status === "voted" && p.support_pct != null && !idx.critical.has(p.id));
-    const med = median(voted.map((p) => p.support_pct));
-    const best = voted.slice().sort((a, b) => b.support_pct - a.support_pct)[0];
-    const cos = [...new Set(all.map((p) => p.company))];
-    const thr = window.RULES && window.RULES.RESUBMISSION_THRESHOLDS;
-    const row = (p) => `<li><strong>${esc(p.company)}</strong> ${esc(p.year)}: ${esc(p.title)}${p.reviewed === false ? ` <span class="unverified">found automatically in the SEC record, not yet reviewed</span>` : ""} · ${esc(window.statusLabel ? window.statusLabel(p).toLowerCase() : p.status)}${p.support_pct != null ? ` · ${esc(p.support_pct)}%` : ""}${idx.critical.has(p.id) ? ` <span class="ticker">filed by a filer critical of ESG</span>` : ""}${src(p.results_url || p.proxy_url || p.source_url, p.results_url ? "results" : p.proxy_url ? "proxy" : "source")}</li>`;
-    const critNote = crit.length ? ` ${plural(crit.length, "filing")} came from ${crit.length === 1 ? "a filer" : "filers"} critical of ESG and ${crit.length === 1 ? "is" : "are"} left out of the support figures${voted.length ? "" : ", which leaves no vote to summarize"}.` : "";
-    return `<section class="pl-card" aria-labelledby="pl-h-rec"><h3 id="pl-h-rec">How this ask has gone</h3>
-      <p>${all.length ? `Filed ${plural(all.length, "time")} at ${plural(cos.length, "company", "companies")} in this dataset since ${Math.min(...all.map((p) => p.year))}${voted.length ? `; median support ${pct(med)} across ${plural(voted.length, "vote")}${best ? `, highest ${pct(best.support_pct)} at ${esc(best.company)} ${esc(best.year)}` : ""}` : ""}.${critNote}` : "Not filed at any company in this dataset."}</p>
-      <h4>At ${esc(c.name)}</h4>
-      ${here.length ? `<ul class="steps tight">${here.map(row).join("")}</ul>${thr ? `<p class="note">SEC resubmission thresholds for a similar proposal within three years: ${thr.join("%, ")}% after one, two or three votes (this site's reading of Rule 14a-8(i)(12)).</p>` : ""}` : `<p class="status-note">Not filed here in this dataset.</p>`}
-      ${all.length > here.length ? `<details><summary>Elsewhere (${all.length - here.length})</summary><ul class="steps tight">${all.filter((p) => p.company !== t).sort((a, b) => (b.year || 0) - (a.year || 0)).map(row).join("")}</ul></details>` : ""}
-      ${t ? `<div class="campaigns-slot" data-co="${esc(t)}" data-ask="${esc(ask)}"></div>` : ""}
-    </section>`;
+  // ---------- Track record ----------
+  // One section (owner, 2026-12-10: Track record and "How this ask has gone" were redundant; "only relevant, precise,
+  // complete information that would benefit the investor"): a one-line answer, then the votes here, the votes elsewhere,
+  // how that compares year by year, and related asks with higher support. Every proposal appears once, with its source.
+  const ballot = (a, b) => String(b.meeting_date || b.year).localeCompare(String(a.meeting_date || a.year));
+  const coNameOf = (tk) => (D.companies.find((x) => x.ticker === tk) || {}).name || tk;
+  function trackRecord(c, ask, relatedList, allYears) {
+    const t = tick(c), crit = (p) => idx.critical.has(p.id);
+    const all = D.proposals.filter((p) => p.ask_id === ask).sort(ballot);
+    const here = t ? all.filter((p) => p.company === t) : [], away = all.filter((p) => !here.includes(p));
+    const voted = all.filter((p) => p.status === "voted" && p.support_pct != null && !crit(p));
+    const nCrit = all.filter(crit).length, agreed = all.filter((p) => p.outcome === "commitment").length, passed = voted.filter((p) => p.outcome === "majority").length;
+    const result = (p) => (p.support_pct != null ? `${pct(p.support_pct)} in favor` : p.outcome === "commitment" ? "withdrawn, company agreed to act" : window.statusLabel ? low(window.statusLabel(p)) : p.status);
+    const row = (p, name) => `<li><strong>${name ? `${esc(coNameOf(p.company))} ` : ""}${esc(p.year)}: ${esc(result(p))}</strong>${src(p.results_url || p.status_source_url || p.proxy_url || p.source_url, p.results_url ? "results" : p.status_source_url ? "source" : p.proxy_url ? "proxy" : "source")}
+      <span class="fact-d">${esc(p.title)}${crit(p) ? "; filed by a filer critical of ESG" : ""}${p.reviewed === false ? "; found automatically in the SEC record, not yet reviewed" : ""}</span></li>`;
+    const lists = (l, name) => `<ul class="pl-votes">${l.slice(0, 4).map((p) => row(p, name)).join("")}</ul>${l.length > 4 ? `<details><summary>${l.length - 4} more</summary><ul class="pl-votes">${l.slice(4).map((p) => row(p, name)).join("")}</ul></details>` : ""}`;
+    const lead = all.length
+      ? `Filed ${plural(all.length, "time")} at ${plural(new Set(all.map((p) => p.company)).size, "company", "companies")} since ${Math.min(...all.map((p) => Number(p.year)))}. ${voted.length ? `Median support is ${pct(median(voted.map((p) => p.support_pct)))} across ${plural(voted.length, "vote")}; ${passed ? `${passed} passed` : "none passed"}.` : "No vote to summarize yet."}${agreed ? ` ${plural(agreed, "company", "companies")} agreed to act in return for a withdrawal.` : ""}${nCrit ? ` Support figures leave out ${plural(nCrit, "filing")} by filers critical of ESG.` : ""}`
+      : "Not filed at any company in this dataset.";
+    // Can a similar proposal be filed here again? (Rule 14a-8(i)(12), worked out in planner-docs.js for the drafts too.)
+    const F = here.length && window.PLANNER_DOCS && window.PLANNER ? window.PLANNER_DOCS.facts(window.PLANNER.get()) : null;
+    const again = F && F.us && F.resub ? `<p class="fact-d">${F.resub.ok ? "A similar proposal can be filed again" : "A similar proposal may be excluded for three years"}: the last vote was ${pct(F.resub.last.support_pct)} and the SEC threshold is ${F.resub.need}% (this site's reading).</p>` : "";
+    // Never filed here: how this company's shareholders voted on other AI asks is the nearest guide.
+    const others = t ? D.proposals.filter((p) => p.company === t && p.ask_id !== ask && p.status === "voted" && p.support_pct != null && !crit(p)) : [];
+    const top = others.slice().sort((a, b) => b.support_pct - a.support_pct)[0];
+    // Filings here that never reached a vote still count: a withdrawal often means the company agreed to something.
+    const noVote = t ? D.proposals.filter((p) => p.company === t && p.ask_id !== ask && p.status === "withdrawn").sort(ballot) : [];
+    const atHere = here.length ? lists(here) + again : `This ask has not been filed here.${top ? `<span class="fact-d">Its shareholders gave other AI proposals a median of ${pct(median(others.map((p) => p.support_pct)))} (${plural(others.length, "vote")}). The highest was ${pct(top.support_pct)} in ${esc(top.year)}, for "${esc(top.title)}"${src(top.results_url || top.proxy_url, "results")}</span>` : ""}${noVote.length ? `<span class="fact-d">Other AI proposals here, without a vote:</span>${lists(noVote)}` : top ? "" : `<span class="fact-d">No other AI proposal is on file here either.</span>`}`;
+    const years = new Map();
+    voted.forEach((p) => { const y = String(p.meeting_date || p.year).slice(0, 4); if (!years.has(y)) years.set(y, []); years.get(y).push(p.support_pct); });
+    const compare = years.size ? `<ul class="pl-votes">${[...years].sort((a, b) => b[0].localeCompare(a[0])).map(([y, v]) => `<li><strong>${esc(y)}: ${pct(median(v))}</strong> <span class="fact-d">${plural(v.length, "vote")}; all AI proposals ${pct(allYears.get(y))}</span></li>`).join("")}</ul>`
+      : `No vote on this ask yet.<span class="fact-d">All AI proposals, median by year: ${[...allYears].map(([y, v]) => `${esc(y)} ${pct(v)}`).join(", ")}</span>`;
+    const box = (label, html) => `<div><dt>${esc(label)}</dt><dd>${html}</dd></div>`;
+    return `<section class="pl-band"><h4 class="pl-band-h" id="pl-h-rec">Track record</h4>
+      <p class="pl-lead-line">${lead}</p>
+      <dl class="pl-focus-grid">
+        ${box(`At ${c.name}`, atHere)}
+        ${box("At other companies", (away.length ? lists(away, true) : "Not filed at any other company.") + `<p class="fact-d"><a href="#tracker">Every ask at every company</a></p>`)}
+        ${box("Median support by year", compare)}
+        ${relatedList ? box("Related asks with higher support", relatedList) : ""}
+      </dl>
+      <div class="campaigns-slot" data-co="${esc(t)}" data-ask="${esc(ask)}"></div>
+      </section>`;
   }
 
   // ---------- Timing and rights ----------
@@ -261,15 +251,17 @@
     const t = tick(c);
     const upcoming = D.proposals.filter((p) => p.company === t && p.status === "upcoming" && !(window.voteHeld && window.voteHeld(p)));
     const route = c.route_status ? (window.ACT_LABEL || {})[c.route_status] || c.route_status : null;
-    const ties = ((D.valueChain && D.valueChain.all_ties) || []).filter((x) => x.from === c.id && x.kind === "lab tie").slice(0, 5);
     const fact = (l, answer, detail) => `<div><dt>${esc(l)}</dt><dd>${window.factText(answer, detail)}</dd></div>`;
     // A sourced sentence as answer and detail, with the source link after whichever comes last.
     const said = (l, x) => { const [a, d] = window.factSplit(x.text); return d ? fact(l, esc(a), esc(d) + src(x.url)) : fact(l, esc(a) + src(x.url)); };
     const notice = c.bylaw && /notice/i.test(c.bylaw.text || "") ? c.bylaw : null;
     const us = c.shareholder_route === "US proxy rules apply";
+    // Where this ask has not been filed and the deadline is still open, soonest first; a click switches the plan.
+    const filedAt = new Set(D.proposals.filter((p) => p.ask_id === S.ask).map((p) => p.company));
+    const openAt = usCos().filter((x) => x !== c && !filedAt.has(tick(x)) && deadlineOpen(x)).sort((a, b) => String(a.next_proposal_deadline).localeCompare(String(b.next_proposal_deadline))).slice(0, 4);
     const passed = c.next_proposal_deadline && !deadlineOpen(c) && (c.next_proposal_deadline_status === "passed" || String(c.next_proposal_deadline) < today());
-    return `<section class="pl-card" aria-labelledby="pl-h-time"><h3 id="pl-h-time">Timing and rights at ${esc(c.name)}</h3>
-      <dl class="summary">
+    return `<section class="pl-band"><h4 class="pl-band-h" id="pl-h-time">Timing and rights at ${esc(c.name)}</h4>
+      <dl class="pl-focus-grid">
         ${c.next_proposal_deadline
           ? fact("Next filing deadline", `${esc(fmt(c.next_proposal_deadline))}${passed ? " (passed)" : ""}${src(c.next_proposal_deadline_source, "proxy")}`)
           : fact("Next filing deadline", c.next_proposal_deadline_note || notice ? "No Rule 14a-8 date yet" : "Not on file",
@@ -280,7 +272,7 @@
         ${us ? fact("Can shareholders still act if Rule 14a-8 ends?", route ? esc(route) : "Not researched", esc(c.route_status_reason || "")) : fact("Which rules apply", esc((c.shareholder_route || "not researched").replace(/^./, (m) => m.toUpperCase())), "Filing deadlines here cover US-listed companies under the US proxy rules only.")}
         ${us ? fact("SEC review if your proposal is excluded", ...secReview()) : ""}
         ${c.director_voting && c.director_voting.text ? said("Director elections", c.director_voting) : ""}
-        ${ties.length ? fact("Ties to frontier labs", ties.length, ties.map((x) => `${esc(x.to_label || x.to)}: ${esc(x.type)}${src(x.source_url)}`).join("<br>")) : ""}
+        ${openAt.length ? `<div><dt>Other companies still open for this ask</dt><dd><ul>${openAt.map((x) => `<li><button type="button" class="linklike pl-co" data-co="${esc(x.id || x.ticker)}">${esc(x.name)}</button>, until ${esc(fmt(x.next_proposal_deadline))}${src(x.next_proposal_deadline_source, "proxy")}</li>`).join("")}</ul></dd></div>` : ""}
       </dl></section>`;
   }
 
@@ -293,43 +285,6 @@
     if (!e1 && !e2) return ["Not on file"];
     return ["None at present", `SEC staff stopped answering most requests on ${esc(fmt(e1 && e1.date))}${src(e1 && e1.source_url, "SEC")} and all of them on ${esc(fmt(e2 && e2.date))}${src(e2 && e2.source_url, "SEC")}, until the Division announces otherwise.
       <br>The company must still notify the SEC and you 80 days before it files its definitive proxy. A proponent's remedy is in court${courts.length ? `, where 2026 rulings went both ways: ${courts.map((e) => `${esc(e.title)}${src(e.source_url, "order")}`).join("; ")}` : ""}.`];
-  }
-
-  // ---------- Support range, logged forecasts and the ask designer (planner-tools.js) ----------
-  function tools(c, ask) {
-    if (c.shareholder_route !== "US proxy rules apply" || !window.PLANNER_TOOLS) return "";
-    const t = tick(c);
-    const up = D.proposals.filter((p) => p.company === t && p.ask_id === ask && p.status === "upcoming" && !(window.voteHeld && window.voteHeld(p))).map((p) => `${p.title} (${fmt(p.meeting_date)})`).join("; ");
-    return `<div class="pl-grid"><div class="pltools-slot" data-kind="forecast" data-co="${esc(t)}" data-ask="${esc(ask)}" data-name="${esc(c.name)}" data-upcoming="${esc(up)}"></div><div class="pltools-slot" data-kind="designer" data-ask="${esc(ask)}"></div></div>`;
-  }
-
-  // ---------- Ideas ----------
-  function ideas(c, ask) {
-    const t = tick(c);
-    const R = window.ROLES;
-    const role = R ? R.roleOf(c) : c.tier;
-    const peers = new Set(D.companies.filter((x) => x !== c && (R ? R.roleOf(x) : x.tier) === role).map(tick).filter(Boolean));
-    const hereAsks = new Set(D.proposals.filter((p) => p.company === t).map((p) => p.ask_id));
-    const gap = new Map();
-    D.proposals.forEach((p) => {
-      if (!p.ask_id || p.ask_id === ask || hereAsks.has(p.ask_id) || !peers.has(p.company)) return;
-      const g = gap.get(p.ask_id) || { cos: new Set(), sup: [] };
-      g.cos.add(p.company); if (p.support_pct != null && !idx.critical.has(p.id)) g.sup.push(p.support_pct);
-      gap.set(p.ask_id, g);
-    });
-    const gaps = [...gap.entries()].sort((a, b) => b[1].cos.size - a[1].cos.size).slice(0, 6);
-    const filedAt = new Set(D.proposals.filter((p) => p.ask_id === ask).map((p) => p.company));
-    const untouched = usCos().filter((x) => x !== c && !filedAt.has(tick(x)) && deadlineOpen(x))
-      .sort((a, b) => String(a.next_proposal_deadline).localeCompare(String(b.next_proposal_deadline))).slice(0, 8);
-    return `<section class="pl-card" aria-labelledby="pl-h-ideas"><h3 id="pl-h-ideas">Other asks and companies to consider</h3>
-      <p class="status-note">Two lists from this site's records: other asks you could bring to ${esc(c.name)}, and other companies where you could bring this ask. Click one to switch the plan to it.</p>
-      <h4>Other asks for ${esc(c.name)}</h4>
-      <p class="ticker">Filed at its peers (${esc(low(roleLabel(c)))}) but never at ${esc(c.name)} in this dataset.</p>
-      ${gaps.length ? `<ul class="steps tight">${gaps.map(([a, g]) => `<li><button type="button" class="linklike pl-ask" data-ask="${esc(a)}">${esc(askOf(a).label)}</button>: filed at ${esc([...g.cos].join(", "))}${g.sup.length ? `, median support ${pct(median(g.sup))}` : ""}</li>`).join("")}</ul>` : `<p class="status-note">None in this dataset.</p>`}
-      <h4>Other companies for this ask</h4>
-      <p class="ticker">US-listed companies whose filing deadline is still open and where this ask has not been filed in this dataset, soonest deadline first.</p>
-      ${untouched.length ? `<ul class="steps tight">${untouched.map((x) => `<li><button type="button" class="linklike pl-co" data-co="${esc(x.id || x.ticker)}">${esc(x.name)}</button>: deadline ${esc(fmt(x.next_proposal_deadline))}${src(x.next_proposal_deadline_source, "proxy")}</li>`).join("")}</ul>` : `<p class="status-note">None on file.</p>`}
-    </section>`;
   }
 
   // ---------- Fund votes for an ask by family, with sources and review status ----------
@@ -352,67 +307,6 @@
   const voteText = (f) => `${f.for} of ${f.n} proposals, ${[...f.years].sort().join(", ")} (Form N-PX)`;
   const unrev = (f) => (f.unreviewed ? ` <span class="unverified">matched automatically, ${f.unreviewed} of ${f.n} not yet reviewed</span>` : "");
 
-  // ---------- Organizations with a public record on this ask or company ----------
-  const score = (x) => x.kinds.size - (x.kinds.has("coal") ? 1 : 0);
-  function organizations(c, ask, mine) {
-    const t = tick(c);
-    const cand = new Map();
-    const add = (org, kind, item, url) => {
-      if (!org || org === mine || !idx.nodes.has(org)) return;
-      if (!cand.has(org)) cand.set(org, { org, kinds: new Map(), filings: 0 });
-      const x = cand.get(org);
-      if (!x.kinds.has(kind)) x.kinds.set(kind, new Map());
-      if (!x.kinds.get(kind).has(item)) x.kinds.get(kind).set(item, url);
-    };
-    const best = new Map(); // strongest role per organization and proposal: lead > co > backed
-    const rank = (type) => (LEAD.has(type) ? 3 : CO.has(type) ? 2 : BACK.has(type) ? 1 : 0);
-    idx.acts.forEach((a) => {
-      const r = rank(a.type);
-      if (!r) return;
-      const k = a.org + "|" + a.prop.id;
-      if (!best.has(k) || best.get(k).r < r) best.set(k, Object.assign({}, a, { r }));
-    });
-    best.forEach((a) => {
-      const label = `${a.prop.company} ${a.prop.year}`;
-      if (a.prop.ask_id === ask && a.prop.company !== t) { add(a.org, a.r === 3 ? "lead" : a.r === 2 ? "co" : "back", label, a.url); if (a.r >= 2 && cand.has(a.org)) cand.get(a.org).filings += 1; }
-      if (a.prop.company === t) add(a.org, "here", `${a.r === 3 ? "lead filer" : a.r === 2 ? "co-filer" : "backed"}, ${a.prop.year}: ${String(a.prop.label || "").split(": ").slice(1).join(": ")}`, a.url);
-    });
-    familyVotes(ask).forEach((f, famName) => {
-      if (!f.for) return;
-      add(FAMILY_ORG[famName], "votes", voteText(f), f.items[0] && f.items[0].url);
-      const x = cand.get(FAMILY_ORG[famName]);
-      if (x) x.unrev = f;
-    });
-    idx.holdsAt.filter((h) => h.co === t).forEach((h) => add(h.org, "holds", `${h.value ? money(h.value) + ", " : ""}${idx.holdSrc.get(h.url) || "holdings filing"}`, h.url));
-    if (mine && idx.members.has(mine)) {
-      const myC = idx.members.get(mine);
-      cand.forEach((x) => [...(idx.members.get(x.org) || [])].filter((k) => myC.has(k)).forEach((k) => add(x.org, "coal", (idx.nodes.get(k) || {}).label || k, (idx.nodes.get(k) || {}).source_url)));
-    }
-    const all = [...cand.values()].sort((a, b) => score(b) - score(a) || b.filings - a.filings || idx.nodes.get(a.org).label.localeCompare(idx.nodes.get(b.org).label));
-    const list = all.slice(0, S.showAll ? all.length : 20);
-    const shortlist = getList();
-    const rows = list.map((x) => {
-      const n = idx.nodes.get(x.org);
-      const ppl = (idx.people.get(x.org) || []).slice(0, 2);
-      const inList = shortlist.some((s) => s.id === x.org);
-      const opp = /anti-ESG/i.test(n.org_type || "");
-      const kinds = KINDS.filter((k) => x.kinds.has(k.id));
-      const reasons = KINDS.filter((k) => x.kinds.has(k.id)).map((k) => `<li><strong>${esc(k.label)}:</strong> ${[...x.kinds.get(k.id).entries()].map(([it, u]) => `${esc(it)}${src(u)}`).join("; ")}${k.id === "votes" && x.unrev ? unrev(x.unrev) : ""}</li>`).join("");
-      return `<tr class="pl-org"><td data-label="Organization"><strong>${esc(n.label)}</strong><div class="ticker">${esc(n.org_type || n.type)} · ${plural(score(x), "kind")} of record on this ask or company</div>${opp ? `<div class="note">Files from a critical stance on ESG; it can share an ask while seeking a different outcome.</div>` : ""}</td>
-        <td data-label="Public record"><details class="pl-rec"><summary><span class="pl-tags">${kinds.map((k) => `<span class="pl-tag pl-tag-${k.id}">${esc(k.short)} <span class="pl-tag-n">${x.kinds.get(k.id).size}</span></span>`).join("")}</span><span class="pl-rec-open">Show the record and sources</span></summary><ul class="pl-why">${reasons}</ul></details></td>
-        <td data-label="Engagement leads">${ppl.length ? ppl.map((p) => `<div class="pl-lead">${p.profile_url ? `<a href="${esc(p.profile_url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}<span class="ticker"> · ${esc(p.title)}</span></div>`).join("") : `<span class="ticker">no lead on file</span>`}</td>
-        ${SHORTLIST_ON ? `<td><button type="button" class="chip pl-add" data-org="${esc(x.org)}" aria-pressed="${inList}" aria-label="Shortlist ${esc(n.label)}">Shortlist</button></td>` : ""}</tr>`;
-    }).join("");
-    return `<section class="pl-card pl-wide" aria-labelledby="pl-h-who"><h3 id="pl-h-who" tabindex="-1">Investors and advocacy groups with a public record on this ask or at ${esc(c.name)}</h3>
-      <p class="status-note">Who has already worked on this ask or at this company. The tags show each kind of public record and how many items; open a row for the full record with sources. A starting list for outreach, not a recommendation.</p>
-      <details class="pl-how-list"><summary>How this list is built, and a note on working with other investors</summary>
-      <p class="ticker">The kinds of record: ${KINDS.map((k) => `<strong>${esc(k.short)}</strong> (${esc(k.label.toLowerCase())})`).join("; ")}. Sorted by how many kinds apply (a shared coalition is shown but does not count), then by how many filings of this ask. A record shows what an organization has done, not whether it would work with you.</p>
-      <p class="note pl-collab">Investors may talk to each other about an ask, but each must still act on its own fiduciary duty, and joint commitments by investor groups such as Climate Action 100+ have drawn antitrust scrutiny in the US (<a href="https://www.insurancejournal.com/news/national/2024/06/11/778996.htm" target="_blank" rel="noopener">House Judiciary Committee report, June 2024</a>). Check with your own counsel before agreeing a joint position or voting plan.</p></details>
-      <p class="count-line">Showing ${list.length} of ${all.length}.${all.length > 20 ? ` <button type="button" class="linklike" id="pl-more">${S.showAll ? "Show the first 20" : "Show all"}</button>` : ""}</p>
-      ${rows ? `<div class="table-wrap"><table class="pl-orgs"><thead><tr><th scope="col">Investor or group</th><th scope="col">Public record</th><th scope="col">Engagement leads</th>${SHORTLIST_ON ? `<th scope="col"><span class="visually-hidden">Shortlist</span></th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No organization in this dataset has filed, backed or voted for this ask, or reported holdings here. <button type="button" class="linklike" data-mates>See who works on related asks</button></p>`}
-    </section>`;
-  }
-
   // ---------- Your organization's own record ----------
   function yours(c, ask, mine) {
     if (!mine || !idx.nodes.has(mine)) return "";
@@ -422,13 +316,14 @@
     const holds = idx.holdsAt.filter((h) => h.org === mine && h.co === t);
     const filed = idx.acts.filter((a) => a.org === mine && (LEAD.has(a.type) || CO.has(a.type) || BACK.has(a.type)) && (a.prop.ask_id === ask || a.prop.company === t));
     const coal = [...(idx.members.get(mine) || [])].map((k) => idx.nodes.get(k)).filter(Boolean);
-    return `<section class="pl-card" aria-labelledby="pl-h-mine"><h3 id="pl-h-mine">${esc(n.label)}: its own record here</h3>
-      <ul class="steps tight">
-        <li><strong>Its funds' votes on this ask:</strong> ${fv ? `FOR on ${esc(voteText(fv))}${src(fv.items[0] && fv.items[0].url)}${unrev(fv)}` : "no Form N-PX votes on this ask in this dataset"}</li>
-        <li><strong>Holdings of ${esc(c.name)}:</strong> ${holds.length ? holds.map((h) => `${h.value ? money(h.value) + ", " : ""}${esc(idx.holdSrc.get(h.url) || "holdings filing")}${src(h.url)}`).join("; ") : "none reported in this dataset"}</li>
-        <li><strong>Filings or backing on this ask or at this company:</strong> ${filed.length ? filed.map((a) => `${esc(a.prop.company)} ${esc(a.prop.year)} (${esc(a.type)})${src(a.url)}`).join("; ") : "none in this dataset"}</li>
-        <li><strong>Coalitions:</strong> ${coal.length ? coal.map((k) => esc(k.label)).join(", ") : "none recorded"}</li>
-      </ul></section>`;
+    const box = (label, answer, detail) => `<div><dt>${esc(label)}</dt><dd>${window.factText(answer, detail)}</dd></div>`;
+    return `<section class="pl-band"><h4 class="pl-band-h" id="pl-h-mine">${esc(n.label)}: your own record</h4>
+      <dl class="pl-focus-grid">
+        ${holds.length ? box(`Shares in ${c.name}`, holds[0].value ? money(holds[0].value) : "Held", holds.map((h) => `${esc(idx.holdSrc.get(h.url) || "Holdings filing")}${src(h.url)}`).join("<br>")) : box(`Shares in ${c.name}`, "None reported", "In the holdings filings on this site")}
+        ${fv ? box("Your funds' votes on this ask", `For, at ${fv.for} of ${plural(fv.n, "proposal")}`, `${esc([...fv.years].sort().join(", "))}, Form N-PX${src(fv.items[0] && fv.items[0].url)}${unrev(fv)}`) : box("Your funds' votes on this ask", "None on file")}
+        ${filed.length ? box("Your filings on this ask or here", plural(filed.length, "filing"), filed.map((a) => `${esc(coNameOf(a.prop.company))} ${esc(a.prop.year)}: ${esc(a.type)}${src(a.url)}`).join("<br>")) : box("Your filings on this ask or here", "None on file")}
+        ${coal.length ? box("Your coalitions", coal.length, coal.map((k) => esc(k.label)).join("<br>")) : box("Your coalitions", "None on file")}
+      </dl></section>`;
   }
 
   // ---------- Policy environment (in Your engagement, beside the polls) ----------
@@ -501,7 +396,7 @@
     const out = document.getElementById("pl-out");
     const ready = c && S.ask;
     if (ready && !envLoading) loadEnv();
-    out.innerHTML = ready ? `${focus(c, S.ask)}<p class="note pl-trk-link">Every ask at every company: <a href="#tracker">All AI proposals, each ask by company</a>.</p><div class="pl-grid">${askOf(S.ask).isNew ? "" : record(c, S.ask)}${timing(c)}</div>${ideas(c, S.ask)}${organizations(c, S.ask, S.mine)}${tools(c, S.ask)}<div class="pl-grid">${yours(c, S.ask, S.mine)}</div>` : "";
+    out.innerHTML = ready ? focus(c, S.ask) : "";
     out.querySelectorAll(".pl-add").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.org, n = idx.nodes.get(id), list = getList();
       const row = b.closest("tr"), record = row ? [...row.querySelectorAll(".pl-why > li > strong")].map((s) => s.textContent.replace(/:$/, "")).join("; ") : "";
@@ -529,9 +424,6 @@
       setTimeout(go, 100);
     }));
     out.querySelectorAll(".pl-co").forEach((b) => b.addEventListener("click", () => { S.co = b.dataset.co; sync(true); }));
-    out.querySelectorAll(".pl-jump").forEach((a) => a.addEventListener("click", (e) => { const h = document.getElementById(a.dataset.to); if (!h) return; e.preventDefault(); h.tabIndex = -1; h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "start" }); }));
-    const more = document.getElementById("pl-more");
-    if (more) more.addEventListener("click", () => { S.showAll = !S.showAll; draw(); const h = document.getElementById("pl-h-who"); h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "nearest" }); });
     // Grid: one square in the tab order; arrow keys move.
     const cells = [...out.querySelectorAll("button.pl-mx")];
     if (cells.length && !cells.some((b) => b.tabIndex === 0)) cells[0].tabIndex = 0;
@@ -566,12 +458,11 @@
     drawShortlist();
     if (!ready) { const docs = document.getElementById("pl-docs"); if (docs) docs.innerHTML = ""; return; }
     if (window.CAMPAIGNS) window.CAMPAIGNS.fill(out);
-    if (window.PLANNER_TOOLS) window.PLANNER_TOOLS.fill(out, { coName: c.name, askLabel: askOf(S.ask).label, proposals: D.proposals, askOf, critical: idx.critical });
     // The last step of the site: the same company and ask, tested forward in Plan and test › Scenario modelling.
     const nx = document.getElementById("pl-next");
-    if (nx) nx.href = planUrl().replace(/#planner$/, "#mapeng");
+    if (nx) nx.href = planUrl().replace(/#planner$/, "#simulate");
     const sv = document.getElementById("pl-save"), sm = document.getElementById("pl-save-msg");
-    if (sv && window.SAVED_PLANS) { const kept = window.SAVED_PLANS.has(S); sv.textContent = kept ? "Saved to your plans" : "Save to your plans"; sv.setAttribute("aria-pressed", String(kept)); if (sm) sm.textContent = ""; }
+    if (sv && window.SAVED_PLANS) { const kept = window.SAVED_PLANS.has(S); sv.textContent = kept ? "Saved in this browser" : "Save in this browser"; sv.setAttribute("aria-pressed", String(kept)); if (sm) sm.textContent = ""; }
     // The same company and ask, suggested for the Prediction board (board.js builds the GitHub form address).
     const bd = document.getElementById("pl-board");
     if (bd) bd.href = window.BOARD_SUGGEST ? window.BOARD_SUGGEST(c.name, askOf(S.ask).label)
@@ -601,7 +492,7 @@
     document.getElementById("pl-area").value = S.area || "";
     document.getElementById("pl-ask").innerHTML = `<option value="">Choose an ask</option>${group("Filed before", filed, (a) => `${a.label} · ${plural(n(a), "proposal")} filed`)}${group("New: no proposal on record yet", fresh, (a) => a.label)}`;
     document.getElementById("pl-ask-l").hidden = !S.area;
-    document.getElementById("pl-after").hidden = !(S.co && S.ask);
+    if (!(S.co && S.ask)) document.getElementById("pl-after").hidden = true; // shown by planner-docs.js once a step is chosen
   }
   let postForm = null; // the post form at the bottom of the plan (engage.js)
   let coSearch = null; // the type-to-search box over #pl-co (app.js companySearch)
@@ -631,10 +522,8 @@
 
   // Read-only access for planner-docs.js: the current plan and the data it draws from.
   window.PLANNER = {
-    get: () => (S && D ? { S, D, idx, coById, askOf, tick, deadlineOpen, today, orgsFor: (c) => organizationsData(c), matesFor: (c) => matesData(c) } : null),
+    get: () => (S && D ? { S, D, idx, coById, askOf, tick, deadlineOpen, today, matesFor: (c) => matesData(c) } : null),
   };
-  // Organizations with a public record on this ask or at this company, as data (filers critical of ESG left out),
-  // for the coalition draft.
   // Who might join (owner, 2026-12-10: "helps you find filers or investors who might also be interested"): everyone whose
   // public record shows work on this ask, on a closely related ask, or at this company. Filers critical of ESG are left
   // out. Order: this ask first, then fund votes for it, then this company, then related asks. A record, not an endorsement.
@@ -663,24 +552,12 @@
       if (o) o.why.set("votes", { role: "Voted", w: 6, url: f.items[0] && f.items[0].url, text: `Its funds voted for this ask at ${f.for} of ${plural(f.n, "company meeting")}` });
     });
     idx.holdsAt.filter((h) => h.co === t).forEach((h) => { if (out.has(h.org) && !out.get(h.org).holds) out.get(h.org).holds = { url: h.url }; });
+    const mineIn = S.mine && idx.members.get(S.mine);
+    if (mineIn) out.forEach((o) => { o.shared = [...(idx.members.get(o.id) || [])].filter((k) => mineIn.has(k)).map((k) => (idx.nodes.get(k) || {}).label || k); });
     const list = [...out.values()];
     list.forEach((o) => { o.items = [...o.why.values()].sort((a, b) => b.w - a.w); o.rank = o.items[0].w * 10 + Math.min(o.items.length, 9) + (o.holds ? 5 : 0); });
     return { near: [...near].map((id) => askOf(id).label), list: list.sort((a, b) => b.rank - a.rank || a.name.localeCompare(b.name)) };
   }
-  function organizationsData(c) {
-    const t = tick(c);
-    const out = new Map();
-    idx.acts.forEach((a) => {
-      if (a.org === S.mine || !(LEAD.has(a.type) || CO.has(a.type) || BACK.has(a.type))) return;
-      if (a.prop.ask_id !== S.ask && a.prop.company !== t) return;
-      const n = idx.nodes.get(a.org);
-      if (!n) return;
-      if (!out.has(a.org)) out.set(a.org, { id: a.org, name: n.label, type: n.org_type || n.type, items: [], people: (idx.people.get(a.org) || []).slice(0, 2) });
-      out.get(a.org).items.push({ text: `${LEAD.has(a.type) ? "lead-filed" : CO.has(a.type) ? "co-filed" : "backed"} ${a.prop.company} ${a.prop.year}`, url: a.url, anti: /anti-ESG/i.test(n.org_type || "") });
-    });
-    return [...out.values()].filter((o) => !o.items.some((i) => i.anti)).sort((a, b) => b.items.length - a.items.length || a.name.localeCompare(b.name));
-  }
-
   // Build the planner only when its view is first shown, so the rest of the site loads without waiting for it.
   // Data and indexes, set once for the planner and the tracker.
   function init(data) {
@@ -742,7 +619,7 @@
     const kept = now.co || now.ask || now.area || now.mine ? now : window.WORK.get().plan || {};
     const ret = window.ENGAGE_RETURN; // back from an emailed sign-in link: the plan being posted
     const linked = fromUrl.some(Boolean);
-    S = { co: linked ? fromUrl[0] : kept.co || "", ask: linked ? fromUrl[1] : kept.ask || "", mine: linked ? fromUrl[2] || "" : kept.mine || "", area: linked && fromUrl[0] !== kept.co ? "" : kept.area || "", memory: [], showAll: false };
+    S = { co: linked ? fromUrl[0] : kept.co || "", ask: linked ? fromUrl[1] : kept.ask || "", mine: linked ? fromUrl[2] || "" : kept.mine || "", area: linked && fromUrl[0] !== kept.co ? "" : kept.area || "", memory: [] };
     S.mine = S.mine || visit.get(MINE, "");
     if (S.co && !tick(coById(S.co))) S.co = linked ? (soonCo && (soonCo.id || soonCo.ticker)) || (usCos()[0] || {}).id : "";
     if (S.ask && !askOf(S.ask).id) S.ask = linked ? (soon && soon.ask_id) || (topAsk && topAsk[0]) : "";
@@ -779,18 +656,16 @@
       <!-- At the end, once the plan and its draft are done (owner, 2026-12-09); hidden until there is a plan. -->
       <div id="pl-after" hidden>
       <section class="pl-card" aria-labelledby="pl-h-share">
-        <h3 id="pl-h-share">Save or share this plan</h3>
-        <div class="pl-share-row">
-          <p class="ticker pl-copy-note" id="pl-copy-note">Copies a web address for this page with your company, ask and organization already chosen. Paste it into an email to a colleague, or save it as a bookmark, to come back to this same plan. It is a link, not a file, and nothing is saved on a server. Your edits to the draft are not in the link: save the draft as a PDF or copy its text.</p>
-          <div><button type="button" class="chip" id="pl-copy" aria-describedby="pl-copy-note">Copy the link to this plan</button> <span id="pl-copy-msg" class="ticker"></span></div>
-        </div>
-        <div class="pl-share-row">
-          <p class="ticker pl-copy-note">Or keep it in this browser's list of your plans, to post from Map your engagement later or test in Scenario modelling. Nothing is sent anywhere.</p>
-          <div><button type="button" class="chip" id="pl-save">Save to your plans</button> <span id="pl-save-msg" class="ticker" role="status"></span></div>
-        </div>
+        <h3 id="pl-h-share">3. Save it, test it or post it</h3>
+        <ul class="pl-go">
+          <li><button type="button" class="tool" id="pl-save">Save in this browser</button><p><strong>Kept only on this device.</strong> Your plan and document are listed under "Your plans" in <a href="#mapeng">Map your engagement</a> and <a href="#simulate">Scenario modelling</a>. Nobody else can see them. <span id="pl-save-msg" role="status"></span></p></li>
+          <li><button type="button" class="tool" id="pd-pdf">Save as PDF</button><p><strong>A file on your computer.</strong> Your browser's print window opens; choose "Save as PDF" and a folder.</p></li>
+          <li><button type="button" class="tool" id="pd-copy">Copy the text</button><p><strong>To your clipboard.</strong> Paste it into an email or a Word document. <span id="pd-msg" role="status"></span></p></li>
+          <li><button type="button" class="tool" id="pl-copy">Copy a link</button><p><strong>To your clipboard.</strong> It opens this company and ask for a colleague, without your edits. <span id="pl-copy-msg" role="status"></span></p></li>
+          <li><a class="tool" id="pl-next" href="#simulate">Test it</a><p><strong>Opens Scenario modelling</strong> with this plan, and saves it in this browser.</p></li>
+        </ul>
+        <h4 id="pl-h-post">Or post it to the public map</h4><div id="pl-post"></div>
       </section>
-      <section class="pl-card" aria-labelledby="pl-h-post"><h3 id="pl-h-post">Post this engagement to the map</h3><div id="pl-post"></div></section>
-      <p class="next-section"><a id="pl-next" href="#mapeng">Next: the engagement map →</a></p>
       </div>`;
     document.getElementById("pl-co").addEventListener("change", (e) => { S.co = e.target.value; sync(); });
     coSearch = window.companySearch(document.getElementById("pl-co"), "pl-co-q");
@@ -851,7 +726,7 @@
     document.getElementById("pl-save").addEventListener("click", () => {
       if (!S.co || !S.ask) { document.getElementById("pl-save-msg").textContent = "Choose a company and an ask first."; return; }
       save(); draw();
-      document.getElementById("pl-save-msg").textContent = "Saved. It is listed in Map your engagement and Scenario modelling.";
+      document.getElementById("pl-save-msg").textContent = "Saved.";
     });
     // Start a new plan: the one on screen goes to your plans (with its edits), and the page opens blank.
     document.getElementById("pl-fresh").addEventListener("click", () => {
@@ -866,6 +741,7 @@
       try { if (S.co && S.ask) sessionStorage.setItem("sim-open", JSON.stringify(window.SAVED_PLANS.code(S))); } catch (e) { /* opens the list */ }
     });
     if (window.ENGAGE) postForm = window.ENGAGE.postForm(document.getElementById("pl-post"), "egp", () => ({ co: S.co, ask: S.ask, mine: S.mine }));
+    document.addEventListener("planrequest", () => { if (postForm) postForm.follow(); });
     sync(false, false);
     if (ret && S.co && S.ask) document.getElementById("pl-h-post").scrollIntoView({ block: "start" });
   }

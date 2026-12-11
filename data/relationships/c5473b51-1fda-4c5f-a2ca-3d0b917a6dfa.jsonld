@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/c5473b51-1fda-4c5f-a2ca-3d0b917a6dfa.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "c5473b51-1fda-4c5f-a2ca-3d0b917a6dfa",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/5bad7df5-7cc1-4e1e-b314-624ce47038ed.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8a51eb2b-a6ef-4b73-9cc2-e69461b297db.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://business.cch.com/srd/TheWaltDisneyCompany.pdf",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

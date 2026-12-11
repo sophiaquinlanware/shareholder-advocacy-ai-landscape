@@ -1,0 +1,20 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/74ed3c76-a3e4-4645-a146-243aa7e114cb.jsonld",
+ "@type": [
+  "vocab:Participation",
+  "vocab:Relationship"
+ ],
+ "uuid": "74ed3c76-a3e4-4645-a146-243aa7e114cb",
+ "relation": "vocab:actedIn",
+ "relationLabel": "acted in",
+ "subject": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/3b8122b5-c39b-4a83-9b1a-9c9e71bd510f.jsonld",
+ "object": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/9e798ae8-1870-4288-8c1f-935c5765d352.jsonld",
+ "evidence": [
+  {
+   "@type": "vocab:Evidence",
+   "source": "https://www.windowscentral.com/microsoft/microsoft-shareholders-call-for-review-of-ties-to-israel",
+   "basis": "matched by this site from the event's named actor"
+  }
+ ]
+}

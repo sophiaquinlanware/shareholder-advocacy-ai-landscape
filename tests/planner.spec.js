@@ -18,7 +18,11 @@ test("the planner opens blank, and a plan shows its parts", async ({ page }, inf
   await expect(page.locator("#pl-out")).toBeEmpty();
   await open(page, "?plan=microsoft~ask-dc-climate-energy");
   await expect(page.locator("#tab-planner h2")).toHaveText("Plan an engagement");
-  for (const h of ["#pl-h-time", "#pl-h-rec", "#pl-h-who", "#pl-h-ideas"]) await expect(page.locator(h)).toBeVisible();
+  for (const h of ["#pl-h-time", "#pl-h-rec", "#pd-h-esc"]) await expect(page.locator(h)).toBeVisible();
+  // One card says it once (owner, 2026-12-10): no second table, list of ideas, or wording checker.
+  for (const h of ["#pl-h-who", "#pl-h-ideas", "#pt-h-fc", "#pt-ask-text"])
+    await expect(page.locator(h)).toHaveCount(0);
+  await expect(page.locator("#pl-out > section")).toHaveCount(1);
   await expect(page.locator("#pl-co")).not.toHaveValue("");
   await expect(page.locator("#pl-ask")).not.toHaveValue("");
   await page.screenshot({ path: `tests/screenshots/${info.project.name}/planner-full.png`, fullPage: true });
@@ -32,7 +36,10 @@ test("changing the company or ask redraws the plan and keeps it in the address",
   await page.selectOption("#pl-area", "physical-footprint");
   await expect(page.locator("#pl-ask optgroup").first().locator("option")).toHaveCount(3); // this effect's filed asks
   await page.selectOption("#pl-ask", "ask-dc-water");
-  for (const id of ["#pl-h-share", "#pl-h-post", "#pl-next"]) await expect(page.locator(id)).toBeVisible();
+  // The document, and what to do with it, appear once a step is chosen (owner, 2026-12-10).
+  for (const id of ["#pd-sheet", "#pl-h-share", "#pl-h-post", "#pl-next"]) await expect(page.locator(id)).toBeHidden();
+  await page.locator('input[name="pd-rung"][value="ir"]').check();
+  for (const id of ["#pd-sheet", "#pl-h-share", "#pl-h-post", "#pl-next"]) await expect(page.locator(id)).toBeVisible();
   await expect(page.locator("#pl-h-time")).toContainText("Alphabet");
   await expect(page).toHaveURL(/plan=alphabet~ask-dc-water/);
 });
@@ -43,12 +50,12 @@ test("a shared link opens the same plan", async ({ page }) => {
   await expect(page.locator("#pl-ask")).toHaveValue("ask-child-safety");
 });
 
-test("collaborators come with their reasons and sources; the shortlist is switched off", async ({ page }) => {
+test("who might join comes with reasons and sources; the shortlist is switched off", async ({ page }) => {
   await open(page, "?plan=microsoft~ask-ai-misinformation");
-  const rows = page.locator("#pl-out .pl-orgs tbody tr");
-  await expect(rows.first()).toBeVisible();
-  await rows.first().locator(".pl-rec summary").click();
-  await expect(rows.first().locator(".pl-why li").first()).toBeVisible();
+  await page.locator("#pl-out [data-mates]").first().click();
+  const row = page.locator(".pd-mate").first();
+  await expect(row).toBeVisible();
+  await expect(row.locator("a.src").first()).toHaveAttribute("href", /^https:/);
   // Shortlist off (owner, 2026-12-10); planner.js SHORTLIST_ON brings it back.
   await expect(page.locator(".pl-add")).toHaveCount(0);
   await expect(page.locator("#pl-shortlist")).toHaveCount(0);
@@ -64,17 +71,58 @@ test("the planner has no grid of its own; a tracker square opens a plan for that
   await expect(page.locator("#pl-ask")).toHaveValue("ask-customer-due-diligence");
 });
 
-test("fund votes carry a source and review status", async ({ page }) => {
-  await open(page, "?plan=microsoft~ask-dc-climate-energy");
-  const votes = page.locator(".pl-why li", { hasText: "Its funds voted FOR this ask" }).first();
-  await expect(votes.locator("a.src")).toHaveCount(1);
+test("a chosen investor's own record comes first, with sources", async ({ page }) => {
+  await open(page, "?plan=microsoft~ask-dc-water~parnassus");
+  const first = page.locator(".pl-focus .pl-band").first();
+  await expect(first.locator("#pl-h-mine")).toHaveText("Parnassus Investments: your own record");
+  await expect(first).toContainText("Your funds' votes on this ask");
+  await expect(first).toContainText("Form N-PX");
+  await expect(first.locator("a.src").first()).toHaveAttribute("href", /^https:/);
+  await open(page, "?plan=microsoft~ask-dc-water");
+  await expect(page.locator("#pl-h-mine")).toHaveCount(0);
+});
+
+test("the request above the document fills it wherever it appears and leaves other edits alone", async ({ page }) => {
+  await open(page, "?plan=microsoft~ask-dc-water");
+  await page.locator('input[name="pd-rung"][value="board"]').check();
+  const sheet = page.locator("#pd-sheet");
+  await sheet.evaluate((el) => {
+    el.insertAdjacentHTML("beforeend", "<p>A line of my own.</p>");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await page.fill("#pd-request", "publish its water withdrawal at each data center");
+  await page.fill("#pd-who", "J. Rivera");
+  await expect(sheet).toContainText("ensure that the Company will publish its water withdrawal at each data center.");
+  await expect(sheet).toContainText("J. Rivera");
+  await expect(sheet).toContainText("A line of my own.");
+  await expect(page.locator("#egp-form [name=summary]")).toHaveValue(
+    "Publish its water withdrawal at each data center",
+  );
+  // Each button says where the work goes.
+  await page.locator("#pl-save").click();
+  await expect(page.locator("#pl-save")).toHaveText("Saved in this browser");
+  await expect(page.locator(".pl-go li").first()).toContainText("Kept only on this device.");
+});
+
+test("Map your engagement shows proposals on record as a shadow, without the year count", async ({ page }) => {
+  await page.goto("/index.html#mapeng");
+  await page.waitForSelector("#net-graph svg");
+  const shown = () =>
+    page.evaluate(
+      () =>
+        [...document.querySelectorAll("#net-graph svg [opacity]")].filter(
+          (e) => e.__data__?.kind === "proposal" && e.getAttribute("display") !== "none",
+        ).length,
+    );
+  await expect.poll(shown, { timeout: 15000 }).toBeGreaterThan(50);
+  await expect(page.locator("#net-year-big.on")).toHaveCount(0);
 });
 
 test("filings from filers critical of ESG are marked and left out of the support figures", async ({ page }) => {
   await open(page, "?plan=microsoft~ask-ai-training-data");
   const rec = page.locator("#pl-h-rec").locator("..");
-  await expect(rec).toContainText("filers critical of ESG and are left out of the support figures");
-  await expect(rec.locator("li").first()).toContainText("filed by a filer critical of ESG");
+  await expect(rec).toContainText(/leave out \d+ filings? by filers critical of ESG/);
+  await expect(rec).toContainText("filed by a filer critical of ESG");
   // The grid leaves them out too: a square filed only by such filers is dashed and shows no support number.
   await page.goto("/index.html#tracker");
   const sq = page.locator('#feed-trk .pl-mx[data-co="microsoft"][data-ask="ask-ai-training-data"]');
@@ -107,11 +155,14 @@ test("a company outside the US proxy rules shows its route, and a link to a comp
   await expect(page.locator("#pl-h-time")).not.toContainText("undefined");
 });
 
-test("ideas leave out the company and ask already chosen", async ({ page }) => {
-  await open(page, "?plan=microsoft~ask-ai-misinformation");
-  const ideas = page.locator("#pl-h-ideas").locator("..");
-  await expect(ideas.locator('.pl-co[data-co="microsoft"]')).toHaveCount(0);
-  await expect(ideas.locator('.pl-ask[data-ask="ask-ai-misinformation"]')).toHaveCount(0);
+test("other companies still open for the ask leave out the one chosen, and open a plan", async ({ page }) => {
+  await open(page, "?plan=microsoft~ask-dc-water");
+  const others = page.locator("#pl-out .pl-co");
+  await expect(others.first()).toBeVisible();
+  await expect(page.locator('#pl-out .pl-co[data-co="microsoft"]')).toHaveCount(0);
+  const id = await others.first().getAttribute("data-co");
+  await others.first().click();
+  await expect(page.locator("#pl-co")).toHaveValue(id);
 });
 
 test("where to focus shows a sourced poll for the ask, and the not-found note where there is none", async ({
@@ -169,8 +220,8 @@ test("Your engagement lists the same ask at other companies, with no grid in the
   await page.goto("/index.html?plan=microsoft~ask-customer-due-diligence#planner");
   await page.waitForLoadState("networkidle");
   const focus = page.locator(".pl-focus");
-  await expect(focus).toContainText("This ask at other companies");
-  await expect(focus).toContainText("Amazon: 37%");
+  await expect(focus).toContainText("At other companies");
+  await expect(focus).toContainText(/Amazon 20\d\d: \d+(\.\d)?% in favor/);
   await expect(page.locator("#tab-planner .pl-mx")).toHaveCount(0);
 });
 
@@ -189,6 +240,7 @@ test("Plan an engagement shows one Next link; the section's Visual lab link retu
   page,
 }) => {
   await open(page, "?plan=microsoft~ask-dc-climate-energy");
+  await page.locator('input[name="pd-rung"][value="ir"]').check();
   await expect(page.locator("#pl-next")).toBeVisible();
   await expect(page.locator("#grp-plan > .next-section")).toBeHidden();
   await page.click("#tabbtn-simulate");
@@ -249,6 +301,7 @@ test("an ask with no precedent can be planned, says so, and drafts from cited ev
   await expect(focus).not.toContainText("Rules and commitments on it");
   await expect(page.locator("#pl-h-rec")).toHaveCount(0);
   const sheet = page.locator("#pd-sheet");
+  await page.locator('input[name="pd-rung"][value="ir"]').check();
   await expect(sheet).toContainText("frontier AI safety framework");
   await expect(sheet.locator(".pd-sources a").first()).toHaveAttribute("href", /^https:/);
   await page.locator('input[name="pd-rung"][value="board"]').check();
@@ -265,6 +318,7 @@ test("the post form is filled from the plan, and its sign-in box has a form of i
   await open(page, "?plan=microsoft~ask-dc-water~parnassus");
   await expect(page.locator("#egp-form [name=summary]")).toHaveValue(/Water/);
   await expect(page.locator("#egp-form [name=fund]")).toHaveValue("Parnassus Investments");
+  await page.locator('input[name="pd-rung"][value="ir"]').check();
   await page.locator("#egp-acct").scrollIntoViewIfNeeded();
   await expect(page.locator("#egp-form form, #egp-form .bd-acct")).toHaveCount(0);
   await page.locator(".eg-do .bd-btn").click();
@@ -346,7 +400,7 @@ test("your work is there when you come back in a new tab, until you start a new 
     el.insertAdjacentHTML("beforeend", "<p>A line of my own.</p>");
     el.dispatchEvent(new Event("input", { bubbles: true }));
   });
-  await page.fill("#pt-ask-text", "Resolved: my own request");
+  await page.fill("#pd-request", "publish its own request");
   await page.fill("#egp-form [name=summary]", "Report water use at each data center");
 
   const again = await context.newPage();
@@ -355,7 +409,7 @@ test("your work is there when you come back in a new tab, until you start a new 
   await expect(again.locator("#pl-ask")).toHaveValue("ask-dc-water");
   await expect(again.locator('input[name="pd-rung"][value="board"]')).toBeChecked();
   await expect(again.locator("#pd-sheet")).toContainText("A line of my own.");
-  await expect(again.locator("#pt-ask-text")).toHaveValue("Resolved: my own request");
+  await expect(again.locator("#pd-request")).toHaveValue("publish its own request");
   await expect(again.locator("#egp-form [name=summary]")).toHaveValue("Report water use at each data center");
 
   // A shared link opens its own plan and leaves yours alone.
@@ -387,6 +441,7 @@ async function fakePosting(page, anonymous) {
 test("an engagement can be posted with a name and no email, where the project allows it", async ({ page }) => {
   await fakePosting(page, true);
   await open(page, "?plan=microsoft~ask-dc-water");
+  await page.locator('input[name="pd-rung"][value="ir"]').check();
   await page.locator("#egp-acct").scrollIntoViewIfNeeded();
   await expect(page.locator("#egp-acct input[type=email]")).toHaveCount(0);
   await page.locator("#egp-form [name=ok]").check();
@@ -403,6 +458,7 @@ test("an engagement can be posted with a name and no email, where the project al
 test("where the project does not allow it, the emailed link is offered", async ({ page }) => {
   await fakePosting(page, false);
   await open(page, "?plan=microsoft~ask-dc-water");
+  await page.locator('input[name="pd-rung"][value="ir"]').check();
   await page.locator("#egp-acct").scrollIntoViewIfNeeded();
   await expect(page.locator("#egp-acct input[type=email]")).toBeVisible();
 });

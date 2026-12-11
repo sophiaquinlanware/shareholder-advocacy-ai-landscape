@@ -75,7 +75,7 @@
     return { c, t, ask, A, now, all, here, votedAll, votedHere, best, model, upcoming, meeting, exempt, direct, cov, ev, famFor, resub, deadline, open,
       nameOf: (tk) => ((D.companies || []).find((x) => x.ticker === tk) || { name: tk }).name,
       daysLeft: deadline && open ? days(now, deadline) : null, med: median(votedAll.map((p) => p.support_pct)), us: c.shareholder_route === "US proxy rules apply",
-      orgs: (ctx.orgsFor ? ctx.orgsFor(c) : []).slice(0, 8), mates: ctx.matesFor ? ctx.matesFor(c) : { near: [], list: [] }, mine: mineNode ? mineNode.label : "", private: S.mine === window.PRIVATE_INVESTOR, people: idx.people, text: askText(ask, A.label || ask, A), subject: A.subject || low(A.label || ask) };
+      mates: ctx.matesFor ? ctx.matesFor(c) : { near: [], list: [] }, mine: mineNode ? mineNode.label : "", private: S.mine === window.PRIVATE_INVESTOR, people: idx.people, text: askText(ask, A.label || ask, A), subject: A.subject || low(A.label || ask) };
   }
 
   // ---------- Evaluate the level of escalation ----------
@@ -86,10 +86,10 @@
     const R = [
       { id: "ir", label: "Email or letter to investor relations", doc: "email",
         what: "Ask management for a conversation and set out the ask.",
-        record: F.direct.length ? `Direct engagement reported here: ${F.direct.map((e) => e.reported_by || e.source).join(", ")}.` : "Private contact is rarely public; none is on record here.", avail: true },
+        record: F.direct.length ? `Direct engagement reported at this company, on any topic: ${F.direct.map((e) => e.reported_by || e.source).join(", ")}.` : "Private contact is rarely public; none is on record here.", avail: true },
       { id: "meet", label: "Meeting with management", doc: "plan",
         what: "Discuss the ask with investor relations, sustainability, legal or product leads; agree what would show progress.",
-        record: F.direct.length ? `${F.direct.reduce((n, e) => n + ((e.steps && e.steps.length) || 0), 0)} reported engagement steps on record here (see the network).` : "None on record here.", avail: true },
+        record: F.direct.length ? `${F.direct.reduce((n, e) => n + ((e.steps && e.steps.length) || 0), 0)} reported engagement steps at this company, on any topic.` : "None on record here.", avail: true },
       { id: "board", label: "Letter to the board", doc: "board",
         what: "Write to the chair or lead independent director when management dialogue stalls.",
         record: F.c.director_voting && F.c.director_voting.text ? `Director elections: ${F.c.director_voting.text}` : "Director election rules not on file.", avail: true },
@@ -120,18 +120,28 @@
     const link = (url) => (url ? ` <a class="src" href="${esc(url)}" target="_blank" rel="noopener">[source]</a>` : "");
     const { list, near } = F.mates;
     if (!list.length) return "";
-    const item = (o) => `<li class="pd-mate"><div><strong>${esc(o.name)}</strong> <span class="ticker">${esc(o.type)}${o.holds ? `; reported shareholder here${link(o.holds.url)}` : ""}</span></div>
-      <div class="pd-mate-why">${o.items.slice(0, 2).map((i) => `${esc(i.text)}${link(i.url)}`).join("<br>")}${o.items.length > 2 ? `<br>and ${o.items.length - 2} more on record` : ""}</div>
+    const item = (o) => `<li class="pd-mate"><div><strong>${esc(o.name)}</strong> <span class="ticker">${esc(o.type)}${o.holds ? `; reported shareholder here${link(o.holds.url)}` : ""}${o.shared && o.shared.length ? `; also in ${o.shared.map(esc).join(", ")}` : ""}</span></div>
+      <div class="pd-mate-why">${o.items.slice(0, 2).map((i) => `${esc(i.text)}${link(i.url)}`).join("<br>")}${o.items.length > 2 ? `<details><summary>${o.items.length - 2} more on record</summary>${o.items.slice(2).map((i) => `${esc(i.text)}${link(i.url)}`).join("<br>")}</details>` : ""}</div>
       ${o.people.length ? `<div class="pd-mate-who">Contact: ${o.people.map((p) => `${p.profile_url ? `<a href="${esc(p.profile_url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}${p.title ? `, ${esc(p.title)}` : ""}`).join("; ")}</div>` : ""}</li>`;
     const block = (title, note, l) => l.length ? `<h5>${title} <span class="ticker">${l.length}</span></h5><p class="ticker">${note}</p><ul class="pd-mates-list">${l.slice(0, 5).map(item).join("")}</ul>${l.length > 5 ? `<details><summary>Show ${l.length - 5} more</summary><ul class="pd-mates-list">${l.slice(5).map(item).join("")}</ul></details>` : ""}` : "";
     return `<div class="pd-mates"><h4>Who might be interested</h4>
-      <p class="ticker">People who have already worked on this ask or at ${esc(F.c.name)} come first, then those who worked on a related ask${near.length ? ` (${near.map((n) => esc(n)).join("; ")})` : ""}. A record shows what they have done, not whether they would join.</p>
+      <p class="ticker">People who have already worked on this ask or at ${esc(F.c.name)} come first, then those who worked on a related ask${near.length ? ` (${near.map((n) => esc(n)).join("; ")})` : ""}. A record shows what they have done, not whether they would join. Filers critical of ESG are left out.</p>
       ${block("Investors", "To co-file a proposal, each needs to hold enough of the company's shares.", list.filter((o) => !o.group))}
       ${block("Coalitions and advocacy groups", "They can connect you with investors or support the campaign.", list.filter((o) => o.group))}
-      <p class="ticker">Investors may discuss an ask, but each must decide for itself. Check with your own counsel before agreeing a joint position or voting plan.</p></div>`;
+      <p class="ticker">Investors may discuss an ask, but each must decide for itself, and joint commitments by investor groups have drawn antitrust scrutiny in the US (<a href="https://www.insurancejournal.com/news/national/2024/06/11/778996.htm" target="_blank" rel="noopener">House Judiciary Committee report, June 2024</a>). Check with your own counsel before agreeing a joint position or voting plan.</p></div>`;
   }
 
   // ---------- Drafts ----------
+  // What you ask for, who you are and who signs sit in the document as live fields: changing them above the document
+  // updates every place they appear and leaves the rest of your edits alone.
+  const FIELD = {
+    plain: (f, F) => esc((f.request || F.text.resolved).trim().replace(/\.$/, "")),
+    board: (f, F) => { const t = (f.request || F.text.resolved).trim().replace(/\.$/, ""); return esc(/^issue an? /.test(t) ? t.replace(/^issue (an?) /, "ensure the Company issues $1 ") : `ensure that the Company will ${t}`); },
+    org: (f, F) => esc(f.org || F.mine || (F.private ? "[Your name]" : "[Your organization]")),
+    who: (f) => (f.who ? esc(f.who) : ph("Your name, title")),
+  };
+  const live = (k, f, F) => `<span data-live="${k}">${FIELD[k](f, F)}</span>`;
+
   function draft(type, F, form) {
     const src = [];
     const cite = (url, label) => {
@@ -140,10 +150,9 @@
       if (i < 0) { src.push({ url, label }); i = src.length - 1; }
       return `<sup class="pd-cite">[${i + 1}]</sup>`;
     };
-    const org = form.org || F.mine || (F.private ? "[Your name]" : "[Your organization]");
-    const who = form.who ? esc(form.who) : ph("Your name, title");
+    const org = live("org", form, F), who = live("who", form, F), request = live("plain", form, F);
     const co = esc(F.c.name), subj = esc(F.subject), T = F.text;
-    const askPhrase = `that the Company ${esc(T.resolved.replace(/^issue a report/, "issue a report"))}`;
+    const askPhrase = `that the Company ${request}`;
     const lastHere = F.votedHere[0];
     const evidence = [
       lastHere ? `At ${co}'s ${esc(lastHere.year)} annual meeting, a shareholder proposal on this subject ("${esc(lastHere.title)}") received ${pct(lastHere.support_pct)} of votes cast for and against${cite(lastHere.results_url || lastHere.proxy_url, `${F.c.name} ${lastHere.year} vote results`)}.` : "",
@@ -157,7 +166,7 @@
       ev.forEach((x) => evidence.push(`${esc(x.text.replace(/\.$/, ""))}${cite(x.url, x.source)}.`));
       if (rule) evidence.push(`${esc(rule.text.replace(/\.$/, ""))}${cite(rule.url, "Rule or commitment on this subject")}.`);
     }
-    const modelLine = F.model ? `Modeled on ${esc(F.nameOf(F.model.company))} ${esc(F.model.year)}, "${esc(F.model.title)}"${cite(F.model.proxy_url || F.model.plain_summary_source, `${F.model.company} ${F.model.year} proxy statement`)}.` : "";
+    const modelLine = () => F.model ? `Modeled on ${esc(F.nameOf(F.model.company))} ${esc(F.model.year)}, "${esc(F.model.title)}"${cite(F.model.proxy_url || F.model.plain_summary_source, `${F.model.company} ${F.model.year} proxy statement`)}.` : "";
     const head = (title, meta) => `<header class="pd-head"><p class="pd-meta">${meta}</p><h4 class="pd-title">${title}</h4></header>`;
     const date = fmt(F.now);
     let title = "", body = "";
@@ -166,22 +175,22 @@
       title = `Request for a conversation on ${F.subject} at ${F.c.name}`;
       body = `${head(`Subject: ${esc(title)}`, `Email · ${esc(date)}`)}
         <p>Dear Investor Relations team,</p>
-        <p>${esc(org)} is a shareholder of ${co}${ph("number of shares, held since")}. We are writing about ${subj}, and we would like to understand how ${co} is approaching it.</p>
+        <p>${org} is a shareholder of ${co} ${ph("number of shares, held since")}. We are writing about ${subj}, and we would like to understand how ${co} is approaching it.</p>
         <p>Specifically, we would ask ${askPhrase}.</p>
         ${evidence.length ? `<p>Why we are raising it now:</p><ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : ""}
         ${T.items.length ? `<p>In a first conversation we would welcome your view on ${T.items.map(esc).join("; ")}.</p>` : ""}
         <p>Could we arrange a call with the relevant members of your team in the next 30 days? ${ph("Suggested dates")}</p>
-        <p>Kind regards,<br>${who}<br>${esc(org)}<br>${ph("Email, phone")}</p>`;
+        <p>Kind regards,<br>${who}<br>${org}<br>${ph("Email, phone")}</p>`;
     } else if (type === "board") {
       title = `Letter to the Board of ${F.c.name}: ${F.A.label}`;
       body = `${head(`To the Chair of the Board and the Lead Independent Director, ${co}`, `Letter · ${esc(date)}`)}
         <p>Re: ${esc(T.title)}</p>
         <p>Dear Chair,</p>
-        <p>${esc(org)} is a long-term shareholder of ${co}${ph("number of shares, held since")}. We have raised ${subj} with management${ph("dates and form of earlier contact")}, and we are writing to the Board because we believe this is a matter for its oversight.</p>
-        <p>We ask that the Board ${esc(T.resolved.replace(/^issue (an?) /, "ensure the Company issues $1 "))}.</p>
+        <p>${org} is a long-term shareholder of ${co} ${ph("number of shares, held since")}. We have raised ${subj} with management ${ph("dates and form of earlier contact")}, and we are writing to the Board because we believe this is a matter for its oversight.</p>
+        <p>We ask that the Board ${live("board", form, F)}.</p>
         ${evidence.length ? `<p>${F.A.isNew ? "Why we are raising it:" : "Shareholders have shown sustained interest in this subject:"}</p><ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : ""}
         ${F.deadline && F.us ? `<p>Under Rule 14a-8, the deadline to submit a proposal on this subject for ${co}'s next annual meeting is ${esc(fmt(F.deadline))}${cite(F.c.next_proposal_deadline_source, `${F.c.name} proxy statement (filing deadline)`)}. We would prefer to make progress through dialogue and would welcome a meeting with the Board's ${ph("responsible committee")} before then.</p>` : `<p>We would welcome a meeting with the Board's ${ph("responsible committee")}.</p>`}
-        <p>Yours sincerely,<br>${who}<br>${esc(org)}</p>`;
+        <p>Yours sincerely,<br>${who}<br>${org}</p>`;
     } else if (type === "coalition") {
       title = `Invitation to collaborate: ${F.A.label} at ${F.c.name}`;
       const tl = [
@@ -192,12 +201,12 @@
         F.meeting ? [F.meeting, "Annual meeting"] : null,
       ].filter(Boolean).sort((a, b) => a[0].localeCompare(b[0]));
       body = `${head(esc(title), `Proposal for a coalition · ${esc(date)}`)}
-        <h5 class="pd-sec">The ask</h5><p>We propose that investors jointly ask ${co} to ${esc(T.resolved)}.</p>
+        <h5 class="pd-sec">The ask</h5><p>We propose that investors jointly ask ${co} to ${request}.</p>
         <h5 class="pd-sec">Why ${co}, and why now</h5>${evidence.length ? `<ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : `<p>${ph("Why this company")}</p>`}
-        <h5 class="pd-sec">What we propose</h5><ul><li><strong>Lead:</strong> ${esc(org)}${ph("lead contact")}.</li><li><strong>Co-signers of the letters:</strong> any shareholder of ${co}.</li><li><strong>Co-filers</strong> if a proposal is filed: shareholders meeting the Rule 14a-8 ownership requirements${cite(SRC.rule.url, SRC.rule.label)}.</li></ul>
+        <h5 class="pd-sec">What we propose</h5><ul><li><strong>Lead:</strong> ${org} ${ph("lead contact")}.</li><li><strong>Co-signers of the letters:</strong> any shareholder of ${co}.</li><li><strong>Co-filers</strong> if a proposal is filed: shareholders meeting the Rule 14a-8 ownership requirements${cite(SRC.rule.url, SRC.rule.label)}.</li></ul>
         <h5 class="pd-sec">Timeline</h5><table class="pd-table"><tbody>${tl.map(([d, w]) => `<tr><td class="nowrap">${esc(fmt(d))}</td><td>${w}</td></tr>`).join("")}</tbody></table>
         ${F.mates.list.length ? `<h5 class="pd-sec">Investors and advocacy groups with a public record on this subject or a related one</h5><p class="pd-small">From this site's records; a record shows what an organization has done, not whether it will join.</p><ul>${F.mates.list.slice(0, 8).map((o) => `<li><strong>${esc(o.name)}</strong> (${esc(o.type)}): ${o.items.slice(0, 3).map((i) => `${esc(i.text)}${cite(i.url, `${o.name}: ${i.text}`)}`).join("; ")}${o.people.length ? `. Contact on file: ${o.people.map((p) => esc(p.name) + (p.title ? `, ${esc(p.title)}` : "")).join("; ")}` : ""}</li>`).join("")}</ul>` : ""}
-        <p>Please reply by ${esc(fmt(addDays(F.now, 14)))} if you would like to take part.</p><p>${who}<br>${esc(org)}</p>`;
+        <p>Please reply by ${esc(fmt(addDays(F.now, 14)))} if you would like to take part.</p><p>${who}<br>${org}</p>`;
     } else if (type === "proposal") {
       title = T.title;
       const whereas = [
@@ -205,12 +214,12 @@
         ...evidence.slice(0, 2).map((e) => `WHEREAS: ${e.replace(/\.$/, ";")}`),
         `WHEREAS: shareholders lack the information needed to assess how ${co} manages these risks;`,
       ].filter(Boolean);
-      const support = `${co} faces risks related to ${subj} that can affect its reputation, regulatory position and long-term value. A report would let shareholders judge how these risks are managed.${T.items.length ? ` At the Board's discretion, the report could cover ${T.items.map(esc).join("; ")}.` : ""} ${ph("Closing line, e.g. a request that shareholders vote FOR")}`;
+      const support = `${co} faces risks related to ${subj} that can affect its reputation, regulatory position and long-term value. Acting on this request would let shareholders judge how these risks are managed.${T.items.length ? ` At the Board's discretion, the report could cover ${T.items.map(esc).join("; ")}.` : ""} ${ph("Closing line, e.g. a request that shareholders vote FOR")}`;
       body = `${head(`${esc(title)}`, `Shareholder proposal for ${co}'s next annual meeting${F.deadline && F.open ? ` (filing deadline ${esc(fmt(F.deadline))})` : ""} · ${esc(date)}`)}
-        <p class="pd-small">${modelLine}</p>
+        <p class="pd-small">${modelLine()}</p>
         <div class="pd-proposal" data-words>
           ${whereas.map((w) => `<p>${w}</p>`).join("")}
-          <p><strong>RESOLVED:</strong> Shareholders request that ${co} ${esc(T.resolved)}.</p>
+          <p><strong>RESOLVED:</strong> Shareholders request that ${co} ${request}.</p>
           <p><strong>SUPPORTING STATEMENT:</strong> ${support}</p>
         </div>
         <p class="pd-small pd-count" aria-live="polite"></p>
@@ -222,7 +231,7 @@
           <li>A written statement of when you can meet the company, 10 to 30 days after you submit.</li>
           <li>Deadline: ${F.deadline ? `${esc(fmt(F.deadline))}${F.open ? "" : " (passed for this cycle)"}${cite(F.c.next_proposal_deadline_source, `${F.c.name} proxy statement (filing deadline)`)}` : "not on file; check the company's last proxy statement"}.</li>
           ${F.resub ? `<li>Resubmission (this site's reading): the last vote here was ${pct(F.resub.last.support_pct)} against a ${F.resub.need}% threshold; ${F.resub.ok ? "a similar proposal can be filed again" : "a similar proposal may be excluded until three years have passed"}.</li>` : ""}
-          <li>Signed and dated by the proponent: ${who}, ${esc(org)}.</li>
+          <li>Signed and dated by the proponent: ${who}, ${org}.</li>
         </ul>`;
     } else {
       title = `Engagement plan: ${F.A.label} at ${F.c.name}`;
@@ -237,8 +246,8 @@
         F.meeting ? [addDays(F.meeting, -21), "Notice of exempt solicitation to other shareholders, if a proposal is on the ballot"] : null,
         F.meeting ? [F.meeting, "Annual meeting: vote, and consider votes against the responsible directors"] : null,
       ].filter(Boolean).sort((a, b) => a[0].localeCompare(b[0]));
-      body = `${head(esc(title), `Engagement plan · ${esc(org)} · ${esc(date)}`)}
-        <h5 class="pd-sec">Objective</h5><p>That ${co} ${esc(T.resolved)}.</p>
+      body = `${head(esc(title), `Engagement plan · ${org} · ${esc(date)}`)}
+        <h5 class="pd-sec">Objective</h5><p>That ${co} ${request}.</p>
         <h5 class="pd-sec">Where things stand</h5>${evidence.length ? `<ul>${evidence.map((e) => `<li>${e}</li>`).join("")}</ul>` : "<p>No public record on this subject at this company in this site's data.</p>"}
         <p>${L.furthest ? `Furthest step on public record here: ${esc(L.R.find((r) => r.id === L.furthest).label.toLowerCase())}.` : "No escalation step is on public record here."} Private engagement is mostly not public.</p>
         ${chosen ? `<p><strong>Chosen starting step:</strong> ${esc(chosen.label)}.</p>` : ""}
@@ -265,7 +274,7 @@
     { id: "proposal", label: "Shareholder proposal", note: "Rule 14a-8 form: Whereas, Resolved, Supporting statement." },
     { id: "plan", label: "Engagement plan", note: "Objective, record, escalation path with dates, partners, sources." },
   ];
-  const Q = { type: "plan", rung: "", key: "", org: "", who: "" };
+  const Q = { type: "email", rung: "", key: "", org: "", who: "", request: "" };
   // The step, the edited draft and who signs are saved as you go (plans.js WORK).
   const me = (window.WORK && window.WORK.get().me) || {};
   Q.org = me.org || ""; Q.who = me.who || "";
@@ -283,20 +292,22 @@
     Q.key = key;
     if (changed && !Q.org) Q.org = F.mine || "";
     const saved = changed && window.WORK ? window.WORK.of(ctx.S) : {};
-    if (saved.rung) { Q.rung = saved.rung; Q.type = saved.type || Q.type; }
-    const ladderHtml = `<section class="pl-card pl-wide" aria-labelledby="pd-h-esc"><h3 id="pd-h-esc">Evaluate the level of escalation: ${esc(F.c.name)}, ${esc(F.A.label)}</h3>
-      <p class="status-note">Escalation options investors have used, from private dialogue to the ballot (after the <a href="${SRC.pri.url}" target="_blank" rel="noopener">PRI</a> and <a href="${SRC.ppf.url}" target="_blank" rel="noopener">PPF</a> guides), with what this site's records show at ${esc(F.c.name)} for this ask. Choose the step you are at; the draft below is the document for that step. ${L.furthest ? `<strong>Furthest step on public record here: ${esc(L.R.find((r) => r.id === L.furthest).label.toLowerCase())}.</strong>` : "<strong>No escalation step on public record here.</strong>"} Private engagement is mostly not public.</p>
+    // A plan opens with no step chosen; its document, and what to do with it, appear once one is (owner, 2026-12-10).
+    if (changed) { Q.rung = saved.rung || ""; Q.type = saved.type || "email"; Q.request = saved.request || ""; }
+    const ladderHtml = `<section class="pl-card pl-wide" aria-labelledby="pd-h-esc"><h3 id="pd-h-esc">1. Choose your step</h3>
+      <p class="status-note">From private contact to the ballot. Choose one and its document appears below, filled in for you. ${L.furthest === "meet" ? `Investors report meeting ${esc(F.c.name)} directly, though not necessarily about this ask.` : L.furthest ? `Furthest step on public record for this ask at ${esc(F.c.name)}: <strong>${esc(low(L.R.find((r) => r.id === L.furthest).label))}</strong>.` : `No step on this ask is on public record at ${esc(F.c.name)}; private contact rarely is.`} <span class="ticker">Steps follow the <a href="${SRC.pri.url}" target="_blank" rel="noopener">PRI</a> and <a href="${SRC.ppf.url}" target="_blank" rel="noopener">PPF</a> guides.</span></p>
       <ol class="pd-ladder" role="radiogroup" aria-label="Escalation step">${L.R.map((r, i) => `<li class="pd-rung${r.id === L.furthest ? " on-record" : ""}${r.avail ? "" : " unavailable"}">
         <label><input type="radio" name="pd-rung" value="${r.id}"${Q.rung === r.id ? " checked" : ""}> <span class="pd-n">${i + 1}</span> <strong>${esc(r.label)}</strong>${r.id === L.furthest ? ` <span class="pill">on record here</span>` : ""}${r.avail ? "" : ` <span class="pill pending">not available now</span>`}</label>
-        <p>${esc(r.what)}</p><p class="ticker">${esc(r.record)}</p>${r.id === "coal" ? matesHtml(F) : ""}</li>`).join("")}</ol></section>`;
-    const docHtml = `<section class="pl-card pl-wide" aria-labelledby="pd-h-doc"><h3 id="pd-h-doc">Draft the document for this step</h3>
+        <p>${esc(r.what)}</p><div class="pd-more"><p class="ticker">${esc(r.record)}</p><p><button type="button" class="linklike" data-todoc>Go to your document</button></p>${r.id === "coal" ? matesHtml(F) : ""}</div></li>`).join("")}</ol></section>`;
+    const docHtml = `<section class="pl-card pl-wide" id="pd-doc" aria-labelledby="pd-h-doc" hidden><h3 id="pd-h-doc" tabindex="-1">2. Edit your document</h3>
       <p class="pd-which" id="pd-which"></p>
+      <label class="pd-req" for="pd-request">What you are asking ${esc(F.c.name)} to do</label>
+      <textarea id="pd-request" rows="3" aria-describedby="pd-req-note">${esc(Q.request || F.text.resolved)}</textarea>
       <div class="net-controls pd-inputs">
         <label>Your organization <input type="text" id="pd-org" value="${esc(Q.org)}" placeholder="Organization name"></label>
         <label>Signed by <input type="text" id="pd-who" value="${esc(Q.who)}" placeholder="Name, title"></label>
       </div>
-      <p class="status-note">The draft is written from the records above, with numbered sources. Edit it in place; anything in [brackets] is for you to fill in. Saving as a PDF uses your browser's print dialog ("Save as PDF").</p>
-      <div class="pd-actions"><button type="button" class="tool" id="pd-pdf">Save as PDF</button> <button type="button" class="tool" id="pd-copy">Copy text</button> <button type="button" class="tool" id="pd-reset">Start again from the data</button> <span class="ticker" id="pd-msg" role="status"></span></div>
+      <p class="ticker" id="pd-req-note">These fill the document wherever they appear. Then click into the document and change anything; [brackets] are yours to fill in. <button type="button" class="linklike" id="pd-reset">Start this document again</button></p>
       <article id="pd-sheet" class="pd-sheet" contenteditable="true" aria-label="Draft document, editable" spellcheck="true"></article>
     </section>`;
     // Keep the reader's edits while only the planner around it redraws.
@@ -310,7 +321,7 @@
       const rung = L.R.find((x) => x.id === Q.rung);
       const doc = DOCS.find((d) => d.id === Q.type) || DOCS[DOCS.length - 1];
       const el = document.getElementById("pd-which");
-      el.innerHTML = `${rung ? `Step ${L.R.indexOf(rung) + 1} chosen above. ` : "No step chosen above. "}Drafting: <strong>${esc(doc.label)}</strong> <span class="ticker">(${esc(doc.note)})</span>${Q.type !== "plan" ? ` <button type="button" class="linklike" id="pd-as-plan">Draft the full engagement plan instead</button>` : (rung && rung.doc !== "plan" ? ` <button type="button" class="linklike" id="pd-as-step">Draft the ${esc((DOCS.find((d) => d.id === rung.doc) || {}).label.toLowerCase())} instead</button>` : "")}`;
+      el.innerHTML = `<strong>${esc(doc.label)}</strong> <span class="ticker">(${esc(doc.note)})</span>${Q.type !== "plan" ? ` <button type="button" class="linklike" id="pd-as-plan">Write a full engagement plan instead</button>` : (rung && rung.doc !== "plan" ? ` <button type="button" class="linklike" id="pd-as-step">Draft the ${esc((DOCS.find((d) => d.id === rung.doc) || {}).label.toLowerCase())} instead</button>` : "")}`;
       const a = document.getElementById("pd-as-plan"), b = document.getElementById("pd-as-step");
       if (a) a.addEventListener("click", () => { Q.type = "plan"; write(); keep1({ type: Q.type, sheet: "", title: "" }); });
       if (b) b.addEventListener("click", () => { Q.type = rung.doc; write(); keep1({ type: Q.type, sheet: "", title: "" }); });
@@ -331,23 +342,39 @@
       out.textContent = `${n} words in the proposal and supporting statement (Rule 14a-8 limit: 500).${n > 500 ? " Over the limit: shorten before filing." : ""}`;
       out.classList.toggle("pd-over", n > 500);
     };
-    if (keep) { which(); sheet.innerHTML = keep; sheet.dataset.edited = "1"; sheet.dataset.title = saved.title || (sheetBefore && sheetBefore.dataset.title) || ""; count(); } else write();
+    const show = () => { document.getElementById("pd-doc").hidden = !Q.rung; const after = document.getElementById("pl-after"); if (after) after.hidden = !Q.rung; };
+    show();
+    if (!Q.rung) { /* nothing to write yet */ } else if (keep) { which(); sheet.innerHTML = keep; sheet.dataset.edited = "1"; sheet.dataset.title = saved.title || (sheetBefore && sheetBefore.dataset.title) || ""; count(); } else write();
     sheet.addEventListener("input", () => { sheet.dataset.edited = "1"; count(); keep1({ sheet: sheet.innerHTML, title: sheet.dataset.title, type: Q.type, rung: Q.rung }); });
     box.querySelectorAll('input[name="pd-rung"]').forEach((r) => r.addEventListener("change", () => {
       Q.rung = r.value;
       const rung = L.R.find((x) => x.id === r.value);
       Q.type = rung ? rung.doc : Q.type;
+      show();
       write();
       keep1({ rung: Q.rung, type: Q.type, sheet: "", title: "" });
     }));
-    document.getElementById("pd-org").addEventListener("input", (e) => { Q.org = e.target.value; keepMe(); if (sheet.dataset.edited !== "1") write(); });
-    document.getElementById("pd-who").addEventListener("input", (e) => { Q.who = e.target.value; keepMe(); if (sheet.dataset.edited !== "1") write(); });
-    document.getElementById("pd-reset").addEventListener("click", () => { write(); keep1({ sheet: "", title: "" }); document.getElementById("pd-msg").textContent = "Draft rewritten from the data."; });
-    document.getElementById("pd-copy").addEventListener("click", async () => {
+    // The three fields above the document fill it wherever they appear, leaving other edits alone.
+    const fill = (...keys) => {
+      keys.forEach((k) => sheet.querySelectorAll(`[data-live="${k}"]`).forEach((el) => { el.innerHTML = FIELD[k](Q, F); }));
+      count();
+      if (sheet.dataset.edited === "1") keep1({ sheet: sheet.innerHTML });
+    };
+    document.getElementById("pd-org").addEventListener("input", (e) => { Q.org = e.target.value; keepMe(); fill("org"); });
+    document.getElementById("pd-who").addEventListener("input", (e) => { Q.who = e.target.value; keepMe(); fill("who"); });
+    document.getElementById("pd-request").addEventListener("input", (e) => {
+      const v = e.target.value.trim();
+      Q.request = v && v !== F.text.resolved ? v : "";
+      keep1({ request: Q.request });
+      fill("plain", "board");
+      document.dispatchEvent(new CustomEvent("planrequest")); // the post form says the same thing
+    });
+    document.getElementById("pd-reset").addEventListener("click", () => { write(); keep1({ sheet: "", title: "" }); });
+    document.getElementById("pd-copy").onclick = async () => {
       const msg = document.getElementById("pd-msg");
       try { await navigator.clipboard.writeText(sheet.innerText); msg.textContent = "Text copied."; } catch (e) { msg.textContent = "Copy failed: select the draft and copy it."; }
-    });
-    document.getElementById("pd-pdf").addEventListener("click", () => {
+    };
+    document.getElementById("pd-pdf").onclick = () => {
       // Print only the draft; the browser's print dialog offers "Save as PDF". The page title becomes the file name.
       const old = document.title;
       document.title = sheet.dataset.title || "Engagement draft";
@@ -356,11 +383,12 @@
       window.addEventListener("afterprint", done);
       window.print();
       setTimeout(done, 1500);
-    });
+    };
   }
 
   // "Who might be interested" links elsewhere in the plan choose the coalition step and go to its list.
   document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-todoc]")) { const h = document.getElementById("pd-h-doc"); h.focus({ preventScroll: true }); window.MOTION.glide(h, { block: "start" }); return; }
     if (!e.target.closest("[data-mates]")) return;
     e.preventDefault();
     const r = document.querySelector('input[name="pd-rung"][value="coal"]');

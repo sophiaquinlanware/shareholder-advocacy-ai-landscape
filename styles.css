@@ -654,11 +654,6 @@ select { -webkit-appearance: none; appearance: none; background-image: url("data
   .pl-mx-row .pl-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .pl-mx-row .pl-short { display: inline; }
   /* Organizations table as stacked cards on phones. */
-  .pl-orgs thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .pl-orgs, .pl-orgs tbody, .pl-orgs tr, .pl-orgs td { display: block; width: 100%; }
-  .pl-orgs tr { border-top: 1px solid var(--line); padding: 10px 0; }
-  .pl-orgs td { border: 0; padding: 4px 0; }
-  .pl-orgs td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin-bottom: 2px; }
 }
 /* Seven sections fit one row at desktop widths: slightly tighter tab spacing. */
 @media (min-width: 641px) { .tabs .tab-row[role="tablist"] > button { padding-left: 7px; padding-right: 7px; letter-spacing: .02em; } }
@@ -737,15 +732,6 @@ button:active:not([disabled]) { transform: scale(.98); }
 .pd-rung.unavailable { background: #fafafa; }
 .pd-rung:has(input:checked) { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 .pd-n { display: inline-block; min-width: 1.4em; color: var(--ink-soft); }
-.pl-rec > summary { cursor: pointer; list-style: none; }
-.pl-rec > summary::-webkit-details-marker { display: none; }
-.pl-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.pl-tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); font-size: 13px; }
-.pl-tag-n { font-size: 11px; font-weight: 600; color: var(--ink-soft); }
-.pl-tag-coal { background: none; border: 1px dashed var(--line); }
-.pl-rec-open { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--accent); text-decoration: underline; }
-.pl-rec[open] .pl-rec-open::after { content: " (hide)"; }
-.pl-rec .pl-why { margin-top: 8px; }
 .pl-lead { font-size: 14px; margin-bottom: 4px; }
 .pl-how-list { margin: 0 0 10px; font-size: 14px; }
 .pl-how-list > summary { cursor: pointer; color: var(--ink-soft); }
@@ -942,21 +928,11 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 .net-depth { margin: 8px 0 4px; }
 
 
-/* ---------- Planner tools (planner-tools.js) ---------- */
-.pt-range { font-size: 22px; margin: 4px 0; }
-.pt-log { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin: 6px 0; }
-.pt-log label { display: flex; flex-direction: column; font-size: 13px; }
-.pt-log input { width: 6em; }
-#pt-ask-text { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border: 1px solid var(--control-edge); border-radius: var(--radius); }
-.pt-ask-label { display: block; font-size: 13px; margin: 6px 0 4px; }
 .freshness { margin: 0 0 14px; font-size: 13px; }
 .freshness summary { cursor: pointer; }
 .pl-hint { font-size: 12px; color: var(--ink-soft); font-weight: 400; }
 @media (max-width: 640px) { .pl-hint { display: block; } }
 .pl-copy-note { flex-basis: 100%; margin: 2px 0 0; }
-/* The ask designer's spectrum is a reading aid, not buttons: plain text steps with the main one marked. */
-.pt-spectrum { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0; margin: 8px 0; font-size: 13px; color: var(--ink-soft); }
-.pt-spectrum li.on { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 /* Anything marked hidden stays hidden, whatever display a class gives it (the "View as" row showed through). */
 [hidden] { display: none !important; }
 /* Causal map across the whole screen, like the network band (owner, 2026-11-26): the chart, time bar and year strip
@@ -1905,3 +1881,21 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .pd-mate { padding: 10px 14px 12px; outline: 1px solid var(--line); font-size: 14px; }
 .pd-mate-why, .pd-mate-who { margin-top: 4px; font-size: 13px; color: var(--ink-soft); }
 @media (max-width: 640px) { .pd-mates { margin-left: 0; } }
+/* Track record: each vote once, figure first, its title underneath (owner, 2026-12-10). */
+.pl-lead-line { margin: 0 0 10px; max-width: 80ch; }
+.pl-focus-grid .pl-votes { list-style: none; padding: 0; }
+.pl-focus-grid .pl-votes li + li { margin-top: 8px; }
+.pl-focus-grid dd > p.fact-d { margin: 8px 0 0; }
+/* Plan, steps 1 to 3 (owner, 2026-12-10): choose a step, edit its document, then save, test or post it. */
+.pd-more { display: none; }
+.pd-rung:has(input:checked) .pd-more { display: block; }
+.pd-req { display: block; margin: 10px 0 4px; font: 600 13px/1.4 var(--sans); }
+#pd-request { width: 100%; box-sizing: border-box; padding: 8px 10px; font: inherit; border: 1px solid var(--control-edge); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.pl-go { list-style: none; margin: 0 0 20px; padding: 0; }
+.pl-go li { display: grid; grid-template-columns: 170px 1fr; gap: 4px 16px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.pl-go li:first-child { border-top: 0; }
+.pl-go .tool { justify-self: start; text-decoration: none; }
+.pl-go p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; }
+.pl-go [role="status"] { font-weight: 600; }
+@media (max-width: 640px) { .pl-go li { grid-template-columns: 1fr; } }
+.vc-band { width: 100vw; margin-left: calc(50% - 50vw); background: var(--surface); position: relative; }

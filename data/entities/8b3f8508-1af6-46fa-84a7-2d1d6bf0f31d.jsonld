@@ -1,0 +1,22 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/8b3f8508-1af6-46fa-84a7-2d1d6bf0f31d.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "8b3f8508-1af6-46fa-84a7-2d1d6bf0f31d",
+ "siteId": "ev-comcast-ai-board-oversight",
+ "label": "Comcast names AI in a board committee's oversight duties",
+ "description": "Comcast's 2025 proxy statement lists AI among the legal and compliance risks its Governance and Corporate Responsibility Committee reviews.",
+ "source": "https://www.sec.gov/Archives/edgar/data/1166691/000130817925000504/cmcsa012438-def14a.htm",
+ "date": "2025-04-25",
+ "lane": "companies",
+ "kind": "disclosure",
+ "actor": "Comcast",
+ "jurisdiction": "US federal",
+ "objectOfParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/18739be9-853a-4cf8-9ac2-a571d163d738.jsonld"
+  }
+ ]
+}

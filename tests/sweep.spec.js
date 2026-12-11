@@ -27,6 +27,7 @@ test("copying a plan link shows a visible message", async ({ page, context }) =>
   await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
   await open(page, "/index.html?plan=microsoft~ask-dc-water#planner");
   await page.waitForSelector("#pl-co-q");
+  await page.locator('input[name="pd-rung"][value="ir"]').check();
   await page.locator("#pl-copy").click();
   await expect(page.locator("#pl-copy-msg")).not.toBeEmpty();
   await expect(page.locator("#pl-copy-msg")).toBeVisible();

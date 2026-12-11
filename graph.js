@@ -1461,13 +1461,13 @@
       const a = byId.get(endId(l.source)), b = byId.get(endId(l.target));
       if (a && b && baseVisible(a) && baseVisible(b)) { state.connected.add(a.id); state.connected.add(b.id); }
     });
-    const orph = state.cfg.orphans && state.mode !== "proposals";
     state.visSet = new Set();
-    for (const n of state.data.nodes) if (baseVisible(n) && (orph || state.connected.has(n.id))) state.visSet.add(n.id);
+    for (const n of state.data.nodes) if (visible(n)) state.visSet.add(n.id);
     state.adj = null;
     state.nearMemo = new Map();
   }
-  // In the Proposals view a filer or company shows only when a proposal links it in (orphans never show there).
+  // In the Proposals view a filer or company shows only when a proposal links it in (orphans never show there). On Map
+  // your engagement the companies are hidden, so every proposal shows without needing a link.
   function visible(n) {
     return baseVisible(n) && ((state.cfg.orphans && state.mode !== "proposals") || state.connected.has(n.id) || (state.postedFocus && n.kind === "proposal"));
   }
@@ -1543,7 +1543,7 @@
       if (near) o = near.has(d.id) ? 1 : 0.12;
       else if (q) o = d.label.toLowerCase().includes(q) ? 1 : 0.12;
       // Highlighted key chips: everything outside the highlighted types (or proposal categories) dims.
-      if (!isLit(d) && d.id !== focusId) o = Math.min(o, 0.12);
+      if (!isLit(d) && d.id !== focusId) o = Math.min(o, state.postedFocus ? 0.4 : 0.12); // the engagement map's record stays readable as a shadow
       // A chosen node's connections keep their full colour; otherwise the holdings overlay fades what isn't held.
       if (near && near.has(d.id)) return o;
       return held(d) || d.id === focusId ? o : Math.min(o, 0.15);
@@ -2605,6 +2605,11 @@
     if (state.selected && state.byId.get(state.selected)) showPanel(state.byId.get(state.selected));
     if (announce) document.getElementById("net-scrub-status").textContent = `Stopped at ${state.upto || yearRange()[1]}.`;
   }
+  // Only the Proposals section plays its history; Map your engagement shows the same graph whole (owner, 2026-12-10).
+  function playHistory() {
+    if (REDUCED_MOTION || navigator.webdriver || state.year) return;
+    setTimeout(() => { const p = document.getElementById("net-play"); if (p && !p.disabled && !playTimer && state.mode === "proposals" && !state.postedFocus) { state.upto = null; p.click(); } }, 700);
+  }
   function saveUpto() {
     try {
       const u = new URL(location.href);
@@ -2694,9 +2699,7 @@
         setMode(b.dataset.mode);
         // Opening Proposals plays its history year by year (owner, 2026-11-26: "a slow history fill out"); the reader
         // can pause or drag the slider at any time. Not with reduced motion.
-        if (state.mode === "proposals" && !REDUCED_MOTION && !navigator.webdriver && !state.year) {
-          setTimeout(() => { const p = document.getElementById("net-play"); if (p && !p.disabled && !playTimer && state.mode === "proposals") { state.upto = null; p.click(); } }, 700);
-        }
+        if (state.mode === "proposals") playHistory();
       }
     });
     document.getElementById("net-pstatus").addEventListener("click", (e) => {
@@ -2856,6 +2859,11 @@
     if (!!state.postedFocus === !!on) return;
     state.postedFocus = !!on;
     state.visKey = null;
+    if (on) {
+      stopPlay();
+      const r = document.getElementById("net-upto");
+      if (r && state.upto) { r.value = r.max; r.dispatchEvent(new Event("input")); }
+    } else if (state.mode === "proposals") playHistory();
     if (state.drawn) { applyStyles(); regroup(); }
   };
   // The section's two tabs, Stakeholder graph and Proposals, set the graph's view (app.js).

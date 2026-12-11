@@ -223,7 +223,7 @@
   const FAMILY_13F = { "BlackRock (iShares)": "blackrock", Vanguard: "vanguard", Parnassus: "parnassus-investments", "TIAA-CREF": "nuveen-tiaa", "Impax (Pax)": "impax", Domini: "domini-impact-investments" };
 
   // ---------- Question 1: the support range and the resubmission bars ----------
-  // The planner's rule (planner-tools.js rangeFor): the start, then every past miss of the same rule applied to it.
+  // The support-range rule: the start, then every past miss of the same rule applied to it.
   function rangeFor(ticker, ask) {
     const last = F.latest[`${ticker}|${ask}`];
     const v = F.ask_votes[ask] || [];

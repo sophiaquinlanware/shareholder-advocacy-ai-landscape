@@ -1,0 +1,37 @@
+{
+ "@context": "../context.jsonld",
+ "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/70f5eeb5-7b14-4dbc-9fd5-196bf4ae1c01.jsonld",
+ "@type": [
+  "vocab:Response"
+ ],
+ "uuid": "70f5eeb5-7b14-4dbc-9fd5-196bf4ae1c01",
+ "siteId": "ev-nvidia-human-rights-assessment",
+ "label": "Nvidia reports independent human rights assessment",
+ "description": "An independent firm assessed human rights risks across Nvidia's value chain in its 2025 fiscal year. It named five main risks, including responsible product development and responsible product use.",
+ "source": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2025.pdf",
+ "date": "2025-01-01",
+ "lane": "companies",
+ "kind": "disclosure",
+ "actor": "Nvidia",
+ "jurisdiction": "Global",
+ "ledTo": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/a8af1353-65c4-4afc-8c44-8f8a8e309443.jsonld"
+  }
+ ],
+ "hasInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/5f3442c0-cd3c-43aa-93a8-20d92d028344.jsonld"
+  }
+ ],
+ "objectOfInfluence": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/3bc6cee0-dd9e-431e-bc56-df5a2aba9c1c.jsonld"
+  }
+ ],
+ "objectOfParticipation": [
+  {
+   "@id": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/d2ab8908-9671-4e0f-8740-9a083c550522.jsonld"
+  }
+ ]
+}

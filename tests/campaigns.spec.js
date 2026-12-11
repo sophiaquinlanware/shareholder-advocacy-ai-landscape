@@ -34,11 +34,14 @@ test("Results fold under Every AI proposal: #outcomes opens it with the ladder a
 test("the planner shows the ladder for the chosen ask and the SEC's role in exclusions", async ({ page }) => {
   await open(page, "/index.html?plan=verisk-analytics~ask-ai-oversight-reporting#planner");
   await page.waitForSelector("#pl-co-q");
-  await expect(page.locator("#pl-out .campaigns-slot")).toContainText("The engagement ladder here");
+  // Not filed under this ask here, but a related filing that won a commitment still shows.
+  await expect(page.locator("#pl-h-rec").locator("..")).toContainText("2024: withdrawn, company agreed to act");
   const time = page.locator("#pl-h-time").locator("..");
   await expect(time).toContainText("SEC review if your proposal is excluded");
   await expect(time).toContainText("until the Division announces otherwise");
   await expect(time).toContainText("$2,000 held for 3 years");
+  await open(page, "/index.html?plan=microsoft~ask-customer-due-diligence#planner");
+  await expect(page.locator("#pl-out .campaigns-slot")).toContainText("Every step here, with dates and filers");
 });
 
 test("fund family votes are a fold under Every AI proposal, not a tab", async ({ page }) => {
