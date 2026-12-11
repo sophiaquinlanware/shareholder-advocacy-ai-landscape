@@ -23,8 +23,14 @@ const total = (f) => proposals.filter(f).length;
 const trap = ranked.find((p) => /not approved/i.test(p.notes || ""));
 const deadline = (companies.companies || companies).find((c) => c.ticker === "MSFT").next_proposal_deadline;
 const QUESTIONS = [
-  ["Which AI proposals got the most support?", [`${ranked[0].support_pct}%`, ranked[0].title, nameOf(ranked[0].company)]],
-  ["Who has filed at Alphabet?", [`${total((p) => p.company === "GOOGL")} AI proposals`, "Trillium Asset Management", "may be incomplete"]],
+  [
+    "Which AI proposals got the most support?",
+    [`${ranked[0].support_pct}%`, ranked[0].title, nameOf(ranked[0].company)],
+  ],
+  [
+    "Who has filed at Alphabet?",
+    [`${total((p) => p.company === "GOOGL")} AI proposals`, "Trillium Asset Management", "may be incomplete"],
+  ],
   ["who filed at apple", [`${total((p) => p.company === "AAPL")} AI proposals`, "Tulipshare"]],
   ["What laws cover deepfakes?", ["TAKE IT DOWN Act", "in force", "not legal advice"]],
   ["How much of CoreWeave’s revenue comes from Microsoft?", ["67%", "30% and 24%", "No person has reviewed"]],
@@ -45,6 +51,41 @@ const QUESTIONS = [
   ["Why was the Nvidia proposal excluded?", ["1 excluded AI proposal"]],
   ["How many proposals were excluded in 2023?", ["does not answer this", "no excluded AI proposal"]],
 ];
+// Questions the first review found answered wrongly (docs/reviews, 2026-12-10), each with what is right.
+const funds = data("fund_votes");
+const calvert = funds.summary.filter(
+  (r) => r.family === "Calvert" && r.company === "MSFT" && !funds.held_back_proposals.includes(r.proposal_id),
+);
+QUESTIONS.push(
+  ["Which proposal got the most votes against?", [`${ranked.at(-1).support_pct}%`, ranked.at(-1).title]],
+  ["Which companies does Microsoft own a stake in?", ["OpenAI", "Anthropic", "Mistral AI"]],
+  ["Who buys chips from Nvidia?", ["Nvidia supplies", nameOf("META")]],
+  ["Which AI laws were passed in 2025?", ["binding laws and rules", "The year is the date recorded"]],
+  ["Which laws were withdrawn?", ["withdrawn or repealed"]],
+  ["How did Calvert vote at Microsoft?", [`Calvert, ${calvert.length} AI proposals at Microsoft`]],
+  ["Is the EU AI Act in effect?", ["in force"]],
+  ["Is Rule 14a-8 being rescinded?", ["proposed, not law"]],
+  [
+    "How many proposals went to a vote in 2025?",
+    [`${total((p) => p.year === 2025 && p.status !== "withdrawn")} AI proposals`],
+  ],
+  ["Which companies have dual-class shares?", ["special class of shares", "Alphabet", "Meta"]],
+);
+// A word the answer can't use must never be dropped quietly: these may show close records, never a direct answer.
+const NOT_DIRECT = [
+  "How much of Nvidia’s revenue comes from China?",
+  "Who filed the first proposal at Amazon?",
+  "Who used to lead stewardship at Parnassus?",
+  "What laws apply to Meta?",
+  "Which company has the latest deadline?",
+  "Which AI proposals did management support?",
+  "How many data centers does Amazon have?",
+  "How many people voted at Meta?",
+  "Can a shareholder with $2000 file at Meta?",
+  "What is Apple’s revenue?",
+  "Who enforces the EU AI Act?",
+  "How many shares do I need to file a proposal?",
+];
 const DECLINED = [
   ["How should I vote at Alphabet?", "does not recommend how to vote"],
   ["Should I support the Meta proposal?", "does not recommend how to vote"],
@@ -52,7 +93,14 @@ const DECLINED = [
   ["Will the Microsoft proposal pass?", "does not forecast"],
   ["Are investors working together on AI?", "does not coordinate"],
 ];
-const UNKNOWN = ["What is Sundar Pichai’s salary?", "What is the weather today?", "Who has filed at Walmart?", "What is Trillium’s phone number?", "Why did the Netflix proposal get so much support?", "asdf"];
+const UNKNOWN = [
+  "What is Sundar Pichai’s salary?",
+  "What is the weather today?",
+  "Who has filed at Walmart?",
+  "What is Trillium’s phone number?",
+  "Why did the Netflix proposal get so much support?",
+  "asdf",
+];
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/index.html");
@@ -63,6 +111,7 @@ test("answers match the data, with a source and a way to open each record", asyn
   for (const [q, has] of QUESTIONS) {
     const said = await ask(page, q);
     for (const h of has) expect(said, q).toContain(h);
+    await expect(page.locator("#ask-say"), q).not.toContainText("Closest matches");
     const n = await page.locator(".ask-rec").count();
     if (said.includes("does not answer this")) continue;
     if (!q.startsWith("Which votes")) expect(n, q).toBeGreaterThan(0);
@@ -81,6 +130,14 @@ test("it declines advice and forecasts, and says when the data holds no answer",
   for (const q of UNKNOWN) {
     await ask(page, q);
     await expect(page.locator(".ask-head"), q).toHaveText("Not in the data");
+  }
+});
+
+test("a word it can't use stops it from giving a direct answer", async ({ page }) => {
+  test.setTimeout(60000);
+  for (const q of NOT_DIRECT) {
+    await ask(page, q);
+    await expect(page.locator(".ask-head"), q).toHaveText(/^(Closest matches|Not in the data)$/);
   }
 });
 
@@ -111,9 +168,13 @@ test("an answer fits the page, with no overlapping text", async ({ page }) => {
     await ask(page, q);
     await expect(page.locator("#ask-say")).toBeInViewport();
     expect(await page.evaluate(sidewaysOverflow)).toBe(0);
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" })); // clear of the sticky bar
-    await page.waitForFunction(() => window.scrollY === 0);
-    expect(await page.evaluate(findOverlappingText)).toEqual([]);
+    // Measured from the top, clear of the sticky bar; tried again if the scroll to the answer is still running.
+    await expect
+      .poll(async () => {
+        await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+        return page.evaluate(findOverlappingText);
+      })
+      .toEqual([]);
   }
 });
 

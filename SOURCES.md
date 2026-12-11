@@ -54,6 +54,17 @@ Selection rule, as applied. A company is included when a source shows one of the
 - Anything found automatically is marked "auto-detected, not yet reviewed" until a person confirms it.
 - The site informs. It does not coordinate votes.
 
+## Ask the site (the question box on the Principles page)
+
+It adds no data of its own. `ask.js` reads the same files as the rest of the site, in the visitor's browser, and every answer lists the records it used with their sources and review labels. Questions are not sent or stored. Counts, rankings and averages in an answer are worked out by this site from those records and say so.
+
+- **Proposals, filers and votes:** `proposals.json`, with filers from the sourced filing links in `graph.json`; fund votes from `fund_votes.json`.
+- **Companies:** `companies.json` (deadlines, shareholder route, voting control), `upcoming.json`, `commitments.json`, `value_chain.json` and `value_chain_dependence.json` (ties and reliance), `holdings.json`.
+- **Laws, effects and opinion:** `instruments.json`, `ai_effects.json`, `causality.json`, `public_opinion.json`. A law matches a subject through the Effects of AI tags on its provisions, or the words of its recorded provisions.
+- **People:** `people.json`.
+
+The words it understands (subjects, nicknames such as Google for Alphabet) are lists at the top of `ask.js`. A new data file is not searched until `ask.js` reads it.
+
 ## Every site cited
 
 `scripts/build_sources.py` lists every outside site cited anywhere in `data/` in `data/sources.json`, with the number of its pages cited; it runs in the weekly job and is shown under About. Overview pages used only to find records (such as published timelines of AI policy) are kept by hand in `data/discovery_sources.json`; each record found through them cites its own source.

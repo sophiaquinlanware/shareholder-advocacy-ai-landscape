@@ -3,8 +3,9 @@
 //
 // How it stays honest:
 //   1. Every sentence is filled in from records, and every record comes back with its source and its review label.
-//   2. Every word of the question must be understood or be found in a record. A word that is neither turns the answer
-//      into "the data does not answer this", so a question is never quietly answered without part of it.
+//   2. Every kind of answer lists the words and names it uses (KINDS). A word it does not use, and that its records do
+//      not mention, turns the reply into "closest matches" or "not in the data", so no part of a question is dropped
+//      quietly.
 //   3. Questions about how to vote, what to buy or what will happen are declined.
 //
 // window.ASK.find(question, D) returns { kind, read, lines, records } and touches no page element, so a later version
@@ -135,23 +136,23 @@
     ["Canada", /\bcanad(a|ian)\b/, (i) => /canad/i.test(i.jurisdiction_detail + i.name)],
     ["Brazil", /\bbrazil(ian)?\b/, (i) => /brazil/i.test(i.jurisdiction_detail + i.name)],
     ["US federal law", /\bfederal\b/, (i) => /federal/i.test(i.jurisdiction_detail)],
+    ["US states", /\b(us |u\.s\. )?states?\b(?! street)/, (i) => i.jurisdictions.includes("US") && !/federal/i.test(i.jurisdiction_detail)],
     ["the United States", /\b(us|u\.s\.|usa|united states|america|american)\b/, (i) => i.jurisdictions.includes("US")],
   ];
   const FAMILY = [["BlackRock (iShares)", /\b(blackrock|ishares)\b/], ["Vanguard", /\bvanguard\b/], ["Parnassus", /\bparnassus\b/], ["Calvert", /\bcalvert\b/], ["Domini", /\bdomini\b/], ["Green Century", /\bgreen century\b/], ["Impax (Pax)", /\b(impax|pax)\b/], ["TIAA-CREF", /\b(tiaa|cref|nuveen)\b/], ["Praxis", /\bpraxis\b/]];
 
-  // Words the reader understands or that carry no meaning of their own. Anything else must be found in a record.
-  // "not", "why", "before", "compare" and "trend" are left out on purpose: they change a question in ways it can't follow.
-  const KNOWN = new Set(`a about above across act action actions active acts address adopted after again against agreed ahead ai all allow allowed also am among an and annual any applies apply approved are around artificial as ask asked asking asks at average away back backed backers backs ballot ballots be been being best big biggest bill bills board buy buys by came can cast chip chips close co cofiled cofiler cofilers combined come comes coming co-filer co-filers co-filed co-filing commit commitment commitments commits committed companies company concerning contact contacts contains control controlled controlling controls could count cover covered covering covers current currently customer customers data date dates deadline deadlines deal dealing deals delivered depend depended dependent depends did directors do does doing done due during each either ever every exclude excluded exist existing exists face faced faces far fewest field file filed filer filers files filing filings find firm firms first for force founder founders from fund funded funders funding funds gave get gets getting give given go going got group groups had happening has have having heads held help her highest his hold holder holders holding holdings holds how i if impact in influence information intelligence into invest invested investing investment investor investors invests involve involved involving is issue issues it its join just keep kept kind know lab labs largest last latest law laws lead leading leads least led legislation let level like linked list listed lists look lost low lower lowest made main major majority make makes many may me meeting meetings meets member members mention mentions met money more most much my name named names need new newest next no now number of off on one ones ongoing only open oppose opposed opposes opposing or other others our out outcome over own owned owner owners ownership owns page part pass passed passes past pending people per percent percentage place places pledge pledged pledges please promise promised promises policies policy poll polls position power powers privately proposal proposals propose proposed protect protections provide provided provider providers provides proxy public publicly purchases put question questions rate received recent recently record recorded records regarding regulate regulated regulates regulating regulation regulations regulator relate related relates relies rely reliant report reported reporting reports requests resolution resolutions responsible result results revenue revenues right rights rule rules run runs sale sales say says season see sell sells set share shareholder shareholders shareowner shares should show shows site so some sponsor sponsored stake stakes stand state states status stewardship still stock stockholder stockholders stocks submit submitted submits succeed succeeded succeeds such supplied supplier suppliers supplies supply support supported supporting supports table take taken team tell than that the their them there these they thing things this those through tied ties to today together top total track tracked trackers under up upcoming us use used uses vote voted votes voting want was we were what what's whats when where whether which who who's whos whose will win wins with withdraw withdrawn within won work worked working works would year years you your`.split(/\s+/));
+  // Words that carry no meaning of their own here. Everything else has to be used by the answer (KINDS, below).
+  const NEUTRAL = new Set(`a about after again ai all also am among an and any anyone are artificial as ask at be been being by came can come comes could current currently data did do does doing done during each either else ever everything far find for from gave get gets getting give given go going got had happened happening has have having he held her his how i if in intelligence into is issue issues it its itself just kind know let like list listed look made make many may me mention mentions might much my name named names now number of on one ones or other others our out over part please put question questions record recorded records regarding related relates relating s say says season see seen shall show shows since site so some still take taken tell than that the their them then there these they thing things this those through to today together too total track tracked under up us use used-in was we went were what what's whats when where which who who's whom whose will with within would you your`.split(/\s+/));
+  // Words that change what a question asks in ways this search can't follow, so it says so instead of ignoring them.
+  const CANT = new Set(["not", "no", "never", "without", "except", "why", "compare", "compared", "comparison", "versus", "vs", "difference", "trend", "trends", "cause", "caused", "because", "double", "twice", "half", "third", "quarter", "between", "reason", "reasons", "explain"]);
 
   // A word counts as found only from the start of a word in the record ("sued" must not match "issued").
-  const has = (text, words) => words.every((w) => new RegExp(`(^|[^a-z0-9])${reEsc(w.length > 4 ? w.replace(/(ings?|ers?|ed|es|s)$/, "") : w)}`).test(low(text)));
-  // Words that change what a question asks in ways this search can't follow, so it says so instead of ignoring them.
-  const CANT = new Set(["not", "never", "without", "except", "why", "compare", "compared", "comparison", "versus", "vs", "difference", "trend", "trends", "cause", "caused", "because", "double", "twice", "half", "third", "quarter", "between", "reason", "reasons", "explain"]);
+  const has = (text, words) => words.every((w) => new RegExp(`(^|[^a-z0-9])${reEsc(w.length > 4 ? w.replace(/(ings?|ed|es|s)$/, "") : w)}`).test(low(text)));
 
   // ---------- Reading a question ----------
   function parse(question, D) {
     const raw = ` ${String(question).replace(/[’‘]/g, "'").replace(/[“”"]/g, " ").replace(/[?!;:]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 300)} `;
-    const Q = { raw: raw.trim(), q: low(raw), companies: [], orgs: [], people: [], subjects: [], places: [], years: [], words: [] };
+    const Q = { raw: raw.trim(), q: low(raw), companies: [], orgs: [], people: [], subjects: [], places: [], years: [], words: [], fams: [], at: new Map() };
     let rest = raw;
     for (const n of buildNames(D)) {
       const m = n.re.exec(rest);
@@ -161,7 +162,7 @@
       if (PROPER.has(n.alias) && (!/^[A-Z]/.test(said) || !rest.slice(0, at).trim())) continue;
       rest = `${rest.slice(0, m.index)} ${m[1] || " "} ${rest.slice(m.index + m[0].length)}`;
       const box = { company: Q.companies, org: Q.orgs, person: Q.people }[n.ent.type];
-      if (!box.some((e) => e.id === n.ent.id)) box.push(n.ent);
+      if (!box.some((e) => e.id === n.ent.id)) { box.push(n.ent); Q.at.set(n.ent.id, Q.q.indexOf(n.alias)); }
     }
     rest = low(rest);
     const take = (re) => { const m = re.exec(rest); if (m) rest = `${rest.slice(0, m.index)} ${rest.slice(m.index + m[0].length)}`; return m; };
@@ -170,21 +171,24 @@
     if (pct) Q.pct = { over: !/under|below|less/.test(pct[1]), n: Number(pct[2]), said: pct[0].trim() };
     const span = take(/\b(since|after|before|until)\s+(20\d\d)\b/);
     if (span) { const y = Number(span[2]); Q.span = { since: (t) => t >= y, after: (t) => t > y, before: (t) => t < y, until: (t) => t <= y }[span[1]]; Q.spanSaid = `${span[1]} ${y}`; }
-    for (let m = take(/\b(20\d\d)\b/); m; m = take(/\b(20\d\d)\b/)) Q.years.push(Number(m[1]));
+    for (let m = take(/(?<!\$)\b(20[1-3]\d)\b/); m; m = take(/(?<!\$)\b(20[1-3]\d)\b/)) Q.years.push(Number(m[1]));
+    if (Q.years.length || Q.span) take(/\byears?\b/);
     const rel = !Q.years.length && take(/\b(this|last) year\b/);
     if (rel) Q.years.push(Number(today().slice(0, 4)) - (/last/.test(rel[0]) ? 1 : 0));
     if (!Q.pct && take(/\b(more than|over|above) (a )?half\b/)) Q.pct = { over: true, n: 50, said: "over 50%" };
-    if (take(/\b(did not|didn't|not|never) (pass|get a majority|win)\w*\b|\b(failed|rejected|voted down|defeated)\b/)) Q.failed = true;
-    take(/\bdual.?class\b/);
+    if (take(/\b(did not|didn't|not|never) (pass|get a majority|win)\w*\b|\b(failed|rejected|voted down|defeated|lost|lose)\b/)) Q.failed = true;
+    if (take(/\bdual.?class\b/)) Q.dual = true;
+    FAMILY.forEach(([f, re]) => { if (take(re)) Q.fams.push(f); }); // fund families the graph does not list by that name
     if (take(/\b(anti-?esg|against esg|critical of esg|critics? of esg|conservative)\b/)) Q.critical = true;
     // A withdrawn or excluded proposal carries its reason in the data, so "why" can be answered there.
+    if (/\b(proposals?|resolutions?|filings?)\b/.test(rest) && take(/\b(most recent|latest|newest)\b/)) Q.latest = true;
     if (/withdr|exclu/.test(rest)) take(/\b(why|reasons?)\b/);
-    if (take(/\brule 14a-8\b|\b14a-8\b/)) Q.words.push("14a-8");
+    if (take(/\b(sec )?rule 14a-?8\b|\b14a-?8\b/)) Q.rule = "14a-8";
     if (take(/\bai act\b/)) Q.aiAct = true;
     SUBJECTS.forEach((s) => { if (take(s.ask)) Q.subjects.push(s); });
     PLACES.forEach((p) => { if (p[0] === "the United States" ? / (in the|the|which|any|what) (us|u\.s\.|united states)\b|\b(u\.s\.|usa|united states|america|american)\b|\bus (ai )?(laws?|rules?|regulation)/.test(Q.q) && take(p[1]) : take(p[1])) Q.places.push(p); });
     if (Q.places.some((p) => p[0] === "US federal law")) Q.places = Q.places.filter((p) => p[0] !== "the United States");
-    Q.words.push(...uniq(rest.replace(/'s\b/g, "").replace(/[^a-z0-9&.'-]+/g, " ").split(" ").map((w) => w.replace(/^[.'-]+|[.'-]+$/g, "")).filter((w) => w && !KNOWN.has(w))));
+    Q.words.push(...uniq(rest.replace(/'s\b/g, "").replace(/[^a-z0-9&.'-]+/g, " ").split(" ").map((w) => w.replace(/^[.'-]+|[.'-]+$/g, "")).filter((w) => w && !NEUTRAL.has(w))));
     return Q;
   }
 
@@ -266,7 +270,7 @@
   // ---------- Answers, one function per kind of question ----------
   const A = {};
   const result = (read, lines, records, kind = "answer") => ({ kind, read, lines: lines.filter(Boolean), records });
-  const about = (Q) => [...Q.companies.map((c) => c.name), ...Q.orgs.map((o) => o.name), ...Q.subjects.map((s) => s.label), ...Q.places.map((p) => p[0]), ...Q.years, Q.critical && "filed from a critical stance on ESG", Q.spanSaid, Q.pct && Q.pct.said, ...Q.words.map((w) => `“${w}”`)].filter(Boolean);
+  const about = (Q) => [...Q.companies.map((c) => c.name), ...Q.orgs.map((o) => o.name), ...Q.subjects.map((s) => s.label), ...Q.places.map((p) => p[0]), ...Q.years, Q.rule && "Rule 14a-8", Q.critical && "filed from a critical stance on ESG", Q.spanSaid, Q.pct && Q.pct.said, ...Q.words.map((w) => `“${w}”`)].filter(Boolean);
   const read = (what, Q) => [what, ...about(Q)].join(" · ");
   const inYears = (Q, y) => (!Q.years.length || Q.years.includes(y)) && (!Q.span || Q.span(y));
   const propText = (p) => [p.title, p.subtopic, p.plain_summary, p.proponent, p.topic].join(" ");
@@ -283,10 +287,10 @@
       && has(propText(p), Q.words));
   }
   const scope = (Q) => [Q.orgs.length ? `from ${list(Q.orgs.map((o) => o.name))}` : "", Q.companies.length ? `at ${list(Q.companies.map((c) => c.name))}` : "", Q.subjects.length ? `on ${list(Q.subjects.map((s) => s.label))}` : "", Q.years.length ? `for ${list(Q.years)} meetings` : Q.spanSaid || "", Q.critical ? "with a filer critical of ESG" : "", Q.pct ? `with ${Q.pct.said} support` : ""].filter(Boolean).join(" ");
-  const none = (Q, what, noun = "AI proposal") => result(read(what, Q), [`The site’s data does not answer this: it has no ${noun} on record${scope(Q) ? ` ${scope(Q)}` : ""}${Q.words.length ? ` that mentions ${list(Q.words.map((w) => `“${w}”`))}` : ""}.`, "That means none is recorded here, not that none exists. The site’s proposal records start with 2023 meetings."], [], "none");
+  const none = (Q, what, noun = "AI proposal") => result(read(what, Q), [`The site’s data does not answer this: it has no ${noun} on record${scope(Q) ? ` ${scope(Q)}` : ""}.`, "That means none is recorded here, not that none exists. The site’s proposal records start with 2023 meetings."], [], "none");
 
   A.support = (D, Q) => {
-    const asc = /\b(least|lowest|fewest)\b/.test(Q.q);
+    const down = /\b(least|lowest|fewest)\b/.test(Q.q), asc = /\b(against|opposition)\b/.test(Q.q) ? !down : down; // most votes against = least support
     const all = pickProposals(D, Q), v = all.filter((p) => p.support_pct != null).sort((a, b) => (asc ? a.support_pct - b.support_pct : b.support_pct - a.support_pct));
     const what = `${asc ? "Least" : "Most"} support`;
     if (!v.length) return all.length ? result(read(what, Q), [`The site’s data does not answer this: ${plural(all.length, "matching proposal")} on record, none with a support figure.`], all.map((p) => proposalRec(D, p)), "none") : none(Q, what);
@@ -318,7 +322,7 @@
   A.proposals = (D, Q) => {
     const st = STATUS.find(([, re]) => re.test(Q.q));
     const base = pickProposals(D, Q), rows = base.filter((p) => !st || p.status === st[0]).sort((a, b) => b.year - a.year || low(b.meeting_date).localeCompare(low(a.meeting_date)));
-    const who = /\b(who|whose|filers?|which (investors?|groups?|organi[sz]ations?|funds?))\b/.test(Q.q) && !Q.orgs.length;
+    const who = /\b(who|whose|filers?|(which|what|how many) (investors?|filers?|groups?|organi[sz]ations?|funds?))\b/.test(Q.q) && !Q.orgs.length;
     const what = `${st ? `${window.statusLabel({ status: st[0] })} AI` : "AI"} proposals${who ? ", by filer" : ""}`;
     if (!rows.length) return none(Q, what, st ? `${st[0]} AI proposal` : undefined);
     const recs = rows.map((p) => proposalRec(D, p)), where = scope(Q);
@@ -332,16 +336,17 @@
       const top = [...n].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
       const other = rows.filter((p) => !(F.get(p.id) || []).length && !unnamed(p)).map((p) => p.proponent), gap = rows.filter(unnamed).length;
       return result(read(what, Q), [head,
-        top.length ? `${plural(top.length, "filer")} ${top.length === 1 ? "is" : "are"} named, counting leads and co-filers: ${some(top.map(([f, c]) => `${f} (${c})`), 12)}.` : "",
-        other.length ? `Also filed by: ${list(uniq(other))}.` : "",
+        top.length ? `${plural(top.length, "filer")} ${top.length === 1 ? "is" : "are"} named, counting leads and co-filers: ${some(top.map(([f, c]) => `${f} (${c})`), 8)}.` : "",
+        other.length ? `${top.length ? "Also filed by" : "Filed by"}: ${list(uniq(other))}.` : "",
         gap ? `${plural(gap, "proposal")} ${gap === 1 ? "has" : "have"} no verified filer.` : "",
         "Filings do not always name every co-filer, so the list may be incomplete."], recs);
     }
-    return result(read(what, Q), [head, ...(rows.length <= 5 ? rows.map((p) => `“${p.title}” at ${nameOf(D, p.company)} in ${p.year}: ${p.support_pct != null ? `${pct(p)} support` : low(window.statusLabel(p))}${notApproved(p) ? ", reported by the company as not approved" : ""}.`) : []), Q.orgs.length ? "Counts proposals where the organization is named as lead filer or co-filer." : ""], recs);
+    return result(read(what, Q), [head, Q.latest ? `The most recent by meeting date is “${rows[0].title}” at ${nameOf(D, rows[0].company)}, ${day(rows[0].meeting_date) || rows[0].year}.` : "", ...(rows.length <= 5 ? rows.map((p) => `“${p.title}” at ${nameOf(D, p.company)} in ${p.year}: ${p.support_pct != null ? `${pct(p)} support` : low(window.statusLabel(p))}${notApproved(p) ? ", reported by the company as not approved" : ""}.`) : []), Q.orgs.length ? "Counts proposals where the organization is named as lead filer or co-filer." : ""], recs);
   };
   // "Which investor has filed the most?" and "Which company has had the most proposals?"
   A.mostFiled = (D, Q) => {
-    const rows = pickProposals(D, Q), co = /\b(company|companies|firms?)\b/.test(Q.q);
+    const st = STATUS.find(([, re]) => re.test(Q.q)), kind = `${st ? `${st[0]} ` : ""}AI proposals`;
+    const rows = pickProposals(D, Q).filter((p) => !st || p.status === st[0]), co = /\b(company|companies|firms?)\b/.test(Q.q);
     if (!rows.length) return none(Q, "Most proposals");
     const F = filers(D), n = new Map();
     rows.forEach((p) => (co ? [nameOf(D, p.company)] : (F.get(p.id) || []).map((f) => f.name)).forEach((k) => n.set(k, (n.get(k) || 0) + 1)));
@@ -349,11 +354,12 @@
     if (!top.length) return none(Q, "Most proposals");
     const lead = top.filter((x) => x[1] === top[0][1]).map((x) => x[0]);
     const hit = rows.filter((p) => (co ? lead.includes(nameOf(D, p.company)) : (F.get(p.id) || []).some((f) => lead.includes(f.name))));
-    return result(read(co ? "Companies with the most AI proposals" : "Investors with the most AI proposals", Q), [`${list(lead)}${co ? (lead.length > 1 ? " have had" : " has had") : lead.length > 1 ? " have filed" : " has filed"} the most AI proposals on record: ${top[0][1]}${lead.length > 1 ? " each" : ""}.`, top.length > lead.length ? `Next: ${list(top.slice(lead.length, lead.length + 4).map(([k, c]) => `${k} (${c})`))}.` : "", co ? "Counted by this site from its records." : "Counted by this site from its records, as lead filer or co-filer."], hit.sort((a, b) => b.year - a.year).map((p) => proposalRec(D, p)));
+    return result(read(`${co ? "Companies" : "Investors"} with the most ${kind}`, Q), [`${list(lead)}${co ? (lead.length > 1 ? " have had" : " has had") : lead.length > 1 ? " have filed" : " has filed"} the most ${kind} on record${scope(Q) ? ` ${scope(Q)}` : ""}: ${top[0][1]}${lead.length > 1 ? " each" : ""}.`, top.length > lead.length ? `Next: ${list(top.slice(lead.length, lead.length + 4).map(([k, c]) => `${k} (${c})`))}.` : "", co ? "Counted by this site from its records." : "Counted by this site from its records, as lead filer or co-filer."], hit.sort((a, b) => b.year - a.year).map((p) => proposalRec(D, p)));
   };
   const VOTE = { FOR: "For", AGAINST: "Against", SPLIT: "Split (its funds voted different ways)", ABSTAIN: "Abstain", NEEDS_CHECK: "Needs checking" };
   A.fundVotes = (D, Q) => {
     const fam = FAMILY.filter(([, re]) => re.test(Q.q)).map((f) => f[0]);
+    const want = /\b(against|oppose[ds]?|opposing)\b/.test(Q.q) ? "AGAINST" : /\b(voted? (for|yes)|in favou?r|support(ed|s)?|back(ed|s)?)\b/.test(Q.q) ? "FOR" : "";
     const P = new Map(D.proposals.proposals.map((p) => [p.id, p]));
     const ok = new Set(pickProposals(D, { ...Q, orgs: [] }).map((p) => p.id)), held = new Set(D.fund_votes.held_back_proposals || []);
     const rows = D.fund_votes.summary.filter((r) => (!fam.length || fam.includes(r.family)) && ok.has(r.proposal_id) && !held.has(r.proposal_id)).sort((a, b) => low(b.meeting_date).localeCompare(low(a.meeting_date)));
@@ -366,14 +372,14 @@
       mine.forEach((r) => { c[r.vote] = (c[r.vote] || 0) + 1; });
       return `${f}, ${plural(mine.length, "AI proposal")}${scope(rq) ? ` ${scope(rq)}` : ""}: ${list(Object.entries(c).sort((a, b) => b[1] - a[1]).map(([v, n]) => `${n} ${low(VOTE[v]).replace(/ \(.*/, "")}`))}.`;
     });
-    const un = rows.filter((r) => !r.reviewed).length;
-    return result(read(what, rq), [...lines, "Counted from the funds’ own filings (SEC Form N-PX). No vote is rated, and nothing here suggests how to vote.", un ? `${un} of these ${rows.length} ${un === 1 ? "was" : "were"} matched automatically and not yet reviewed.` : ""], rows.map((r) => {
+    const un = rows.filter((r) => !r.reviewed).length, hit = want ? rows.filter((r) => r.vote === want) : rows;
+    return result(read(what, rq), [...lines, want ? (hit.length ? `${plural(hit.length, "record")} below ${hit.length === 1 ? "is" : "are"} the votes ${low(VOTE[want])}.` : `No plain vote ${low(VOTE[want])} is on record here. All the matching votes are below.`) : "", "Counted from the funds’ own filings (SEC Form N-PX). No vote is rated, and nothing here suggests how to vote.", un ? `${un} of these ${rows.length} ${un === 1 ? "was" : "were"} matched automatically and not yet reviewed.` : ""], (hit.length ? hit : rows).map((r) => {
       const p = P.get(r.proposal_id);
       return { type: "Fund vote", title: `${r.family}: ${VOTE[r.vote] || r.vote}`, facts: [`${nameOf(D, p.company)} ${p.year}: ${p.title}`, `Meeting of ${day(r.meeting_date)}`], tags: r.reviewed ? [] : [AUTO], sources: r.sources.slice(0, 3).map((url, i, a) => ({ label: a.length > 1 ? `Form N-PX ${i + 1}` : "Form N-PX", url })), open: { label: "Open in Proposals", how: "proposal", id: p.id, company: p.company } };
     }));
   };
   A.control = (D, Q) => {
-    const VH = D.value_chain_dependence.vote_holders || {}, cos = Q.companies.length ? Q.companies : D.companies.filter((c) => VH[c.id]).map((c) => ({ id: c.id, ticker: c.ticker, name: c.name, c }));
+    const VH = D.value_chain_dependence.vote_holders || {}, cos = Q.companies.length ? Q.companies : D.companies.filter((c) => VH[c.id] && (!Q.dual || /\bClass [A-Z]\b/.test(VH[c.id].how))).map((c) => ({ id: c.id, ticker: c.ticker, name: c.name, c }));
     const recs = [], lines = [];
     cos.forEach((e) => {
       const h = VH[e.id], t = e.c.control;
@@ -382,7 +388,7 @@
       if (h || t) recs.push({ type: "Voting power", title: `${e.name}: who holds the votes`, facts: [t ? t.text : "", h ? `${h.holder}: ${h.share}. ${end(h.how)}` : ""].filter(Boolean), tags: h && !t && !h.source_url ? ["source pending"] : [], sources: [t && t.url, h && h.source_url].filter(Boolean).map((url) => ({ label: "Source", url })), open: companyOpen(e) });
     });
     if (!recs.length) return result(read("Who holds the votes", Q), [`The site’s data does not answer this: who controls the votes at ${list(cos.map((c) => c.name))} is not on record.`], cos.map((e) => ({ type: "Company", title: e.name, facts: [], tags: [], sources: [], open: companyOpen(e) })), "none");
-    return result(read("Who holds the votes", Q), lines.slice(0, 12), recs);
+    return result(read(Q.dual ? "More than one class of shares" : "Who holds the votes", Q), [Q.dual && !Q.companies.length ? `${plural(cos.length, "company", "companies")} on record where a named holder’s power comes from a special class of shares. There may be others.` : "", ...lines.slice(0, 12)], recs);
   };
   A.deadline = (D, Q) => {
     const t = today(), cos = Q.companies.length ? Q.companies.map((e) => e.c) : D.companies.filter((c) => c.next_proposal_deadline >= t).sort((a, b) => a.next_proposal_deadline.localeCompare(b.next_proposal_deadline));
@@ -395,7 +401,7 @@
   };
   A.upcoming = (D, Q) => {
     const t = today(), ids = Q.companies.map((c) => c.ticker), mine = (k) => !ids.length || ids.includes(k);
-    const M = D.upcoming.meetings.filter((m) => mine(m.ticker)), soon = M.filter((m) => m.sort.length === 10 && m.sort >= t), later = M.filter((m) => m.sort.length < 10 && m.sort >= t.slice(0, 4));
+    const M = D.upcoming.meetings.filter((m) => mine(m.ticker) && inYears(Q, Number(m.sort.slice(0, 4)))), soon = M.filter((m) => m.sort.length === 10 && m.sort >= t), later = M.filter((m) => m.sort.length < 10 && m.sort >= t.slice(0, 4));
     const props = pickProposals(D, Q).filter((p) => p.status === "upcoming" && !window.voteHeld(p));
     if (!M.length && !props.length) return result(read("Coming votes", Q), [`The site’s data does not answer this: it has no coming meeting on record${ids.length ? ` for ${list(Q.companies.map((c) => c.name))}` : ""}.`], [], "none");
     const recs = soon.map((m) => ({ type: "Meeting", title: `${m.company}: ${m.meeting_label}`, facts: [m.note, ...m.items.map((i) => `Item ${i.number}: ${i.title}`)], tags: [], sources: m.proxy_url ? [{ label: "Proxy statement", url: m.proxy_url }] : [], open: { label: "Open upcoming ballots", how: "tab", id: "upcoming" } }));
@@ -406,8 +412,10 @@
   A.depends = (D, Q) => {
     const ids = new Set(Q.companies.map((c) => c.id)), side = /\b(suppliers?|supplies|purchases|buys?)\b/.test(Q.q) ? "supplier" : /\b(customers?|revenues?|sales)\b/.test(Q.q) ? "customer" : "";
     const own = D.value_chain_dependence.rows.filter((r) => ids.has(r.company));
-    let rows = own.filter((r) => !side || r.side === side);
-    const what = "Reliance on one customer or supplier";
+    // "Which companies depend on Nvidia?" asks for the others, not for Nvidia's own reliance.
+    const back = ids.size === 1 && /\b(who|which companies|what companies|companies that)( most)? (depends?|rel(y|ies))\b/.test(Q.q);
+    let rows = back ? D.value_chain_dependence.rows.filter((r) => ids.has(r.counterparty)) : own.filter((r) => !side || r.side === side);
+    const what = back ? "Companies that rely on it" : "Reliance on one customer or supplier";
     // Two companies named: the question is about the pair, so the named counterparty has to be there.
     if (ids.size > 1) {
       const pair = D.value_chain_dependence.rows.filter((r) => ids.has(r.company) && ids.has(r.counterparty));
@@ -420,14 +428,25 @@
     return result(read(what, Q), [...uniq(rows.flatMap((r) => [r.statement, ids.size > 1 ? r.note : ""]).filter(Boolean).map(end)).slice(0, 6), rows.some((r) => !r.reviewed) ? "No person has reviewed these rows yet, so check each one against its source." : ""], rows.map((r) => dependRec(D, r)));
   };
   const SUPPLY = new Set(["supplies chips", "chip supplier", "manufactures for", "leases capacity to", "supplies power to", "provides compute to", "cloud/compute provider", "supplies equipment to"]);
+  // Does the question look out of the company ("What does Nvidia own?", "Who buys from Nvidia?") or into it ("Who owns
+  // Nvidia?", "Who are Nvidia's suppliers?")? Read from whether the name comes before the verb, and which verb it is.
+  function outward(q, at) {
+    const v = /\b(owned|bought|backed|funded|supplied|held|sold|made) by\b|\b(own|owns|owned|invest|invests|invested|back|backs|backed|fund|funds|funded|hold|holds|buy|buys|bought|sell|sells|sold|supply|supplies|supplied|provides?|provided|makes?|made|manufactures?|leases?|leased)\b/.exec(q);
+    if (v) {
+      const subject = (at < v.index) !== Boolean(v[1]);
+      return /^(buy|buys|bought)/.test(v[0]) ? !subject : subject;
+    }
+    if (/\b(customers?|investments?)\b/.test(q)) return true;
+    const stake = /\bstakes?\b/.exec(q);
+    return Boolean(stake) && at < stake.index && !/'s? (owners?|investors?|backers?)/.test(q);
+  }
   A.ties = (D, Q) => {
     const stake = /\b(stakes?|invest\w*|owns?|owned|owners?|fund(s|ed|ers)?|back(s|ed|ers)?|parent)\b/.test(Q.q), ids = Q.companies.map((c) => c.id);
-    const type = (t) => (stake ? t.type === "equity stake" || t.type === "parent company" : SUPPLY.has(t.type));
+    // "Who sells chips to Nvidia?" is about chips only; "who supplies Nvidia?" is about every supply tie.
+    const only = /\bchips?\b/.test(Q.q) ? ["supplies chips", "chip supplier", "manufactures for"] : /\bpower|electricity\b/.test(Q.q) ? ["supplies power to"] : /\b(compute|computing|cloud)\b/.test(Q.q) ? ["provides compute to", "cloud/compute provider", "leases capacity to"] : null;
+    const type = (t) => (stake ? t.type === "equity stake" || t.type === "parent company" : only ? only.includes(t.type) : SUPPLY.has(t.type));
     const all = D.value_chain.all_ties.filter((t) => type(t) && t.from !== t.to), // a lab inside its own company is not a tie
-      e = Q.companies[0];
-    // "Who supplies Nvidia?" looks into the company; "Who does Nvidia supply?" looks out of it.
-    const said = Q.q.replace(/'s\b/g, ""), verb = "(suppl|sell|invest|own|back|fund|hold|provide|power|make)";
-    const out = new RegExp(`\\b(do|does|did|has|have|is) [^?]*?\\w[^?]*? ${verb}|^ ?\\S+( \\S+)? ${verb}`).test(said) && !/^ ?(who|which|what) (else )?(suppl|sell|invest|own|back|fund|hold|provide|make)/.test(said) && !/^ ?(who|which)( \w+)? (compan\w+|investors?|firms?|suppliers?) /.test(said) || /\bcustomers?\b|\bbuys? from\b/.test(said);
+      e = Q.companies[0], out = outward(Q.q, Q.at.get(e.id));
     const rows = ids.length > 1 ? all.filter((t) => ids.includes(t.from) && ids.includes(t.to)) : all.filter((t) => (out ? t.from : t.to) === ids[0]);
     // "Who owns Apple?" has no lab tie to show, but the investors whose holdings the site reads may list it.
     if (stake && !out && !rows.length && ids.length === 1 && D.holdings.holdings.some((h) => h.company === e.ticker)) return A.holdings(D, Q);
@@ -437,7 +456,7 @@
     const lead = ids.length > 1 ? `${plural(rows.length, "tie")} on record between ${list(Q.companies.map((c) => c.name))}: ${list(uniq(rows.map((t) => `${nameOf(D, t.from)} ${TIE_SAY[t.type]} ${nameOf(D, t.to)}`)))}.`
       : stake ? (out ? `${e.name} has an equity tie to ${plural(other.length, "company", "companies")} on record: ${list(other)}.` : `${plural(other.length, "investor")} on record with an equity tie to ${e.name}: ${list(other)}.`)
         : out ? `${e.name} supplies ${plural(other.length, "company", "companies")} on record: ${list(other)}.` : `${plural(other.length, "company", "companies")} on record supplying ${e.name}: ${list(other)}.`;
-    return result(read(what, Q), [lead, stake ? "An equity tie can be a stake held, or one announced and not yet closed. Read the record before relying on it." : "", "The site records ties that a public source states. There may be others."], rows.map((t) => tieRec(D, t)));
+    return result(read(what, Q), [lead, ...(ids.length > 1 && rows.length <= 3 ? uniq(rows.map((t) => `${end(t.description[0].toUpperCase() + t.description.slice(1))} As of ${day(t.as_of)}.`)) : []), stake ? "An equity tie can be a stake held, or one announced and not yet closed. Read the record before relying on it." : "", "The site records ties that a public source states. There may be others."], rows.map((t) => tieRec(D, t)));
   };
   A.holdings = (D, Q) => {
     const H = D.holdings, inv = new Map(H.investors.map((i) => [i.id, i])), oid = Q.orgs.map((o) => o.id), tick = Q.companies.map((c) => c.ticker || c.id);
@@ -453,17 +472,22 @@
   A.laws = (D, Q) => {
     const ORDER = ["in_force", "adopted_not_yet_in_force", "proposed", "withdrawn"];
     const text = (i) => [i.name, i.issuer, i.applies_to, i.jurisdiction_detail, ...(i.areas || []).map((a) => a.coverage_note)].join(" ");
-    const all = D.instruments.instruments.filter((i) => i.instrument_type !== "investor_action" && inLaw(i, Q.subjects) && Q.places.every((p) => p[2](i)) && has(text(i), Q.words) && (!Q.aiAct || /\bAI Act\b/.test(i.name)) && inYears(Q, Number(low(i.date).slice(0, 4))));
+    const found = D.instruments.instruments.filter((i) => i.instrument_type !== "investor_action" && inLaw(i, Q.subjects) && Q.places.every((p) => p[2](i)) && has(text(i), Q.words) && (!Q.aiAct || /\bAI Act\b/.test(i.name)) && (!Q.rule || has(text(i), [Q.rule])) && inYears(Q, Number(low(i.date).slice(0, 4))));
+    const st = Q.rule ? null : /\b(withdrawn|repealed|rescinded|revoked)\b/.test(Q.q) ? ["withdrawn"] : /\b(coming|upcoming|next|pending|soon)\b/.test(Q.q) ? ["adopted_not_yet_in_force", "proposed"] : /\b(proposed|bills?)\b/.test(Q.q) ? ["proposed"] : /\b(in force|in effect|force)\b/.test(Q.q) ? ["in_force"] : /\b(passed|enacted|adopted)\b/.test(Q.q) ? ["in_force", "adopted_not_yet_in_force"] : null;
+    const kept = st ? found.filter((i) => st.includes(i.status)) : found, all = kept.length ? kept : found;
     const laws = all.filter((i) => i.instrument_type === "binding_law"), soft = all.filter((i) => i.instrument_type !== "binding_law");
     const sort = (a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status) || sharp(b, Q.subjects) - sharp(a, Q.subjects) || low(b.date).localeCompare(low(a.date));
     const bits = [Q.subjects.length ? `covering ${list(Q.subjects.map((s) => s.label))}` : "", Q.places.length ? `${Q.places.map((p) => p[0]).join() === "US federal law" ? "in US federal law" : `in ${list(Q.places.map((p) => p[0]))}`}` : ""].filter(Boolean).join(" ");
-    if (!all.length) return result(read("AI laws and rules", Q), [`The site’s data does not answer this: it has no law or rule on record ${bits || "that matches"}${Q.words.length ? ` matching ${list(Q.words.map((w) => `“${w}”`))}` : ""}.`, "The site tracks laws and rules that reach AI. One may exist that is not recorded here."], [], "none");
+    if (!all.length) return result(read("AI laws and rules", Q), [`The site’s data does not answer this: it has no law or rule on record ${bits || "that matches"}.`, "The site tracks laws and rules that reach AI. One may exist that is not recorded here."], [], "none");
     const n = (s) => laws.filter((i) => i.status === s).length;
     const parts = [[n("in_force"), "in force"], [n("adopted_not_yet_in_force"), "adopted but not yet in force"], [n("proposed"), "proposed and not law"], [n("withdrawn"), "withdrawn or repealed"]].filter((x) => x[0]).map(([c, s]) => `${c} ${s}`);
     const force = laws.filter((i) => i.status === "in_force").sort(sort);
     return result(read("AI laws and rules", Q), [
+      st && !kept.length ? "None of the matching rules is on record with that status. Here is what is recorded." : "",
+      Q.years.length || Q.span ? "The year is the date recorded for each rule, which can be when it was adopted, took effect or was announced." : "",
       laws.length ? `${plural(laws.length, "binding law or rule", "binding laws and rules")} on record${bits ? ` ${bits}` : ""}: ${list(parts)}.` : `No binding law is on record${bits ? ` ${bits}` : ""}.`,
-      force.length ? `In force: ${some(force.map((i) => i.name.replace(/\s*\((?=[^)]*\d).*$/, "")), 6)}.` : "",
+      ...(all.length <= 4 ? all.map((i) => `${i.name}: ${low(LAW_STATUS[i.status])}${i.date ? `, ${i.date_kind === "effective" ? "effective" : i.date_kind || "dated"} ${day(i.date)}` : ""}.`) : []),
+      force.length && all.length > 4 ? `In force: ${some(force.map((i) => i.name.replace(/\s*\((?=[^)]*\d).*$/, "")), 6)}.` : "",
       soft.length ? `${plural(soft.length, "guideline, standard or voluntary commitment", "guidelines, standards and voluntary commitments")} also matched; these are not binding and are listed after the laws.` : "",
       Q.subjects.length ? "Matched on the parts of each law this site has recorded. This is not legal advice." : "This is not legal advice."], [...laws.sort(sort), ...soft.sort(sort)].map((i) => lawRec(D, i, Q.subjects)));
   };
@@ -491,7 +515,7 @@
     });
     return result(read("Can shareholders act there", Q), [...lines, "This is information, not legal advice."], recs);
   };
-  A.guide = (D, Q) => result(read("How-to or definition", Q), ["The site’s data does not answer this: it holds records, not definitions or step-by-step guides.", "To work out an engagement or a filing, use Plan an engagement. For a filing date, ask “When is the filing deadline at” and the company’s name."],
+  A.guide = (D, Q) => result(read("How-to, definition or eligibility", Q), ["The site’s data does not answer this: it holds records, not definitions, eligibility rules or step-by-step guides.", "The federal rule on shareholder proposals is SEC Rule 14a-8; ask “Rule 14a-8” for its records here. For a filing date, ask “When is the filing deadline at” and the company’s name."],
     [{ type: "Page", title: "Plan an engagement", facts: ["Choose a company and a topic, and see what past proposals on it did."], tags: [], sources: [], open: { label: "Open Plan an engagement", how: "tab", id: "planner" } }], "none");
   A.polls = (D, Q) => {
     const words = Q.words.filter((w) => !/^(think|thinks|feel|opinions?|americans?|adults?|worried|worry|survey\w*)$/.test(w));
@@ -540,18 +564,20 @@
 
   // ---------- Declined questions ----------
   const DECLINE = [
-    [/\b(should|shall|ought|recommend\w*|advise|advice|best way|better to|right way)\b.*\b(vote|voting|support|oppose|abstain|back|ballot)\b|\bhow (should|would you|do you think)\b.*\bvote/, "The site does not recommend how to vote. It informs, and it does not coordinate votes."],
+    [/\b(should|shall|ought|recommend\w*|advise|advice|best way|better to|right way|best)\b.*\b(vote|voting|support|oppose|abstain|back|ballot)\b|\b(which way|how) to vote\b|\bdeserves?\b|\bhow (should|would you|do you think)\b.*\bvote/, "The site does not recommend how to vote. It informs, and it does not coordinate votes."],
     [/\b(should|shall|ought|recommend\w*|advise|advice|good|bad|safe|worth|smart)\b.*\b(buy|buying|sell|selling|divest\w*|invest|investment|investing|stocks?|shares|portfolio|hold)\b|\b(stock|share) price\b|\bprice target\b|\b(over|under)valued\b/, "The site gives no investment advice and holds no share-price forecasts."],
     [/\b(will|would|going to|likely|likelihood|chances?|odds|predict\w*|forecast\w*|expect(ed)? to|probability)\b.*\b(pass|win|succeed|fail|lose|approved?|support|majority|happen|get|adopted|vote)\b/, "This search does not forecast. It can only show what is on record."],
     [/\b(coordinat\w+|collu\w+|acting together|act together|working together|team up|conspir\w+)\b/, "The site informs and does not coordinate. A shared filing is recorded only where a source names the co-filers, and it does not mean investors agreed how to vote."],
   ];
 
   // Which kind of question it is, most specific first.
-  function route(Q) {
-    const q = Q.q, t = (re) => re.test(q), co = Q.companies.length, org = Q.orgs.length;
-    const fam = FAMILY.some(([, re]) => re.test(q)), filed = t(/\b(fil(e|ed|es|er|ers|ing|ings)|proposals?|resolutions?|co-?fil\w+|submitted|sponsor\w*|withdr[ae]w\w*|exclu\w+)\b/);
-    if (t(/\b(polls?|polling|survey\w*|public opinion|(americans?|public|people|voters) (think|feel|worr\w+|say))\b/)) return "polls";
+  function route(Q, D) {
+    const q = Q.q, t = (re) => re.test(q), co = Q.companies.length, org = Q.orgs.length, rest = Q.words.filter((w) => !VOCAB.has(w));
+    const fam = FAMILY.some(([, re]) => re.test(q)), filed = t(/\b(fil(e|ed|es|er|ers|ing|ings)|proposals?|resolutions?|co-?fil\w+|submitted|sponsor\w*)\b/);
+    const law = Q.aiAct || Q.rule || t(/\b(laws?|legislation|regulat\w+|rules?|acts?|bills?|polic(y|ies)|legal|illegal|statutes?)\b/);
+    if (t(/\b(polls?|polling|survey\w*|public opinion)\b|\b(americans?|public|people|voters|adults)\b.*\b(think|feel|worr\w+|support|favou?r|want|trust|concerned)\b/)) return "polls";
     if (t(/\b(commitments?|committed|pledges?|pledged|promises?|promised)\b/)) return "commitments";
+    if (t(/\b(need|needed|eligib\w+|threshold|minimum|requirements?|qualify|required)\b/) && filed) return "guide";
     if (t(/\b(deadlines?|last day|due dates?)\b/) || t(/\b(when|by when)\b.*\b(file|submit)\b/)) return "deadline";
     if (co && t(/\bwhen\b/) && t(/\b(meetings?|votes?|ballots?|meet)\b/) && !t(/\b(voted|filed)\b/)) return "upcoming";
     if (co && t(/\bmeeting\b/) && t(/\bdates?\b/)) return "upcoming";
@@ -560,27 +586,73 @@
     if (co && t(/\b(privately held|private|public(ly)?( traded| listed)?|listed)\b/) && !filed) return "route";
     if (co && t(/\b(can|could|may|able|allowed)\b.*\b(file|submit|shareholders?|act|vote|investors?)\b/)) return "route";
     if ((t(/\b(who|control\w*|founders?|how much)\b/) && t(/\b(votes|voting power|voting control|vote share|voting rights)\b/) && !t(/\b(voted|most votes)\b/) && !filed) || (t(/\b(controls?|controlled|dual.class)\b/) && !filed)) return "control";
-    if (co && t(/\b(revenues?|sales|rel(y|ies|iant)|depend\w*|purchases|biggest customers?|main customers?|largest customers?)\b/)) return "depends";
-    if (Q.failed || t(/\b(passed|pass|passes|majority|won|win|approved|succeeded|succeed)\b/)) return "passed";
+    if (co && t(/\b(revenues?|sales|rel(y|ies|iant)|depends?|depended|dependent|purchases|biggest customers?|main customers?|largest customers?)\b/)) return "depends";
+    if (law && !filed) return "laws";
+    if (Q.failed || t(/\b(passed|pass|passes|majority|won|win|approved?|succeeded|succeed)\b/)) return "passed";
     if (t(/\b(upcoming|coming up|next|ahead|this month|this week|on the ballot)\b/) && t(/\b(votes?|voting|meetings?|ballots?|proposals?|up)\b/)) return "upcoming";
-    if ((fam || t(/\b(funds?|fund famil\w+)\b/) || org) && t(/\b(votes?|voted|voting|supported|opposed|back(ed)?)\b/) && !t(/\b(filed?|filers?)\b/)) return "fundVotes";
+    if (((fam || t(/\b(funds?|fund famil\w+)\b/) || org) && t(/\b(votes?|voted|voting|supported|opposed|back(ed)?)\b/) && !t(/\b(filed?|filers?)\b/)) || t(/\bwho (voted|supported|opposed|backed)\b/)) return "fundVotes";
     if (fam && t(/\b(did|does|do|has|have)\b.*\b(support(ed)?|oppose[ds]?|against)\b/) && !t(/\bsupport (did|does|do|has|have)\b/)) return "fundVotes";
+    if (Q.latest) return "proposals";
     if (t(/\baverage|\bmean\b|\btypical/) && t(/\b(support|votes?)\b/)) return "average";
-    if (t(/\b(who|which|what)\b.*\b(most|biggest|top)\b/) && filed && !t(/\b(support|votes?|supported|backing|popular|successful)\b/)) return "mostFiled";
-    if (Q.pct || (t(/\b(most|highest|top|best|biggest|least|lowest|fewest|popular)\b/) && t(/\b(support\w*|votes?|voted|backing|backed|popular|proposals?)\b/))) return "support";
-    if (Q.aiAct || (t(/\b(laws?|legislation|regulat\w+|rules?|acts?|bills?|polic(y|ies)|legal|illegal|statutes?)\b/) && !filed)) return "laws";
-    if (filed || (t(/\b(results?|votes?|voted)\b/) && (co || Q.subjects.length) && !org)) return "proposals";
-    if (co && !Q.words.length && (org || Q.years.length) && !t(/\b(own\w*|holds?|shares|stakes?|invest\w*|holdings|suppl\w+)\b/)) return "proposals";
+    if (t(/\b(who|which|what)\b.*\b(most|biggest|top)\b/) && (filed || t(/\bwithdrew\b/)) && !t(/\b(support|votes?|supported|backing|popular|successful)\b/)) return "mostFiled";
+    if (Q.pct || (!Q.latest && t(/\b(most|highest|top|biggest|largest|least|lowest|fewest|popular)\b/) && t(/\b(support\w*|votes?|voted|backing|backed|popular|proposals?)\b/))) return "support";
+    if (!Q.latest && t(/\bhow much support\b/) && !(co && (org || Q.subjects.length))) return "average";
+    if (filed || t(/\b(withdr[ae]w\w*|exclu\w+)\b/) || (t(/\b(results?|votes?|voted)\b/) && (co || Q.subjects.length) && !org)) return "proposals";
+    if (co && !rest.length && (org || Q.years.length) && !t(/\b(own\w*|holds?|shares|stakes?|invest\w*|holdings|suppl\w+)\b/)) return "proposals";
     if (org && t(/\b(who|people|contacts?|team|works?|leads?|runs?|heads?|stewardship|staff)\b/) && !t(/\b(own|owns|holds?|shares|stake)\b/)) return "people";
-    if ((org || (co && t(/\b(shares|shareholders|stockholders|holdings|investors?)\b/) && !t(/\bstakes?\b/))) && t(/\b(own\w*|hold\w*|shares|stakes?|invest\w*|shareholders|stockholders|holdings|much)\b/)) return "holdings";
-    if (co && t(/\b(suppl\w+|buys? from|customers?|chips?|makes?|manufactur\w+|sells? to|compute|computing|stakes?|invest\w*|own\w*|fund(s|ed|ers|ing)?|back(s|ed|ers)?|parent|leases?|power)\b/)) return "ties";
-    if ((co || org || Q.people.length) && !Q.words.length) return "profile";
-    if (Q.subjects.length && !Q.words.length) return "subject";
+    const listed = !co || Q.companies.some((c) => D.holdings.holdings.some((h) => h.company === c.ticker));
+    if ((org || (co && listed && t(/\b(shares|shareholders?|stockholders?|holdings|investors?)\b/) && !t(/\b(stakes?|invested)\b/))) && t(/\b(own\w*|hold\w*|shares|stakes?|invest\w*|shareholders?|stockholders?|holdings|much)\b/)) return "holdings";
+    if (co && t(/\b(suppl\w+|buys?|bought|customers?|chips?|makes?|manufactur\w+|sells?|compute|computing|stakes?|invest\w*|own\w*|fund(s|ed|ers|ing)?|back(s|ed|ers)?|parent|leases?|power)\b/)) return "ties";
+    if ((co || org || Q.people.length) && !rest.length) return "profile";
+    if (Q.subjects.length && !rest.length) return "subject";
     return "search";
   }
-  // Kinds that use leftover words to narrow their own list. For any other kind, a leftover word means part of the
-  // question was not understood, so nothing is claimed.
-  const NARROWS = new Set(["support", "average", "passed", "proposals", "mostFiled", "fundVotes", "laws", "commitments", "people", "polls", "search"]);
+
+  // What each kind of answer really uses: names (c companies, o organizations, p people, s subjects, l places,
+  // y years, % support level, k filers critical of ESG), and the question words it acts on. Any other word or name is
+  // "unused", and stops the reply from being given as a direct answer. Words may depend on the question (a function).
+  const W = (t) => new Set(t.split(" "));
+  const PROP = "proposal proposals resolution resolutions shareholder shareholders shareowner shareowners stockholder stockholders company companies file filed files filing filings";
+  const KINDS = {
+    support: ["cosy%k", W(`${PROP} most highest top greatest biggest largest least lowest fewest popular support supported supports supporting backing backed vote votes voted voting percent percentage receive received result results level levels against opposition`)],
+    average: ["cosy%k", W(`${PROP} average mean typical support vote votes voting level percent percentage`)],
+    passed: ["cosyk", W(`${PROP} pass passed passes majority won win approve approved succeed succeeded vote votes voted voting support`)],
+    proposals: ["cosy%k", W(`${PROP} submit submitted submits sponsor sponsors sponsored filer filers co-filer co-filers co-filed cofiler cofilers propose proposed proposes investor investors group groups organization organizations firm firms vote votes voted voting support result results outcome outcomes withdraw withdrawn withdrew exclude excluded blocked omitted upcoming pending ballot ballots annual meeting meetings new recent recently co-file`)],
+    mostFiled: ["cosyk", W(`${PROP} most biggest top filer filers investor investors group groups organization organizations firm firms submitted sponsored withdraw withdrawn withdrew excluded receive received`)],
+    fundVotes: ["cosykf", W(`${PROP} fund funds family families vote votes voted voting support supported supports back backed oppose opposed opposes against favor favour yes asset manager managers`)],
+    control: ["c", W("control controls controlled controlling hold holds holder holders vote votes voting power rights share shares most majority percent percentage company companies shareholder shareholders class stock")],
+    deadline: ["c", W(`${PROP} submit co-file deadline deadlines date dates next due day annual meeting`)],
+    upcoming: ["cy", W(`${PROP} upcoming coming next ahead vote votes voting meeting meetings ballot ballots annual date dates hold meet soon scheduled`)],
+    depends: ["c", (Q) => W(`customer customers supplier suppliers rely relies reliant reliance depend depends depended dependent biggest main largest top most percent percentage share company companies${Q.companies.length > 1 || /\b(customers?|suppliers?|rel(y|ies)|depend\w*)\b/.test(Q.q) ? " revenue revenues sales buy purchases" : ""}`)],
+    ties: ["c", W("supply supplies supplied supplier suppliers chip chips buy buys bought sell sells sold manufacture manufactures manufacturer manufacturers makes maker makers provide provides provider providers compute computing cloud power electricity lease leases customer customers own owns owned owner owners stake stakes equity invest invests invested investing investment investments investor investors fund funds funded funding funder funders back backs backed backer backers parent company companies hold holds tie ties")],
+    holdings: ["co", W("own owns owned owner owners hold holds holding holdings holder holders share shares stock stocks stake stakes invest invests invested investment investments investor investors shareholder shareholders stockholder stockholders biggest largest top most percent percentage company companies")],
+    laws: ["sly", W("law laws legislation regulation regulations regulate regulates regulated regulating rule rules act acts bill bills policy policies statute statutes cover covers covering covered apply applies force effect enacted passed adopted proposed pending withdrawn repealed rescinded revoked coming upcoming next soon new latest recent exist")],
+    commitments: ["cs", W("commitment commitments committed commit pledge pledges pledged promise promises promised kept keep deliver delivered status company companies investor investors shareholder shareholders")],
+    people: ["o", W("people person contact contacts team work works lead leads run runs head heads stewardship staff engagement responsible")],
+    route: ["c", W(`${PROP} submit act vote investor investors private privately public publicly traded listed company stock exchange`)],
+    polls: ["s", W("poll polls polling survey surveys surveyed public opinion opinions americans american people voters adults think thinks feel worried worry concerned support want trust favor")],
+    profile: ["cops", W("company")],
+    subject: ["s", W("")],
+    guide: ["cospl%ykf", null], // never answers, so there is nothing to leave out
+    search: ["cos", W("")],
+  };
+  const VOCAB = new Set(Object.values(KINDS).flatMap((k) => (k[1] instanceof Set ? [...k[1]] : [])).concat("first earliest last latest newest oldest old best worst greatest smallest fewer less more over under before after until since management manager need lost legal illegal leads owner older early late good bad important main successful average next last against top revenue revenues sales purchases enforce enforces enforced enforcement down year years zero second exactly way different topic topics often".split(" ")));
+
+  // Splits the question into what this kind of answer uses (a copy of Q) and the words and names it would ignore.
+  function fit(Q, kind) {
+    const [takes, uses] = KINDS[kind], used = typeof uses === "function" ? uses(Q) : uses, U = { ...Q }, left = [];
+    const drop = (code, key, say) => { if (!takes.includes(code) && Q[key].length) { left.push(...Q[key].map(say)); U[key] = []; } };
+    drop("c", "companies", (c) => c.name); drop("o", "orgs", (o) => o.name); drop("p", "people", (p) => p.name);
+    drop("s", "subjects", (s) => s.label); drop("l", "places", (p) => p[0]); drop("f", "fams", (f) => f); drop("y", "years", String);
+    if (!takes.includes("y") && Q.span) { left.push(Q.spanSaid); U.span = null; U.spanSaid = ""; }
+    if (!takes.includes("%") && Q.pct) { left.push(Q.pct.said); U.pct = null; }
+    if (!takes.includes("k") && Q.critical) { left.push("critical of ESG"); U.critical = false; }
+    if ((kind === "profile" || kind === "subject") && /\bhow (many|much)\b/.test(Q.q)) left.push(/\bhow (many|much)\b/.exec(Q.q)[0]);
+    if (Q.latest && kind !== "proposals") left.push("latest");
+    U.words = [];
+    const words = used ? Q.words.filter((w) => !used.has(w)) : [];
+    return { U, left, words };
+  }
 
   function find(question, D) {
     const Q = parse(question, D);
@@ -590,29 +662,47 @@
     const no = DECLINE.find(([re], i) => re.test(Q.q) && !(i === 2 && dated));
     if (no) {
       const past = no !== DECLINE[1] && (Q.companies.length || Q.orgs.length || Q.subjects.length) ? pickProposals(D, { ...Q, words: [], years: [], span: null, pct: null }).sort((a, b) => b.year - a.year) : [];
-      return { kind: "declined", read: "", lines: [no[1], past.length ? `Here is the past record: ${plural(past.length, "AI proposal")} ${scope({ ...Q, years: [], spanSaid: "" })}.` : ""].filter(Boolean), records: past.map((p) => proposalRec(D, p)) };
+      return { kind: "declined", read: "", lines: [no[1], past.length ? `Here is the past record: ${plural(past.length, "AI proposal")} ${scope({ ...Q, years: [], spanSaid: "", pct: null })}.` : ""].filter(Boolean), records: past.map((p) => proposalRec(D, p)) };
     }
-    const cant = Q.words.filter((w) => CANT.has(w)), names = Q.companies.length || Q.orgs.length || Q.people.length;
-    const instead = () => (names ? A.profile(D, { ...Q, words: [], years: [], span: null, pct: null }) : { lines: [], records: [] });
-    const below = "Below is what the site does hold on the names you asked about.";
-    if (cant.length) {
-      const held = instead();
-      return result(read("Not understood", Q), [`This search can’t follow the word ${list(cant.map((w) => `“${w}”`))}, so it has not answered. Ask for one fact at a time, such as “Which AI proposals got the most support?”`, held.records.length ? below : ""], held.records, "none");
+    const quote = (a) => list(a.map((w) => `“${w}”`));
+    // What the site holds on the names in the question, when the question itself can't be answered.
+    const instead = (lines) => {
+      const held = Q.companies.length || Q.orgs.length || Q.people.length ? A.profile(D, { ...Q, words: [], years: [], span: null, spanSaid: "", pct: null, subjects: [] }).records : [];
+      return result("", [...lines, held.length ? "Below is what the site does hold on the names you asked about." : "The site covers AI shareholder proposals and votes, who files them, the companies across the AI value chain, and the laws that reach AI."], held, "none");
+    };
+    const cant = Q.words.filter((w) => CANT.has(w));
+    if (cant.length) return instead([`This search can’t follow the word ${quote(cant)}, so it has not answered. Ask for one fact at a time, such as “Which AI proposals got the most support?”`]);
+
+    const kind = route(Q, D), { U, left, words } = fit(Q, kind), plain = words.filter((w) => !VOCAB.has(w));
+    // Ordinary words may narrow the records ("proposals about Rekognition"); words with a job in another kind of
+    // question ("first", "against") never do, because finding them in a record's text would prove nothing.
+    if (!left.length && plain.length === words.length) {
+      const r = A[kind](D, { ...U, words });
+      if (!words.length) return r;
+      if (r.records.length && r.kind !== "none") {
+        // A law's text mentioning a word ("Germany", "ban") doesn't show the law is about it, so that is only a close match.
+        if (kind === "laws") return { ...r, kind: "closest", lines: [`${plural(r.records.length, "law, rule or guideline mentions", "laws, rules and guidelines mention")} ${quote(words)}. Mentioning it does not mean the rule is about it.`] };
+        if (NARROWS.has(kind)) return kind === "search" ? r : { ...r, lines: [...r.lines, `Counts only records that mention ${quote(words)}.`] };
+        const hit = r.records.filter((x) => has([x.title, ...x.facts].join(" "), words));
+        if (hit.length === r.records.length) return r; // every record holds the word ("How much of Tesla does Elon Musk control?")
+        if (hit.length) return { ...r, kind: "closest", lines: [`The site has no direct answer to this. ${plural(hit.length, "record")} of this kind ${hit.length === 1 ? "mentions" : "mention"} ${quote(words)}.`], records: hit };
+      }
     }
-    const kind = route(Q);
-    if (Q.words.length && !NARROWS.has(kind)) {
-      // Fine if the answer itself holds the word ("How much of Tesla does Elon Musk control?").
-      const full = A[kind](D, Q);
-      if (full.kind === "answer" && has([...full.lines, ...full.records.flatMap((r) => [r.title, ...r.facts])].join(" "), Q.words)) return full;
-      const r = A.search(D, Q);
-      if (r.kind === "closest") return r;
-      const held = instead();
-      return { ...r, lines: [r.lines[0], held.records.length ? below : r.lines[1]], records: held.records };
+    const unused = [...left, ...words];
+    const narrow = U.companies.length || U.orgs.length || U.subjects.length || U.places.length || U.years.length || U.span || U.pct || U.critical || Q.aiAct || Q.rule || Q.fams.length;
+    if (plain.length) {
+      const r = A.search(D, { ...Q, words: plain });
+      if (r.kind === "closest") return unused.length > plain.length ? { ...r, lines: [`This search could not use ${quote(unused.filter((w) => !plain.includes(w)))}, so it has not answered directly.`, r.lines.at(-1)] } : r;
     }
-    const out = A[kind](D, Q);
-    const held = kind === "search" && out.kind === "none" ? instead() : null;
-    return held && held.records.length ? { ...out, lines: [out.lines[0], below], records: held.records } : out;
+    if (narrow && kind !== "search" && kind !== "profile") {
+      const r = A[kind](D, U);
+      if (r.records.length && r.kind !== "none") return result(r.read, [`This search could not use ${quote(unused)}, so it has not answered directly. The closest records are below.`], r.records, "closest");
+    }
+    return instead([plain.length && !left.length ? `The site’s data does not answer this. Nothing on record matches ${quote(plain)}.` : `The site’s data does not answer this: the search could not use ${quote(unused)}.`]);
   }
+  // Kinds that can narrow their own records by an ordinary word in the question.
+  const NARROWS = new Set(["support", "average", "passed", "proposals", "mostFiled", "fundVotes", "laws", "commitments", "people", "polls", "search"]);
+
   // Only companies with a profile page can open one; the rest open the value chain.
   function ask(question, D) {
     const r = find(question, D);

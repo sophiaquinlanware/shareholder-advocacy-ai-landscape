@@ -1,6 +1,6 @@
 # Ask the site: a question bar on the Principles page
 
-Status: **waiting for the owner to choose an approach.** Nothing is built.
+Status: **the owner chose C, "Browser now, AI later", on 2026-12-10.** Stage 1 (A, browser only) is built: `ask.js` finds the records and words the answer, `ask-view.js` draws it, tests in `tests/ask.spec.js`. Stage 2 (an AI model writes the answer from the same records) is not started and needs the owner's go-ahead, a spending limit and a key they enter themselves.
 
 Owner's words (2026-12-10): "make a queryable search bar on this page, where you can ask it anything and it pulls from the data pool to give you answers." The owner then sent a screenshot of the Principles page as the page meant.
 
