@@ -8,22 +8,22 @@
   const FIRST = 5, sleep = (ms) => new Promise((done) => { setTimeout(done, ms); });
   const HEAD = { none: "Not in the data", unread: "Not answered", declined: "Not something this site answers", closest: "Closest matches" };
 
-  // Three files the rest of the site does not load up front, fetched when someone first uses the box.
+  // Five files the rest of the site does not load up front, fetched when someone first uses the box.
   let extra = null;
   const get = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.json(); });
   function load() {
-    extra ||= Promise.all([get("data/instruments.json"), get("data/commitments.json"), get("data/ai_effects.json")]).catch((e) => { extra = null; throw e; });
+    extra ||= Promise.all([get("data/instruments.json"), get("data/commitments.json"), get("data/ai_effects.json"), get("data/campaigns.json"), get("data/regulators.json")]).catch((e) => { extra = null; throw e; });
     return extra;
   }
   const NEEDS = ["companies", "upcoming", "people", "proposals", "causality", "graph", "fund_votes", "value_chain", "value_chain_dependence", "value_chain_companies", "holdings", "public_opinion"];
   const ready = () => window.DATA && NEEDS.every((k) => window.DATA[k]) && window.statusLabel && window.RULES;
   async function data() {
-    const [instruments, commitments, ai_effects] = await load();
+    const [instruments, commitments, ai_effects, campaigns, regulators] = await load();
     for (let i = 0; !ready(); i += 1) {
       if (i > 100) throw new Error("The site’s data did not load");
       await sleep(150);
     }
-    return { ...window.DATA, instruments, commitments, ai_effects };
+    return { ...window.DATA, instruments, commitments, ai_effects, campaigns, regulators };
   }
 
   const link = (s) => (/^https?:\/\//.test(s.url || "") ? ` <a class="src" href="${esc(s.url)}" target="_blank" rel="noopener">[${esc(s.label)}]</a>` : "");
@@ -34,7 +34,7 @@
       ${r.facts.slice(0, 2).map((f) => `<p class="ask-f">${esc(f)}</p>`).join("")}
       ${r.tags.map((t) => `<p class="ask-f unverified">${esc(t[0].toUpperCase() + t.slice(1))}</p>`).join("")}
       ${rest.length ? `<details class="ask-more"><summary>More on this record<span class="visually-hidden">: ${esc(r.title)}</span></summary>${rest.map((f) => `<p class="ask-f">${esc(f)}</p>`).join("")}</details>` : ""}
-      <p class="ask-go"><button type="button" class="tool" data-open="${i}" aria-describedby="ask-t${i}">${esc(r.open.label)}</button>${links || (r.type === "Page" || r.type === "Effect of AI" ? "" : ` <span class="unverified">source pending</span>`)}</p></li>`;
+      <p class="ask-go"><button type="button" class="tool" data-open="${i}" aria-describedby="ask-t${i}">${esc(r.open.label)}</button>${links || (r.type === "Page" || r.type === "Effect of AI" || r.type === "Value chain layer" ? "" : ` <span class="unverified">source pending</span>`)}</p></li>`;
   }
   function draw(a) {
     // The status line is read aloud whole, so it holds only the first sentence and the count; the rest follows in `out`.
