@@ -70,6 +70,7 @@
       ${scopeNote()}
       <p class="visually-hidden" id="vc-status" aria-live="polite"></p>
       <section id="vc-panel" class="net-panel vc-panel" aria-label="Details"><p class="status-note">Choose a stage or a company to see what it reaches, the asks made there and who is engaging.</p></section>
+      <figure class="card chart-card fig" id="vc-company"></figure>
       <figure class="card chart-card fig" id="vc-power">
         ${window.figHead("Who each company answers to", "Three sources of pressure: one big customer, a supplier it cannot easily replace, and its shareholders. Longer bar = more concentrated. From each company's own filings.")}
         <div id="vc-relied"></div>
@@ -523,6 +524,8 @@
   }
 
   function showCompany(id) {
+    // The company view below follows the company chosen in the chart.
+    if (document.querySelector("#vc-company .vc-cv")) drawCompany(id);
     const c = CO.get(id) || {};
     const outs = V.ties.filter((t) => t.from === id);
     const ins = V.ties.filter((t) => t.to === id);
@@ -785,6 +788,82 @@ function joinValue(M) {
   const amtText = (a) => ROUGH(a) ? `roughly ${money(a.usd_bn_per_year)} a year (rough estimate)` : `about ${money(a.usd_bn_per_year)} a year${a.method === "computed from share" ? " (modelled estimate)" : a.method === "reported estimate" || a.source_kind === "secondary" ? " (reported estimate)" : ""}`;
   const amtSrc = (a) => (a.sources || []).map((x) => src(x.url)).join("");
   const sizeText = (z) => `${z.value}${z.unit === "%" ? "%" : ` ${z.unit}`} ${z.measure}${z.segment ? `, ${z.segment}` : ""}, ${z.year}${z.period ? ` (${z.period})` : ""}${z.source_kind === "research firm estimate" ? " (an estimate by a research firm)" : ""}`;
+  // Company view (moved from the Visual lab to this tab, owner 2026-12-12; first asked, 2026-12-12: "what is the desired data an investor could find ... who's connected
+  // and supplying to whom and who else they compete with"). One company in the middle: its suppliers on the left and
+  // customers on the right, each bar sized by estimated dollars a year through the tie; owners and holdings under it;
+  // its competitors at the same stage below, by market value, with the customers and suppliers they share.
+  function drawCompany(pick) {
+    const box = document.getElementById("vc-company");
+    const M = window.VC_MODEL;
+    if (!box || !M) return;
+    const a = (u) => src(u).trim();
+    const tied = [...new Set(M.ties.flatMap((t) => [t.from, t.to]))].filter((id) => M.co(id));
+    const short = (id) => String(M.name(id)).replace(/\s*\(.*\)\s*$/, "");
+    const roleLabel = (id) => (window.ROLES ? window.ROLES.label(M.roleOf(id)) : "") || "";
+    const byStage = new Map();
+    tied.forEach((id) => { const k = roleLabel(id) || "Other"; if (!byStage.has(k)) byStage.set(k, []); byStage.get(k).push(id); });
+    const order = (window.ROLES ? window.ROLES.list.map((x) => x.label) : []).filter((k) => byStage.has(k)).concat([...byStage.keys()].filter((k) => !(window.ROLES && window.ROLES.list.some((x) => x.label === k))));
+    const id = pick && tied.includes(pick) ? pick : tied.includes("microsoft") ? "microsoft" : tied[0];
+    const ins = M.ties.filter((t) => t.to === id), outs = M.ties.filter((t) => t.from === id);
+    const own = (t) => t.type === M.OWNS;
+    const usd = (b) => (b >= 1000 ? `$${(b / 1000).toFixed(2)} trillion` : M.money(b));
+    // Which side sells depends on the kind of tie: in supply ties the first company sells to the second; in "distributes
+    // models" the distributor (first) buys the lab's models (second); a commercial agreement does not say who pays whom,
+    // so those are listed apart rather than guessed.
+    const otherOf = (t) => (t.from === id ? t.to : t.from);
+    const sellerOf = (t) => (t.type === "distributes models" ? t.to : t.from);
+    const mutual = (t) => t.type === M.DEAL;
+    const rel = [...ins, ...outs].filter((t) => !own(t));
+    const sup = rel.filter((t) => !mutual(t) && sellerOf(t) !== id), cus = rel.filter((t) => !mutual(t) && sellerOf(t) === id), deals = rel.filter(mutual);
+    const owners = ins.filter(own), holds = outs.filter(own);
+    const bn = (t) => (t.amt && t.amt.usd_bn_per_year) || 0;
+    const top = Math.max(1, ...rel.map(bn));
+    const sortT = (a, b) => bn(b) - bn(a) || short(otherOf(a)).localeCompare(short(otherOf(b)));
+    const row = (t, other) => {
+      const v = bn(t), w = v ? Math.max(3, Math.round((Math.sqrt(v) / Math.sqrt(top)) * 100)) : 0;
+      const amt = t.amt ? esc(M.amtText(t.amt)) : "no dollar figure disclosed";
+      return `<li class="vc-cv-row"><button type="button" class="linklike" data-cv-co="${esc(other)}">${esc(short(other))}</button>
+        <span class="vc-cv-type">${esc(t.type)}</span>
+        <span class="vc-cv-bar${t.amt && M.isRough(t.amt) ? " rough" : ""}" style="--w:${w}%"${v ? "" : ' data-none="1"'}></span>
+        <span class="vc-cv-amt">${amt}${t.source_url ? ` ${a(t.source_url)}` : ""}</span></li>`;
+    };
+    const list = (ts, empty) => ts.length ? `<ol class="vc-cv-list">${ts.slice().sort(sortT).map((t) => row(t, otherOf(t))).join("")}</ol>` : `<p class="note">${empty}</p>`;
+    const val = M.val(id), rev = M.rev(id), mc = M.mainCustomer(id);
+    // Competitors: the same main stage, by market value; for each, the customers and suppliers it shares with this company.
+    const stage = roleLabel(id);
+    const mine = new Set(rel.map(otherOf));
+    const peers = (byStage.get(stage) || []).map((p) => {
+      const pt = M.ties.filter((t) => !own(t) && (t.from === p || t.to === p)).map((t) => (t.from === p ? t.to : t.from));
+      return { p, v: (M.val(p) && M.val(p).usd_bn) || 0, shared: [...new Set(pt.filter((x) => mine.has(x) && x !== id))] };
+    }).sort((x, y) => y.v - x.v);
+    const vmax = Math.max(1, ...peers.map((x) => x.v));
+    const peerRow = (x) => `<li class="vc-cv-peer${x.p === id ? " me" : ""}"><button type="button" class="linklike" data-cv-co="${esc(x.p)}">${esc(short(x.p))}</button>
+      <span class="vc-cv-bar" style="--w:${x.v ? Math.max(2, Math.round((x.v / vmax) * 100)) : 0}%"${x.v ? "" : ' data-none="1"'}></span>
+      <span class="vc-cv-amt">${x.v ? esc(usd(x.v)) : "no value found"}${x.p !== id && x.shared.length ? ` · shares ${x.shared.length} ${x.shared.length === 1 ? "partner" : "partners"}: ${esc(x.shared.slice(0, 3).map(short).join(", "))}${x.shared.length > 3 ? "…" : ""}` : ""}</span></li>`;
+    box.innerHTML = `
+      ${window.figHead("One company: who it depends on, who depends on it, and who it competes with", "Pick a company, or click one in the chart above, to see the companies that sell to it and the companies that buy from it. Bars show estimated US dollars a year through each tie, on one scale for this company (pale bars are rough estimates; no bar means no figure was disclosed). Below: the other companies at the same stage, by market value, and which of this company's suppliers and customers they also deal with. Click any name to move to it.")}
+      <label class="vc-cv-pick">Company <select id="vc-cv-sel">${order.map((k) => `<optgroup label="${esc(k)}">${byStage.get(k).slice().sort((x, y) => short(x).localeCompare(short(y))).map((c) => `<option value="${esc(c)}"${c === id ? " selected" : ""}>${esc(short(c))}</option>`).join("")}</optgroup>`).join("")}</select></label>
+      <div class="vc-cv">
+        <section class="vc-cv-side"><h4>Sells to ${esc(short(id))} <span class="ticker">${sup.length}</span></h4>${list(sup, "No supplier recorded in this dataset yet; that is a gap in the data, not a finding that none exists.")}</section>
+        <section class="vc-cv-mid" aria-live="polite">
+          <p class="eyebrow">${esc(stage)}</p><h3>${esc(short(id))}</h3>
+          ${val && val.usd_bn != null ? `<p class="vc-cv-big">${esc(usd(val.usd_bn))}</p>` : ""}
+          ${val ? `<p class="vc-cv-fact">${esc(M.valText(val))}${val.source_url ? ` ${a(val.source_url)}` : ""}</p>` : `<p class="note">No market value found.</p>`}
+          ${rev ? `<p class="vc-cv-fact">Revenue: ${esc(M.revText(rev))}${rev.source_url ? ` ${a(rev.source_url)}` : ""}</p>` : ""}
+          ${mc ? `<p class="vc-cv-fact">Biggest customer: ${esc(mc.counterparty_label || "unnamed")}, ${esc(mc.share_pct)}% of ${esc(mc.measure || "revenue")} (${esc(mc.period || "")})${mc.source_url ? ` ${a(mc.source_url)}` : ""}</p>` : ""}
+          ${owners.length ? `<p class="vc-cv-own"><span class="ticker">Owned or funded by</span> ${owners.map((t) => `<button type="button" class="linklike" data-cv-co="${esc(t.from)}">${esc(short(t.from))}</button>`).join(", ")}</p>` : ""}
+          ${holds.length ? `<p class="vc-cv-own"><span class="ticker">Owns or funds</span> ${holds.map((t) => `<button type="button" class="linklike" data-cv-co="${esc(t.to)}">${esc(short(t.to))}</button>`).join(", ")}</p>` : ""}
+        </section>
+        <section class="vc-cv-side"><h4>Buys from ${esc(short(id))} <span class="ticker">${cus.length}</span></h4>${list(cus, "No customer recorded in this dataset yet; that is a gap in the data, not a finding that none exists.")}
+          ${deals.length ? `<h4 class="vc-cv-deals">Partnerships <span class="ticker">${deals.length}, who pays whom not stated</span></h4>${list(deals, "")}` : ""}</section>
+      </div>
+      <section class="vc-cv-peers"><h4>Competes at the same stage: ${esc(stage)} <span class="ticker">${peers.length} companies, by market value</span></h4><ol class="vc-cv-list">${peers.map(peerRow).join("")}</ol>
+      <p class="note">Same stage means the same main role in this site's reading; companies can compete across stages too. Shared partners are companies this one also supplies or buys from.</p></section>
+      ${window.figSource("ties from company filings and announcements, linked on each row; dollar estimates, market values, revenue and customer reliance as in the chart above, each with its source.")}`;
+    box.querySelector("#vc-cv-sel").addEventListener("change", (e) => drawCompany(e.target.value));
+    box.querySelectorAll("[data-cv-co]").forEach((b) => b.addEventListener("click", () => { drawCompany(b.dataset.cvCo); const h = box.querySelector(".vc-cv-mid h3"); if (h && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" }); }));
+  }
+
   window.renderValueChain = (data, companies, graph) => {
     const el = document.getElementById("tab-value-chain");
     if (!el) return;
@@ -803,8 +882,8 @@ function joinValue(M) {
     joinRevenue(typeof DATA !== "undefined" ? DATA.value_chain_sizes : null);
     joinValue(typeof DATA !== "undefined" ? DATA.value_chain_values : null);
     DEP = (typeof DATA !== "undefined" && DATA.value_chain_dependence) || DEP;
-    // Read-only view of the prepared model for the Visual lab's company view (owner, 2026-12-12).
-    window.VC_MODEL = { ties: V.ties, tiers: V.tiers, co: (id) => CO.get(id), name, roleOf: roleOfId, val: valOf, valText, rev: revOf, revText, share: (id) => SIZE.get(id), mainCustomer, money, amtText, isRough: ROUGH, OWNS };
+    // The prepared model, read by the company view (drawCompany).
+    window.VC_MODEL = { ties: V.ties, tiers: V.tiers, co: (id) => CO.get(id), name, roleOf: roleOfId, DEAL, val: valOf, valText, rev: revOf, revText, share: (id) => SIZE.get(id), mainCustomer, money, amtText, isRough: ROUGH, OWNS };
     document.dispatchEvent(new CustomEvent("vcmodel"));
     shell(el);
     drawPower();
@@ -823,7 +902,7 @@ function joinValue(M) {
     });
     // The flow needs a visible container to measure, so it draws the first time the tab opens.
     let drawn = false;
-    const draw = () => { if (!drawn && !el.hidden) { drawn = true; drawFlow(); wireReveal(); } };
+    const draw = () => { if (!drawn && !el.hidden) { drawn = true; drawFlow(); wireReveal(); drawCompany(); } };
     // Edge to edge, so it is redrawn when the window's width changes (not over a trace the reader has open).
     let wide = innerWidth, later = 0;
     window.addEventListener("resize", () => { clearTimeout(later); later = setTimeout(() => { if (!drawn || el.hidden || S.traced || innerWidth === wide) return; wide = innerWidth; drawFlow(); }, 200); });

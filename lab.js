@@ -25,7 +25,6 @@
     el.innerHTML = `
       <p class="intro">These are drafts, not findings I stand behind yet. Each figure has its own title, dates, key and source, so you can read any one on its own.</p>
       <nav class="lab-toc" aria-label="Figures in the Visual lab"><ol>
-        <li><a href="#lab-company">One company in the value chain: who it depends on, who depends on it, who it competes with</a></li>
         <li><a href="#lab-terrain">Layers of oversight by Risks of AI area, 2016–2026</a></li>
         <li><a href="#lab-credit">Credit and insurance signals</a></li>
         <li><a href="#lab-horizon">The AI build-out in the real economy</a></li>
@@ -33,7 +32,6 @@
         <li><a href="#lab-chord">Where the sourced ties run</a></li>
         <li><a href="#lab-waffle">The Big Three's stake and the vote</a></li>
       </ol></nav>
-      <figure class="fig lab-fig" id="lab-company"></figure>
       <figure class="fig lab-fig" id="lab-terrain"></figure>
       <figure class="fig lab-fig" id="lab-credit"></figure>
       <figure class="fig lab-fig" id="lab-horizon"></figure>
@@ -379,74 +377,6 @@
     grp.on("click", (ev, d) => pick(d)).on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(d); } });
   }
 
-  // ---------- 0. Company view (owner, 2026-12-12: "what is the desired data an investor could find ... who's connected
-  // and supplying to whom and who else they compete with"). One company in the middle: its suppliers on the left and
-  // customers on the right, each bar sized by estimated dollars a year through the tie; owners and holdings under it;
-  // its competitors at the same stage below, by market value, with the customers and suppliers they share.
-  function company(pick) {
-    const box = document.getElementById("lab-company");
-    const M = window.VC_MODEL;
-    if (!box) return;
-    if (!M) { box.innerHTML = `<p class="status-note">Loading the value chain…</p>`; document.addEventListener("vcmodel", () => company(pick), { once: true }); return; }
-    const tied = [...new Set(M.ties.flatMap((t) => [t.from, t.to]))].filter((id) => M.co(id));
-    const short = (id) => String(M.name(id)).replace(/\s*\(.*\)\s*$/, "");
-    const roleLabel = (id) => (window.ROLES ? window.ROLES.label(M.roleOf(id)) : "") || "";
-    const byStage = new Map();
-    tied.forEach((id) => { const k = roleLabel(id) || "Other"; if (!byStage.has(k)) byStage.set(k, []); byStage.get(k).push(id); });
-    const order = (window.ROLES ? window.ROLES.list.map((x) => x.label) : []).filter((k) => byStage.has(k)).concat([...byStage.keys()].filter((k) => !(window.ROLES && window.ROLES.list.some((x) => x.label === k))));
-    const id = pick && tied.includes(pick) ? pick : tied.includes("microsoft") ? "microsoft" : tied[0];
-    const ins = M.ties.filter((t) => t.to === id), outs = M.ties.filter((t) => t.from === id);
-    const own = (t) => t.type === M.OWNS;
-    const usd = (b) => (b >= 1000 ? `$${(b / 1000).toFixed(2)} trillion` : M.money(b));
-    const sup = ins.filter((t) => !own(t)), cus = outs.filter((t) => !own(t)), owners = ins.filter(own), holds = outs.filter(own);
-    const bn = (t) => (t.amt && t.amt.usd_bn_per_year) || 0;
-    const top = Math.max(1, ...[...sup, ...cus].map(bn));
-    const sortT = (a, b) => bn(b) - bn(a) || short(a.from === id ? a.to : a.from).localeCompare(short(b.from === id ? b.to : b.from));
-    const row = (t, other) => {
-      const v = bn(t), w = v ? Math.max(3, Math.round((Math.sqrt(v) / Math.sqrt(top)) * 100)) : 0;
-      const amt = t.amt ? esc(M.amtText(t.amt)) : "no dollar figure disclosed";
-      return `<li class="lab-cv-row"><button type="button" class="linklike" data-cv-co="${esc(other)}">${esc(short(other))}</button>
-        <span class="lab-cv-type">${esc(t.type)}</span>
-        <span class="lab-cv-bar${t.amt && M.isRough(t.amt) ? " rough" : ""}" style="--w:${w}%"${v ? "" : ' data-none="1"'}></span>
-        <span class="lab-cv-amt">${amt}${t.source_url ? ` ${a(t.source_url, "source")}` : ""}</span></li>`;
-    };
-    const list = (ts, side, empty) => ts.length ? `<ol class="lab-cv-list">${ts.slice().sort(sortT).map((t) => row(t, side === "in" ? t.from : t.to)).join("")}</ol>` : `<p class="note">${empty}</p>`;
-    const val = M.val(id), rev = M.rev(id), mc = M.mainCustomer(id);
-    // Competitors: the same main stage, by market value; for each, the customers and suppliers it shares with this company.
-    const stage = roleLabel(id);
-    const mine = new Set([...sup.map((t) => t.from), ...cus.map((t) => t.to)]);
-    const peers = (byStage.get(stage) || []).map((p) => {
-      const pt = M.ties.filter((t) => !own(t) && (t.from === p || t.to === p)).map((t) => (t.from === p ? t.to : t.from));
-      return { p, v: (M.val(p) && M.val(p).usd_bn) || 0, shared: [...new Set(pt.filter((x) => mine.has(x) && x !== id))] };
-    }).sort((x, y) => y.v - x.v);
-    const vmax = Math.max(1, ...peers.map((x) => x.v));
-    const peerRow = (x) => `<li class="lab-cv-peer${x.p === id ? " me" : ""}"><button type="button" class="linklike" data-cv-co="${esc(x.p)}">${esc(short(x.p))}</button>
-      <span class="lab-cv-bar" style="--w:${x.v ? Math.max(2, Math.round((x.v / vmax) * 100)) : 0}%"${x.v ? "" : ' data-none="1"'}></span>
-      <span class="lab-cv-amt">${x.v ? esc(usd(x.v)) : "no value found"}${x.p !== id && x.shared.length ? ` · shares ${x.shared.length} ${x.shared.length === 1 ? "partner" : "partners"}: ${esc(x.shared.slice(0, 3).map(short).join(", "))}${x.shared.length > 3 ? "…" : ""}` : ""}</span></li>`;
-    box.innerHTML = `
-      <div class="fig-head"><p class="fig-title">One company in the AI value chain: who it depends on, who depends on it, and who it competes with</p>
-      <p class="fig-sub">Pick a company to see the companies that sell to it and the companies that buy from it. Bars show estimated US dollars a year through each tie, on one scale for this company (pale bars are rough estimates; no bar means no figure was disclosed). Below: the other companies at the same stage, by market value, and which of this company's suppliers and customers they also deal with. Click any name to move to it.</p></div>
-      <label class="lab-cv-pick">Company <select id="lab-cv-sel">${order.map((k) => `<optgroup label="${esc(k)}">${byStage.get(k).slice().sort((x, y) => short(x).localeCompare(short(y))).map((c) => `<option value="${esc(c)}"${c === id ? " selected" : ""}>${esc(short(c))}</option>`).join("")}</optgroup>`).join("")}</select></label>
-      <div class="lab-cv">
-        <section class="lab-cv-side"><h4>Sells to ${esc(short(id))} <span class="ticker">${sup.length}</span></h4>${list(sup, "in", "No supplier recorded in this dataset yet; that is a gap in the data, not a finding that none exists.")}</section>
-        <section class="lab-cv-mid" aria-live="polite">
-          <p class="eyebrow">${esc(stage)}</p><h3>${esc(short(id))}</h3>
-          ${val && val.usd_bn != null ? `<p class="lab-cv-big">${esc(usd(val.usd_bn))}</p>` : ""}
-          ${val ? `<p class="lab-cv-fact">${esc(M.valText(val))}${val.source_url ? ` ${a(val.source_url, "source")}` : ""}</p>` : `<p class="note">No market value found.</p>`}
-          ${rev ? `<p class="lab-cv-fact">Revenue: ${esc(M.revText(rev))}${rev.source_url ? ` ${a(rev.source_url, "source")}` : ""}</p>` : ""}
-          ${mc ? `<p class="lab-cv-fact">Biggest customer: ${esc(mc.counterparty_label || "unnamed")}, ${esc(mc.share_pct)}% of ${esc(mc.measure || "revenue")} (${esc(mc.period || "")})${mc.source_url ? ` ${a(mc.source_url, "source")}` : ""}</p>` : ""}
-          ${owners.length ? `<p class="lab-cv-own"><span class="ticker">Owned or funded by</span> ${owners.map((t) => `<button type="button" class="linklike" data-cv-co="${esc(t.from)}">${esc(short(t.from))}</button>`).join(", ")}</p>` : ""}
-          ${holds.length ? `<p class="lab-cv-own"><span class="ticker">Owns or funds</span> ${holds.map((t) => `<button type="button" class="linklike" data-cv-co="${esc(t.to)}">${esc(short(t.to))}</button>`).join(", ")}</p>` : ""}
-        </section>
-        <section class="lab-cv-side"><h4>Buys from ${esc(short(id))} <span class="ticker">${cus.length}</span></h4>${list(cus, "out", "No customer recorded in this dataset yet; that is a gap in the data, not a finding that none exists.")}</section>
-      </div>
-      <section class="lab-cv-peers"><h4>Competes at the same stage: ${esc(stage)} <span class="ticker">${peers.length} companies, by market value</span></h4><ol class="lab-cv-list">${peers.map(peerRow).join("")}</ol>
-      <p class="note">Same stage means the same main role in this site's reading; companies can compete across stages too. Shared partners are companies this one also supplies or buys from.</p></section>
-      ${src(`this site's ${a("#value-chain", "value chain")}: ties from company filings and announcements, dollar estimates from data/value_chain_amounts.json, market values from data/value_chain_values.json, revenue and customer reliance from company filings.`)}`;
-    box.querySelector("#lab-cv-sel").addEventListener("change", (e) => company(e.target.value));
-    box.querySelectorAll("[data-cv-co]").forEach((b) => b.addEventListener("click", () => { company(b.dataset.cvCo); const h = box.querySelector(".lab-cv-mid h3"); if (h && box.getBoundingClientRect().top < 0) box.scrollIntoView({ block: "start" }); }));
-  }
-
   // ---------- 6. Waffle: the Big Three's combined stake in a lab owner, beside average AI proposal support ----------
   function waffle() {
     const box = document.getElementById("lab-waffle");
@@ -494,7 +424,7 @@
       [L, P] = await Promise.all([fetch("data/lab.json").then((r) => r.json()), fetch("data/pathways.json").then((r) => r.json())]);
     } catch (e) { el.innerHTML = `<p class="status-note">The Visual lab's data could not be loaded.</p>`; return; }
     shell(el);
-    [company, terrain, credit, horizon, frontier, chord, waffle].forEach((f) => { try { f(); } catch (e) { console.error("Visual lab:", f.name, e); } });
+    [terrain, credit, horizon, frontier, chord, waffle].forEach((f) => { try { f(); } catch (e) { console.error("Visual lab:", f.name, e); } });
   }
   document.addEventListener("tabshown", (e) => { if (e.detail && e.detail.panel && e.detail.panel.id === "tab-lab") (window.d3 ? draw() : document.getElementById("d3js").addEventListener("load", draw, { once: true })); });
   document.addEventListener("siteready", () => { if (location.hash === "#lab") draw(); });
