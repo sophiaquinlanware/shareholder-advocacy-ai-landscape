@@ -27,6 +27,7 @@ Principles · AI value chain (Chips to AI products, Routes to labs) · Effects o
 - **2026-12-12 round:** value chain has no intro line, its description sits in the Key pop-up, the Key button is in the stage row and the scope note is below the chart (owner: "as little text above the visual as possible"). Routes to labs: intro in complete sentences, one plain sentence per step; the table merges tie and strength, shows strength as Strong, Moderate or Weak with bars (a bare 1 to 3 read as random), and shows the deadline as a status pill.
 - **2026-12-12, later:** Gaps view stripped to one sentence, plain summary tiles (they are the colour key), one ramp key and gradient cells; Engagement priorities removed (its angle is in the row panel). Topics and Gaps are separate buttons. AI governance hides its page title; the causal map has one description, chip keys, and clicking empty space clears a selection. Stakeholder engagement lines are teal, violet and orange by kind.
 - **Page titles:** every page's big title and subtitle are screen-reader only (the tab names the page); the Visual lab note stays visible as the owner's own words.
+- **Value chain company view (2026-12-12):** a prototype in the Visual lab (first figure, `#lab-company`): one company with its suppliers, customers and same-stage competitors. It reads the value chain's prepared data through `window.VC_MODEL`. Waiting on the owner: keep it in the lab, move it into the AI value chain tab, or change it.
 - **Risks of AI (2026-12-12):** the section formerly "Effects of AI" is "Risks of AI" in all visible text; ids, file names and data keys still say `effects` (e.g. `#topics`, `ai_effects.json`, `grp-effects`). Older notes in DESIGN.md keep the old name as history. Gaps is blue only; its cell list opens beside the cell. Value chain: a company click greys out the rest and opens a side panel.
 - **Holdings in the search box:** `holdings.json` names ten investors by a longer id than the organization list; ask.js matches by id, then name, then id prefix, as graph.js does.
 - **Waiting on the owner:** delete the DEMO posts (Supabase, Table Editor, `engagements`); a person to review the 62 value chain reliance rows and 24 company-response events before they are cited; whether search answers should be written by AI (needs an account, key and spending limit).
@@ -146,7 +147,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
-Full `npm run check` on the Risks of AI rename round (2026-12-12): lint, build, entities pass; Playwright 508 passed, 48 skipped, none failed; Lighthouse accessibility, best practices and SEO 100. Performance under machine load (load average 5 to 7): mobile 88 and 87, desktop 66 and 79, under the desktop bar of 80 as in the rounds before. Not re-run on a quiet machine.
+Full `npm run check` after the company view (2026-12-12): lint, build, entities pass; Playwright 512 passed, none failed; Lighthouse accessibility, best practices and SEO 100; performance mobile 89, desktop 80.
 
 ## Queue (found, not picked up)
 
