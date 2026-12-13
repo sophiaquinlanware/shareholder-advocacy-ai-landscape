@@ -24,6 +24,7 @@ Principles · AI value chain (Chips to AI products, Routes to labs) · Effects o
 
 - **Design decisions:** DESIGN.md, "Owner feedback, 2026-12-11" (record wording, mode of engagement, map at normal size, Scenario modelling opens on cards, value chain key as a pop-up, Routes table widths, search band). Also: no counts under the lookups, Effects of AI boxes packed in two level columns, the support chart full width.
 - **Center for Active Stewardship:** linked from the footer and the fund votes note. Its database needs a free sign-in to keep scrapers out, so the site links and copies nothing (SOURCES.md).
+- **2026-12-12 round:** value chain has no intro line, its description sits in the Key pop-up, the Key button is in the stage row and the scope note is below the chart (owner: "as little text above the visual as possible"). Routes to labs: intro in complete sentences, one plain sentence per step; the table merges tie and strength, shows strength as Strong, Moderate or Weak with bars (a bare 1 to 3 read as random), and shows the deadline as a status pill.
 - **Holdings in the search box:** `holdings.json` names ten investors by a longer id than the organization list; ask.js matches by id, then name, then id prefix, as graph.js does.
 - **Waiting on the owner:** delete the DEMO posts (Supabase, Table Editor, `engagements`); a person to review the 62 value chain reliance rows and 24 company-response events before they are cited; whether search answers should be written by AI (needs an account, key and spending limit).
 
@@ -130,7 +131,7 @@ Rebuilt 2026-12-10 (owner: "purely a place to test the likelihood of your engage
 
 ## Lab pathways (`#pathways`)
 
-Routes table per lab (tie, strength, rights and deadline, filers, related asks, past support), findings, labs-reached bars, gaps, value-chain map, plus **two-step routes** and **investors holding the route companies** (new this round, not separately reviewed). Plan docs/plans/2026-11-26-lab-routes.md (result R2 UX 84, data 90 PASS).
+Routes table per lab, six columns (ties and strength, next filing deadline, filers, related asks, latest support; `COL_MIN` in pathways.js must list one width per column), findings, labs-reached bars, gaps, value-chain map, plus **two-step routes** and **investors holding the route companies** (new this round, not separately reviewed). Plan docs/plans/2026-11-26-lab-routes.md (result R2 UX 84, data 90 PASS).
 
 ## Laws and rules (`#causality`)
 
@@ -142,7 +143,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
-Check on ask-the-site (2026-12-12), Trillium question set. Port 4173 was in use by the visual-lab session's test server, so the steps of `npm run check` were run one by one, with Playwright on port 4391 through a temporary copy of the config. Lint, build and test:entities pass. Playwright: 508 passed, 48 skipped, none failed. Lighthouse accessibility, best practices and SEO 100. Performance swung with machine load (load average 9 to 14, other sessions testing): this branch, desktop 38, 73, 70, 73, 72 and mobile 75, 81, 63, 82, 81. `main` measured alongside: desktop 54 and 73, mobile 89 and 89. Desktop is level with `main` and under the bar of 80 for both; mobile on this branch was about 8 points under `main` in the paired runs. Not re-run on a quiet machine.
+Full `npm run check` on the 2026-12-12 value chain and Routes table round: lint, build, entities pass; Playwright 508 passed, 48 skipped, none failed; Lighthouse accessibility, best practices and SEO 100, performance mobile 85 and desktop 80.
 
 ## Queue (found, not picked up)
 
