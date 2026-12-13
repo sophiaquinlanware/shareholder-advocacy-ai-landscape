@@ -803,6 +803,9 @@ function joinValue(M) {
     joinRevenue(typeof DATA !== "undefined" ? DATA.value_chain_sizes : null);
     joinValue(typeof DATA !== "undefined" ? DATA.value_chain_values : null);
     DEP = (typeof DATA !== "undefined" && DATA.value_chain_dependence) || DEP;
+    // Read-only view of the prepared model for the Visual lab's company view (owner, 2026-12-12).
+    window.VC_MODEL = { ties: V.ties, tiers: V.tiers, co: (id) => CO.get(id), name, roleOf: roleOfId, val: valOf, valText, rev: revOf, revText, share: (id) => SIZE.get(id), mainCustomer, money, amtText, isRough: ROUGH, OWNS };
+    document.dispatchEvent(new CustomEvent("vcmodel"));
     shell(el);
     drawPower();
     el.querySelectorAll("[data-psort]").forEach((b) => b.addEventListener("click", () => {
