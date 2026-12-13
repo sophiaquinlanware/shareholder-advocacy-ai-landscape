@@ -26,6 +26,7 @@ Principles · AI value chain (Chips to AI products, Routes to labs) · Effects o
 - **Center for Active Stewardship:** linked from the footer and the fund votes note. Its database needs a free sign-in to keep scrapers out, so the site links and copies nothing (SOURCES.md).
 - **2026-12-12 round:** value chain has no intro line, its description sits in the Key pop-up, the Key button is in the stage row and the scope note is below the chart (owner: "as little text above the visual as possible"). Routes to labs: intro in complete sentences, one plain sentence per step; the table merges tie and strength, shows strength as Strong, Moderate or Weak with bars (a bare 1 to 3 read as random), and shows the deadline as a status pill.
 - **2026-12-12, later:** Gaps view stripped to one sentence, plain summary tiles (they are the colour key), one ramp key and gradient cells; Engagement priorities removed (its angle is in the row panel). Topics and Gaps are separate buttons. AI governance hides its page title; the causal map has one description, chip keys, and clicking empty space clears a selection. Stakeholder engagement lines are teal, violet and orange by kind.
+- **Page titles:** every page's big title and subtitle are screen-reader only (the tab names the page); the Visual lab note stays visible as the owner's own words.
 - **Holdings in the search box:** `holdings.json` names ten investors by a longer id than the organization list; ask.js matches by id, then name, then id prefix, as graph.js does.
 - **Waiting on the owner:** delete the DEMO posts (Supabase, Table Editor, `engagements`); a person to review the 62 value chain reliance rows and 24 company-response events before they are cited; whether search answers should be written by AI (needs an account, key and spending limit).
 
@@ -144,7 +145,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
-Full `npm run check` on the 2026-12-12 Gaps, causal map and marks round: lint, build, entities pass; Playwright 508 passed, 48 skipped, none failed; Lighthouse accessibility, best practices and SEO 100. Performance swings with machine load: first run mobile 90, desktop 77; Lighthouse rerun alone mobile 90, desktop 80.
+Full `npm run check` after hiding page titles (2026-12-12): lint, build, entities pass; Playwright 508 passed, 48 skipped, none failed; Lighthouse accessibility, best practices and SEO 100, mobile performance 91 to 92. Desktop performance 56, 79 and 77 across three runs under machine load (load average 4 to 6), under the bar of 80; the same code before this change measured 77 and 80. Not re-run on a quiet machine.
 
 ## Queue (found, not picked up)
 
