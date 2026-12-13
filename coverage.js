@@ -108,22 +108,31 @@
       box.innerHTML = `<h3 class="cv-title">Where AI is governed, and where investors are engaged</h3>
         <p class="status-note">Each number counts the instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}, least governed first. Select a row to see them.</p>
         <div class="net-controls cv-controls">
-          ${seg("Rows", [["areas", "Areas"], ["effects", "Effects"]], S.rows)}
+          ${seg("Rows", [["areas", "Areas"], ["effects", "Risks"]], S.rows)}
           ${seg("Jurisdiction", JURIS, S.juris)}
           ${seg("Status", [["in_force", "In force only"], ["all", "Include adopted and proposed"]], S.status)}
-          <label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only ${S.rows === "effects" ? "effects" : "areas"} to hold to commitments</label>
+          <label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only ${S.rows === "effects" ? "risks" : "areas"} to hold to commitments</label>
         </div>
         <div class="cv-summary" role="list">${[1, 2, 3, 4].map((k) => { const n = rows.filter((m) => m.stand === k).length; return `<div class="cv-sum cv-sum-${STAND[k].cls}" role="listitem"><span class="cv-sum-n">${n}</span><span class="cv-sum-l"><span class="cv-stand cv-stand-${STAND[k].cls} cv-dot" aria-hidden="true"></span>${esc(STAND[k].short)}</span></div>`; }).join("")}</div>
         <p class="cv-key cv-hkey"><span class="cv-key-i">0</span><span class="cv-ramp" aria-hidden="true"></span><span class="cv-key-i">more, on each column's own scale</span></p>
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table cv-heat">
-          <thead><tr><th scope="col">${S.rows === "effects" ? "Effect" : "Area"}</th><th scope="col" class="cv-tier-h"><span class="visually-hidden">Where it stands</span></th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
+          <thead><tr><th scope="col">${S.rows === "effects" ? "Risk" : "Area"}</th><th scope="col" class="cv-tier-h"><span class="visually-hidden">Where it stands</span></th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
           <tbody>${rows.map((m) => `<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}"${m.a.area ? ` title="${esc(m.a.area)}"` : ""}>${esc(m.a.label)}</button></th><td class="cv-standc"><span class="cv-stand cv-stand-${STAND[m.stand].cls} cv-dot" title="${esc(STAND[m.stand].label)}"></span><span class="visually-hidden">${esc(STAND[m.stand].label)}</span></td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No ${S.rows === "effects" ? "effect" : "area"} matches.</td></tr>`}</tbody>
         </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
         <div class="cv-tip" id="cv-tip" hidden></div>
-        <section class="cv-sec"><h3 class="cv-title">Instruments over time, by area</h3>
-          <p class="status-note">Cumulative count of the instruments counted above, by the year each took effect or was announced, stacked by type.</p>
+        ${(() => {
+          // Only risks with something on record, most first, on one shared scale (owner, 2026-12-12: "it isn't clear
+          // what this shows, make this more useful"): rows of empty charts said nothing, and own scales hid size.
+          const any = rows.filter((m) => m.list.length).sort((x, y) => y.list.length - x.list.length || x.a.label.localeCompare(y.a.label));
+          const none = rows.filter((m) => !m.list.length);
+          const top = Math.max(1, ...any.map((m) => m.list.length));
+          const unit = S.rows === "effects" ? "risk" : "area";
+          return `<section class="cv-sec"><h3 class="cv-title">How governance of each ${unit} has built up over time</h3>
+          <p class="status-note">The running total of laws, soft law, company commitments and investor actions for each ${unit}, by the year each took effect or was announced, ${S.juris === "Any" ? "in any jurisdiction" : `in ${S.juris === "Global" ? "global instruments" : `the ${esc(jLabel)}`}`}. All charts share one scale, so a taller chart means more on record. The most governed come first.</p>
           <p class="cv-key">${TYPES.map((t) => `<span class="cv-key-i"><span class="cv-sw cv-ty-${t.id}"></span>${esc(t.label)}</span>`).join("")}</p>
-          <div class="cv-multiples">${rows.map((m) => spark(m)).join("")}</div></section>
+          <div class="cv-multiples">${any.map((m) => spark(m, top)).join("")}</div>
+          ${none.length ? `<p class="note cv-none">Nothing on record yet for ${none.length} ${plural2(none.length, unit)}: ${none.map((m) => esc(m.a.label)).join("; ")}.</p>` : ""}</section>`;
+        })()}
         ${method()}`;
       // Opened from Plan an engagement's Policy environment: show that effect's row and its panel.
       const want = window.COVERAGE.pending;
@@ -138,11 +147,12 @@
     box.cvRender = render;
 
     // Small multiple: cumulative instruments by year, stacked by type, drawn as steps.
-    function spark(m) {
+    const plural2 = (n, w) => (n === 1 ? w : `${w}s`);
+    function spark(m, shared) {
       const y0 = 2016, y1 = new Date().getFullYear(), W = 240, H = 90, pad = 18;
       const years = []; for (let y = y0; y <= y1; y++) years.push(y);
       const cum = years.map((y) => TYPES.map((t) => m.by[t.id].filter((i) => Number(year(i.date)) <= y).length));
-      const top = Math.max(1, ...cum.map((c) => c.reduce((s, v) => s + v, 0)));
+      const top = shared || Math.max(1, ...cum.map((c) => c.reduce((s, v) => s + v, 0)));
       const x = (k) => pad + ((W - pad - 4) * k) / (years.length - 1), yv = (v) => H - 14 - ((H - 24) * v) / top;
       const layers = TYPES.map((t, ti) => {
         const lo = cum.map((c) => c.slice(0, ti).reduce((s, v) => s + v, 0)), hi = cum.map((c, k) => lo[k] + c[ti]);
@@ -183,6 +193,19 @@
 
     // Hovering or focusing a cell lists its instruments, with links; the list stays while the pointer is over it.
     let hideT;
+    let tipTd = null;
+    function placeTip(tip, td) {
+      const r = td.getBoundingClientRect(), w = Math.min(340, innerWidth - 32), h = tip.offsetHeight;
+      const right = r.right + 8 + w <= innerWidth - 8, left = r.left - 8 - w >= 8;
+      if (right || left) {
+        tip.style.left = `${right ? r.right + 8 : r.left - 8 - w}px`;
+        tip.style.top = `${Math.max(8, Math.min(r.top - 4, innerHeight - h - 8))}px`;
+      } else {
+        // Narrow screens: just under the cell, or just above it near the bottom, never over it.
+        tip.style.left = `${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px`;
+        tip.style.top = `${r.bottom + 6 + h <= innerHeight - 8 ? r.bottom + 6 : Math.max(8, r.top - 6 - h)}px`;
+      }
+    }
     function showTip(td) {
       const [area, type] = td.dataset.cvCell.split("|");
       const m = metrics().find((x) => x.a.id === area), tip = box.querySelector("#cv-tip");
@@ -190,13 +213,15 @@
       clearTimeout(hideT);
       tip.innerHTML = `<strong>${esc(m.a.label)}: ${esc(TYPES.find((t) => t.id === type).label)}</strong>${list.length ? `<ul>${list.slice(0, 8).map((i) => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a> <span class="ticker">${esc(i.issuer)}, ${esc(year(i.date))}${type !== "investor_action" ? `, ${esc(i.enforcement ? ENF[i.enforcement] : "enforcement not recorded")}` : ""}</span></li>`).join("")}</ul>${list.length > 8 ? `<p class="ticker">and ${list.length - 8} more; select the row for all</p>` : ""}` : `<p class="ticker">None.</p>`}`;
       tip.hidden = false;
-      const r = td.getBoundingClientRect(), bw = box.getBoundingClientRect();
-      tip.style.left = `${Math.max(0, Math.min(r.left - bw.left, bw.width - 340))}px`;
-      tip.style.top = `${r.bottom - bw.top + 6}px`;
+      // Right beside the cell (owner, 2026-12-12: the list sat far from the pointer); flips left at the window's edge.
+      tipTd = td;
+      placeTip(tip, td);
     }
     const hideTip = () => { hideT = setTimeout(() => { const t = box.querySelector("#cv-tip"); if (t) t.hidden = true; }, 180); };
     box.addEventListener("mouseover", (e) => { const td = e.target.closest("[data-cv-cell]"); if (td) showTip(td); else if (e.target.closest("#cv-tip")) clearTimeout(hideT); });
     box.addEventListener("mouseout", (e) => { if (e.target.closest("[data-cv-cell], #cv-tip")) hideTip(); });
+    // The list follows its cell when the page scrolls.
+    addEventListener("scroll", () => { const t = box.querySelector("#cv-tip"); if (t && !t.hidden && tipTd && tipTd.isConnected) placeTip(t, tipTd); }, { passive: true });
     box.addEventListener("focusin", (e) => { const td = e.target.closest("[data-cv-cell]"); if (td) showTip(td); });
     box.addEventListener("focusout", (e) => { if (e.target.closest("[data-cv-cell]")) hideTip(); });
     box.addEventListener("keydown", (e) => {

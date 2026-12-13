@@ -1,4 +1,4 @@
-// Effects of AI (owner, 2026-11-28: "make the effect of ai page super up to date with all the recent and policy work so
+// Risks of AI (owner, 2026-11-28: "make the effect of ai page super up to date with all the recent and policy work so
 // the user has an idea of all the ways ai can affect the world and group it into digestible areas so that when they
 // make a proposal they can easily identify what in ai world they want fixed ... connect to the policy section ... give
 // people a clear idea of ai safety"). data/ai_effects.json: areas, each with effects, their dated evidence, the rules
@@ -67,7 +67,7 @@
         ${ak ? `<ul class="tp-list">${ak}</ul><p class="tp-go"><a href="#tracker">Each filing and its result, in Proposals</a></p>` : `<p class="note">No recurring shareholder ask covers this yet in this dataset.</p>`}
         ${al ? `<h6>Safety asks for frontier labs</h6><ul class="tp-list">${al}</ul>` : ""}
         ${ef.company_levers ? `<p class="note">${esc(ef.company_levers)}</p>` : ""}
-        ${ev ? `<details class="tp-ev"><summary>Evidence of this effect</summary><ul class="tp-list">${ev}</ul></details>` : ""}`;
+        ${ev ? `<details class="tp-ev"><summary>Evidence of this risk</summary><ul class="tp-list">${ev}</ul></details>` : ""}`;
     };
     // Two views (owner, 2026-11-30): Topics, one box per area of responsible AI with its effects as chips, for
     // learning the field (a chip opens that effect's record); then Gaps, the governance coverage view (coverage.js),
@@ -87,7 +87,7 @@
     const areaCard = (a) => `<article class="card tp-card${a.id === "frontier-safety" ? " tp-safety" : ""}" id="area-${esc(a.id)}">
         <h3>${esc(a.label)}</h3>
         <p>${esc(a.about)}</p>
-        <div class="tp-asks" role="group" aria-label="Effects in ${esc(a.label)}">${(a.effects || []).map((ef) => `<button type="button" class="chip tp-chip" data-area="${esc(a.id)}" data-ef="${esc(ef.id)}" aria-expanded="false">${esc(ef.label)}</button>`).join("")}</div>
+        <div class="tp-asks" role="group" aria-label="Risks in ${esc(a.label)}">${(a.effects || []).map((ef) => `<button type="button" class="chip tp-chip" data-area="${esc(a.id)}" data-ef="${esc(ef.id)}" aria-expanded="false">${esc(ef.label)}</button>`).join("")}</div>
         <div class="tp-more" hidden></div>${targets(a)}
       </article>`;
     const draw = (E) => {

@@ -34,7 +34,7 @@
       ${r.facts.slice(0, 2).map((f) => `<p class="ask-f">${esc(f)}</p>`).join("")}
       ${r.tags.map((t) => `<p class="ask-f unverified">${esc(t[0].toUpperCase() + t.slice(1))}</p>`).join("")}
       ${rest.length ? `<details class="ask-more"><summary>More on this record<span class="visually-hidden">: ${esc(r.title)}</span></summary>${rest.map((f) => `<p class="ask-f">${esc(f)}</p>`).join("")}</details>` : ""}
-      <p class="ask-go"><button type="button" class="tool" data-open="${i}" aria-describedby="ask-t${i}">${esc(r.open.label)}</button>${links || (r.type === "Page" || r.type === "Effect of AI" || r.type === "Value chain layer" ? "" : ` <span class="unverified">source pending</span>`)}</p></li>`;
+      <p class="ask-go"><button type="button" class="tool" data-open="${i}" aria-describedby="ask-t${i}">${esc(r.open.label)}</button>${links || (r.type === "Page" || r.type === "Risk of AI" || r.type === "Value chain layer" ? "" : ` <span class="unverified">source pending</span>`)}</p></li>`;
   }
   function draw(a) {
     // The status line is read aloud whole, so it holds only the first sentence and the count; the rest follows in `out`.

@@ -24,7 +24,7 @@ test("safety asks list sources, precedents, exclusion risk and labelled example 
   await expect(el.locator("#ask-safety-framework")).toContainText("None found in SEC full-text search");
 });
 
-test("Effects of AI: topic boxes led by AI safety; a chip opens its evidence, rules and asks", async ({ page }) => {
+test("Risks of AI: topic boxes led by AI safety; a chip opens its evidence, rules and asks", async ({ page }) => {
   await page.goto("/index.html#topics");
   await page.waitForLoadState("networkidle");
   const card = page.locator("#tab-topics .tp-card").first();
@@ -64,7 +64,7 @@ test("profiles filter by what each works on within responsible AI", async ({ pag
   await expect(page.locator("#tab-investors .pf-topic option").nth(1)).toBeAttached();
 });
 
-test("Effects of AI governance coverage: least governed first, toggles recompute, a row opens its instruments", async ({
+test("Risks of AI governance coverage: least governed first, toggles recompute, a row opens its instruments", async ({
   page,
 }) => {
   await page.goto("/index.html#topics");

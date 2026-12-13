@@ -77,7 +77,7 @@ test("every local link on every tab points at a file that exists", async ({ page
   expect(broken, "broken local links").toEqual([]);
 });
 
-test("Effects of AI boxes pack into level columns, and the support chart spans the screen", async ({ page }) => {
+test("Risks of AI boxes pack into level columns, and the support chart spans the screen", async ({ page }) => {
   await page.goto("/index.html#topics");
   await expect(page.locator(".tp-card").first()).toBeVisible();
   const cols = await page.evaluate(() => [...document.querySelectorAll(".tp-col")].map((c) => c.offsetHeight));

@@ -25,7 +25,7 @@
     el.innerHTML = `
       <p class="intro">These are drafts, not findings I stand behind yet. Each figure has its own title, dates, key and source, so you can read any one on its own.</p>
       <nav class="lab-toc" aria-label="Figures in the Visual lab"><ol>
-        <li><a href="#lab-terrain">Layers of oversight by Effects of AI area, 2016–2026</a></li>
+        <li><a href="#lab-terrain">Layers of oversight by Risks of AI area, 2016–2026</a></li>
         <li><a href="#lab-credit">Credit and insurance signals</a></li>
         <li><a href="#lab-horizon">The AI build-out in the real economy</a></li>
         <li><a href="#lab-frontier">Who trains the largest models</a></li>
@@ -40,7 +40,7 @@
       <figure class="fig lab-fig" id="lab-waffle"></figure>`;
   }
 
-  // ---------- 1. Exploded terrain: four stakeholder layers over one grid (Effects of AI area x year) ----------
+  // ---------- 1. Exploded terrain: four stakeholder layers over one grid (Risks of AI area x year) ----------
   const LAYER = {
     investor_action: ["Investor actions", "AI shareholder proposals filed"],
     voluntary_commitment: ["Company commitments", "voluntary commitments by companies and labs"],
@@ -79,8 +79,8 @@
     const level = (k) => `<svg class="lab-sw" viewBox="0 0 14 14" aria-hidden="true">${[0, 1, 2, 3, 4].map((j) => `<line x1="1" x2="13" y1="${1.5 + j * 2.75}" y2="${1.5 + j * 2.75}" stroke="${j === k ? css("--blue") : css("--line")}" stroke-width="${j === k ? 2.2 : 1.2}"/>`).join("")}</svg>`;
     const total = (t) => (T.totals ? T.totals[t][years.length - 1] : d3.sum(areas, (ar) => T.grid[t][ar.id][years.length - 1]));
     box.innerHTML = `
-      <div class="fig-head"><p class="fig-title">Layers of oversight over each Effects of AI area, 2016–${years[years.length - 1]}</p>
-      <p class="fig-sub">Each plane is one kind of actor, over the same grid: the ${areas.length} Effects of AI areas (rows) by year (columns). Darker cells hold more instruments on record by the end of that year. The top plane marks cells where investors, companies or standard-setters have acted but no binding law yet applies: ${gapCells.length} of ${areas.length * years.length} cells.</p></div>
+      <div class="fig-head"><p class="fig-title">Layers of oversight over each Risks of AI area, 2016–${years[years.length - 1]}</p>
+      <p class="fig-sub">Each plane is one kind of actor, over the same grid: the ${areas.length} Risks of AI areas (rows) by year (columns). Darker cells hold more instruments on record by the end of that year. The top plane marks cells where investors, companies or standard-setters have acted but no binding law yet applies: ${gapCells.length} of ${areas.length * years.length} cells.</p></div>
       <div class="lab-terrain-ctl" role="group" aria-label="Terrain view">
         <button type="button" class="chip" data-tv="explode" aria-pressed="false">Separate the layers</button>
         <button type="button" class="chip" data-tv="flat" aria-pressed="false">Flatten to side by side</button>
@@ -108,7 +108,7 @@
         <tbody>${areas.map((ar) => `<tr><th scope="row">${esc(ar.label)}</th>${types.map((t) => `<td class="num">${T.grid[t][ar.id][years.length - 1]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
       </details>
       <p class="note">How to read: hover over the stack, or use Separate the layers, to pull the planes apart; select a layer in the key to lift it. ${esc(T.note)} A count of instruments is not a measure of protection: one enforced statute can outweigh many voluntary codes.</p>
-      ${src(`this site's governance inventory (${a("#topics", "Effects of AI › Gaps")}), built from researched laws, guidance and commitments and the site's AI proposal records.`)}`;
+      ${src(`this site's governance inventory (${a("#topics", "Risks of AI › Gaps")}), built from researched laws, guidance and commitments and the site's AI proposal records.`)}`;
     const stack = box.querySelector(".lab-stack");
     const scene = box.querySelector(".lab-scene");
     const flat = box.querySelector(".lab-flat");

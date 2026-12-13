@@ -4,7 +4,7 @@
 // Proposals graph at once. Plans not posted yet are drawn only for the person who made them, in this browser.
 (() => {
   const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  // The Effects of AI areas (data/ai_effects.json), in that page's order; the posts table allows these ids.
+  // The Risks of AI areas (data/ai_effects.json), in that page's order; the posts table allows these ids.
   const AREAS = [
     ["frontier-safety", "AI safety and alignment of frontier models"],
     ["physical-footprint", "Data centers and the physical footprint"],
@@ -276,7 +276,7 @@
   }
   function build(el) {
     el.innerHTML = `<h2>Map your engagement</h2>
-      <p class="intro">Who is planning which AI engagement: across, each company's stage in the AI value chain; down, the effect of AI it addresses.</p>
+      <p class="intro">Who is planning which AI engagement: across, each company's stage in the AI value chain; down, the risk of AI it addresses.</p>
       <section class="pl-card" aria-labelledby="eg-h-plans"><h3 id="eg-h-plans" tabindex="-1">Your planned engagements</h3>
         <div id="eg-plans"></div></section>
       <div class="eg-filter"><div class="seg" role="group" aria-label="Whose engagements the map shows">

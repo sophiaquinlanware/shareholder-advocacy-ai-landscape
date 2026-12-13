@@ -339,10 +339,10 @@
     const stands = INV && CV ? effects.map((e) => ({ e, s: CV.standOf(INV, e.id) })) : [];
     const gaps = stands.filter((x) => x.s.stand <= 2).length;
     const head = stands.length
-      ? `${stands.length === 1 ? "" : `<p class="pl-env-lead"><strong>${gaps === stands.length ? "Policy gaps" : gaps ? `${gaps} of ${stands.length} effects are policy gaps` : "Binding law covers part of this"}</strong> <span class="ticker">in the US, laws in force${gaps === stands.length ? ": no binding law reaches these effects" : ""}.</span></p>`}
+      ? `${stands.length === 1 ? "" : `<p class="pl-env-lead"><strong>${gaps === stands.length ? "Policy gaps" : gaps ? `${gaps} of ${stands.length} risks are policy gaps` : "Binding law covers part of this"}</strong> <span class="ticker">in the US, laws in force${gaps === stands.length ? ": no binding law reaches these risks" : ""}.</span></p>`}
         <ul class="pl-env">${stands.map(({ e, s }) => `<li><span class="cv-stand cv-stand-${esc(s.cls)} cv-dot" aria-hidden="true"></span> <a href="#topics" class="pl-gap" data-gap="${esc(e.id)}">${esc(e.label)}</a>: ${esc(s.label.toLowerCase())} ${Object.values(s.counts).some(Boolean) ? `<span class="ticker">(${Object.entries(s.counts).filter(([, n]) => n).map(([k, n]) => `${n} ${SHORT[k]}`).join(" · ")})</span>` : ""}</li>`).join("")}</ul>
-        <span class="ticker">${stands.length === 1 ? "US, laws in force. " : ""}From the Gaps heatmap in Effects of AI; open an effect to see its row.</span>`
-      : !D.effects && !envLoaded ? `<p class="ticker">Loading…</p>` : !effects.length ? `<p class="ticker">No Effects of AI area is linked to this ask.</p>` : `<p class="ticker">The governance inventory did not load.</p>`;
+        <span class="ticker">${stands.length === 1 ? "US, laws in force. " : ""}From the Gaps heatmap in Risks of AI; open a risk to see its row.</span>`
+      : !D.effects && !envLoaded ? `<p class="ticker">Loading…</p>` : !effects.length ? `<p class="ticker">No Risks of AI area is linked to this ask.</p>` : `<p class="ticker">The governance inventory did not load.</p>`;
     return head + policyMap(ask);
   }
   function policyMap(ask) {
@@ -409,13 +409,13 @@
       if (again) again.focus({ preventScroll: true });
     }));
     out.querySelectorAll(".pl-ask").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); S.ask = b.dataset.ask; sync(true); }));
-    // Policy environment: open Effects of AI on the Gaps heatmap at this effect's row.
+    // Policy environment: open Risks of AI on the Gaps heatmap at this effect's row.
     out.querySelectorAll(".pl-gap").forEach((a) => a.addEventListener("click", (e) => {
       e.preventDefault();
       if (!window.COVERAGE) { location.hash = "#topics"; return; }
       window.COVERAGE.pending = a.dataset.gap;
       location.hash = "#topics";
-      // Effects of AI builds itself when first shown, so wait (up to 5 s) for its Gaps button.
+      // Risks of AI builds itself when first shown, so wait (up to 5 s) for its Gaps button.
       let tries = 0;
       const go = () => {
         const heat = document.querySelector('#tab-topics [data-view="heat"]'), box = document.querySelector("#tab-topics .tp-heat");
@@ -640,7 +640,7 @@
         <label>1. Investor you represent (optional) <input id="pl-mine-q" type="search" list="pl-mine-list" placeholder="Type to search, or leave blank" autocomplete="off" aria-describedby="pl-mine-note"><datalist id="pl-mine-list"><option value="Private investor" label="Investing for yourself"></option>${orgs.map((o) => `<option value="${esc(o.label)}"></option>`).join("")}</datalist><span class="ticker co-search-note" id="pl-mine-note" role="status"></span></label>
         <select id="pl-mine" hidden aria-hidden="true" tabindex="-1"><option value="">Not set</option><option value="${PRIVATE}">Private investor</option>${orgs.map((o) => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join("")}</select>
         <label>2. Company <select id="pl-co"><option value="">Choose a company</option>${cos.map((c) => `<option value="${esc(c.id || c.ticker)}">${esc(c.name)} (${esc(c.ticker)})</option>`).join("")}</select></label>
-        <label>3. Effect of AI to act on <select id="pl-area"><option value="">Choose an effect</option>${(window.EFFECT_AREAS || []).map(([id, l]) => `<option value="${esc(id)}">${esc(l)}</option>`).join("")}</select></label>
+        <label>3. Risk of AI to act on <select id="pl-area"><option value="">Choose a risk</option>${(window.EFFECT_AREAS || []).map(([id, l]) => `<option value="${esc(id)}">${esc(l)}</option>`).join("")}</select></label>
         <label id="pl-ask-l" hidden>The ask <span class="pl-hint">(what you want the company to do)</span> <select id="pl-ask"></select></label>
       </div>
       <p id="pl-done" class="pl-done" role="status" tabindex="-1" hidden></p>

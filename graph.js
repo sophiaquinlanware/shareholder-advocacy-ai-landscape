@@ -214,11 +214,11 @@
     { x: 0.99, label: "Governments and regulators", kinds: ["regulator"] },
   ];
   const TOP_BAND = ["policy", "response", "public"];
-  // Proposals view: a vertical axis of the Effects of AI areas (owner, 2026-12-10: "put a vertical axis that represents
+  // Proposals view: a vertical axis of the Risks of AI areas (owner, 2026-12-10: "put a vertical axis that represents
   // the effects of AI these people are engaging with"). Each proposal sits in the row of its ask's area (data/asks.json
-  // category); a proposal with no recurring ask sits in the last row. Order and names follow the Effects of AI section.
-  // The same names, in the same order, as the Effects of AI section (data/ai_effects.json areas; owner, 2026-12-10:
-  // "make sure the effects you're graphing are aligned with the Effects of AI page").
+  // category); a proposal with no recurring ask sits in the last row. Order and names follow the Risks of AI section.
+  // The same names, in the same order, as the Risks of AI section (data/ai_effects.json areas; owner, 2026-12-10:
+  // "make sure the effects you're graphing are aligned with the Risks of AI page").
   const EFFECT_ROWS = [
     { id: "frontier-safety", label: "AI safety and alignment of frontier models" },
     { id: "physical-footprint", label: "Data centers and the physical footprint" },
@@ -227,7 +227,7 @@
     { id: "work-economy", label: "Work and the economy" },
     { id: "information-democracy", label: "Information ecosystem and democracy" },
     { id: "governance-accountability", label: "Corporate governance at AI developers and deployers" },
-    { id: "other", label: "Not linked to an Effects of AI area" },
+    { id: "other", label: "Not linked to an Risks of AI area" },
   ];
   const AXIS_W = 150; // the left strip the effect labels sit in
   // Wrap a label into lines of about `n` characters (SVG text does not wrap by itself).
@@ -237,7 +237,7 @@
     const a = (state.ctx.asks || []).find((x) => x.id === d.ask_id);
     return (a && a.category) || "other";
   };
-  // Every Effects of AI area gets a row, spread down the box below the headings, so an area nobody has filed on shows as
+  // Every Risks of AI area gets a row, spread down the box below the headings, so an area nobody has filed on shows as
   // a gap instead of going missing (owner, 2026-12-10: "where is AI safety"). "Not linked" shows only when it is used.
   function effectRows() {
     const present = new Set(state.data.nodes.filter((n) => n.kind === "proposal").map(areaOfProposal));
@@ -310,7 +310,7 @@
     const wrap = document.querySelector(".net-graph-wrap");
     if (wrap) wrap.classList.toggle("eff-on", on); // moves the Key button clear of the row labels
     state.axis.append("rect").attr("class", "eff-strip").attr("x", 0).attr("y", HEADER_H).attr("width", AXIS_W).attr("height", Math.max(0, height - HEADER_H)).attr("fill", cssVar("--g-bg")).attr("display", on ? null : "none");
-    state.axis.append("text").attr("class", "eff-title").attr("x", 14).attr("y", 30).attr("font-size", 11).attr("display", on ? null : "none").text("EFFECTS OF AI");
+    state.axis.append("text").attr("class", "eff-title").attr("x", 14).attr("y", 30).attr("font-size", 11).attr("display", on ? null : "none").text("RISKS OF AI");
     state.axis.selectAll("line.eff-guide").data(on ? state.effRows : []).join("line").attr("class", "eff-guide")
       .attr("x1", AXIS_W - 6).attr("x2", state.size.fullW || width).attr("stroke", cssVar("--g-label-soft")).attr("stroke-opacity", 0.18).attr("stroke-dasharray", "2 4");
     state.axis.selectAll("text.eff").data(on ? state.effRows : []).join("text").attr("class", "eff")
@@ -664,7 +664,7 @@
       <p class="intro" id="net-intro"></p>
       <div class="net-controls">
         <input type="search" id="net-search" placeholder="Search an organization or company" aria-label="Search the network">
-        <select id="net-topic" aria-label="Area of AI's effects"><option value="">All Effects of AI areas</option></select>
+        <select id="net-topic" aria-label="Area of AI's risks"><option value="">All Risks of AI areas</option></select>
         <select id="net-year" aria-label="Filter by year"><option value="">All years</option></select>
         <div class="seg" role="group" aria-label="View">
           <button type="button" data-view="graph" aria-pressed="true">Graph</button>
@@ -838,7 +838,7 @@
         <h4>${esc(it.company)}</h4>
         <p class="feed-sum">${esc(it.summary)}${it.summarySource ? ` <a class="src" href="${esc(it.summarySource)}" target="_blank" rel="noopener">[source<span class="visually-hidden">, ${esc(ctxName(it))}</span>]</a>` : ""}</p>
         <p><time datetime="${esc(it.date)}">Annual meeting ${esc(longDate(it.date))}</time>${it.note ? `. Proxy note: “${esc(it.note)}”` : ""}</p>
-        <p>${it.proxy ? `<a class="src" href="${esc(it.proxy)}" target="_blank" rel="noopener">Read the proxy statement<span class="visually-hidden"> for ${esc(ctxName(it))}</span></a>` : `Proxy statement: <span class="unverified">source pending</span>`} ${term("proxy statement", "What's a proxy statement?", d, ctxName(it))}${it.topic ? ` · Effects of AI area: ${esc(it.topic)}` : ""}</p>${d.join("")}
+        <p>${it.proxy ? `<a class="src" href="${esc(it.proxy)}" target="_blank" rel="noopener">Read the proxy statement<span class="visually-hidden"> for ${esc(ctxName(it))}</span></a>` : `Proxy statement: <span class="unverified">source pending</span>`} ${term("proxy statement", "What's a proxy statement?", d, ctxName(it))}${it.topic ? ` · Risks of AI area: ${esc(it.topic)}` : ""}</p>${d.join("")}
         ${fundHtml(it)}
       </li>`; }).join("");
     const ql = quiet.map((q) => `<li class="feed-item feed-quiet"><h4>${esc(q.name)}</h4><p>No upcoming AI proposals in this tracker for ${esc(q.name)}.</p>${q.deadline ? `<p>${esc(q.deadline)}${q.source ? ` <a class="src" href="${esc(q.source)}" target="_blank" rel="noopener">[source<span class="visually-hidden">, ${esc(q.name)} proxy statement</span>]</a>` : ` <span class="unverified">source pending</span>`}</p>` : ""}</li>`).join("");
@@ -1141,9 +1141,9 @@
       : `<p class="status-note">No contact link given with this post.</p>`;
     return `<p><strong>Stage:</strong> ${esc(n.stage)}${n.fund_name ? ` · <strong>Investor:</strong> ${esc(n.fund_name)}` : ""}</p>
       ${n.planned ? "" : `<p><strong>Posted by:</strong> ${esc(n.by)}, ${esc(window.DATES.long(new Date(n.posted_at || Date.now()).toLocaleDateString("en-CA")))}</p>`}
-      <p><strong>Effects of AI area:</strong> ${esc(area)}</p>${reach}
+      <p><strong>Risks of AI area:</strong> ${esc(area)}</p>${reach}
       ${n.ask_id && !n.planned ? `<p><a href="?plan=${encodeURIComponent(`${n.company}~${n.ask_id}`)}#planner">Plan one on the same issue</a></p>` : ""}
-      ${others.length ? `<section><h4>Also posted on this effect</h4><ul class="conn">${others.slice(0, 8).map((x) => `<li><button type="button" class="linklike" data-id="${esc(x.id)}">${esc(x.label)}</button></li>`).join("")}</ul></section>` : ""}`;
+      ${others.length ? `<section><h4>Also posted on this risk</h4><ul class="conn">${others.slice(0, 8).map((x) => `<li><button type="button" class="linklike" data-id="${esc(x.id)}">${esc(x.label)}</button></li>`).join("")}</ul></section>` : ""}`;
   }
 
   function showPanel(n) {
@@ -1182,7 +1182,7 @@
       facts = `<p>${esc([n.title, n.org_name].filter(Boolean).join(", ") || "Not affiliated")}</p><p>Added themselves as open to meeting with other investors.</p>${n.profile_url ? `<p><a class="bd-btn" href="${esc(n.profile_url)}" target="_blank" rel="noopener nofollow">Reach out</a></p>` : ""}`;
     } else if (n.kind === "proposal") {
       facts = `<p><strong>Status:</strong> ${esc(n.status)}${n.support_pct != null ? ` · <strong>Support:</strong> ${esc(n.support_pct)}%` : ""}</p>
-               <p><strong>Effects of AI area:</strong> ${esc(n.topic)} ${link(n.source_url, "filing")}</p>`;
+               <p><strong>Risks of AI area:</strong> ${esc(n.topic)} ${link(n.source_url, "filing")}</p>`;
     } else if (n.kind === "person") {
       facts = `<p>${esc(n.title)}, ${esc(n.org_name)}</p>${n.ai_focus ? `<p><strong>AI work:</strong> ${esc(n.ai_focus)}</p>` : ""}<p>${link(n.profile_url, "public profile")}</p>`;
     } else if (["policy", "response", "public", "lab"].includes(n.kind)) {
@@ -2356,7 +2356,7 @@
       .force("employer", employerForce())
       .force("gx", d3.forceX((d) => ovalTarget(d).x * width).strength(Math.min(1, state.cfg.group * 1.8)))
       .force("gy", d3.forceY((d) => ovalTarget(d).y * height).strength(state.cfg.group * 0.8))
-      // Proposals view: each proposal is held on its Effects of AI row (read live, as the view can change).
+      // Proposals view: each proposal is held on its Risks of AI row (read live, as the view can change).
       .force("effy", (alpha) => {
         if (!effectAxisOn() || !state.effRows) return;
         const rowY = new Map(state.effRows.map((r) => [r.id, r.y * height]));

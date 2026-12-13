@@ -68,8 +68,8 @@ const statusLabel = (p) => (voteHeld(p) ? "Vote held, result not yet filed" : PR
 window.voteHeld = voteHeld;
 window.statusLabel = statusLabel;
 
-// "topic" on proposals carries what the proposal asks about: the Effects of AI areas, as categories in
-// data/asks.json (owner, 2026-11-30: the topic filter matches the Effects of AI sections). One spelling across files.
+// "topic" on proposals carries what the proposal asks about: the Risks of AI areas, as categories in
+// data/asks.json (owner, 2026-11-30: the topic filter matches the Risks of AI sections). One spelling across files.
 const normTopic = (t) => String(t || "");
 // Category marks: colour token and shape. Shapes keep categories apart without relying on hue.
 const TOPIC_STYLE = {
@@ -499,7 +499,7 @@ function renderFeed() {
     <div class="status-filter" role="group" aria-label="Filter by status" id="feed-status"></div>
     <div class="net-controls">
       <select id="feed-co" aria-label="Company"><option value="">All companies</option>${companies.map((c) => `<option value="${esc(c)}">${esc(companyName(c))}</option>`).join("")}</select>
-      <select id="feed-topic" aria-label="Area of AI's effects"><option value="">All Effects of AI areas</option>${topics.map((t) => `<option value="${esc(t)}">${esc(t)} (${all.filter((p) => normTopic(p.topic) === t).length})</option>`).join("")}</select>
+      <select id="feed-topic" aria-label="Area of AI's risks"><option value="">All Risks of AI areas</option>${topics.map((t) => `<option value="${esc(t)}">${esc(t)} (${all.filter((p) => normTopic(p.topic) === t).length})</option>`).join("")}</select>
       <select id="feed-year" aria-label="Meeting year"><option value="">All years</option>${years.map((y) => `<option>${y}</option>`).join("")}</select>
       <button type="button" class="chip" id="feed-clear" hidden>Clear filters</button>
     </div>

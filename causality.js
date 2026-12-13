@@ -41,6 +41,8 @@
     return "event";
   };
   const STATUS_LABEL = { ...Object.fromEntries(STATUS.map((x) => [x.key, x.label])), event: "Event (no legal status)" };
+  // Short chip names so the status key fits on one line (owner, 2026-12-12); the full wording is the chip's tooltip.
+  const STATUS_SHORT = { pending: "Not yet in force", nonbinding: "Nonbinding", ended: "Revoked or suspended", probe: "Investigation", event: "Event, no legal status" };
   const REGION_ORDER = ["United States", "European Union", "United Kingdom", "China", "Asia-Pacific", "Americas (other)", "Global"];
   const isSecondary = (e) => /^secondary/i.test(e.source_kind || "");
 
@@ -297,7 +299,7 @@
       const svg = d3.create("svg").attr("class", "mark").attr("viewBox", "-9 -9 18 18").attr("aria-hidden", "true");
       mark(svg.append("g"), k, 5);
       const on = C.keyHi && C.keyHi.kind === "status" && C.keyHi.key === k;
-      return `<button type="button" class="leg cz-keybtn${on ? " on" : ""}" data-key-kind="status" data-key="${esc(k)}" aria-pressed="${on}">${svg.node().outerHTML}${esc(STATUS_LABEL[k])}</button>`;
+      return `<button type="button" class="leg cz-keybtn${on ? " on" : ""}" data-key-kind="status" data-key="${esc(k)}" aria-pressed="${on}" title="${esc(STATUS_LABEL[k])}">${svg.node().outerHTML}${esc(STATUS_SHORT[k] || STATUS_LABEL[k])}</button>`;
     }).join("")}`;
   }
   // Selected chain (owner, 2026-11-27: "make sure … you can read all text when you select certain causal chains …
@@ -462,7 +464,7 @@
     const legend = Object.keys(LINK_VAR).map((k) => `<button type="button" class="leg cz-keybtn" data-key-kind="link" data-key="${esc(k)}" aria-pressed="false"><svg class="mark" viewBox="0 0 24 12" aria-hidden="true"><line x1="0" y1="6" x2="24" y2="6" stroke="${cssVar("--cz-link")}" stroke-width="2"${LINK_DASH[k] ? ` stroke-dasharray="${LINK_DASH[k]}"` : ""}></line></svg>${esc(rel(k))}</button>`).join("");
     el.innerHTML = `
       <h2>Causal map of AI policy and governance</h2>
-      <p class="intro">${C.events.length} dated events, ${fmt(d3min(C.events))} to ${fmt(d3max(C.events))}: AI laws, regulation and SEC rule changes, and how companies, investors and labs responded. Rows are lanes and dates run left to right, with recent months given more room; height within a lane carries no meaning. Each of the ${C.links.length} arrows is a causal link stated in a cited source, and the mark on each event is its legal status. Select an event to trace its causes and effects; click empty space to clear it.</p>
+      <p class="intro">${C.events.length} dated events, ${fmt(d3min(C.events))} to ${fmt(d3max(C.events))}: AI laws, regulation and SEC rule changes, and how companies, investors and labs responded. Each band is one group of actors (government and regulators, investors and advocates, public companies, frontier labs, the public), and dates run left to right, with recent months given more room. An event\u2019s height inside its band only keeps arrows apart. Each of the ${C.links.length} arrows is a causal link stated in a cited source, and the mark on each event is its legal status. Select an event to trace its causes and effects; click empty space to clear it.</p>
       <div class="net-controls cz-controls">
         <div class="seg" role="group" aria-label="Trace">
           <button type="button" data-mode="both" aria-pressed="true">Antecedents and consequences</button>
@@ -537,7 +539,7 @@
       fillJuris();
       redraw();
     });
-    // Opened from another page (Effects of AI rules, owner 2026-11-30): show this tab, select the event, scroll the
+    // Opened from another page (Risks of AI rules, owner 2026-11-30): show this tab, select the event, scroll the
     // chart to it and bring its record into view.
     window.czOpen = (id) => {
       location.hash = "#causality";

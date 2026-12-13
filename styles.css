@@ -213,7 +213,7 @@ table:has(.th-sort) thead th { text-transform: none; letter-spacing: 0; }
 .chart-scroll svg { display: block; }
 .chart-key { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; font-size: 12px; margin-top: 4px; }
 .chart-key .note { flex-basis: 100%; }
-/* Effects of AI areas on proposals: one blue (grey for high-risk deployment) and a shape each. */
+/* Risks of AI areas on proposals: one blue (grey for high-risk deployment) and a shape each. */
 :root { --tp-dc: var(--blue-1); --tp-se: var(--blue-2); --tp-gov: var(--blue-3); --tp-other: var(--ink-soft); --tp-wk: var(--blue); --tp-info: var(--blue); --tp-safe: var(--blue); }
 .dot.tp-dc { background: var(--tp-dc); }
 .dot.tp-se { background: var(--tp-se); }
@@ -1390,7 +1390,7 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 .fold > summary { cursor: pointer; font-size: 17px; font-weight: 500; padding: 4px 0; }
 .fold > summary:hover { color: var(--accent); }
 .fold .fold-body { margin-top: 8px; }
-/* Effects of AI: topic cards; an ask opens its record in place. */
+/* Risks of AI: topic cards; an ask opens its record in place. */
 .tp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 16px; align-items: start; }
 .tp-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .tp-card { padding: 16px 18px; }
@@ -1458,7 +1458,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
 p.status-note, p.note { max-width: 80ch; }
 a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
 
-/* Effects of AI coverage table (owner, 2026-11-29). */
+/* Risks of AI coverage table (owner, 2026-11-29). */
 .tp-controls { align-items: center; gap: 12px 20px; }
 .tp-key { font-size: 13px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tp-k { display: inline-block; width: 12px; height: 10px; border-radius: 2px; }
@@ -1584,16 +1584,16 @@ p.bd-oneline { max-width: none; }
   .cv-table thead tr:last-child td { box-shadow: 0 2px 0 var(--line); }
 }
 .cv-stand { display: inline-block; font-size: 12.5px; line-height: 1.3; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
-.cv-stand-gap { background: linear-gradient(135deg, #ee8a55, #d0602f); color: #fff; }
-.cv-stand-inv { background: linear-gradient(135deg, #fdeee2, #f9d3b6); color: #8a3a14; }
-.cv-stand-law { background: linear-gradient(135deg, #eef3fb, #cfdcf1); color: #1d3768; }
+.cv-stand-gap { background: linear-gradient(135deg, #eef2f8, #dfe6f1); color: #3b4d6e; box-shadow: inset 0 0 0 1px #c9d3e3; }
+.cv-stand-inv { background: linear-gradient(135deg, #d4e0f3, #b3c8e9); color: #1d3768; }
+.cv-stand-law { background: linear-gradient(135deg, #93aedd, #6d8fcb); color: #fff; }
 .cv-stand-both { background: linear-gradient(135deg, #5b82c9, #24478f); color: #fff; }
 .cv-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 4px; }
 .cv-sum { border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--surface); border: 1px solid var(--line); }
 .cv-sum-n { font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
 .cv-sum-l { font-size: 13px; line-height: 1.3; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
 @media (max-width: 700px) { .cv-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.cv-tip { position: absolute; z-index: 20; width: 340px; max-width: calc(100vw - 32px); background: var(--bg); border: 1px solid var(--control-edge); border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.12); padding: 10px 12px; font-size: 13px; }
+.cv-tip { position: fixed; z-index: 60; width: 340px; max-width: calc(100vw - 32px); background: var(--bg); border: 1px solid var(--control-edge); border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.12); padding: 10px 12px; font-size: 13px; }
 .cv-tip ul { margin: 6px 0 0; padding-left: 16px; }
 .cv-tip li { margin: 3px 0; }
 .cv-panel { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; background: var(--bg); }
@@ -1641,8 +1641,8 @@ p.bd-oneline { max-width: none; }
 .cv-heat .cv-area:hover { text-decoration: underline; }
 .cv-heat td.cv-c { border-left: 0; width: 70px; min-width: 70px; padding: 0; }
 .cv-heat .cv-n { font-size: 12px; font-weight: 500; }
-.cv-heat td.cv-gap { background: linear-gradient(180deg, #fdeee3, #fbe0cd); }
-.cv-heat td.cv-gap .cv-n { color: #c0703f; opacity: .75; font-size: 11px; }
+.cv-heat td.cv-gap { background: linear-gradient(180deg, #f6f8fb, #eef2f7); }
+.cv-heat td.cv-gap .cv-n { color: #9aa6ba; font-size: 11px; }
 .cv-heat .cv-standc { width: 18px; padding: 0 4px; }
 .cv-heat .cv-tier-h { width: 18px; }
 .cv-heat .cv-eng-h, .cv-heat td.cv-c:last-child { border-left: 0; }
@@ -1983,7 +1983,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 
 /* Gaps key: one ramp from none (peach) to most (deep blue) (owner, 2026-12-12: simpler, prettier, gradients) */
 .cv-hkey { align-items: center; gap: 8px; margin: 12px 0 8px; }
-.cv-ramp { display: inline-block; width: 160px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #fbe0cd 0 14%, #e3ebf8 22%, #8fa9d9 58%, #24478f); }
+.cv-ramp { display: inline-block; width: 160px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #eef2f7 0 12%, #dbe5f6 20%, #8fa9d9 58%, #24478f); }
 /* Topics and Gaps: two separate boxes (owner, 2026-12-12) */
 .tp-controls .seg { border: 0; overflow: visible; gap: 8px; border-radius: 0; }
 .tp-controls .seg button { border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); padding: 7px 18px; font-weight: 600; }
@@ -2003,3 +2003,9 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 @media (prefers-reduced-motion: reduce) { #vc-panel.vc-side { animation: none; } }
 @media (min-width: 1100px) { .vc-side-open #grp-chain .vc-band { width: calc(100vw - 436px); } }
 @media (max-width: 700px) { #vc-panel.vc-side { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 58vh; border-radius: 14px 14px 0 0; } }
+/* Gaps heatmap fills the card: the name column fits its text, the four count columns share the rest (owner, 2026-12-12) */
+@media (min-width: 641px) {
+  .cv-table.cv-heat { width: 100%; }
+  .cv-heat thead th:first-child, .cv-heat tbody th { width: 1%; white-space: nowrap; }
+  .cv-heat td.cv-c { width: auto; min-width: 70px; }
+}

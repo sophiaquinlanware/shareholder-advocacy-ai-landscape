@@ -96,7 +96,7 @@
   }
 
   // ---------- Subjects ----------
-  // ask: how people put it in a question. rec: how records put it. effects: the site's own Effects of AI tags, which
+  // ask: how people put it in a question. rec: how records put it. effects: the site's own Risks of AI tags, which
   // data/instruments.json uses to say what each law covers.
   const SUBJECTS = [
     { label: "deepfakes", ask: /\b(deep ?fakes?|synthetic (media|content|images?)|digital forger\w+)\b/, rec: /deep ?fake|deep synthesis|synthetic|digital forger|ai-generated (and|image|content|media)|generated or manipulated|latent disclosure/i, effects: ["election-deepfakes"] },
@@ -263,7 +263,7 @@
     return { type: LAW_KIND[i.instrument_type], title: i.name,
       facts: [`${LAW_STATUS[i.status]}${i.date ? `, ${i.date_kind === "effective" ? "effective" : i.date_kind || "dated"} ${day(i.date)}` : ""}`, i.jurisdiction_detail || i.jurisdictions.join(", "), ...notes.slice(0, 2)], tags: [],
       sources: [{ label: "Text", url: i.url }, ...(i.status_source && i.status_source !== i.url ? [{ label: "Status", url: i.status_source }] : [])],
-      open: ev ? { label: "Open in AI governance", how: "event", id: ev } : { label: "Open Effects of AI", how: "tab", id: "topics" } };
+      open: ev ? { label: "Open in AI governance", how: "event", id: ev } : { label: "Open Risks of AI", how: "tab", id: "topics" } };
   }
   const companyOpen = (c, label = "Open company profile") => ({ label, how: "company", id: c.ticker || c.id });
   const nodeOpen = (id) => ({ label: "Show in the stakeholder graph", how: "node", id });
@@ -562,7 +562,7 @@
   };
   A.guide = (D, Q) => result(read("How-to, definition or eligibility", Q), ["The site’s data does not answer this: it holds records, not definitions, eligibility rules or step-by-step guides.", "The federal rule on shareholder proposals is SEC Rule 14a-8; ask “Rule 14a-8” for its records here. For a filing date, ask “When is the filing deadline at” and the company’s name."],
     [{ type: "Page", title: "Plan an engagement", facts: ["Choose a company and a topic, and see what past proposals on it did."], tags: [], sources: [], open: { label: "Open Plan an engagement", how: "tab", id: "planner" } }], "none");
-  const pollRec = (p) => ({ type: "Poll", title: p.result, facts: [p.question, `${p.pollster}, ${p.fielded}`, `${p.population}${p.n ? `, ${p.n} people` : ""}`], tags: [], sources: [{ label: "Poll", url: p.url }], open: { label: "Open Effects of AI", how: "tab", id: "topics" } });
+  const pollRec = (p) => ({ type: "Poll", title: p.result, facts: [p.question, `${p.pollster}, ${p.fielded}`, `${p.population}${p.n ? `, ${p.n} people` : ""}`], tags: [], sources: [{ label: "Poll", url: p.url }], open: { label: "Open Risks of AI", how: "tab", id: "topics" } });
   A.polls = (D, Q) => {
     const words = Q.words.filter((w) => !/^(think|thinks|feel|opinions?|americans?|adults?|worried|worry|survey\w*)$/.test(w));
     const rows = D.public_opinion.polls.filter((p) => every(Q, Q.subjects, (s) => s.rec.test(`${p.question} ${p.result}`)) && has(JSON.stringify(p), words));
@@ -591,7 +591,7 @@
     const E = D.ai_effects.areas.flatMap((a) => a.effects).filter((e) => eff.has(e.id));
     // Two subjects ("child labor") need evidence on both at once, not evidence on either.
     const both = (...t) => Q.subjects.length < 2 || Q.subjects.every((s) => s.rec.test(t.join(" ")));
-    const ev = E.flatMap((e) => [...(Q.subjects.length > 1 ? [] : [{ type: "Effect of AI", title: e.label, facts: [e.what], tags: [], sources: [], open: { label: "Open Effects of AI", how: "tab", id: "topics" } }]), ...(e.evidence || []).filter((x) => both(x.text)).map((x) => ({ type: "Evidence", title: x.text, facts: [`${x.source}, ${day(x.date)}`], tags: [], sources: x.url ? [{ label: "Source", url: x.url }] : [], open: { label: "Open Effects of AI", how: "tab", id: "topics" } }))]);
+    const ev = E.flatMap((e) => [...(Q.subjects.length > 1 ? [] : [{ type: "Risk of AI", title: e.label, facts: [e.what], tags: [], sources: [], open: { label: "Open Risks of AI", how: "tab", id: "topics" } }]), ...(e.evidence || []).filter((x) => both(x.text)).map((x) => ({ type: "Evidence", title: x.text, facts: [`${x.source}, ${day(x.date)}`], tags: [], sources: x.url ? [{ label: "Source", url: x.url }] : [], open: { label: "Open Risks of AI", how: "tab", id: "topics" } }))]);
     if (!props.length && !laws.length && !ev.length) return result(read("What the site holds", Q), [`The site’s data does not answer this: it has no record on ${list(Q.subjects.map((s) => s.label))} together.`], [], "none");
     return result(read("What the site holds", Q), [`On ${list(Q.subjects.map((s) => s.label))}, the site holds ${plural(props.length, "AI proposal")}, ${plural(laws.length, "binding law")} in force and ${plural(ev.filter((x) => x.type === "Evidence").length, "piece")} of evidence.`, "Ask “who filed”, “which laws” or “most support” for a direct answer."], [...ev, ...props.map((p) => proposalRec(D, p))], "closest");
   };
@@ -603,7 +603,7 @@
       D.proposals.proposals.forEach((p) => { if (fits(`${nameOf(D, p.company)} ${propText(p)} ${p.notes || ""}`)) recs.push(proposalRec(D, p)); });
       D.instruments.instruments.forEach((i) => { if (i.instrument_type !== "investor_action" && fits([i.name, i.issuer, i.applies_to, i.notes, ...(i.areas || []).map((a) => a.coverage_note)].join(" "))) recs.push(lawRec(D, i, [])); });
       D.causality.events.slice().reverse().forEach((e) => { if (!recs.some((r) => r.open.id === e.id) && fits(`${e.title} ${e.summary} ${e.actor}`)) recs.push({ type: "Event", title: e.title, facts: [day(e.date), e.summary], tags: [], sources: e.source_url ? [{ label: "Source", url: e.source_url }] : [], open: { label: "Open in AI governance", how: "event", id: e.id } }); });
-      D.ai_effects.areas.flatMap((a) => a.effects).forEach((e) => (e.evidence || []).forEach((x) => { if (fits(`${e.label} ${x.text}`)) recs.push({ type: "Evidence", title: x.text, facts: [`${x.source}, ${day(x.date)}`], tags: [], sources: x.url ? [{ label: "Source", url: x.url }] : [], open: { label: "Open Effects of AI", how: "tab", id: "topics" } }); }));
+      D.ai_effects.areas.flatMap((a) => a.effects).forEach((e) => (e.evidence || []).forEach((x) => { if (fits(`${e.label} ${x.text}`)) recs.push({ type: "Evidence", title: x.text, facts: [`${x.source}, ${day(x.date)}`], tags: [], sources: x.url ? [{ label: "Source", url: x.url }] : [], open: { label: "Open Risks of AI", how: "tab", id: "topics" } }); }));
     }
     if (recs.length) return result(read("Records that mention", Q), ["The site has no direct answer to this.", `${plural(recs.length, "record mentions", "records mention")} what you asked about.`], recs, "closest");
     return result(read("Not matched", Q), [`The site’s data does not answer this${Q.words.length ? `. Nothing on record matches ${list(Q.words.map((w) => `“${w}”`))}` : ""}.`, "It covers AI shareholder proposals and votes, who files them, the companies across the AI value chain, and the laws that reach AI."], [], "none");
