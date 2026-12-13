@@ -153,9 +153,13 @@ test("Lab pathways: routes to a lab, sorted by strongest tie, with findings, bar
   await expect(page.locator("#pw-routes-h")).toHaveText("Routes to OpenAI");
   expect(await routes.count()).toBeGreaterThan(3);
   // Default sort: strongest tie first.
-  const strengths = await page.$$eval("#pw-routes tbody tr td:nth-child(3) .pw-tie:first-child strong", (els) =>
-    els.map((e) => Number(e.textContent)),
-  );
+  const STR = { Strong: 3, Moderate: 2, Weak: 1 };
+  const strengths = await page
+    .$$eval("#pw-routes tbody tr td:nth-child(2) .pw-tie:first-child .pw-str", (els) =>
+      els.map((e) => e.textContent.trim()),
+    )
+    .then((ws) => ws.map((w) => STR[w] || 0));
+  expect(strengths.length).toBeGreaterThan(3);
   expect([...strengths].sort((a, b) => b - a)).toEqual(strengths);
   await expect(page.locator("#pw-status")).toContainText(/companies tied to OpenAI: \d+ with an open filing deadline/);
   await expect(page.locator("#pw-findings")).toContainText("No AI proposals filed here yet");
@@ -169,7 +173,7 @@ test("Lab pathways: routes to a lab, sorted by strongest tie, with findings, bar
       );
       return cells[1].dataset.col;
     });
-    expect(second).toBe("US proxy rights and next filing deadline");
+    expect(second).toBe("Next filing deadline");
   }
   expect(await page.locator(".pw-gaps li").count()).toBeGreaterThan(0);
   // Choosing another lab rebuilds the table; sorting announces itself.

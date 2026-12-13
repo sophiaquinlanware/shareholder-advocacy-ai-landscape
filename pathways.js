@@ -9,6 +9,10 @@
 
 (() => {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // Tie strength in words (owner, 2026-12-12: a bare 1-3 read as random numbers). Three bars show it at a glance.
+  const STR = { 3: "Strong", 2: "Moderate", 1: "Weak" };
+  const strWord = (n) => STR[n] || "Not rated";
+  const strBadge = (n) => `<span class="pw-str pw-str-${STR[n] ? n : 0}"><span class="pw-bars" aria-hidden="true"><i></i><i></i><i></i></span>${strWord(n)}</span>`;
   const link = (url, label = "source") => url ? `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">[${esc(label)}]</a>` : `<span class="unverified">source pending</span>`;
   const extLink = (url, text) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>` : `${esc(text)} <span class="unverified">source pending</span>`;
   const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#888";
@@ -100,12 +104,12 @@
     const cos = byTier(data.public_companies).map((c) => `<label class="chip"><input type="checkbox" value="${esc(c.id)}"> ${esc(c.name)}${tierOf(c)[1] ? `<span class="ticker"> · ${esc(tierOf(c)[1])}</span>` : ""}</label>`).join("");
     el.innerHTML = `
       <h2>Routes to a frontier lab</h2>
-      <p class="intro">Most frontier labs are private or controlled by their founders, so shareholders cannot file a proposal at them. They can at the listed companies around each lab: the ones that own or invest in it, supply its chips and computing, or sell its models. This page lists those companies for each lab, with ${data.ties.length} sourced ties between ${data.public_companies.length} companies and ${data.labs.length} labs, and the shareholder rights, filing deadlines and filers on record at each.</p>
+      <p class="intro">Most frontier labs are private or controlled by their founders, so shareholders cannot file proposals at them. Shareholders can file proposals at the listed companies that own, invest in, supply or sell the products of each lab. This page lists those companies for each lab, drawing on ${data.ties.length} sourced ties between ${data.public_companies.length} companies and ${data.labs.length} labs, and shows the shareholder rights, filing deadlines and past filers at each company.</p>
       <ol class="pw-how" aria-label="How to read this page">
-        <li><strong>Pick a lab.</strong> <span>The lab you want to reach.</span></li>
-        <li><strong>See the companies tied to it.</strong> <span>How each is tied (owner, investor, cloud, chips, customer) and how strongly.</span></li>
-        <li><strong>See where you can act.</strong> <span>Where a proposal can be filed now, who already files there, and what has been asked.</span></li>
-        <li><strong>See who holds those companies.</strong> <span>The large asset managers whose votes carry the most weight on proposals there.</span></li>
+        <li>Choose the lab you want to reach.</li>
+        <li>Review the listed companies tied to that lab, with the type and strength of each tie.</li>
+        <li>Check where a proposal can be filed now, who has filed there and what they asked.</li>
+        <li>See which asset managers hold the largest stakes in those companies.</li>
       </ol>
       <p class="pw-label" id="pw-labs-h">Lab</p>
       <div class="chips" role="group" aria-labelledby="pw-labs-h">${labs}</div>
@@ -114,7 +118,7 @@
       <h3 class="sub-h" id="pw-routes-h" tabindex="-1">Routes</h3>
       <p class="count-line" id="pw-status" role="status"></p>
       <div class="table-wrap pw-routes" id="pw-routes" tabindex="0" role="region" aria-labelledby="pw-routes-h"></div>
-      <p class="note pw-note">Tie groups, strength and related asks are this site's reading, not disclosed figures or advice. Owner: parent company. Major shareholder: an equity stake rated strength 3. Board seat or observer: a board seat or observer role. Compute: cloud or compute provider. Chips: chip supplier. Co-investor: an equity stake rated 1–2. Customer: distribution partner or commercial agreement. A company with several ties is sorted by its strongest. Related asks are the recurring asks (All proposals) grouped with each tie type; the count is AI proposals already filed at that company under each.</p>
+      <p class="note pw-note">Tie groups, strength and related asks are this site's reading, not disclosed figures or advice. Owner: parent company. Major shareholder: an equity stake rated strong. Board seat or observer: a board seat or observer role. Compute: cloud or compute provider. Chips: chip supplier. Co-investor: an equity stake rated moderate or weak. Customer: distribution partner or commercial agreement. A company with several ties is sorted by its strongest. Related asks are the recurring asks (All proposals) grouped with each tie type; the count is AI proposals already filed at that company under each.</p>
       <div id="pw-findings"></div>
       <div id="pw-shared"></div>
       <div id="pw-twostep"></div>
@@ -153,16 +157,20 @@
   const RECHECK_TIES = new Set(["aapl|openai", "googl|openai|cloud/compute provider"]);
   const recheck = (t) => RECHECK_TIES.has(`${t.from}|${t.to}`) || RECHECK_TIES.has(`${t.from}|${t.to}|${t.type}`);
   const recheckTag = ` <span class="pw-flag">URL to recheck (see gaps)</span>`;
-  const cellTie = (r) => r.ties.map((t) => `<div class="pw-tie"><strong>${esc(GROUPS[groupOf(t)].label)}</strong>: ${esc(t.type)}${t.as_of ? `, as of ${esc(window.DATES.long(t.as_of))}` : ""}.${flagged(t) ? ` <span class="pw-flag">reported or unverified</span>` : ""} ${esc(t.description || "")} ${link(t.source_url)}${recheck(t) ? recheckTag : ""}</div>`).join("");
-  const cellStrength = (r) => r.ties.map((t) => `<div class="pw-tie"><strong>${esc(t.strength ?? "?")}</strong>${t.strength_reason ? ` ${esc(t.strength_reason)}` : ""} ${link(t.source_url)}</div>`).join("");
-  // US proxy rights and the next filing deadline in one cell.
+  // Tie and strength in one cell (owner, 2026-12-12: "make this whole visual more readable"): each tie reads as its
+  // group and strength badge, then what it is, then why it is rated that way, with one source link.
+  const cellTie = (r) => r.ties.map((t) => `<div class="pw-tie"><div class="pw-tie-h"><strong>${esc(GROUPS[groupOf(t)].label)}</strong>${strBadge(t.strength)}</div>`
+    + `<p>${esc(t.type[0].toUpperCase() + t.type.slice(1))}${t.as_of ? `, as of ${esc(window.DATES.long(t.as_of))}` : ""}.${flagged(t) ? ` <span class="pw-flag">reported or unverified</span>` : ""} ${esc(t.description || "")} ${link(t.source_url)}${recheck(t) ? recheckTag : ""}</p>`
+    + `${t.strength_reason ? `<p class="pw-sub">Why ${esc(strWord(t.strength).toLowerCase())}: ${esc(lowFirstSafe(t.strength_reason))}</p>` : ""}</div>`).join("");
+  const lowFirstSafe = (x) => (typeof window.lowFirst === "function" ? window.lowFirst(x) : x);
+  // The deadline first, as a status, then its date; the proxy route sits under it in grey.
   function cellRights(r) {
     if (!r.rec) return `<span class="unverified">not tracked here</span>`;
-    const route = `${esc(r.rec.shareholder_route || "route not recorded")} ${link(r.rec.route_source_url || (r.rec.threshold && r.rec.threshold.url))}`;
+    const route = `<span class="pw-sub">${esc(r.rec.shareholder_route || "Route not recorded")} ${link(r.rec.route_source_url || (r.rec.threshold && r.rec.threshold.url))}</span>`;
     const d = r.deadline;
-    if (!d) return `${route}<br>Deadline: none on record`;
-    const when = d.open ? `<strong>open</strong>, ${d.days} day${d.days === 1 ? "" : "s"} left` : "passed";
-    return `${route}<br>Deadline <span class="nowrap">${esc(window.DATES.long(d.date))}:</span> ${when} ${link(d.source)}`;
+    if (!d) return `<span class="pw-dl">No deadline on record</span>${route}`;
+    const status = d.open ? `<span class="pw-dl pw-dl-open">Open: ${d.days} day${d.days === 1 ? "" : "s"} left</span>` : `<span class="pw-dl">Deadline passed</span>`;
+    return `${status}<span class="pw-line">${esc(window.DATES.long(d.date))} ${link(d.source)}</span>${route}`;
   }
   function cellFilers(r) {
     if (!r.inScope) return `<span class="unverified">not tracked here (AI proposals are tracked at companies under US proxy rules)</span>`;
@@ -174,9 +182,9 @@
     });
     const n = r.props.length;
     const lead = `${n} AI proposal${n === 1 ? "" : "s"} on record`;
-    // Long lists fold after six names, so a row stays readable.
-    const list = names.length > 6 ? `${names.slice(0, 6).join(", ")} <details class="pw-more"><summary>${names.length - 6} more</summary>${names.slice(6).join(", ")}</details>` : names.join(", ");
-    return names.length ? `<strong>${names.length}</strong> filer${names.length === 1 ? "" : "s"}: ${list}<span class="ticker pw-lead">${lead}</span>` : `${lead}; no filer named in the data`;
+    // Long lists fold after four names, so a row stays readable.
+    const list = names.length > 4 ? `${names.slice(0, 4).join(", ")} <details class="pw-more"><summary>${names.length - 4} more</summary>${names.slice(4).join(", ")}</details>` : names.join(", ");
+    return names.length ? `<span class="pw-line"><strong>${names.length} filer${names.length === 1 ? "" : "s"}</strong>, ${lead.replace(" on record", "")}</span>${list}` : `${lead}; no filer named in the data`;
   }
   const cellAsks = (r) => {
     const n = (k) => (r.inScope ? ` <span class="ticker">(${k} filed here)</span>` : "");
@@ -195,18 +203,17 @@
     if (!r.voted.length) return r.related.some((a) => a.n) ? "no vote on record" : "none under related asks";
     const p = r.voted[0];
     const src = p.results_url ? link(p.results_url, "results") : `${link(p.proxy_url, "proxy")} <span class="unverified">results source pending</span>`;
-    const more = r.voted.length > 1 ? `<br><span class="ticker">latest of ${r.voted.length} votes</span>` : "";
-    return `<strong>${esc(p.support_pct.toFixed(1))}%</strong> (${esc(p.year)})${isDual(p) ? " <span class=\"pw-flag\">dual-class</span>" : ""} ${esc(p.title)} ${src}${more}`;
+    const more = r.voted.length > 1 ? `<span class="pw-sub">Latest of ${r.voted.length} votes</span>` : "";
+    return `<span class="pw-line"><span class="pw-big">${esc(p.support_pct.toFixed(1))}%</span> in ${esc(p.year)}${isDual(p) ? " <span class=\"pw-flag\">dual-class</span>" : ""}</span><span class="pw-line">${esc(p.title)} ${src}</span>${more}`;
   }
 
   const COLS = [
     { key: "company", label: "Company", say: ["company, A to Z", "company, Z to A"], first: "asc", sortValue: (r) => r.pc.name.toLowerCase(), render: cellCompany },
-    { key: "tie", label: "Tie", say: ["tie group, customer first", "tie group, owner first"], first: "desc", sortValue: (r) => -GROUP_ORDER.indexOf(r.groups[0]), render: cellTie },
-    { key: "strength", label: "Strength (site rating, 1–3)", say: ["strength, weakest first", "strength, strongest first"], first: "desc", sortValue: (r) => r.strength, render: cellStrength },
-    { key: "deadline", label: "US proxy rights and next filing deadline", say: ["deadline, latest first", "deadline, soonest first"], first: "desc", sortValue: (r) => (r.deadline && r.deadline.open ? -r.deadline.days : -1e9), render: cellRights },
-    { key: "filers", label: "Filers with AI proposals here", say: ["filers, fewest first", "filers, most first"], first: "desc", sortValue: (r) => r.filers.length * 1000 + r.props.length, render: cellFilers },
-    { key: "asks", label: "Related asks (site grouping)", render: cellAsks },
-    { key: "support", label: "Past support on related asks", say: ["past support, lowest first", "past support, highest first"], first: "desc", sortValue: (r) => (r.voted[0] ? r.voted[0].support_pct : -1), render: cellSupport },
+    { key: "tie", label: "Ties and strength", say: ["strength, weakest first", "strength, strongest first"], first: "desc", sortValue: (r) => r.strength, render: cellTie },
+    { key: "deadline", label: "Next filing deadline", say: ["deadline, latest first", "deadline, soonest first"], first: "desc", sortValue: (r) => (r.deadline && r.deadline.open ? -r.deadline.days : -1e9), render: cellRights },
+    { key: "filers", label: "Filers of AI proposals here", say: ["filers, fewest first", "filers, most first"], first: "desc", sortValue: (r) => r.filers.length * 1000 + r.props.length, render: cellFilers },
+    { key: "asks", label: "Related asks", render: cellAsks },
+    { key: "support", label: "Latest support for a related ask", say: ["past support, lowest first", "past support, highest first"], first: "desc", sortValue: (r) => (r.voted[0] ? r.voted[0].support_pct : -1), render: cellSupport },
   ];
 
   function routesTable() {
@@ -238,7 +245,7 @@
   // Column widths follow what is in them (owner, 2026-12-11: "evenly spread ... so you don't see any white space"). A row
   // is as tall as its tallest cell, so width is handed out in small steps, each to the column that shortens the rows
   // most. A fold opens across the whole table, under its row (spread), so no column has to stretch for it.
-  const COL_MIN = [104, 170, 120, 140, 130, 112, 120];
+  const COL_MIN = [104, 280, 150, 150, 130, 120];
   function textSize(td) {
     const c = td.cloneNode(true);
     c.querySelectorAll("details:not([open])").forEach((d) => [...d.childNodes].forEach((n) => { if (n.nodeName !== "SUMMARY") n.remove(); }));
@@ -639,7 +646,7 @@
     const labName = (id) => (S.data.labs.find((l) => l.id === id) || {}).name || id;
     const rows = [...ties].sort((a, b) => coName(a.from).localeCompare(coName(b.from)) || (b.strength || 0) - (a.strength || 0));
     document.getElementById("pw-count").textContent = `${rows.length} of ${S.data.ties.length} ties${rows.length < S.data.ties.length ? " (companies chosen in the map)" : ""}.`;
-    document.getElementById("pw-ties").innerHTML = `<table><thead><tr><th scope="col">Company</th><th scope="col">Lab</th><th scope="col">Tie</th><th scope="col">Strength</th><th scope="col">Detail</th><th scope="col">As of</th></tr></thead><tbody>${rows.map((t) => `<tr><td>${esc(coName(t.from))}</td><td>${esc(labName(t.to))}</td><td>${esc(t.type)}</td><td>${esc(t.strength ?? "")}</td><td>${esc(t.description || "")} ${link(t.source_url)}</td><td class="nowrap">${esc(window.DATES.long(t.as_of || ""))}</td></tr>`).join("")}</tbody></table>`;
+    document.getElementById("pw-ties").innerHTML = `<table><thead><tr><th scope="col">Company</th><th scope="col">Lab</th><th scope="col">Tie</th><th scope="col">Strength</th><th scope="col">Detail</th><th scope="col">As of</th></tr></thead><tbody>${rows.map((t) => `<tr><td>${esc(coName(t.from))}</td><td>${esc(labName(t.to))}</td><td>${esc(t.type)}</td><td>${esc(t.strength ? strWord(t.strength) : "")}</td><td>${esc(t.description || "")} ${link(t.source_url)}</td><td class="nowrap">${esc(window.DATES.long(t.as_of || ""))}</td></tr>`).join("")}</tbody></table>`;
   }
 
   // Secondary filter: companies chosen in the map, and the labs they reach together.

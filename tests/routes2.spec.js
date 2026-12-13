@@ -37,10 +37,10 @@ test("Routes table: widths follow the content, and a long list opens across the 
   await page.click('#tab-pathways [data-lab="anthropic"]');
   const table = page.locator(".pw-routes-t");
   const tall = () => table.locator("tbody tr").evaluateAll((rs) => Math.max(...rs.map((r) => r.offsetHeight)));
-  await expect(table.locator("col")).toHaveCount(7);
+  await expect(table.locator("col")).toHaveCount(6);
   expect(await tall()).toBeLessThan(400);
   const row = table.locator("tbody tr", { hasText: "GOOGL" }).first();
-  const more = row.locator("td:nth-child(5) summary");
+  const more = row.locator("td:nth-child(4) summary");
   await more.click();
   const strip = table.locator("tr.pw-open");
   await expect(strip).toContainText("Trillium Asset Management");

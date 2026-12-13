@@ -524,7 +524,7 @@ tbody th.sticky-col { text-transform: none; letter-spacing: 0; font-size: 13px; 
 .pw-more[open] summary { display: block; }
 @media (max-width: 640px) {
   .pw-routes-t tr { display: flex; flex-direction: column; }
-  .pw-routes-t td:nth-child(4) { order: -1; }
+  .pw-routes-t td:nth-child(3) { order: -1; }
   .pw-routes-t td:first-child { order: -2; }
 }
 
@@ -1665,9 +1665,8 @@ p.bd-oneline { max-width: none; }
 .fig.pw-so { margin: 0 0 var(--s-4, 24px); padding-left: 0; padding-right: 0; border: 0; background: none; box-shadow: none; }
 .pw-co-meta { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; white-space: nowrap; }
 .pw-how { list-style: none; counter-reset: how; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 10px 0 18px; padding: 0; }
-.pw-how li { counter-increment: how; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); font-size: 13.5px; line-height: 1.4; }
-.pw-how li::before { content: counter(how); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--blue-1); color: #fff; font-size: 12px; font-weight: 600; margin-right: 6px; }
-.pw-how li span { display: block; color: var(--ink-soft); margin-top: 4px; }
+.pw-how li { counter-increment: how; display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); font-size: 13.5px; line-height: 1.4; }
+.pw-how li::before { content: counter(how); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--blue-1); color: #fff; font-size: 12px; font-weight: 600; flex: none; }
 .pw-so-row, .pw-so-axis { display: grid; grid-template-columns: minmax(140px, 34%) 1fr 52px; gap: 10px; align-items: center; }
 .pw-so-row { padding: 4px 0; border-top: 1px solid var(--line, #e3e6ea); }
 .pw-so-name { font-size: 13px; line-height: 1.3; }
@@ -1956,8 +1955,28 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 #feed-key { padding: 0 max(0px, calc(50vw - 600px)); }
 
 /* Value chain key: a panel opened from the Key button, so the chart comes first (owner, 2026-12-11). */
-.vc-keyline { margin: 0 0 8px; }
+.vc-keychip { margin-left: auto; font-weight: 600; }
 .vc-keypop { box-sizing: border-box; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 64px); overflow-y: auto; padding: 16px 20px; color: var(--ink); background: var(--surface); border: 1px solid var(--control-edge); border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0, 0, 0, .18); }
 .vc-keypop::backdrop { background: rgba(0, 0, 0, .12); }
 .vc-keyhead { display: flex; justify-content: space-between; align-items: baseline; }
 .vc-keyhead h3 { margin: 0 0 8px; }
+/* Tie strength badge: word plus three bars (owner, 2026-12-12) */
+.pw-str { display: flex; width: fit-content; align-items: center; gap: 5px; font-weight: 600; font-size: 12.5px; white-space: nowrap; margin-bottom: 2px; color: var(--ink); }
+.pw-bars { display: inline-flex; align-items: flex-end; gap: 2px; }
+.pw-bars i { display: block; width: 4px; border-radius: 1px; background: var(--line); }
+.pw-bars i:nth-child(1) { height: 6px; } .pw-bars i:nth-child(2) { height: 9px; } .pw-bars i:nth-child(3) { height: 12px; }
+.pw-str-1 .pw-bars i:nth-child(-n+1), .pw-str-2 .pw-bars i:nth-child(-n+2), .pw-str-3 .pw-bars i { background: var(--blue-1); }
+.pw-str-0 { color: var(--ink-soft); font-weight: 400; }
+/* Routes table readability (owner, 2026-12-12): one idea per line, roomier rows, status first. */
+.pw-routes-t td { padding-top: 14px; padding-bottom: 14px; line-height: 1.5; }
+.pw-routes-t tbody tr { border-top: 2px solid var(--line); }
+.pw-tie p { margin: 3px 0 0; }
+.pw-tie-h { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.pw-tie-h .pw-str { margin: 0; }
+.pw-tie + .pw-tie { margin-top: 10px; padding-top: 10px; }
+.pw-sub { display: block; color: var(--ink-soft); font-size: 12.5px; margin-top: 3px; }
+.pw-line { display: block; }
+.pw-line + .pw-line { margin-top: 2px; }
+.pw-dl { display: inline-block; white-space: nowrap; font-weight: 600; font-size: 12.5px; padding: 1px 8px; border-radius: 999px; background: var(--line); color: var(--ink); margin-bottom: 4px; }
+.pw-dl-open { background: var(--accent-soft); color: var(--accent); }
+.pw-big { font-size: 17px; font-weight: 600; color: var(--ink); }
