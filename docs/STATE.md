@@ -1,6 +1,6 @@
 # Shareholder Advocacy AI Landscape — current state
 
-Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-11 (demo-day feedback round; see "Demo feedback" below).
+Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-12 (Ask the site: Trillium question set).
 
 ## Sessions and branches (read this first)
 
@@ -81,6 +81,7 @@ A question box that answers from `data/` in the browser; nothing is sent. Plan: 
 
 - **`ask.js`** finds the records and writes the answer. `KINDS` lists the words and names each kind of question uses. Any other word stops a direct answer: "Closest matches", "Not answered" (a word it can't use) or "Not in the data". **`ask-view.js`** draws it and opens records. A new kind of question needs a route, a `KINDS` row, an `A.*` function and a test.
 - **Reviews (docs/reviews, 2026-12-10):** UX and content 70, accessibility 78, visual design 77 (round 1); data accuracy 62, then 72 (round 2, the last allowed). Verified findings from all of them are fixed and tested, but no reviewer has scored the fixed version.
+- **Trillium question set (2026-12-12):** 100 made-up questions from someone at Trillium, each checked against `data/` (docs/reviews/2026-12-12 ask the site trillium questions.md). Answered went from 55 to 77, and "should we refile / target / co-file" is now refused. It now also answers from campaigns, value chain layers, regulators (`data/regulators.json`) and pass-through voting; `ask-view.js` fetches `campaigns.json` and `regulators.json` when the box is first used. The 555 earlier test questions were run again: 17 answers changed, all for the better.
 - **Limits:** it reads words, not meaning. It can't follow "not", "why" or comparisons, rank topics or funds, or correct spelling. Not tried with a real screen reader.
 - **Stage 2 (AI-written answers) is not started.** It needs the owner's go-ahead, a spending limit and a key they enter themselves. It would replace only the answer-writing.
 
@@ -141,7 +142,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
-`npm run check` on ask-the-site (2026-12-10), run on the merged code. Lint, build and test:entities pass. Playwright: 484 passed, 46 skipped, 2 timed out (header drag on desktop-light, profiles filter on phone-dark), so the check stopped there and Lighthouse was run by hand. Both tests passed when repeated, apart from about 1 run in 60 where Chrome failed to start; `main` without this work did the same. Lighthouse accessibility, best practices and SEO 100. Desktop performance was 76 once, then 82, 82 and 81 (bar 80); `main` beside it measured 81, 82 and 71 (queue 17). Mobile 87 to 91.
+Check on ask-the-site (2026-12-12), Trillium question set. Port 4173 was in use by the visual-lab session's test server, so the steps of `npm run check` were run one by one, with Playwright on port 4391 through a temporary copy of the config. Lint, build and test:entities pass. Playwright: 508 passed, 48 skipped, none failed. Lighthouse accessibility, best practices and SEO 100. Performance swung with machine load (load average 9 to 14, other sessions testing): this branch, desktop 38, 73, 70, 73, 72 and mobile 75, 81, 63, 82, 81. `main` measured alongside: desktop 54 and 73, mobile 89 and 89. Desktop is level with `main` and under the bar of 80 for both; mobile on this branch was about 8 points under `main` in the paired runs. Not re-run on a quiet machine.
 
 ## Queue (found, not picked up)
 

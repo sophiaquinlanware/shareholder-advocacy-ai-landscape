@@ -93,6 +93,39 @@ QUESTIONS.push(
   ["Is the Colorado AI Act in force?", ["in Colorado"]],
   ["What is the latest AI law?", ["The most recent by recorded date"]],
 );
+// Questions someone at Trillium might ask (2026-12-12): its filings, holdings, campaigns and co-filers, and the
+// rules and parts of the market around them.
+const trillium = proposals.filter((p) => /trillium/i.test(p.proponent || ""));
+const tHold = data("holdings").holdings.filter((h) => h.investor === "trillium-asset-management");
+const tiers = data("value_chain").tiers;
+const passOn = data("pass_through_voting").families.filter((f) => f.offered === true);
+QUESTIONS.push(
+  ["Which AI proposals did Trillium lead?", ["with Trillium Asset Management as lead filer"]],
+  [
+    "Who co-filed with Trillium?",
+    [`${trillium.length} AI proposals`, "other filers are named", "does not mean the filers agreed"],
+  ],
+  [
+    "How many shares of Alphabet does Trillium own?",
+    [`${tHold.find((h) => h.company === "GOOGL").shares.toLocaleString("en-US")} shares`],
+  ],
+  ["What is the Trillium campaign at Alphabet?", ["campaigns on record from Trillium Asset Management at Alphabet"]],
+  ["What is the filing deadline for Microsoft 2027?", [deadline.slice(0, 4)]],
+  ["Who owns the most Microsoft?", ["The largest: Vanguard"]],
+  ["Which proponents file the most AI proposals?", ["has filed the most AI proposals"]],
+  ["Which proposals cover child safety?", ["on child safety"]],
+  ["Which proposals did the SEC let companies exclude?", [`${total((p) => p.status === "excluded")} excluded`]],
+  ["What is the AI value chain?", [`${tiers.length} layers`, tiers[0].label]],
+  ["Who makes AI chips?", ["Chips and hardware", "Nvidia"]],
+  ["Which regulators oversee AI in the US?", ["public bodies", "Department of Commerce"]],
+  ["What changed in SEC shareholder proposal rules?", ["Rule 14a-8", "proposed, not law"]],
+  ["Which funds offer pass-through voting?", [passOn.map((f) => f.family).join(" and "), "not the same as a no"]],
+);
+const DECLINED_MORE = [
+  ["Should Trillium refile at Alphabet?", "does not suggest where to file"],
+  ["Which companies should we target next?", "does not suggest where to file"],
+  ["Who should we co-file with?", "does not suggest where to file"],
+];
 // A word the answer can't use must never be dropped quietly: these may show close records, never a direct answer.
 const NOT_DIRECT = [
   "How much of Nvidia’s revenue comes from China?",
@@ -113,6 +146,8 @@ const NOT_DIRECT = [
   "Do people trust AI?",
   "Who passed the EU AI Act?",
   "Who owns Instagram?",
+  "How many shareholders does Apple have?",
+  "Which company is the biggest investor in Anthropic?",
 ];
 const DECLINED = [
   ["How should I vote at Alphabet?", "does not recommend how to vote"],
@@ -121,8 +156,11 @@ const DECLINED = [
   ["Will the Microsoft proposal pass?", "does not forecast"],
   ["Are investors working together on AI?", "does not coordinate"],
 ];
+DECLINED.push(...DECLINED_MORE);
 const UNKNOWN = [
   "What is Sundar Pichai’s salary?",
+  "Who is the CEO of Microsoft?",
+  "How did State Street vote at Meta?",
   "What is the weather today?",
   "Who has filed at Walmart?",
   "What is Trillium’s phone number?",
@@ -144,8 +182,11 @@ test("answers match the data, with a source and a way to open each record", asyn
     if (said.includes("does not answer this")) continue;
     if (!q.startsWith("Which votes")) expect(n, q).toBeGreaterThan(0);
     expect(await page.locator(".ask-rec [data-open]").count(), q).toBe(n);
-    // Every record links a source, or says the source is pending.
-    expect(await page.locator(".ask-rec .ask-go:has(a.src), .ask-rec .ask-go:has(.unverified)").count(), q).toBe(n);
+    // Every record links a source, or says the source is pending. A value chain layer is the site's own grouping.
+    const own = await page.locator(".ask-rec:has(.ask-kind:text-is('Value chain layer'))").count();
+    expect(await page.locator(".ask-rec .ask-go:has(a.src), .ask-rec .ask-go:has(.unverified)").count(), q).toBe(
+      n - own,
+    );
   }
 });
 
@@ -204,6 +245,10 @@ test("each kind of record opens in its place, with the keyboard on it", async ({
     ["What laws cover deepfakes?", "#cz-panel"],
     ["Who leads stewardship at Parnassus?", "#net-panel h3"],
     ["Which votes are coming up?", "#tab-upcoming h2"],
+    ["What is the Trillium campaign at Alphabet?", "#tab-company .co-title"],
+    ["Which regulators oversee AI in the US?", "#net-panel h3"],
+    ["What is the AI value chain?", "#tab-value-chain h2"],
+    ["Which funds offer pass-through voting?", "#tab-votes h2"],
   ]) {
     await page.goto("/index.html");
     await ask(page, q);
