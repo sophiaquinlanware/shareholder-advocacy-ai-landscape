@@ -181,8 +181,8 @@
       .attr("tabindex", 0).attr("role", "button").attr("aria-label", (t) => `Trace: ${name(t.from)} ${phrase(t.type)} ${name(t.to)}`)
       .on("click", (ev, t) => { ev.stopPropagation(); trace(t); })
       .on("keydown", (ev, t) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); trace(t); } });
-    svg.on("click", () => { if (S.traced) trace(null); });
-    const nodes = drawn.append("g").selectAll("g").data([...pos.entries()]).join("g").attr("transform", ([, p]) => `translate(${p.x},${p.y})`);
+    svg.on("click", () => { if (S.traced) trace(null); closeSide(); });
+    const nodes = drawn.append("g").selectAll("g").data([...pos.entries()]).join("g").attr("class", "vc-co").attr("transform", ([, p]) => `translate(${p.x},${p.y})`);
     const co = nodes.filter(([id]) => id !== "__capital__")
       .attr("tabindex", 0).attr("role", "button").attr("aria-label", ([id]) => `${name(id)}: ${plural(deg.get(id) || 0, "tie")}${valOf(id) ? `; ${valText(valOf(id))}` : ""}`).style("cursor", "pointer")
       .on("click", (ev, [id]) => { ev.stopPropagation(); showCompany(id); })
@@ -257,6 +257,8 @@
       reached.set(x.to, Math.min(reached.get(x.to) ?? 1e9, Math.max(stage(x.from), stage(x.to))));
     });
     picked.forEach((id) => reached.set(id, Math.min(reached.get(id) ?? 1e9, stage(id))));
+    // Companies off the traced path turn pale grey (owner, 2026-12-12: "turn grey and not black so it's more clear").
+    d3.selectAll("#vc-flow g.vc-co").classed("vc-off", ([id]) => !reached.has(id));
     const ties = d3.selectAll("#vc-flow path.vc-tie").interrupt();
     ties.attr("stroke", cssVar("--blue-2")).attr("stroke-opacity", (x) => (on.has(x) ? 0.55 : direct !== on ? 0.16 : 0.4)).attr("stroke-width", (x) => (on.has(x) ? widthOf(x) : Math.max(wOf(x), 1.2)));
     const GROW = REDUCED() ? 0 : 380;
@@ -286,7 +288,19 @@
     d3.selectAll("#vc-flow path.vc-grow").interrupt().remove();
     d3.selectAll("#vc-flow path.vc-tie").interrupt();
     d3.selectAll("#vc-flow circle.vc-dot").interrupt().attr("stroke", cssVar("--blue-1")).attr("stroke-width", 1.4).attr("stroke-opacity", 1);
+    d3.selectAll("#vc-flow g.vc-co").classed("vc-off", false);
   }
+  // A company's details open in a side panel beside the chart, so the trace and its context share one screen
+  // (owner, 2026-12-12). Closing it, clicking empty chart space or Escape clears the trace.
+  function closeSide() {
+    const panel = document.getElementById("vc-panel");
+    if (!panel || !panel.classList.contains("vc-side")) return;
+    panel.classList.remove("vc-side", "vc-lit");
+    document.body.classList.remove("vc-side-open");
+    panel.innerHTML = `<p class="status-note">Choose a stage or a company to see what it reaches, the asks made there and who is engaging.</p>`;
+    glidedTo = null;
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("vc-side-open")) { trace(null); closeSide(); } });
   function trace(t) {
     S.traced = t;
     if (typeof d3 === "undefined") return;
@@ -411,9 +425,6 @@
   // slower so they have time to look at the graph"), through the page's smooth scroller when it is running.
   // MOTION.glide (motion.js) gives way to the reader: scrolling, a key or a press during the trace cancels it.
   let glidedTo = null;
-  function glideTo(el) {
-    if (el) window.MOTION.glide(el, { delay: 3400, offset: -96, duration: 1.6 });
-  }
 
   // Ties of the chosen tier or company stay strong; the rest fade, so crossing lines stay readable.
   function highlight(keep) {
@@ -445,7 +456,8 @@
     const ROUTE = { "US proxy rules apply": ["company under US proxy rules", "companies under US proxy rules"], "US-listed foreign issuer": ["US-listed foreign issuer", "US-listed foreign issuers"], private: ["private company", "private companies"] };
     const routesMix = p.shareholder_routes ? Object.entries(p.shareholder_routes).map(([k, n]) => `${n} ${(ROUTE[k] || [k, k])[n === 1 ? 0 : 1]}`).join(", ") : "";
     const panel = document.getElementById("vc-panel");
-    panel.classList.remove("vc-lit");
+    panel.classList.remove("vc-lit", "vc-side");
+    document.body.classList.remove("vc-side-open");
     const capped = (arr, total, what) => (arr && total && arr.length < total ? `<p class="status-note">The ${arr.length} most recent of ${total} ${what}.</p>` : "");
     const drawn = [...new Set(V.ties.flatMap((x) => [x.from, x.to]))].filter((id) => (CO.get(id) || {}).tier === tid).length;
     const ownLabs = tid === "labs" ? " (this tier's own labs included)" : "";
@@ -516,6 +528,7 @@
     const ins = V.ties.filter((t) => t.to === id);
     const panel = document.getElementById("vc-panel");
     panel.innerHTML = `
+      <button type="button" class="net-close vc-side-close" aria-label="Close the details and clear the trace">Close ×</button>
       <p class="eyebrow" style="margin:0 0 4px">${esc(window.ROLES ? window.ROLES.label(window.ROLES.roleOf(c)) : tierLabel(c.tier))}${window.ROLES && window.ROLES.alsoOf(c).length ? ` · also ${esc(window.ROLES.alsoOf(c).map(window.ROLES.label).join(", "))}` : ""}</p>
       <h3 id="vc-panel-h" tabindex="-1">${esc(c.name || id)}</h3>
       ${valOf(id) ? `<p><strong>Circle size, market value:</strong> ${esc(valText(valOf(id)))}${valOf(id).note ? ` <span class="ticker">${esc(valOf(id).note)}</span>` : ""}${valOf(id).source_url ? src(valOf(id).source_url) : ""}${valOf(id).source_name ? ` <span class="ticker">${esc(valOf(id).source_name)}</span>` : ""}</p>` : "<p><strong>Circle size, market value:</strong> no figure found yet, so its circle is small and hollow.</p>"}
@@ -528,13 +541,20 @@
     const b = document.getElementById("vc-open-co");
     if (b) b.addEventListener("click", () => window.LENS_CTX.openCompany(c.ticker));
     const n = traceCompany(id);
-    announce(`${c.name || id}: its own ${plural(S.directN || 0, "tie")} drawn in full, orange for who sells to it and blue for who buys from it; ${plural(Math.max(0, n - (S.directN || 0)), "onward tie")} of its suppliers and customers drawn pale, which may not involve ${c.name || id}. Details below the chart; tap the chart again to clear.`);
+    announce(`${c.name || id}: its own ${plural(S.directN || 0, "tie")} drawn in full, orange for who sells to it and blue for who buys from it; ${plural(Math.max(0, n - (S.directN || 0)), "onward tie")} of its suppliers and customers drawn pale, which may not involve ${c.name || id}. Details are in the panel beside the chart; tap empty chart space or press Escape to clear.`);
     const h = document.getElementById("vc-panel-h");
+    panel.classList.add("vc-side");
+    document.body.classList.add("vc-side-open");
+    panel.scrollTop = 0;
+    // Keep the clicked company in view in the narrowed chart.
+    requestAnimationFrame(() => {
+      const sc = document.querySelector("#tab-value-chain .vc-band"), g = [...document.querySelectorAll("#vc-flow g.vc-co")].find((n) => d3.select(n).datum()[0] === id);
+      if (!sc || !g) return;
+      const r = g.getBoundingClientRect(), b = sc.getBoundingClientRect();
+      if (r.left < b.left + 40 || r.right > b.right - 40) sc.scrollLeft += r.left - b.left - b.width / 2;
+    });
     h.focus({ preventScroll: true });
-    // The details light in the same orange as the stream, so the eye finds them after the glide.
-    panel.classList.add("vc-lit");
-    // Glide down once per company; clicking the same company again stays on the chart (owner, 2026-11-27).
-    if (glidedTo !== id) glideTo(h);
+    panel.querySelector(".vc-side-close").addEventListener("click", () => { trace(null); closeSide(); });
     glidedTo = id;
   }
 

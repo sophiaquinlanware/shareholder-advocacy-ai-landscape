@@ -1990,3 +1990,16 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .tp-controls .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .cz-keybtn svg { max-height: 16px; width: auto; }
 .group-title.visually-hidden + .group-q:not(.visually-hidden) { margin-top: 28px; }
+/* Value chain: companies off a traced path go pale grey (owner, 2026-12-12) */
+#vc-flow g.vc-co circle.vc-dot { transition: fill .3s, stroke .3s, opacity .3s; }
+#vc-flow g.vc-co.vc-off circle.vc-dot { fill: #e3e5ea; stroke: #cfd3db; }
+#vc-flow g.vc-co.vc-off text.vc-name { fill: #a9aeb8; }
+#vc-flow g.vc-co.vc-off .vc-ring { opacity: .2; }
+/* A company's details open in a side panel beside the chart (owner, 2026-12-12) */
+#vc-panel.vc-side { position: fixed; z-index: 40; top: 120px; right: 16px; bottom: 16px; width: min(400px, calc(100vw - 32px)); margin: 0; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 40px rgba(19, 41, 79, .16); padding: 16px 18px; animation: vc-side-in .25s ease-out; }
+#vc-panel.vc-side.vc-lit { border: 2px solid #e8590c !important; }
+.vc-side-close { position: sticky; top: 0; float: right; margin: -4px -6px 4px 8px; background: var(--surface); }
+@keyframes vc-side-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #vc-panel.vc-side { animation: none; } }
+@media (min-width: 1100px) { .vc-side-open #grp-chain .vc-band { width: calc(100vw - 436px); } }
+@media (max-width: 700px) { #vc-panel.vc-side { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 58vh; border-radius: 14px 14px 0 0; } }
