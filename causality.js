@@ -173,6 +173,8 @@
     const byId = new Map(ev.map((e) => [e.id, e]));
 
     const svg = d3.select(box).append("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).attr("height", H);
+    // Clicking empty space clears the selected event and its trace (owner, 2026-12-12).
+    svg.on("click", (evt) => { if (!evt.target.closest(".cz-node")) clearSelection(); });
     const defs = svg.append("defs");
     Object.entries(LINK_VAR).forEach(([k, v]) => defs.append("marker").attr("id", "arr-" + k.replace(/\W/g, ""))
       .attr("viewBox", "0 -4 8 8").attr("refX", 12).attr("markerWidth", 7).attr("markerHeight", 7).attr("orient", "auto")
@@ -234,7 +236,7 @@
     C.linkSel.append("title").text((l) => `${rel(l.type)}: ${l.explanation || ""}`);
 
     C.nodeSel = svg.append("g").selectAll("g").data(ev).join("g").attr("transform", (e) => `translate(${e._x},${e._y})`)
-      .style("cursor", "pointer").on("click", (evt, e) => select(e.id));
+      .attr("class", "cz-node").style("cursor", "pointer").on("click", (evt, e) => select(e.id));
     const rOf = (e) => 5 + Math.min(tight(e.lane) ? 2 : 5, C.links.filter((l) => l.from === e.id || l.to === e.id).length);
     C.nodeSel.each(function (e) { mark(d3.select(this), statusOf(e), rOf(e)); });
     C.nodeSel.append("title").text((e) => `${evDate(e)}: ${e.title}`);
@@ -391,6 +393,14 @@
     probe.remove();
   }
 
+  function clearSelection() {
+    if (!C.selected) return;
+    C.selected = null; C.highlight = null; C.fitIds = null;
+    const fit = document.getElementById("cz-fit");
+    if (fit) { fit.hidden = true; fit.setAttribute("aria-pressed", "false"); }
+    document.getElementById("cz-panel").innerHTML = "";
+    draw();
+  }
   function select(id) {
     const e = C.events.find((x) => x.id === id);
     const up = walk(id, "up"), down = walk(id, "down");
@@ -452,7 +462,7 @@
     const legend = Object.keys(LINK_VAR).map((k) => `<button type="button" class="leg cz-keybtn" data-key-kind="link" data-key="${esc(k)}" aria-pressed="false"><svg class="mark" viewBox="0 0 24 12" aria-hidden="true"><line x1="0" y1="6" x2="24" y2="6" stroke="${cssVar("--cz-link")}" stroke-width="2"${LINK_DASH[k] ? ` stroke-dasharray="${LINK_DASH[k]}"` : ""}></line></svg>${esc(rel(k))}</button>`).join("");
     el.innerHTML = `
       <h2>Causal map of AI policy and governance</h2>
-      <p class="intro">${C.events.length} dated events, ${fmt(d3min(C.events))} to ${fmt(d3max(C.events))}: AI laws, regulation and SEC rule changes, and how companies, investors and labs responded. Each of the ${C.links.length} arrows is a causal link stated in a cited source. Select an event to trace its causes and effects.</p>
+      <p class="intro">${C.events.length} dated events, ${fmt(d3min(C.events))} to ${fmt(d3max(C.events))}: AI laws, regulation and SEC rule changes, and how companies, investors and labs responded. Rows are lanes and dates run left to right, with recent months given more room; height within a lane carries no meaning. Each of the ${C.links.length} arrows is a causal link stated in a cited source, and the mark on each event is its legal status. Select an event to trace its causes and effects; click empty space to clear it.</p>
       <div class="net-controls cz-controls">
         <div class="seg" role="group" aria-label="Trace">
           <button type="button" data-mode="both" aria-pressed="true">Antecedents and consequences</button>
@@ -465,10 +475,9 @@
         <button type="button" class="chip" id="cz-reset">Reset filters</button>
       </div>
       <figure class="fig cz-fig">
-      ${window.figHead(`Causal map of AI policy and governance, ${window.yearSpan(C.events.map((e) => e.date))}`, `${plural(C.events.length, "event")} by lane (rows) and date (left to right; recent months get more room). Height within a lane only keeps arrows apart and carries no meaning. Arrows run from an event to what followed from it; the mark on each event is its legal status.`)}
       <div class="net-legend">${legend}</div>
       <div class="net-legend" id="cz-status-key"></div>
-      <p class="count-line" id="cz-count" aria-live="polite"></p>
+      <p class="visually-hidden" id="cz-count" aria-live="polite"></p>
       <div class="cz-timebar"><button type="button" class="chip" id="cz-earlier">← Earlier</button> <span id="cz-window" class="ticker" aria-live="polite"></span> <button type="button" class="chip" id="cz-fit" aria-pressed="false" hidden>Fit this chain on screen</button> <button type="button" class="chip" id="cz-later">Later →</button></div>
       <div class="cz-frame"><div class="cz-lanes" id="cz-lanes" aria-hidden="true"></div><div class="cz-scroll"><div id="cz-graph" class="cz-graph"></div></div></div>
       <div class="cz-overview" id="cz-overview" aria-hidden="true" title="Years covered; the box is the part in view. Click to jump."></div>

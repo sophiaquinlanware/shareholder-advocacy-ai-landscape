@@ -1351,6 +1351,9 @@
   const COALITION = new Set(["focus company of", "lists a member filing at", "made the case at", "announced member filings at"]);
   // "addresses the same issue as" is this site's topical link, not a sourced tie: drawn dotted and labelled so.
   const SITE_LINK = "addresses the same issue as";
+  // Each kind of engagement has its own colour as well as its own dash (owner, 2026-12-12: the three marks looked alike).
+  const ENGAGE_COLOR = { engaged: "#5eead4", wrote: "#c4b5fd", coalition: "#fdba74" };
+  const engageColor = (r) => (r === "engaged directly" ? ENGAGE_COLOR.engaged : LETTER.has(r) ? ENGAGE_COLOR.wrote : COALITION.has(r) ? ENGAGE_COLOR.coalition : null);
   const engageDash = (r) => r === SITE_LINK ? "1 7" : (r === "engaged directly" ? "7 2 2 2" : LETTER.has(r) ? "6 2 1 2 1 2" : COALITION.has(r) ? "12 4" : null);
   let filerSet = null;
   const filerOrgs = () => {
@@ -1600,7 +1603,7 @@
         return isLit(l.source) || isLit(l.target) ? 0.45 : 0.04;
       })
       .attr("stroke-width", (l) => (P && P.links.has(l) ? 2.5 : you && (l.source.id === you || l.target.id === you) ? 1.8 : (l.relation === "lead filer" ? 1.4 : 1)) * state.cfg.linkScale)
-      .attr("stroke", (l) => (you && (l.source.id === you || l.target.id === you) ? cssVar("--g-focus") : outcomeColor(l)));
+      .attr("stroke", (l) => (you && (l.source.id === you || l.target.id === you) ? cssVar("--g-focus") : outcomeColor(l) || engageColor(l.relation)));
     const fewShown = V.size <= 25;
     // Highlighted types: every highlighted node is named when there are 25 or fewer (counted once, not per label).
     const fewLit = !!(state.litKinds.size || (state.cfg.catColor && state.litCats.size)) && state.data.nodes.filter((n) => shown(n) && isLit(n)).length <= 25;
@@ -1798,9 +1801,9 @@
     "cov-covered": { short: "Ask required by a rule", label: "Ask already required by a rule in this map", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.ring}" stroke-width="2"/>` },
     "cov-partial": { short: "Ask partly covered", label: "Ask partly covered by a rule", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.ring}" stroke-width="1.6" stroke-dasharray="5 2"/>` },
     // Drawn as a line in the graph, so its key swatch is the same line (rings are keyed as circles).
-    engaged: { short: "Engaged directly", label: "Dash-dot line: investor engaged the company directly (reported by the investor; open a node for the steps)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="7 2 2 2"/>` },
-    wrote: { short: "Wrote to the company", label: "Dash-dot-dot line: wrote to the company (a letter, alone or with other investors, or a request for a meeting; no meeting reported)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="6 2 1 2 1 2"/>` },
-    coalition: { short: "Coalition acted", label: "Long dashes: a coalition acted at the company (a focus company, member filings it lists or announced, or a case it made)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="12 4"/>` },
+    engaged: { short: "Engaged directly", label: "Teal dash-dot line: investor engaged the company directly (reported by the investor; open a node for the steps)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${ENGAGE_COLOR.engaged}" stroke-width="2.4" stroke-dasharray="7 2 2 2"/>` },
+    wrote: { short: "Wrote to the company", label: "Violet dash-dot-dot line: wrote to the company (a letter, alone or with other investors, or a request for a meeting; no meeting reported)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${ENGAGE_COLOR.wrote}" stroke-width="2.4" stroke-dasharray="6 2 1 2 1 2"/>` },
+    coalition: { short: "Coalition acted", label: "Orange long dashes: a coalition acted at the company (a focus company, member filings it lists or announced, or a case it made)", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${ENGAGE_COLOR.coalition}" stroke-width="2.4" stroke-dasharray="12 4"/>` },
     siteLink: { short: "Site's own link", label: "Wide dots: this site's link between items on the same issue, not a sourced tie", svg: () => `<line x1="1" y1="9" x2="23" y2="9" stroke="${cssVar("--g-label")}" stroke-width="1.6" stroke-dasharray="1 7"/>` },
     "cov-none": { short: "No rule reaches this ask", label: "No rule in this map reaches this ask", svg: (c) => `<circle cx="12" cy="9" r="6" fill="none" stroke="${c.risk}" stroke-width="1.6" stroke-dasharray="1 2.5" stroke-linecap="round"/>` },
   };
