@@ -1989,3 +1989,4 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .tp-controls .seg button { border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); padding: 7px 18px; font-weight: 600; }
 .tp-controls .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .cz-keybtn svg { max-height: 16px; width: auto; }
+.group-title.visually-hidden + .group-q:not(.visually-hidden) { margin-top: 28px; }
