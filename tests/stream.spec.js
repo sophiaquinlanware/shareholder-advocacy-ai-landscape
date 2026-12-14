@@ -78,7 +78,7 @@ test("header: dragging a mesh point reshapes the mountains; a double-click puts 
   test.skip(info.project.name.startsWith("phone"), "drag checked on desktop");
   await page.goto("/index.html#about");
   await page.waitForLoadState("networkidle");
-  const pt = page.locator('.hdr-art .ha-mesh circle[cx="1250"][cy="56"]');
+  const pt = page.locator('.hdr-art .ha-mesh circle[cx="1250"][cy="88.8"]');
   const before = await page.locator(".hdr-art path.ha-peak").getAttribute("d");
   const box = await pt.boundingBox();
   const cx = box.x + box.width / 2,
@@ -89,6 +89,7 @@ test("header: dragging a mesh point reshapes the mountains; a double-click puts 
   await page.mouse.up();
   const after = await page.locator(".hdr-art path.ha-peak").getAttribute("d");
   expect(after).not.toBe(before);
-  // A minimal header (owner, 2026-12-14): only the main mountain's nine points remain to drag.
-  expect(await page.locator(".hdr-art .ha-mesh circle.ha-drag").count()).toBe(9);
+  // A minimal header (owner, 2026-12-14): the main mountain's nine points, plus a light scatter of twelve on the back
+  // hills ("you can have some nodes, just not as many as last time").
+  expect(await page.locator(".hdr-art .ha-mesh circle.ha-drag").count()).toBe(21);
 });

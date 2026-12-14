@@ -183,6 +183,10 @@ table:has(.th-sort) thead th { text-transform: none; letter-spacing: 0; }
 @media (max-width: 640px) { .seg { flex-wrap: wrap; max-width: 100%; } }
 .seg button { font: 500 13px var(--sans); background: var(--surface); color: var(--ink); border: 0; padding: 6px 12px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #ffffff; }
+.seg button:disabled, .seg button:disabled[aria-pressed="true"] { background: var(--surface); color: var(--ink-soft); cursor: not-allowed; }
+.seg button:disabled[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--line); }
+.cz-trace-hint { font-size: 13px; color: var(--ink-soft); align-self: center; }
+.cz-trace-hint[hidden] { display: none; }
 .status-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
 .status-btn { font: 500 13px var(--sans); color: var(--ink); background: var(--surface); border: 1px solid var(--control-edge); border-radius: var(--radius); padding: 6px 12px; cursor: pointer; display: inline-flex; gap: 6px; align-items: baseline; }
 .status-btn .status-n { font-weight: 500; }
@@ -1263,11 +1267,11 @@ details.bd-post > summary::-webkit-details-marker, details.bd-suggest > summary:
 @keyframes ha-breathe { from { opacity: .55; } to { opacity: 1; } }
 /* The logo mark: a small network shaped as a mountain, beside the title and in the sticky bar. */
 @media (prefers-reduced-motion: reduce) { .hdr-art * { animation: none !important; transition: none !important; } }
-/* Solid fills, no gradients anywhere (owner, 2026-12-14: "Color should always be solid") */
-.hdr-art .ha-back { fill: var(--blue-1); fill-opacity: .12; }
-.hdr-art .ha-mid { fill: var(--blue-1); fill-opacity: .16; }
-.hdr-art .ha-peak { fill: var(--blue-1); fill-opacity: .5; }
-.hdr-art .ha-front { fill: var(--blue-1); fill-opacity: .14; }
+/* The header hills fade into the page: the one exception to "no gradients" (owner, 2026-12-14: "have it fade into") */
+.hdr-art .ha-back { fill: url(#ha-back); }
+.hdr-art .ha-mid { fill: url(#ha-mid); }
+.hdr-art .ha-peak { fill: url(#ha-peak); }
+.hdr-art .ha-front { fill: url(#ha-front); }
 .foot-contact { margin: 10px 0 0; font-size: 14px; }
 .foot-contact a { color: #a9c8ff; }
 
@@ -1659,9 +1663,10 @@ p.bd-oneline { max-width: none; }
 .fig.pw-so { margin: 0 0 var(--s-4, 24px); padding-left: 0; padding-right: 0; border: 0; background: none; box-shadow: none; }
 .pw-co-meta { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; white-space: nowrap; }
 /* Plain numbered steps, no boxes (owner, 2026-12-14: "simplify it ... don't have these chunky boxes"). */
-.pw-how { list-style: none; counter-reset: how; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 28px; margin: 12px 0 20px; padding: 0; }
-.pw-how li { counter-increment: how; display: flex; align-items: baseline; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--ink); }
-.pw-how li::before { content: counter(how); color: var(--accent); font-weight: 600; flex: none; }
+/* Steps in boxes again, with larger text (owner, 2026-12-14: "have the boxes back around them and maybe the font bigger") */
+.pw-how { list-style: none; counter-reset: how; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 12px 0 20px; padding: 0; }
+.pw-how li { counter-increment: how; display: flex; align-items: flex-start; gap: 10px; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: var(--surface); font-size: 15.5px; line-height: 1.4; color: var(--ink); }
+.pw-how li::before { content: counter(how); display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; }
 .pw-so-row, .pw-so-axis { display: grid; grid-template-columns: minmax(140px, 34%) 1fr 52px; gap: 10px; align-items: center; }
 .pw-so-row { padding: 4px 0; border-top: 1px solid var(--line, #e3e6ea); }
 .pw-so-name { font-size: 13px; line-height: 1.3; }

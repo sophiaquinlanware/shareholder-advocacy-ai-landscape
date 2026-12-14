@@ -416,6 +416,14 @@
     probe.remove();
   }
 
+  // The trace buttons only act on a selected event, so they are greyed out until one is picked (owner, 2026-12-14:
+  // "When I'm clicking through consequences versus antecedents, nothing's changing").
+  function syncTrace() {
+    const on = !!C.selected;
+    document.querySelectorAll("#tab-causality [data-mode]").forEach((b) => { b.disabled = !on; });
+    const h = document.getElementById("cz-trace-hint");
+    if (h) h.hidden = on;
+  }
   function clearSelection() {
     if (!C.selected) return;
     C.selected = null; C.highlight = null; C.fitIds = null;
@@ -423,6 +431,7 @@
     if (fit) { fit.hidden = true; fit.setAttribute("aria-pressed", "false"); }
     document.getElementById("cz-panel").innerHTML = "";
     draw();
+    syncTrace();
   }
   function select(id) {
     const e = C.events.find((x) => x.id === id);
@@ -457,6 +466,7 @@
       <h4 class="pw-h4">Consequences (${down.size - 1} ${down.size - 1 === 1 ? "step" : "steps"} downstream)</h4><ul class="conn">${outs || "<li>No sourced consequences yet.</li>"}</ul>`;
     document.querySelectorAll("#cz-panel [data-ev]").forEach((b) => b.addEventListener("click", () => select(b.dataset.ev)));
     C.selected = id;
+    syncTrace();
   }
 
   const d3min = (ev) => ev.reduce((m, e) => (e.date < m ? e.date : m), ev[0].date);
@@ -492,6 +502,7 @@
           <button type="button" data-mode="causes" aria-pressed="false">Antecedents only</button>
           <button type="button" data-mode="effects" aria-pressed="false">Consequences only</button>
         </div>
+        <span class="cz-trace-hint" id="cz-trace-hint">Pick an event on the map first</span>
         ${regions.length ? `<select id="cz-region" aria-label="Region"><option value="">All regions (${C.events.length})</option>${regions.map((r) => `<option value="${esc(r)}">${esc(r)} (${count((e) => e.region === r)})</option>`).join("")}</select>` : ""}
         <select id="cz-juris" aria-label="Jurisdiction"></select>
         <select id="cz-status" aria-label="Legal status"><option value="">Any status</option>${statuses.map((k) => `<option value="${k}">${esc(STATUS_LABEL[k])} (${count((e) => statusOf(e) === k)})</option>`).join("")}</select>
@@ -524,6 +535,7 @@
       el.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       if (C.selected) select(C.selected);
     }));
+    syncTrace();
     const fillJuris = () => {
       const js = jurisOptions();
       if (C.juris && !js.includes(C.juris)) C.juris = "";
@@ -536,6 +548,7 @@
       if (!cur || !inView(cur)) { C.selected = null; C.fitIds = null; const f = document.getElementById("cz-fit"); if (f) f.hidden = true; document.getElementById("cz-panel").innerHTML = ""; }
       draw();
       if (C.selected) select(C.selected); // an event still in view keeps its trace on the map
+      else syncTrace();
       statusKey();
       const n = C.events.filter(inView).length;
       document.getElementById("cz-count").textContent = `${n} of ${C.events.length} events shown.`;
