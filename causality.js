@@ -509,8 +509,10 @@
         <button type="button" class="chip" id="cz-reset">Reset filters</button>
       </div>
       <figure class="fig cz-fig">
-      <div class="net-legend">${legend}</div>
-      <div class="net-legend" id="cz-status-key"></div>
+      <div class="fig-tools"><button type="button" class="chip vc-keychip" popovertarget="cz-keypop" aria-label="Key: how to read the map">Key</button></div>
+      <div id="cz-keypop" class="vc-keypop" popover aria-labelledby="cz-keyh"><div class="vc-keyhead"><h3 id="cz-keyh">Key</h3><button type="button" class="linklike" popovertarget="cz-keypop" popovertargetaction="hide">Close</button></div>
+        <div class="net-legend">${legend}</div>
+        <div class="net-legend" id="cz-status-key"></div></div>
       <p class="visually-hidden" id="cz-count" aria-live="polite"></p>
       <div class="cz-timebar"><button type="button" class="chip" id="cz-earlier">← Earlier</button> <span id="cz-window" class="ticker" aria-live="polite"></span> <button type="button" class="chip" id="cz-fit" aria-pressed="false" hidden>Fit this chain on screen</button> <button type="button" class="chip" id="cz-later">Later →</button></div>
       <div class="cz-frame"><div class="cz-lanes" id="cz-lanes" aria-hidden="true"></div><div class="cz-scroll"><div id="cz-graph" class="cz-graph"></div></div></div>

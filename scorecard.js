@@ -80,11 +80,13 @@
           <button type="button" data-s="name" aria-pressed="false">A to Z</button>
         </div>
       </div>
+      <div class="fig-tools"><button type="button" class="chip vc-keychip" popovertarget="sc-keypop" aria-label="Key: how to read the heat map">Key</button></div>
+      <div id="sc-keypop" class="vc-keypop" popover aria-labelledby="sc-keyh"><div class="vc-keyhead"><h3 id="sc-keyh">Key</h3><button type="button" class="linklike" popovertarget="sc-keypop" popovertargetaction="hide">Close</button></div>
       <div class="net-legend">
         <span class="leg static"><span class="dot sc-met"></span>Met</span>
         <span class="leg static"><span class="dot sc-partial"></span>Partial</span>
         <span class="leg static"><span class="dot sc-silent"></span>Silent</span>
-      </div>
+      </div></div>
       <div id="sc-matrix" class="table-wrap sc-wrap"></div>
       <aside id="sc-panel" class="net-panel sc-panel" aria-live="polite"><p class="status-note">Select a square for its evidence.</p></aside>
       <h2>Documents reviewed</h2><ul class="steps">${docs}</ul>

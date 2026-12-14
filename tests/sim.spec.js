@@ -79,7 +79,7 @@ test("choosing a plan shows five questions, each sourced and labelled", async ({
   await expect(test1.locator(".fig-src")).toHaveCount(4);
   await expect(page.locator("#sim-list .sim-card-on")).toHaveCount(1);
   await page.waitForFunction(() => !window.MOTION?.gliding?.());
-  await page.getByRole("button", { name: "Close the test" }).click();
+  await page.getByRole("button", { name: "Close" }).click();
   await expect(test1).toBeEmpty();
 });
 

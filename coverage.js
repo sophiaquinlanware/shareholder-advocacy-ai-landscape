@@ -109,13 +109,15 @@
         const d = depth(n, max[t.id]);
         return `<td class="cv-c cv-fill${d > 0.55 ? " cv-deep" : ""}" style="--d:${d.toFixed(2)}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">${n}</span></td>`;
       };
-      box.innerHTML = `<h3 class="cv-title">Where AI is governed, and where investors are engaged</h3>
+      box.innerHTML = `<h3 class="cv-title">Coverage of AI risks by law, voluntary commitments and investor action</h3>
         <div class="net-controls cv-controls">
           ${seg("Jurisdiction", JURIS, S.juris)}
           ${seg("Status", [["in_force", "In force only"], ["all", "Include adopted and proposed"]], S.status)}
           <label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only risks to hold to commitments</label>
         </div>
-        <p class="cv-key cv-hkey"><span class="cv-key-i">0</span><span class="cv-ramp" aria-hidden="true"></span><span class="cv-key-i">more</span><span class="cv-key-i">Each cell is the number of instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; shading compares cells within one column. A count is how much is on record, not whether it worked.</span></p>
+        <div class="fig-tools"><button type="button" class="chip vc-keychip" popovertarget="cv-keypop" aria-label="Key: how to read the heat map">Key</button></div>
+        <div id="cv-keypop" class="vc-keypop" popover aria-labelledby="cv-keyh"><div class="vc-keyhead"><h3 id="cv-keyh">Key</h3><button type="button" class="linklike" popovertarget="cv-keypop" popovertargetaction="hide">Close</button></div>
+        <p class="cv-key cv-hkey"><span class="cv-key-i">0</span><span class="cv-ramp" aria-hidden="true"></span><span class="cv-key-i">more</span><span class="cv-key-i">Each cell is the number of instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; shading compares cells within one column. A count is how much is on record, not whether it worked.</span></p></div>
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table cv-heat">
           <thead><tr><th scope="col">Risk</th><th scope="col" class="cv-tier-h"><span class="visually-hidden">Where it stands</span></th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
           <tbody>${rows.map((m, k) => `${k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button></th><td class="cv-standc"><span class="cv-stand cv-stand-${STAND[m.stand].cls} cv-dot" title="${esc(STAND[m.stand].label)}"></span><span class="visually-hidden">${esc(STAND[m.stand].label)}</span></td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No risk matches.</td></tr>`}</tbody>
@@ -171,8 +173,13 @@
         tip.style.top = `${Math.max(8, Math.min(r.top - 4, innerHeight - h - 8))}px`;
       } else {
         // Narrow screens: just under the cell, or just above it near the bottom, never over it.
+        // A tall list is capped to the larger gap and scrolls, so it never covers its own cell.
+        const below = innerHeight - 8 - (r.bottom + 6), above = r.top - 6 - 8, room = Math.max(below, above);
+        tip.style.maxHeight = h > room ? `${Math.max(80, room)}px` : "";
+        tip.style.overflowY = h > room ? "auto" : "";
+        const hh = Math.min(h, Math.max(80, room));
         tip.style.left = `${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px`;
-        tip.style.top = `${r.bottom + 6 + h <= innerHeight - 8 ? r.bottom + 6 : Math.max(8, r.top - 6 - h)}px`;
+        tip.style.top = `${below >= hh ? r.bottom + 6 : Math.max(8, r.top - 6 - hh)}px`;
       }
     }
     function showTip(td) {

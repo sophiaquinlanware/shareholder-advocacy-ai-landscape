@@ -23,3 +23,11 @@ test("Routes to labs: a lab searched with nothing found says so, with the date",
     "No engagement with Cohere outside the proxy found in public sources (searched",
   );
 });
+
+test("People opens on its search box alone; the table appears once you search", async ({ page }) => {
+  await page.goto("/index.html#people");
+  await expect(page.locator("#people-search")).toBeVisible();
+  await expect(page.locator("#people-table")).toBeHidden();
+  await page.locator("#people-search").fill("stewardship");
+  await expect(page.locator("#people-table tbody tr").first()).toBeVisible();
+});

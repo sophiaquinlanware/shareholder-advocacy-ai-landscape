@@ -691,7 +691,6 @@
       <div id="net-legend" class="net-legend"></div>
       <div id="net-catkey" class="net-legend" hidden></div>
       <div id="net-marks" class="net-legend net-marks" hidden></div>
-      <details id="net-settings" class="graph-settings"></details>
       <div class="net-views">
         <p class="eyebrow" id="net-kind"></p>
         <div class="seg" role="group" aria-label="Graph view" id="net-mode">${Object.entries(MODES).map(([id, m]) => `<button type="button" data-mode="${id}" aria-pressed="${id === state.mode}">${esc(m.label)}</button>`).join("")}</div>
@@ -703,6 +702,7 @@
           <div id="net-graph" class="net-graph" tabindex="0" role="application" aria-roledescription="network graph" aria-describedby="net-kb-hint" aria-label="AI shareholder advocacy graph: investors, proposals, companies, labs and policy. Up and Down arrows move between nodes, Enter opens one, Escape clears. The List view has the same data as a table."></div>
           <div class="net-keybox">
             <div class="net-figcap" id="net-figcap" hidden></div>
+            <details id="net-settings" class="graph-settings"></details>
           </div>
           <p class="kb-hint" id="net-kb-hint">Keyboard: Tab into the graph, ↑ ↓ to move between nodes, Enter to open, Esc to clear. Zoom: pinch, or Ctrl/⌘ + scroll; drag to pan.</p>
           <p class="visually-hidden" id="net-kb" aria-live="polite"></p>
@@ -984,7 +984,7 @@
     const mk = document.getElementById("net-marks");
     const marks = mk && !mk.hidden ? [...mk.querySelectorAll(".leg")].map((e) => `<span>${e.innerHTML}</span>`) : [];
     const you = state.holdings.size && state.portInvestor && state.byId.get(state.portInvestor);
-    el.innerHTML = `<p class="fc-title">AI shareholder advocacy network: ${esc(mode().label)} view, ${esc(yrs)}</p>
+    el.innerHTML = `<p class="fc-title">AI shareholder advocacy network, ${esc(mode().label)}, ${esc(yrs)}</p>
       <p class="fc-sub">Circle size = ${esc(lens().sizeLabel)}. Lines are sourced ties.${you ? ` Glowing white: ${esc(you.label)}, with its holdings and ties lit.` : ""}</p>
       <div class="fc-key">${kinds.map((k) => `<span><i style="background:${nodeColor(k)}"></i>${esc(kindLabel(k))}</span>`).join("")}</div>
       ${marks.length ? `<div class="fc-key fc-marks">${marks.join("")}</div>` : ""}
@@ -994,14 +994,30 @@
   // covered nodes). The note is redrawn when a selection clears, so the click is handled on the panel.
   function panelHint() {
     const box = document.getElementById("net-figcap"), open = !!box && !box.hidden;
-    return `<div class="net-hint"><button type="button" class="net-key-btn" id="net-key-btn" aria-expanded="${open}" aria-controls="net-figcap">${open ? "Hide key" : "Key"}</button><p class="status-note">Select an organization, person, proposal or company for its connections and sources.</p></div>`;
+    const gs = document.getElementById("net-settings"), gsOpen = !!gs && gs.open;
+    return `<div class="net-hint"><button type="button" class="net-key-btn" id="net-gs-btn" aria-expanded="${gsOpen}" aria-controls="net-settings">Settings</button><button type="button" class="net-key-btn" id="net-key-btn" aria-expanded="${open}" aria-controls="net-figcap">${open ? "Hide key" : "Key"}</button><p class="status-note">Select an organization, person, proposal or company for its connections and sources.</p></div>`;
   }
   function wireKey() {
     const panel = document.getElementById("net-panel"), box = document.getElementById("net-figcap");
     if (!panel || !box) return;
     panel.addEventListener("click", (e) => {
+      // Graph settings open from a small button beside Key, in the same corner the key opens in (user feedback,
+      // 2026-12-14: the full-width box above the graph became "a little bubble next to the key"). One shows at a time.
+      const gsBtn = e.target.closest("#net-gs-btn"), gs = document.getElementById("net-settings");
+      if (gsBtn && gs) {
+        gs.open = !gs.open;
+        gsBtn.setAttribute("aria-expanded", String(gs.open));
+        if (gs.open && !box.hidden) {
+          box.hidden = true;
+          const kb = document.getElementById("net-key-btn");
+          if (kb) { kb.setAttribute("aria-expanded", "false"); kb.textContent = "Key"; }
+          fitToContent(true);
+        }
+        return;
+      }
       const btn = e.target.closest("#net-key-btn");
       if (!btn) return;
+      if (box.hidden && gs && gs.open) { gs.open = false; const g = document.getElementById("net-gs-btn"); if (g) g.setAttribute("aria-expanded", "false"); }
       box.hidden = !box.hidden;
       btn.setAttribute("aria-expanded", String(!box.hidden));
       btn.textContent = box.hidden ? "Key" : "Hide key";
@@ -1413,7 +1429,7 @@
   // Each page names its own graph (owner, 2026-11-28: under Proposals it should say proposals, not advocacy network).
   const HEAD = {
     connections: ["Stakeholder graph", "Sourced relationships among investors, coalitions, companies and frontier labs, and the people leading the work. Company–lab ties alone: AI value chain › Routes to labs."],
-    proposals: ["AI shareholder proposals", "Every AI shareholder proposal at each company with its filers, and engagement outside the ballot: meetings, letters and coalition work."],
+    proposals: ["AI shareholder proposals", "Every AI shareholder proposal at each company with its filers, and engagement outside the ballot: meetings, letters and coalition work. Active proposals are on a ballot not yet held. A past proposal's line to its company is green if the company committed to act or the proposal won a majority, and red if it was voted down."],
   };
   function setMode(m, announce = true) {
     if (!MODES[m]) m = "connections";
@@ -1430,6 +1446,11 @@
     if (note) note.textContent = MODE_NOTE[m];
     const kind = document.getElementById("net-kind");
     if (kind) kind.textContent = mode().eyebrow;
+    // The Stakeholder graph needs no heading or note here: its caption above says what it shows, and the key
+    // then sits right above the graph (user feedback, 2026-12-14). The Proposals view's line colours moved into its
+    // subheading (HEAD) for the same reason: one block of text, not two.
+    if (kind) kind.hidden = true;
+    if (note) note.hidden = true;
     // The topic and year filters and the year slider act on proposals, so they show in the Proposals view only.
     ["net-topic", "net-year", "net-scrub"].forEach((id) => { const x = document.getElementById(id); if (x) x.hidden = m !== "proposals"; });
     try {

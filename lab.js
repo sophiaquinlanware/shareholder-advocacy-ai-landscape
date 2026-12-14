@@ -25,12 +25,12 @@
     el.innerHTML = `
       <p class="intro">These are drafts, not findings I stand behind yet. Each figure has its own title, dates, key and source, so you can read any one on its own.</p>
       <nav class="lab-toc" aria-label="Figures in the Visual lab"><ol>
-        <li><a href="#lab-terrain">Layers of oversight by Risks of AI area, 2016–2026</a></li>
-        <li><a href="#lab-credit">Credit and insurance signals</a></li>
-        <li><a href="#lab-horizon">The AI build-out in the real economy</a></li>
-        <li><a href="#lab-frontier">Who trains the largest models</a></li>
-        <li><a href="#lab-chord">Where the sourced ties run</a></li>
-        <li><a href="#lab-waffle">The Big Three's stake and the vote</a></li>
+        <li><a href="#lab-terrain">Layers of AI oversight, by risk area</a></li>
+        <li><a href="#lab-credit">Credit spreads and AI debt and insurance events</a></li>
+        <li><a href="#lab-horizon">Economic indicators of the AI build-out</a></li>
+        <li><a href="#lab-frontier">Large AI models by developer country</a></li>
+        <li><a href="#lab-chord">Sourced ties between stakeholder types</a></li>
+        <li><a href="#lab-waffle">Big Three ownership and AI proposal support</a></li>
       </ol></nav>
       <figure class="fig lab-fig" id="lab-terrain"></figure>
       <figure class="fig lab-fig" id="lab-credit"></figure>
@@ -79,7 +79,7 @@
     const level = (k) => `<svg class="lab-sw" viewBox="0 0 14 14" aria-hidden="true">${[0, 1, 2, 3, 4].map((j) => `<line x1="1" x2="13" y1="${1.5 + j * 2.75}" y2="${1.5 + j * 2.75}" stroke="${j === k ? css("--blue") : css("--line")}" stroke-width="${j === k ? 2.2 : 1.2}"/>`).join("")}</svg>`;
     const total = (t) => (T.totals ? T.totals[t][years.length - 1] : d3.sum(areas, (ar) => T.grid[t][ar.id][years.length - 1]));
     box.innerHTML = `
-      <div class="fig-head"><p class="fig-title">Layers of oversight over each Risks of AI area, 2016–${years[years.length - 1]}</p>
+      <div class="fig-head"><p class="fig-title">Layers of AI oversight, by risk area, 2016–${years[years.length - 1]}</p>
       <p class="fig-sub">Each plane is one kind of actor, over the same grid: the ${areas.length} Risks of AI areas (rows) by year (columns). Darker cells hold more instruments on record by the end of that year. The top plane marks cells where investors, companies or standard-setters have acted but no binding law yet applies: ${gapCells.length} of ${areas.length * years.length} cells.</p></div>
       <div class="lab-terrain-ctl" role="group" aria-label="Terrain view">
         <button type="button" class="chip" data-tv="explode" aria-pressed="false">Separate the layers</button>
@@ -148,7 +148,7 @@
     const tint = { BAMLH0A3HYC: css("--blue"), BAMLH0A0HYM2: css("--blue-mid"), BAMLC0A4CBBB: css("--blue-light") };
     const line = d3.line().x((p) => x(parse(p[0]))).y((p) => y(p[1])).curve(d3.curveMonotoneX);
     box.innerHTML = `
-      <div class="fig-head"><p class="fig-title">Credit and insurance signals around the AI build-out, ${fmtMonth(series[0].points[0][0])} to ${fmtMonth(series[0].points[series[0].points.length - 1][0])}</p>
+      <div class="fig-head"><p class="fig-title">Credit spreads and AI debt and insurance events, ${fmtMonth(series[0].points[0][0])}–${fmtMonth(series[0].points[series[0].points.length - 1][0])}</p>
       <p class="fig-sub">Spreads are the extra yield investors demand over US Treasuries: they widen when lenders see more risk. Numbered markers are ${ev.length} dated events in AI debt and insurance; the list below gives each one with its source. Monthly averages.</p></div>
       <div class="lab-scroll"><svg viewBox="0 0 ${W} ${H}" class="lab-svg" role="img" aria-label="Line chart of three US corporate bond spreads with ${ev.length} numbered events"></svg></div>
       <ol class="lab-events">${ev.map((e, i) => `<li><span class="lab-evn">${i + 1}</span><span class="lab-evk">${esc(e.who)}</span> ${esc(e.date_precision === "month" ? fmtMonth(e.date.slice(0, 7)) : fmtDay(e.date))}: ${esc(e.title)}. ${a(e.url, e.source)}</li>`).join("")}</ol>
@@ -196,7 +196,7 @@
     const tints = [css("--blue-light"), css("--blue-mid"), css("--blue")];
     const laws = L.law_dates.filter((e) => e.date >= "2016");
     box.innerHTML = `
-      <div class="fig-head"><p class="fig-title">The AI build-out in the real economy: change since 2019, Jan 2016 to ${fmtMonth(rows[0].points[rows[0].points.length - 1][0])}</p>
+      <div class="fig-head"><p class="fig-title">Economic indicators of the AI build-out, change from 2019, Jan 2016–${fmtMonth(rows[0].points[rows[0].points.length - 1][0])}</p>
       <p class="fig-sub">A horizon chart: each row folds a line into bands so ${rows.length} series fit on one time axis. Blue is above the row's 2019 average, darker for each further ${band} percentage points; grey is below it. Ticks under the rows are the ${laws.length} binding AI rules on this site's governance timeline, by the date they were adopted.</p></div>
       <div class="lab-scroll"><svg viewBox="0 0 ${W} ${H}" class="lab-svg" role="img" aria-label="Horizon chart of ${rows.length} US economic series with AI rule dates"></svg></div>
       <p class="note">How to read: a row that turns dark blue has grown far above its 2019 level; compare when each row darkens with when rules arrive below. The series are national totals, not AI-only, and a rule next to a rise is co-occurrence, not cause. The value at the end of each row is the latest month against the 2019 average.</p>
@@ -245,7 +245,7 @@
     const recent = pts.filter((p) => p.d >= "2024");
     const top = [...pts].sort((p, q) => q.f - p.f).slice(0, 6);
     box.innerHTML = `
-      <div class="fig-head"><p class="fig-title">Who trains the largest AI models, ${yrs[0]}–${lastYr}, and how many release their weights</p>
+      <div class="fig-head"><p class="fig-title">Large AI models by developer country and weight release, ${yrs[0]}–${lastYr}</p>
       <p class="fig-sub">Each dot is one model trained with more than 10<sup>23</sup> operations (FLOP), placed by release date and training compute; ${pts.length} of the ${E.n} models in the dataset report their compute. Filled dots: weights released openly, which no lab, regulator or investor can later recall. Hollow dots: weights kept closed or not stated.</p></div>
       <div class="chart-key">${Object.entries(col).map(([k, c]) => `<span><span class="lab-dot" style="background:${c}"></span>${esc(k)}</span>`).join("")}<span><span class="lab-dot lab-dot-hollow"></span>Closed or not stated</span></div>
       <div class="lab-scroll"><svg viewBox="0 0 ${W} ${H}" class="lab-svg" role="img" aria-label="Scatter of ${pts.length} large AI models by date and training compute"></svg></div>
@@ -333,7 +333,7 @@
     const govIdx = C.groups.indexOf("Government");
     const govOut = d3.sum(M[govIdx]), govIn = d3.sum(M.map((r) => r[govIdx]));
     box.innerHTML = `
-      <div class="fig-head"><p class="fig-title">Where the site's sourced ties run between kinds of stakeholder</p>
+      <div class="fig-head"><p class="fig-title">Sourced ties between stakeholder types</p>
       <p class="fig-sub">${between.toLocaleString()} ties between ${n} kinds of stakeholder, from the site's network (a further ${within.toLocaleString()} ties within one kind, such as a law issued by a regulator, are left out). Each ribbon runs from the kind that holds, files, issues or works at to the kind it reaches; its width is the number of ties. Select a kind to trace its ribbons in orange.</p></div>
       <div class="lab-chord-wrap"><svg viewBox="${-S / 2} ${-S / 2 + 40} ${S} ${S - 80}" class="lab-svg lab-chord" role="img" aria-label="Chord diagram of ties between ${n} kinds of stakeholder"></svg>
       <div class="lab-chord-side" aria-live="polite"><p class="status-note">Government bodies send ${govOut} ties to other kinds and receive ${govIn}: most of what they connect to is their own laws and rules. Select a kind to list its largest connections.</p></div></div>
@@ -400,7 +400,7 @@
         ${right}`;
     };
     box.innerHTML = `
-      <div class="fig-head"><p class="fig-title">The three largest index managers' stake in each lab owner, beside the vote on AI proposals</p>
+      <div class="fig-head"><p class="fig-title">Big Three index manager ownership and AI proposal support, by lab owner</p>
       <p class="fig-sub">One square is 1%. Left: the combined share of the company held by BlackRock, Vanguard and State Street (Form 13F, ${esc(String(S.as_of || "latest quarter").replace(/^(\d{4})Q(\d)$/, "Q$2 $1"))}). Right: the average share of votes cast for AI shareholder proposals at that company, or across US companies where none has gone to a vote.</p></div>
       <p class="pw-label" id="lab-w-h">Lab owner</p>
       <div class="chips" role="group" aria-labelledby="lab-w-h">${cos.map((x, i) => `<button type="button" class="chip" data-t="${esc(x.t)}" aria-pressed="${x === first}">${esc(x.c.name)}</button>`).join("")}</div>

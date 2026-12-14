@@ -53,13 +53,13 @@
   function shell(el) {
     const nCos = new Set(V.ties.flatMap((t) => [t.from, t.to])).size;
     el.innerHTML = `
-      <h2>A model of the AI value chain: how companies connect, from chips to AI products</h2>
+      <h2>AI value chain network, by stage</h2>
       <div class="vc-tiers" role="group" aria-label="Value-chain stages">${V.tiers
         .slice()
         .sort((a, b) => a.order - b.order)
         .map((t) => `<button type="button" class="chip" data-tier="${esc(t.id)}" aria-pressed="false">${esc(t.label)}</button>`)
         .join("")}<button type="button" class="chip vc-keychip" id="vc-keybtn" popovertarget="vc-keypop" aria-label="Key: how to read the chart">Key</button></div>
-      <figure class="card chart-card fig" aria-label="The value chain model: sourced ties between companies, by stage">
+      <figure class="card chart-card fig vc-mapfig" aria-label="AI value chain network, by stage">
         <div id="vc-keypop" class="vc-keypop" popover aria-labelledby="vc-keyh"><div class="vc-keyhead"><h3 id="vc-keyh">Key</h3><button type="button" class="linklike" popovertarget="vc-keypop" popovertargetaction="hide">Close</button></div>
           <p class="fig-sub">${plural(V.ties.length, "sourced tie")} among ${nCos} companies, dated ${window.yearSpan(V.ties.map((t) => t.as_of))}. Columns are each company's main role (this site's reading); circle size = market value, on one scale; line pattern = type of tie.</p>
           <div class="net-legend" id="vc-key"></div></div>
@@ -72,7 +72,7 @@
       <section id="vc-panel" class="net-panel vc-panel" aria-label="Details"><p class="status-note">Choose a stage or a company to see what it reaches, the asks made there and who is engaging.</p></section>
       <figure class="card chart-card fig" id="vc-company"></figure>
       <figure class="card chart-card fig" id="vc-power">
-        ${window.figHead("Who each company answers to", "Three sources of pressure: one big customer, a supplier it cannot easily replace, and its shareholders. Longer bar = more concentrated. From each company's own filings.")}
+        ${window.figHead("Customer, supplier and shareholder concentration, by company", "Three sources of pressure: one big customer, a supplier it cannot easily replace, and its shareholders. Longer bar = more concentrated. From each company's own filings.")}
         <div id="vc-relied"></div>
         <div class="seg" role="group" aria-label="Sort by"><button type="button" data-psort="customer" aria-pressed="true">Biggest customer</button><button type="button" data-psort="supplier" aria-pressed="false">Key suppliers</button><button type="button" data-psort="holders" aria-pressed="false">Shareholders' say</button></div>
         <div class="table-wrap" id="vc-power-t" tabindex="0" role="region" aria-label="Who each company answers to"></div>
@@ -198,8 +198,8 @@
     ring.append("title").text(([id]) => mainCustomer(id).statement);
     // Names sit just above each circle, clear of the lines that leave it sideways, larger and with a wide white
     // outline so crossing lines never run through the letters.
-    co.append("text").attr("class", "vc-name").attr("x", ([id]) => (compact ? rOf(id) + (mainCustomer(id) ? 9 : 4) : 0)).attr("y", ([id]) => (compact ? 4 : -rOf(id) - (mainCustomer(id) ? 11 : 6))).attr("text-anchor", compact ? "start" : "middle").attr("font-size", compact ? 12 : 13).attr("font-weight", 400).attr("fill", ([id]) => (deg.get(id) ? cssVar("--ink") : cssVar("--ink-soft")))
-      .attr("stroke", cssVar("--surface")).attr("stroke-width", 5).attr("stroke-linejoin", "round").attr("paint-order", "stroke").text(([id]) => { const n = name(id), max = compact ? 20 : Math.max(26, Math.floor(gap / 7.5)); return n.length > max ? n.slice(0, max - 1) + "…" : n; });
+    co.append("text").attr("class", "vc-name").attr("x", ([id]) => (compact ? rOf(id) + (mainCustomer(id) ? 9 : 4) : 0)).attr("y", ([id]) => (compact ? 4 : -rOf(id) - (mainCustomer(id) ? 11 : 6))).attr("text-anchor", compact ? "start" : "middle").attr("font-size", compact ? 13 : 14).attr("font-weight", 400).attr("fill", ([id]) => (deg.get(id) ? cssVar("--ink") : cssVar("--ink-soft")))
+      .attr("stroke", cssVar("--surface")).attr("stroke-width", 8).attr("stroke-linejoin", "round").attr("paint-order", "stroke").text(([id]) => { const n = name(id), max = compact ? 20 : Math.max(26, Math.floor(gap / 7.5)); return n.length > max ? n.slice(0, max - 1) + "…" : n; });
     untiedCols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", top + Math.max(0, c.ids.length - 1) * c.step + rowH + 4).attr("text-anchor", compact ? "start" : "middle").attr("font-size", 11.5).attr("fill", cssVar("--ink-soft")).text(narrow ? `+${c.untied} untied` : `+${c.untied} with no sourced tie yet`).append("title").text(`${c.untied} more at this stage with no sourced tie yet, listed in the stage's details`));
     // Key: one dash pattern per tie type.
     // Width samples on the same scale as the lines.
@@ -843,7 +843,7 @@ function joinValue(M) {
       <span class="vc-cv-bar" style="--w:${x.v ? Math.max(2, Math.round((x.v / vmax) * 100)) : 0}%"${x.v ? "" : ' data-none="1"'}></span>
       <span class="vc-cv-amt">${x.v ? esc(usd(x.v)) : "no value found"}${x.p !== id && x.shared.length ? ` · shares ${x.shared.length} ${x.shared.length === 1 ? "partner" : "partners"}: ${esc(x.shared.slice(0, 3).map(short).join(", "))}${x.shared.length > 3 ? "…" : ""}` : ""}</span></li>`;
     box.innerHTML = `
-      ${window.figHead("One company: who it depends on, who depends on it, and who it competes with", "Pick a company, or click one in the chart above, to see the companies that sell to it and the companies that buy from it. Bars show estimated US dollars a year through each tie, on one scale for this company (pale bars are rough estimates; no bar means no figure was disclosed). Below: the other companies at the same stage, by market value, and which of this company's suppliers and customers they also deal with. Click any name to move to it.")}
+      ${window.figHead("Suppliers, customers and competitors of the selected company", "Pick a company, or click one in the chart above, to see the companies that sell to it and the companies that buy from it. Bars show estimated US dollars a year through each tie, on one scale for this company (pale bars are rough estimates; no bar means no figure was disclosed). Below: the other companies at the same stage, by market value, and which of this company's suppliers and customers they also deal with. Click any name to move to it.")}
       <label class="vc-cv-pick">Company <select id="vc-cv-sel">${order.map((k) => `<optgroup label="${esc(k)}">${byStage.get(k).slice().sort((x, y) => short(x).localeCompare(short(y))).map((c) => `<option value="${esc(c)}"${c === id ? " selected" : ""}>${esc(short(c))}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <div class="vc-cv">
         <section class="vc-cv-side"><h4>Sells to ${esc(short(id))} <span class="ticker">${sup.length}</span></h4>${list(sup, "No supplier recorded in this dataset yet; that is a gap in the data, not a finding that none exists.")}</section>

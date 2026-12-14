@@ -23,6 +23,8 @@ test("Quick search: Cmd/Ctrl+K opens it, typing finds a company, Enter opens its
 test("Phones: ordinary tables read as labelled cards; desktop keeps tables", async ({ page }, info) => {
   await page.goto("/index.html#people");
   await page.waitForLoadState("networkidle");
+  // The People tab lists no one until you search.
+  await page.locator("#people-search").fill("a");
   const t = page.locator("#tab-people table").first();
   await expect(t).toHaveClass(/as-cards/);
   const firstCell = t.locator("tbody td").first();

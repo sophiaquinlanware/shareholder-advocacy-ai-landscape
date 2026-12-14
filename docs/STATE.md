@@ -20,6 +20,21 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-14 
 
 Principles · AI value chain (Chips to AI products, Routes to labs) · Effects of AI (Topics, Gaps) · AI governance · **Stakeholders** (Stakeholder graph, Investor profiles, Company profiles, Research and advocacy groups, People) · **Proposals** (Proposals graph, Every AI proposal, Upcoming ballots and deadlines) · Plan and test (Plan an engagement, Prediction board, Scenario modelling) · Visual lab. Renamed 2026-12-10: Stakeholder network → Stakeholders, Proposal network → Proposals, Network of stakeholders → Stakeholder graph; "Look up a company" → Company profiles (moved from Proposals; `#company` still opens it). Each section ends with a "Next:" link; the footer columns follow these sections.
 
+## Owner layout pass, second round (2026-12-14, live)
+
+- Header title sits lower and further left, level with the mountain's peak.
+- Value chain: the empty box under the title is gone.
+- Stakeholder graph: the heading and paragraph above it are gone. Settings and Key are small buttons at the graph's top right, and one panel opens at a time.
+- Proposals: the note under the graph is folded into the subheading.
+- People opens on its search box alone.
+- Upcoming ballots and deadlines is four sections in one table format (Date, Company, What, Source), with jump links: AI proposals on upcoming ballots, Voting deadlines, Filing deadlines, Other upcoming meetings.
+- Planned engagements and Scenario modelling are slim rows with equal buttons in one right-hand column, so any number of plans line up.
+- Principles: the three steps are a plain row with no heading.
+- Text from 11 to 15 px is 1 px larger site-wide. The dense phone ask grid in the tracker keeps 12 px so each row stays two lines.
+- Value chain labels are 1 px larger, with an 8 px white outline.
+- Every figure with a Key has it at the top right: Value chain, Stakeholder graph, AI governance map, Governance gaps heat map and the Parnassus scorecard. Small series keys on line charts stay beside their charts.
+- Figures renamed to plain noun-phrase titles (Fed, OECD, AI Index, CSET style), e.g. "AI value chain network, by stage", with the Visual lab contents updated to match. Tab names are unchanged.
+
 ## Owner design pass (2026-12-14, live)
 
 Full list in DESIGN.md (entries dated 2026-12-14). In short: value chain has no caption above the chart. Risks of AI uses folder tabs, "Risks by category" and "Governance gaps" (were Topics and Gaps); the second is one heat map of the 41 risks under the 7 category headings, each with its category's shape mark (`groupRow` in coverage.js). The Areas/Risks switch, the four count boxes and the "built up over time" small charts are gone, and one sentence beside the colour scale says what each number counts. AI governance intro has no counts; how to read the chart is in the line above it. The Stakeholder graph's Key button sits in the "Select an organization" note (`panelHint` in graph.js). Map your engagement has no visible heading or intro; selecting a plan lights its dot (`showPlan` in engage.js; an unposted plan switches the map to Yours). Scenario modelling: one-line intro, "Edit plan", and "Next vote, estimated" says how its scenarios are built. Routes to labs steps are plain numbered lines. Small wrapped chart labels use about 1.4 line spacing (1.3 in the planner grid on phones, which must stay two lines). A clicked tab shows no box; keyboard focus underlines the label. Header: title alone (tagline and "SEC filings checked" removed; dates are in the footer), foothills at 60% height, and the mesh keeps only the main mountain's nine drag points.
@@ -151,6 +166,8 @@ Routes table per lab, six columns (ties and strength, next filing deadline, file
 Every chart is screenshot-ready (title, measure, count, years, key, source), except the network: its band stays nodes-only, and a "Key" button opens the key panel. The causal map is an open, full-width workspace. The value chain runs edge to edge (`.vc-band`) and draws in on scroll, and tapping a tie traces its path in orange. Loading a fund under "Your portfolio" makes that fund glow. Scenario modelling's charts use the same frame. Plain tab names, no counts in tabs. Proofread on 2026-12-04 at 1440 and 390 px: the separated terrain stays below its title, horizon labels sit above each row, chord labels are horizontal, waffle grids align, source links have no stray gap. Dark mode was not looked at separately (the screenshot tool's dark setting did not change the page). Not reviewed by agents.
 
 ## Latest check
+
+Full `npm run check` after the second owner layout pass (2026-12-14): lint, build, entities pass; Playwright 536 passed, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 91, desktop 79 (bar 80), the same desktop range as earlier runs today with other sessions running.
 
 Full `npm run check` after matching the planned-engagement buttons and dropping the node count from the Stakeholder graph caption (2026-12-14): lint, build, entities pass; Playwright 526 passed, 6 failed during a machine stall (tests running 17 minutes), all six passing in all four projects on rerun. Lighthouse: accessibility, best practices and SEO 100; performance mobile 86, desktop 69 (bar 80) at load average 12 from other sessions; desktop runs today ranged 66 to 79. Desktop speed under the bar is not yet confirmed or ruled out on a quiet machine.
 

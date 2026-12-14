@@ -132,65 +132,79 @@ function wireSort(box, state, redraw) {
 }
 
 // ---------- Upcoming votes ----------
+// One look, four categories (user feedback, 2026-12-14: "quickly categorize it and then not have different styles
+// of grouping"): every part of the page is the same heading, one plain line, and the same table, Date · Company ·
+// what is due · source, soonest first. A row of jump links at the top names each part with its count.
+const UP_TODAY = () => (window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10));
+const coBtn = (ticker, name) => `<button type="button" class="linklike" data-co="${esc(ticker)}">${esc(name)}</button>`;
+function upSection(id, title, line, head, rows, more = 0) {
+  const th = head.map((h) => `<th scope="col">${esc(h)}</th>`).join("");
+  const tr = (r) => `<tr>${r.map((c, k) => `<td>${c}</td>`).join("")}</tr>`;
+  const shown = more ? rows.slice(0, more) : rows;
+  return `<section class="up-sec" id="${id}" aria-labelledby="${id}-h"><h3 class="sub-h" id="${id}-h">${esc(title)} <span class="ticker">${rows.length}</span></h3>
+    <p class="up-line">${line}</p>
+    ${rows.length ? `<div class="table-wrap"><table class="up-table"><thead><tr>${th}</tr></thead><tbody>${shown.map(tr).join("")}</tbody></table></div>
+    ${more && rows.length > more ? `<details class="fold-inline"><summary>${rows.length - more} more</summary><div class="table-wrap"><table class="up-table"><thead><tr>${th}</tr></thead><tbody>${rows.slice(more).map(tr).join("")}</tbody></table></div></details>` : ""}`
+    : `<p class="status-note">None on file.</p>`}</section>`;
+}
 // Last day to vote at each upcoming meeting, from its proxy statement (data/upcoming.json vote_by, record_date):
 // only meetings whose ballot is out and whose vote-by date has not passed (owner, 2026-12-10).
-function voteByHtml(meetings) {
-  const today = window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10);
-  const v = meetings.filter((m) => m.vote_by && m.vote_by >= today).sort((a, b) => a.vote_by.localeCompare(b.vote_by));
-  if (!v.length) return "";
-  return `<h3 class="sub-h">Voting deadlines</h3>
-    <p class="intro">The last day to vote at each meeting whose ballot is out, and the record date: you can vote only if you held shares on that date. If you hold through a bank or broker, its voting instruction form gives the deadline that applies to you.</p>
-    <ul class="steps coming-up">${v.map((m) => `<li><span class="nowrap">${esc(fmtDate(m.vote_by))}</span>: <button type="button" class="linklike" data-co="${esc(m.ticker)}">${esc(m.company)}</button>: ${esc(m.vote_by_time || "vote by the meeting")}${(m.items || []).length ? ` (${plural(m.items.length, "AI proposal")} on the ballot)` : ""}. Record date ${esc(fmtDate(m.record_date))}.${m.vote_by_note ? ` <span class="ticker">${esc(m.vote_by_note)}</span>` : ""}${src(m.proxy_url, "proxy")}</li>`).join("")}</ul>`;
+function voteByRows(meetings) {
+  const today = UP_TODAY();
+  return meetings.filter((m) => m.vote_by && m.vote_by >= today).sort((a, b) => a.vote_by.localeCompare(b.vote_by))
+    .map((m) => [esc(fmtDate(m.vote_by)), coBtn(m.ticker, m.company),
+      `${esc(window.upFirst ? window.upFirst(m.vote_by_time || "Vote by the meeting") : (m.vote_by_time || "Vote by the meeting").replace(/^./, (x) => x.toUpperCase()))}${(m.items || []).length ? ` (${plural(m.items.length, "AI proposal")} on the ballot)` : ""}. Held shares on ${esc(fmtDate(m.record_date))} to vote.${m.vote_by_note ? ` <span class="ticker">${esc(m.vote_by_note)}</span>` : ""}`,
+      src(m.proxy_url, "proxy")]);
 }
-
 // Open Rule 14a-8 filing deadlines, soonest first: the last day to submit a proposal for each company's next meeting.
-function deadlineHtml() {
-  const today = window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10);
-  const open = (DATA.companies || []).filter((c) => c.next_proposal_deadline && c.next_proposal_deadline >= today)
-    .sort((a, b) => a.next_proposal_deadline.localeCompare(b.next_proposal_deadline));
-  if (!open.length) return `<h3 class="sub-h">Filing deadlines</h3><p class="status-note">No open filing deadlines on file.</p>`;
-  const row = (c) => `<li><span class="nowrap">${esc(fmtDate(c.next_proposal_deadline))}</span>: <button type="button" class="linklike" data-co="${esc(realTicker(c.ticker) || c.id)}">${esc(c.name)}</button>${src(c.next_proposal_deadline_source, "proxy")}</li>`;
-  return `<h3 class="sub-h">Filing deadlines</h3>
-    <p class="intro">The last day to submit a proposal for each company's next annual meeting, soonest first. <a href="#planner">Plan an engagement at any of these companies</a>.</p>
-    <ul class="steps coming-up">${open.slice(0, 8).map(row).join("")}</ul>
-    ${open.length > 8 ? `<details class="fold-inline"><summary>${open.length - 8} more open deadlines</summary><ul class="steps coming-up">${open.slice(8).map(row).join("")}</ul></details>` : ""}`;
+function deadlineRows() {
+  const today = UP_TODAY();
+  return (DATA.companies || []).filter((c) => c.next_proposal_deadline && c.next_proposal_deadline >= today)
+    .sort((a, b) => a.next_proposal_deadline.localeCompare(b.next_proposal_deadline))
+    .map((c) => [esc(fmtDate(c.next_proposal_deadline)), coBtn(realTicker(c.ticker) || c.id, c.name), "Last day to submit a proposal for the next annual meeting", src(c.next_proposal_deadline_source, "proxy")]);
 }
 
 function renderUpcoming() {
   const up = DATA.upcoming || {};
   // Meetings already held drop off before the next data refresh.
-  const todayIso = window.RULES ? window.RULES.todayISO() : new Date().toISOString().slice(0, 10);
+  const todayIso = UP_TODAY();
   const meetings = [...(up.meetings || [])].filter((m) => !/^\d{4}-\d{2}-\d{2}$/.test(m.sort || "") || m.sort >= todayIso)
     .sort((a, b) => String(a.sort || "").localeCompare(String(b.sort || "")));
   const items = meetings.flatMap((m) => (m.items || []).map((i) => {
     const match = /^(.*?)\s*\(filed by (.*)\)\s*$/i.exec(i.title || "");
     return { m, i, title: match ? match[1] : i.title, filer: match ? match[2] : "" };
   }));
-  const empty = meetings.filter((m) => !(m.items || []).length);
   const seenCo = new Set();
-  const rows = items.map(({ m, i, title, filer }) => {
+  const ballotRows = items.map(({ m, i, title, filer }) => {
     const h = voteHistory(m.ticker);
     const firstForCo = !seenCo.has(m.ticker);
     seenCo.add(m.ticker);
-    return `<tr>
-      <td class="nowrap">${esc(m.meeting_label)}<div class="ticker">${esc(m.status_label || "")}</div></td>
-      <td><button type="button" class="linklike" data-co="${esc(m.ticker)}">${esc(m.company)}</button></td>
-      <td>${esc(i.number)}</td>
-      <td>${esc(title)}${src(i.url || m.proxy_url, "proxy")}</td>
-      <td>${esc(filer) || `<span class="ticker">Filer not recorded</span>`}</td>
-      <td>${topicTag(i.topic)}</td>
-      <td>${esc(i.board_rec || "")}</td>
-      <td class="num">${!firstForCo ? `<span class="ticker">as above</span>` : historyText(h) ? `<button type="button" class="linklike" data-co="${esc(m.ticker)}">${esc(historyText(h))}</button>` : `<span class="ticker">none on file</span>`}</td></tr>`;
-  }).join("");
+    const earlier = !firstForCo ? "" : historyText(h) ? ` <span class="ticker">Earlier AI votes here: ${coBtn(m.ticker, historyText(h))}</span>` : "";
+    return [`${esc(m.meeting_label)}`, coBtn(m.ticker, m.company),
+      `Item ${esc(i.number)}: ${esc(title)}${filer ? `, filed by ${esc(filer)}` : ""}. ${topicTag(i.topic)}${i.board_rec ? ` <span class="ticker">Board: ${esc(i.board_rec)}</span>` : ""}${earlier}`,
+      src(i.url || m.proxy_url, "proxy")];
+  });
+  const otherRows = meetings.filter((m) => !(m.items || []).length)
+    .map((m) => [esc(m.meeting_label), coBtn(m.ticker, m.company), esc(m.status_label && !/^expected/i.test(m.meeting_label || "") ? m.status_label : "No AI proposal on file yet"), m.proxy_url ? src(m.proxy_url, "proxy") : ""]);
+  const vote = voteByRows(meetings), dl = deadlineRows();
+  const H = ["Date", "Company", "What", "Source"];
+  const parts = [
+    ["up-ballots", "AI proposals on upcoming ballots", ballotRows],
+    ["up-vote", "Voting deadlines", vote],
+    ["up-file", "Filing deadlines", dl],
+    ["up-other", "Other upcoming meetings", otherRows],
+  ];
   document.getElementById("tab-upcoming").innerHTML = `
     <h2>Upcoming ballots and deadlines</h2>
-    ${voteByHtml(meetings)}
-    ${deadlineHtml()}
-    <h3 class="sub-h">AI proposals on upcoming ballots</h3>
-    ${rows ? `<div class="table-wrap"><table><thead><tr><th scope="col">Meeting</th><th scope="col">Company</th><th scope="col">Item</th><th scope="col">Proposal</th><th scope="col">Filed by</th><th scope="col">Topic</th><th scope="col">Board</th><th scope="col">Earlier AI votes at this company</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="status-note">No AI proposals on announced ballots.</p>`}
-    ${empty.length ? `<h3 class="sub-h">Meetings with no AI proposals on the ballot, or ballot not yet filed</h3>
-      <ul class="steps">${empty.map((m) => `<li><button type="button" class="linklike" data-co="${esc(m.ticker)}">${esc(m.company)}</button>, ${esc(m.meeting_label)}${m.status_label && !/^expected/i.test(m.meeting_label || "") ? `: ${esc(m.status_label)}` : ""}${m.proxy_url ? src(m.proxy_url, "proxy") : ""}</li>`).join("")}</ul>` : ""}`;
-  wireCompanyLinks(document.getElementById("tab-upcoming"));
+    <nav class="up-jump" aria-label="On this page">${parts.map(([id, t, r]) => `<a href="#${id}" class="chip">${esc(t)} <span class="ticker">${r.length}</span></a>`).join("")}</nav>
+    ${upSection("up-ballots", "AI proposals on upcoming ballots", "AI shareholder proposals on a ballot that is out, soonest meeting first.", ["Meeting", "Company", "Proposal", "Source"], ballotRows)}
+    ${upSection("up-vote", "Voting deadlines", "The last day to vote. If you hold through a bank or broker, its voting form gives your deadline.", H, vote)}
+    ${upSection("up-file", "Filing deadlines", `The last day to submit a proposal for each company's next annual meeting. <a href="#planner">Plan an engagement</a>.`, H, dl, 8)}
+    ${upSection("up-other", "Other upcoming meetings", "Annual meetings with no AI proposal on the ballot, or whose ballot is not out yet.", ["Meeting", "Company", "Status", "Source"], otherRows)}`;
+  const tab = document.getElementById("tab-upcoming");
+  // The jump links scroll within the page; they must not change the tab's address.
+  tab.querySelectorAll(".up-jump a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); const t = document.getElementById(a.getAttribute("href").slice(1)); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }));
+  wireCompanyLinks(tab);
 }
 
 // Earlier AI votes at a company: only proposals with a vote-results filing and a meeting date (the same
@@ -840,6 +854,15 @@ function renderPeople() {
       : `No one has added themselves as open to meeting yet. <a href="#planner">Plan an engagement</a>, post it, and choose "Let other investors reach you". Everyone listed here is from public sources, and may not use this site.`;
     const rows = people.filter((p) => (who === "all" || p.posted) && (!q || [p.name, p.org_name, p.title, p.ai_focus].join(" ").toLowerCase().includes(q)));
     const box = document.getElementById("people-table");
+    // Like the investor and company profiles, the tab opens on its search box alone; the table appears once you
+    // search or ask for people open to meeting (user feedback, 2026-12-14: "just a search box … no list underneath").
+    if (!q && who === "all") {
+      box.innerHTML = "";
+      box.hidden = true;
+      document.getElementById("people-count").textContent = "";
+      return;
+    }
+    box.hidden = false;
     box.innerHTML = sortableTable(cols, rows, sort);
     wireSort(box, sort, draw);
     document.getElementById("people-count").textContent = `${plural(rows.length, "person", "people")}${q || who !== "all" ? ` of ${people.length}` : ""}.`;
