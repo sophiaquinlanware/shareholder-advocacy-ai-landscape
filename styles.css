@@ -1776,6 +1776,52 @@ p.bd-oneline { max-width: none; }
 /* Proofread 2026-12-04: links in lab text sit in the sentence (no extra gap) and may wrap. */
 .lab-fig .src { margin-left: 0; white-space: normal; }
 .lab-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+/* Visual lab, portfolio overlay (lab-portfolio.js; docs/plans/2026-12-14-lab-portfolio-overlay.md). One holder at a
+   time; every mark one solid colour: the blue and its tints, the trace orange for a selection. */
+.lab-port { margin-top: var(--s-5); }
+.lab-port-ctl, .lab-port-thr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 var(--s-3); font-size: 14px; }
+.lab-port-ctl label, .lab-port-thr label { font: var(--label); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+.lab-port-ctl select { font: 14px var(--sans); padding: 6px 8px; border: 1px solid var(--control-edge); border-radius: var(--radius); background: var(--bg); color: var(--ink); max-width: 100%; }
+.lab-port-thr input[type="range"] { width: 220px; max-width: 60vw; accent-color: var(--blue); }
+.lab-port-thr output { font-variant-numeric: tabular-nums; }
+.lab-reach-dot { fill: var(--blue); }
+.lab-reach-hollow { fill: var(--bg); stroke: var(--blue); stroke-width: 1.6; }
+.lab-reach-row.on .lab-reach-dot { fill: #e8590c; }
+.lab-reach-row.on .lab-reach-hollow { fill: var(--bg); stroke: #e8590c; }
+.lab-reach-row.on text { fill: #e8590c; }
+.lab-thr-line { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.lab-s3 { background: var(--blue); }
+.lab-s2 { background: var(--blue-mid); }
+.lab-s1 { background: var(--blue-light); }
+.lab-tierhead { font: 11px var(--sans); text-transform: uppercase; letter-spacing: .06em; fill: var(--ink-soft); }
+.lab-flow-bar { fill: var(--blue); }
+.lab-link { fill: none; opacity: .55; transition: opacity var(--dur-micro); }
+.lab-link.on { stroke: #e8590c; opacity: .95; }
+.lab-link.off { opacity: .07; }
+.lab-node { cursor: pointer; }
+.lab-node:focus { outline: none; }
+.lab-node:focus-visible text, .lab-node:hover text { text-decoration: underline; }
+.lab-node.on > text:first-child { fill: #e8590c; }
+.lab-node.on .lab-flow-bar { fill: #e8590c; }
+.lab-flow-status { min-height: 3em; font-size: 13px; }
+.lab-cellbar { display: block; width: 100%; max-width: 180px; height: 8px; margin: 2px 0 4px; }
+.lab-cellbar rect { fill: var(--blue); }
+.lab-cellbar .lab-cellbar-bg { fill: var(--accent-soft); }
+.lab-cellbar.lab-cb-mid rect:not(.lab-cellbar-bg) { fill: var(--blue-mid); }
+.lab-cellbar.lab-cb-soft rect:not(.lab-cellbar-bg) { fill: var(--blue-light); }
+.lab-cell { display: block; }
+.lab-layers-t td, .lab-levers-t td, .lab-layers-t th, .lab-levers-t th { vertical-align: top; }
+.lab-layers-t .ticker, .lab-levers-t .ticker { display: block; font-size: 12px; }
+.lab-layers-t tbody th, .lab-levers-t tbody th { font: 400 14px/1.4 var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink); min-width: 160px; }
+.lab-fp { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 10px 0; }
+.lab-fp figure { margin: 0; }
+.lab-fp figcaption { font-size: 13px; }
+.lab-fp figcaption strong { display: block; font-size: 15px; font-weight: 500; }
+.lab-fp-list { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13px; display: grid; gap: 8px; }
+.lab-fp-list li { display: grid; grid-template-columns: 1fr; }
+.lab-fp-list .ticker { font-size: 12px; }
+.lab-scroll-hint { display: none; font-size: 13px; color: var(--ink-soft); }
+@media (max-width: 640px) { .lab-cellbar { max-width: none; } .lab-scroll-hint { display: block; margin: 4px 0 0; } }
 .lab-chord-side { padding-top: 8px; }
 @media (max-width: 640px) {
   .lab-small .tick text, .lab-small .lab-direct { font-size: 16px; }

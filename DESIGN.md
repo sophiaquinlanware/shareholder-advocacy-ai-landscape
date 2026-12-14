@@ -355,3 +355,8 @@ Loading an investor's holdings marks that investor's node in the network. It get
 - **Clicked tabs (owner, 2026-12-14):** a clicked tab shows only the selected look (blue top line); keyboard focus underlines the label instead of drawing a box.
 - **Masthead (owner, 2026-12-14):** the title alone; the tagline and "SEC filings checked" line are gone (Principles says what the site is for, and every page's foot lists when each dataset was last checked). The faint foothills are 60% of their old height, about the height of the "Ask the site's data" bar, and the mesh keeps only the nine drag points on the main mountain: no foothill dots or lines.
 - **Section tabs (owner, 2026-12-14):** a clicked section tab shows its underline only, no box.
+
+## Visual lab: portfolio overlay (2026-12-14)
+
+Five figures under "Portfolio overlay" at the end of the Visual lab (`lab-portfolio.js`; plan docs/plans/2026-12-14-lab-portfolio-overlay.md), driven by one Holder picker (default CalPERS). Every figure keeps the lab's pattern of title, sub, note and source, and every note ends "Computed by this site, not a forecast, not advice." Marks are one solid colour each: the blue for values and strong ties, `--blue-mid` and `--blue-light` for moderate and minor ties and secondary bars, the trace orange #e8590c for the chosen holder and a traced company or lab. Small in-cell bars are SVG rects, so no inline styles. The threshold line is dashed `--ink`. The two tables use `as-cards` on phones. The chain figure scrolls sideways on phones like the other lab SVGs, with a one-line hint.
+

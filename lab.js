@@ -1,7 +1,8 @@
 // Visual lab (owner, 2026-12-03: "make a new tab where you just run different visuals"). Experimental figures on how
 // the AI landscape is changing, where power sits and where oversight is missing. Data: data/lab.json, built by
 // scripts/build_lab.py from FRED, Epoch AI and this site's own records; data/pathways.json for lab owners.
-// Every figure carries its own title, count, dates, key and source, so a screenshot stands alone.
+// Every figure carries its own title, count, dates, key and source, so a screenshot stands alone. The portfolio
+// overlay figures at the end are drawn by lab-portfolio.js.
 (function () {
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const SITE = "© 2026 Sophia Ware, Shareholder advocacy towards responsible AI, sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape";
@@ -31,6 +32,11 @@
         <li><a href="#lab-frontier">Who trains the largest models</a></li>
         <li><a href="#lab-chord">Where the sourced ties run</a></li>
         <li><a href="#lab-waffle">The Big Three's stake and the vote</a></li>
+        <li><a href="#lab-reach">Portfolio overlay: how much of each holder sits in the AI value chain</a></li>
+        <li><a href="#lab-chain">One holder's positions and the frontier labs they are tied to</a></li>
+        <li><a href="#lab-layers">Three layers by Risks of AI area: context, framework, overlay</a></li>
+        <li><a href="#lab-footprint">Ownership share of reported energy, water and emissions</a></li>
+        <li><a href="#lab-levers">What the records show about a holder's say at each company</a></li>
       </ol></nav>
       <figure class="fig lab-fig" id="lab-terrain"></figure>
       <figure class="fig lab-fig" id="lab-credit"></figure>
@@ -425,6 +431,8 @@
     } catch (e) { el.innerHTML = `<p class="status-note">The Visual lab's data could not be loaded.</p>`; return; }
     shell(el);
     [terrain, credit, horizon, frontier, chord, waffle].forEach((f) => { try { f(); } catch (e) { console.error("Visual lab:", f.name, e); } });
+    // Portfolio overlay (lab-portfolio.js): the same helpers, so its figures read like these.
+    if (window.LABPORT) await window.LABPORT.draw(el, { esc, src, a, css });
   }
   document.addEventListener("tabshown", (e) => { if (e.detail && e.detail.panel && e.detail.panel.id === "tab-lab") (window.d3 ? draw() : document.getElementById("d3js").addEventListener("load", draw, { once: true })); });
   document.addEventListener("siteready", () => { if (location.hash === "#lab") draw(); });

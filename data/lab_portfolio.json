@@ -1,0 +1,5933 @@
+{
+ "about": "Built by scripts/build_lab_portfolio.py from data/ for the Visual lab's portfolio overlay; do not edit. Computed by this site; not a forecast and not advice.",
+ "built": "2026-12-14",
+ "as_of_quarter": "2026Q3",
+ "holdings_note": "Positions in the companies under US proxy rules, from each investor's latest Form 13F (US equity holdings of managers over $100 million), plus Norges Bank's own published holdings. A 13F shows the manager's holdings, not who can file a proposal; pct_of_portfolio is the share of that 13F's reported value.",
+ "tiers": [
+  {
+   "id": "chips",
+   "label": "Chips and hardware",
+   "order": 1
+  },
+  {
+   "id": "datacenters",
+   "label": "Data centers and power",
+   "order": 2
+  },
+  {
+   "id": "compute",
+   "label": "Cloud and model platforms",
+   "order": 3
+  },
+  {
+   "id": "labs",
+   "label": "Frontier labs",
+   "order": 4
+  },
+  {
+   "id": "capital",
+   "label": "Strategic investors",
+   "order": 5
+  },
+  {
+   "id": "deployers",
+   "label": "Consumer and business products",
+   "order": 6
+  }
+ ],
+ "labs": [
+  {
+   "id": "openai",
+   "name": "OpenAI",
+   "status": "private"
+  },
+  {
+   "id": "anthropic",
+   "name": "Anthropic",
+   "status": "public"
+  },
+  {
+   "id": "xai",
+   "name": "xAI",
+   "status": "in-house"
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral AI",
+   "status": "private"
+  },
+  {
+   "id": "ssi",
+   "name": "Safe Superintelligence (SSI)",
+   "status": "private"
+  },
+  {
+   "id": "thinking-machines",
+   "name": "Thinking Machines Lab",
+   "status": "private"
+  },
+  {
+   "id": "reflection",
+   "name": "Reflection AI",
+   "status": "private"
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere",
+   "status": "private"
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "status": "private"
+  },
+  {
+   "id": "gdm",
+   "name": "Google DeepMind",
+   "status": "in-house"
+  },
+  {
+   "id": "msl",
+   "name": "Meta Superintelligence Labs (incl. FAIR)",
+   "status": "in-house"
+  },
+  {
+   "id": "msai",
+   "name": "Microsoft AI (MAI Superintelligence Team)",
+   "status": "in-house"
+  },
+  {
+   "id": "amazon-agi",
+   "name": "Amazon AGI / Nova",
+   "status": "in-house"
+  }
+ ],
+ "areas": [
+  {
+   "id": "frontier-safety",
+   "label": "AI safety and alignment of frontier models",
+   "effects": 13,
+   "evidence": 36,
+   "rules_binding": 15,
+   "rules_other": 7,
+   "formal_asks": 0,
+   "recurring_asks": 0,
+   "lab_asks": 9
+  },
+  {
+   "id": "physical-footprint",
+   "label": "Data centers and the physical footprint",
+   "effects": 6,
+   "evidence": 13,
+   "rules_binding": 11,
+   "rules_other": 3,
+   "formal_asks": 11,
+   "recurring_asks": 3,
+   "lab_asks": 0
+  },
+  {
+   "id": "people-using-ai",
+   "label": "User harms and misuse",
+   "effects": 5,
+   "evidence": 10,
+   "rules_binding": 12,
+   "rules_other": 1,
+   "formal_asks": 7,
+   "recurring_asks": 4,
+   "lab_asks": 0
+  },
+  {
+   "id": "customer-use",
+   "label": "High-risk deployment: military, surveillance and fossil fuels",
+   "effects": 4,
+   "evidence": 8,
+   "rules_binding": 5,
+   "rules_other": 2,
+   "formal_asks": 8,
+   "recurring_asks": 2,
+   "lab_asks": 0
+  },
+  {
+   "id": "work-economy",
+   "label": "Work and the economy",
+   "effects": 5,
+   "evidence": 9,
+   "rules_binding": 4,
+   "rules_other": 3,
+   "formal_asks": 7,
+   "recurring_asks": 1,
+   "lab_asks": 0
+  },
+  {
+   "id": "information-democracy",
+   "label": "Information ecosystem and democracy",
+   "effects": 4,
+   "evidence": 4,
+   "rules_binding": 5,
+   "rules_other": 0,
+   "formal_asks": 6,
+   "recurring_asks": 1,
+   "lab_asks": 0
+  },
+  {
+   "id": "governance-accountability",
+   "label": "Corporate governance at AI developers and deployers",
+   "effects": 4,
+   "evidence": 5,
+   "rules_binding": 4,
+   "rules_other": 5,
+   "formal_asks": 5,
+   "recurring_asks": 1,
+   "lab_asks": 0
+  }
+ ],
+ "companies": {
+  "AAPL": {
+   "name": "Apple",
+   "id": "apple",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock. Vanguard (9.6%) and BlackRock (7.1%) are the largest holders.",
+   "deadline": "2026-09-10",
+   "labs": {
+    "openai": [
+     2,
+     "distribution partner"
+    ],
+    "gdm": [
+     2,
+     "revenue share/commercial agreement"
+    ]
+   },
+   "areas": {
+    "governance-accountability": 1,
+    "people-using-ai": 1,
+    "physical-footprint": 1
+   },
+   "proposals": 3,
+   "voted": 2,
+   "support_mean": 23.2,
+   "footprint": {
+    "report": "Apple Environmental Progress Report 2026 (covering fiscal year 2025)",
+    "report_url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+    "period": "Fiscal year 2025, September 29, 2024 through September 27, 2025",
+    "notes": "Electricity 6,900 mkWh rounded as printed (equals 6.9 TWh; not converted in value field). Apple reports water withdrawal (1,800; discharge 900 also printed), no consumption figure given. Scope 1 identical 55,200 across all years as printed (Apple's own table). Scope 2 market-based 1,100 is purchased steam/heating/cooling only; electricity row is 0.",
+    "electricity": {
+     "value": 6900000,
+     "unit": "MWh",
+     "reported": "6,900 million kWh",
+     "scope": "corporate operations: worldwide occupied properties (offices, retail, data centers); excludes supply chain and product use",
+     "quote": "Electricity Consumption 6,900 Million kilowatt hours (mkWh) Worldwide occupied properties / Apple Internal Protocol",
+     "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+     "page": "p.101 (Apex verification table)"
+    },
+    "water": {
+     "value": 6813.741,
+     "unit": "ML",
+     "reported": "1,800 million gallons",
+     "measure": "withdrawal",
+     "scope": "corporate facilities, worldwide occupied properties",
+     "quote": "Water Withdrawal 1,800 Million gallons",
+     "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+     "page": "p.101 (Apex verification table); p.81 Resources table 'Corporate facilities Total' 1,796"
+    },
+    "scope1": {
+     "value": 55200,
+     "unit": "tCO2e",
+     "reported": "55,200 tCO2e",
+     "quote": "Scope 1 55,200 55,200 55,200 55,200 55,200",
+     "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+     "page": "p.76, Greenhouse gas emissions table (fiscal 2025..2021)"
+    },
+    "scope2_market": {
+     "value": 1100,
+     "unit": "tCO2e",
+     "reported": "1,100 tCO2e",
+     "quote": "Scope 2 (market-based) 1,100 3,300 3,400 3,000 2,780",
+     "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+     "page": "p.76, Greenhouse gas emissions table (fiscal 2025..2021)"
+    }
+   }
+  },
+  "ADBE": {
+   "name": "Adobe",
+   "id": "adobe",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; Vanguard (10.17%) and BlackRock (9.31%) are the largest. Vanguard reported shared voting power over 4.2 million of its 41.5 million shares.",
+   "deadline": "2026-10-30",
+   "labs": {},
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null
+  },
+  "AMD": {
+   "name": "AMD",
+   "id": "amd",
+   "tier": "chips",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; Vanguard (8.8%) and BlackRock (7.7%) are the largest.",
+   "deadline": "2026-11-27",
+   "labs": {
+    "openai": [
+     3,
+     "chip supplier"
+    ],
+    "thinking-machines": [
+     1,
+     "equity stake"
+    ],
+    "cohere": [
+     1,
+     "equity stake"
+    ],
+    "msl": [
+     2,
+     "chip supplier"
+    ]
+   },
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null
+  },
+  "AMZN": {
+   "name": "Amazon",
+   "id": "amazon",
+   "tier": "compute",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock. Bezos holds 8.8%; no controlling holder.",
+   "deadline": "2026-12-10",
+   "labs": {
+    "anthropic": [
+     3,
+     "equity stake"
+    ],
+    "openai": [
+     3,
+     "equity stake"
+    ],
+    "amazon-agi": [
+     3,
+     "parent company"
+    ]
+   },
+   "areas": {
+    "customer-use": 5,
+    "governance-accountability": 2,
+    "physical-footprint": 2,
+    "work-economy": 1
+   },
+   "proposals": 10,
+   "voted": 8,
+   "support_mean": 20.8,
+   "footprint": {
+    "report": "2025 Amazon Sustainability Report",
+    "report_url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+    "period": "Calendar year 2025 (January 1 - December 31, 2025)",
+    "notes": "Report gives no total electricity consumption in MWh/TWh (only carbon-free energy production 131,000 GWh and a percent matched); searched full text of PDF. No whole-company water consumption figure; only data-center withdrawal. Values in million metric tons, 2 decimals, as printed; not converted. Scope 2 table row is not labelled market-based itself; page 8 footnote states 2025 carbon footprint calculated using market-based method. Did not check CDP response or AWS summary PDF.",
+    "water": {
+     "value": 9400.0,
+     "unit": "ML",
+     "reported": "9.4 billion liters",
+     "measure": "withdrawal",
+     "scope": "data centers only (leased, owned, shared); NOT whole company and NOT consumption",
+     "quote": "In 2025, Amazon’s global leased, owned, and shared data centers withdrew 9.4 billion liters of water.",
+     "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+     "page": "p.14"
+    },
+    "scope1": {
+     "value": 15370000.0,
+     "unit": "tCO2e",
+     "reported": "15.37 MMT CO2e",
+     "quote": "Emissions from Direct Operations (Scope 1)* 5.76 9.62 12.11 13.02 14.22 15.13 15.37",
+     "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+     "page": "p.46, Data Tables (columns 2019-2025)"
+    },
+    "scope2_market": {
+     "value": 3740000.0,
+     "unit": "tCO2e",
+     "reported": "3.74 MMT CO2e",
+     "quote": "Emissions from Purchased Electricity (Scope 2) 5.50 5.27 4.07 3.06 2.76 2.80 3.74",
+     "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+     "page": "p.46, Data Tables (columns 2019-2025); p.8 footnote says 2025 emissions use a market-based method"
+    }
+   }
+  },
+  "AVGO": {
+   "name": "Broadcom",
+   "id": "broadcom",
+   "tier": "chips",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; Vanguard (9.9%) and BlackRock (7.3%) are the largest.",
+   "deadline": "2026-11-02",
+   "labs": {
+    "openai": [
+     3,
+     "chip supplier"
+    ],
+    "anthropic": [
+     2,
+     "chip supplier"
+    ],
+    "gdm": [
+     2,
+     "chip supplier"
+    ]
+   },
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null
+  },
+  "AXON": {
+   "name": "Axon Enterprise",
+   "id": "axon-enterprise",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; Vanguard (11.6%, from an October 2025 filing before an internal realignment) and BlackRock (9.3%) are the largest, and CEO Patrick Smith holds 3.5%. Directors are elected every year.",
+   "deadline": "2026-12-17",
+   "labs": {},
+   "areas": {
+    "customer-use": 1
+   },
+   "proposals": 1,
+   "voted": 1,
+   "support_mean": 13.7
+  },
+  "CMCSA": {
+   "name": "Comcast",
+   "id": "comcast",
+   "tier": "deployers",
+   "route": "narrowing",
+   "control": "Large holder",
+   "control_text": "Class B shares carry 15 votes each and Class A shares 0.07949 votes each. Brian L. Roberts owns all Class B shares, which hold 33 1/3% of voting power, a share the charter generally protects from dilution. Vanguard holds 10.0% of Class A.",
+   "deadline": "2026-12-25",
+   "labs": {},
+   "areas": {
+    "governance-accountability": 1
+   },
+   "proposals": 1,
+   "voted": 0,
+   "support_mean": null
+  },
+  "CRM": {
+   "name": "Salesforce",
+   "id": "salesforce",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; Vanguard (10.2%), BlackRock (8.9%) and State Street (6.0%) are the largest. Vanguard reported shared voting power over only 1.27 million shares.",
+   "deadline": "2026-12-17",
+   "labs": {
+    "anthropic": [
+     1,
+     "distribution partner"
+    ],
+    "mistral": [
+     1,
+     "equity stake"
+    ],
+    "cohere": [
+     1,
+     "equity stake"
+    ]
+   },
+   "areas": {
+    "governance-accountability": 1,
+    "customer-use": 1
+   },
+   "proposals": 2,
+   "voted": 0,
+   "support_mean": null
+  },
+  "CRWV": {
+   "name": "CoreWeave",
+   "id": "coreweave",
+   "tier": "compute",
+   "route": "narrowing",
+   "control": "Founder control",
+   "control_text": "Class B shares carry 10 votes each. As of April 15, 2026, Intrator holds 38.70% of voting power, Venturo 20.30% and McBee 14.59%; directors and officers as a group hold 72.32%.",
+   "deadline": "2026-12-23",
+   "labs": {
+    "openai": [
+     2,
+     "cloud/compute provider"
+    ],
+    "msl": [
+     2,
+     "cloud/compute provider"
+    ]
+   },
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null
+  },
+  "CSCO": {
+   "name": "Cisco Systems",
+   "id": "cisco-systems",
+   "tier": "chips",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; BlackRock (8.9%), Vanguard Capital Management (7.2%) and State Street (5.0%) are the largest holders. Directors are elected every year.",
+   "deadline": "2027-07-01",
+   "labs": {
+    "xai": [
+     1,
+     "equity stake"
+    ],
+    "thinking-machines": [
+     1,
+     "equity stake"
+    ]
+   },
+   "areas": {
+    "customer-use": 1
+   },
+   "proposals": 1,
+   "voted": 0,
+   "support_mean": null
+  },
+  "DIS": {
+   "name": "Walt Disney",
+   "id": "walt-disney",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; Vanguard (8.5%) and BlackRock (6.9%) are the largest.",
+   "deadline": "2026-09-24",
+   "labs": {},
+   "areas": {
+    "governance-accountability": 1
+   },
+   "proposals": 1,
+   "voted": 0,
+   "support_mean": null
+  },
+  "DLR": {
+   "name": "Digital Realty Trust",
+   "id": "digital-realty-trust",
+   "tier": "datacenters",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of common stock, one vote per share. No controlling holder; BlackRock (11.1%), Cohen & Steers (8.0%), Norges Bank (6.3%) and State Street (5.9%) are the largest.",
+   "deadline": "2026-12-18",
+   "labs": {},
+   "areas": {
+    "physical-footprint": 2
+   },
+   "proposals": 2,
+   "voted": 2,
+   "support_mean": 16.4,
+   "footprint": {
+    "report": "Digital Realty 2025 Impact Report (Appendix: Environmental Data; Cventure assurance statement)",
+    "report_url": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf",
+    "period": "Calendar year 2025 (CY2025)",
+    "notes": "Investor-site static-files URL returned HTTP 403 (access denied) to automated fetch, so did not retry; report PDF found via link on digitalrealty.com impact-report page and downloaded from go2.digitalrealty.com. Footnote 2 on p.91: Scope 1 net 44,533 after 7,689 offsets retired (net not used). Scope 1 value printed in table as 52,222 (footnote markers in label).",
+    "electricity": {
+     "value": 12805833,
+     "unit": "MWh",
+     "reported": "12,805,833 MWh",
+     "scope": "managed and operational sites (data coverage per footnote 1); excludes district energy and fuels",
+     "quote": "Electricity 12,805,833 11,334,066 11,053,822",
+     "url": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf",
+     "page": "p.91, Appendix Environmental Data (columns 2025, 2024, 2023)"
+    },
+    "water": {
+     "value": 5828.236,
+     "unit": "ML",
+     "reported": "1,539,657 kGal",
+     "measure": "consumption (as labelled in assurance statement; data table p.92 labels the same figure 'Total Water' broken out by supply source, potable and non-potable)",
+     "scope": "managed and operational sites",
+     "quote": "Total Water Consumption 1,539,657 kGal",
+     "url": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf",
+     "page": "p.96 (Cventure Table 2); p.92 data table row 'Total Water 1,539,657' by source"
+    },
+    "scope1": {
+     "value": 52222,
+     "unit": "tCO2e",
+     "reported": "52,222 tCO2e",
+     "quote": "Scope 1 52,222 52,222",
+     "url": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf",
+     "page": "p.95, Cventure Table 1 CY2025 GHG inventory (location-based and market-based columns)"
+    },
+    "scope2_market": {
+     "value": 463239,
+     "unit": "tCO2e",
+     "reported": "463,239 tCO2e",
+     "quote": "Scope 2: market-based 463,239 948,175 1,547,989",
+     "url": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf",
+     "page": "p.91, Appendix Environmental Data (columns 2025, 2024, 2023)"
+    }
+   }
+  },
+  "GOOGL": {
+   "name": "Alphabet",
+   "id": "alphabet",
+   "tier": "compute",
+   "route": "narrowing",
+   "control": "Founder control",
+   "control_text": "Class B shares carry 10 votes each. Page and Brin together hold about 52.7% of voting power.",
+   "deadline": "2026-12-25",
+   "labs": {
+    "gdm": [
+     3,
+     "parent company"
+    ],
+    "anthropic": [
+     3,
+     "equity stake"
+    ],
+    "ssi": [
+     2,
+     "cloud/compute provider"
+    ],
+    "thinking-machines": [
+     2,
+     "cloud/compute provider"
+    ],
+    "openai": [
+     1,
+     "cloud/compute provider"
+    ],
+    "msl": [
+     2,
+     "cloud/compute provider"
+    ]
+   },
+   "areas": {
+    "physical-footprint": 4,
+    "people-using-ai": 7,
+    "governance-accountability": 4,
+    "information-democracy": 2,
+    "customer-use": 1
+   },
+   "proposals": 18,
+   "voted": 17,
+   "support_mean": 10.0,
+   "footprint": {
+    "report": "Google 2026 Environmental Report (data tables; Alphabet-level metrics)",
+    "report_url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+    "period": "Calendar year 2025 (FY2025, year ended December 31, 2025)",
+    "notes": "PDF page numbers are PDF page index. Market-based Scope 2 as reported (includes limited use of marketplace GCs per report text). Scope 1+2 market-based row 2,901,100 also in table. Report text rounds water to 10.9 billion gallons elsewhere; table figure used.",
+    "electricity": {
+     "value": 43586600,
+     "unit": "MWh",
+     "reported": "43,586,600 MWh",
+     "scope": "whole company: data centers 42,415,800 MWh plus offices and other facilities 1,170,800 MWh",
+     "quote": "Total electricity consumption 214 MWh 18,058,300 21,586,400 24,994,000 31,713,900 43,586,600",
+     "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+     "page": "p.93, Environmental metrics data tables (Energy)"
+    },
+    "water": {
+     "value": 41143.641,
+     "unit": "ML",
+     "reported": "10,869 million gallons",
+     "measure": "consumption",
+     "scope": "offices and Google-owned/operated data centers; excludes seawater and brackish water per report",
+     "quote": "Water consumption Million gallons 4,562 5,565 6,352 8,135 10,869",
+     "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+     "page": "p.96, Global operational water use"
+    },
+    "scope1": {
+     "value": 86100,
+     "unit": "tCO2e",
+     "reported": "86,100 tCO2e",
+     "quote": "Scope 1 tCO2e 65,300 50,200 57,600 89,400 75,100 71,700 86,100",
+     "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+     "page": "p.90, GHG emissions table (columns 2019-2025)"
+    },
+    "scope2_market": {
+     "value": 2815000,
+     "unit": "tCO2e",
+     "reported": "2,815,000 tCO2e",
+     "quote": "Scope 2 (market-based) tCO2e 788,200 921,200 1,769,400 2,430,200 3,288,000 2,898,600 2,815,000",
+     "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+     "page": "p.90, GHG emissions table (columns 2019-2025)"
+    }
+   }
+  },
+  "IBM": {
+   "name": "IBM",
+   "id": "ibm",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of voting stock (common), one vote per share. No controlling holder; Vanguard (10.03%), BlackRock (8.3%) and State Street (6.03%) are the largest, as of December 31, 2025. Vanguard reported no sole voting power and shared voting power over 1.09 million shares.",
+   "deadline": "2026-11-10",
+   "labs": {},
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null
+  },
+  "INTU": {
+   "name": "Intuit",
+   "id": "intuit",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; BlackRock (8.84%) and Vanguard Capital Management (7.87%) are the largest. Founder Scott Cook holds 2.13% through trusts.",
+   "deadline": "2027-07-28",
+   "labs": {},
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null
+  },
+  "META": {
+   "name": "Meta",
+   "id": "meta-platforms",
+   "tier": "labs",
+   "route": "narrowing",
+   "control": "Founder control",
+   "control_text": "Class B shares carry 10 votes each. Zuckerberg holds 60.8% of voting power, and Meta is a 'controlled company' under Nasdaq rules.",
+   "deadline": "2026-12-17",
+   "labs": {
+    "msl": [
+     3,
+     "parent company"
+    ]
+   },
+   "areas": {
+    "people-using-ai": 7,
+    "information-democracy": 1,
+    "physical-footprint": 2
+   },
+   "proposals": 10,
+   "voted": 10,
+   "support_mean": 9.5,
+   "footprint": {
+    "report": "2026 Meta Sustainability Report (Appendix data tables)",
+    "report_url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+    "period": "Calendar year 2025",
+    "notes": "Columns 2021-2025. Scope 2 row is in the 'with contractual instruments applied' table (market-based); location-based table is separate. Meta restated 2024 Scope 2 to 7,876 in this report (earlier report/data index showed 1,358), so do not mix editions. Scope 1 methodology changed from FY2025 per table footnote. Location-based total GHG in same appendix. Water in million gallons; water 'estimated water used to generate electricity' is a separate indirect metric not used. The separate 2026 environmental data index page was HTML; not parsed.",
+    "electricity": {
+     "value": 24849122,
+     "unit": "MWh",
+     "reported": "24,849,122 MWh",
+     "scope": "whole company (data centers 24,523,035 MWh of total)",
+     "quote": "Total electricity consumption 9,420,839 11,508,131 15,325,314 18,423,634 24,849,122",
+     "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+     "page": "p.74, Appendix 2.1 Electricity"
+    },
+    "water": {
+     "value": 2990.475,
+     "unit": "ML",
+     "reported": "790 million gallons",
+     "measure": "consumption",
+     "scope": "by facility table (operational data centers and offices as per Meta methodology)",
+     "quote": "Total water consumption 679 697 813 825 790",
+     "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+     "page": "p.76, Appendix 3.2 Water consumption"
+    },
+    "scope1": {
+     "value": 33555,
+     "unit": "tCO2e",
+     "reported": "33,555 tCO2e",
+     "quote": "Scope 1 55,173 66,943 48,963 47,242 33,555",
+     "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+     "page": "p.71, Appendix 1.1 (emissions with contractual instruments applied)"
+    },
+    "scope2_market": {
+     "value": 10861,
+     "unit": "tCO2e",
+     "reported": "10,861 tCO2e",
+     "quote": "Scope 2 5,561 5,131 5,912 7,876 10,861",
+     "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+     "page": "p.71, Appendix 1.1 (emissions with contractual instruments applied = market-based)"
+    }
+   }
+  },
+  "MSFT": {
+   "name": "Microsoft",
+   "id": "microsoft",
+   "tier": "compute",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock. No controlling holder; Vanguard (7.5%) and BlackRock (7.3%) are the largest.",
+   "deadline": "2027-06-24",
+   "labs": {
+    "openai": [
+     3,
+     "equity stake"
+    ],
+    "anthropic": [
+     2,
+     "equity stake"
+    ],
+    "mistral": [
+     2,
+     "revenue share/commercial agreement"
+    ],
+    "msai": [
+     3,
+     "parent company"
+    ]
+   },
+   "areas": {
+    "physical-footprint": 5,
+    "information-democracy": 2,
+    "customer-use": 4,
+    "people-using-ai": 1
+   },
+   "proposals": 12,
+   "voted": 12,
+   "support_mean": 18.7,
+   "footprint": {
+    "report": "2026 Environmental Data Fact Sheet (companion to the 2026 Environmental Sustainability Report)",
+    "report_url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+    "period": "FY25, fiscal year ended June 30, 2025",
+    "notes": "Fact sheet FY columns FY20..FY25; FY25 is the last number in each quoted row. Water figures restated across years in this edition. Scope 2 market-based jumped because spot unbundled EACs discontinued Feb 2025 (per fact sheet footnote). Also in table: total water withdrawals 13,266 ML. Report PDF not separately read.",
+    "electricity": {
+     "value": 37026353,
+     "unit": "MWh",
+     "reported": "37,026,353 MWh",
+     "scope": "whole company (electricity row; FY25 is last column)",
+     "quote": "Electricity 10,770,714 13,621,517 18,153,454 23,567,502 29,829,540 37,026,353",
+     "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+     "page": "p.6, Table 5 (energy consumption within the organization, MWh)"
+    },
+    "water": {
+     "value": 8170,
+     "unit": "ML",
+     "reported": "8,170 ML",
+     "measure": "consumption",
+     "scope": "whole company",
+     "quote": "Total water consumption4 3,990 4,794 5,329 5,818 6,693 8,170",
+     "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+     "page": "p.7, Table 8 (water and effluents, ML)"
+    },
+    "scope1": {
+     "value": 170887,
+     "unit": "tCO2e",
+     "reported": "170,887 tCO2e",
+     "quote": "Scope 1 118,100 123,704 139,413 144,960 143,510 170,887",
+     "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+     "page": "p.3, Table 1A"
+    },
+    "scope2_market": {
+     "value": 2707428,
+     "unit": "tCO2e",
+     "reported": "2,707,428 tCO2e",
+     "quote": "Market-based 456,119 429,405 288,029 393,134 259,090 2,707,428",
+     "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+     "page": "p.3, Table 1A"
+    }
+   }
+  },
+  "MSI": {
+   "name": "Motorola Solutions",
+   "id": "motorola-solutions",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; Vanguard (13.34%) and BlackRock (8.02%) are the largest holders. Directors are elected every year.",
+   "deadline": "2026-12-03",
+   "labs": {},
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null
+  },
+  "NFLX": {
+   "name": "Netflix",
+   "id": "netflix",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; Vanguard (8.65%), BlackRock (7.34%) and FMR (5.29%) are the largest. Reed Hastings holds under 1%.",
+   "deadline": "2026-12-17",
+   "labs": {},
+   "areas": {
+    "governance-accountability": 1
+   },
+   "proposals": 1,
+   "voted": 1,
+   "support_mean": 43.3
+  },
+  "NOW": {
+   "name": "ServiceNow",
+   "id": "servicenow",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; BlackRock (8.8%) and Vanguard (8.7%) are the largest holders. Directors are elected every year.",
+   "deadline": "2026-12-07",
+   "labs": {},
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null
+  },
+  "NVDA": {
+   "name": "Nvidia",
+   "id": "nvidia",
+   "tier": "chips",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock. Huang holds 3.6%; BlackRock (7.4%) and Vanguard (7.3%) are the largest holders.",
+   "deadline": "2027-01-12",
+   "labs": {
+    "openai": [
+     3,
+     "equity stake"
+    ],
+    "anthropic": [
+     2,
+     "equity stake"
+    ],
+    "xai": [
+     3,
+     "chip supplier"
+    ],
+    "mistral": [
+     2,
+     "chip supplier"
+    ],
+    "ssi": [
+     2,
+     "equity stake"
+    ],
+    "thinking-machines": [
+     3,
+     "chip supplier"
+    ],
+    "reflection": [
+     3,
+     "equity stake"
+    ],
+    "cohere": [
+     1,
+     "equity stake"
+    ],
+    "perplexity": [
+     1,
+     "equity stake"
+    ]
+   },
+   "areas": {
+    "physical-footprint": 1,
+    "customer-use": 1
+   },
+   "proposals": 2,
+   "voted": 1,
+   "support_mean": 17.6,
+   "footprint": {
+    "report": "NVIDIA Sustainability Report Fiscal Year 2026 (Sustainability Indicators)",
+    "report_url": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2026.pdf",
+    "period": "FY26, fiscal year ended January 25, 2026 (January 27, 2025 to January 25, 2026)",
+    "notes": "Electricity total not stated as a single row; set to null and provided purchased-renewable row separately for owner decision. Columns FY26, FY25, FY24.",
+    "water": {
+     "value": 105.531,
+     "unit": "ML",
+     "reported": "105,531 m3",
+     "measure": "consumption",
+     "scope": "NVIDIA facilities (fabless; own offices/labs/data centers); withdrawal 451,297 m3 also printed",
+     "quote": "Water consumption 105,531 141,772 134,219",
+     "url": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2026.pdf",
+     "page": "p.32, Water (m3) table"
+    },
+    "scope1": {
+     "value": 9822,
+     "unit": "tCO2e",
+     "reported": "9,822 tCO2e",
+     "quote": "Scope 1 9,822 9,047 8,887 GRI 305-1",
+     "url": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2026.pdf",
+     "page": "p.30, GHG Emissions table"
+    },
+    "scope2_market": {
+     "value": 568,
+     "unit": "tCO2e",
+     "reported": "568 tCO2e",
+     "quote": "Scope 2, market-based 568 0 40,555 GRI 305-2",
+     "url": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2026.pdf",
+     "page": "p.30, GHG Emissions table"
+    }
+   }
+  },
+  "ORCL": {
+   "name": "Oracle",
+   "id": "oracle",
+   "tier": "compute",
+   "route": "narrowing",
+   "control": "Large holder",
+   "control_text": "One class of stock, one vote per share. Lawrence J. Ellison holds 38.2% of shares as of September 21, 2026; no other holder above 5% is listed.",
+   "deadline": "2027-05-28",
+   "labs": {
+    "openai": [
+     3,
+     "cloud/compute provider"
+    ]
+   },
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null,
+   "footprint": {
+    "report": "Oracle Environmental and Social Impact FY26 Datasheet (October 2026, Version one)",
+    "report_url": "https://www.oracle.com/a/ocom/docs/social-impact-datasheet.pdf",
+    "period": "FY2026 (Oracle fiscal year; datasheet does not state end date in text; Oracle's fiscal year ends May 31)",
+    "notes": "No separate total-electricity figure in datasheet; only 'Total energy use' (includes fuel) and 'Renewable electricity use' 8,707,819 MWh FY2026. Electricity set to null. Datasheet text not checked for FY end date; the FY26 market-based Scope 2 of 4,299 is a large fall from 237,251 (location-based 2,690,440), as reported. Also looked at disclosure index page and CDP link (not read).",
+    "water": {
+     "value": 816.485,
+     "unit": "ML",
+     "reported": "816,484,842 liters",
+     "measure": "withdrawal/use (potable water use; not labelled consumption)",
+     "scope": "Oracle-owned real estate facilities and owned data centers only (footnote xiii); excludes leased/colocation cloud capacity",
+     "quote": "Potable water use [liters] 823,812,530 801,872,356 816,484,842",
+     "url": "https://www.oracle.com/a/ocom/docs/social-impact-datasheet.pdf",
+     "page": "p.4 (Water and waste)"
+    },
+    "scope1": {
+     "value": 26265,
+     "unit": "tCO2e",
+     "reported": "26,265 tCO2e",
+     "quote": "Scope 1 greenhouse gas emissions [metric tons CO2e] 15,272 29,930 27,532 26,265",
+     "url": "https://www.oracle.com/a/ocom/docs/social-impact-datasheet.pdf",
+     "page": "p.3 (GHG emissions inventory; columns CY2020, FY2024, FY2025, FY2026)"
+    },
+    "scope2_market": {
+     "value": 4299,
+     "unit": "tCO2e",
+     "reported": "4,299 tCO2e",
+     "quote": "Scope 2 | market-based [metric tons CO2e] 437,679 271,188 237,251 4,299",
+     "url": "https://www.oracle.com/a/ocom/docs/social-impact-datasheet.pdf",
+     "page": "p.3 (GHG emissions inventory; columns CY2020, FY2024, FY2025, FY2026)"
+    }
+   }
+  },
+  "PLTR": {
+   "name": "Palantir Technologies",
+   "id": "palantir-technologies",
+   "tier": "deployers",
+   "route": "narrowing",
+   "control": "Founder control",
+   "control_text": "Class A shares carry one vote and Class B shares 10 votes. Class F shares, all held in the Founder Voting Trust, carry a variable vote that brings the founders' total (Class F plus shares under the Founder Voting Agreement and Thiel's excluded shares) to 49.999999% of voting power. Directors are elected every year until the Class F shares convert, after which the board becomes classified.",
+   "deadline": "2026-12-25",
+   "labs": {},
+   "areas": {
+    "customer-use": 2
+   },
+   "proposals": 2,
+   "voted": 2,
+   "support_mean": 10.4
+  },
+  "SO": {
+   "name": "Southern Company",
+   "id": "southern-company",
+   "tier": "datacenters",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; BlackRock (6.9%) and State Street (5.7%) are the largest reported. Vanguard reported in March 2026 that after an internal realignment it no longer has beneficial ownership; its earlier filing showed 8.9%.",
+   "deadline": "2026-12-04",
+   "labs": {},
+   "areas": {
+    "physical-footprint": 1
+   },
+   "proposals": 1,
+   "voted": 1,
+   "support_mean": 9.7,
+   "footprint": {
+    "report": "Southern Company 2025 Statement of GHG Emissions (Deloitte limited assurance, Sept 22, 2026) and Southern Company Data Table (Excel)",
+    "report_url": "https://www.southerncompany.com/content/dam/southerncompany/sustainability/pdfs/southern-company-data-table.xlsx",
+    "period": "Calendar year 2025 (year ended December 31, 2025)",
+    "notes": "Electricity consumption null: Southern is a utility and reports generation, not consumption. Context only (not used): owned net generation 191,728,485 MWh and purchased net generation 18,660,613 MWh in 2025 (Data Table sheet 'Electric Operations'). Scope 1 is equity-share, mostly power generation. The old key-non-financial-metrics.pdf URL returns 404; Data Table xlsx is current and holds 2025. Quote for water is the row label; value is in the cited cell.",
+    "water": {
+     "value": 375032,
+     "unit": "ML",
+     "reported": "375,032 ML",
+     "measure": "consumption",
+     "scope": "water for thermal generation only (footnote 3-4 describe withdrawal for thermal generation)",
+     "quote": "Total water consumption (megaliters, thousand cubic meters)",
+     "url": "https://www.southerncompany.com/content/dam/southerncompany/sustainability/pdfs/southern-company-data-table.xlsx",
+     "page": "Data Table xlsx, sheet 'Water Management', cell B21 (2025 column) = 375032; also 271 million gallons/day in B20"
+    },
+    "scope1": {
+     "value": 82740887,
+     "unit": "tCO2e",
+     "reported": "82,740,887 tCO2e",
+     "quote": "Scope 1 GHG Emissions 82,740,887 156,471,219",
+     "url": "https://www.southerncompany.com/content/dam/southerncompany/sustainability/pdfs/southern-company-2025-statement-of-ghg-emissions.pdf",
+     "page": "p.2 (PDF page 2), Statement of GHG Emissions (2025 column, then 2007 base year)"
+    },
+    "scope2_market": {
+     "value": 277478,
+     "unit": "tCO2e",
+     "reported": "277,478 tCO2e",
+     "quote": "Scope 2 GHG Emissions (market-based) 277,478 187,5842",
+     "url": "https://www.southerncompany.com/content/dam/southerncompany/sustainability/pdfs/southern-company-2025-statement-of-ghg-emissions.pdf",
+     "page": "p.2 (PDF page 2), Statement of GHG Emissions (2025 column, then base year)"
+    }
+   }
+  },
+  "SPCX": {
+   "name": "SpaceX (including xAI)",
+   "id": "spacex",
+   "tier": "labs",
+   "route": "narrowing",
+   "control": "Founder control",
+   "control_text": "Class A shares carry one vote and Class B shares carry ten. Musk reported sole voting power over about 0.85 billion Class A shares and 5.57 billion Class B shares (3.92 billion held in trusts, 1.30 billion restricted and 0.35 billion under options) as of June 30, 2026. 8.25 billion Class A and 5.33 billion Class B shares were outstanding on October 15, 2026. No proxy statement yet. From these figures Musk holds about 86% to 87% of total votes (86% without the options, 87% with them; this site's calculation, mixing June 30 holdings with October 15 share counts; the filings do not state a percentage).",
+   "deadline": null,
+   "labs": {
+    "xai": [
+     3,
+     "parent company"
+    ],
+    "anthropic": [
+     1,
+     "cloud/compute provider"
+    ],
+    "reflection": [
+     3,
+     "cloud/compute provider"
+    ]
+   },
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null
+  },
+  "TSLA": {
+   "name": "Tesla",
+   "id": "tesla",
+   "tier": "capital",
+   "route": "narrowing",
+   "control": "Large holder",
+   "control_text": "One class of stock. Musk holds 19.8% beneficially.",
+   "deadline": "2027-06-21",
+   "labs": {
+    "xai": [
+     2,
+     "equity stake"
+    ]
+   },
+   "areas": {
+    "governance-accountability": 1
+   },
+   "proposals": 1,
+   "voted": 1,
+   "support_mean": 53.6
+  },
+  "VRSK": {
+   "name": "Verisk Analytics",
+   "id": "verisk-analytics",
+   "tier": "deployers",
+   "route": "open",
+   "control": "Dispersed",
+   "control_text": "One class of stock, one vote per share. No controlling holder; Vanguard (12.3%) and BlackRock (7.8%) are the largest holders. Directors are elected every year.",
+   "deadline": "2026-12-04",
+   "labs": {},
+   "areas": {
+    "people-using-ai": 1
+   },
+   "proposals": 1,
+   "voted": 0,
+   "support_mean": null
+  },
+  "WDAY": {
+   "name": "Workday",
+   "id": "workday",
+   "tier": "deployers",
+   "route": "narrowing",
+   "control": "Founder control",
+   "control_text": "Class A shares carry one vote and Class B shares 10 votes. Co-founders Bhusri and Duffield, through a voting agreement, hold about 69% of total voting power as of April 17, 2026. The board is classified: a third of directors are elected each year for three-year terms.",
+   "deadline": "2027-01-05",
+   "labs": {},
+   "areas": {},
+   "proposals": 0,
+   "voted": 0,
+   "support_mean": null
+  }
+ },
+ "holders": [
+  {
+   "id": "nbim",
+   "name": "Norges Bank Investment Management",
+   "period": "2026-06-30",
+   "not_current": false,
+   "basis": "share of NBIM total equity holdings (all markets) as of June 30, 2026; not a 13F total",
+   "source_url": "https://www.nbim.no/en/investments/all-investments/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     61847326779,
+     3.7237,
+     1.28,
+     [
+      5,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     52718798466,
+     3.1741,
+     1.24,
+     [
+      5,
+      21
+     ]
+    ],
+    [
+     "GOOGL",
+     50466058081,
+     3.0385,
+     1.17,
+     [
+      5,
+      22
+     ]
+    ],
+    [
+     "MSFT",
+     35113298063,
+     2.1141,
+     1.27,
+     [
+      5,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     31867316197,
+     1.9187,
+     1.24,
+     [
+      5,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     23402660001,
+     1.409,
+     1.3,
+     [
+      5,
+      22
+     ]
+    ],
+    [
+     "META",
+     17047898622,
+     1.0264,
+     1.19,
+     [
+      5,
+      18
+     ]
+    ],
+    [
+     "TSLA",
+     15720016270,
+     0.9465,
+     1,
+     [
+      4,
+      16
+     ]
+    ],
+    [
+     "AMD",
+     12356895031,
+     0.744,
+     1.3,
+     [
+      5,
+      22
+     ]
+    ],
+    [
+     "ORCL",
+     3256817434,
+     0.1961,
+     0.77,
+     [
+      5,
+      19
+     ]
+    ],
+    [
+     "CRWV",
+     611817235,
+     0.0368,
+     1.12,
+     [
+      4,
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "parnassus-investments",
+   "name": "Parnassus Investments",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/948669/000117266126004635/",
+   "family": "Parnassus",
+   "votes": {
+    "MSFT": {
+     "for": 8,
+     "n": 9
+    },
+    "AAPL": {
+     "for": 1,
+     "n": 2
+    },
+    "AMZN": {
+     "for": 4,
+     "n": 6
+    },
+    "NFLX": {
+     "for": 1,
+     "n": 1
+    },
+    "GOOGL": {
+     "for": 12,
+     "n": 13
+    },
+    "META": {
+     "for": 2,
+     "n": 2
+    },
+    "NVDA": {
+     "for": 1,
+     "n": 1
+    }
+   },
+   "positions": [
+    [
+     "MSFT",
+     2149953704.0,
+     6.36,
+     0.06,
+     [
+      10,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     1862960325.0,
+     5.51,
+     0.07,
+     [
+      10,
+      21
+     ]
+    ],
+    [
+     "NVDA",
+     1750078452.0,
+     5.18,
+     0.03,
+     [
+      11,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     1535824822.0,
+     4.54,
+     0.04,
+     [
+      10,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     1139902484.0,
+     3.37,
+     0.02,
+     [
+      11,
+      21
+     ]
+    ],
+    [
+     "AMD",
+     885195920.0,
+     2.62,
+     0.09,
+     [
+      10,
+      22
+     ]
+    ],
+    [
+     "AVGO",
+     848150540.0,
+     2.51,
+     0.05,
+     [
+      10,
+      22
+     ]
+    ],
+    [
+     "META",
+     678946874.0,
+     2.01,
+     0.04,
+     [
+      10,
+      18
+     ]
+    ],
+    [
+     "ORCL",
+     60298041.0,
+     0.18,
+     0.01,
+     [
+      10,
+      19
+     ]
+    ],
+    [
+     "NFLX",
+     1798017.0,
+     0.01,
+     0.0,
+     [
+      15,
+      20
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "trillium-asset-management",
+   "name": "Trillium Asset Management",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/884541/000088454126000005/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     263614856.0,
+     8.26,
+     0.0,
+     [
+      14,
+      22
+     ]
+    ],
+    [
+     "MSFT",
+     200650499.0,
+     6.29,
+     0.01,
+     [
+      13,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     192148189.0,
+     6.02,
+     0.0,
+     [
+      14,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     168094820.0,
+     5.27,
+     0.0,
+     [
+      14,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     61090267.0,
+     1.91,
+     0.0,
+     [
+      14,
+      22
+     ]
+    ],
+    [
+     "NOW",
+     38232993.0,
+     1.2,
+     0.03,
+     [
+      11,
+      15
+     ]
+    ],
+    [
+     "NFLX",
+     26037788.0,
+     0.82,
+     0.01,
+     [
+      11,
+      20
+     ]
+    ],
+    [
+     "VRSK",
+     15976485.0,
+     0.5,
+     0.07,
+     [
+      8,
+      11
+     ]
+    ],
+    [
+     "CSCO",
+     7836110.0,
+     0.25,
+     0.0,
+     [
+      13,
+      18
+     ]
+    ],
+    [
+     "INTU",
+     4007869.0,
+     0.13,
+     0.01,
+     [
+      11,
+      14
+     ]
+    ],
+    [
+     "AMD",
+     1858527.0,
+     0.06,
+     0.0,
+     [
+      14,
+      22
+     ]
+    ],
+    [
+     "ADBE",
+     1304339.0,
+     0.04,
+     0.0,
+     [
+      11,
+      15
+     ]
+    ],
+    [
+     "ORCL",
+     1081649.0,
+     0.03,
+     0.0,
+     [
+      13,
+      19
+     ]
+    ],
+    [
+     "AMZN",
+     883735.0,
+     0.03,
+     0.0,
+     [
+      14,
+      21
+     ]
+    ],
+    [
+     "CRM",
+     619380.0,
+     0.02,
+     0.0,
+     [
+      11,
+      17
+     ]
+    ],
+    [
+     "DIS",
+     606951.0,
+     0.02,
+     0.0,
+     [
+      13,
+      15
+     ]
+    ],
+    [
+     "IBM",
+     522314.0,
+     0.02,
+     0.0,
+     [
+      8,
+      14
+     ]
+    ],
+    [
+     "META",
+     453238.0,
+     0.01,
+     0.0,
+     [
+      13,
+      18
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "boston-common-asset-management",
+   "name": "Boston Common Asset Management",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1409427/000140942726000014/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "GOOGL",
+     87263170.0,
+     5.06,
+     0.0,
+     [
+      19,
+      22
+     ]
+    ],
+    [
+     "MSFT",
+     86025127.0,
+     4.99,
+     0.0,
+     [
+      20,
+      22
+     ]
+    ],
+    [
+     "NVDA",
+     82404300.0,
+     4.78,
+     0.0,
+     [
+      19,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     77811122.0,
+     4.51,
+     0.0,
+     [
+      19,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     42668531.0,
+     2.47,
+     0.0,
+     [
+      19,
+      22
+     ]
+    ],
+    [
+     "NFLX",
+     19672493.0,
+     1.14,
+     0.01,
+     [
+      12,
+      20
+     ]
+    ],
+    [
+     "AMD",
+     9634608.0,
+     0.56,
+     0.0,
+     [
+      19,
+      22
+     ]
+    ],
+    [
+     "CRM",
+     4560638.0,
+     0.26,
+     0.0,
+     [
+      15,
+      17
+     ]
+    ],
+    [
+     "DLR",
+     3803911.0,
+     0.22,
+     0.01,
+     [
+      5,
+      5
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "zevin-asset-management",
+   "name": "Zevin Asset Management",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1394096/000139409626000004/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "GOOGL",
+     47644657.0,
+     6.82,
+     0.0,
+     [
+      13,
+      22
+     ]
+    ],
+    [
+     "MSFT",
+     34447176.0,
+     4.93,
+     0.0,
+     [
+      15,
+      22
+     ]
+    ],
+    [
+     "NVDA",
+     32184385.0,
+     4.6,
+     0.0,
+     [
+      13,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     23498002.0,
+     3.36,
+     0.0,
+     [
+      13,
+      21
+     ]
+    ],
+    [
+     "DLR",
+     11755029.0,
+     1.68,
+     0.02,
+     [
+      3,
+      5
+     ]
+    ],
+    [
+     "AVGO",
+     11511539.0,
+     1.65,
+     0.0,
+     [
+      13,
+      22
+     ]
+    ],
+    [
+     "NFLX",
+     7623609.0,
+     1.09,
+     0.0,
+     [
+      14,
+      20
+     ]
+    ],
+    [
+     "CSCO",
+     463778.0,
+     0.07,
+     0.0,
+     [
+      12,
+      18
+     ]
+    ],
+    [
+     "TSLA",
+     366519.0,
+     0.05,
+     0.0,
+     [
+      12,
+      16
+     ]
+    ],
+    [
+     "AMD",
+     255716.0,
+     0.04,
+     0.0,
+     [
+      13,
+      22
+     ]
+    ],
+    [
+     "SO",
+     219659.0,
+     0.03,
+     0.0,
+     [
+      10,
+      11
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "arjuna-capital",
+   "name": "Arjuna Capital",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1703208/000139834426019466/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "AAPL",
+     35707336.0,
+     7.97,
+     0.0,
+     [
+      21,
+      21
+     ]
+    ],
+    [
+     "NVDA",
+     34609473.0,
+     7.73,
+     0.0,
+     [
+      22,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     27827124.0,
+     6.21,
+     0.0,
+     [
+      22,
+      22
+     ]
+    ],
+    [
+     "MSFT",
+     25065936.0,
+     5.6,
+     0.0,
+     [
+      22,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     12313492.0,
+     2.75,
+     0.0,
+     [
+      21,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     10109005.0,
+     2.26,
+     0.0,
+     [
+      22,
+      22
+     ]
+    ],
+    [
+     "AMD",
+     4470743.0,
+     1.0,
+     0.0,
+     [
+      22,
+      22
+     ]
+    ],
+    [
+     "CSCO",
+     3795465.0,
+     0.85,
+     0.0,
+     [
+      18,
+      18
+     ]
+    ],
+    [
+     "IBM",
+     1432405.0,
+     0.32,
+     0.0,
+     [
+      14,
+      14
+     ]
+    ],
+    [
+     "ORCL",
+     1361193.0,
+     0.3,
+     0.0,
+     [
+      19,
+      19
+     ]
+    ],
+    [
+     "NFLX",
+     1045997.0,
+     0.23,
+     0.0,
+     [
+      20,
+      20
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "northstar-asset-management",
+   "name": "NorthStar Asset Management",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1132708/000113270826000004/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "AAPL",
+     51869823.0,
+     9.38,
+     0.0,
+     [
+      15,
+      21
+     ]
+    ],
+    [
+     "MSFT",
+     14977496.0,
+     2.71,
+     0.0,
+     [
+      16,
+      22
+     ]
+    ],
+    [
+     "NVDA",
+     8298407.0,
+     1.5,
+     0.0,
+     [
+      15,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     6559268.0,
+     1.19,
+     0.0,
+     [
+      15,
+      22
+     ]
+    ],
+    [
+     "AMD",
+     3857986.0,
+     0.7,
+     0.0,
+     [
+      15,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     3151327.0,
+     0.57,
+     0.0,
+     [
+      15,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     1884924.0,
+     0.34,
+     0.0,
+     [
+      15,
+      22
+     ]
+    ],
+    [
+     "ADBE",
+     1200058.0,
+     0.22,
+     0.0,
+     [
+      12,
+      15
+     ]
+    ],
+    [
+     "DIS",
+     863887.0,
+     0.16,
+     0.0,
+     [
+      14,
+      15
+     ]
+    ],
+    [
+     "CSCO",
+     742776.0,
+     0.13,
+     0.0,
+     [
+      14,
+      18
+     ]
+    ],
+    [
+     "ORCL",
+     374477.0,
+     0.07,
+     0.0,
+     [
+      14,
+      19
+     ]
+    ],
+    [
+     "NOW",
+     287100.0,
+     0.05,
+     0.0,
+     [
+      14,
+      15
+     ]
+    ],
+    [
+     "CRM",
+     253869.0,
+     0.05,
+     0.0,
+     [
+      12,
+      17
+     ]
+    ],
+    [
+     "NFLX",
+     214632.0,
+     0.04,
+     0.0,
+     [
+      16,
+      20
+     ]
+    ],
+    [
+     "IBM",
+     121959.0,
+     0.02,
+     0.0,
+     [
+      9,
+      14
+     ]
+    ],
+    [
+     "META",
+     55802.0,
+     0.01,
+     0.0,
+     [
+      14,
+      18
+     ]
+    ],
+    [
+     "TSLA",
+     28986.0,
+     0.01,
+     0.0,
+     [
+      13,
+      16
+     ]
+    ],
+    [
+     "PLTR",
+     25215.0,
+     0.0,
+     0.0,
+     [
+      10,
+      13
+     ]
+    ],
+    [
+     "CMCSA",
+     15456.0,
+     0.0,
+     0.0,
+     [
+      10,
+      12
+     ]
+    ],
+    [
+     "SPCX",
+     7647.0,
+     0.0,
+     0.0,
+     [
+      10,
+      11
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "amalgamated-bank",
+   "name": "Amalgamated Bank",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/919192/000091919226000006/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     1080047000.0,
+     7.56,
+     0.02,
+     [
+      12,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     910923000.0,
+     6.38,
+     0.02,
+     [
+      12,
+      21
+     ]
+    ],
+    [
+     "GOOGL",
+     724802000.0,
+     5.08,
+     0.02,
+     [
+      12,
+      22
+     ]
+    ],
+    [
+     "MSFT",
+     710181000.0,
+     4.97,
+     0.02,
+     [
+      12,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     419796000.0,
+     2.94,
+     0.02,
+     [
+      12,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     325769000.0,
+     2.28,
+     0.02,
+     [
+      12,
+      22
+     ]
+    ],
+    [
+     "META",
+     307829000.0,
+     2.16,
+     0.02,
+     [
+      12,
+      18
+     ]
+    ],
+    [
+     "TSLA",
+     198870000.0,
+     1.39,
+     0.01,
+     [
+      11,
+      16
+     ]
+    ],
+    [
+     "AMD",
+     196601000.0,
+     1.38,
+     0.02,
+     [
+      12,
+      22
+     ]
+    ],
+    [
+     "PLTR",
+     83128000.0,
+     0.58,
+     0.02,
+     [
+      9,
+      13
+     ]
+    ],
+    [
+     "CSCO",
+     75659000.0,
+     0.53,
+     0.02,
+     [
+      10,
+      18
+     ]
+    ],
+    [
+     "NFLX",
+     58228000.0,
+     0.41,
+     0.02,
+     [
+      10,
+      20
+     ]
+    ],
+    [
+     "ORCL",
+     46155000.0,
+     0.32,
+     0.01,
+     [
+      12,
+      19
+     ]
+    ],
+    [
+     "IBM",
+     34748000.0,
+     0.24,
+     0.02,
+     [
+      7,
+      14
+     ]
+    ],
+    [
+     "CRM",
+     32105000.0,
+     0.22,
+     0.02,
+     [
+      9,
+      17
+     ]
+    ],
+    [
+     "DIS",
+     30863000.0,
+     0.22,
+     0.02,
+     [
+      10,
+      15
+     ]
+    ],
+    [
+     "NOW",
+     27198000.0,
+     0.19,
+     0.02,
+     [
+      12,
+      15
+     ]
+    ],
+    [
+     "ADBE",
+     18727000.0,
+     0.13,
+     0.02,
+     [
+      10,
+      15
+     ]
+    ],
+    [
+     "SO",
+     16284000.0,
+     0.11,
+     0.02,
+     [
+      9,
+      11
+     ]
+    ],
+    [
+     "INTU",
+     13706000.0,
+     0.1,
+     0.02,
+     [
+      10,
+      14
+     ]
+    ],
+    [
+     "MSI",
+     13218000.0,
+     0.09,
+     0.02,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "CMCSA",
+     13163000.0,
+     0.09,
+     0.03,
+     [
+      9,
+      12
+     ]
+    ],
+    [
+     "DLR",
+     10508000.0,
+     0.07,
+     0.02,
+     [
+      4,
+      5
+     ]
+    ],
+    [
+     "WDAY",
+     6702000.0,
+     0.05,
+     0.02,
+     [
+      10,
+      12
+     ]
+    ],
+    [
+     "AXON",
+     6579000.0,
+     0.05,
+     0.02,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "SPCX",
+     6400000.0,
+     0.04,
+     0.0,
+     [
+      11,
+      11
+     ]
+    ],
+    [
+     "VRSK",
+     3914000.0,
+     0.03,
+     0.02,
+     [
+      10,
+      11
+     ]
+    ],
+    [
+     "CRWV",
+     1891000.0,
+     0.01,
+     0.0,
+     [
+      10,
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "federated-hermes",
+   "name": "Federated Hermes",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1056288/000162363226001675/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     2317611887.0,
+     3.25,
+     0.04,
+     [
+      10,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     1979194466.0,
+     2.77,
+     0.04,
+     [
+      10,
+      21
+     ]
+    ],
+    [
+     "GOOGL",
+     1476540637.0,
+     2.07,
+     0.04,
+     [
+      11,
+      22
+     ]
+    ],
+    [
+     "MSFT",
+     1319896132.0,
+     1.85,
+     0.03,
+     [
+      11,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     1044448472.0,
+     1.46,
+     0.04,
+     [
+      11,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     764218356.0,
+     1.07,
+     0.05,
+     [
+      11,
+      22
+     ]
+    ],
+    [
+     "META",
+     455525443.0,
+     0.64,
+     0.02,
+     [
+      11,
+      18
+     ]
+    ],
+    [
+     "AMD",
+     437711221.0,
+     0.61,
+     0.04,
+     [
+      11,
+      22
+     ]
+    ],
+    [
+     "INTU",
+     371827192.0,
+     0.52,
+     0.51,
+     [
+      6,
+      14
+     ]
+    ],
+    [
+     "TSLA",
+     298028336.0,
+     0.42,
+     0.02,
+     [
+      10,
+      16
+     ]
+    ],
+    [
+     "NFLX",
+     213601694.0,
+     0.3,
+     0.07,
+     [
+      9,
+      20
+     ]
+    ],
+    [
+     "SO",
+     155376815.0,
+     0.22,
+     0.17,
+     [
+      7,
+      11
+     ]
+    ],
+    [
+     "CSCO",
+     130882924.0,
+     0.18,
+     0.03,
+     [
+      9,
+      18
+     ]
+    ],
+    [
+     "SPCX",
+     105843528.0,
+     0.15,
+     0.01,
+     [
+      6,
+      11
+     ]
+    ],
+    [
+     "NOW",
+     89135277.0,
+     0.12,
+     0.06,
+     [
+      9,
+      15
+     ]
+    ],
+    [
+     "ADBE",
+     88975271.0,
+     0.12,
+     0.1,
+     [
+      9,
+      15
+     ]
+    ],
+    [
+     "AXON",
+     78665198.0,
+     0.11,
+     0.23,
+     [
+      6,
+      11
+     ]
+    ],
+    [
+     "MSI",
+     54528307.0,
+     0.08,
+     0.07,
+     [
+      9,
+      11
+     ]
+    ],
+    [
+     "DIS",
+     30614856.0,
+     0.04,
+     0.02,
+     [
+      9,
+      15
+     ]
+    ],
+    [
+     "WDAY",
+     29368361.0,
+     0.04,
+     0.07,
+     [
+      8,
+      12
+     ]
+    ],
+    [
+     "ORCL",
+     13878283.0,
+     0.02,
+     0.0,
+     [
+      17,
+      19
+     ]
+    ],
+    [
+     "PLTR",
+     13249313.0,
+     0.02,
+     0.0,
+     [
+      12,
+      13
+     ]
+    ],
+    [
+     "CRM",
+     12607295.0,
+     0.02,
+     0.01,
+     [
+      10,
+      17
+     ]
+    ],
+    [
+     "IBM",
+     1724910.0,
+     0.0,
+     0.0,
+     [
+      11,
+      14
+     ]
+    ],
+    [
+     "CMCSA",
+     884761.0,
+     0.0,
+     0.0,
+     [
+      12,
+      12
+     ]
+    ],
+    [
+     "VRSK",
+     505564.0,
+     0.0,
+     0.0,
+     [
+      11,
+      11
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "legal-general",
+   "name": "Legal & General Group",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     36095831027.0,
+     7.44,
+     0.66,
+     [
+      6,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     35205747796.0,
+     7.25,
+     0.73,
+     [
+      6,
+      21
+     ]
+    ],
+    [
+     "MSFT",
+     24871054423.0,
+     5.12,
+     0.65,
+     [
+      6,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     23118465179.0,
+     4.76,
+     0.55,
+     [
+      6,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     13617165946.0,
+     2.8,
+     0.51,
+     [
+      6,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     11211482631.0,
+     2.31,
+     0.67,
+     [
+      6,
+      22
+     ]
+    ],
+    [
+     "META",
+     9777841976.0,
+     2.01,
+     0.53,
+     [
+      6,
+      18
+     ]
+    ],
+    [
+     "TSLA",
+     7283599640.0,
+     1.5,
+     0.52,
+     [
+      6,
+      16
+     ]
+    ],
+    [
+     "AMD",
+     6789022504.0,
+     1.4,
+     0.68,
+     [
+      6,
+      22
+     ]
+    ],
+    [
+     "CSCO",
+     3396483032.0,
+     0.7,
+     0.8,
+     [
+      5,
+      18
+     ]
+    ],
+    [
+     "PLTR",
+     2314274254.0,
+     0.48,
+     0.51,
+     [
+      5,
+      13
+     ]
+    ],
+    [
+     "NFLX",
+     1822898098.0,
+     0.38,
+     0.64,
+     [
+      5,
+      20
+     ]
+    ],
+    [
+     "IBM",
+     1411414185.0,
+     0.29,
+     0.68,
+     [
+      4,
+      14
+     ]
+    ],
+    [
+     "ORCL",
+     1357532604.0,
+     0.28,
+     0.33,
+     [
+      6,
+      19
+     ]
+    ],
+    [
+     "CRM",
+     1244683770.0,
+     0.26,
+     0.68,
+     [
+      5,
+      17
+     ]
+    ],
+    [
+     "DIS",
+     1130251866.0,
+     0.23,
+     0.63,
+     [
+      5,
+      15
+     ]
+    ],
+    [
+     "NOW",
+     817766145.0,
+     0.17,
+     0.59,
+     [
+      5,
+      15
+     ]
+    ],
+    [
+     "ADBE",
+     755928092.0,
+     0.16,
+     0.81,
+     [
+      4,
+      15
+     ]
+    ],
+    [
+     "SO",
+     641631597.0,
+     0.13,
+     0.69,
+     [
+      5,
+      11
+     ]
+    ],
+    [
+     "CMCSA",
+     542455933.0,
+     0.11,
+     1.21,
+     [
+      5,
+      12
+     ]
+    ],
+    [
+     "INTU",
+     519737889.0,
+     0.11,
+     0.71,
+     [
+      5,
+      14
+     ]
+    ],
+    [
+     "MSI",
+     508526656.0,
+     0.1,
+     0.69,
+     [
+      5,
+      11
+     ]
+    ],
+    [
+     "WDAY",
+     273322857.0,
+     0.06,
+     0.65,
+     [
+      4,
+      12
+     ]
+    ],
+    [
+     "SPCX",
+     269662854.0,
+     0.06,
+     0.01,
+     [
+      5,
+      11
+     ]
+    ],
+    [
+     "VRSK",
+     188409439.0,
+     0.04,
+     0.87,
+     [
+      4,
+      11
+     ]
+    ],
+    [
+     "AXON",
+     187456493.0,
+     0.04,
+     0.54,
+     [
+      5,
+      11
+     ]
+    ],
+    [
+     "CRWV",
+     116958255.0,
+     0.02,
+     0.24,
+     [
+      5,
+      10
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "nys-common-retirement-fund",
+   "name": "New York State Common Retirement Fund",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/810265/000081026526000008/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     5688837091.0,
+     7.97,
+     0.1,
+     [
+      9,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     5476118605.0,
+     7.68,
+     0.11,
+     [
+      9,
+      21
+     ]
+    ],
+    [
+     "MSFT",
+     4338861137.0,
+     6.08,
+     0.11,
+     [
+      9,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     4142859151.0,
+     5.81,
+     0.1,
+     [
+      9,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     2780394159.0,
+     3.9,
+     0.1,
+     [
+      9,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     1740947163.0,
+     2.44,
+     0.1,
+     [
+      9,
+      22
+     ]
+    ],
+    [
+     "META",
+     1687188559.0,
+     2.36,
+     0.09,
+     [
+      9,
+      18
+     ]
+    ],
+    [
+     "AMD",
+     1131297180.0,
+     1.59,
+     0.11,
+     [
+      9,
+      22
+     ]
+    ],
+    [
+     "TSLA",
+     1079396595.0,
+     1.51,
+     0.08,
+     [
+      9,
+      16
+     ]
+    ],
+    [
+     "CSCO",
+     500675171.0,
+     0.7,
+     0.12,
+     [
+      8,
+      18
+     ]
+    ],
+    [
+     "PLTR",
+     444662929.0,
+     0.62,
+     0.1,
+     [
+      8,
+      13
+     ]
+    ],
+    [
+     "NFLX",
+     309434784.0,
+     0.43,
+     0.11,
+     [
+      8,
+      20
+     ]
+    ],
+    [
+     "ORCL",
+     249272681.0,
+     0.35,
+     0.06,
+     [
+      9,
+      19
+     ]
+    ],
+    [
+     "CRM",
+     212727367.0,
+     0.3,
+     0.12,
+     [
+      8,
+      17
+     ]
+    ],
+    [
+     "DIS",
+     199976325.0,
+     0.28,
+     0.11,
+     [
+      8,
+      15
+     ]
+    ],
+    [
+     "NOW",
+     155401346.0,
+     0.22,
+     0.11,
+     [
+      7,
+      15
+     ]
+    ],
+    [
+     "ADBE",
+     109028256.0,
+     0.15,
+     0.12,
+     [
+      8,
+      15
+     ]
+    ],
+    [
+     "SPCX",
+     93321996.0,
+     0.13,
+     0.0,
+     [
+      9,
+      11
+     ]
+    ],
+    [
+     "CMCSA",
+     83172552.0,
+     0.12,
+     0.19,
+     [
+      8,
+      12
+     ]
+    ],
+    [
+     "MSI",
+     79398269.0,
+     0.11,
+     0.11,
+     [
+      8,
+      11
+     ]
+    ],
+    [
+     "INTU",
+     79312669.0,
+     0.11,
+     0.11,
+     [
+      9,
+      14
+     ]
+    ],
+    [
+     "DLR",
+     33016842.0,
+     0.05,
+     0.05,
+     [
+      2,
+      5
+     ]
+    ],
+    [
+     "WDAY",
+     23617040.0,
+     0.03,
+     0.06,
+     [
+      9,
+      12
+     ]
+    ],
+    [
+     "AXON",
+     16748270.0,
+     0.02,
+     0.05,
+     [
+      9,
+      11
+     ]
+    ],
+    [
+     "CRWV",
+     16143336.0,
+     0.02,
+     0.03,
+     [
+      9,
+      10
+     ]
+    ],
+    [
+     "VRSK",
+     13381170.0,
+     0.02,
+     0.06,
+     [
+      9,
+      11
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "calpers",
+   "name": "California Public Employees Retirement System",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/919079/000091907926000013/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     12738573702.0,
+     6.68,
+     0.23,
+     [
+      7,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     12043322625.0,
+     6.31,
+     0.25,
+     [
+      7,
+      21
+     ]
+    ],
+    [
+     "MSFT",
+     9885468420.0,
+     5.18,
+     0.26,
+     [
+      7,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     9523177924.0,
+     4.99,
+     0.23,
+     [
+      7,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     5132909070.0,
+     2.69,
+     0.19,
+     [
+      7,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     4530595077.0,
+     2.37,
+     0.27,
+     [
+      7,
+      22
+     ]
+    ],
+    [
+     "META",
+     4407001531.0,
+     2.31,
+     0.24,
+     [
+      7,
+      18
+     ]
+    ],
+    [
+     "AMD",
+     1979797900.0,
+     1.04,
+     0.2,
+     [
+      7,
+      22
+     ]
+    ],
+    [
+     "TSLA",
+     1820700774.0,
+     0.95,
+     0.13,
+     [
+      7,
+      16
+     ]
+    ],
+    [
+     "CSCO",
+     844255963.0,
+     0.44,
+     0.2,
+     [
+      6,
+      18
+     ]
+    ],
+    [
+     "PLTR",
+     841217720.0,
+     0.44,
+     0.19,
+     [
+      6,
+      13
+     ]
+    ],
+    [
+     "NFLX",
+     514246089.0,
+     0.27,
+     0.18,
+     [
+      6,
+      20
+     ]
+    ],
+    [
+     "ORCL",
+     457025705.0,
+     0.24,
+     0.11,
+     [
+      7,
+      19
+     ]
+    ],
+    [
+     "IBM",
+     412988953.0,
+     0.22,
+     0.2,
+     [
+      6,
+      14
+     ]
+    ],
+    [
+     "CRM",
+     389013023.0,
+     0.2,
+     0.21,
+     [
+      6,
+      17
+     ]
+    ],
+    [
+     "ADBE",
+     299712893.0,
+     0.16,
+     0.32,
+     [
+      6,
+      15
+     ]
+    ],
+    [
+     "DIS",
+     264061413.0,
+     0.14,
+     0.15,
+     [
+      7,
+      15
+     ]
+    ],
+    [
+     "CMCSA",
+     181206313.0,
+     0.09,
+     0.4,
+     [
+      6,
+      12
+     ]
+    ],
+    [
+     "MSI",
+     179095308.0,
+     0.09,
+     0.24,
+     [
+      6,
+      11
+     ]
+    ],
+    [
+     "SO",
+     176841836.0,
+     0.09,
+     0.19,
+     [
+      6,
+      11
+     ]
+    ],
+    [
+     "INTU",
+     176585914.0,
+     0.09,
+     0.24,
+     [
+      7,
+      14
+     ]
+    ],
+    [
+     "NOW",
+     156960955.0,
+     0.08,
+     0.11,
+     [
+      8,
+      15
+     ]
+    ],
+    [
+     "SPCX",
+     146148793.0,
+     0.08,
+     0.01,
+     [
+      8,
+      11
+     ]
+    ],
+    [
+     "WDAY",
+     60361155.0,
+     0.03,
+     0.14,
+     [
+      6,
+      12
+     ]
+    ],
+    [
+     "CRWV",
+     42737674.0,
+     0.02,
+     0.09,
+     [
+      7,
+      10
+     ]
+    ],
+    [
+     "VRSK",
+     39568455.0,
+     0.02,
+     0.18,
+     [
+      6,
+      11
+     ]
+    ],
+    [
+     "AXON",
+     34811000.0,
+     0.02,
+     0.1,
+     [
+      8,
+      11
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "calstrs",
+   "name": "California State Teachers Retirement System",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1081019/000108101926000023/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     7876756544.0,
+     7.22,
+     0.14,
+     [
+      8,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     7313330668.0,
+     6.7,
+     0.15,
+     [
+      8,
+      21
+     ]
+    ],
+    [
+     "MSFT",
+     5413077359.0,
+     4.96,
+     0.14,
+     [
+      8,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     5402837736.0,
+     4.95,
+     0.13,
+     [
+      8,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     3600566559.0,
+     3.3,
+     0.13,
+     [
+      8,
+      21
+     ]
+    ],
+    [
+     "META",
+     2386246850.0,
+     2.19,
+     0.13,
+     [
+      8,
+      18
+     ]
+    ],
+    [
+     "AVGO",
+     2377126443.0,
+     2.18,
+     0.14,
+     [
+      8,
+      22
+     ]
+    ],
+    [
+     "TSLA",
+     1516329144.0,
+     1.39,
+     0.11,
+     [
+      8,
+      16
+     ]
+    ],
+    [
+     "AMD",
+     1494462998.0,
+     1.37,
+     0.15,
+     [
+      8,
+      22
+     ]
+    ],
+    [
+     "CSCO",
+     634533096.0,
+     0.58,
+     0.15,
+     [
+      7,
+      18
+     ]
+    ],
+    [
+     "PLTR",
+     608874311.0,
+     0.56,
+     0.14,
+     [
+      7,
+      13
+     ]
+    ],
+    [
+     "NFLX",
+     437179977.0,
+     0.4,
+     0.15,
+     [
+      7,
+      20
+     ]
+    ],
+    [
+     "ORCL",
+     354338760.0,
+     0.32,
+     0.09,
+     [
+      8,
+      19
+     ]
+    ],
+    [
+     "DIS",
+     276280270.0,
+     0.25,
+     0.15,
+     [
+      6,
+      15
+     ]
+    ],
+    [
+     "CRM",
+     271097606.0,
+     0.25,
+     0.15,
+     [
+      7,
+      17
+     ]
+    ],
+    [
+     "NOW",
+     203760731.0,
+     0.19,
+     0.15,
+     [
+      6,
+      15
+     ]
+    ],
+    [
+     "ADBE",
+     143244660.0,
+     0.13,
+     0.15,
+     [
+      7,
+      15
+     ]
+    ],
+    [
+     "CMCSA",
+     121049814.0,
+     0.11,
+     0.27,
+     [
+      7,
+      12
+     ]
+    ],
+    [
+     "MSI",
+     112823720.0,
+     0.1,
+     0.15,
+     [
+      7,
+      11
+     ]
+    ],
+    [
+     "INTU",
+     111810331.0,
+     0.1,
+     0.15,
+     [
+      8,
+      14
+     ]
+    ],
+    [
+     "SO",
+     106703717.0,
+     0.1,
+     0.11,
+     [
+      8,
+      11
+     ]
+    ],
+    [
+     "SPCX",
+     104743154.0,
+     0.1,
+     0.01,
+     [
+      7,
+      11
+     ]
+    ],
+    [
+     "DLR",
+     90852222.0,
+     0.08,
+     0.15,
+     [
+      1,
+      5
+     ]
+    ],
+    [
+     "WDAY",
+     54626404.0,
+     0.05,
+     0.13,
+     [
+      7,
+      12
+     ]
+    ],
+    [
+     "AXON",
+     48571209.0,
+     0.04,
+     0.14,
+     [
+      7,
+      11
+     ]
+    ],
+    [
+     "CRWV",
+     39449853.0,
+     0.04,
+     0.08,
+     [
+      8,
+      10
+     ]
+    ],
+    [
+     "VRSK",
+     36783656.0,
+     0.03,
+     0.17,
+     [
+      7,
+      11
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "blackrock",
+   "name": "BlackRock, Inc.",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/",
+   "family": "BlackRock (iShares)",
+   "votes": {
+    "MSFT": {
+     "for": 0,
+     "n": 8
+    },
+    "AAPL": {
+     "for": 0,
+     "n": 2
+    },
+    "AMZN": {
+     "for": 0,
+     "n": 4
+    },
+    "META": {
+     "for": 0,
+     "n": 7
+    },
+    "GOOGL": {
+     "for": 0,
+     "n": 11
+    },
+    "DLR": {
+     "for": 0,
+     "n": 2
+    },
+    "TSLA": {
+     "for": 0,
+     "n": 1
+    },
+    "SO": {
+     "for": 0,
+     "n": 1
+    },
+    "PLTR": {
+     "for": 0,
+     "n": 2
+    },
+    "NVDA": {
+     "for": 0,
+     "n": 1
+    }
+   },
+   "positions": [
+    [
+     "NVDA",
+     443259525419.0,
+     6.55,
+     8.05,
+     [
+      2,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     385329896040.0,
+     5.69,
+     7.96,
+     [
+      2,
+      21
+     ]
+    ],
+    [
+     "MSFT",
+     311391427892.0,
+     4.6,
+     8.18,
+     [
+      2,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     282699436332.0,
+     4.18,
+     6.71,
+     [
+      2,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     186334498272.0,
+     2.75,
+     6.92,
+     [
+      2,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     138917430867.0,
+     2.05,
+     8.29,
+     [
+      2,
+      22
+     ]
+    ],
+    [
+     "META",
+     125916171056.0,
+     1.86,
+     6.79,
+     [
+      2,
+      18
+     ]
+    ],
+    [
+     "AMD",
+     93288378164.0,
+     1.38,
+     9.3,
+     [
+      1,
+      22
+     ]
+    ],
+    [
+     "TSLA",
+     76005791574.0,
+     1.12,
+     5.42,
+     [
+      2,
+      16
+     ]
+    ],
+    [
+     "CSCO",
+     38918544252.0,
+     0.58,
+     9.17,
+     [
+      2,
+      18
+     ]
+    ],
+    [
+     "PLTR",
+     35498743233.0,
+     0.52,
+     7.88,
+     [
+      2,
+      13
+     ]
+    ],
+    [
+     "NFLX",
+     24315480524.0,
+     0.36,
+     8.51,
+     [
+      1,
+      20
+     ]
+    ],
+    [
+     "ORCL",
+     20884600430.0,
+     0.31,
+     5.17,
+     [
+      2,
+      19
+     ]
+    ],
+    [
+     "IBM",
+     16708673966.0,
+     0.25,
+     8.04,
+     [
+      2,
+      14
+     ]
+    ],
+    [
+     "CRM",
+     16405976209.0,
+     0.24,
+     8.98,
+     [
+      1,
+      17
+     ]
+    ],
+    [
+     "DIS",
+     14543303533.0,
+     0.21,
+     8.12,
+     [
+      2,
+      15
+     ]
+    ],
+    [
+     "NOW",
+     12842181105.0,
+     0.19,
+     9.23,
+     [
+      1,
+      15
+     ]
+    ],
+    [
+     "SPCX",
+     11276543486.0,
+     0.17,
+     0.55,
+     [
+      2,
+      11
+     ]
+    ],
+    [
+     "ADBE",
+     9921374399.0,
+     0.15,
+     10.62,
+     [
+      1,
+      15
+     ]
+    ],
+    [
+     "SO",
+     8179241217.0,
+     0.12,
+     8.85,
+     [
+      2,
+      11
+     ]
+    ],
+    [
+     "INTU",
+     7607721662.0,
+     0.11,
+     10.45,
+     [
+      1,
+      14
+     ]
+    ],
+    [
+     "MSI",
+     6424274189.0,
+     0.09,
+     8.71,
+     [
+      2,
+      11
+     ]
+    ],
+    [
+     "CMCSA",
+     6423996143.0,
+     0.09,
+     14.31,
+     [
+      2,
+      12
+     ]
+    ],
+    [
+     "WDAY",
+     4058551770.0,
+     0.06,
+     9.69,
+     [
+      2,
+      12
+     ]
+    ],
+    [
+     "AXON",
+     3255177779.0,
+     0.05,
+     9.46,
+     [
+      2,
+      11
+     ]
+    ],
+    [
+     "CRWV",
+     2589120251.0,
+     0.04,
+     5.34,
+     [
+      2,
+      10
+     ]
+    ],
+    [
+     "VRSK",
+     1705455563.0,
+     0.03,
+     7.92,
+     [
+      2,
+      11
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "harrington",
+   "name": "Harrington Investments",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1386364/000138636426000006/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "AAPL",
+     18966390.0,
+     9.07,
+     0.0,
+     [
+      16,
+      21
+     ]
+    ],
+    [
+     "GOOGL",
+     17712629.0,
+     8.47,
+     0.0,
+     [
+      16,
+      22
+     ]
+    ],
+    [
+     "MSFT",
+     13450967.0,
+     6.43,
+     0.0,
+     [
+      17,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     6099939.0,
+     2.92,
+     0.0,
+     [
+      16,
+      21
+     ]
+    ],
+    [
+     "AMD",
+     5984848.0,
+     2.86,
+     0.0,
+     [
+      16,
+      22
+     ]
+    ],
+    [
+     "ORCL",
+     4781884.0,
+     2.29,
+     0.0,
+     [
+      15,
+      19
+     ]
+    ],
+    [
+     "NFLX",
+     4568275.0,
+     2.18,
+     0.0,
+     [
+      17,
+      20
+     ]
+    ],
+    [
+     "NVDA",
+     3577573.0,
+     1.71,
+     0.0,
+     [
+      16,
+      22
+     ]
+    ],
+    [
+     "INTU",
+     897350.0,
+     0.43,
+     0.0,
+     [
+      13,
+      14
+     ]
+    ],
+    [
+     "AVGO",
+     551368.0,
+     0.26,
+     0.0,
+     [
+      16,
+      22
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "first-affirmative",
+   "name": "First Affirmative Financial Network",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1656282/000165628226000008/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     17768474.0,
+     3.9,
+     0.0,
+     [
+      17,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     15624871.0,
+     3.43,
+     0.0,
+     [
+      17,
+      21
+     ]
+    ],
+    [
+     "GOOGL",
+     13766300.0,
+     3.02,
+     0.0,
+     [
+      17,
+      22
+     ]
+    ],
+    [
+     "MSFT",
+     9871649.0,
+     2.17,
+     0.0,
+     [
+      18,
+      22
+     ]
+    ],
+    [
+     "META",
+     6039733.0,
+     1.33,
+     0.0,
+     [
+      15,
+      18
+     ]
+    ],
+    [
+     "AMZN",
+     4501661.0,
+     0.99,
+     0.0,
+     [
+      17,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     3827340.0,
+     0.84,
+     0.0,
+     [
+      17,
+      22
+     ]
+    ],
+    [
+     "CSCO",
+     3726229.0,
+     0.82,
+     0.0,
+     [
+      15,
+      18
+     ]
+    ],
+    [
+     "AMD",
+     3440971.0,
+     0.76,
+     0.0,
+     [
+      17,
+      22
+     ]
+    ],
+    [
+     "TSLA",
+     2095169.0,
+     0.46,
+     0.0,
+     [
+      14,
+      16
+     ]
+    ],
+    [
+     "NFLX",
+     1645712.0,
+     0.36,
+     0.0,
+     [
+      18,
+      20
+     ]
+    ],
+    [
+     "CRM",
+     1262432.0,
+     0.28,
+     0.0,
+     [
+      13,
+      17
+     ]
+    ],
+    [
+     "INTU",
+     1113239.0,
+     0.24,
+     0.0,
+     [
+      14,
+      14
+     ]
+    ],
+    [
+     "ORCL",
+     884879.0,
+     0.19,
+     0.0,
+     [
+      16,
+      19
+     ]
+    ],
+    [
+     "NOW",
+     849431.0,
+     0.19,
+     0.0,
+     [
+      15,
+      15
+     ]
+    ],
+    [
+     "CMCSA",
+     764069.0,
+     0.17,
+     0.0,
+     [
+      11,
+      12
+     ]
+    ],
+    [
+     "DIS",
+     729017.0,
+     0.16,
+     0.0,
+     [
+      15,
+      15
+     ]
+    ],
+    [
+     "IBM",
+     664987.0,
+     0.15,
+     0.0,
+     [
+      10,
+      14
+     ]
+    ],
+    [
+     "ADBE",
+     596484.0,
+     0.13,
+     0.0,
+     [
+      13,
+      15
+     ]
+    ],
+    [
+     "PLTR",
+     379035.0,
+     0.08,
+     0.0,
+     [
+      11,
+      13
+     ]
+    ],
+    [
+     "WDAY",
+     329933.0,
+     0.07,
+     0.0,
+     [
+      12,
+      12
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bailard",
+   "name": "Bailard",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/750641/000117266126004508/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "AAPL",
+     272339751.0,
+     5.51,
+     0.01,
+     [
+      13,
+      21
+     ]
+    ],
+    [
+     "MSFT",
+     215756477.0,
+     4.37,
+     0.01,
+     [
+      14,
+      22
+     ]
+    ],
+    [
+     "NVDA",
+     207104931.0,
+     4.19,
+     0.0,
+     [
+      20,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     185105469.0,
+     3.75,
+     0.0,
+     [
+      20,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     67312168.0,
+     1.36,
+     0.0,
+     [
+      19,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     45104702.0,
+     0.91,
+     0.0,
+     [
+      20,
+      22
+     ]
+    ],
+    [
+     "META",
+     42632782.0,
+     0.86,
+     0.0,
+     [
+      17,
+      18
+     ]
+    ],
+    [
+     "AMD",
+     24736218.0,
+     0.5,
+     0.0,
+     [
+      20,
+      22
+     ]
+    ],
+    [
+     "NOW",
+     18312391.0,
+     0.37,
+     0.01,
+     [
+      13,
+      15
+     ]
+    ],
+    [
+     "NFLX",
+     17950338.0,
+     0.36,
+     0.01,
+     [
+      13,
+      20
+     ]
+    ],
+    [
+     "CSCO",
+     16246682.0,
+     0.33,
+     0.0,
+     [
+      16,
+      18
+     ]
+    ],
+    [
+     "DIS",
+     9717721.0,
+     0.2,
+     0.01,
+     [
+      12,
+      15
+     ]
+    ],
+    [
+     "INTU",
+     5207492.0,
+     0.11,
+     0.01,
+     [
+      12,
+      14
+     ]
+    ],
+    [
+     "ORCL",
+     4700312.0,
+     0.1,
+     0.0,
+     [
+      18,
+      19
+     ]
+    ],
+    [
+     "CRM",
+     4520635.0,
+     0.09,
+     0.0,
+     [
+      16,
+      17
+     ]
+    ],
+    [
+     "SO",
+     3821100.0,
+     0.08,
+     0.0,
+     [
+      11,
+      11
+     ]
+    ],
+    [
+     "IBM",
+     3431489.0,
+     0.07,
+     0.0,
+     [
+      12,
+      14
+     ]
+    ],
+    [
+     "ADBE",
+     2703157.0,
+     0.05,
+     0.0,
+     [
+      15,
+      15
+     ]
+    ],
+    [
+     "TSLA",
+     2090905.0,
+     0.04,
+     0.0,
+     [
+      15,
+      16
+     ]
+    ],
+    [
+     "PLTR",
+     612402.0,
+     0.01,
+     0.0,
+     [
+      13,
+      13
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "azzad",
+   "name": "Azzad Asset Management",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1121914/000112191426000009/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     57290655.0,
+     5.14,
+     0.0,
+     [
+      21,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     44757793.0,
+     4.02,
+     0.0,
+     [
+      20,
+      21
+     ]
+    ],
+    [
+     "GOOGL",
+     38281471.0,
+     3.43,
+     0.0,
+     [
+      21,
+      22
+     ]
+    ],
+    [
+     "META",
+     26243238.0,
+     2.35,
+     0.0,
+     [
+      18,
+      18
+     ]
+    ],
+    [
+     "MSFT",
+     25511948.0,
+     2.29,
+     0.0,
+     [
+      21,
+      22
+     ]
+    ],
+    [
+     "AVGO",
+     18033150.0,
+     1.62,
+     0.0,
+     [
+      21,
+      22
+     ]
+    ],
+    [
+     "TSLA",
+     15745368.0,
+     1.41,
+     0.0,
+     [
+      16,
+      16
+     ]
+    ],
+    [
+     "AMD",
+     12898942.0,
+     1.16,
+     0.0,
+     [
+      21,
+      22
+     ]
+    ],
+    [
+     "CSCO",
+     5238555.0,
+     0.47,
+     0.0,
+     [
+      17,
+      18
+     ]
+    ],
+    [
+     "IBM",
+     4579172.0,
+     0.41,
+     0.0,
+     [
+      13,
+      14
+     ]
+    ],
+    [
+     "WDAY",
+     4328724.0,
+     0.39,
+     0.01,
+     [
+      11,
+      12
+     ]
+    ],
+    [
+     "CRM",
+     3416651.0,
+     0.31,
+     0.0,
+     [
+      17,
+      17
+     ]
+    ],
+    [
+     "AMZN",
+     2498975.0,
+     0.22,
+     0.0,
+     [
+      20,
+      21
+     ]
+    ],
+    [
+     "AXON",
+     804398.0,
+     0.07,
+     0.0,
+     [
+      11,
+      11
+     ]
+    ],
+    [
+     "MSI",
+     549567.0,
+     0.05,
+     0.0,
+     [
+      11,
+      11
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fidelity",
+   "name": "FMR LLC",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     213034649836.0,
+     9.21,
+     3.87,
+     [
+      4,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     125345370941.0,
+     5.42,
+     3.02,
+     [
+      4,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     123213667912.0,
+     5.33,
+     2.55,
+     [
+      4,
+      21
+     ]
+    ],
+    [
+     "MSFT",
+     104520177799.0,
+     4.52,
+     2.74,
+     [
+      4,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     80386924697.0,
+     3.47,
+     2.98,
+     [
+      4,
+      21
+     ]
+    ],
+    [
+     "META",
+     73550553979.0,
+     3.18,
+     3.97,
+     [
+      3,
+      18
+     ]
+    ],
+    [
+     "AVGO",
+     44752634691.0,
+     1.93,
+     2.67,
+     [
+      4,
+      22
+     ]
+    ],
+    [
+     "SPCX",
+     36327436092.0,
+     1.57,
+     1.83,
+     [
+      1,
+      11
+     ]
+    ],
+    [
+     "AMD",
+     32600802547.0,
+     1.41,
+     3.25,
+     [
+      4,
+      22
+     ]
+    ],
+    [
+     "TSLA",
+     13773938962.0,
+     0.6,
+     0.98,
+     [
+      5,
+      16
+     ]
+    ],
+    [
+     "PLTR",
+     9161937007.0,
+     0.4,
+     2.03,
+     [
+      4,
+      13
+     ]
+    ],
+    [
+     "NFLX",
+     4820376931.0,
+     0.21,
+     1.69,
+     [
+      4,
+      20
+     ]
+    ],
+    [
+     "CSCO",
+     4280906706.0,
+     0.19,
+     1.01,
+     [
+      4,
+      18
+     ]
+    ],
+    [
+     "ORCL",
+     3736031242.0,
+     0.16,
+     0.95,
+     [
+      4,
+      19
+     ]
+    ],
+    [
+     "CRM",
+     2337427131.0,
+     0.1,
+     1.28,
+     [
+      4,
+      17
+     ]
+    ],
+    [
+     "MSI",
+     2066397380.0,
+     0.09,
+     2.8,
+     [
+      4,
+      11
+     ]
+    ],
+    [
+     "DIS",
+     1950946257.0,
+     0.08,
+     1.09,
+     [
+      4,
+      15
+     ]
+    ],
+    [
+     "SO",
+     1862675715.0,
+     0.08,
+     2.01,
+     [
+      4,
+      11
+     ]
+    ],
+    [
+     "NOW",
+     1141245689.0,
+     0.05,
+     0.82,
+     [
+      4,
+      15
+     ]
+    ],
+    [
+     "IBM",
+     930737164.0,
+     0.04,
+     0.45,
+     [
+      5,
+      14
+     ]
+    ],
+    [
+     "AXON",
+     913824635.0,
+     0.04,
+     2.66,
+     [
+      4,
+      11
+     ]
+    ],
+    [
+     "CMCSA",
+     730812989.0,
+     0.03,
+     1.63,
+     [
+      4,
+      12
+     ]
+    ],
+    [
+     "ADBE",
+     672140567.0,
+     0.03,
+     0.72,
+     [
+      5,
+      15
+     ]
+    ],
+    [
+     "INTU",
+     620794621.0,
+     0.03,
+     0.85,
+     [
+      4,
+      14
+     ]
+    ],
+    [
+     "WDAY",
+     220121145.0,
+     0.01,
+     0.53,
+     [
+      5,
+      12
+     ]
+    ],
+    [
+     "CRWV",
+     118407219.0,
+     0.01,
+     0.24,
+     [
+      6,
+      10
+     ]
+    ],
+    [
+     "VRSK",
+     53249227.0,
+     0.0,
+     0.25,
+     [
+      5,
+      11
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "dana",
+   "name": "Dana Investment Advisors",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/1427514/000142751426000007/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "AAPL",
+     194019076.0,
+     5.26,
+     0.0,
+     [
+      18,
+      21
+     ]
+    ],
+    [
+     "NVDA",
+     177076035.0,
+     4.8,
+     0.0,
+     [
+      18,
+      22
+     ]
+    ],
+    [
+     "MSFT",
+     153855928.0,
+     4.17,
+     0.0,
+     [
+      19,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     120203987.0,
+     3.26,
+     0.0,
+     [
+      18,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     84249525.0,
+     2.29,
+     0.0,
+     [
+      18,
+      21
+     ]
+    ],
+    [
+     "NOW",
+     57874496.0,
+     1.57,
+     0.04,
+     [
+      10,
+      15
+     ]
+    ],
+    [
+     "AVGO",
+     57780228.0,
+     1.57,
+     0.0,
+     [
+      18,
+      22
+     ]
+    ],
+    [
+     "META",
+     57606151.0,
+     1.56,
+     0.0,
+     [
+      16,
+      18
+     ]
+    ],
+    [
+     "CSCO",
+     42182571.0,
+     1.14,
+     0.01,
+     [
+      11,
+      18
+     ]
+    ],
+    [
+     "ORCL",
+     24005754.0,
+     0.65,
+     0.01,
+     [
+      11,
+      19
+     ]
+    ],
+    [
+     "DIS",
+     20957680.0,
+     0.57,
+     0.01,
+     [
+      11,
+      15
+     ]
+    ],
+    [
+     "AMD",
+     10417050.0,
+     0.28,
+     0.0,
+     [
+      18,
+      22
+     ]
+    ],
+    [
+     "CRM",
+     5484129.0,
+     0.15,
+     0.0,
+     [
+      14,
+      17
+     ]
+    ],
+    [
+     "ADBE",
+     2119630.0,
+     0.06,
+     0.0,
+     [
+      14,
+      15
+     ]
+    ],
+    [
+     "NFLX",
+     1601454.0,
+     0.04,
+     0.0,
+     [
+      19,
+      20
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "vanguard",
+   "name": "Vanguard Group Inc",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/",
+   "family": "Vanguard",
+   "votes": {
+    "MSFT": {
+     "for": 0,
+     "n": 9
+    },
+    "AAPL": {
+     "for": 0,
+     "n": 2
+    },
+    "AMZN": {
+     "for": 0,
+     "n": 6
+    },
+    "META": {
+     "for": 0,
+     "n": 8
+    },
+    "NFLX": {
+     "for": 0,
+     "n": 1
+    },
+    "GOOGL": {
+     "for": 0,
+     "n": 13
+    },
+    "DLR": {
+     "for": 0,
+     "n": 2
+    },
+    "TSLA": {
+     "for": 0,
+     "n": 1
+    },
+    "SO": {
+     "for": 0,
+     "n": 1
+    },
+    "PLTR": {
+     "for": 0,
+     "n": 2
+    },
+    "NVDA": {
+     "for": 0,
+     "n": 1
+    }
+   },
+   "positions": [
+    [
+     "NVDA",
+     468826740720.0,
+     6.72,
+     8.52,
+     [
+      1,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     428017714130.0,
+     6.14,
+     8.84,
+     [
+      1,
+      21
+     ]
+    ],
+    [
+     "MSFT",
+     335076363659.0,
+     4.8,
+     8.8,
+     [
+      1,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     297329954660.0,
+     4.26,
+     7.06,
+     [
+      1,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     188650663005.0,
+     2.7,
+     7.0,
+     [
+      1,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     157702635445.0,
+     2.26,
+     9.41,
+     [
+      1,
+      22
+     ]
+    ],
+    [
+     "META",
+     132694859203.0,
+     1.9,
+     7.16,
+     [
+      1,
+      18
+     ]
+    ],
+    [
+     "AMD",
+     88712590061.0,
+     1.27,
+     8.84,
+     [
+      2,
+      22
+     ]
+    ],
+    [
+     "TSLA",
+     83157523998.0,
+     1.19,
+     5.93,
+     [
+      1,
+      16
+     ]
+    ],
+    [
+     "CSCO",
+     39309162660.0,
+     0.56,
+     9.26,
+     [
+      1,
+      18
+     ]
+    ],
+    [
+     "PLTR",
+     36897622914.0,
+     0.53,
+     8.19,
+     [
+      1,
+      13
+     ]
+    ],
+    [
+     "NFLX",
+     24173910473.0,
+     0.35,
+     8.46,
+     [
+      2,
+      20
+     ]
+    ],
+    [
+     "ORCL",
+     23494342406.0,
+     0.34,
+     5.66,
+     [
+      1,
+      19
+     ]
+    ],
+    [
+     "IBM",
+     19829410034.0,
+     0.28,
+     9.54,
+     [
+      1,
+      14
+     ]
+    ],
+    [
+     "CRM",
+     15822105127.0,
+     0.23,
+     8.66,
+     [
+      2,
+      17
+     ]
+    ],
+    [
+     "DIS",
+     15708966967.0,
+     0.23,
+     8.77,
+     [
+      1,
+      15
+     ]
+    ],
+    [
+     "NOW",
+     12457727196.0,
+     0.18,
+     8.96,
+     [
+      2,
+      15
+     ]
+    ],
+    [
+     "MSI",
+     9160494950.0,
+     0.13,
+     12.42,
+     [
+      1,
+      11
+     ]
+    ],
+    [
+     "SO",
+     8451137648.0,
+     0.12,
+     9.04,
+     [
+      1,
+      11
+     ]
+    ],
+    [
+     "ADBE",
+     8345657864.0,
+     0.12,
+     8.94,
+     [
+      2,
+      15
+     ]
+    ],
+    [
+     "INTU",
+     7123839369.0,
+     0.1,
+     9.79,
+     [
+      2,
+      14
+     ]
+    ],
+    [
+     "SPCX",
+     7047555696.0,
+     0.1,
+     0.34,
+     [
+      3,
+      11
+     ]
+    ],
+    [
+     "CMCSA",
+     6721022059.0,
+     0.1,
+     14.97,
+     [
+      1,
+      12
+     ]
+    ],
+    [
+     "WDAY",
+     4526133722.0,
+     0.06,
+     10.8,
+     [
+      1,
+      12
+     ]
+    ],
+    [
+     "AXON",
+     3775006630.0,
+     0.05,
+     10.97,
+     [
+      1,
+      11
+     ]
+    ],
+    [
+     "CRWV",
+     3074787928.0,
+     0.04,
+     6.35,
+     [
+      1,
+      10
+     ]
+    ],
+    [
+     "VRSK",
+     2512796579.0,
+     0.04,
+     11.67,
+     [
+      1,
+      11
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "state-street",
+   "name": "State Street Corp",
+   "period": "2026-09-30",
+   "not_current": false,
+   "basis": "shares in the 13F over shares outstanding on the company's 10-Q cover (2026-10-22)",
+   "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/",
+   "family": null,
+   "votes": {},
+   "positions": [
+    [
+     "NVDA",
+     234355573846.0,
+     6.83,
+     4.25,
+     [
+      3,
+      22
+     ]
+    ],
+    [
+     "AAPL",
+     207307440324.0,
+     6.04,
+     4.28,
+     [
+      3,
+      21
+     ]
+    ],
+    [
+     "MSFT",
+     164495234861.0,
+     4.79,
+     4.32,
+     [
+      3,
+      22
+     ]
+    ],
+    [
+     "GOOGL",
+     149566245736.0,
+     4.36,
+     3.59,
+     [
+      3,
+      22
+     ]
+    ],
+    [
+     "AMZN",
+     99782491359.0,
+     2.91,
+     3.7,
+     [
+      3,
+      21
+     ]
+    ],
+    [
+     "AVGO",
+     70600499372.0,
+     2.06,
+     4.21,
+     [
+      3,
+      22
+     ]
+    ],
+    [
+     "META",
+     67560256167.0,
+     1.97,
+     3.64,
+     [
+      4,
+      18
+     ]
+    ],
+    [
+     "AMD",
+     46149605847.0,
+     1.34,
+     4.6,
+     [
+      3,
+      22
+     ]
+    ],
+    [
+     "TSLA",
+     42142156460.0,
+     1.23,
+     3.0,
+     [
+      3,
+      16
+     ]
+    ],
+    [
+     "CSCO",
+     21082456770.0,
+     0.61,
+     4.97,
+     [
+      3,
+      18
+     ]
+    ],
+    [
+     "PLTR",
+     19514331494.0,
+     0.57,
+     4.33,
+     [
+      3,
+      13
+     ]
+    ],
+    [
+     "NFLX",
+     12479891135.0,
+     0.36,
+     4.37,
+     [
+      3,
+      20
+     ]
+    ],
+    [
+     "IBM",
+     12285086145.0,
+     0.36,
+     5.91,
+     [
+      3,
+      14
+     ]
+    ],
+    [
+     "ORCL",
+     10941328275.0,
+     0.32,
+     2.67,
+     [
+      3,
+      19
+     ]
+    ],
+    [
+     "CRM",
+     10107013555.0,
+     0.29,
+     5.52,
+     [
+      3,
+      17
+     ]
+    ],
+    [
+     "DIS",
+     8701201667.0,
+     0.25,
+     4.86,
+     [
+      3,
+      15
+     ]
+    ],
+    [
+     "NOW",
+     6453520508.0,
+     0.19,
+     4.64,
+     [
+      3,
+      15
+     ]
+    ],
+    [
+     "SO",
+     5696382356.0,
+     0.17,
+     6.12,
+     [
+      3,
+      11
+     ]
+    ],
+    [
+     "ADBE",
+     4846801917.0,
+     0.14,
+     5.19,
+     [
+      3,
+      15
+     ]
+    ],
+    [
+     "CMCSA",
+     4231843739.0,
+     0.12,
+     9.43,
+     [
+      3,
+      12
+     ]
+    ],
+    [
+     "INTU",
+     3594084703.0,
+     0.1,
+     4.94,
+     [
+      3,
+      14
+     ]
+    ],
+    [
+     "MSI",
+     3459244514.0,
+     0.1,
+     4.68,
+     [
+      3,
+      11
+     ]
+    ],
+    [
+     "SPCX",
+     2917121286.0,
+     0.09,
+     0.14,
+     [
+      4,
+      11
+     ]
+    ],
+    [
+     "WDAY",
+     1843276451.0,
+     0.05,
+     4.4,
+     [
+      3,
+      12
+     ]
+    ],
+    [
+     "AXON",
+     1649139080.0,
+     0.05,
+     4.79,
+     [
+      3,
+      11
+     ]
+    ],
+    [
+     "VRSK",
+     958649930.0,
+     0.03,
+     4.45,
+     [
+      3,
+      11
+     ]
+    ],
+    [
+     "CRWV",
+     674266111.0,
+     0.02,
+     1.39,
+     [
+      3,
+      10
+     ]
+    ]
+   ]
+  }
+ ],
+ "footprint_about": "Company-reported electricity use, water and scope 1 and 2 (market-based) greenhouse gas emissions for the AI value chain companies held by tracked investors, from each company's own sustainability report or data table, with a quote per figure. 'value' is in the standard unit given ('unit'); 'reported' is the figure as printed. Conversions: 1 US gallon = 3.785411784 litres; 1 ML = 1,000 cubic metres; million kWh = thousand MWh; million metric tons = 1,000,000 t. Read by this site's research on 14 December 2026, quotes checked against the source text; not yet reviewed by a person. Companies count differently (whole company or data centers only; water consumed or withdrawn), as each row says."
+}

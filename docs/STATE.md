@@ -1,6 +1,6 @@
 # Shareholder Advocacy AI Landscape — current state
 
-Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-14 (owner design pass: text, tabs, header, Risks of AI heat map).
+Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-14 (Visual lab portfolio overlay, from the foundation CIO call).
 
 ## Sessions and branches (read this first)
 
@@ -40,6 +40,8 @@ Full list in DESIGN.md (entries dated 2026-12-14). In short: value chain has no 
 ## Visual lab (`#lab`, added 2026-12-03, proofread 2026-12-04, owner reviewing)
 
 A section of draft figures (lab.js, data/lab.json from scripts/build_lab.py, weekly): exploded 3D layers of oversight by Effects of AI area x year; credit spreads (FRED, ICE BofA) with 10 sourced debt and insurance events (data/lab_events.json, hand-collected); horizon chart of six FRED build-out series with binding-rule dates; Epoch AI large-scale models by country and open weights; directed chord of network ties by stakeholder kind; Big Three stake vs AI proposal support waffles. Proofread on 2026-12-04 at 1440 and 390 px: the separated terrain stays below its title, horizon labels sit above each row, chord labels are horizontal, waffle grids align, source links have no stray gap. Dark mode was not looked at separately (the screenshot tool's dark setting did not change the page). Not reviewed by agents. arXiv safety-share counts were dropped (the API rate-limited us). Candidate next data, from research: SERFF AI-exclusion filings, FINRA TRACE bond prices, 10-K lease commitments, Senate LDA lobbying, Data Center Watch, GWU AI litigation, FLI AI Safety Index.
+
+**Portfolio overlay (2026-12-14, live; plan docs/plans/2026-12-14-lab-portfolio-overlay.md, which maps each figure to the foundation CIO's points):** five figures at the end of the lab (`lab-portfolio.js`, data `data/lab_portfolio.json` built by `scripts/build_lab_portfolio.py`, now weekly in refresh.yml after build_lab.py), one Holder picker for all of them (22 holders with a current 13F or NBIM list; default CalPERS): share of each holder's reported equity in the 28 chain companies, with a threshold slider (16% to 43%; every holder above 5%); one holder's positions by stage joined to the frontier labs they are tied to (look-through reach, not a split; trace in orange); three layers by Risks of AI area (context, framework asks, the holder's overlay); ownership share of company-reported electricity, water and scope 1+2 emissions (new `data/lab_footprint.json`, 9 companies, a quote and page per figure, checked by script, **not yet reviewed by a person**; CoreWeave reports none); and what the records show about its say at each company (stake and rank, route, control, proposals, labs, deadline, N-PX votes for BlackRock iShares, Vanguard, Parnassus). Each says "Computed by this site, not a forecast, not advice." Looked at in screenshots at 1440 and 390 px, light and dark (the site has one theme). Not reviewed by agents. Not built: change over time (one quarter of holdings), solutions holdings, private markets.
 
 ## Trillium feedback (2026-12-09)
 
@@ -152,11 +154,15 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
+Visual lab portfolio overlay (2026-12-14), steps of `npm run check` with Playwright on port 4191 (4173 was in use): lint and build pass; entities pass; Playwright 530 passed, 6 failed: 4 were the new spec (fixed, a hint reused `.note`) and 2 were 30 s page-load timeouts (lens4 Laws and rules, sim role-play, phone-light); the new spec, lab, site, and both timed-out tests then passed in all four projects (32 of 32). Lighthouse: accessibility, best practices and SEO 100; performance mobile 86, desktop 65 (bar 80) at a load average over 10; the lab code runs only on the Visual lab tab. Desktop speed is still not confirmed on a quiet machine.
+
 Full `npm run check` after matching the planned-engagement buttons and dropping the node count from the Stakeholder graph caption (2026-12-14): lint, build, entities pass; Playwright 526 passed, 6 failed during a machine stall (tests running 17 minutes), all six passing in all four projects on rerun. Lighthouse: accessibility, best practices and SEO 100; performance mobile 86, desktop 69 (bar 80) at load average 12 from other sessions; desktop runs today ranged 66 to 79. Desktop speed under the bar is not yet confirmed or ruled out on a quiet machine.
 
 Full `npm run check` after renaming the Risks of AI tab to "Governance gaps", rebased on the Trillium session's work (2026-12-14): lint, build, entities pass; Playwright 527 passed, 1 failed on a 30 s page-load timeout (sim.spec.js role-play, desktop-dark), which passed in all four projects on a rerun. Lighthouse on its own: accessibility, best practices and SEO 100; performance mobile 89, desktop 79 (bar 80).
 
 ## Queue (found, not picked up)
+- Visual lab terrain key (`lab.js` `.lab-ramp`) draws its shade key as a `linear-gradient` and lab.js sets CSS variables in `style=` attributes: against the no-gradients and no-inline-styles rules (found 2026-12-14, not changed).
+- Portfolio overlay: footprint figures need a person's review (`data/lab_footprint.json`); past 13F quarters would let the overlay track change over time.
 
 0. **Derived "co-filed with" misses hand-added filers (2026-12-10, Trillium sweep):** `build_graph.py` derives it from `network.json` `edges` only, not `proposal_links`, so e.g. As You Sow, Zevin, Adrian Dominican Sisters and Congregation of St. Joseph never show as co-filing with Trillium. Fixing it adds derived edges site-wide (denser graph): owner's call. Also: ICCR's 2024 guide names Bon Secours Mercy Health as co-filer on Alphabet's AI Principles proposal, while Trillium's exempt solicitation names Mercy Investment Services; both are linked, with a note.
 1. **Policy coverage rows need a person's sign-off** (`reviewed: false` on all 107). China suspensions end January 2027: recheck then.
