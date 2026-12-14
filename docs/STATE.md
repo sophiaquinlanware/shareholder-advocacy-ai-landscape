@@ -154,7 +154,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 Full `npm run check` after adding engagement outside the proxy (2026-12-14): lint, build, entities pass; Playwright 522 passed, 2 failed on 30 s page-load timeouts (stream.spec.js:4 desktop-light, lens.spec.js:25 phone-dark), both passing in all four projects on rerun. Lighthouse: accessibility, best practices and SEO 100; performance mobile 94, desktop 66 (bar 80) at load average 12 from other sessions; earlier runs today gave desktop 70, 76 and 77. Desktop speed under the bar is not yet confirmed or ruled out on a quiet machine.
 
-Full `npm run check` after renaming the Risks of AI tab to "Governance gaps" (2026-12-14): lint, build, entities pass; Playwright 511 passed, 1 failed on a 30 s page-load timeout while another session's tests ran (planner "an effect with one ask", desktop-light), which passed in all four projects on a rerun. Lighthouse on its own: accessibility, best practices and SEO 100; performance mobile 87, desktop 51 (bar 80; another session's test run was loading the machine; desktop scored 70 earlier the same day).
+Full `npm run check` after renaming the Risks of AI tab to "Governance gaps", rebased on the Trillium session's work (2026-12-14): lint, build, entities pass; Playwright 527 passed, 1 failed on a 30 s page-load timeout (sim.spec.js role-play, desktop-dark), which passed in all four projects on a rerun. Lighthouse on its own: accessibility, best practices and SEO 100; performance mobile 89, desktop 79 (bar 80).
 
 ## Queue (found, not picked up)
 
