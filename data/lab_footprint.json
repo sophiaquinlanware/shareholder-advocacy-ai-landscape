@@ -1,0 +1,340 @@
+{
+ "about": "Company-reported electricity use, water and scope 1 and 2 (market-based) greenhouse gas emissions for the AI value chain companies held by tracked investors, from each company's own sustainability report or data table, with a quote per figure. 'value' is in the standard unit given ('unit'); 'reported' is the figure as printed. Conversions: 1 US gallon = 3.785411784 litres; 1 ML = 1,000 cubic metres; million kWh = thousand MWh; million metric tons = 1,000,000 t. Read by this site's research on 14 December 2026, quotes checked against the source text; not yet reviewed by a person. Companies count differently (whole company or data centers only; water consumed or withdrawn), as each row says.",
+ "collected": "2026-12-14",
+ "review_status": "auto-checked quotes, not yet reviewed by a person",
+ "companies": {
+  "MSFT": {
+   "report": "2026 Environmental Data Fact Sheet (companion to the 2026 Environmental Sustainability Report)",
+   "report_url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+   "period": "FY25, fiscal year ended June 30, 2025",
+   "notes": "Fact sheet FY columns FY20..FY25; FY25 is the last number in each quoted row. Water figures restated across years in this edition. Scope 2 market-based jumped because spot unbundled EACs discontinued Feb 2025 (per fact sheet footnote). Also in table: total water withdrawals 13,266 ML. Report PDF not separately read.",
+   "electricity": {
+    "value": 37026353,
+    "unit": "MWh",
+    "reported": "37,026,353 MWh",
+    "scope": "whole company (electricity row; FY25 is last column)",
+    "quote": "Electricity 10,770,714 13,621,517 18,153,454 23,567,502 29,829,540 37,026,353",
+    "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+    "page": "p.6, Table 5 (energy consumption within the organization, MWh)"
+   },
+   "water": {
+    "value": 8170,
+    "unit": "ML",
+    "reported": "8,170 ML",
+    "measure": "consumption",
+    "scope": "whole company",
+    "quote": "Total water consumption4 3,990 4,794 5,329 5,818 6,693 8,170",
+    "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+    "page": "p.7, Table 8 (water and effluents, ML)"
+   },
+   "scope1": {
+    "value": 170887,
+    "unit": "tCO2e",
+    "reported": "170,887 tCO2e",
+    "quote": "Scope 1 118,100 123,704 139,413 144,960 143,510 170,887",
+    "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+    "page": "p.3, Table 1A"
+   },
+   "scope2_market": {
+    "value": 2707428,
+    "unit": "tCO2e",
+    "reported": "2,707,428 tCO2e",
+    "quote": "Market-based 456,119 429,405 288,029 393,134 259,090 2,707,428",
+    "url": "https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-Environmental-Data-Fact-Sheet-PDF.pdf",
+    "page": "p.3, Table 1A"
+   }
+  },
+  "GOOGL": {
+   "report": "Google 2026 Environmental Report (data tables; Alphabet-level metrics)",
+   "report_url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+   "period": "Calendar year 2025 (FY2025, year ended December 31, 2025)",
+   "notes": "PDF page numbers are PDF page index. Market-based Scope 2 as reported (includes limited use of marketplace GCs per report text). Scope 1+2 market-based row 2,901,100 also in table. Report text rounds water to 10.9 billion gallons elsewhere; table figure used.",
+   "electricity": {
+    "value": 43586600,
+    "unit": "MWh",
+    "reported": "43,586,600 MWh",
+    "scope": "whole company: data centers 42,415,800 MWh plus offices and other facilities 1,170,800 MWh",
+    "quote": "Total electricity consumption 214 MWh 18,058,300 21,586,400 24,994,000 31,713,900 43,586,600",
+    "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+    "page": "p.93, Environmental metrics data tables (Energy)"
+   },
+   "water": {
+    "value": 41143.641,
+    "unit": "ML",
+    "reported": "10,869 million gallons",
+    "measure": "consumption",
+    "scope": "offices and Google-owned/operated data centers; excludes seawater and brackish water per report",
+    "quote": "Water consumption Million gallons 4,562 5,565 6,352 8,135 10,869",
+    "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+    "page": "p.96, Global operational water use"
+   },
+   "scope1": {
+    "value": 86100,
+    "unit": "tCO2e",
+    "reported": "86,100 tCO2e",
+    "quote": "Scope 1 tCO2e 65,300 50,200 57,600 89,400 75,100 71,700 86,100",
+    "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+    "page": "p.90, GHG emissions table (columns 2019-2025)"
+   },
+   "scope2_market": {
+    "value": 2815000,
+    "unit": "tCO2e",
+    "reported": "2,815,000 tCO2e",
+    "quote": "Scope 2 (market-based) tCO2e 788,200 921,200 1,769,400 2,430,200 3,288,000 2,898,600 2,815,000",
+    "url": "https://sustainability.google/files/google-2026-environmental-report.pdf",
+    "page": "p.90, GHG emissions table (columns 2019-2025)"
+   }
+  },
+  "AMZN": {
+   "report": "2025 Amazon Sustainability Report",
+   "report_url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+   "period": "Calendar year 2025 (January 1 - December 31, 2025)",
+   "notes": "Report gives no total electricity consumption in MWh/TWh (only carbon-free energy production 131,000 GWh and a percent matched); searched full text of PDF. No whole-company water consumption figure; only data-center withdrawal. Values in million metric tons, 2 decimals, as printed; not converted. Scope 2 table row is not labelled market-based itself; page 8 footnote states 2025 carbon footprint calculated using market-based method. Did not check CDP response or AWS summary PDF.",
+   "water": {
+    "value": 9400.0,
+    "unit": "ML",
+    "reported": "9.4 billion liters",
+    "measure": "withdrawal",
+    "scope": "data centers only (leased, owned, shared); NOT whole company and NOT consumption",
+    "quote": "In 2025, Amazon’s global leased, owned, and shared data centers withdrew 9.4 billion liters of water.",
+    "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+    "page": "p.14"
+   },
+   "scope1": {
+    "value": 15370000.0,
+    "unit": "tCO2e",
+    "reported": "15.37 MMT CO2e",
+    "quote": "Emissions from Direct Operations (Scope 1)* 5.76 9.62 12.11 13.02 14.22 15.13 15.37",
+    "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+    "page": "p.46, Data Tables (columns 2019-2025)"
+   },
+   "scope2_market": {
+    "value": 3740000.0,
+    "unit": "tCO2e",
+    "reported": "3.74 MMT CO2e",
+    "quote": "Emissions from Purchased Electricity (Scope 2) 5.50 5.27 4.07 3.06 2.76 2.80 3.74",
+    "url": "https://sustainability.aboutamazon.com/2025-amazon-sustainability-report.pdf",
+    "page": "p.46, Data Tables (columns 2019-2025); p.8 footnote says 2025 emissions use a market-based method"
+   }
+  },
+  "META": {
+   "report": "2026 Meta Sustainability Report (Appendix data tables)",
+   "report_url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+   "period": "Calendar year 2025",
+   "notes": "Columns 2021-2025. Scope 2 row is in the 'with contractual instruments applied' table (market-based); location-based table is separate. Meta restated 2024 Scope 2 to 7,876 in this report (earlier report/data index showed 1,358), so do not mix editions. Scope 1 methodology changed from FY2025 per table footnote. Location-based total GHG in same appendix. Water in million gallons; water 'estimated water used to generate electricity' is a separate indirect metric not used. The separate 2026 environmental data index page was HTML; not parsed.",
+   "electricity": {
+    "value": 24849122,
+    "unit": "MWh",
+    "reported": "24,849,122 MWh",
+    "scope": "whole company (data centers 24,523,035 MWh of total)",
+    "quote": "Total electricity consumption 9,420,839 11,508,131 15,325,314 18,423,634 24,849,122",
+    "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+    "page": "p.74, Appendix 2.1 Electricity"
+   },
+   "water": {
+    "value": 2990.475,
+    "unit": "ML",
+    "reported": "790 million gallons",
+    "measure": "consumption",
+    "scope": "by facility table (operational data centers and offices as per Meta methodology)",
+    "quote": "Total water consumption 679 697 813 825 790",
+    "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+    "page": "p.76, Appendix 3.2 Water consumption"
+   },
+   "scope1": {
+    "value": 33555,
+    "unit": "tCO2e",
+    "reported": "33,555 tCO2e",
+    "quote": "Scope 1 55,173 66,943 48,963 47,242 33,555",
+    "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+    "page": "p.71, Appendix 1.1 (emissions with contractual instruments applied)"
+   },
+   "scope2_market": {
+    "value": 10861,
+    "unit": "tCO2e",
+    "reported": "10,861 tCO2e",
+    "quote": "Scope 2 5,561 5,131 5,912 7,876 10,861",
+    "url": "https://sustainability.atmeta.com/asset/2026-sustainability-report/",
+    "page": "p.71, Appendix 1.1 (emissions with contractual instruments applied = market-based)"
+   }
+  },
+  "ORCL": {
+   "report": "Oracle Environmental and Social Impact FY26 Datasheet (October 2026, Version one)",
+   "report_url": "https://www.oracle.com/a/ocom/docs/social-impact-datasheet.pdf",
+   "period": "FY2026 (Oracle fiscal year; datasheet does not state end date in text; Oracle's fiscal year ends May 31)",
+   "notes": "No separate total-electricity figure in datasheet; only 'Total energy use' (includes fuel) and 'Renewable electricity use' 8,707,819 MWh FY2026. Electricity set to null. Datasheet text not checked for FY end date; the FY26 market-based Scope 2 of 4,299 is a large fall from 237,251 (location-based 2,690,440), as reported. Also looked at disclosure index page and CDP link (not read).",
+   "water": {
+    "value": 816.485,
+    "unit": "ML",
+    "reported": "816,484,842 liters",
+    "measure": "withdrawal/use (potable water use; not labelled consumption)",
+    "scope": "Oracle-owned real estate facilities and owned data centers only (footnote xiii); excludes leased/colocation cloud capacity",
+    "quote": "Potable water use [liters] 823,812,530 801,872,356 816,484,842",
+    "url": "https://www.oracle.com/a/ocom/docs/social-impact-datasheet.pdf",
+    "page": "p.4 (Water and waste)"
+   },
+   "scope1": {
+    "value": 26265,
+    "unit": "tCO2e",
+    "reported": "26,265 tCO2e",
+    "quote": "Scope 1 greenhouse gas emissions [metric tons CO2e] 15,272 29,930 27,532 26,265",
+    "url": "https://www.oracle.com/a/ocom/docs/social-impact-datasheet.pdf",
+    "page": "p.3 (GHG emissions inventory; columns CY2020, FY2024, FY2025, FY2026)"
+   },
+   "scope2_market": {
+    "value": 4299,
+    "unit": "tCO2e",
+    "reported": "4,299 tCO2e",
+    "quote": "Scope 2 | market-based [metric tons CO2e] 437,679 271,188 237,251 4,299",
+    "url": "https://www.oracle.com/a/ocom/docs/social-impact-datasheet.pdf",
+    "page": "p.3 (GHG emissions inventory; columns CY2020, FY2024, FY2025, FY2026)"
+   }
+  },
+  "AAPL": {
+   "report": "Apple Environmental Progress Report 2026 (covering fiscal year 2025)",
+   "report_url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+   "period": "Fiscal year 2025, September 29, 2024 through September 27, 2025",
+   "notes": "Electricity 6,900 mkWh rounded as printed (equals 6.9 TWh; not converted in value field). Apple reports water withdrawal (1,800; discharge 900 also printed), no consumption figure given. Scope 1 identical 55,200 across all years as printed (Apple's own table). Scope 2 market-based 1,100 is purchased steam/heating/cooling only; electricity row is 0.",
+   "electricity": {
+    "value": 6900000,
+    "unit": "MWh",
+    "reported": "6,900 million kWh",
+    "scope": "corporate operations: worldwide occupied properties (offices, retail, data centers); excludes supply chain and product use",
+    "quote": "Electricity Consumption 6,900 Million kilowatt hours (mkWh) Worldwide occupied properties / Apple Internal Protocol",
+    "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+    "page": "p.101 (Apex verification table)"
+   },
+   "water": {
+    "value": 6813.741,
+    "unit": "ML",
+    "reported": "1,800 million gallons",
+    "measure": "withdrawal",
+    "scope": "corporate facilities, worldwide occupied properties",
+    "quote": "Water Withdrawal 1,800 Million gallons",
+    "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+    "page": "p.101 (Apex verification table); p.81 Resources table 'Corporate facilities Total' 1,796"
+   },
+   "scope1": {
+    "value": 55200,
+    "unit": "tCO2e",
+    "reported": "55,200 tCO2e",
+    "quote": "Scope 1 55,200 55,200 55,200 55,200 55,200",
+    "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+    "page": "p.76, Greenhouse gas emissions table (fiscal 2025..2021)"
+   },
+   "scope2_market": {
+    "value": 1100,
+    "unit": "tCO2e",
+    "reported": "1,100 tCO2e",
+    "quote": "Scope 2 (market-based) 1,100 3,300 3,400 3,000 2,780",
+    "url": "https://www.apple.com/environment/pdf/Apple_Environmental_Progress_Report_2026.pdf",
+    "page": "p.76, Greenhouse gas emissions table (fiscal 2025..2021)"
+   }
+  },
+  "NVDA": {
+   "report": "NVIDIA Sustainability Report Fiscal Year 2026 (Sustainability Indicators)",
+   "report_url": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2026.pdf",
+   "period": "FY26, fiscal year ended January 25, 2026 (January 27, 2025 to January 25, 2026)",
+   "notes": "Electricity total not stated as a single row; set to null and provided purchased-renewable row separately for owner decision. Columns FY26, FY25, FY24.",
+   "water": {
+    "value": 105.531,
+    "unit": "ML",
+    "reported": "105,531 m3",
+    "measure": "consumption",
+    "scope": "NVIDIA facilities (fabless; own offices/labs/data centers); withdrawal 451,297 m3 also printed",
+    "quote": "Water consumption 105,531 141,772 134,219",
+    "url": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2026.pdf",
+    "page": "p.32, Water (m3) table"
+   },
+   "scope1": {
+    "value": 9822,
+    "unit": "tCO2e",
+    "reported": "9,822 tCO2e",
+    "quote": "Scope 1 9,822 9,047 8,887 GRI 305-1",
+    "url": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2026.pdf",
+    "page": "p.30, GHG Emissions table"
+   },
+   "scope2_market": {
+    "value": 568,
+    "unit": "tCO2e",
+    "reported": "568 tCO2e",
+    "quote": "Scope 2, market-based 568 0 40,555 GRI 305-2",
+    "url": "https://images.nvidia.com/aem-dam/Solutions/documents/NVIDIA-Sustainability-Report-Fiscal-Year-2026.pdf",
+    "page": "p.30, GHG Emissions table"
+   }
+  },
+  "DLR": {
+   "report": "Digital Realty 2025 Impact Report (Appendix: Environmental Data; Cventure assurance statement)",
+   "report_url": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf",
+   "period": "Calendar year 2025 (CY2025)",
+   "notes": "Investor-site static-files URL returned HTTP 403 (access denied) to automated fetch, so did not retry; report PDF found via link on digitalrealty.com impact-report page and downloaded from go2.digitalrealty.com. Footnote 2 on p.91: Scope 1 net 44,533 after 7,689 offsets retired (net not used). Scope 1 value printed in table as 52,222 (footnote markers in label).",
+   "electricity": {
+    "value": 12805833,
+    "unit": "MWh",
+    "reported": "12,805,833 MWh",
+    "scope": "managed and operational sites (data coverage per footnote 1); excludes district energy and fuels",
+    "quote": "Electricity 12,805,833 11,334,066 11,053,822",
+    "url": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf",
+    "page": "p.91, Appendix Environmental Data (columns 2025, 2024, 2023)"
+   },
+   "water": {
+    "value": 5828.236,
+    "unit": "ML",
+    "reported": "1,539,657 kGal",
+    "measure": "consumption (as labelled in assurance statement; data table p.92 labels the same figure 'Total Water' broken out by supply source, potable and non-potable)",
+    "scope": "managed and operational sites",
+    "quote": "Total Water Consumption 1,539,657 kGal",
+    "url": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf",
+    "page": "p.96 (Cventure Table 2); p.92 data table row 'Total Water 1,539,657' by source"
+   },
+   "scope1": {
+    "value": 52222,
+    "unit": "tCO2e",
+    "reported": "52,222 tCO2e",
+    "quote": "Scope 1 52,222 52,222",
+    "url": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf",
+    "page": "p.95, Cventure Table 1 CY2025 GHG inventory (location-based and market-based columns)"
+   },
+   "scope2_market": {
+    "value": 463239,
+    "unit": "tCO2e",
+    "reported": "463,239 tCO2e",
+    "quote": "Scope 2: market-based 463,239 948,175 1,547,989",
+    "url": "https://go2.digitalrealty.com/rs/087-YZJ-646/images/Report_Digital_Realty_2605_Impact_Report.pdf",
+    "page": "p.91, Appendix Environmental Data (columns 2025, 2024, 2023)"
+   }
+  },
+  "SO": {
+   "report": "Southern Company 2025 Statement of GHG Emissions (Deloitte limited assurance, Sept 22, 2026) and Southern Company Data Table (Excel)",
+   "report_url": "https://www.southerncompany.com/content/dam/southerncompany/sustainability/pdfs/southern-company-data-table.xlsx",
+   "period": "Calendar year 2025 (year ended December 31, 2025)",
+   "notes": "Electricity consumption null: Southern is a utility and reports generation, not consumption. Context only (not used): owned net generation 191,728,485 MWh and purchased net generation 18,660,613 MWh in 2025 (Data Table sheet 'Electric Operations'). Scope 1 is equity-share, mostly power generation. The old key-non-financial-metrics.pdf URL returns 404; Data Table xlsx is current and holds 2025. Quote for water is the row label; value is in the cited cell.",
+   "water": {
+    "value": 375032,
+    "unit": "ML",
+    "reported": "375,032 ML",
+    "measure": "consumption",
+    "scope": "water for thermal generation only (footnote 3-4 describe withdrawal for thermal generation)",
+    "quote": "Total water consumption (megaliters, thousand cubic meters)",
+    "url": "https://www.southerncompany.com/content/dam/southerncompany/sustainability/pdfs/southern-company-data-table.xlsx",
+    "page": "Data Table xlsx, sheet 'Water Management', cell B21 (2025 column) = 375032; also 271 million gallons/day in B20"
+   },
+   "scope1": {
+    "value": 82740887,
+    "unit": "tCO2e",
+    "reported": "82,740,887 tCO2e",
+    "quote": "Scope 1 GHG Emissions 82,740,887 156,471,219",
+    "url": "https://www.southerncompany.com/content/dam/southerncompany/sustainability/pdfs/southern-company-2025-statement-of-ghg-emissions.pdf",
+    "page": "p.2 (PDF page 2), Statement of GHG Emissions (2025 column, then 2007 base year)"
+   },
+   "scope2_market": {
+    "value": 277478,
+    "unit": "tCO2e",
+    "reported": "277,478 tCO2e",
+    "quote": "Scope 2 GHG Emissions (market-based) 277,478 187,5842",
+    "url": "https://www.southerncompany.com/content/dam/southerncompany/sustainability/pdfs/southern-company-2025-statement-of-ghg-emissions.pdf",
+    "page": "p.2 (PDF page 2), Statement of GHG Emissions (2025 column, then base year)"
+   }
+  }
+ }
+}
