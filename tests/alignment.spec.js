@@ -71,13 +71,20 @@ test("Risks of AI governance coverage: least governed first, toggles recompute, 
   await page.waitForLoadState("networkidle");
   await page.locator('#tab-topics [data-view="heat"]').click();
   const rows = page.locator("#tab-topics .cv-row");
-  // Rows default to the effects inside each area, gaps first.
+  // Rows are the 41 risks under their 7 category headings, gaps first within each category.
   await expect(rows).toHaveCount(41);
-  const stand = await rows.evaluateAll((rs) =>
-    rs.map((r) => ["gap", "inv", "law", "both"].findIndex((k) => r.querySelector(`.cv-stand-${k}`))),
-  );
-  expect(stand).toEqual([...stand].sort((a, b) => a - b));
-  await expect(page.locator("#tab-topics .cv-sum")).toHaveCount(4);
+  await expect(page.locator("#tab-topics .cv-grp")).toHaveCount(7);
+  await expect(page.locator("#tab-topics [data-cv-rows]")).toHaveCount(0);
+  const groups = await page.locator("#tab-topics .cv-table tbody tr").evaluateAll((trs) => {
+    const out = [];
+    for (const r of trs) {
+      if (r.classList.contains("cv-grp")) out.push([]);
+      else out[out.length - 1].push(["gap", "inv", "law", "both"].findIndex((k) => r.querySelector(`.cv-stand-${k}`)));
+    }
+    return out;
+  });
+  for (const g of groups) expect(g).toEqual([...g].sort((a, b) => a - b));
+  await expect(page.locator("#tab-topics .cv-sum")).toHaveCount(0);
   // The jurisdiction and status toggles recompute the counts.
   const before = await page.locator("#tab-topics .cv-n").allInnerTexts();
   await page.locator('#tab-topics [data-cv-jurisdiction="Any"]').click();
@@ -93,11 +100,8 @@ test("Risks of AI governance coverage: least governed first, toggles recompute, 
   // Hovering a cell lists its instruments.
   await page.locator("#tab-topics .cv-c").last().hover();
   await expect(page.locator("#cv-tip")).toBeVisible();
-  // Rows can be the areas instead. Close the panel first: on phones it covers the row toggle.
   await page.locator("#cv-panel [data-cv-close]").click();
   await expect(panel).toBeHidden();
-  await page.locator('#tab-topics [data-cv-rows="areas"]').click();
-  await expect(rows).toHaveCount(7);
   // The raw tables can be downloaded.
   await expect(page.locator('#tab-topics a[href*="inventory/instruments.csv"]')).toHaveCount(1);
 });

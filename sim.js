@@ -501,9 +501,9 @@
         <dl class="sim-card-facts">
           <div><dt>Last vote here</dt><dd>${last ? `${pct(last.support, 1)} (${last.season})` : "None: a first filing"}</dd></div>
           ${open1 > S.M.last + 1 ? `<div><dt>Filing again</dt><dd>Can be excluded until ${open1}<span class="fact-d">The last vote was under its bar.</span></dd></div>` : ""}
-          ${r ? `<div><dt>${open1 > S.M.last + 1 ? `Vote in ${open1}` : "Next vote"}</dt><dd>${n} of ${r.dots.length}<span class="fact-d">past vote swings would put support at or above the ${nb}% bar for filing again</span></dd></div>` : ""}
+          ${r ? `<div><dt>${open1 > S.M.last + 1 ? `Vote in ${open1}, estimated` : "Next vote, estimated"}</dt><dd>${n} of ${r.dots.length} scenarios reach the ${nb}% bar for filing again<span class="fact-d">This site's estimate, not a forecast of one figure. It starts from ${esc(r.basis)}, then adjusts that figure by each of ${r.dots.length} past gaps between the same kind of starting figure and the vote that followed (${r.kind === "refile" ? "refiled proposals" : "first filings"}, 2024–2026), one scenario per gap.</span></dd></div>` : ""}
         </dl>
-        <p class="sim-card-do"><a class="bd-btn" href="?plan=${esc(codeOf(p))}#planner">Open your plan</a>
+        <p class="sim-card-do"><a class="bd-btn" href="?plan=${esc(codeOf(p))}#planner" title="Opens this plan in Plan an engagement, where you can change it">Edit plan</a>
           <button type="button" class="bd-btn" data-test="${esc(codeOf(p))}" aria-expanded="${on ? "true" : "false"}" aria-controls="sim-test">${on ? "Close the test" : "Test this plan"}</button>
           ${p.isSaved ? `<button type="button" class="linklike" data-rm="${esc(codeOf(p))}" aria-label="Remove ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)} from your plans">Remove</button>` : `<button type="button" class="linklike" data-save="${esc(codeOf(p))}">Save in this browser</button>`}</p>
       </article>`;
@@ -613,7 +613,7 @@
     S = { M: setup(), open: null, cache: {}, transcripts: loadTranscripts() };
     el.innerHTML = `
       <h2>Scenario modelling</h2>
-      <p class="intro">Test a plan you made in Plan an engagement against past votes and company commitments. Every figure is computed by this site from its records: not a forecast, not advice.</p>
+      <p class="intro">Tests a saved plan against past shareholder votes and company commitments; every figure is this site&rsquo;s estimate from its records, not advice.</p>
       <section aria-labelledby="sim-h-list"><h3 id="sim-h-list" class="visually-hidden" tabindex="-1">Your plans</h3><div id="sim-list"></div></section>
       <div id="sim-test"></div>`;
     const q = new URLSearchParams(location.search).get("plan");

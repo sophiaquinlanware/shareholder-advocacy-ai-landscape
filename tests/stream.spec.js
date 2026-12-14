@@ -89,5 +89,6 @@ test("header: dragging a mesh point reshapes the mountains; a double-click puts 
   await page.mouse.up();
   const after = await page.locator(".hdr-art path.ha-peak").getAttribute("d");
   expect(after).not.toBe(before);
-  expect(await page.locator(".hdr-art .ha-mesh circle.ha-drag").count()).toBeGreaterThan(20);
+  // A minimal header (owner, 2026-12-14): only the main mountain's nine points remain to drag.
+  expect(await page.locator(".hdr-art .ha-mesh circle.ha-drag").count()).toBe(9);
 });

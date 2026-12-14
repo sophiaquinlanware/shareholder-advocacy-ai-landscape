@@ -92,9 +92,10 @@
       </article>`;
     const draw = (E) => {
       const areas = (E && E.areas) || [];
-      el.innerHTML = `        <div class="net-controls tp-controls"><div class="seg" role="group" aria-label="View"><button type="button" data-view="topics" aria-pressed="true">Topics</button><button type="button" data-view="heat" aria-pressed="false">Gaps</button></div></div>
-        <div class="tp-grid">${areas.map(areaCard).join("")}</div>
-        <div class="tp-heat" hidden></div>`;
+      // The same folder tabs as AI value chain (owner, 2026-12-14: "make the styling consistent on the tab structure").
+      el.innerHTML = `        <div class="subtabs" role="tablist" aria-label="Risks of AI views"><button type="button" role="tab" id="tp-tab-topics" aria-controls="tp-view-topics" data-view="topics" aria-selected="true">Risks by category</button><button type="button" role="tab" id="tp-tab-heat" aria-controls="tp-view-heat" data-view="heat" aria-selected="false" tabindex="-1">Where risks are governed</button></div>
+        <div class="tp-grid" id="tp-view-topics" role="tabpanel" aria-labelledby="tp-tab-topics">${areas.map(areaCard).join("")}</div>
+        <div class="tp-heat" id="tp-view-heat" role="tabpanel" aria-labelledby="tp-tab-heat" hidden></div>`;
       const heatBox = el.querySelector(".tp-heat"), grid = el.querySelector(".tp-grid");
       // The safety asks for labs belong with the AI safety area (owner, 2026-11-30), so the fold moves into that box.
       const fold = document.getElementById("fold-asks"), safe = el.querySelector(".tp-safety");
@@ -122,10 +123,18 @@
       };
       pack();
       new ResizeObserver(pack).observe(grid);
+      el.querySelector(".subtabs").addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        const tabs = [...el.querySelectorAll("[data-view]")], i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        const t = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        t.focus(); t.click();
+      });
       el.addEventListener("click", (e) => {
         const v = e.target.closest("[data-view]");
         if (v) {
-          el.querySelectorAll("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === v)));
+          el.querySelectorAll("[data-view]").forEach((x) => { x.setAttribute("aria-selected", String(x === v)); x.tabIndex = x === v ? 0 : -1; });
           heatBox.hidden = v.dataset.view !== "heat";
           grid.hidden = v.dataset.view === "heat";
           if (!heatBox.hidden && !heatBox.dataset.built && window.COVERAGE) { heatBox.dataset.built = "1"; window.COVERAGE.draw(heatBox); }
