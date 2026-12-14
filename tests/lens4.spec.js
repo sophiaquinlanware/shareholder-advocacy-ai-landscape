@@ -333,3 +333,23 @@ test("causal map: the labels of a chosen chain are whole and never overlap", asy
   });
   expect(bad).toEqual([]);
 });
+
+// Owner, 2026-12-14: "When I'm clicking through consequences versus antecedents, nothing's changing."
+test("causal map: the trace buttons are greyed out until an event is picked", async ({ page }) => {
+  await page.goto("/index.html#causality");
+  await page.locator("#cz-graph svg").waitFor();
+  const modes = page.locator("#tab-causality [data-mode]");
+  await expect(modes).toHaveCount(3);
+  for (const b of await modes.all()) await expect(b).toBeDisabled();
+  await expect(page.locator("#cz-trace-hint")).toBeVisible();
+  await page
+    .locator("#tab-causality [data-show-ev]")
+    .first()
+    .evaluate((b) => b.click());
+  for (const b of await modes.all()) await expect(b).toBeEnabled();
+  await expect(page.locator("#cz-trace-hint")).toBeHidden();
+  await page.locator('#tab-causality [data-mode="effects"]').click();
+  await expect(page.locator('#tab-causality [data-mode="effects"]')).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#cz-reset").click();
+  for (const b of await modes.all()) await expect(b).toBeDisabled();
+});
