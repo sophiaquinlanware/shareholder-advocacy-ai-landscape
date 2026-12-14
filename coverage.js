@@ -106,7 +106,7 @@
         return `<td class="cv-c cv-fill${d > 0.55 ? " cv-deep" : ""}" style="--d:${d.toFixed(2)}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">${n}</span></td>`;
       };
       box.innerHTML = `<h3 class="cv-title">Where AI is governed, and where investors are engaged</h3>
-        <p class="status-note">Each number counts the instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}, least governed first. Select a row to see them.</p>
+        <p class="status-note">Each number counts the instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}, least governed first. Select a row to see them. A count shows how much is on record, not whether it worked: many investor actions can mean many separate attempts, and 0 means nothing on record yet.</p>
         <div class="net-controls cv-controls">
           ${seg("Rows", [["areas", "Areas"], ["effects", "Risks"]], S.rows)}
           ${seg("Jurisdiction", JURIS, S.juris)}
@@ -211,7 +211,12 @@
       const m = metrics().find((x) => x.a.id === area), tip = box.querySelector("#cv-tip");
       const list = m.by[type];
       clearTimeout(hideT);
-      tip.innerHTML = `<strong>${esc(m.a.label)}: ${esc(TYPES.find((t) => t.id === type).label)}</strong>${list.length ? `<ul>${list.slice(0, 8).map((i) => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a> <span class="ticker">${esc(i.issuer)}, ${esc(year(i.date))}${type !== "investor_action" ? `, ${esc(i.enforcement ? ENF[i.enforcement] : "enforcement not recorded")}` : ""}</span></li>`).join("")}</ul>${list.length > 8 ? `<p class="ticker">and ${list.length - 8} more; select the row for all</p>` : ""}` : `<p class="ticker">None.</p>`}`;
+      // What sits behind the number (user feedback, 2026-12-11): a high count can be many separate attempts, so the
+      // tip says how spread out they are: how many companies or issuers, and over which years.
+      const yrs = list.map((i) => Number(year(i.date))).filter(Boolean);
+      const who = new Set(list.map((i) => (type === "investor_action" ? i.applies_to : i.issuer)).filter(Boolean)).size;
+      const spread = list.length > 1 ? `<p class="ticker">${list.length} ${type === "investor_action" ? `at ${who} ${who === 1 ? "company" : "companies"}` : `from ${who} ${who === 1 ? "issuer" : "issuers"}`}${yrs.length ? `, ${Math.min(...yrs) === Math.max(...yrs) ? Math.min(...yrs) : `${Math.min(...yrs)}–${Math.max(...yrs)}`}` : ""}.</p>` : "";
+      tip.innerHTML = `<strong>${esc(m.a.label)}: ${esc(TYPES.find((t) => t.id === type).label)}</strong>${spread}${list.length ? `<ul>${list.slice(0, 8).map((i) => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a> <span class="ticker">${esc(i.issuer)}, ${esc(year(i.date))}${type !== "investor_action" ? `, ${esc(i.enforcement ? ENF[i.enforcement] : "enforcement not recorded")}` : ""}</span></li>`).join("")}</ul>${list.length > 8 ? `<p class="ticker">and ${list.length - 8} more; select the row for all</p>` : ""}` : `<p class="ticker">None.</p>`}`;
       tip.hidden = false;
       // Right beside the cell (owner, 2026-12-12: the list sat far from the pointer); flips left at the window's edge.
       tipTd = td;

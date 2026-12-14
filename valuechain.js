@@ -67,6 +67,7 @@
         <div class="chart-scroll vc-band" tabindex="0" role="region" aria-label="Value chain chart (scrolls sideways on small screens)"><div id="vc-flow" class="vc-flow"></div></div>
         ${window.figSource("company filings and announcements, cited for each tie in the list view.")}
       </figure>
+      <details class="fold vc-port" id="vc-port"><summary>Map your portfolio onto this chart</summary><div id="vc-port-body"></div></details>
       ${scopeNote()}
       <p class="visually-hidden" id="vc-status" aria-live="polite"></p>
       <section id="vc-panel" class="net-panel vc-panel" aria-label="Details"><p class="status-note">Choose a stage or a company to see what it reaches, the asks made there and who is engaging.</p></section>
@@ -212,6 +213,8 @@
       `<span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="${ink}" stroke-width="2.5"${DASH[k] ? ` stroke-dasharray="${DASH[k]}"` : ""}${CAP[k] ? ` stroke-linecap="${CAP[k]}"` : ""}></line></svg>${esc(k)}</span>`).join("") + `</div>` + `<div class="vc-krow"><span class="vc-klabel">Arrow: direction</span><span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="34" y2="5" stroke="${ink}" stroke-width="2"></line><path d="M32,1 L42,5 L32,9 Z" fill="${ink}"></path></svg>from supplier to customer (for ownership, from owner to company)</span></div>`
       + `<div class="vc-krow"><span class="vc-klabel">Black ring: reliance on one customer</span><span class="leg static"><svg class="mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="3"></circle><path d="M10,2.5 A7.5,7.5 0 0 1 10,17.5" fill="none" stroke="currentColor" stroke-width="3"></path></svg>half filled: half its revenue comes from its biggest customer. No ring: no figure given, or no customer over 10%</span></div>`
       + `<p class="status-note vc-tapnote">Click a company or a line to trace its ties; click the chart again to clear.</p><details class="vc-guide"><summary>How to read this chart</summary><p class="status-note">Each line is one sourced tie; open a company to read its ties in words. Circle size: market value in US dollars, on one scale for every company, as a measure of weight in the market. Solid circles are listed companies' market capitalization at one day's close; pale circles are private labs, sized by the valuation from their latest funding round, which is a price agreed by a few investors rather than a market price; dashed circles are units inside a larger company with no separate value; a small hollow circle means no figure was found. Open a company for its value, its annual revenue and their sources. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term. Where no figure is disclosed, a paler line gives a rough estimate from analyst reports or deal sizes, so the chart shows roughly how big each tie is; treat those as orders of magnitude. Open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Arrows point from supplier to customer (for ownership, from owner to company); a trace draws in orange in that direction. Tapping a company draws the ties that feed it in orange and the ties it feeds in blue, and the onward ties beyond them pale; those onward ties may not involve the company tapped. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Routes to labs.</p></details>`;
+    // Lets the portfolio overlay (portfolio.js) mark holdings again after a redraw.
+    document.dispatchEvent(new CustomEvent("vcdrawn"));
   }
 
   const REDUCED = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -883,7 +886,7 @@ function joinValue(M) {
     joinValue(typeof DATA !== "undefined" ? DATA.value_chain_values : null);
     DEP = (typeof DATA !== "undefined" && DATA.value_chain_dependence) || DEP;
     // The prepared model, read by the company view (drawCompany).
-    window.VC_MODEL = { ties: V.ties, tiers: V.tiers, co: (id) => CO.get(id), name, roleOf: roleOfId, DEAL, val: valOf, valText, rev: revOf, revText, share: (id) => SIZE.get(id), mainCustomer, money, amtText, isRough: ROUGH, OWNS };
+    window.VC_MODEL = { ties: V.ties, tiers: V.tiers, ids: () => [...CO.keys()], phrase, flow: FLOW, co: (id) => CO.get(id), name, roleOf: roleOfId, DEAL, val: valOf, valText, rev: revOf, revText, share: (id) => SIZE.get(id), mainCustomer, money, amtText, isRough: ROUGH, OWNS };
     document.dispatchEvent(new CustomEvent("vcmodel"));
     shell(el);
     drawPower();

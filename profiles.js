@@ -12,7 +12,7 @@
     "works at": "People", "holds shares in": "Held by", published: "Published by", "submitted comments on": "Comments from", "responded to": "Responses" };
   const KIND_LABEL = {
     "impact/ESG asset manager": "Impact or ESG asset manager", "advocacy nonprofit": "Advocacy nonprofit", "faith-based investor": "Faith-based investor",
-    "public pension": "Public pension", "labor fund": "Labor fund", foundation: "Foundation", other: "Other investor",
+    "public pension": "Public pension", "labor fund": "Labor fund", foundation: "Foundation", "foundation/endowment": "Foundation", other: "Other investor",
   };
   // What each works on within responsible AI (owner, 2026-11-28: "a drop down of what they work on"). Groups: the focus
   // recorded on each group. Investors: the asks of the AI proposals they filed or campaigned for (from the proposals).

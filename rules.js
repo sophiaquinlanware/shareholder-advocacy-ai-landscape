@@ -68,6 +68,8 @@
     if (type === "asks for") return { level: "inferred", text: "grouped by this site (asks.json)" };
     if (!e.source_url) return { level: "inferred", text: type === "co-filed with" ? "inferred from co-filing" : "inferred" };
     if (/UNVERIFIED/i.test(said) || isSecondary(e.source_url)) return { level: "reported", text: "reported" };
+    // Ties found by the research sweeps carry review_status until a person confirms them (PRODUCT.md, Never claim 4).
+    if (/not yet reviewed/i.test(e.review_status || "")) return { level: "reported", text: "found automatically, not yet reviewed" };
     return { level: "verified", text: "verified" };
   }
 

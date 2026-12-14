@@ -114,6 +114,26 @@
     requestAnimationFrame(() => { update(); cap.textContent = text(sc.scrollLeft, sc.scrollLeft + sc.clientWidth); });
   }
 
+  // Who sets off whom (user feedback, 2026-12-11: "who are the most effective instigators today for change?"):
+  // the sourced arrows that start at each group's events, split into arrows into another group and within its own.
+  // Counts of what is recorded here, under the current filters; not a measure of influence.
+  function instigators(evs) {
+    const out = document.getElementById("cz-instig");
+    if (!out) return;
+    const lane = new Map(evs.map((e) => [e.id, e.lane]));
+    const lk = C.links.filter((l) => lane.has(l.from) && lane.has(l.to));
+    const rows = LANES.map((L) => {
+      const mine = lk.filter((l) => lane.get(l.from) === L.key);
+      const across = mine.filter((l) => lane.get(l.to) !== L.key);
+      const to = LANES.filter((M) => M.key !== L.key).map((M) => [M.label, across.filter((l) => lane.get(l.to) === M.key).length]).filter(([, n]) => n);
+      return { L, across: across.length, within: mine.length - across.length, to };
+    }).filter((r) => r.across || r.within).sort((a, b) => b.across - a.across || b.within - a.within);
+    out.innerHTML = rows.length ? `<p class="status-note">Each row counts the sourced arrows on this map that start at that group's events, under the filters above. Arrows into another group show one kind of actor prompting another; arrows within a group are mostly chains of rules and rulings. These are counts of what has been recorded here, not a measure of which group has the most effect.</p>
+      <div class="table-wrap"><table class="cz-instig-t"><thead><tr><th scope="col">Group</th><th scope="col">Arrows into another group</th><th scope="col">Into which groups</th><th scope="col">Arrows within its own group</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><th scope="row">${esc(r.L.label)}</th><td>${r.across}</td><td>${r.to.map(([l, n]) => `${esc(l)} ${n}`).join("; ") || "none"}</td><td>${r.within}</td></tr>`).join("")}</tbody></table></div>`
+      : `<p class="status-note">No arrows under these filters.</p>`;
+  }
+
   function draw() {
     const box = document.getElementById("cz-graph");
     box.innerHTML = "";
@@ -121,6 +141,7 @@
     // Fitted chain (owner, 2026-12-09: "compress the months ... so that when you choose [an event] you can see clearly
     // what's mapped to what"): only the selected chain's events, on a scale that keeps just the months they fall in.
     const ev = C.events.filter((e) => inView(e) && (!C.fitIds || C.fitIds.has(e.id)));
+    instigators(C.events.filter(inView));
     if (!ev.length) { box.innerHTML = `<p class="status-note cz-empty">No events match these filters.</p>`; C.nodeSel = C.labelSel = C.linkSel = null; return; }
     // Room at the right for the latest event's label (owner, 2026-11-30: "make sure you can see the ending dot and what
     // it says").
@@ -486,6 +507,10 @@
       ${window.figSource("official texts, court and agency records, and filings, cited for each event in the list view.")}
       </figure>
       <aside id="cz-panel" class="net-panel cz-panel" aria-live="polite"></aside>
+      <details class="fold cz-instig" id="cz-instig-fold">
+        <summary>Which groups set off responses in other groups</summary>
+        <div id="cz-instig"></div>
+      </details>
       <details class="cz-list">
         <summary>List view: the same ${C.events.length} events as text</summary>
         <div class="table-wrap">${eventTable()}</div>

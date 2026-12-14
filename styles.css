@@ -359,6 +359,7 @@ main #tab-company:empty { min-height: 0; }
 .ring-cov-partial::before { content: "◐ " / ""; }
 .ring-cov-none::before { content: "○ " / ""; }
 .conf { font-size: 12px; color: var(--ink-soft); }
+.conf-quote { display: block; margin: 2px 0 4px; font-size: 12px; line-height: 1.4; color: var(--ink-soft); font-style: italic; }
 .net-graph:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .kb-hint { font-size: 12px; color: var(--ink-soft); margin: 4px 0 0; }
 .conn { list-style: none; padding: 0; margin: 0; }
@@ -2043,3 +2044,38 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
   .vc-cv { grid-template-columns: 1fr; }
   .vc-cv-mid { order: -1; }
 }
+
+/* Value chain: your portfolio on the chart (portfolio.js). Green marks the reader's own holdings, as green marks
+   the reader's own seat elsewhere; orange stays the trace colour and blue the chart's. */
+.vc-port > summary { color: var(--ink); }
+.vc-port-form { display: grid; gap: 8px; max-width: 640px; margin: 8px 0 4px; }
+.vc-port-form textarea { width: 100%; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 8px 10px; border: 1px solid var(--control-edge); border-radius: 6px; background: var(--surface); color: var(--ink); resize: vertical; }
+.vc-port-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.vc-port-res h4 { margin: 18px 0 6px; font-size: 15px; }
+.vc-port-sum { margin: 12px 0 0; }
+.vc-port-t { width: 100%; border-collapse: collapse; font-size: 13px; }
+.vc-port-t th, .vc-port-t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.vc-port-t thead th { font-weight: 500; color: var(--ink-soft); }
+.vc-port-t td:nth-child(2), .vc-port-t td:nth-child(3) { min-width: 130px; }
+.vc-port-bar { display: inline-block; vertical-align: middle; height: 10px; width: calc(var(--w) * 0.8px); margin-right: 6px; border-radius: 2px; }
+.vc-port-bar.you { background: var(--scenario); }
+.vc-port-bar.map { background: var(--blue-mid); }
+.vc-port-n { font-variant-numeric: tabular-nums; }
+.vc-port-who { font-size: 12.5px; }
+.vc-port-l { margin: 4px 0; padding-left: 18px; font-size: 13.5px; } .vc-port-l li { margin: 3px 0; }
+#vc-flow circle.vc-held { fill: none; stroke: var(--scenario); stroke-width: 3.5; pointer-events: none; }
+#vc-flow.vc-port-on g.vc-co.vc-faint { opacity: .35; }
+#vc-flow.vc-port-on g.vc-co.vc-mine text.vc-name { font-weight: 600; }
+#vc-flow.vc-port-on path.vc-tie.vc-tie-mine { stroke-opacity: 1; }
+.vc-port-t tbody th { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; color: var(--ink); }
+.vc-port-labs { list-style: none; padding-left: 0; columns: 2 320px; column-gap: 28px; }
+.vc-port-labs li { break-inside: avoid; margin: 0 0 10px; }
+.vc-port-via { display: block; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .vc-port-stage th:nth-child(4), .vc-port-stage td:nth-child(4), .vc-port-wide { display: none; }
+  .vc-port-stage td:nth-child(2), .vc-port-stage td:nth-child(3) { min-width: 0; }
+  .vc-port-stage .vc-port-bar { width: calc(var(--w) * 0.5px); }
+}
+.ab-steps li strong { display: block; font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+.ab-step-d { display: block; font-size: 14px; color: var(--ink-soft); margin-bottom: 8px; }
+.ab-step-l { display: block; font-size: 14px; } .ab-steps .ab-step-l a { font-size: 14px; }

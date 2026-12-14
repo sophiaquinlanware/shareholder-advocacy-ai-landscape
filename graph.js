@@ -80,7 +80,7 @@
   const LENS_KEY = "lens";
   // Earlier versions kept these across visits; clear them so a new visit opens clean.
   try { ["lens", "net-settings-v1", "fund", "holdings"].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
-  const lens = () => (window.LENSES || {})[state.lens] || { label: "", sizeLabel: "number of connections", defaults: {}, size: () => null, rings: () => [], actions: () => [] };
+  const lens = () => (window.LENSES || {})[state.lens] || { label: "", sizeLabel: "number of ties on record here, not the organization's size or influence", defaults: {}, size: () => null, rings: () => [], actions: () => [] };
   function initialLens() {
     const ids = Object.keys(window.LENSES || {});
     const fromUrl = new URLSearchParams(location.search).get("lens");
@@ -117,7 +117,9 @@
   function buildFromGraph(G) {
     const nodes = G.nodes.map((n) => {
       let kind = n.type;
-      if (kind === "investor") kind = TYPE_VAR[n.org_type] ? n.org_type : "other";
+      // The network data files foundations as "foundation/endowment"; the filters and colours use "foundation".
+      const ot = n.org_type === "foundation/endowment" ? "foundation" : n.org_type;
+      if (kind === "investor") kind = TYPE_VAR[ot] ? ot : "other";
       // Research and advocacy groups outside investing (owner, 2026-11-28: "a lay of the land of all stakeholders").
       if (n.type === "organization" || n.org_type === "research or advocacy organization") kind = "research";
       if (kind === "company" || kind === "lab") {
@@ -1160,7 +1162,7 @@
       const steps = Array.isArray(l.steps) && l.steps.length
         ? `<ol class="eng-steps">${l.steps.map((st) => `<li><span class="nowrap">${esc(st.date || "")}</span>: ${esc(st.title || "")} ${link(st.source_url)}${st.source_page ? ` <span class="ticker">${/[,-]/.test(st.source_page) ? "pp." : "p."} ${esc(String(st.source_page).replace("-", "–"))}</span>` : ""}</li>`).join("")}</ol>${l.reported_by ? `<span class="ticker">Reported by ${esc(l.reported_by)}; not independently confirmed.</span>` : ""}`
         : "";
-      const item = `<li><button type="button" class="linklike" data-id="${esc(other.id)}">${esc(other.label)}</button> <span class="conf conf-${c.level}">${c.level === "inferred" ? "no source, " + esc(c.text) : "source: " + esc(c.text)}</span>${asOf}${l.source_url ? " " + link(l.source_url) : ""}${steps}</li>`;
+      const item = `<li><button type="button" class="linklike" data-id="${esc(other.id)}">${esc(other.label)}</button> <span class="conf conf-${c.level}">${c.level === "inferred" ? "no source, " + esc(c.text) : "source: " + esc(c.text)}</span>${asOf}${l.source_url ? " " + link(l.source_url) : ""}${l.quote ? `<q class="conf-quote">${esc(l.quote.length > 240 ? l.quote.slice(0, 237).trimEnd() + "…" : l.quote)}</q>` : ""}${steps}</li>`;
       // Grouped by relation and direction, headed by a plain sentence naming this node.
       const out = l.source.id === n.id, ph = phraseOf(l);
       addTo((out ? "o:" : "i:") + ph, { out, ph }, item, other.kind);
