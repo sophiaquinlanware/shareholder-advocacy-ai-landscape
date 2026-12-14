@@ -115,6 +115,7 @@
       <div class="chips" role="group" aria-labelledby="pw-labs-h">${labs}</div>
       <div id="pw-lab-about" class="pw-about"></div>
       <div id="pw-direct"></div>
+      <div id="pw-engaged"></div>
       <h3 class="sub-h" id="pw-routes-h" tabindex="-1">Routes</h3>
       <p class="count-line" id="pw-status" role="status"></p>
       <div class="table-wrap pw-routes" id="pw-routes" tabindex="0" role="region" aria-labelledby="pw-routes-h"></div>
@@ -623,6 +624,7 @@
     directLater = null;
     try { LEV = LEV || (await (await fetch("data/lab_leverage.json")).json()); } catch (e) { return; }
     if (S.lab !== lab.id) return;
+    engagedWith(lab);
     const L = (LEV.labs || []).find((x) => x.id === lab.id);
     const r = L && (L.routes || []).find((x) => x.direct);
     if (!r) return;
@@ -639,6 +641,27 @@
       ${r.route_reason ? `<p class="status-note">${esc(r.route_reason)} <span class="ticker">This site's reading.</span></p>` : ""}
       <p><a href="#listed-labs">All labs you can file at →</a></p>
     </div>`;
+  }
+
+  // Engagement reported outside the proxy (owner, 2026-12-14, after user feedback that a newly listed lab showed no
+  // engagement because none had been filed): statements, letters and investments with a stated aim, from
+  // data/lab_engagement.json. Each item quotes its source and stays "not yet reviewed" until a person confirms it.
+  let ENG = null;
+  async function engagedWith(lab) {
+    const box = document.getElementById("pw-engaged");
+    if (!box) return;
+    try { ENG = ENG || (await (await fetch("data/lab_engagement.json")).json()); } catch (e) { box.innerHTML = ""; return; }
+    if (S.lab !== lab.id) return;
+    const items = (ENG.items || []).filter((x) => x.lab === lab.id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const base = lab.name.replace(/\s*\(.*\)/, "");
+    const li = (x) => `<li><span class="nowrap ticker">${esc(window.DATES.long(x.date))}</span> <strong>${esc(x.actor)}</strong> <span class="pw-eng-kind">${esc(x.kind)}</span><br>${esc(x.description)}${x.quote ? ` <q>${esc(x.quote)}</q>` : ""} ${link(x.url, x.source_kind === "news" ? "news report" : "source")}</li>`;
+    const SHOW = 5;
+    box.innerHTML = items.length
+      ? `<section class="pw-engaged"><h4 class="pw-h4">Reported engagement with ${esc(base)} outside the proxy <span class="ticker">${items.length}</span></h4>
+        <p class="status-note">Statements, letters, governance arrangements and investments with a stated aim, as the source reports them, newest first. Found by research, not yet reviewed by a person. A report of engagement is not evidence that it changed anything.</p>
+        <ul class="pw-eng-list">${items.slice(0, SHOW).map(li).join("")}</ul>
+        ${items.length > SHOW ? `<details class="pw-eng-more"><summary>Show ${items.length - SHOW} earlier</summary><ul class="pw-eng-list">${items.slice(SHOW).map(li).join("")}</ul></details>` : ""}</section>`
+      : (ENG.searched || {})[lab.id] ? `<p class="status-note pw-engaged">No engagement with ${esc(base)} outside the proxy found in public sources (searched ${esc(window.DATES.long(ENG.searched[lab.id]))}).</p>` : "";
   }
 
   function tieTable(ties) {

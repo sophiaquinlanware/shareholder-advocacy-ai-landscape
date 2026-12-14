@@ -2076,3 +2076,10 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .ab-steps li strong { display: block; font-size: 16px; font-weight: 500; margin-bottom: 4px; }
 .ab-step-d { display: block; font-size: 14px; color: var(--ink-soft); margin-bottom: 8px; }
 .ab-step-l { display: block; font-size: 14px; } .ab-steps .ab-step-l a { font-size: 14px; }
+/* Routes to labs: engagement reported outside the proxy (pathways.js engagedWith). */
+.pw-engaged { margin: 14px 0 4px; }
+.pw-eng-list { list-style: none; margin: 6px 0 0; padding-left: 0; font-size: 14px; line-height: 1.5; }
+.pw-eng-list li { margin: 0 0 10px; }
+.pw-eng-list q { color: var(--ink-soft); font-style: italic; }
+.pw-eng-kind { font-size: 12px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+.pw-eng-more > summary { cursor: pointer; font-size: 14px; color: var(--accent); margin: 2px 0 8px; }
