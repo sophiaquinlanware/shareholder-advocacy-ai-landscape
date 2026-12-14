@@ -341,7 +341,7 @@
     const head = stands.length
       ? `${stands.length === 1 ? "" : `<p class="pl-env-lead"><strong>${gaps === stands.length ? "Policy gaps" : gaps ? `${gaps} of ${stands.length} risks are policy gaps` : "Binding law covers part of this"}</strong> <span class="ticker">in the US, laws in force${gaps === stands.length ? ": no binding law reaches these risks" : ""}.</span></p>`}
         <ul class="pl-env">${stands.map(({ e, s }) => `<li><span class="cv-stand cv-stand-${esc(s.cls)} cv-dot" aria-hidden="true"></span> <a href="#topics" class="pl-gap" data-gap="${esc(e.id)}">${esc(e.label)}</a>: ${esc(s.label.toLowerCase())} ${Object.values(s.counts).some(Boolean) ? `<span class="ticker">(${Object.entries(s.counts).filter(([, n]) => n).map(([k, n]) => `${n} ${SHORT[k]}`).join(" · ")})</span>` : ""}</li>`).join("")}</ul>
-        <span class="ticker">${stands.length === 1 ? "US, laws in force. " : ""}From the Gaps heatmap in Risks of AI; open a risk to see its row.</span>`
+        <span class="ticker">${stands.length === 1 ? "US, laws in force. " : ""}From "Where risks are governed" in Risks of AI; open a risk to see its row.</span>`
       : !D.effects && !envLoaded ? `<p class="ticker">Loading…</p>` : !effects.length ? `<p class="ticker">No Risks of AI area is linked to this ask.</p>` : `<p class="ticker">The governance inventory did not load.</p>`;
     return head + policyMap(ask);
   }

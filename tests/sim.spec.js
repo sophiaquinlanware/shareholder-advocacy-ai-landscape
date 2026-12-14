@@ -74,7 +74,7 @@ test("choosing a plan shows five questions, each sourced and labelled", async ({
   await expect(test1.locator("#sim-h-q3").locator("..")).toContainText("BlackRock");
   await expect(test1.locator("#sim-h-q5").locator("..")).toContainText("Leading a coalition");
   // Said once, in the view's description (owner, 2026-12-11).
-  await expect(page.locator("#tab-simulate .intro")).toContainText("not a forecast, not advice");
+  await expect(page.locator("#tab-simulate .intro")).toContainText("this site’s estimate from its records, not advice");
   await expect(test1.locator(".sim-test-head p")).toHaveCount(0);
   await expect(test1.locator(".fig-src")).toHaveCount(4);
   await expect(page.locator("#sim-list .sim-card-on")).toHaveCount(1);

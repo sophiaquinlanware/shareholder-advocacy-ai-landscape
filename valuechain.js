@@ -59,8 +59,7 @@
         .sort((a, b) => a.order - b.order)
         .map((t) => `<button type="button" class="chip" data-tier="${esc(t.id)}" aria-pressed="false">${esc(t.label)}</button>`)
         .join("")}<button type="button" class="chip vc-keychip" id="vc-keybtn" popovertarget="vc-keypop" aria-label="Key: how to read the chart">Key</button></div>
-      <figure class="card chart-card fig">
-        ${window.figHead(`The value chain model: sourced ties between companies, by stage`)}
+      <figure class="card chart-card fig" aria-label="The value chain model: sourced ties between companies, by stage">
         <div id="vc-keypop" class="vc-keypop" popover aria-labelledby="vc-keyh"><div class="vc-keyhead"><h3 id="vc-keyh">Key</h3><button type="button" class="linklike" popovertarget="vc-keypop" popovertargetaction="hide">Close</button></div>
           <p class="fig-sub">${plural(V.ties.length, "sourced tie")} among ${nCos} companies, dated ${window.yearSpan(V.ties.map((t) => t.as_of))}. Columns are each company's main role (this site's reading); circle size = market value, on one scale; line pattern = type of tie.</p>
           <div class="net-legend" id="vc-key"></div></div>
