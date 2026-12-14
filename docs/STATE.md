@@ -1,6 +1,6 @@
 # Shareholder Advocacy AI Landscape — current state
 
-Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-12 (Ask the site: Trillium question set).
+Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-14 (owner design pass: text, tabs, header, Risks of AI heat map).
 
 ## Sessions and branches (read this first)
 
@@ -20,12 +20,16 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-12 
 
 Principles · AI value chain (Chips to AI products, Routes to labs) · Effects of AI (Topics, Gaps) · AI governance · **Stakeholders** (Stakeholder graph, Investor profiles, Company profiles, Research and advocacy groups, People) · **Proposals** (Proposals graph, Every AI proposal, Upcoming ballots and deadlines) · Plan and test (Plan an engagement, Prediction board, Scenario modelling) · Visual lab. Renamed 2026-12-10: Stakeholder network → Stakeholders, Proposal network → Proposals, Network of stakeholders → Stakeholder graph; "Look up a company" → Company profiles (moved from Proposals; `#company` still opens it). Each section ends with a "Next:" link; the footer columns follow these sections.
 
+## Owner design pass (2026-12-14, live)
+
+Full list in DESIGN.md (entries dated 2026-12-14). In short: value chain has no caption above the chart. Risks of AI uses folder tabs, "Risks by category" and "Where risks are governed" (were Topics and Gaps); the second is one heat map of the 41 risks under the 7 category headings, each with its category's shape mark (`groupRow` in coverage.js). The Areas/Risks switch, the four count boxes and the "built up over time" small charts are gone, and one sentence beside the colour scale says what each number counts. AI governance intro has no counts; how to read the chart is in the line above it. The Stakeholder graph's Key button sits in the "Select an organization" note (`panelHint` in graph.js). Map your engagement has no visible heading or intro; selecting a plan lights its dot (`showPlan` in engage.js; an unposted plan switches the map to Yours). Scenario modelling: one-line intro, "Edit plan", and "Next vote, estimated" says how its scenarios are built. Routes to labs steps are plain numbered lines. Small wrapped chart labels use about 1.4 line spacing (1.3 in the planner grid on phones, which must stay two lines). A clicked tab shows no box; keyboard focus underlines the label. Header: title alone (tagline and "SEC filings checked" removed; dates are in the footer), foothills at 60% height, and the mesh keeps only the main mountain's nine drag points.
+
 ## Demo feedback (2026-12-11, all live)
 
 - **Design decisions:** DESIGN.md, "Owner feedback, 2026-12-11" (record wording, mode of engagement, map at normal size, Scenario modelling opens on cards, value chain key as a pop-up, Routes table widths, search band). Also: no counts under the lookups, Effects of AI boxes packed in two level columns, the support chart full width.
 - **Center for Active Stewardship:** linked from the footer and the fund votes note. Its database needs a free sign-in to keep scrapers out, so the site links and copies nothing (SOURCES.md).
 - **2026-12-12 round:** value chain has no intro line, its description sits in the Key pop-up, the Key button is in the stage row and the scope note is below the chart (owner: "as little text above the visual as possible"). Routes to labs: intro in complete sentences, one plain sentence per step; the table merges tie and strength, shows strength as Strong, Moderate or Weak with bars (a bare 1 to 3 read as random), and shows the deadline as a status pill.
-- **2026-12-12, later:** Gaps view stripped to one sentence, plain summary tiles (they are the colour key), one ramp key and gradient cells; Engagement priorities removed (its angle is in the row panel). Topics and Gaps are separate buttons. AI governance hides its page title; the causal map has one description, chip keys, and clicking empty space clears a selection. Stakeholder engagement lines are teal, violet and orange by kind.
+- **2026-12-12, later:** Gaps view stripped to one sentence, one ramp key and gradient cells (summary tiles and the Topics/Gaps buttons replaced 2026-12-14, above); Engagement priorities removed (its angle is in the row panel). AI governance hides its page title; the causal map has one description, chip keys, and clicking empty space clears a selection. Stakeholder engagement lines are teal, violet and orange by kind.
 - **Page titles:** every page's big title and subtitle are screen-reader only (the tab names the page); the Visual lab note stays visible as the owner's own words.
 - **Value chain company view (2026-12-12):** in the AI value chain tab under the map (`#vc-company`, `drawCompany` in valuechain.js): one company with its suppliers, customers, partnerships and same-stage competitors. A click in the map switches it. Direction by tie type: supply ties run seller to buyer, "distributes models" runs buyer to lab, commercial agreements are shown as Partnerships with no direction. Moved out of the Visual lab at the owner's request.
 - **Risks of AI (2026-12-12):** the section formerly "Effects of AI" is "Risks of AI" in all visible text; ids, file names and data keys still say `effects` (e.g. `#topics`, `ai_effects.json`, `grp-effects`). Older notes in DESIGN.md keep the old name as history. Gaps is blue only; its cell list opens beside the cell. Value chain: a company click greys out the rest and opens a side panel.
@@ -147,7 +151,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
-Full `npm run check` after moving the company view (2026-12-12): lint, build, entities pass; Playwright 512 passed, none failed; Lighthouse accessibility, best practices and SEO 100; performance mobile 85, desktop 80 (a separate run gave desktop 77 to 79 under load).
+Full `npm run check` after the owner design pass (2026-12-14): lint, build, entities pass; Playwright 510 passed, 2 failed on a 30 s page-load timeout (planner "much older version" on desktop-dark, "emailed link is offered" on phone-dark); both passed in all four projects on a rerun. Lighthouse run on its own: accessibility, best practices and SEO 100; performance mobile 86, desktop 70 (bar 80; the machine was under load, and unchanged main scored 63 on desktop earlier the same day).
 
 ## Queue (found, not picked up)
 

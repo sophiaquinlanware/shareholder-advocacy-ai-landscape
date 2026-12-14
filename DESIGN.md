@@ -342,3 +342,16 @@ Loading an investor's holdings marks that investor's node in the network. It get
 - **Post names (owner, 2026-12-10):** like proposals on record: "Microsoft 2026: Report on …". A plan not yet posted reads "Microsoft 2026, not posted: …".
 - **After posting (owner, 2026-12-10):** Plan an engagement goes blank, with "Posted. See it on the map" at the top; the plan stays in Your plans.
 - **Company filter (owner, 2026-12-10):** "Main reason covered: …" replaces "Included because …".
+- **Risks of AI, one heat map (owner, 2026-12-14):** "you don't need the risks or the areas one at all." The Areas/Risks switch, the four count boxes and the small "built up over time" charts are gone. The heat map lists the 41 risks under the 7 category headings from the first tab, each heading with that category's shape mark; within a category, least governed first. One sentence beside the colour scale says what each number counts.
+- **Risks of AI tabs (owner, 2026-12-14):** "Risks by category" and "Where risks are governed" use the same folder tabs as AI value chain, replacing the "Topics" and "Gaps" pill buttons.
+- **Value chain chart (owner, 2026-12-14):** no visible caption above the chart; its name stays as the figure's accessible label.
+- **AI governance intro (owner, 2026-12-14):** the intro starts with what the map shows and carries no counts (the region menu has them). How to read the chart (bands, arrows, heights) sits in the line just above it.
+- **Stakeholder graph Key (owner, 2026-12-14):** the Key button sits beside the "Select an organization…" note, not in the graph's corner, where it covered nodes. The key itself still docks on the left when open.
+- **Map your engagement (owner, 2026-12-14):** no visible heading or intro; the tab opens on your planned engagements, then the map. Selecting a plan (its name or its box) lights its dot on the map: the posted dot, or, before posting, the planned dot under Yours.
+- **Chart label spacing (owner, 2026-12-14):** small wrapped labels in charts use about 1.4× line spacing (graph axis, causal map labels, lab chord, routes map, heat map headings).
+- **Scenario modelling (owner, 2026-12-14):** one-line intro; "Edit plan" replaces "Open your plan", since it opens the plan in Plan an engagement to change it.
+- **Scenario cards (owner, 2026-12-14):** "Next vote, estimated" replaces "Next vote", and the card says how the count is built: the starting figure, then one scenario per past gap between that kind of starting figure and the vote that followed. The figure is the site's estimate, not a forecast of one number.
+- **Routes to labs steps (owner, 2026-12-14):** four short numbered lines with no boxes or circles.
+- **Clicked tabs (owner, 2026-12-14):** a clicked tab shows only the selected look (blue top line); keyboard focus underlines the label instead of drawing a box.
+- **Masthead (owner, 2026-12-14):** the title alone; the tagline and "SEC filings checked" line are gone (Principles says what the site is for, and every page's foot lists when each dataset was last checked). The faint foothills are 60% of their old height, about the height of the "Ask the site's data" bar, and the mesh keeps only the nine drag points on the main mountain: no foothill dots or lines.
+- **Section tabs (owner, 2026-12-14):** a clicked section tab shows its underline only, no box.

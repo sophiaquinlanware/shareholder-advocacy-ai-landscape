@@ -318,7 +318,7 @@
       .each(function (r) {
         const lines = wrapWords(r.label, 22);
         d3.select(this).selectAll("tspan").data(lines).join("tspan").attr("x", 14)
-          .attr("dy", (_, i) => (i ? "1.2em" : `${0.32 - (lines.length - 1) * 0.6}em`)).text((l) => l);
+          .attr("dy", (_, i) => (i ? "1.45em" : `${0.32 - (lines.length - 1) * 0.725}em`)).text((l) => l);
       });
     state.axis.selectAll("text.eff-none").data(on ? state.effRows.filter((r) => r.empty) : []).join("text").attr("class", "eff-none")
       .attr("x", AXIS_W + 8).attr("font-size", 11).attr("fill", cssVar("--g-label-soft")).text("No proposal on record");
@@ -700,14 +700,13 @@
         <div class="net-graph-wrap">
           <div id="net-graph" class="net-graph" tabindex="0" role="application" aria-roledescription="network graph" aria-describedby="net-kb-hint" aria-label="AI shareholder advocacy graph: investors, proposals, companies, labs and policy. Up and Down arrows move between nodes, Enter opens one, Escape clears. The List view has the same data as a table."></div>
           <div class="net-keybox">
-            <button type="button" class="net-key-btn" id="net-key-btn" aria-expanded="false" aria-controls="net-figcap">Key</button>
             <div class="net-figcap" id="net-figcap" hidden></div>
           </div>
           <p class="kb-hint" id="net-kb-hint">Keyboard: Tab into the graph, ↑ ↓ to move between nodes, Enter to open, Esc to clear. Zoom: pinch, or Ctrl/⌘ + scroll; drag to pan.</p>
           <p class="visually-hidden" id="net-kb" aria-live="polite"></p>
         </div>
         <div id="net-list" class="net-list" hidden></div>
-        <aside id="net-panel" class="net-panel" aria-label="Selected item" data-lenis-prevent><p class="status-note">Select an organization, person, proposal or company for its connections and sources.</p></aside>
+        <aside id="net-panel" class="net-panel" aria-label="Selected item" data-lenis-prevent>${panelHint()}</aside>
       </div>
       <div class="scrub" id="net-scrub">
         <label for="net-upto">Timeline: the network as it stood at the end of <span id="net-upto-val"></span></label>
@@ -990,10 +989,18 @@
       ${marks.length ? `<div class="fc-key fc-marks">${marks.join("")}</div>` : ""}
       <p class="fc-src">Source: SEC filings, proxy statements, coalition and investor records, cited in each item's details. ${esc(typeof FIG_SITE !== "undefined" ? FIG_SITE : "")}.</p>`;
   }
+  // The Key button sits beside the "Select an organization" note (owner, 2026-12-14: in the graph's corner it
+  // covered nodes). The note is redrawn when a selection clears, so the click is handled on the panel.
+  function panelHint() {
+    const box = document.getElementById("net-figcap"), open = !!box && !box.hidden;
+    return `<div class="net-hint"><button type="button" class="net-key-btn" id="net-key-btn" aria-expanded="${open}" aria-controls="net-figcap">${open ? "Hide key" : "Key"}</button><p class="status-note">Select an organization, person, proposal or company for its connections and sources.</p></div>`;
+  }
   function wireKey() {
-    const btn = document.getElementById("net-key-btn"), box = document.getElementById("net-figcap");
-    if (!btn) return;
-    btn.addEventListener("click", () => {
+    const panel = document.getElementById("net-panel"), box = document.getElementById("net-figcap");
+    if (!panel || !box) return;
+    panel.addEventListener("click", (e) => {
+      const btn = e.target.closest("#net-key-btn");
+      if (!btn) return;
       box.hidden = !box.hidden;
       btn.setAttribute("aria-expanded", String(!box.hidden));
       btn.textContent = box.hidden ? "Key" : "Hide key";
@@ -1106,7 +1113,7 @@
     const wasOpen = !!state.selected;
     state.selected = null; state.hover = null; state.kbId = null; state.depth = 1;
     applyStyles(); placeFocusMark();
-    document.getElementById("net-panel").innerHTML = `<p class="status-note">Select an organization, person, proposal or company for its connections and sources.</p>`;
+    document.getElementById("net-panel").innerHTML = panelHint();
     if (wasOpen) fitToContent(true);
     say("Selection cleared");
   }

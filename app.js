@@ -1113,17 +1113,12 @@ async function main() {
     document.querySelector("main").innerHTML = `<p class="coming">The data files did not load. If you opened this file directly, view it through GitHub Pages or a local server instead.</p>`;
     return;
   }
-  const header = () => {
-    const checked = DATA.tracking && DATA.tracking.last_checked ? DATA.tracking.last_checked.slice(0, 10) : DATA.site.last_updated;
-    document.getElementById("last-updated").textContent = `SEC filings checked ${fmtDate(checked)}`;
-  };
-  header();
+  // The masthead is the title alone (owner, 2026-12-14); dates are in "When each dataset was last checked".
   renderUpcoming();
   renderFeed();
   renderAbout(); // needs only companies.json, so it draws with the first data, before the rest loads
   renderRights();
   await rest;
-  header();
   renderCompany();
   await d3Ready();
   // The Proposals chart may have been skipped if its tab opened before d3 arrived.

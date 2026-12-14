@@ -106,10 +106,10 @@
       <h2>Routes to a frontier lab</h2>
       <p class="intro">Most frontier labs are private or controlled by their founders, so shareholders cannot file proposals at them. Shareholders can file proposals at the listed companies that own, invest in, supply or sell the products of each lab. This page lists those companies for each lab, drawing on ${data.ties.length} sourced ties between ${data.public_companies.length} companies and ${data.labs.length} labs, and shows the shareholder rights, filing deadlines and past filers at each company.</p>
       <ol class="pw-how" aria-label="How to read this page">
-        <li>Choose the lab you want to reach.</li>
-        <li>Review the listed companies tied to that lab, with the type and strength of each tie.</li>
-        <li>Check where a proposal can be filed now, who has filed there and what they asked.</li>
-        <li>See which asset managers hold the largest stakes in those companies.</li>
+        <li>Choose a lab.</li>
+        <li>Review the companies tied to it, and how strongly.</li>
+        <li>Check where a proposal can be filed now, and who has filed there.</li>
+        <li>See which asset managers hold the largest stakes.</li>
       </ol>
       <p class="pw-label" id="pw-labs-h">Lab</p>
       <div class="chips" role="group" aria-labelledby="pw-labs-h">${labs}</div>
@@ -512,7 +512,7 @@
       textEl.append("title").text(label);
     }
     probe.remove();
-    const lh = 11;
+    const lh = 14;
     shown.forEach((l, i) => textEl.append("tspan").attr("x", x).attr("dy", i === 0 ? 4 - ((shown.length - 1) * lh) / 2 : lh).text(l));
   }
 

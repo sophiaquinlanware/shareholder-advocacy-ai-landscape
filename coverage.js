@@ -1,7 +1,7 @@
 // Governance coverage by area (owner, 2026-11-30: "an interactive data visualization for institutional investors
 // showing which areas of responsible AI are least governed"). Every number and colour is computed here from
 // data/inventory.json (built by scripts/build_inventory.py from data/instruments.json and data/proposals.json);
-// nothing is scored by hand. Three views: the coverage heatmap, engagement priorities, and the timeline.
+// nothing is scored by hand. One view: the coverage heat map of risks, grouped by category.
 (() => {
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const TYPES = [
@@ -39,7 +39,7 @@
   const year = (d) => String(d || "").slice(0, 4);
 
   function draw(box) {
-    const S = { juris: "US", status: "in_force", lever: false, area: null, rows: "effects" };
+    const S = { juris: "US", status: "in_force", lever: false, area: null };
     let INV = null;
     box.innerHTML = `<p class="status-note" role="status">Loading…</p>`;
     fetch("data/inventory.json").then((r) => r.json()).then((d) => { INV = d; render(); }).catch(() => { box.innerHTML = `<p class="status-note">The governance inventory did not load.</p>`; });
@@ -49,10 +49,9 @@
     const included = (i) => (S.juris === "Any" || (i.jurisdictions || []).includes(S.juris))
       && (i.status === "in_force" || (S.status === "all" && (i.status === "adopted_not_yet_in_force" || i.status === "proposed")));
     function metrics() {
-      // Rows are the seven areas, or the effects inside them (owner, 2026-11-30: the gaps show at the level of effects).
-      const units = S.rows === "effects"
-        ? INV.areas.flatMap((ar) => ar.effects.map((ef) => ({ id: ef.id, label: ef.label, about: ar.label, area: ar.label, match: (t) => (t.effect_ids || []).includes(ef.id) })))
-        : INV.areas.map((ar) => ({ id: ar.id, label: ar.label, about: ar.about, match: (t) => t.area === ar.id }));
+      // Rows are the risks (effects), grouped under the seven categories of Risks of AI (owner, 2026-12-14: no
+      // separate view of the categories; show the grouping in the one heat map).
+      const units = INV.areas.flatMap((ar, gi) => ar.effects.map((ef) => ({ id: ef.id, label: ef.label, about: ar.label, area: ar.label, group: gi, match: (t) => (t.effect_ids || []).includes(ef.id) })));
       return units.map((a) => {
         const list = INV.instruments.filter((i) => included(i) && (i.areas || []).some(a.match));
         const by = Object.fromEntries(TYPES.map((t) => [t.id, list.filter((i) => i.instrument_type === t.id)]));
@@ -70,7 +69,7 @@
           gap: !binding.length,
           thin: list.length < 2,
         };
-      }).sort((x, y) => x.stand - y.stand || x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
+      }).sort((x, y) => x.a.group - y.a.group || x.stand - y.stand || x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
     }
     // Each column on its own scale (owner, 2026-12-09: "colour gradients ... from blue to orange with orange being gaps"):
     // a count is a blue gradient whose depth runs from pale at 1 to deep at the column's largest count; none is orange.
@@ -88,6 +87,11 @@
         ${i.applies_to ? `<span class="cv-applies">Applies to: ${esc(i.applies_to)}</span>` : ""}</li>`;
     };
 
+    // A category heading row: the same shape mark and name as the category cards above.
+    const groupRow = (label) => {
+      const cls = typeof topicStyle === "function" ? topicStyle(label).cls : "tp-other";
+      return `<tr class="cv-grp"><th scope="colgroup" colspan="6"><span class="topic-tag"><span class="dot ${cls}" aria-hidden="true"></span>${esc(label)}</span></th></tr>`;
+    };
     function render() {
       const M = metrics();
       const rows = M.filter((m) => !S.lever || m.lever);
@@ -106,38 +110,21 @@
         return `<td class="cv-c cv-fill${d > 0.55 ? " cv-deep" : ""}" style="--d:${d.toFixed(2)}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">${n}</span></td>`;
       };
       box.innerHTML = `<h3 class="cv-title">Where AI is governed, and where investors are engaged</h3>
-        <p class="status-note">Each number counts the instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}, least governed first. Select a row to see them.</p>
         <div class="net-controls cv-controls">
-          ${seg("Rows", [["areas", "Areas"], ["effects", "Risks"]], S.rows)}
           ${seg("Jurisdiction", JURIS, S.juris)}
           ${seg("Status", [["in_force", "In force only"], ["all", "Include adopted and proposed"]], S.status)}
-          <label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only ${S.rows === "effects" ? "risks" : "areas"} to hold to commitments</label>
+          <label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only risks to hold to commitments</label>
         </div>
-        <div class="cv-summary" role="list">${[1, 2, 3, 4].map((k) => { const n = rows.filter((m) => m.stand === k).length; return `<div class="cv-sum cv-sum-${STAND[k].cls}" role="listitem"><span class="cv-sum-n">${n}</span><span class="cv-sum-l"><span class="cv-stand cv-stand-${STAND[k].cls} cv-dot" aria-hidden="true"></span>${esc(STAND[k].short)}</span></div>`; }).join("")}</div>
-        <p class="cv-key cv-hkey"><span class="cv-key-i">0</span><span class="cv-ramp" aria-hidden="true"></span><span class="cv-key-i">more, on each column's own scale</span></p>
+        <p class="cv-key cv-hkey"><span class="cv-key-i">0</span><span class="cv-ramp" aria-hidden="true"></span><span class="cv-key-i">more</span><span class="cv-key-i">Each cell is the number of instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; shading compares cells within one column.</span></p>
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table cv-heat">
-          <thead><tr><th scope="col">${S.rows === "effects" ? "Risk" : "Area"}</th><th scope="col" class="cv-tier-h"><span class="visually-hidden">Where it stands</span></th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
-          <tbody>${rows.map((m) => `<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}"${m.a.area ? ` title="${esc(m.a.area)}"` : ""}>${esc(m.a.label)}</button></th><td class="cv-standc"><span class="cv-stand cv-stand-${STAND[m.stand].cls} cv-dot" title="${esc(STAND[m.stand].label)}"></span><span class="visually-hidden">${esc(STAND[m.stand].label)}</span></td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No ${S.rows === "effects" ? "effect" : "area"} matches.</td></tr>`}</tbody>
+          <thead><tr><th scope="col">Risk</th><th scope="col" class="cv-tier-h"><span class="visually-hidden">Where it stands</span></th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
+          <tbody>${rows.map((m, k) => `${k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button></th><td class="cv-standc"><span class="cv-stand cv-stand-${STAND[m.stand].cls} cv-dot" title="${esc(STAND[m.stand].label)}"></span><span class="visually-hidden">${esc(STAND[m.stand].label)}</span></td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No risk matches.</td></tr>`}</tbody>
         </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
         <div class="cv-tip" id="cv-tip" hidden></div>
-        ${(() => {
-          // Only risks with something on record, most first, on one shared scale (owner, 2026-12-12: "it isn't clear
-          // what this shows, make this more useful"): rows of empty charts said nothing, and own scales hid size.
-          const any = rows.filter((m) => m.list.length).sort((x, y) => y.list.length - x.list.length || x.a.label.localeCompare(y.a.label));
-          const none = rows.filter((m) => !m.list.length);
-          const top = Math.max(1, ...any.map((m) => m.list.length));
-          const unit = S.rows === "effects" ? "risk" : "area";
-          return `<section class="cv-sec"><h3 class="cv-title">How governance of each ${unit} has built up over time</h3>
-          <p class="status-note">The running total of laws, soft law, company commitments and investor actions for each ${unit}, by the year each took effect or was announced, ${S.juris === "Any" ? "in any jurisdiction" : `in ${S.juris === "Global" ? "global instruments" : `the ${esc(jLabel)}`}`}. All charts share one scale, so a taller chart means more on record. The most governed come first.</p>
-          <p class="cv-key">${TYPES.map((t) => `<span class="cv-key-i"><span class="cv-sw cv-ty-${t.id}"></span>${esc(t.label)}</span>`).join("")}</p>
-          <div class="cv-multiples">${any.map((m) => spark(m, top)).join("")}</div>
-          ${none.length ? `<p class="note cv-none">Nothing on record yet for ${none.length} ${plural2(none.length, unit)}: ${none.map((m) => esc(m.a.label)).join("; ")}.</p>` : ""}</section>`;
-        })()}
         ${method()}`;
       // Opened from Plan an engagement's Policy environment: show that effect's row and its panel.
       const want = window.COVERAGE.pending;
       if (want) {
-        if (S.rows !== "effects") { S.rows = "effects"; render(); return; }
         window.COVERAGE.pending = null;
         S.area = want;
         setTimeout(() => { const row = box.querySelector(`.cv-row[data-cv-area="${CSS.escape(want)}"]`); if (row) window.MOTION.glide(row, { block: "center" }); }, 120);
@@ -146,29 +133,11 @@
     }
     box.cvRender = render;
 
-    // Small multiple: cumulative instruments by year, stacked by type, drawn as steps.
-    const plural2 = (n, w) => (n === 1 ? w : `${w}s`);
-    function spark(m, shared) {
-      const y0 = 2016, y1 = new Date().getFullYear(), W = 240, H = 90, pad = 18;
-      const years = []; for (let y = y0; y <= y1; y++) years.push(y);
-      const cum = years.map((y) => TYPES.map((t) => m.by[t.id].filter((i) => Number(year(i.date)) <= y).length));
-      const top = shared || Math.max(1, ...cum.map((c) => c.reduce((s, v) => s + v, 0)));
-      const x = (k) => pad + ((W - pad - 4) * k) / (years.length - 1), yv = (v) => H - 14 - ((H - 24) * v) / top;
-      const layers = TYPES.map((t, ti) => {
-        const lo = cum.map((c) => c.slice(0, ti).reduce((s, v) => s + v, 0)), hi = cum.map((c, k) => lo[k] + c[ti]);
-        const upper = years.map((_, k) => `${x(k)},${yv(hi[k])}`).join(" "), lower = years.map((_, k) => `${x(k)},${yv(lo[k])}`).reverse().join(" ");
-        return `<polygon class="cv-ty-${t.id}" points="${upper} ${lower}"/>`;
-      }).join("");
-      return `<figure class="cv-mult"><figcaption>${esc(m.a.label)} <span class="ticker">${m.list.length}</span></figcaption>
-        <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.a.label)}: ${m.list.length} instruments by ${y1}">${layers}
-        <line x1="${pad}" x2="${W - 4}" y1="${H - 14}" y2="${H - 14}" class="cv-axis"/><text x="${pad}" y="${H - 2}" class="cv-tick">${y0}</text><text x="${W - 4}" y="${H - 2}" class="cv-tick" text-anchor="end">${y1}</text><text x="${pad - 4}" y="${yv(top) + 4}" class="cv-tick" text-anchor="end">${top}</text></svg></figure>`;
-    }
-
     function method() {
       const v = INV.validation || {};
       return `<details class="fold cv-method"><summary>Methodology and data</summary><div class="cv-method-body">
         <p class="ticker">Last updated ${esc(window.DATES ? window.DATES.long((INV.meta || {}).last_updated) : (INV.meta || {}).last_updated)} · version ${esc((INV.meta || {}).version)} · ${INV.instruments.length} instruments in the inventory.${INV.source_note ? ` ${esc(INV.source_note)}` : ""}</p>
-        <p>Soft law and company commitments count as governance in the table but not as binding law in the four summary counts. Rows run least governed first, then by how many shareholder proposals investors have filed.</p>
+        <p>Soft law and company commitments count as governance in the table but not as binding law in the mark beside each risk. Risks are grouped by category; within each, they run least governed first, then by how many shareholder proposals investors have filed.</p>
         <h4>What counts as one instrument</h4>
         <p>One distinct legal instrument or published commitment, not each clause. Steps of one law (proposal, adoption, entry into force) are one instrument with its current status. An instrument is counted in an area only when a specific provision addresses it; the provision is listed with it. Every AI shareholder proposal is one investor action, counted in the areas its recurring ask covers; proposals lead-filed by filers critical of ESG are left out (${(v.left_out_critical_of_esg || []).length}).</p>
         <h4>Types</h4><ul>${TYPES.map((t) => `<li><strong>${esc(t.label)}:</strong> ${esc(TYPE_NOTE[t.id])}</li>`).join("")}</ul>
@@ -231,7 +200,6 @@
     });
     box.addEventListener("click", (e) => {
       const b = e.target.closest("button, input");
-      if (b && b.dataset.cvRows) { S.rows = b.dataset.cvRows; S.area = null; render(); return; }
       if (b && b.dataset.cvJurisdiction) { S.juris = b.dataset.cvJurisdiction; render(); return; }
       if (b && b.dataset.cvStatus) { S.status = b.dataset.cvStatus; render(); return; }
       if (b && b.id === "cv-lever") { S.lever = b.checked; render(); return; }

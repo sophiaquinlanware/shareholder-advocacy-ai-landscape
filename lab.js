@@ -108,7 +108,7 @@
         <tbody>${areas.map((ar) => `<tr><th scope="row">${esc(ar.label)}</th>${types.map((t) => `<td class="num">${T.grid[t][ar.id][years.length - 1]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
       </details>
       <p class="note">How to read: hover over the stack, or use Separate the layers, to pull the planes apart; select a layer in the key to lift it. ${esc(T.note)} A count of instruments is not a measure of protection: one enforced statute can outweigh many voluntary codes.</p>
-      ${src(`this site's governance inventory (${a("#topics", "Risks of AI › Gaps")}), built from researched laws, guidance and commitments and the site's AI proposal records.`)}`;
+      ${src(`this site's governance inventory (${a("#topics", "Risks of AI › Where risks are governed")}), built from researched laws, guidance and commitments and the site's AI proposal records.`)}`;
     const stack = box.querySelector(".lab-stack");
     const scene = box.querySelector(".lab-scene");
     const flat = box.querySelector(".lab-flat");
@@ -355,8 +355,8 @@
         const lines = name.length > 14 && name.includes(" and ") ? [name.slice(0, name.indexOf(" and ") + 4), name.slice(name.indexOf(" and ") + 5)] : [name];
         const t = d3.select(this).attr("transform", `translate(${sx * r},${sy * r})`)
           .attr("text-anchor", Math.abs(sx) < 0.25 ? "middle" : sx > 0 ? "start" : "end");
-        const first = sy < -0.3 ? -(lines.length - 1) * 1.1 : sy > 0.3 ? 0.8 : 0.35 - (lines.length - 1) * 0.55;
-        lines.forEach((s, k) => t.append("tspan").attr("x", 0).attr("dy", `${k ? 1.1 : first}em`).text(s));
+        const first = sy < -0.3 ? -(lines.length - 1) * 1.4 : sy > 0.3 ? 0.8 : 0.35 - (lines.length - 1) * 0.7;
+        lines.forEach((s, k) => t.append("tspan").attr("x", 0).attr("dy", `${k ? 1.4 : first}em`).text(s));
       });
     grp.attr("aria-label", (d) => `${C.groups[d.index]}: select to trace its ties`);
     const side = box.querySelector(".lab-chord-side");

@@ -80,8 +80,6 @@ strong, b { font-weight: 500; }
 .meta { font-size: 13px; color: var(--ink-soft); margin: 0; }
 /* The header's counts line is filled once the data loads: keep its space from the first paint so the page does not
    jump (one line on wide screens, two on phones). */
-.site-header .meta { min-height: 1.55em; line-height: 1.55; }
-@media (max-width: 640px) { .site-header .meta { min-height: 3.1em; } }
 
 .tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
 /* Tabs wrap onto a second line rather than hide off-screen, so every task is visible. */
@@ -91,7 +89,8 @@ strong, b { font-weight: 500; }
    the selected tab keeps a slightly heavier one. */
 .tabs button::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-micro) var(--ease); }
 .tabs button:focus-visible::after { transform: scaleX(1); }
-.tabs button:focus-visible { outline-offset: -2px; } /* inside the button, so the row's overflow clip can't cut it */
+/* No box on a clicked section tab (owner, 2026-12-14); its underline shows focus. */
+.tabs button:focus-visible { outline: none; color: var(--ink); }
 @media (hover: hover) { .tabs button:hover::after { transform: scaleX(1); } }
 .tabs button[aria-selected="true"] { color: var(--ink); }
 .tabs button[aria-selected="true"]::after { transform: scaleX(1); height: 2px; }
@@ -391,7 +390,7 @@ main #tab-company:empty { min-height: 0; }
 /* Lane names in their own column outside the scrolling box; time controls above, an overview of the years below. */
 .cz-frame { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: start; }
 .cz-lanes { position: relative; }
-.cz-lanes span { position: absolute; right: 12px; transform: translateY(-50%); font-size: 12px; color: var(--ink-soft); text-align: right; line-height: 1.2; }
+.cz-lanes span { position: absolute; right: 12px; transform: translateY(-50%); font-size: 12px; color: var(--ink-soft); text-align: right; line-height: 1.4; }
 .cz-timebar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 6px 150px; }
 .cz-timebar .chip[aria-disabled="true"] { opacity: .45; cursor: default; }
 .cz-overview { margin: 8px 0 4px 150px; cursor: pointer; }
@@ -553,7 +552,9 @@ tbody th.sticky-col { text-transform: none; letter-spacing: 0; font-size: 13px; 
 /* Each tab opens with its name, large, then one line on what it holds (owner, 2026-11-30). */
 .group-title { font-size: 34px; font-weight: 500; line-height: 1.15; letter-spacing: -.015em; margin: 28px 0 6px; }
 .group-q { margin: 0 0 12px; font-size: 15px; color: var(--ink-soft); max-width: none; }
-.subtabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* A clicked tab looks only selected: the blue line along its top, no box (owner, 2026-12-14). Keyboard focus
+   shows as an underlined label instead, so it stays visible without a second outline. */
+.subtabs button:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--accent); }
 /* Start here */
 .findings { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .finding { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
@@ -656,7 +657,7 @@ select { -webkit-appearance: none; appearance: none; background-image: url("data
 @media (max-width: 640px) {
   .pl-controls select { min-width: 0; width: 100%; }
   .pl-grid { grid-template-columns: 1fr; }
-  .pl-mx-row { min-width: 136px; max-width: 144px; font-size: 12px; line-height: 1.25; padding: 5px 6px 5px 2px; }
+  .pl-mx-row { min-width: 136px; max-width: 144px; font-size: 12px; line-height: 1.3; padding: 5px 6px 5px 2px; }
   /* Phones show the short ask name; the full name stays for screen readers. */
   .pl-mx-row .pl-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .pl-mx-row .pl-short { display: inline; }
@@ -787,8 +788,8 @@ button:active:not([disabled]) { transform: scale(.98); }
 /* Network panel before anything is chosen (owner, 2026-11-26: no white box, "pure black all the way through"):
    the hint is plain grey text on the black canvas, and clicks pass through it to the graph. */
 @media (min-width: 900px) {
-  .net-body.is-graph .net-panel:has(> .status-note:only-child) { background: transparent; box-shadow: none; border-color: transparent; padding: 0 14px; pointer-events: none; text-align: right; top: calc(var(--strip-h) - 60px); }
-  .net-body.is-graph .net-panel:has(> .status-note:only-child) .status-note { color: var(--g-label-soft); font-size: 13px; }
+  .net-body.is-graph .net-panel:has(> .net-hint:only-child) { background: transparent; box-shadow: none; border-color: transparent; padding: 0 14px; pointer-events: none; text-align: right; top: calc(var(--strip-h) - 60px); }
+  .net-body.is-graph .net-panel:has(> .net-hint:only-child) .status-note { color: var(--g-label-soft); font-size: 13px; }
 }
 /* Marks key on one line on wide screens (owner, 2026-11-26: "make these marks all on the same plane"). */
 @media (min-width: 900px) {
@@ -877,6 +878,9 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 .net-key-btn { font: 13px var(--sans); color: var(--g-label); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
 .net-key-btn:hover, .net-key-btn[aria-expanded="true"] { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .5); }
 .net-key-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.net-hint { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.net-hint .status-note { margin: 0; }
+.net-hint .net-key-btn { flex: none; pointer-events: auto; }
 .net-figcap { background: rgba(20, 20, 20, .92); border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px; padding: 14px 16px; color: var(--g-label-soft); font-size: 12px; line-height: 1.5; backdrop-filter: blur(2px); }
 .net-figcap p { margin: 0; }
 .net-figcap .fc-title { color: var(--g-label); font-size: 15px; margin-bottom: 4px; }
@@ -922,11 +926,11 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 @media (min-width: 900px) {
   .net-keybox { top: 40px; bottom: auto; transform: none; height: calc(var(--strip-h) - 52px); flex-direction: column; justify-content: flex-end; width: 300px; max-width: none; }
   .net-figcap { order: 0; flex: 0 1 auto; min-height: 0; overflow-y: auto; }
-  .net-key-btn { order: 1; flex: none; }
   .net-figcap .fc-key { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (max-width: 899px) {
   .net-keybox { position: static; transform: none; max-width: none; padding: 10px 12px 12px; background: var(--g-bg); flex-direction: column; }
+  .net-keybox:not(:has(.net-figcap:not([hidden]))) { display: none; }
 }
 .net-keybox { pointer-events: none; }
 .net-keybox > * { pointer-events: auto; }
@@ -1339,8 +1343,8 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 /* Bottom right, in the hint's place while it shows: the bottom left holds the row labels and the Key button (owner,
    2026-12-10: "no text overlaps"). With a details panel open it moves to the panel's left. */
 #net-year-big { position: absolute; top: calc(var(--strip-h) - 14px); transform: translateY(-100%); right: 24px; text-align: right; white-space: nowrap; text-shadow: 0 0 6px var(--g-bg), 0 0 2px var(--g-bg); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s ease; color: #fff; }
-.net-body.is-graph:has(#net-year-big.on) .net-panel:has(> .status-note:only-child) { visibility: hidden; }
-@media (min-width: 900px) { .net-body.is-graph:has(.net-panel > :not(.status-note)) #net-year-big { right: 364px; } }
+.net-body.is-graph:has(#net-year-big.on) .net-panel:has(> .net-hint:only-child) { visibility: hidden; }
+@media (min-width: 900px) { .net-body.is-graph:has(.net-panel > :not(.status-note, .net-hint)) #net-year-big { right: 364px; } }
 @media (min-width: 640px) { .net-graph-wrap.eff-on .net-keybox { left: max(164px, calc(50vw - 600px)); } }
 #net-year-big.on { opacity: 1; }
 #net-year-big .ny-y { display: block; font-size: 52px; line-height: 1; font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
@@ -1460,7 +1464,6 @@ p.status-note, p.note { max-width: 80ch; }
 a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
 
 /* Risks of AI coverage table (owner, 2026-11-29). */
-.tp-controls { align-items: center; gap: 12px 20px; }
 .tp-key { font-size: 13px; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .tp-k { display: inline-block; width: 12px; height: 10px; border-radius: 2px; }
 .tp-table { width: 100%; border-collapse: collapse; }
@@ -1556,7 +1559,7 @@ p.bd-oneline { max-width: none; }
 .cv-c:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .cv-n { display: block; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .cv-later-n { display: block; font-size: 11px; opacity: .8; }
-/* Blue gradients for counts, deeper with more (--d from coverage.js); orange gradients for gaps. */
+/* Solid blue for counts, deeper with more (--d from coverage.js); orange for gaps. */
 /* One flat colour per cell (owner, 2026-12-09: "within each box it should be the same colour - the gradient should be
    in line with the amount"): the shade steps from pale to deep blue with the count, across the column. */
 .cv-table td.cv-fill { background: color-mix(in oklch, #dbe5f6, #24478f calc(var(--d) * 100%)); color: #17305e; }
@@ -1589,11 +1592,6 @@ p.bd-oneline { max-width: none; }
 .cv-stand-inv { background: #c3d4ee; color: #1d3768; }
 .cv-stand-law { background: #7f9ed4; color: #fff; }
 .cv-stand-both { background: #3a63ac; color: #fff; }
-.cv-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 4px; }
-.cv-sum { border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--surface); border: 1px solid var(--line); }
-.cv-sum-n { font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
-.cv-sum-l { font-size: 13px; line-height: 1.3; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
-@media (max-width: 700px) { .cv-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .cv-tip { position: fixed; z-index: 60; width: 340px; max-width: calc(100vw - 32px); background: var(--bg); border: 1px solid var(--control-edge); border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.12); padding: 10px 12px; font-size: 13px; }
 .cv-tip ul { margin: 6px 0 0; padding-left: 16px; }
 .cv-tip li { margin: 3px 0; }
@@ -1607,7 +1605,6 @@ p.bd-oneline { max-width: none; }
 .cv-prov { font-size: 12.5px; color: var(--ink); }
 .cv-quote { font-size: 12.5px; color: var(--ink-soft); font-style: italic; }
 .cv-applies { font-size: 12.5px; color: var(--ink-soft); }
-.cv-sec { margin-top: 28px; }
 .cv-prio { padding-left: 22px; margin: 6px 0 0; max-width: 900px; }
 .cv-prio li { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
 .cv-prio-name { font-weight: 500; min-width: 260px; flex: 1 1 260px; }
@@ -1615,13 +1612,6 @@ p.bd-oneline { max-width: none; }
 .cv-angle { flex-basis: 100%; font-size: 14px; color: var(--ink); }
 .cv-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--ink-soft); }
 .cv-key-i { display: inline-flex; align-items: center; gap: 5px; }
-.cv-sw { width: 12px; height: 10px; border-radius: 2px; display: inline-block; }
-.cv-multiples { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px 20px; margin-top: 8px; }
-.cv-mult { margin: 0; }
-.cv-mult figcaption { font-size: 13px; margin-bottom: 2px; }
-.cv-mult svg { width: 100%; height: auto; display: block; }
-.cv-ty-binding_law { fill: #1f4e98; background: #1f4e98; } .cv-ty-soft_law { fill: #7393c9; background: #7393c9; }
-.cv-ty-voluntary_commitment { fill: #c3d0e8; background: #c3d0e8; } .cv-ty-investor_action { fill: #a7adb5; background: #a7adb5; }
 .cv-axis { stroke: var(--line); }
 .cv-tick { font-size: 10px; fill: var(--ink-soft); }
 .cv-method { margin-top: 24px; }
@@ -1651,23 +1641,26 @@ p.bd-oneline { max-width: none; }
 .cv-heat th.cv-eng-h { box-shadow: inset 2px 0 0 var(--ink-soft); }
 .cv-dot { display: inline-block; flex: none; width: 11px; height: 11px; padding: 0; border-radius: 50%; vertical-align: -1px; box-shadow: none; }
 .cv-hkey { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; margin: 6px 0 8px; }
+.cv-grp th { padding: 14px 8px 4px; text-align: left; border-bottom: 1px solid var(--line); }
+.cv-grp .topic-tag { font-size: 13px; font-weight: 600; color: var(--ink); text-transform: none; }
 .cv-sw-gap { display: inline-block; width: 14px; height: 12px; background: #fbd5b5; vertical-align: -1px; margin-right: 4px; }
 .cv-sw-scale { display: inline-flex; gap: 1px; margin-right: 4px; vertical-align: -1px; }
 .cv-sw-scale i { width: 12px; height: 12px; background: color-mix(in oklab, #e4ecf8, #1f4e98 calc(var(--d) * 100%)); }
 /* Phone: four 40 px columns leave the names ~170 px, so the whole heatmap fits without sideways scrolling. */
 @media (max-width: 640px) {
-  .cv-heat .cv-area { white-space: normal; font-size: 12px; line-height: 1.25; display: inline-block; padding: 2px 0; }
+  .cv-heat .cv-area { white-space: normal; font-size: 12px; line-height: 1.4; display: inline-block; padding: 2px 0; }
   .cv-heat th, .cv-heat td { padding: 0 3px; line-height: 1.25; }
   .cv-heat td.cv-c { width: 40px; min-width: 40px; }
-  .cv-heat thead th { font-size: 10.5px; line-height: 1.2; vertical-align: bottom; }
+  .cv-heat thead th { font-size: 10.5px; line-height: 1.4; vertical-align: bottom; }
   .cv-heat .cv-standc { width: 12px; padding: 0 2px; }
 }
 /* Lined up with the section headings above it, with no inset (owner, 2026-12-09). */
 .fig.pw-so { margin: 0 0 var(--s-4, 24px); padding-left: 0; padding-right: 0; border: 0; background: none; box-shadow: none; }
 .pw-co-meta { display: block; font-size: 12px; color: var(--ink-soft); margin-top: 2px; white-space: nowrap; }
-.pw-how { list-style: none; counter-reset: how; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin: 10px 0 18px; padding: 0; }
-.pw-how li { counter-increment: how; display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; background: var(--surface); font-size: 13.5px; line-height: 1.4; }
-.pw-how li::before { content: counter(how); display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--blue-1); color: #fff; font-size: 12px; font-weight: 600; flex: none; }
+/* Plain numbered steps, no boxes (owner, 2026-12-14: "simplify it ... don't have these chunky boxes"). */
+.pw-how { list-style: none; counter-reset: how; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 28px; margin: 12px 0 20px; padding: 0; }
+.pw-how li { counter-increment: how; display: flex; align-items: baseline; gap: 8px; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.pw-how li::before { content: counter(how); color: var(--accent); font-weight: 600; flex: none; }
 .pw-so-row, .pw-so-axis { display: grid; grid-template-columns: minmax(140px, 34%) 1fr 52px; gap: 10px; align-items: center; }
 .pw-so-row { padding: 4px 0; border-top: 1px solid var(--line, #e3e6ea); }
 .pw-so-name { font-size: 13px; line-height: 1.3; }
@@ -1793,7 +1786,6 @@ p.bd-oneline { max-width: none; }
    sits further right (index.html .ha-all translate) to leave the title room. */
 .site-header .wrap h1.brand { font-size: 48px; letter-spacing: -.02em; margin-bottom: 10px; padding-right: 130px; }
 .site-header .tagline { font-size: 15px; color: var(--ink-soft); margin: 0 0 2px; }
-.site-header .meta { font-size: 13px; }
 @media (max-width: 640px) { .site-header .wrap h1.brand { font-size: 32px; padding-right: 0; } .site-header .tagline { font-size: 14px; } }
 /* More air between the section menu and each page title (owner, 2026-12-09). */
 .group-title { margin-top: 44px; }
@@ -1855,6 +1847,13 @@ p.bd-oneline { max-width: none; }
 .eg-plans > li:first-child { border-top: 0; }
 .eg-plan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; }
 .eg-plan p { margin: 0; overflow-wrap: anywhere; }
+/* Your plans light their dot on the map below (owner, 2026-12-14); the chosen one takes the site's selection orange. */
+#eg-plans li[data-key] { cursor: pointer; margin: 0 -12px; padding-left: 12px; padding-right: 12px; border-radius: 6px; transition: background-color var(--dur-micro) var(--ease); }
+@media (hover: hover) { #eg-plans li[data-key]:hover { background: var(--surface); } }
+#eg-plans li.on { background: rgba(232, 89, 12, .07); box-shadow: inset 3px 0 0 #e8590c; }
+.eg-plan-name { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.eg-plan-name:hover { text-decoration: underline; }
+.eg-plan-name:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .eg-plan-do { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .eg-slot { margin: 12px 0 4px; padding-top: 12px; border-top: 1px solid var(--line); }
 .eg-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 18px 0 8px; }
@@ -1986,9 +1985,6 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .cv-hkey { align-items: center; gap: 8px; margin: 12px 0 8px; }
 .cv-ramp { display: inline-block; width: 160px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #eef2f7 0 20%, #dbe5f6 20% 40%, #b3c6e6 40% 60%, #6d8fcb 60% 80%, #24478f 80%); }
 /* Topics and Gaps: two separate boxes (owner, 2026-12-12) */
-.tp-controls .seg { border: 0; overflow: visible; gap: 8px; border-radius: 0; }
-.tp-controls .seg button { border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); padding: 7px 18px; font-weight: 600; }
-.tp-controls .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .cz-keybtn svg { max-height: 16px; width: auto; }
 .group-title.visually-hidden + .group-q:not(.visually-hidden) { margin-top: 28px; }
 /* Value chain: companies off a traced path go pale grey (owner, 2026-12-12) */

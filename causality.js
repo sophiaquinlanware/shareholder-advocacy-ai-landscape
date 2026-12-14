@@ -102,7 +102,7 @@
     };
     const text = (a, b) => C.fitIds
       ? `Showing only the selected chain: ${C.fitIds.size} events from ${D(day(t0))} to ${D(day(t1))}, with months that have none of its events left out, so every link fits in view. Months are evenly spaced, not to scale.`
-      : `Showing ${D(ym(dateAt(Math.max(a, xr(t0)))))} to ${D(ym(dateAt(Math.min(b, xr(t1)))))}, of events from ${D(day(t0))} to ${D(day(t1))}. Scroll sideways or use Earlier and Later. The time scale gives recent years more room.`;
+      : `Showing ${D(ym(dateAt(Math.max(a, xr(t0)))))} to ${D(ym(dateAt(Math.min(b, xr(t1)))))}, of events from ${D(day(t0))} to ${D(day(t1))}. Each band is a group of actors; each arrow is a cause and effect named in a cited source; heights only keep arrows apart. Scroll sideways or use Earlier and Later; recent years get more room.`;
     const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     if (back) back.onclick = () => back.getAttribute("aria-disabled") !== "true" && sc.scrollBy({ left: -0.8 * sc.clientWidth, behavior: smooth });
     if (fwd) fwd.onclick = () => fwd.getAttribute("aria-disabled") !== "true" && sc.scrollBy({ left: 0.8 * sc.clientWidth, behavior: smooth });
@@ -362,7 +362,7 @@
     const crosses = (b, e, boxes) => { const [x, y] = edge(b, e); return boxes.some((q) => [0.25, 0.5, 0.75, 0.95].some((t) => hit(q, { x0: e._x + t * (x - e._x) - 1, x1: e._x + t * (x - e._x) + 1, y0: e._y + t * (y - e._y) - 1, y1: e._y + t * (y - e._y) + 1 }))); };
     const placed = [];
     for (const e of lit.slice().sort((a, b) => rank(a) - rank(b) || a._x - b._x)) {
-      const isSel = e.id === sel, size = isSel ? 14 : 13, lh = size + 3, weight = isSel ? 600 : 400;
+      const isSel = e.id === sel, size = isSel ? 14 : 13, lh = size + 6, weight = isSel ? 600 : 400;
       const onScreen = e._x > vx0 && e._x < vx1, lo = (onScreen ? vx0 : 0) + 4, up = (onScreen ? vx1 : W) - 4;
       const reach = rank(e) < 2 ? 260 : 120; // how far a label may sit from its event
       let best = null;
@@ -464,7 +464,7 @@
     const legend = Object.keys(LINK_VAR).map((k) => `<button type="button" class="leg cz-keybtn" data-key-kind="link" data-key="${esc(k)}" aria-pressed="false"><svg class="mark" viewBox="0 0 24 12" aria-hidden="true"><line x1="0" y1="6" x2="24" y2="6" stroke="${cssVar("--cz-link")}" stroke-width="2"${LINK_DASH[k] ? ` stroke-dasharray="${LINK_DASH[k]}"` : ""}></line></svg>${esc(rel(k))}</button>`).join("");
     el.innerHTML = `
       <h2>Causal map of AI policy and governance</h2>
-      <p class="intro">${C.events.length} dated events, ${fmt(d3min(C.events))} to ${fmt(d3max(C.events))}: AI laws, regulation and SEC rule changes, and how companies, investors and labs responded. Each band is one group of actors (government and regulators, investors and advocates, public companies, frontier labs, the public), and dates run left to right, with recent months given more room. An event\u2019s height inside its band only keeps arrows apart. Each of the ${C.links.length} arrows is a causal link stated in a cited source, and the mark on each event is its legal status. Select an event to trace its causes and effects; click empty space to clear it.</p>
+      <p class="intro">AI laws, regulations and SEC rules, and how companies, investors and labs responded. Select an event to trace its causes and effects; click empty space to clear.</p>
       <div class="net-controls cz-controls">
         <div class="seg" role="group" aria-label="Trace">
           <button type="button" data-mode="both" aria-pressed="true">Antecedents and consequences</button>

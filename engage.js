@@ -248,7 +248,17 @@
   }
 
   // ---------- Map your engagement ----------
-  let openKey = "";
+  let openKey = "", litKey = "";
+  // Where one of your plans sits on the map: its posted dot, or, before posting, its planned dot under Yours.
+  function showPlan(k) {
+    const p = plans().find((x) => keyOf(x) === k);
+    if (!p) return;
+    litKey = k;
+    document.querySelectorAll("#eg-plans li[data-key]").forEach((li) => li.classList.toggle("on", li.dataset.key === k));
+    const co = coOf(p.co).ticker, row = (rows || []).find((r) => isMine(r) && r.company === co && r.ask_id === p.ask);
+    if (!row && scope !== "yours") { const y = document.querySelector('#tab-mapeng [data-scope="yours"]'); if (y) y.click(); }
+    showDot(row ? `posted-${row.id}` : `posted-plan-${p.co}-${p.ask}`);
+  }
   function drawPlans() {
     const box = document.getElementById("eg-plans");
     if (!box) return;
@@ -256,7 +266,7 @@
     box.innerHTML = list.length ? `<ul class="eg-plans">${list.map((p) => {
       const k = keyOf(p), name = `${coOf(p.co).name}: ${askOf(p.ask).label}`, open = k === openKey;
       const code = window.SAVED_PLANS ? window.SAVED_PLANS.code(p) : k;
-      return `<li data-key="${esc(k)}"><div class="eg-plan"><p><strong>${esc(name)}</strong> <span class="ticker">${p.mine ? `for ${esc(orgName(p.mine))} · ` : ""}${p.posted ? `posted ${esc(day(p.posted))}` : "not posted"}</span></p>
+      return `<li data-key="${esc(k)}"${k === litKey ? ' class="on"' : ""}><div class="eg-plan"><p><button type="button" class="eg-plan-name" data-show="${esc(k)}" aria-label="${esc(`Show ${name} on the map`)}">${esc(name)}</button> <span class="ticker">${p.mine ? `for ${esc(orgName(p.mine))} · ` : ""}${p.posted ? `posted ${esc(day(p.posted))}` : "not posted"}</span></p>
         <p class="eg-plan-do"><button type="button" class="bd-btn${p.posted ? " bd-btn-quiet" : ""}" data-post="${esc(k)}" aria-expanded="${open}" aria-label="${esc(`${p.posted ? "Post an update to" : "Post"} ${name}`)}">${open ? "Close" : p.posted ? "Post an update" : "Post"}</button>
           <a class="linklike" href="?plan=${esc(code)}#planner" aria-label="${esc(`Edit ${name}`)}">Edit</a>${p.open ? "" : ` <button type="button" class="linklike" data-rm="${esc(k)}" aria-label="${esc(`Remove ${name} from your plans`)}">Remove</button>`}</p></div>${open ? `<div class="eg-slot"></div>` : ""}</li>`;
     }).join("")}</ul>` : `<p class="status-note">None yet. <a href="#planner">Plan an engagement</a> and it appears here, ready to post.</p>`;
@@ -268,6 +278,11 @@
       const again = box.querySelector(`[data-post="${CSS.escape(b.dataset.post)}"]`);
       if (again) again.focus({ preventScroll: true });
     }));
+    // Selecting a plan, by its name or anywhere on its box that is not a button or link, lights it on the map.
+    box.querySelectorAll("li[data-key]").forEach((li) => li.addEventListener("click", (e) => {
+      if (e.target.closest("a, button:not(.eg-plan-name), input, textarea, select, .eg-slot")) return;
+      showPlan(li.dataset.key);
+    }));
     box.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {
       const p = list.find((x) => keyOf(x) === b.dataset.rm);
       if (p) window.SAVED_PLANS.remove(p);
@@ -275,8 +290,8 @@
     }));
   }
   function build(el) {
-    el.innerHTML = `<h2>Map your engagement</h2>
-      <p class="intro">Who is planning which AI engagement: across, each company's stage in the AI value chain; down, the risk of AI it addresses.</p>
+    // Straight to your engagements, then the map (owner, 2026-12-14: no heading or intro above them).
+    el.innerHTML = `<h2 class="visually-hidden">Map your engagement</h2>
       <section class="pl-card" aria-labelledby="eg-h-plans"><h3 id="eg-h-plans" tabindex="-1">Your planned engagements</h3>
         <div id="eg-plans"></div></section>
       <div class="eg-filter"><div class="seg" role="group" aria-label="Whose engagements the map shows">
