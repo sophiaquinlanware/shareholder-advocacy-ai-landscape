@@ -463,7 +463,7 @@
         company: "Company",
         proposal: "Shareholder proposal",
       },
-      plainIntro: (shown, total) => `Showing ${shown} of ${total} circles (companies, proposals and AI model makers). Bigger circles are companies with more AI proposals. Companies are grouped by their main role in AI, as this site reads it. Click any circle for details.`,
+      plainIntro: (shown, total) => `Circles are companies, proposals and AI model makers. Bigger circles are companies with more AI proposals. Companies are grouped by their main role in AI, as this site reads it. Click any circle for details.`,
       measure: { label: "AI proposals on file", value: (n, ctx) => (isCompany(n) ? proposalsOnFile(n, ctx) : null) },
       defaults: { hiddenKinds: [...FILERS, "person", "policy", "response", "public"], orphans: true },
       size(n, ctx) {

@@ -267,8 +267,8 @@
       const k = keyOf(p), name = `${coOf(p.co).name}: ${askOf(p.ask).label}`, open = k === openKey;
       const code = window.SAVED_PLANS ? window.SAVED_PLANS.code(p) : k;
       return `<li data-key="${esc(k)}"${k === litKey ? ' class="on"' : ""}><div class="eg-plan"><p><button type="button" class="eg-plan-name" data-show="${esc(k)}" aria-label="${esc(`Show ${name} on the map`)}">${esc(name)}</button> <span class="ticker">${p.mine ? `for ${esc(orgName(p.mine))} · ` : ""}${p.posted ? `posted ${esc(day(p.posted))}` : "not posted"}</span></p>
-        <p class="eg-plan-do"><button type="button" class="bd-btn${p.posted ? " bd-btn-quiet" : ""}" data-post="${esc(k)}" aria-expanded="${open}" aria-label="${esc(`${p.posted ? "Post an update to" : "Post"} ${name}`)}">${open ? "Close" : p.posted ? "Post an update" : "Post"}</button>
-          <a class="linklike" href="?plan=${esc(code)}#planner" aria-label="${esc(`Edit ${name}`)}">Edit</a>${p.open ? "" : ` <button type="button" class="linklike" data-rm="${esc(k)}" aria-label="${esc(`Remove ${name} from your plans`)}">Remove</button>`}</p></div>${open ? `<div class="eg-slot"></div>` : ""}</li>`;
+        <p class="eg-plan-do"><button type="button" class="bd-btn bd-btn-quiet" data-post="${esc(k)}" aria-expanded="${open}" aria-label="${esc(`${p.posted ? "Post an update to" : "Post"} ${name}`)}">${open ? "Close" : p.posted ? "Update" : "Post"}</button>
+          <a class="bd-btn bd-btn-quiet" href="?plan=${esc(code)}#planner" aria-label="${esc(`Edit ${name}`)}">Edit</a>${p.open ? "" : ` <button type="button" class="bd-btn bd-btn-quiet" data-rm="${esc(k)}" aria-label="${esc(`Remove ${name} from your plans`)}">Remove</button>`}</p></div>${open ? `<div class="eg-slot"></div>` : ""}</li>`;
     }).join("")}</ul>` : `<p class="status-note">None yet. <a href="#planner">Plan an engagement</a> and it appears here, ready to post.</p>`;
     const slot = box.querySelector(".eg-slot");
     if (slot) { const p = list.find((x) => keyOf(x) === openKey); postForm(slot, "egm", () => p); }

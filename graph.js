@@ -978,7 +978,6 @@
   function figCap() {
     const el = document.getElementById("net-figcap");
     if (!el || el.hidden) return;
-    const c = counts();
     const [lo, hi] = yearRange();
     const yrs = state.year ? state.year : `${lo}–${state.upto || hi}`;
     const kinds = [...new Set(state.data.nodes.filter(visible).map((n) => n.kind))].filter((k) => !mode().hides.has(k));
@@ -986,7 +985,7 @@
     const marks = mk && !mk.hidden ? [...mk.querySelectorAll(".leg")].map((e) => `<span>${e.innerHTML}</span>`) : [];
     const you = state.holdings.size && state.portInvestor && state.byId.get(state.portInvestor);
     el.innerHTML = `<p class="fc-title">AI shareholder advocacy network: ${esc(mode().label)} view, ${esc(yrs)}</p>
-      <p class="fc-sub">${c.shown} of ${c.total} investors, people, proposals and companies shown${esc(c.extra)}. Circle size = ${esc(lens().sizeLabel)}. Lines are sourced ties.${you ? ` Glowing white: ${esc(you.label)}, with its holdings and ties lit.` : ""}</p>
+      <p class="fc-sub">Circle size = ${esc(lens().sizeLabel)}. Lines are sourced ties.${you ? ` Glowing white: ${esc(you.label)}, with its holdings and ties lit.` : ""}</p>
       <div class="fc-key">${kinds.map((k) => `<span><i style="background:${nodeColor(k)}"></i>${esc(kindLabel(k))}</span>`).join("")}</div>
       ${marks.length ? `<div class="fc-key fc-marks">${marks.join("")}</div>` : ""}
       <p class="fc-src">Source: SEC filings, proxy statements, coalition and investor records, cited in each item's details. ${esc(typeof FIG_SITE !== "undefined" ? FIG_SITE : "")}.</p>`;
@@ -1017,7 +1016,7 @@
     const c = counts();
     document.getElementById("net-intro").textContent = lens().plainIntro
       ? lens().plainIntro(c.shown, c.total)
-      : `${c.shown} of ${c.total} organizations, people, proposals and companies shown${c.extra}. Circle size = ${lens().sizeLabel}. Company roles are this site's reading of each company's main role in AI.`;
+      : `Circle size = ${lens().sizeLabel}. Company roles are this site's reading of each company's main role in AI.`;
   }
 
   // Neighbors through links drawn in the current view only, so everything that lights up on hover or selection
