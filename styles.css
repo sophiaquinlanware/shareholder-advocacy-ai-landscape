@@ -1258,10 +1258,11 @@ details.bd-post > summary::-webkit-details-marker, details.bd-suggest > summary:
 @keyframes ha-breathe { from { opacity: .55; } to { opacity: 1; } }
 /* The logo mark: a small network shaped as a mountain, beside the title and in the sticky bar. */
 @media (prefers-reduced-motion: reduce) { .hdr-art * { animation: none !important; transition: none !important; } }
-.hdr-art .ha-back { fill: url(#ha-back); }
-.hdr-art .ha-mid { fill: url(#ha-mid); }
-.hdr-art .ha-peak { fill: url(#ha-peak); }
-.hdr-art .ha-front { fill: url(#ha-front); }
+/* Solid fills, no gradients anywhere (owner, 2026-12-14: "Color should always be solid") */
+.hdr-art .ha-back { fill: var(--blue-1); fill-opacity: .12; }
+.hdr-art .ha-mid { fill: var(--blue-1); fill-opacity: .16; }
+.hdr-art .ha-peak { fill: var(--blue-1); fill-opacity: .5; }
+.hdr-art .ha-front { fill: var(--blue-1); fill-opacity: .14; }
 .foot-contact { margin: 10px 0 0; font-size: 14px; }
 .foot-contact a { color: #a9c8ff; }
 
@@ -1558,7 +1559,7 @@ p.bd-oneline { max-width: none; }
 /* Blue gradients for counts, deeper with more (--d from coverage.js); orange gradients for gaps. */
 /* One flat colour per cell (owner, 2026-12-09: "within each box it should be the same colour - the gradient should be
    in line with the amount"): the shade steps from pale to deep blue with the count, across the column. */
-.cv-table td.cv-fill { background: linear-gradient(180deg, color-mix(in oklch, #e3ebf8, #24478f calc(var(--d) * 85%)), color-mix(in oklch, #dbe5f6, #24478f calc(var(--d) * 100%))); color: #17305e; }
+.cv-table td.cv-fill { background: color-mix(in oklch, #dbe5f6, #24478f calc(var(--d) * 100%)); color: #17305e; }
 .cv-table td.cv-fill.cv-deep { color: #fff; }
 .cv-table td.cv-hatch { background-image: repeating-linear-gradient(45deg, transparent 0 5px, rgba(178, 58, 18, .22) 5px 6px); box-shadow: inset 0 0 0 1px rgba(178, 58, 18, .45); }
 .cv-group-h th { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); text-align: center; border-bottom: 2px solid var(--line); padding-bottom: 4px; }
@@ -1569,7 +1570,7 @@ p.bd-oneline { max-width: none; }
 .cv-gap .cv-n { color: #9a3412; font-size: 13px; font-weight: 500; }
 .cv-table td.cv-gap.cv-eng { background: #fde2cc; }
 .cv-key-gap { display: inline-block; padding: 0 6px; border-radius: 3px; background: #fde2cc; color: #9a3412; font-weight: 600; }
-.cv-key-blue { display: inline-block; padding: 0 6px; border-radius: 3px; background: linear-gradient(90deg, #c9d7ee, #1f4e98); color: #fff; font-weight: 600; }
+.cv-key-blue { display: inline-block; padding: 0 6px; border-radius: 3px; background: #1f4e98; color: #fff; font-weight: 600; }
 .cv-table td.cv-eng { text-align: left; min-width: 130px; }
 .cv-table td.cv-gap.cv-eng { text-align: center; }
 .cv-barrow { display: flex; align-items: center; gap: 6px; }
@@ -1584,10 +1585,10 @@ p.bd-oneline { max-width: none; }
   .cv-table thead tr:last-child td { box-shadow: 0 2px 0 var(--line); }
 }
 .cv-stand { display: inline-block; font-size: 12.5px; line-height: 1.3; padding: 4px 8px; border-radius: 4px; font-weight: 600; }
-.cv-stand-gap { background: linear-gradient(135deg, #eef2f8, #dfe6f1); color: #3b4d6e; box-shadow: inset 0 0 0 1px #c9d3e3; }
-.cv-stand-inv { background: linear-gradient(135deg, #d4e0f3, #b3c8e9); color: #1d3768; }
-.cv-stand-law { background: linear-gradient(135deg, #93aedd, #6d8fcb); color: #fff; }
-.cv-stand-both { background: linear-gradient(135deg, #5b82c9, #24478f); color: #fff; }
+.cv-stand-gap { background: #e6ecf4; color: #3b4d6e; box-shadow: inset 0 0 0 1px #c9d3e3; }
+.cv-stand-inv { background: #c3d4ee; color: #1d3768; }
+.cv-stand-law { background: #7f9ed4; color: #fff; }
+.cv-stand-both { background: #3a63ac; color: #fff; }
 .cv-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 4px; }
 .cv-sum { border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--surface); border: 1px solid var(--line); }
 .cv-sum-n { font-size: 24px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: var(--ink); }
@@ -1641,7 +1642,7 @@ p.bd-oneline { max-width: none; }
 .cv-heat .cv-area:hover { text-decoration: underline; }
 .cv-heat td.cv-c { border-left: 0; width: 70px; min-width: 70px; padding: 0; }
 .cv-heat .cv-n { font-size: 12px; font-weight: 500; }
-.cv-heat td.cv-gap { background: linear-gradient(180deg, #f6f8fb, #eef2f7); }
+.cv-heat td.cv-gap { background: #f1f4f9; }
 .cv-heat td.cv-gap .cv-n { color: #9aa6ba; font-size: 11px; }
 .cv-heat .cv-standc { width: 18px; padding: 0 4px; }
 .cv-heat .cv-tier-h { width: 18px; }
@@ -1981,9 +1982,9 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .pw-dl-open { background: var(--accent-soft); color: var(--accent); }
 .pw-big { font-size: 17px; font-weight: 600; color: var(--ink); }
 
-/* Gaps key: one ramp from none (peach) to most (deep blue) (owner, 2026-12-12: simpler, prettier, gradients) */
+/* Gaps key: solid steps from none to most (owner, 2026-12-14: no gradients, colour always solid) */
 .cv-hkey { align-items: center; gap: 8px; margin: 12px 0 8px; }
-.cv-ramp { display: inline-block; width: 160px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #eef2f7 0 12%, #dbe5f6 20%, #8fa9d9 58%, #24478f); }
+.cv-ramp { display: inline-block; width: 160px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #eef2f7 0 20%, #dbe5f6 20% 40%, #b3c6e6 40% 60%, #6d8fcb 60% 80%, #24478f 80%); }
 /* Topics and Gaps: two separate boxes (owner, 2026-12-12) */
 .tp-controls .seg { border: 0; overflow: visible; gap: 8px; border-radius: 0; }
 .tp-controls .seg button { border-radius: var(--radius); background: var(--accent-soft); color: var(--accent); padding: 7px 18px; font-weight: 600; }
@@ -2015,7 +2016,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .vc-cv-pick select { font: inherit; padding: 5px 8px; border: 1px solid var(--line, #d6dbe4); border-radius: 8px; background: var(--bg, #fff); color: inherit; max-width: 70vw; }
 .vc-cv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px) minmax(0, 1fr); gap: 18px; align-items: start; }
 .vc-cv h4, .vc-cv-peers h4 { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
-.vc-cv-mid { border: 1px solid var(--line, #d6dbe4); border-radius: 12px; padding: 14px 16px; background: linear-gradient(180deg, rgba(31, 78, 152, 0.06), rgba(31, 78, 152, 0)); }
+.vc-cv-mid { border: 1px solid var(--line, #d6dbe4); border-radius: 12px; padding: 14px 16px; background: rgba(31, 78, 152, 0.03); }
 .vc-cv-mid h3 { margin: 2px 0 6px; font-size: 22px; }
 .vc-cv-mid .eyebrow { margin: 0; }
 .vc-cv-big { font-size: 26px; font-weight: 600; color: var(--blue, #1f4e98); margin: 0 0 2px; }
@@ -2024,8 +2025,8 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
 .vc-cv-row, .vc-cv-peer { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); column-gap: 10px; row-gap: 2px; padding: 6px 0; border-top: 1px solid var(--line-soft, #edf0f5); font-size: 13px; }
 .vc-cv-row .linklike, .vc-cv-peer .linklike { text-align: left; font-weight: 600; }
 .vc-cv-type { color: var(--muted, #5b6476); font-size: 12px; align-self: center; }
-.vc-cv-bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--blue, #1f4e98), #6f93cf); width: var(--w); min-width: 0; }
-.vc-cv-bar.rough { background: linear-gradient(90deg, #a9bfe3, #d3dff2); }
+.vc-cv-bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--blue, #1f4e98); width: var(--w); min-width: 0; }
+.vc-cv-bar.rough { background: #bccde9; }
 .vc-cv-bar[data-none] { height: 0; }
 .vc-cv-amt { grid-column: 1 / -1; color: var(--muted, #5b6476); font-size: 12px; }
 .vc-cv-peer { grid-template-columns: minmax(0, 11em) minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; }
@@ -2036,7 +2037,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 14px; line
   .vc-cv-peer .vc-cv-amt { grid-column: 1 / -1; }
 }
 .vc-cv-peer.me .linklike { color: #e8590c; }
-.vc-cv-peer.me .vc-cv-bar { background: linear-gradient(90deg, #e8590c, #f6a06a); }
+.vc-cv-peer.me .vc-cv-bar { background: #e8590c; }
 .vc-cv-peers { margin-top: 22px; }
 .vc-cv h4.vc-cv-deals { margin-top: 18px; }
 @media (max-width: 900px) {
