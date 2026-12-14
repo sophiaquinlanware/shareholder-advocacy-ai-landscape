@@ -217,6 +217,7 @@ Roles are derived from the data session's sourced tiers and consumer/enterprise 
 4. No decorative visuals; every visual is blue and has a text equivalent.
 5. Counts, ranges and lists come from the data, never typed into copy.
 6. Plain labels; no definitions, explainers or slogans. The one exception is the Individual investor lens, which has plain-language definitions behind `.term` buttons, as the owner's spec asks.
+7. **No gradients, ever** (owner, 2026-12-14: "Don't have a gradient ever within one tab … Color should always be solid"). Every bar, cell, chip, card and shape is one solid colour. Shading that shows an amount changes from one cell to the next, never inside one. Keys for a scale use solid steps. Hatching (stripes) is a pattern, not a gradient, and stays.
 
 
 ## Lines and controls (owner, 2026-11-26)

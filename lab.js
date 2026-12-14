@@ -102,7 +102,7 @@
           <div class="lab-flat-grid">${t === "gap" ? gapSvg() : layerSvg(t)}</div></figure>`).join("")}
         <p class="lab-flat-axes">Rows, top to bottom: ${areas.map((x) => esc(x.label)).join(" · ")}. Columns: ${years[0]} to ${years[years.length - 1]}.</p>
       </div>
-      <div class="chart-key"><span>Shade: instruments on record, 0 to ${max}</span><span class="lab-ramp" style="background:linear-gradient(90deg,${shade(0)},${shade(max)})"></span><span>Hatched: action without binding law</span></div>
+      <div class="chart-key"><span>Shade: instruments on record, 0 to ${max}</span><span class="lab-ramp" style="background:linear-gradient(90deg,${[0, 1, 2, 3, 4].map((i) => `${shade((max * i) / 4)} ${i * 20}% ${i * 20 + 20}%`).join(",")})"></span><span>Hatched: action without binding law</span></div>
       <details class="lab-table"><summary>The same values as a table (${years[years.length - 1]})</summary>
         <div class="table-wrap"><table><thead><tr><th scope="col">Area</th>${types.map((t) => `<th scope="col" class="num">${esc(LAYER[t][0])}</th>`).join("")}</tr></thead>
         <tbody>${areas.map((ar) => `<tr><th scope="row">${esc(ar.label)}</th>${types.map((t) => `<td class="num">${T.grid[t][ar.id][years.length - 1]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
