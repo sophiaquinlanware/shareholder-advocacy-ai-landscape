@@ -15,3 +15,11 @@ test("Routes to labs: Anthropic lists engagement reported outside the proxy, eac
   expect(n).toBeGreaterThan(5);
   await expect(box.locator(".pw-eng-list li a.src")).toHaveCount(n);
 });
+
+test("Routes to labs: a lab searched with nothing found says so, with the date", async ({ page }) => {
+  await page.goto("/index.html#pathways");
+  await page.locator('[data-lab="cohere"]').first().click();
+  await expect(page.locator("#pw-engaged")).toContainText(
+    "No engagement with Cohere outside the proxy found in public sources (searched",
+  );
+});
