@@ -93,7 +93,7 @@
     const draw = (E) => {
       const areas = (E && E.areas) || [];
       // The same folder tabs as AI value chain (owner, 2026-12-14: "make the styling consistent on the tab structure").
-      el.innerHTML = `        <div class="subtabs" role="tablist" aria-label="Risks of AI views"><button type="button" role="tab" id="tp-tab-topics" aria-controls="tp-view-topics" data-view="topics" aria-selected="true">Risks by category</button><button type="button" role="tab" id="tp-tab-heat" aria-controls="tp-view-heat" data-view="heat" aria-selected="false" tabindex="-1">Where risks are governed</button></div>
+      el.innerHTML = `        <div class="subtabs" role="tablist" aria-label="Risks of AI views"><button type="button" role="tab" id="tp-tab-topics" aria-controls="tp-view-topics" data-view="topics" aria-selected="true">Risks by category</button><button type="button" role="tab" id="tp-tab-heat" aria-controls="tp-view-heat" data-view="heat" aria-selected="false" tabindex="-1">Governance gaps</button></div>
         <div class="tp-grid" id="tp-view-topics" role="tabpanel" aria-labelledby="tp-tab-topics">${areas.map(areaCard).join("")}</div>
         <div class="tp-heat" id="tp-view-heat" role="tabpanel" aria-labelledby="tp-tab-heat" hidden></div>`;
       const heatBox = el.querySelector(".tp-heat"), grid = el.querySelector(".tp-grid");
