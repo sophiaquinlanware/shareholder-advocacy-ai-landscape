@@ -114,11 +114,17 @@
     });
     orderColumns(cols);
     const longest = Math.max(1, ...cols.map((c) => c.ids.length));
-    const avail = Math.max(380, (window.innerHeight || 900) - 280);
-    const rowH = Math.max(30, Math.min(58, Math.floor(avail / longest)));
-    const compact = rowH < 44;
+    // The whole map fits the window below the sticky tab bar (user feedback, 2026-12-15: "make it smaller ... so that
+    // the whole figure is visible on one page"). innerHeight is in screen pixels; the layout is in page pixels, so
+    // divide by the wide-screen zoom.
+    const z = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const bar = document.querySelector(".tabs")?.offsetHeight || 60;
+    const room = (window.innerHeight || 900) / z - bar - 16;
+    const fit = (t) => Math.floor((room - t - 48) / longest);
+    const compact = fit(100) < 44;
     S.compact = compact;
     const top = compact ? 74 : 100;
+    const rowH = Math.max(22, Math.min(58, fit(top)));
     const H = top + longest * rowH + 48;
     const pos = new Map();
     // Shorter columns spread down the height of the longest (owner, 2026-11-29: "spread the other lines that have
@@ -941,9 +947,10 @@ function joinValue(M) {
     // The flow needs a visible container to measure, so it draws the first time the tab opens.
     let drawn = false;
     const draw = () => { if (!drawn && !el.hidden) { drawn = true; drawFlow(); wireReveal(); drawCompany(); } };
-    // Edge to edge, so it is redrawn when the window's width changes (not over a trace the reader has open).
-    let wide = innerWidth, later = 0;
-    window.addEventListener("resize", () => { clearTimeout(later); later = setTimeout(() => { if (!drawn || el.hidden || S.traced || innerWidth === wide) return; wide = innerWidth; drawFlow(); }, 200); });
+    // Edge to edge and fitted to the window's height, so it is redrawn when the width changes or the height changes
+    // a lot (a phone's address bar showing or hiding is ignored), not over a trace the reader has open.
+    let wide = innerWidth, tall = innerHeight, later = 0;
+    window.addEventListener("resize", () => { clearTimeout(later); later = setTimeout(() => { if (!drawn || el.hidden || S.traced || (innerWidth === wide && Math.abs(innerHeight - tall) < 80)) return; wide = innerWidth; tall = innerHeight; drawFlow(); }, 200); });
     new MutationObserver(draw).observe(el, { attributes: true, attributeFilter: ["hidden"] });
     draw();
   };

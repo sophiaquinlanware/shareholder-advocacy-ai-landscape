@@ -217,7 +217,16 @@
     // Owner, 2026-11-28/29: spread the lines further apart (36px between stacked events, roomier lanes).
     // The public's lane, the last and sparsest, is squeezed (owner, 2026-12-10: "squish the public section a little").
     const offs = (lane) => placed.filter((p) => p.lane === lane).map((p) => p.off);
-    const laneHs = lanes.map((l) => tight(l.key) ? 68 : Math.max(l.key === lanes.at(-1).key && !C.fitIds ? 62 : 110, 2 * Math.max(0, ...offs(l.key).map(Math.abs)) + 64));
+    const laneHs0 = lanes.map((l) => tight(l.key) ? 68 : Math.max(l.key === lanes.at(-1).key && !C.fitIds ? 62 : 110, 2 * Math.max(0, ...offs(l.key).map(Math.abs)) + 64));
+    // The whole map fits the window below the tab bar and the Earlier/Later row (user feedback, 2026-12-15: "make it
+    // smaller ... so that the whole figure is visible on one page"): lanes and stacking gaps shrink together, to no
+    // less than half so stacked events stay apart (18 px, as in the tight lanes); dots and labels keep their size.
+    // innerHeight is in screen pixels.
+    const zoom = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const room = (window.innerHeight || 900) / zoom - (document.querySelector(".tabs")?.offsetHeight || 60) - 120;
+    const squeeze = Math.max(0.5, Math.min(1, (room - top - 10) / laneHs0.reduce((a, b) => a + b, 0)));
+    const laneHs = laneHs0.map((h) => h * squeeze);
+    ev.forEach((e) => { e._off *= squeeze; });
     const laneTop = (i) => top + laneHs.slice(0, i).reduce((a, b) => a + b, 0);
     const H = laneTop(lanes.length) + 10;
     const laneY = (k) => { const i = Math.max(0, lanes.findIndex((l) => l.key === k)); return laneTop(i) + laneHs[i] / 2; };
