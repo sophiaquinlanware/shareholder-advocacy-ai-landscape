@@ -252,7 +252,11 @@
     const PR = state.postedFocus ? postedReach() || new Set() : null;
     const present = new Set(state.data.nodes.filter((n) => !PR || n.kind === "proposal" || n.posted || PR.has(n.id)).map((n) => n.kind));
     const cols = COLUMNS.filter((c) => c.kinds.some((k) => present.has(k) && !state.hiddenKinds.has(k) && !mode().hides.has(k)));
-    return cols.map((c, i) => ({ ...c, x: cols.length === 1 ? 0.5 : 0.1 + (i * 0.8) / (cols.length - 1) }));
+    // On desktop the columns end short of the right edge, leaving room for the "Select an organization" note and
+    // the Settings and Key buttons beside the headings (user feedback, 2026-12-14).
+    const w = (state.size && state.size.width) || 0;
+    const hi = w >= 900 ? Math.min(0.9, (w - 470) / w) : 0.9, lo = w >= 900 ? 0.07 : 0.1;
+    return cols.map((c, i) => ({ ...c, x: cols.length === 1 ? (lo + hi) / 2 : lo + (i * (hi - lo)) / (cols.length - 1) }));
   }
   // Each node's group target (column x, band y, as fractions of the box), folded into the oval the graph is kept
   // in: a target near a corner is pulled in toward the middle (to 78% of the oval's radius), so the columns curve
@@ -1429,7 +1433,7 @@
   // Each page names its own graph (owner, 2026-11-28: under Proposals it should say proposals, not advocacy network).
   const HEAD = {
     connections: ["Stakeholder graph", "Sourced relationships among investors, coalitions, companies and frontier labs, and the people leading the work. Company–lab ties alone: AI value chain › Routes to labs."],
-    proposals: ["AI shareholder proposals", "Every AI shareholder proposal at each company with its filers, and engagement outside the ballot: meetings, letters and coalition work. Active proposals are on a ballot not yet held. A past proposal's line to its company is green if the company committed to act or the proposal won a majority, and red if it was voted down."],
+    proposals: ["AI shareholder proposals", "AI shareholder proposals by company, with their filers and engagement outside the ballot. A past proposal's line is green if the company committed to act or the proposal won a majority, red if voted down."],
   };
   function setMode(m, announce = true) {
     if (!MODES[m]) m = "connections";

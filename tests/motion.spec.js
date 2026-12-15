@@ -6,7 +6,7 @@ test("Quick search: Cmd/Ctrl+K opens it, typing finds a company, Enter opens its
 }) => {
   await page.goto("/index.html");
   await page.waitForLoadState("networkidle");
-  await page.click(".qs-open");
+  await page.keyboard.press("ControlOrMeta+k");
   const box = page.locator(".qs-backdrop");
   await expect(box).toBeVisible();
   await page.keyboard.type("nvid");

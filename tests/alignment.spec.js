@@ -71,6 +71,12 @@ test("Risks of AI governance coverage: least governed first, toggles recompute, 
   await page.waitForLoadState("networkidle");
   await page.locator('#tab-topics [data-view="heat"]').click();
   const rows = page.locator("#tab-topics .cv-row");
+  // By engagement (the default): three bands, not engaged first, then engaged without and with a success on record.
+  await expect(rows).toHaveCount(41);
+  await expect(page.locator("#tab-topics .cv-band")).toHaveCount(3);
+  await expect(page.locator("#tab-topics .cv-band").first()).toContainText("Not engaged");
+  await expect(page.locator("#tab-topics .cv-band").last()).toContainText("with a success on record");
+  await page.locator('#tab-topics [data-cv-group="category"]').click();
   // Rows are the 41 risks under their 7 category headings, gaps first within each category.
   await expect(rows).toHaveCount(41);
   await expect(page.locator("#tab-topics .cv-grp")).toHaveCount(7);

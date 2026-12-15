@@ -79,8 +79,9 @@
           <button type="button" data-s="score" aria-pressed="true">Sort by score</button>
           <button type="button" data-s="name" aria-pressed="false">A to Z</button>
         </div>
+        <!-- Key at the right end of the controls row, same on every figure (user feedback, 2026-12-14). -->
+        <div class="fig-tools fig-tools-row"><button type="button" class="chip vc-keychip" popovertarget="sc-keypop" aria-label="Key: how to read the heat map">Key</button></div>
       </div>
-      <div class="fig-tools"><button type="button" class="chip vc-keychip" popovertarget="sc-keypop" aria-label="Key: how to read the heat map">Key</button></div>
       <div id="sc-keypop" class="vc-keypop" popover aria-labelledby="sc-keyh"><div class="vc-keyhead"><h3 id="sc-keyh">Key</h3><button type="button" class="linklike" popovertarget="sc-keypop" popovertargetaction="hide">Close</button></div>
       <div class="net-legend">
         <span class="leg static"><span class="dot sc-met"></span>Met</span>

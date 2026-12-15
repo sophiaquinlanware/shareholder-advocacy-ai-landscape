@@ -259,6 +259,9 @@
     if (!row && scope !== "yours") { const y = document.querySelector('#tab-mapeng [data-scope="yours"]'); if (y) y.click(); }
     showDot(row ? `posted-${row.id}` : `posted-plan-${p.co}-${p.ask}`);
   }
+  // Buttons (user feedback, 2026-12-14: "the difference between edit and update doesn't make sense"): Post shares
+  // a plan on the map, Post update adds a progress note once it is posted, Edit plan reopens it in the planner,
+  // Remove deletes it from this browser. Each has a title saying so.
   function drawPlans() {
     const box = document.getElementById("eg-plans");
     if (!box) return;
@@ -267,8 +270,8 @@
       const k = keyOf(p), name = `${coOf(p.co).name}: ${askOf(p.ask).label}`, open = k === openKey;
       const code = window.SAVED_PLANS ? window.SAVED_PLANS.code(p) : k;
       return `<li data-key="${esc(k)}"${k === litKey ? ' class="on"' : ""}><div class="eg-plan"><p><button type="button" class="eg-plan-name" data-show="${esc(k)}" aria-label="${esc(`Show ${name} on the map`)}">${esc(name)}</button> <span class="ticker">${p.mine ? `for ${esc(orgName(p.mine))} · ` : ""}${p.posted ? `posted ${esc(day(p.posted))}` : "not posted"}</span></p>
-        <p class="eg-plan-do"><button type="button" class="bd-btn bd-btn-quiet" data-post="${esc(k)}" aria-expanded="${open}" aria-label="${esc(`${p.posted ? "Post an update to" : "Post"} ${name}`)}">${open ? "Close" : p.posted ? "Update" : "Post"}</button>
-          <a class="bd-btn bd-btn-quiet" href="?plan=${esc(code)}#planner" aria-label="${esc(`Edit ${name}`)}">Edit</a>${p.open ? ` <span class="eg-slot-ph" aria-hidden="true"></span>` : ` <button type="button" class="bd-btn bd-btn-quiet" data-rm="${esc(k)}" aria-label="${esc(`Remove ${name} from your plans`)}">Remove</button>`}</p></div>${open ? `<div class="eg-slot"></div>` : ""}</li>`;
+        <p class="eg-plan-do"><button type="button" class="bd-btn bd-btn-quiet" data-post="${esc(k)}" aria-expanded="${open}" title="${p.posted ? "Add a progress note to the plan you posted" : "Share this plan on the map of everyone's engagements"}" aria-label="${esc(`${p.posted ? "Post an update to" : "Post"} ${name}`)}">${open ? "Close" : p.posted ? "Post update" : "Post"}</button>
+          <a class="bd-btn bd-btn-quiet" href="?plan=${esc(code)}#planner" title="Change the company, risk or investor in Plan an engagement" aria-label="${esc(`Edit ${name}`)}">Edit plan</a>${p.open ? ` <span class="eg-slot-ph" aria-hidden="true"></span>` : ` <button type="button" class="bd-btn bd-btn-quiet" data-rm="${esc(k)}" title="Delete this plan from this browser" aria-label="${esc(`Remove ${name} from your plans`)}">Remove</button>`}</p></div>${open ? `<div class="eg-slot"></div>` : ""}</li>`;
     }).join("")}</ul>` : `<p class="status-note">None yet. <a href="#planner">Plan an engagement</a> and it appears here, ready to post.</p>`;
     const slot = box.querySelector(".eg-slot");
     if (slot) { const p = list.find((x) => keyOf(x) === openKey); postForm(slot, "egm", () => p); }

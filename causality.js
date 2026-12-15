@@ -18,7 +18,8 @@
   const LINK_DASH = { "led to": null, "responded to": "6 3", restricts: "2 3", enables: "8 3 2 3", "cited by": "1 4" };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const link = (url, label = "source") => url ? `<a class="src" href="${esc(url)}" target="_blank" rel="noopener">[${esc(label)}]</a>` : `<span class="unverified">source pending</span>`;
-  const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#888";
+  // Colours are read from the figure, which sets the dark figure palette (user feedback, 2026-12-14).
+  const cssVar = (n) => getComputedStyle(document.querySelector(".cz-fig") || document.documentElement).getPropertyValue(n).trim() || "#888";
   const fmt = (iso) => window.DATES.long(iso);
   // An event known only to the year (date_precision "year") shows the year, never a made-up day.
   const evDate = (e) => (e.date_precision === "year" ? String(e.date).slice(0, 4) : e.date_precision === "month" ? window.DATES.long(String(e.date).slice(0, 7)) : fmt(e.date));
@@ -47,7 +48,35 @@
   const isSecondary = (e) => /^secondary/i.test(e.source_kind || "");
 
   let C = null;
-  const inView = (e) => e.date && (!C.region || e.region === C.region) && (!C.juris || e.jurisdiction === C.juris) && (!C.status || statusOf(e) === C.status);
+  // Layers (user feedback, 2026-12-14: "select not only jurisdictions but also company responses … the connections of
+  // the companies that publish things as a result of policies"): one actor group, or one group's actions with every
+  // event that led to them, or only events with a cited cause or effect.
+  const LAYERS = [
+    ["", "All actors"],
+    ["chain:companies", "What led to company responses"],
+    ["chain:labs", "What led to frontier lab actions"],
+    ["chain:investors", "What led to investor campaigns"],
+    ["lane:companies", "Company responses and disclosures only"],
+    ["lane:labs", "Frontier lab actions only"],
+    ["lane:investors", "Investor actions only"],
+    ["lane:government", "Government actions only"],
+    ["linked", "Only events with a cited cause or effect"],
+  ];
+  const layerSets = new Map();
+  function layerSet(v) {
+    if (!layerSets.has(v)) {
+      let set;
+      if (v.startsWith("chain:")) {
+        set = new Set();
+        C.events.filter((e) => e.lane === v.slice(6)).forEach((e) => walk(e.id, "up").forEach((id) => set.add(id)));
+      } else if (v === "linked") set = new Set(C.links.flatMap((l) => [l.from, l.to]));
+      else set = new Set(C.events.filter((e) => e.lane === v.slice(5)).map((e) => e.id));
+      layerSets.set(v, set);
+    }
+    return layerSets.get(v);
+  }
+  const inLayer = (e) => !C.layer || layerSet(C.layer).has(e.id);
+  const inView = (e) => e.date && inLayer(e) && (!C.region || e.region === C.region) && (!C.juris || e.jurisdiction === C.juris) && (!C.status || statusOf(e) === C.status);
 
   // Walk the arrows backwards (causes) or forwards (effects) from one event.
   function walk(id, dir) {
@@ -487,7 +516,8 @@
   window.renderCausality = (data) => {
     const el = document.getElementById("tab-causality");
     if (!data || !data.events || !data.events.length) { el.innerHTML = `<div class="coming"><h2>Policy and causality</h2><p>Being sourced now.</p></div>`; return; }
-    C = { events: data.events, links: data.links || [], mode: "both", highlight: null, juris: "", region: "", status: "", fitOn: false, fitIds: null }; // chain-only view off (owner, 2026-12-10: "don't do this narrow screen for any of them")
+    layerSets.clear();
+    C = { events: data.events, links: data.links || [], mode: "both", highlight: null, juris: "", region: "", status: "", layer: "", fitOn: false, fitIds: null }; // chain-only view off (owner, 2026-12-10: "don't do this narrow screen for any of them")
     const count = (f) => C.events.filter(f).length;
     const regions = [...new Set(C.events.map((e) => e.region).filter(Boolean))].sort((a, b) => (REGION_ORDER.indexOf(a) + 99) % 99 - (REGION_ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b));
     const statuses = [...STATUS.map((x) => x.key), "event"].filter((k) => C.events.some((e) => statusOf(e) === k));
@@ -504,12 +534,14 @@
         </div>
         <span class="cz-trace-hint" id="cz-trace-hint">Pick an event on the map first</span>
         ${regions.length ? `<select id="cz-region" aria-label="Region"><option value="">All regions (${C.events.length})</option>${regions.map((r) => `<option value="${esc(r)}">${esc(r)} (${count((e) => e.region === r)})</option>`).join("")}</select>` : ""}
+        <select id="cz-layer" aria-label="Actors shown">${LAYERS.map(([v, l]) => `<option value="${v}">${esc(l)}${v ? ` (${layerSet(v).size})` : ""}</option>`).join("")}</select>
         <select id="cz-juris" aria-label="Jurisdiction"></select>
         <select id="cz-status" aria-label="Legal status"><option value="">Any status</option>${statuses.map((k) => `<option value="${k}">${esc(STATUS_LABEL[k])} (${count((e) => statusOf(e) === k)})</option>`).join("")}</select>
         <button type="button" class="chip" id="cz-reset">Reset filters</button>
+        <!-- Key at the right end of the controls row, same on every figure (user feedback, 2026-12-14). -->
+        <div class="fig-tools fig-tools-row"><button type="button" class="chip vc-keychip" popovertarget="cz-keypop" aria-label="Key: how to read the map">Key</button></div>
       </div>
       <figure class="fig cz-fig">
-      <div class="fig-tools"><button type="button" class="chip vc-keychip" popovertarget="cz-keypop" aria-label="Key: how to read the map">Key</button></div>
       <div id="cz-keypop" class="vc-keypop" popover aria-labelledby="cz-keyh"><div class="vc-keyhead"><h3 id="cz-keyh">Key</h3><button type="button" class="linklike" popovertarget="cz-keypop" popovertargetaction="hide">Close</button></div>
         <div class="net-legend">${legend}</div>
         <div class="net-legend" id="cz-status-key"></div></div>
@@ -564,6 +596,7 @@
     if (reg) reg.addEventListener("change", (e) => { C.region = e.target.value; fillJuris(); redraw(); });
     document.getElementById("cz-juris").addEventListener("change", (e) => { C.juris = e.target.value; redraw(); });
     document.getElementById("cz-status").addEventListener("change", (e) => { C.status = e.target.value; redraw(); });
+    document.getElementById("cz-layer").addEventListener("change", (e) => { C.layer = e.target.value; redraw(); });
     // Switches between the fitted chain and the full timeline, keeping the selection.
     document.getElementById("cz-fit").addEventListener("click", () => {
       if (!C.selected) return;
@@ -574,8 +607,8 @@
     });
     // "Show everything" clears the trace and every filter.
     document.getElementById("cz-reset").addEventListener("click", () => {
-      C.selected = null; C.region = ""; C.juris = ""; C.status = "";
-      ["cz-region", "cz-status"].forEach((id) => { const x = document.getElementById(id); if (x) x.value = ""; });
+      C.selected = null; C.region = ""; C.juris = ""; C.status = ""; C.layer = "";
+      ["cz-region", "cz-status", "cz-layer"].forEach((id) => { const x = document.getElementById(id); if (x) x.value = ""; });
       fillJuris();
       redraw();
     });
@@ -587,7 +620,7 @@
         go();
         const e = C.events.find((x) => x.id === id);
         if (!e) return;
-        if (!inView(e)) { C.region = ""; C.juris = ""; C.status = ""; ["cz-region", "cz-status"].forEach((k) => { const x = document.getElementById(k); if (x) x.value = ""; }); redraw(); }
+        if (!inView(e)) { C.region = ""; C.juris = ""; C.status = ""; C.layer = ""; ["cz-region", "cz-status", "cz-layer"].forEach((k) => { const x = document.getElementById(k); if (x) x.value = ""; }); redraw(); }
         select(id);
         const sc = el.querySelector(".cz-scroll");
         if (sc && e._x != null) sc.scrollLeft = Math.max(0, e._x - sc.clientWidth / 2);

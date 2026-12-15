@@ -39,7 +39,18 @@
   const year = (d) => String(d || "").slice(0, 4);
 
   function draw(box) {
-    const S = { juris: "US", status: "in_force", lever: false, area: null };
+    const S = { juris: "US", status: "in_force", lever: false, area: null, by: "engagement" };
+    // Investor actions that succeeded, by the proposal record (data/proposals.json): the company committed to act or
+    // the proposal won a majority. Inventory ids for proposals are "proposal-" + the proposal id.
+    const WON = new Set(((typeof DATA !== "undefined" && DATA.proposals && DATA.proposals.proposals) || [])
+      .filter((p) => p.outcome === "commitment" || p.outcome === "majority").map((p) => "proposal-" + p.id));
+    // Engagement bands (user feedback, 2026-12-14: "look at it and quickly say: these areas aren't engaged, these are
+    // engaged a lot but it's not successful, these are engaged and successful").
+    const BANDS = [
+      "Not engaged: no investor action on record",
+      "Engaged, no success on record",
+      "Engaged, with a success on record (a company commitment or a majority vote)",
+    ];
     let INV = null;
     box.innerHTML = `<p class="status-note" role="status">Loading…</p>`;
     fetch("data/inventory.json").then((r) => r.json()).then((d) => { INV = d; render(); }).catch(() => { box.innerHTML = `<p class="status-note">The governance inventory did not load.</p>`; });
@@ -62,14 +73,16 @@
         const govTier = binding.length ? (tier >= 5 ? tier : 5) : by.soft_law.length ? 4 : 1;
         const law = binding.length > 0, eng = by.investor_action.length > 0;
         const stand = !law && !eng ? 1 : !law ? 2 : !eng ? 3 : 4;
+        const won = by.investor_action.filter((i) => WON.has(i.id)).length;
+        const band = !eng ? 0 : won ? 2 : 1;
         return {
-          a, list, by, later, tier, stand,
+          a, list, by, later, tier, stand, won, band,
           unconfirmed: tier === 5 && binding.some((i) => !i.enforcement),
           lever: govTier <= 4 && by.voluntary_commitment.length >= 2,
           gap: !binding.length,
           thin: list.length < 2,
         };
-      }).sort((x, y) => x.a.group - y.a.group || x.stand - y.stand || x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
+      }).sort((x, y) => (S.by === "engagement" ? x.band - y.band || y.by.investor_action.length - x.by.investor_action.length : 0) || x.a.group - y.a.group || x.stand - y.stand || x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
     }
     // Each column on its own scale (owner, 2026-12-09: "colour gradients ... from blue to orange with orange being gaps"):
     // a count is a blue gradient whose depth runs from pale at 1 to deep at the column's largest count; none is orange.
@@ -92,6 +105,9 @@
       const cls = typeof topicStyle === "function" ? topicStyle(label).cls : "tp-other";
       return `<tr class="cv-grp"><th scope="colgroup" colspan="6"><span class="topic-tag"><span class="dot ${cls}" aria-hidden="true"></span>${esc(label)}</span></th></tr>`;
     };
+    // In the engagement grouping each risk keeps its category for screen readers.
+    const catDot = (label) => `<span class="visually-hidden">${esc(label)}: </span>`;
+    const bandRow = (b, n) => `<tr class="cv-grp cv-band cv-band-${b}"><th scope="colgroup" colspan="6"><span class="cv-band-name">${esc(BANDS[b])}</span> <span class="ticker">${n} risk${n === 1 ? "" : "s"}</span></th></tr>`;
     function render() {
       const M = metrics();
       const rows = M.filter((m) => !S.lever || m.lever);
@@ -111,16 +127,18 @@
       };
       box.innerHTML = `<h3 class="cv-title">Coverage of AI risks by law, voluntary commitments and investor action</h3>
         <div class="net-controls cv-controls">
+          ${seg("Group", [["engagement", "By engagement"], ["category", "By risk category"]], S.by)}
           ${seg("Jurisdiction", JURIS, S.juris)}
           ${seg("Status", [["in_force", "In force only"], ["all", "Include adopted and proposed"]], S.status)}
           <label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only risks to hold to commitments</label>
+          <!-- Key at the right end of the controls row, same on every figure (user feedback, 2026-12-14). -->
+          <div class="fig-tools fig-tools-row"><button type="button" class="chip vc-keychip" popovertarget="cv-keypop" aria-label="Key: how to read the heat map">Key</button></div>
         </div>
-        <div class="fig-tools"><button type="button" class="chip vc-keychip" popovertarget="cv-keypop" aria-label="Key: how to read the heat map">Key</button></div>
         <div id="cv-keypop" class="vc-keypop" popover aria-labelledby="cv-keyh"><div class="vc-keyhead"><h3 id="cv-keyh">Key</h3><button type="button" class="linklike" popovertarget="cv-keypop" popovertargetaction="hide">Close</button></div>
         <p class="cv-key cv-hkey"><span class="cv-key-i">0</span><span class="cv-ramp" aria-hidden="true"></span><span class="cv-key-i">more</span><span class="cv-key-i">Each cell is the number of instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; shading compares cells within one column. A count is how much is on record, not whether it worked.</span></p></div>
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table cv-heat">
           <thead><tr><th scope="col">Risk</th><th scope="col" class="cv-tier-h"><span class="visually-hidden">Where it stands</span></th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
-          <tbody>${rows.map((m, k) => `${k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button></th><td class="cv-standc"><span class="cv-stand cv-stand-${STAND[m.stand].cls} cv-dot" title="${esc(STAND[m.stand].label)}"></span><span class="visually-hidden">${esc(STAND[m.stand].label)}</span></td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No risk matches.</td></tr>`}</tbody>
+          <tbody>${rows.map((m, k) => `${S.by === "engagement" ? (k === 0 || rows[k - 1].band !== m.band ? bandRow(m.band, rows.filter((x) => x.band === m.band).length) : "") : k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${S.by === "engagement" ? catDot(m.a.area) : ""}${esc(m.a.label)}</button></th><td class="cv-standc"><span class="cv-stand cv-stand-${STAND[m.stand].cls} cv-dot" title="${esc(STAND[m.stand].label)}"></span><span class="visually-hidden">${esc(STAND[m.stand].label)}</span></td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No risk matches.</td></tr>`}</tbody>
         </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
         <div class="cv-tip" id="cv-tip" hidden></div>
         ${method()}`;
@@ -214,6 +232,7 @@
       const b = e.target.closest("button, input");
       if (b && b.dataset.cvJurisdiction) { S.juris = b.dataset.cvJurisdiction; render(); return; }
       if (b && b.dataset.cvStatus) { S.status = b.dataset.cvStatus; render(); return; }
+      if (b && b.dataset.cvGroup) { S.by = b.dataset.cvGroup; render(); return; }
       if (b && b.id === "cv-lever") { S.lever = b.checked; render(); return; }
       if (e.target.closest("[data-cv-close]")) { S.area = null; box.querySelector("#cv-panel").hidden = true; box.querySelectorAll(".cv-row.on").forEach((r) => r.classList.remove("on")); return; }
       if (e.target.closest("a")) return;

@@ -20,6 +20,21 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-14 
 
 Principles · AI value chain (Chips to AI products, Routes to labs) · Effects of AI (Topics, Gaps) · AI governance · **Stakeholders** (Stakeholder graph, Investor profiles, Company profiles, Research and advocacy groups, People) · **Proposals** (Proposals graph, Every AI proposal, Upcoming ballots and deadlines) · Plan and test (Plan an engagement, Prediction board, Scenario modelling) · Visual lab. Renamed 2026-12-10: Stakeholder network → Stakeholders, Proposal network → Proposals, Network of stakeholders → Stakeholder graph; "Look up a company" → Company profiles (moved from Proposals; `#company` still opens it). Each section ends with a "Next:" link; the footer columns follow these sections.
 
+## Owner layout pass, third round (2026-12-14, live)
+
+- Principles: the three steps sit above the principles list; "Sources and scope" and the other headings are larger, with a rule above.
+- Header: the Search button is gone (Cmd+K or Ctrl+K still opens quick search). The title lines up with the page text and the mountain sits further right, with its hills extended to the left edge. The trail and nodes are finer.
+- Section menu is 16 px with wider letter spacing. Text from 13 to 16 px is 1 px larger again, body text 17 px. The phone ask grid keeps 12 px.
+- Key chips sit at the right end of each figure's controls row: Governance gaps, AI governance map, Parnassus scorecard.
+- Stakeholder and Proposals graphs: the "Select an organization" note sits on the column-heading line, with Settings and Key beneath it. On desktop the columns stop short of the right edge to leave it room.
+- Proposals intro shortened to match the Stakeholder one.
+- Field labels have 8 px between label and box across the forms.
+- Planned engagements: buttons are Post, Post update, Edit plan and Remove, each with a title saying what it does; the "for … · posted" line lines up under the plan name.
+- Value chain: "Upstream → Downstream" replaces "Sellers → Buyers", since most companies both buy and sell.
+- Governance gaps heat map opens grouped by engagement: not engaged, engaged with no success on record, engaged with a success on record (a company commitment or majority vote in data/proposals.json, linked through the "proposal-" inventory ids). "By risk category" keeps the old grouping.
+- AI governance map: a new actor filter, including "What led to company responses" (company events and every cited cause before them), lab and investor equivalents, single groups, and only linked events.
+- Value chain map and AI governance map are on the Stakeholder graph's dark canvas, with light text and light blue marks; each reads its colours from its own box.
+
 ## Owner layout pass, second round (2026-12-14, live)
 
 - Header title sits lower and further left, level with the mountain's peak.
@@ -168,6 +183,8 @@ Routes table per lab, six columns (ties and strength, next filing deadline, file
 Every chart is screenshot-ready (title, measure, count, years, key, source), except the network: its band stays nodes-only, and a "Key" button opens the key panel. The causal map is an open, full-width workspace. The value chain runs edge to edge (`.vc-band`) and draws in on scroll, and tapping a tie traces its path in orange. Loading a fund under "Your portfolio" makes that fund glow. Scenario modelling's charts use the same frame. Plain tab names, no counts in tabs. Proofread on 2026-12-04 at 1440 and 390 px: the separated terrain stays below its title, horizon labels sit above each row, chord labels are horizontal, waffle grids align, source links have no stray gap. Dark mode was not looked at separately (the screenshot tool's dark setting did not change the page). Not reviewed by agents.
 
 ## Latest check
+
+Full `npm run check` after the third owner layout pass (2026-12-14): lint, build, entities pass; Playwright 540 passed, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 88 to 92, desktop 73 to 77 (bar 80). Not caused by this work: origin/main measured 77 and 78 on desktop on the same machine at the same time (load average about 6, other sessions running).
 
 Full `npm run check` after the second owner layout pass (2026-12-14): lint, build, entities pass; Playwright 536 passed, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 91, desktop 79 (bar 80), the same desktop range as earlier runs today with other sessions running.
 

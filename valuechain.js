@@ -11,7 +11,8 @@
   // Draw-in progress and the traced tie, kept across redraws.
   const S = {};
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#1f4e98";
+  // Colours are read from the map's own box, which sets the dark figure palette (user feedback, 2026-12-14).
+  const cssVar = (n) => getComputedStyle(document.getElementById("vc-flow") || document.documentElement).getPropertyValue(n).trim() || "#1f4e98";
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many || one + "s"}`;
   const src = (u, label = "source") => (u ? ` <a class="src" href="${esc(u)}" target="_blank" rel="noopener">[${esc(label)}]</a>` : ` <span class="unverified">source pending</span>`);
   // Tie types differ by dash pattern, not colour (all marks are blue on white).
@@ -135,11 +136,13 @@
       .attr("role", "group").attr("aria-label", `Value chain: ${V.ties.length} sourced ties between companies, by stage. Each company is a button; the same ties are in the list view below.`);
     cols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", 24).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 400).attr("fill", cssVar("--ink-soft"))
       .text((narrow ? SHORT_TIER[c.tid] || tierLabel(c.tid) : c.tid === "business" ? "Business and government" : tierLabel(c.tid)).toUpperCase()));
-    // Goods and services run left to right, money the other way: said once, across the top.
+    // Upstream to downstream, the supply-chain terms (user feedback, 2026-12-14: "Sellers" and "Buyers" read as if
+    // each company only sells or only buys, but most do both, and ties such as investments run either way).
+    // The arrow shows where a stage sits in the chain, not which way each tie runs.
     const ax = svg.append("g").attr("class", "vc-axis"), ay = 46, x1 = cols[0].x, x2 = cols[cols.length - 2].x;
     ax.append("line").attr("x1", x1 + 48).attr("x2", x2 - 58).attr("y1", ay).attr("y2", ay).attr("stroke", cssVar("--control-edge")).attr("stroke-width", 1);
     ax.append("path").attr("d", `M${x2 - 58},${ay - 4}l8,4l-8,4z`).attr("fill", cssVar("--control-edge"));
-    [[x1, "Sellers"], [x2, "Buyers"]].forEach(([x, t]) => ax.append("text").attr("x", x).attr("y", ay + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 600).attr("fill", cssVar("--ink")).text(t));
+    [[x1, "Upstream"], [x2, "Downstream"]].forEach(([x, t]) => ax.append("text").attr("x", x).attr("y", ay + 4).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 600).attr("fill", cssVar("--ink")).text(t));
     const ink = cssVar("--blue-2");
     // Drawn in as the reader scrolls (owner, 2026-11-26: "animate it to be liquid as you scroll … filled out across
     // the value chain so you can see it being drawn"): a soft-edged mask sweeps from chips to AI products, tied to
