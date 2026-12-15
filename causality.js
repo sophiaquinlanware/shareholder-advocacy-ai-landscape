@@ -223,7 +223,12 @@
     // less than half so stacked events stay apart (18 px, as in the tight lanes); dots and labels keep their size.
     // innerHeight is in screen pixels.
     const zoom = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
-    const room = (window.innerHeight || 900) / zoom - (document.querySelector(".tabs")?.offsetHeight || 60) - 120;
+    // The room left once the figure's other rows are counted: the Earlier/Later bar above, the overview strip and
+    // the source line below (user feedback, 2026-12-15: the whole dark panel, not only the map, on one screen).
+    // Measured as the figure's height less the map's, once there is a map; 200 px before the first draw.
+    const fig = box.closest(".cz-fig"), frame = box.closest(".cz-frame") || box;
+    const rows = Math.max(200, fig && frame.offsetHeight > 100 ? fig.offsetHeight - frame.offsetHeight + 8 : 0);
+    const room = (window.innerHeight || 900) / zoom - (document.querySelector(".tabs")?.offsetHeight || 60) - rows;
     const squeeze = Math.max(0.5, Math.min(1, (room - top - 10) / laneHs0.reduce((a, b) => a + b, 0)));
     const laneHs = laneHs0.map((h) => h * squeeze);
     ev.forEach((e) => { e._off *= squeeze; });
