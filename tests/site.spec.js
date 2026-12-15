@@ -83,7 +83,16 @@ test("Risks of AI boxes pack into level columns, and the support chart spans the
   const cols = await page.evaluate(() => [...document.querySelectorAll(".tp-col")].map((c) => c.offsetHeight));
   const wide = page.viewportSize().width > 1000;
   expect(cols.length).toBe(wide ? 2 : 1);
-  if (wide) expect(Math.abs(cols[0] - cols[1])).toBeLessThan(60);
+  // The columns end as close together as any split of the boxes allows (the closest split depends on the boxes'
+  // heights, which change with their titles; 2026-12-14 the larger titles made 76 px the best possible).
+  if (wide) {
+    const h = await page.evaluate(() => [...document.querySelectorAll(".tp-card")].map((c) => c.offsetHeight + 16));
+    const all = h.reduce((a, b) => a + b, 0);
+    let best = Infinity;
+    for (let set = 1; set < 2 ** h.length; set += 2)
+      best = Math.min(best, Math.abs(all - 2 * h.reduce((a, b, i) => a + (set & (1 << i) ? b : 0), 0)));
+    expect(Math.abs(cols[0] - cols[1])).toBeLessThanOrEqual(best + 2);
+  }
   await expect(page.locator(".tp-card")).toHaveCount(7);
   await page.goto("/index.html#feed");
   const fig = page.locator("#feed-fig");

@@ -268,6 +268,8 @@
     const ties = d3.selectAll("#vc-flow path.vc-tie").interrupt();
     ties.attr("stroke", cssVar("--blue-2")).attr("stroke-opacity", (x) => (on.has(x) ? 0.55 : direct !== on ? 0.16 : 0.4)).attr("stroke-width", (x) => (on.has(x) ? widthOf(x) : Math.max(wOf(x), 1.2)));
     const GROW = REDUCED() ? 0 : 380;
+    const defs = d3.select("#vc-flow svg defs");
+    ties.attr("marker-end", (x) => arrowFor(defs, x, direct.has(x) && direct !== on));
     ties.filter((x) => on.has(x)).raise()
       .transition().delay((x) => delay(stage(x.from)) + GROW).duration(REDUCED() ? 0 : 120)
       .attr("stroke", colorOf).attr("stroke-opacity", (x) => (pale(x) ? 0.3 : 1)).attr("stroke-width", (x) => (pale(x) ? 1.6 : widthOf(x)));
@@ -292,7 +294,8 @@
     if (typeof d3 === "undefined") return;
     d3.selectAll("#vc-flow .vc-tag").remove();
     d3.selectAll("#vc-flow path.vc-grow").interrupt().remove();
-    d3.selectAll("#vc-flow path.vc-tie").interrupt();
+    const defs = d3.select("#vc-flow svg defs");
+    d3.selectAll("#vc-flow path.vc-tie").interrupt().attr("marker-end", (x) => arrowFor(defs, x, false));
     d3.selectAll("#vc-flow circle.vc-dot").interrupt().attr("stroke", cssVar("--blue-1")).attr("stroke-width", 1.4).attr("stroke-opacity", 1);
     d3.selectAll("#vc-flow g.vc-co").classed("vc-off", false);
   }
@@ -538,7 +541,9 @@
     panel.innerHTML = `
       <button type="button" class="net-close vc-side-close" aria-label="Close the details and clear the trace">Close ×</button>
       <p class="eyebrow" style="margin:0 0 4px">${esc(window.ROLES ? window.ROLES.label(window.ROLES.roleOf(c)) : tierLabel(c.tier))}${window.ROLES && window.ROLES.alsoOf(c).length ? ` · also ${esc(window.ROLES.alsoOf(c).map(window.ROLES.label).join(", "))}` : ""}</p>
-      <h3 id="vc-panel-h" tabindex="-1">${esc(c.name || id)}</h3>
+      <h3 id="vc-panel-h" tabindex="-1" class="vc-find-h"><input id="vc-co-find" class="vc-co-find" type="search" list="vc-co-list" value="${esc(c.name || id)}" aria-label="Company shown; type another company's name to look it up" placeholder="Type a company name" autocomplete="off" spellcheck="false"></h3>
+      <datalist id="vc-co-list">${[...new Set(V.ties.flatMap((t) => [t.from, t.to]))].map(name).sort((a, b) => a.localeCompare(b)).map((n) => `<option value="${esc(n)}"></option>`).join("")}</datalist>
+      <p class="ticker vc-find-hint">Type in the box to look up another company.</p>
       ${valOf(id) ? `<p><strong>Circle size, market value:</strong> ${esc(valText(valOf(id)))}${valOf(id).note ? ` <span class="ticker">${esc(valOf(id).note)}</span>` : ""}${valOf(id).source_url ? src(valOf(id).source_url) : ""}${valOf(id).source_name ? ` <span class="ticker">${esc(valOf(id).source_name)}</span>` : ""}</p>` : "<p><strong>Circle size, market value:</strong> no figure found yet, so its circle is small and hollow.</p>"}
       ${revOf(id) && revOf(id).usd_bn != null ? `<p><strong>Annual revenue:</strong> ${esc(revText(revOf(id)))}${revOf(id).note ? ` <span class="ticker">${esc(revOf(id).note)}</span>` : ""}${revOf(id).source_url ? src(revOf(id).source_url) : ""}</p>` : ""}
       ${SIZE.has(id) ? `<p><strong>Market position:</strong> ${esc(sizeText(SIZE.get(id)))}${src(SIZE.get(id).source_url)}</p>` : ""}
@@ -563,6 +568,28 @@
     });
     h.focus({ preventScroll: true });
     panel.querySelector(".vc-side-close").addEventListener("click", () => { trace(null); closeSide(); });
+    // The company name is also a search box (user feedback, 2026-12-14: "type other companies and look them up
+    // there"). A full name, or the start of exactly one name, opens that company; the trace moves with it.
+    const find = document.getElementById("vc-co-find");
+    const ids = [...new Set(V.ties.flatMap((t) => [t.from, t.to]))];
+    const lookup = (q, loose) => {
+      const v = q.trim().toLowerCase();
+      if (!v) return null;
+      const exact = ids.find((k) => name(k).toLowerCase() === v);
+      if (exact || !loose) return exact || null;
+      const starts = ids.filter((k) => name(k).toLowerCase().startsWith(v));
+      if (starts.length === 1) return starts[0];
+      const has = ids.filter((k) => name(k).toLowerCase().includes(v));
+      return has.length === 1 ? has[0] : null;
+    };
+    const go = (k) => { if (k && k !== id) { showCompany(k); document.getElementById("vc-co-find").focus({ preventScroll: true }); } };
+    find.addEventListener("focus", () => find.select());
+    find.addEventListener("input", () => go(lookup(find.value, false))); // picking from the list fills in a full name
+    find.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); const k = lookup(find.value, true); if (k) go(k); else announce(`No single company matches "${find.value}". Keep typing or pick one from the list.`); }
+      if (e.key === "Escape") { find.value = c.name || id; }
+    });
+    find.addEventListener("blur", () => { if (!lookup(find.value, false)) find.value = c.name || id; });
     glidedTo = id;
   }
 
@@ -775,8 +802,11 @@ function joinValue(M) {
   // runs from supplier to customer (for ownership, owner to company), so an arrowhead sits where the line meets the
   // customer, just outside its circle. One marker per arrow size and circle size; it takes the line's colour.
   const arrowMade = new Set();
-  function arrowFor(defs, t) {
-    const size = Math.round(Math.min(18, Math.max(7, wOf(t) * 1.1 + 4)));
+  // `traced`: the picked company's own ties get a head well wider than the line, so the direction reads on a thick
+  // orange or blue line (user feedback, 2026-12-14: "make sure the arrows are going in a correct intuitive way").
+  function arrowFor(defs, t, traced) {
+    const w = traced ? Math.max(wOf(t), 3.2) : wOf(t);
+    const size = Math.round(traced ? Math.min(30, Math.max(14, w * 2 + 8)) : Math.min(18, Math.max(7, w * 1.1 + 4)));
     const r = Math.round(rOf(t.to) + 2);
     const id = `vc-arr-${size}-${r}`;
     if (!arrowMade.has(id)) {

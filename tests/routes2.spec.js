@@ -4,6 +4,8 @@ import { expect, test } from "@playwright/test";
 test("Lab pathways: two-step routes and holders of the route companies, each sourced", async ({ page }) => {
   await page.goto("/index.html#pathways");
   await page.waitForLoadState("networkidle");
+  await expect(page.locator("#pw-pick")).toBeVisible(); // opens with no lab chosen
+  await page.click('#tab-pathways [data-lab="openai"]');
   const two = page.locator("#pw-twostep tbody tr");
   if (await two.count()) await expect(two.first().locator("a.src").first()).toBeVisible();
   const holders = page.locator("#pw-holders tbody tr");
@@ -17,6 +19,7 @@ test("Shared owners: each lab owner's share held by the three largest managers, 
   page,
 }) => {
   await page.goto("/index.html#pathways");
+  await page.click('#tab-pathways [data-lab="openai"]'); // the tab opens with no lab chosen
   const fig = page.locator(".pw-so");
   await expect(fig).toBeVisible();
   await expect(fig.locator(".fig-title")).toHaveText(

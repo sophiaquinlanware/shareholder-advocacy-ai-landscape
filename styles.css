@@ -9,6 +9,13 @@
 }
 /* Local Arial matched to Schibsted Grotesk (measured in Chrome: width 1.01, ascent .98, descent .26, no line gap),
    so text doesn't move when the font swaps in. */
+/* DM Sans, a free open-licence face close to the one on nbim.no, used for the site title only
+   (user feedback, 2026-12-14). One variable file, Latin characters. */
+@font-face {
+  font-family: "DM Sans"; font-style: normal; font-weight: 100 1000; font-display: swap;
+  src: url("fonts/dm-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 @font-face { font-family: "Schibsted fallback"; src: local("Arial"), local("ArialMT"); size-adjust: 101%; ascent-override: 97%; descent-override: 25.7%; line-gap-override: 0%; }
 :root {
   --bg: #ffffff;
@@ -2271,3 +2278,33 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 16px; line
 #vc-flow g.vc-co.vc-off circle.vc-dot { fill: #3a3a3e; stroke: #4a4a50; }
 #vc-flow g.vc-co.vc-off text.vc-name { fill: #77777f; }
 .cz-fig .cz-lanes span { background: rgba(30, 30, 30, .88); }
+
+/* Site title in DM Sans (user feedback, 2026-12-14). */
+.site-header .wrap h1.brand { font-family: "DM Sans", "Schibsted Grotesk", "Schibsted fallback", Arial, sans-serif; font-weight: 400; letter-spacing: -.025em; }
+
+/* Value chain with the side panel open: the band narrows but the chart keeps the width it was drawn at, so its last
+   column and label halos ran past the black box (user feedback, 2026-12-14). The chart now ends at the box's edge,
+   and the rest scrolls sideways. */
+#vc-flow { overflow-x: auto; overflow-y: hidden; }
+
+/* Value chain side panel: the company name is a search box for looking up another company (user feedback, 2026-12-14). */
+#vc-panel-h.vc-find-h { margin: 0 0 2px; outline: none; }
+.vc-co-find { box-sizing: border-box; width: 100%; font: inherit; font-size: 22px; color: var(--ink); background: var(--surface); border: 0; border-bottom: 1px solid var(--control-edge); border-radius: 0; padding: 4px 2px 6px; }
+.vc-co-find:hover { border-bottom-color: var(--blue-1); }
+.vc-co-find:focus-visible, .vc-co-find:focus { outline: none; border-bottom: 2px solid var(--blue-1); padding-bottom: 5px; }
+.vc-find-hint { margin: 4px 0 12px; }
+
+/* Risks by category: each card's title stands above its text and its "asks" fold (user feedback, 2026-12-14:
+   "more pronounced than the asks for labs"). */
+.tp-card > h3 { font-size: 23px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); }
+@media (max-width: 640px) { .tp-card > h3 { font-size: 20px; } }
+
+/* Heat map: room between the box's top edge and the column headings (user feedback, 2026-12-14). */
+.cv-table.cv-heat thead th { padding-top: 18px; padding-bottom: 12px; }
+
+/* Heat map controls: Key sits at the right end of the filter buttons' row, the checkbox on the row below, and the
+   table starts further down (user feedback, 2026-12-14). */
+.cv-controls > .fig-tools-row { order: 1; margin-left: auto; }
+.cv-controls > .cv-check { order: 2; }
+.cv-controls::after { content: ""; order: 1; flex-basis: 100%; height: 0; } /* line break before the checkbox */
+.cv-controls { margin-bottom: 24px; }

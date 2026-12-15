@@ -24,6 +24,14 @@
     window.gsap.ticker.lagSmoothing(0);
     window.MOTION.lenis = lenis;
     document.documentElement.classList.add("lenis-on");
+    // A wheel scroll keeps easing for up to a second. Chrome closes a drop-down as soon as the page moves under it,
+    // so a click on a select during that ease opened and shut the menu at once (user feedback, 2026-12-14).
+    // Pressing any form control stops the ease where it is.
+    window.addEventListener("pointerdown", (e) => {
+      if (lenis.isScrolling && e.target.closest && e.target.closest("select, input, textarea, button, label")) {
+        lenis.scrollTo(lenis.scroll, { immediate: true, force: true });
+      }
+    }, true);
   }
   // ---------- Stage 2: headlines reveal line by line from behind a mask ----------
   // Owner's brief: "Headlines reveal line by line from behind a mask on load." The site title reveals on

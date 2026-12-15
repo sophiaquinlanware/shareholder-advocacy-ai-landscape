@@ -116,10 +116,11 @@
       <div id="pw-lab-about" class="pw-about"></div>
       <div id="pw-direct"></div>
       <div id="pw-engaged"></div>
-      <h3 class="sub-h" id="pw-routes-h" tabindex="-1">Routes</h3>
-      <p class="count-line" id="pw-status" role="status"></p>
-      <div class="table-wrap pw-routes" id="pw-routes" tabindex="0" role="region" aria-labelledby="pw-routes-h"></div>
-      <p class="note pw-note">Tie groups, strength and related asks are this site's reading, not disclosed figures or advice. Owner: parent company. Major shareholder: an equity stake rated strong. Board seat or observer: a board seat or observer role. Compute: cloud or compute provider. Chips: chip supplier. Co-investor: an equity stake rated moderate or weak. Customer: distribution partner or commercial agreement. A company with several ties is sorted by its strongest. Related asks are the recurring asks (All proposals) grouped with each tie type; the count is AI proposals already filed at that company under each.</p>
+      <p class="status-note" id="pw-pick">Choose a lab above to see the companies tied to it.</p>
+      <h3 class="sub-h pw-needs-lab" id="pw-routes-h" tabindex="-1" hidden>Routes</h3>
+      <p class="count-line pw-needs-lab" id="pw-status" role="status" hidden></p>
+      <div class="table-wrap pw-routes pw-needs-lab" id="pw-routes" tabindex="0" role="region" aria-labelledby="pw-routes-h" hidden></div>
+      <p class="note pw-note pw-needs-lab" hidden>Tie groups, strength and related asks are this site's reading, not disclosed figures or advice. Owner: parent company. Major shareholder: an equity stake rated strong. Board seat or observer: a board seat or observer role. Compute: cloud or compute provider. Chips: chip supplier. Co-investor: an equity stake rated moderate or weak. Customer: distribution partner or commercial agreement. A company with several ties is sorted by its strongest. Related asks are the recurring asks (All proposals) grouped with each tie type; the count is AI proposals already filed at that company under each.</p>
       <div id="pw-findings"></div>
       <div id="pw-shared"></div>
       <div id="pw-twostep"></div>
@@ -581,6 +582,8 @@
   function selectLab(labId, focus) {
     if (S.lab === labId && !S.selectedCos.size) { if (focus) routesHeading(); return; }
     S.lab = labId;
+    document.getElementById("pw-pick").hidden = true;
+    document.querySelectorAll("#tab-pathways .pw-needs-lab").forEach((x) => (x.hidden = false));
     S.selectedCos.clear();
     document.querySelectorAll('#tab-pathways .pw-cos input[type="checkbox"]').forEach((b) => (b.checked = false));
     document.getElementById("pw-panel").innerHTML = "";
@@ -725,7 +728,7 @@
       if (b.checked) S.selectedCos.add(b.value); else S.selectedCos.delete(b.value);
       selectCompanies();
     }));
-    selectLab(data.labs[0].id, false);
+    // The tab opens with no lab chosen, so nothing is filtered until the reader picks one (user feedback, 2026-12-14).
     const go = () => {
       if (!el.hidden && directLater) directRoute(directLater);
       if (!el.hidden && !S.drawn && window.d3) { S.drawn = true; draw(); }

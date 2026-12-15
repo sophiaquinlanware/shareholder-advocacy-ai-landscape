@@ -47,9 +47,10 @@
     // Engagement bands (user feedback, 2026-12-14: "look at it and quickly say: these areas aren't engaged, these are
     // engaged a lot but it's not successful, these are engaged and successful").
     const BANDS = [
-      "Not engaged: no investor action on record",
+      // Kept short (user feedback, 2026-12-14); what counts as a success is in the Key.
+      "Not engaged",
       "Engaged, no success on record",
-      "Engaged, with a success on record (a company commitment or a majority vote)",
+      "Engaged, with a success on record",
     ];
     let INV = null;
     box.innerHTML = `<p class="status-note" role="status">Loading…</p>`;
@@ -82,7 +83,9 @@
           gap: !binding.length,
           thin: list.length < 2,
         };
-      }).sort((x, y) => (S.by === "engagement" ? x.band - y.band || y.by.investor_action.length - x.by.investor_action.length : 0) || x.a.group - y.a.group || x.stand - y.stand || x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
+      // By engagement, the whole table runs one way, least engaged at the top to most at the bottom: band, then investor
+      // actions, then all instruments on record, fewest first (user feedback, 2026-12-14: "have some level of consistency").
+      }).sort((x, y) => (S.by === "engagement" ? x.band - y.band || x.by.investor_action.length - y.by.investor_action.length || TYPES.reduce((n, t) => n + x.by[t.id].length, 0) - TYPES.reduce((n, t) => n + y.by[t.id].length, 0) || x.a.label.localeCompare(y.a.label) : 0) || x.a.group - y.a.group || x.stand - y.stand || x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
     }
     // Each column on its own scale (owner, 2026-12-09: "colour gradients ... from blue to orange with orange being gaps"):
     // a count is a blue gradient whose depth runs from pale at 1 to deep at the column's largest count; none is orange.
@@ -135,7 +138,8 @@
           <div class="fig-tools fig-tools-row"><button type="button" class="chip vc-keychip" popovertarget="cv-keypop" aria-label="Key: how to read the heat map">Key</button></div>
         </div>
         <div id="cv-keypop" class="vc-keypop" popover aria-labelledby="cv-keyh"><div class="vc-keyhead"><h3 id="cv-keyh">Key</h3><button type="button" class="linklike" popovertarget="cv-keypop" popovertargetaction="hide">Close</button></div>
-        <p class="cv-key cv-hkey"><span class="cv-key-i">0</span><span class="cv-ramp" aria-hidden="true"></span><span class="cv-key-i">more</span><span class="cv-key-i">Each cell is the number of instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; shading compares cells within one column. A count is how much is on record, not whether it worked.</span></p></div>
+        <p class="cv-key cv-hkey"><span class="cv-key-i">0</span><span class="cv-ramp" aria-hidden="true"></span><span class="cv-key-i">more</span><span class="cv-key-i">Each cell is the number of instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; shading compares cells within one column. A count is how much is on record, not whether it worked.</span></p>
+        <p class="cv-key">Rows are grouped by investor action. Not engaged: no investor action on record. A success: a company committed to act, or a shareholder proposal won a majority vote.</p></div>
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table cv-heat">
           <thead><tr><th scope="col">Risk</th><th scope="col" class="cv-tier-h"><span class="visually-hidden">Where it stands</span></th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
           <tbody>${rows.map((m, k) => `${S.by === "engagement" ? (k === 0 || rows[k - 1].band !== m.band ? bandRow(m.band, rows.filter((x) => x.band === m.band).length) : "") : k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${S.by === "engagement" ? catDot(m.a.area) : ""}${esc(m.a.label)}</button></th><td class="cv-standc"><span class="cv-stand cv-stand-${STAND[m.stand].cls} cv-dot" title="${esc(STAND[m.stand].label)}"></span><span class="visually-hidden">${esc(STAND[m.stand].label)}</span></td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No risk matches.</td></tr>`}</tbody>

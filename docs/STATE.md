@@ -20,6 +20,16 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-14 
 
 Principles · AI value chain (Chips to AI products, Routes to labs) · Effects of AI (Topics, Gaps) · AI governance · **Stakeholders** (Stakeholder graph, Investor profiles, Company profiles, Research and advocacy groups, People) · **Proposals** (Proposals graph, Every AI proposal, Upcoming ballots and deadlines) · Plan and test (Plan an engagement, Prediction board, Scenario modelling) · Visual lab. Renamed 2026-12-10: Stakeholder network → Stakeholders, Proposal network → Proposals, Network of stakeholders → Stakeholder graph; "Look up a company" → Company profiles (moved from Proposals; `#company` still opens it). Each section ends with a "Next:" link; the footer columns follow these sections.
 
+## Owner layout pass, fourth round (2026-12-14, live)
+
+- Title font: the site title is DM Sans (SIL OFL, `fonts/dm-sans-latin.woff2`, licence `fonts/OFL-DM-Sans.txt`), preloaded; the rest of the site stays Schibsted Grotesk. Chosen as a free match for the nbim.no headline face.
+- Drop-downs: a click on a select during a smooth-scroll ease opened and shut it at once (Chrome closes a select when the page moves under it). `motion.js` stops the ease on any press of a form control.
+- AI value chain: with the side panel open the chart ends at the black box's edge and scrolls sideways; the panel's company name is a search box (exact name, or Enter on the start of one name); the picked company's own ties get larger arrowheads so supplier → customer reads on thick lines.
+- Routes to labs opens with no lab chosen ("Choose a lab above…"); tests click OpenAI first.
+- Risks by category: card titles 23 px, weight 600. The column-packing test now checks for the most even split possible rather than a fixed 60 px (the larger titles make 76 px the best).
+- Governance gaps: Key on the filter-button row, the checkbox below, more space above the table and its headings; band titles shortened ("Not engaged", "Engaged, no success on record", "Engaged, with a success on record"), with what counts as a success in the Key; rows run least to most engaged within and across bands (investor actions, then all instruments, fewest first).
+- Answered, no change: on the value chain, orange is who feeds into the picked company and blue is who it feeds; other blue lines are context. Offered to fade unrelated lines further when a company is picked; not done.
+
 ## Owner layout pass, third round (2026-12-14, live)
 
 - Principles: the three steps sit above the principles list; "Sources and scope" and the other headings are larger, with a rule above.
@@ -183,6 +193,8 @@ Routes table per lab, six columns (ties and strength, next filing deadline, file
 Every chart is screenshot-ready (title, measure, count, years, key, source), except the network: its band stays nodes-only, and a "Key" button opens the key panel. The causal map is an open, full-width workspace. The value chain runs edge to edge (`.vc-band`) and draws in on scroll, and tapping a tie traces its path in orange. Loading a fund under "Your portfolio" makes that fund glow. Scenario modelling's charts use the same frame. Plain tab names, no counts in tabs. Proofread on 2026-12-04 at 1440 and 390 px: the separated terrain stays below its title, horizon labels sit above each row, chord labels are horizontal, waffle grids align, source links have no stray gap. Dark mode was not looked at separately (the screenshot tool's dark setting did not change the page). Not reviewed by agents.
 
 ## Latest check
+
+Full `npm run check` after the fourth owner layout pass (2026-12-14): lint, build, entities pass; Playwright 540 passed, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 94, desktop 79 (bar 80), in the range origin/main measured on this machine today.
 
 Full `npm run check` after the third owner layout pass (2026-12-14): lint, build, entities pass; Playwright 540 passed, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 88 to 92, desktop 73 to 77 (bar 80). Not caused by this work: origin/main measured 77 and 78 on desktop on the same machine at the same time (load average about 6, other sessions running).
 
