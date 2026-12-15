@@ -33,82 +33,6 @@
      "levers": []
     },
     {
-     "ticker": "AMZN",
-     "name": "Amazon",
-     "route": "open",
-     "route_reason": "Any record holder can give notice of a floor proposal, there is no controlling shareholder, and directors face majority voting.",
-     "shareholder_route": "US proxy rules apply",
-     "next_deadline": "2026-12-10",
-     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
-     "next_deadline_status": "open",
-     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. (The 3% for 3 years proxy access rule covers director nominations only.)",
-     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924057026/tm2413032d1_ex3-2.htm",
-     "threshold": "None beyond being a shareholder of record",
-     "control": "One class of stock. Bezos holds 8.8%; no controlling holder.",
-     "control_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
-     "ai_proposals_filed": 12,
-     "holders": [
-      {
-       "id": "vanguard",
-       "name": "Vanguard Group Inc",
-       "value_usd": 188650663005.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
-      },
-      {
-       "id": "blackrock",
-       "name": "BlackRock, Inc.",
-       "value_usd": 186334498272.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
-      },
-      {
-       "id": "state-street",
-       "name": "State Street Corp",
-       "value_usd": 99782491359.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
-      },
-      {
-       "id": "fidelity",
-       "name": "FMR LLC",
-       "value_usd": 80386924697.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
-      },
-      {
-       "id": "nbim",
-       "name": "Norges Bank Investment Management",
-       "value_usd": 31867316197,
-       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
-      },
-      {
-       "id": "legal-general",
-       "name": "Legal & General Group",
-       "value_usd": 13617165946.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
-      }
-     ],
-     "holders_count": 21,
-     "direct": false,
-     "levers": [
-      {
-       "type": "equity stake",
-       "description": "about 14.7% of all stock post-IPO (non-voting); $8B + $5B invested, up to $20B more on milestones.",
-       "strength": 3,
-       "strength_label": "strong",
-       "strength_reason": "Largest outside economic holder.",
-       "as_of": "2026-11",
-       "source_url": "https://techcrunch.com/2026/11/17/amazon-and-google-will-together-own-nearly-30-of-anthropic-after-its-ipo/"
-      },
-      {
-       "type": "cloud/compute provider",
-       "description": "AWS primary cloud/training partner; >$100B over 10 years for up to 5 GW Trainium capacity.",
-       "strength": 3,
-       "strength_label": "strong",
-       "strength_reason": "Anthropic's primary training infrastructure.",
-       "as_of": "2026-04",
-       "source_url": "https://www.anthropic.com/news/anthropic-amazon-compute"
-      }
-     ]
-    },
-    {
      "ticker": "GOOGL",
      "name": "Alphabet",
      "route": "narrowing",
@@ -181,6 +105,82 @@
        "strength_reason": "One of Anthropic's three core compute platforms.",
        "as_of": "2026-04",
        "source_url": "https://www.anthropic.com/news/google-broadcom-partnership-compute"
+      }
+     ]
+    },
+    {
+     "ticker": "AMZN",
+     "name": "Amazon",
+     "route": "open",
+     "route_reason": "Any record holder can give notice of a floor proposal, there is no controlling shareholder, and directors face majority voting.",
+     "shareholder_route": "US proxy rules apply",
+     "next_deadline": "2026-12-10",
+     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+     "next_deadline_status": "passed",
+     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. (The 3% for 3 years proxy access rule covers director nominations only.)",
+     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924057026/tm2413032d1_ex3-2.htm",
+     "threshold": "None beyond being a shareholder of record",
+     "control": "One class of stock. Bezos holds 8.8%; no controlling holder.",
+     "control_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+     "ai_proposals_filed": 12,
+     "holders": [
+      {
+       "id": "vanguard",
+       "name": "Vanguard Group Inc",
+       "value_usd": 188650663005.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
+      },
+      {
+       "id": "blackrock",
+       "name": "BlackRock, Inc.",
+       "value_usd": 186334498272.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
+      },
+      {
+       "id": "state-street",
+       "name": "State Street Corp",
+       "value_usd": 99782491359.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
+      },
+      {
+       "id": "fidelity",
+       "name": "FMR LLC",
+       "value_usd": 80386924697.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+      },
+      {
+       "id": "nbim",
+       "name": "Norges Bank Investment Management",
+       "value_usd": 31867316197,
+       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
+      },
+      {
+       "id": "legal-general",
+       "name": "Legal & General Group",
+       "value_usd": 13617165946.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+      }
+     ],
+     "holders_count": 21,
+     "direct": false,
+     "levers": [
+      {
+       "type": "equity stake",
+       "description": "about 14.7% of all stock post-IPO (non-voting); $8B + $5B invested, up to $20B more on milestones.",
+       "strength": 3,
+       "strength_label": "strong",
+       "strength_reason": "Largest outside economic holder.",
+       "as_of": "2026-11",
+       "source_url": "https://techcrunch.com/2026/11/17/amazon-and-google-will-together-own-nearly-30-of-anthropic-after-its-ipo/"
+      },
+      {
+       "type": "cloud/compute provider",
+       "description": "AWS primary cloud/training partner; >$100B over 10 years for up to 5 GW Trainium capacity.",
+       "strength": 3,
+       "strength_label": "strong",
+       "strength_reason": "Anthropic's primary training infrastructure.",
+       "as_of": "2026-04",
+       "source_url": "https://www.anthropic.com/news/anthropic-amazon-compute"
       }
      ]
     },
@@ -703,82 +703,6 @@
      ]
     },
     {
-     "ticker": "AMZN",
-     "name": "Amazon",
-     "route": "open",
-     "route_reason": "Any record holder can give notice of a floor proposal, there is no controlling shareholder, and directors face majority voting.",
-     "shareholder_route": "US proxy rules apply",
-     "next_deadline": "2026-12-10",
-     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
-     "next_deadline_status": "open",
-     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. (The 3% for 3 years proxy access rule covers director nominations only.)",
-     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924057026/tm2413032d1_ex3-2.htm",
-     "threshold": "None beyond being a shareholder of record",
-     "control": "One class of stock. Bezos holds 8.8%; no controlling holder.",
-     "control_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
-     "ai_proposals_filed": 12,
-     "holders": [
-      {
-       "id": "vanguard",
-       "name": "Vanguard Group Inc",
-       "value_usd": 188650663005.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
-      },
-      {
-       "id": "blackrock",
-       "name": "BlackRock, Inc.",
-       "value_usd": 186334498272.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
-      },
-      {
-       "id": "state-street",
-       "name": "State Street Corp",
-       "value_usd": 99782491359.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
-      },
-      {
-       "id": "fidelity",
-       "name": "FMR LLC",
-       "value_usd": 80386924697.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
-      },
-      {
-       "id": "nbim",
-       "name": "Norges Bank Investment Management",
-       "value_usd": 31867316197,
-       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
-      },
-      {
-       "id": "legal-general",
-       "name": "Legal & General Group",
-       "value_usd": 13617165946.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
-      }
-     ],
-     "holders_count": 21,
-     "direct": false,
-     "levers": [
-      {
-       "type": "equity stake",
-       "description": "$50B commitment in 2026 round: $15B upfront, $35B on preset conditions.",
-       "strength": 3,
-       "strength_label": "strong",
-       "strength_reason": "One of the three largest checks in OpenAI's biggest round.",
-       "as_of": "2026-02",
-       "source_url": "https://openai.com/index/scaling-ai-for-everyone/"
-      },
-      {
-       "type": "cloud/compute provider",
-       "description": "$38B AWS deal (Nov 2025); 2 GW of Trainium capacity added Feb 2026.",
-       "strength": 2,
-       "strength_label": "medium",
-       "strength_reason": "Large but one of several OpenAI providers.",
-       "as_of": "2026-02",
-       "source_url": "https://siliconangle.com/2026/02/27/openai-raises-110b-730b-valuation-expands-aws-nvidia-partnerships/"
-      }
-     ]
-    },
-    {
      "ticker": "NVDA",
      "name": "Nvidia",
      "route": "open",
@@ -851,6 +775,82 @@
        "strength_reason": "Dominant GPU supplier for OpenAI.",
        "as_of": "2026-02",
        "source_url": "https://openai.com/index/scaling-ai-for-everyone/"
+      }
+     ]
+    },
+    {
+     "ticker": "AMZN",
+     "name": "Amazon",
+     "route": "open",
+     "route_reason": "Any record holder can give notice of a floor proposal, there is no controlling shareholder, and directors face majority voting.",
+     "shareholder_route": "US proxy rules apply",
+     "next_deadline": "2026-12-10",
+     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+     "next_deadline_status": "passed",
+     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. (The 3% for 3 years proxy access rule covers director nominations only.)",
+     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924057026/tm2413032d1_ex3-2.htm",
+     "threshold": "None beyond being a shareholder of record",
+     "control": "One class of stock. Bezos holds 8.8%; no controlling holder.",
+     "control_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+     "ai_proposals_filed": 12,
+     "holders": [
+      {
+       "id": "vanguard",
+       "name": "Vanguard Group Inc",
+       "value_usd": 188650663005.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
+      },
+      {
+       "id": "blackrock",
+       "name": "BlackRock, Inc.",
+       "value_usd": 186334498272.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
+      },
+      {
+       "id": "state-street",
+       "name": "State Street Corp",
+       "value_usd": 99782491359.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
+      },
+      {
+       "id": "fidelity",
+       "name": "FMR LLC",
+       "value_usd": 80386924697.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+      },
+      {
+       "id": "nbim",
+       "name": "Norges Bank Investment Management",
+       "value_usd": 31867316197,
+       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
+      },
+      {
+       "id": "legal-general",
+       "name": "Legal & General Group",
+       "value_usd": 13617165946.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+      }
+     ],
+     "holders_count": 21,
+     "direct": false,
+     "levers": [
+      {
+       "type": "equity stake",
+       "description": "$50B commitment in 2026 round: $15B upfront, $35B on preset conditions.",
+       "strength": 3,
+       "strength_label": "strong",
+       "strength_reason": "One of the three largest checks in OpenAI's biggest round.",
+       "as_of": "2026-02",
+       "source_url": "https://openai.com/index/scaling-ai-for-everyone/"
+      },
+      {
+       "type": "cloud/compute provider",
+       "description": "$38B AWS deal (Nov 2025); 2 GW of Trainium capacity added Feb 2026.",
+       "strength": 2,
+       "strength_label": "medium",
+       "strength_reason": "Large but one of several OpenAI providers.",
+       "as_of": "2026-02",
+       "source_url": "https://siliconangle.com/2026/02/27/openai-raises-110b-730b-valuation-expands-aws-nvidia-partnerships/"
       }
      ]
     },
@@ -1829,7 +1829,7 @@
      "shareholder_route": "US proxy rules apply",
      "next_deadline": "2026-12-10",
      "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
-     "next_deadline_status": "open",
+     "next_deadline_status": "passed",
      "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake. (The 3% for 3 years proxy access rule covers director nominations only.)",
      "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1018724/000110465924057026/tm2413032d1_ex3-2.htm",
      "threshold": "None beyond being a shareholder of record",
