@@ -106,20 +106,28 @@
       const cards = [...grid.children];
       let nCols = 0;
       const pack = () => {
-        const w = grid.clientWidth, want = w >= 936 ? 2 : 1;
+        // Three columns on a wide frame (user feedback, 2026-12-15: "three boxes across to match the wideness of the
+        // other pages"), two on a laptop, one on a phone.
+        const w = grid.clientWidth, want = w >= 1380 ? 3 : w >= 936 ? 2 : 1;
         if (!w || want === nCols) return;
         nCols = want;
         const cols = Array.from({ length: want }, () => Object.assign(document.createElement("div"), { className: "tp-col" }));
         cols[0].append(...cards);
         grid.replaceChildren(...cols);
         if (want === 1) return;
-        const h = cards.map((c) => c.offsetHeight + 16), all = h.reduce((a, b) => a + b, 0);
-        let best = 0, gap = Infinity;
-        for (let set = 1; set < 2 ** cards.length; set += 2) { // odd sets keep the first box top left
-          const d = Math.abs(all - 2 * h.reduce((a, b, i) => a + (set & (1 << i) ? b : 0), 0));
-          if (d < gap) { gap = d; best = set; }
+        // Of every way to deal the boxes into columns (the first box stays top left), the one whose tallest column is
+        // shortest; ties go to the split whose columns end closest together. 7 boxes: at most 3^6 = 729 splits.
+        const h = cards.map((c) => c.offsetHeight + 16);
+        let best = null, bestKey = [Infinity, Infinity];
+        const n = want ** (cards.length - 1);
+        for (let code = 0; code < n; code++) {
+          const sums = Array(want).fill(0), pick = [0];
+          sums[0] = h[0];
+          for (let i = 1, c = code; i < cards.length; i++, c = Math.floor(c / want)) { pick.push(c % want); sums[c % want] += h[i]; }
+          const key = [Math.max(...sums), Math.max(...sums) - Math.min(...sums)];
+          if (key[0] < bestKey[0] || (key[0] === bestKey[0] && key[1] < bestKey[1])) { bestKey = key; best = pick; }
         }
-        cards.forEach((c, i) => { if (!(best & (1 << i))) cols[1].append(c); });
+        cards.forEach((c, i) => cols[best[i]].append(c));
       };
       pack();
       new ResizeObserver(pack).observe(grid);

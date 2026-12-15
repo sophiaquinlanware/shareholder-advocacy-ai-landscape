@@ -17,7 +17,7 @@
     let t = document.getElementById("lab-tip");
     if (!t) { t = document.createElement("div"); t.id = "lab-tip"; t.className = "lab-tip"; t.setAttribute("role", "status"); document.body.appendChild(t); }
     return {
-      show(html, ev) { t.innerHTML = html; t.hidden = false; const x = Math.min(ev.clientX + 14, innerWidth - t.offsetWidth - 8); t.style.left = x + "px"; t.style.top = (ev.clientY + 14) + "px"; },
+      show(html, ev) { t.innerHTML = html; t.hidden = false; const z = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1; const x = Math.min(ev.clientX + 14, innerWidth - t.offsetWidth * z - 8); t.style.left = x / z + "px"; t.style.top = (ev.clientY + 14) / z + "px"; },
       hide() { t.hidden = true; },
     };
   }

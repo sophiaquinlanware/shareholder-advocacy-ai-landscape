@@ -105,7 +105,7 @@ strong, b { font-weight: 500; }
 
 /* Reserve a screen of height so the footer doesn't jump up and back down while the data loads (layout shift). */
 /* flow-root: a section's first margin stays inside main, so main's top doesn't move when the section changes. */
-main.wrap { min-height: 100vh; display: flow-root; }
+main.wrap { min-height: calc(100 * var(--vh)); display: flow-root; }
 .panel { padding: var(--s-1) 0 var(--s-2); }
 /* More room between a view heading and its intro (owner, 2026-12-10, on the causal map). */
 h2 + .intro { margin-top: var(--s-2); }
@@ -294,7 +294,7 @@ table:has(.th-sort) thead th { text-transform: none; letter-spacing: 0; }
 .net-graph svg { display: block; }
 /* A view that hasn't drawn yet keeps a screen's height, so the links and folds after it don't jump when it fills
    (empty until its data arrives, or aria-busy while it fetches its own file). */
-main .panel:empty, main .panel[aria-busy="true"] { min-height: 100vh; }
+main .panel:empty, main .panel[aria-busy="true"] { min-height: calc(100 * var(--vh)); }
 /* Company profiles open on a short picker, so reserving a screen there would itself make the page jump. */
 main #tab-company:empty { min-height: 0; }
 /* Shown in the dark band while the graph's layout runs (graph.js tickSliced). */
@@ -490,7 +490,7 @@ tbody th.sticky-col { text-transform: none; letter-spacing: 0; font-size: 15px; 
 .pw-routes-t td { vertical-align: top; font-size: 15px; }
 /* Widths come from pathways.js balance(), by what each column holds; the table runs to the right edge of the screen. */
 @media (min-width: 641px) {
-  .pw-routes { margin-right: calc(50% - 50vw + 24px); }
+  .pw-routes { margin-right: calc(50% - calc(50 * var(--vw)) + 24px); }
   .pw-routes-t { table-layout: fixed; }
   .pw-routes-t td, .pw-routes-t th { overflow-wrap: break-word; }
   .pw-routes-t .pw-co-meta { white-space: normal; }
@@ -600,16 +600,16 @@ tbody th.sticky-col { text-transform: none; letter-spacing: 0; font-size: 15px; 
 /* Network strip (owner, 2026-11-26: "one black thick stripe in the page that connects to the end of the page",
    the same size for every lens and view): full-bleed, fixed height. On wide screens the details panel floats
    over the strip's right side, aligned with the page column; on narrow screens it sits below. */
-:root { --strip-h: clamp(520px, 78vh, 860px); }
+:root { --strip-h: clamp(520px, calc(78 * var(--vh)), 860px); }
 .net-body { display: block; position: relative; }
-.net-graph-wrap { position: relative; width: 100vw; margin-left: calc(50% - 50vw); }
+.net-graph-wrap { position: relative; width: calc(100 * var(--vw)); margin-left: calc(50% - calc(50 * var(--vw))); }
 .net-graph-wrap .net-graph { height: var(--strip-h); border-radius: 0; border: 0; }
 .net-graph-wrap .kb-hint { max-width: 1200px; margin: 6px auto 0; padding: 0 16px; }
 @media (min-width: 900px) {
   .net-body.is-graph .net-panel { position: absolute; top: 12px; right: 0; width: 320px; max-height: calc(var(--strip-h) - 24px); z-index: 2; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); border-color: transparent; }
 }
 @media (max-width: 899px) {
-  .net-graph-wrap .net-graph { height: clamp(420px, 70vh, 680px); }
+  .net-graph-wrap .net-graph { height: clamp(420px, calc(70 * var(--vh)), 680px); }
   .net-body .net-panel { margin-top: 12px; max-height: none; }
 }
 /* Select boxes: one chevron, vertically centred, the same in every browser (owner: the arrows weren't centred). */
@@ -622,7 +622,7 @@ select { -webkit-appearance: none; appearance: none; background-image: url("data
    totally different pages"). Folder tabs standing on a full-width line: the open view is white and joins the page
    below, with a blue top edge; the others sit back in grey. Nothing else on the page looks like this. */
 .subtabs { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 4px; margin: 14px 0 24px; padding: 0; }
-.subtabs::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 100vw; height: 1px; transform: translateX(-50%); background: var(--control-edge); z-index: 0; }
+.subtabs::after { content: ""; position: absolute; left: 50%; bottom: 0; width: calc(100 * var(--vw)); height: 1px; transform: translateX(-50%); background: var(--control-edge); z-index: 0; }
 .subtabs button { position: relative; z-index: 1; font: 400 17px var(--sans); color: var(--ink-soft); background: #f2f2f2; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; padding: 10px 18px 9px; margin-bottom: 0; cursor: pointer; transition: background-color var(--dur-micro) var(--ease), color var(--dur-micro) var(--ease); }
 .subtabs button[aria-selected="true"] { color: var(--ink); background: var(--bg); border-color: var(--control-edge); box-shadow: inset 0 3px 0 var(--accent); padding-bottom: 10px; margin-bottom: -1px; z-index: 2; }
 @media (hover: hover) { .subtabs button:not([aria-selected="true"]):hover { background: #e8e8e8; color: var(--ink); } }
@@ -650,7 +650,7 @@ select { -webkit-appearance: none; appearance: none; background-image: url("data
 .pl-why li { margin: 2px 0; }
 .pl-add[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
 /* Grid: asks are rows (labels stay put while scrolling sideways), tickers are columns. */
-.pl-mx-wrap { max-height: 60vh; }
+.pl-mx-wrap { max-height: calc(60 * var(--vh)); }
 .pl-mx-table { border-collapse: separate; border-spacing: 2px; }
 .pl-mx-table thead th { font-size: 12px; font-weight: 400; color: var(--ink-soft); position: sticky; top: 0; background: var(--surface); z-index: 1; }
 .pl-mx-table abbr { text-decoration: none; }
@@ -706,11 +706,11 @@ button:active:not([disabled]) { transform: scale(.98); }
 .site-header .wrap { position: relative; }
 .qs-open { position: absolute; right: 16px; top: var(--s-4); }
 .qs-open kbd { font: 12px var(--sans); color: var(--ink-soft); border: 1px solid var(--control-edge); border-radius: 3px; padding: 0 4px; }
-.qs-backdrop { position: fixed; inset: 0; background: rgba(20, 20, 20, .35); z-index: 100; display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 0; }
+.qs-backdrop { position: fixed; inset: 0; background: rgba(20, 20, 20, .35); z-index: 100; display: flex; justify-content: center; align-items: flex-start; padding: calc(12 * var(--vh)) 16px 0; }
 .qs-backdrop[hidden] { display: none; }
 .qs { width: min(640px, 100%); background: var(--surface); border-radius: 8px; box-shadow: 0 20px 60px rgba(0, 0, 0, .3); overflow: hidden; }
 .qs-input { width: 100%; font: 17px var(--sans); border: 0; border-bottom: 1px solid var(--line); padding: 16px 18px; outline: none; }
-.qs-list { list-style: none; margin: 0; padding: 6px 0; max-height: 50vh; overflow-y: auto; }
+.qs-list { list-style: none; margin: 0; padding: 6px 0; max-height: calc(50 * var(--vh)); overflow-y: auto; }
 .qs-list li { padding: 9px 18px; cursor: pointer; font-size: 16px; }
 .qs-list li[aria-selected="true"] { background: var(--accent-soft); }
 .qs-kind { display: inline-block; min-width: 92px; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
@@ -886,7 +886,7 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 #net-graph circle.is-you { filter: drop-shadow(0 0 5px rgba(255, 255, 255, .95)) drop-shadow(0 0 14px rgba(255, 255, 255, .55)); }
 /* Network key: a small "Key" button at the band's bottom left opens a balanced panel over the band with the title,
    colour key, marks and source, so one screenshot carries everything. */
-.net-keybox { position: absolute; left: max(16px, calc(50vw - 600px)); top: calc(var(--strip-h) - 12px); transform: translateY(-100%); display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; max-width: min(720px, calc(100vw - 32px)); z-index: 3; }
+.net-keybox { position: absolute; left: var(--frame-x); top: calc(var(--strip-h) - 12px); transform: translateY(-100%); display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; max-width: min(720px, calc(calc(100 * var(--vw)) - 32px)); z-index: 3; }
 .net-key-btn { font: 15px var(--sans); color: var(--g-label); background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
 .net-key-btn:hover, .net-key-btn[aria-expanded="true"] { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .5); }
 .net-key-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
@@ -901,12 +901,12 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 .net-figcap .fc-marks { grid-template-columns: 1fr; margin-top: 0; }
 .net-figcap .fc-marks .mark-swatch { width: 20px; height: 15px; vertical-align: -3px; margin-right: 6px; }
 .net-figcap .fc-src { font-size: 10.5px; border-top: 1px solid rgba(255, 255, 255, .12); padding-top: 8px; }
-@media (max-width: 899px) { .net-keybox { left: 12px; top: calc(clamp(420px, 70vh, 680px) - 12px); } }
+@media (max-width: 899px) { .net-keybox { left: 12px; top: calc(clamp(420px, calc(70 * var(--vh)), 680px) - 12px); } }
 /* Causal map as an open workspace (owner, 2026-11-26: "you don't need a box … think in layers … an expansive
    entire workspace"): no card; the title, keys and source align with the page text while the lanes, time bar and
    year strip run out to the right edge of the screen. The lanes' alternating shading is the only ground. */
-.cz-fig { margin: var(--s-2) calc(50% - 50vw) 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
-.cz-fig .fig-head, .cz-fig .net-legend, .cz-fig .fig-src { padding-right: max(16px, calc(50vw - 600px)); }
+.cz-fig { margin: var(--s-2) calc(50% - calc(50 * var(--vw))) 0 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.cz-fig .fig-head, .cz-fig .net-legend, .cz-fig .fig-src { padding-right: var(--frame-x); }
 .cz-fig .cz-scroll { border: 0; border-radius: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .cz-timebar { flex-wrap: nowrap; gap: 12px; }
 .cz-timebar #cz-window { flex: 1 1 auto; min-width: 0; }
@@ -949,7 +949,7 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 /* Details panel flush with the band's right edge, square, scrolling inside (owner, 2026-11-26); the graph fits to
    its left when it opens. A Close button ends the view. */
 @media (min-width: 900px) {
-  .net-body.is-graph .net-panel { right: calc(50% - 50vw); top: 0; width: 340px; max-height: var(--strip-h); border-radius: 0; box-shadow: none; border: 0; border-left: 1px solid var(--line); overscroll-behavior: contain; }
+  .net-body.is-graph .net-panel { right: calc(50% - calc(50 * var(--vw))); top: 0; width: 340px; max-height: var(--strip-h); border-radius: 0; box-shadow: none; border: 0; border-left: 1px solid var(--line); overscroll-behavior: contain; }
 }
 .net-close { float: right; margin: -4px -4px 6px 8px; font: 15px var(--sans); background: var(--surface); border: 1px solid var(--control-edge); border-radius: 999px; padding: 3px 10px; cursor: pointer; }
 .net-close:hover { background: var(--bg-soft, #f2f4f7); }
@@ -965,8 +965,8 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 [hidden] { display: none !important; }
 /* Causal map across the whole screen, like the network band (owner, 2026-11-26): the chart, time bar and year strip
    run edge to edge; the title, keys and source stay aligned with the page text. */
-.cz-fig { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
-.cz-fig .fig-head, .cz-fig > .net-legend, .cz-fig > .count-line, .cz-fig .fig-src { padding-left: max(16px, calc(50vw - 584px)); padding-right: max(16px, calc(50vw - 584px)); }
+.cz-fig { margin-left: calc(50% - calc(50 * var(--vw))); margin-right: calc(50% - calc(50 * var(--vw))); }
+.cz-fig .fig-head, .cz-fig > .net-legend, .cz-fig > .count-line, .cz-fig .fig-src { padding-left: var(--text-x); padding-right: var(--text-x); }
 .cz-fig .cz-frame { grid-template-columns: 180px minmax(0, 1fr); }
 .cz-fig .cz-timebar, .cz-fig .cz-overview { margin-left: 180px; margin-right: 16px; }
 @media (max-width: 640px) { .cz-fig { margin-left: -16px; margin-right: -16px; } .cz-fig .cz-frame { grid-template-columns: 92px minmax(0, 1fr); } .cz-fig .cz-timebar, .cz-fig .cz-overview { margin-left: 92px; } }
@@ -1068,7 +1068,7 @@ button + [role="status"], button + .ticker, button + .status-note, button + outp
 
 /* Footer: the network graph's black band, carried to the end of the page (owner, 2026-11-26). Full width, light
    text on #1e1e1e, the site's name and purpose on the left, a column per section, the disclaimer below a rule. */
-.site-footer { border-top: 0; padding: 0; margin-top: var(--s-5, 48px); background: var(--g-bg); color: var(--g-label-soft); font-size: 16px; width: 100vw; margin-left: calc(50% - 50vw); }
+.site-footer { border-top: 0; padding: 0; margin-top: var(--s-5, 48px); background: var(--g-bg); color: var(--g-label-soft); font-size: 16px; width: calc(100 * var(--vw)); margin-left: calc(50% - calc(50 * var(--vw))); }
 .site-footer p { max-width: none; }
 .foot-main { padding-top: 48px; padding-bottom: 36px; }
 .foot-grid { display: grid; grid-template-columns: minmax(220px, 1.4fr) repeat(6, minmax(0, 1fr)); gap: 28px 24px; }
@@ -1357,7 +1357,7 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 #net-year-big { position: absolute; top: calc(var(--strip-h) - 14px); transform: translateY(-100%); right: 24px; text-align: right; white-space: nowrap; text-shadow: 0 0 6px var(--g-bg), 0 0 2px var(--g-bg); z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s ease; color: #fff; }
 .net-body.is-graph:has(#net-year-big.on) .net-panel:has(> .net-hint:only-child) { visibility: hidden; }
 @media (min-width: 900px) { .net-body.is-graph:has(.net-panel > :not(.status-note, .net-hint)) #net-year-big { right: 364px; } }
-@media (min-width: 640px) { .net-graph-wrap.eff-on .net-keybox { left: max(164px, calc(50vw - 600px)); } }
+@media (min-width: 640px) { .net-graph-wrap.eff-on .net-keybox { left: max(164px, var(--frame-x)); } }
 #net-year-big.on { opacity: 1; }
 #net-year-big .ny-y { display: block; font-size: 52px; line-height: 1; font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 #net-year-big .ny-l { display: block; margin-top: 6px; font-size: 15px; color: var(--g-label-soft); }
@@ -1366,7 +1366,7 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 @media (prefers-reduced-motion: no-preference) { #net-play.playing { animation: net-play-pulse 1.5s ease-in-out infinite alternate; } @keyframes net-play-pulse { from { box-shadow: 0 0 0 3px rgba(232, 89, 12, .15), 0 0 8px rgba(232, 89, 12, .3); } to { box-shadow: 0 0 0 5px rgba(232, 89, 12, .25), 0 0 22px rgba(232, 89, 12, .6); } } }
 /* Below 900px the Key button has its own black row under the graph; the year sits in that row, on one line. */
 @media (max-width: 899px) {
-  #net-year-big { top: calc(clamp(420px, 70vh, 680px) + 8px); transform: none; right: 16px; display: flex; flex-direction: row-reverse; align-items: baseline; gap: 10px; }
+  #net-year-big { top: calc(clamp(420px, calc(70 * var(--vh)), 680px) + 8px); transform: none; right: 16px; display: flex; flex-direction: row-reverse; align-items: baseline; gap: 10px; }
   #net-year-big .ny-y { font-size: 28px; }
   #net-year-big .ny-l { font-size: 14px; margin: 0; }
 }
@@ -1547,7 +1547,7 @@ p.bd-oneline { max-width: none; }
 .cv-controls { align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 12px; }
 .cv-controls .cv-check { display: inline-flex; flex-direction: row; align-items: center; gap: 6px; font-size: 16px; color: var(--ink); white-space: nowrap; }
 .cv-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; position: relative; }
-@media (min-width: 1100px) { .cv-wrap:has(.cv-panel:not([hidden])) { grid-template-columns: minmax(0, 1fr) 380px; } .cv-panel { position: sticky; top: calc(var(--bar-h, 0px) + 12px); max-height: calc(100vh - var(--bar-h, 0px) - 24px); overflow: auto; } }
+@media (min-width: 1100px) { .cv-wrap:has(.cv-panel:not([hidden])) { grid-template-columns: minmax(0, 1fr) 380px; } .cv-panel { position: sticky; top: calc(var(--bar-h, 0px) + 12px); max-height: calc(calc(100 * var(--vh)) - var(--bar-h, 0px) - 24px); overflow: auto; } }
 .cv-table { width: 100%; min-width: 720px; border-collapse: separate; border-spacing: 0; font-size: 16px; }
 .cv-table th, .cv-table td { text-transform: none; letter-spacing: 0; background: none; border-bottom: 1px solid var(--line); padding: 8px 8px; vertical-align: middle; }
 .cv-table thead th { font-size: 13.5px; color: var(--ink); font-weight: 600; text-align: center; vertical-align: bottom; }
@@ -1604,7 +1604,7 @@ p.bd-oneline { max-width: none; }
 .cv-stand-inv { background: #c3d4ee; color: #1d3768; }
 .cv-stand-law { background: #7f9ed4; color: #fff; }
 .cv-stand-both { background: #3a63ac; color: #fff; }
-.cv-tip { position: fixed; z-index: 60; width: 340px; max-width: calc(100vw - 32px); background: var(--bg); border: 1px solid var(--control-edge); border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.12); padding: 10px 12px; font-size: 15px; }
+.cv-tip { position: fixed; z-index: 60; width: 340px; max-width: calc(calc(100 * var(--vw)) - 32px); background: var(--bg); border: 1px solid var(--control-edge); border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.12); padding: 10px 12px; font-size: 15px; }
 .cv-tip ul { margin: 6px 0 0; padding-left: 16px; }
 .cv-tip li { margin: 3px 0; }
 .cv-panel { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; background: var(--bg); }
@@ -1789,7 +1789,7 @@ p.bd-oneline { max-width: none; }
 .lab-port-ctl, .lab-port-thr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0 var(--s-3); font-size: 15px; }
 .lab-port-ctl label, .lab-port-thr label { font: var(--label); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
 .lab-port-ctl select { font: 15px var(--sans); padding: 6px 8px; border: 1px solid var(--control-edge); border-radius: var(--radius); background: var(--bg); color: var(--ink); max-width: 100%; }
-.lab-port-thr input[type="range"] { width: 220px; max-width: 60vw; accent-color: var(--blue); }
+.lab-port-thr input[type="range"] { width: 220px; max-width: calc(60 * var(--vw)); accent-color: var(--blue); }
 .lab-port-thr output { font-variant-numeric: tabular-nums; }
 .lab-reach-dot { fill: var(--blue); }
 .lab-reach-hollow { fill: var(--bg); stroke: var(--blue); stroke-width: 1.6; }
@@ -1981,12 +1981,12 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 16px; line
 .vc-relied { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 4px 24px; }
 .vc-power-co { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 14px 24px; }
 .vc-power-l { margin: 0 0 4px; font-size: 15px; color: var(--ink-soft); }
-.vc-band { width: 100vw; margin-left: calc(50% - 50vw); background: var(--surface); position: relative; }
+.vc-band { width: calc(100 * var(--vw)); margin-left: calc(50% - calc(50 * var(--vw))); background: var(--surface); position: relative; }
 /* Ask the site (owner, 2026-12-10): the question box on the Principles page and its answer. */
 /* One light blue band across the whole page is the search box, its prompt inside, Enter asks (owner, 2026-12-11). */
 .ask { margin: 0 0 var(--s-5); }
-.ask-bar { margin: 0 calc(50% - 50vw); }
-.ask-bar input { display: block; width: 100%; box-sizing: border-box; height: 64px; padding: 0 max(16px, calc(50vw - 584px)); font: 18px var(--sans); color: var(--ink); background: var(--accent-soft); border: 0; border-radius: 0; }
+.ask-bar { margin: 0 calc(50% - calc(50 * var(--vw))); }
+.ask-bar input { display: block; width: 100%; box-sizing: border-box; height: 64px; padding: 0 var(--text-x); font: 18px var(--sans); color: var(--ink); background: var(--accent-soft); border: 0; border-radius: 0; }
 .ask-bar input::placeholder { color: var(--ink-soft); opacity: 1; }
 .ask-bar input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .ask-say, #ask-out { max-width: 80ch; }
@@ -2011,12 +2011,12 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 16px; line
 /* Room between the value chain's key and its chart (owner, 2026-12-10). */
 #tab-value-chain .vc-band { margin-top: 44px; }
 /* Support chart across the whole screen, like the causal map (owner, 2026-12-11). */
-#feed-fig { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: 12px 16px; border-left: 0; border-right: 0; border-radius: 0; }
-#feed-key { padding: 0 max(0px, calc(50vw - 600px)); }
+#feed-fig { margin-left: calc(50% - calc(50 * var(--vw))); margin-right: calc(50% - calc(50 * var(--vw))); padding: 12px 16px; border-left: 0; border-right: 0; border-radius: 0; }
+#feed-key { padding: 0 var(--frame-x0); }
 
 /* Value chain key: a panel opened from the Key button, so the chart comes first (owner, 2026-12-11). */
 .vc-keychip { margin-left: auto; font-weight: 600; }
-.vc-keypop { box-sizing: border-box; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 64px); overflow-y: auto; padding: 16px 20px; color: var(--ink); background: var(--surface); border: 1px solid var(--control-edge); border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0, 0, 0, .18); }
+.vc-keypop { box-sizing: border-box; width: min(760px, calc(calc(100 * var(--vw)) - 32px)); max-height: calc(calc(100 * var(--vh)) - 64px); overflow-y: auto; padding: 16px 20px; color: var(--ink); background: var(--surface); border: 1px solid var(--control-edge); border-radius: var(--radius); box-shadow: 0 8px 32px rgba(0, 0, 0, .18); }
 .vc-keypop::backdrop { background: rgba(0, 0, 0, .12); }
 .vc-keyhead { display: flex; justify-content: space-between; align-items: baseline; }
 .vc-keyhead h3 { margin: 0 0 8px; }
@@ -2053,13 +2053,13 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 16px; line
 #vc-flow g.vc-co.vc-off text.vc-name { fill: #a9aeb8; }
 #vc-flow g.vc-co.vc-off .vc-ring { opacity: .2; }
 /* A company's details open in a side panel beside the chart (owner, 2026-12-12) */
-#vc-panel.vc-side { position: fixed; z-index: 40; top: 120px; right: 16px; bottom: 16px; width: min(400px, calc(100vw - 32px)); margin: 0; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 40px rgba(19, 41, 79, .16); padding: 16px 18px; animation: vc-side-in .25s ease-out; }
+#vc-panel.vc-side { position: fixed; z-index: 40; top: 120px; right: 16px; bottom: 16px; width: min(400px, calc(calc(100 * var(--vw)) - 32px)); margin: 0; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 40px rgba(19, 41, 79, .16); padding: 16px 18px; animation: vc-side-in .25s ease-out; }
 #vc-panel.vc-side.vc-lit { border: 2px solid #e8590c !important; }
 .vc-side-close { position: sticky; top: 0; float: right; margin: -4px -6px 4px 8px; background: var(--surface); }
 @keyframes vc-side-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { #vc-panel.vc-side { animation: none; } }
-@media (min-width: 1100px) { .vc-side-open #grp-chain .vc-band { width: calc(100vw - 436px); } }
-@media (max-width: 700px) { #vc-panel.vc-side { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 58vh; border-radius: 14px 14px 0 0; } }
+@media (min-width: 1100px) { .vc-side-open #grp-chain .vc-band { width: calc(calc(100 * var(--vw)) - 436px); } }
+@media (max-width: 700px) { #vc-panel.vc-side { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: calc(58 * var(--vh)); border-radius: 14px 14px 0 0; } }
 /* Gaps heatmap fills the card: the name column fits its text, the four count columns share the rest (owner, 2026-12-12) */
 @media (min-width: 641px) {
   .cv-table.cv-heat { width: 100%; }
@@ -2069,7 +2069,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 16px; line
 
 /* Value chain: company view (owner, 2026-12-12). Suppliers left, the company in the middle, customers right; peers below. */
 .vc-cv-pick { display: inline-flex; gap: 8px; align-items: center; margin: 4px 0 14px; font-size: 16px; }
-.vc-cv-pick select { font: inherit; padding: 5px 8px; border: 1px solid var(--line, #d6dbe4); border-radius: 8px; background: var(--bg, #fff); color: inherit; max-width: 70vw; }
+.vc-cv-pick select { font: inherit; padding: 5px 8px; border: 1px solid var(--line, #d6dbe4); border-radius: 8px; background: var(--bg, #fff); color: inherit; max-width: calc(70 * var(--vw)); }
 .vc-cv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 300px) minmax(0, 1fr); gap: 18px; align-items: start; }
 .vc-cv h4, .vc-cv-peers h4 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
 .vc-cv-mid { border: 1px solid var(--line, #d6dbe4); border-radius: 12px; padding: 14px 16px; background: rgba(31, 78, 152, 0.03); }
@@ -2145,7 +2145,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 16px; line
 /* Title sits at the height of the summit, in the open ground to its left, with the range rising behind it
    (owner, 2026-12-14: "lower and left … nestled in that left space"). Wide screens only; phones keep the stack. */
 @media (min-width: 1100px) {
-  .site-header .wrap h1.brand { font-size: 44px; padding-top: 40px; margin-left: clamp(-160px, calc((1440px - 100vw) / 2), 0px); padding-right: 0; }
+  .site-header .wrap h1.brand { font-size: 44px; padding-top: 40px; margin-left: clamp(-160px, calc((1440px - calc(100 * var(--vw))) / 2), 0px); padding-right: 0; }
   .site-header .hdr-art { margin-top: -78px; }
 }
 /* The map runs edge to edge, so its card frame showed only as an empty box above it (owner, 2026-12-14: "take it away"). */
@@ -2153,7 +2153,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 16px; line
 #tab-value-chain .vc-mapfig .vc-band { margin-top: 14px; }
 .vc-mapfig > .fig-src { margin-top: 8px; }
 /* Graph settings live in the graph's key corner, opened by the Settings button beside Key (user feedback, 2026-12-14). */
-.net-keybox .graph-settings { margin: 0; width: min(640px, calc(100vw - 32px)); max-height: min(60vh, 440px); overflow-y: auto; background: #1c1c1c; color: var(--g-label); border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px; padding: 12px 16px; }
+.net-keybox .graph-settings { margin: 0; width: min(640px, calc(calc(100 * var(--vw)) - 32px)); max-height: min(calc(60 * var(--vh)), 440px); overflow-y: auto; background: #1c1c1c; color: var(--g-label); border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px; padding: 12px 16px; }
 .net-keybox .graph-settings:not([open]) { display: none; }
 .net-keybox .graph-settings > summary { display: none; }
 .net-keybox .graph-settings .gs-group legend { color: var(--g-label-soft); }
@@ -2210,7 +2210,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 16px; line
 /* Key and Settings in one place on every figure: the top-right corner (user feedback, 2026-12-14: "people get a
    learned sense of where the key is located"). Each Key opens the same centred panel. */
 .fig-tools { display: flex; justify-content: flex-end; gap: 8px; margin: 0 0 8px; }
-.cz-fig .fig-tools { padding-right: max(16px, calc(50vw - 600px)); }
+.cz-fig .fig-tools { padding-right: var(--frame-x); }
 @media (min-width: 900px) {
   .net-body.is-graph .net-panel:has(> .net-hint:only-child) { top: 18px; width: 290px; }
 }
@@ -2308,3 +2308,26 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: 16px; line
 .cv-controls > .cv-check { order: 2; }
 .cv-controls::after { content: ""; order: 1; flex-basis: 100%; height: 0; } /* line break before the checkbox */
 .cv-controls { margin-bottom: 24px; }
+
+/* Wide screens: the page is laid out for about 1440 px, so on a wider window everything (text, spacing, figures)
+   scales up in steps and fills the screen (user feedback, 2026-12-15: "the site fills the page when you open it",
+   "text size too small"). Media queries read the real window width, so the steps don't feed back into themselves. */
+:root { --z: 1; --vw: calc(1vw / var(--z)); --vh: calc(1vh / var(--z)); }
+/* Zoom scales viewport units too, so every vw and vh above is written as var(--vw) or var(--vh), divided back by the
+   zoom; scripts that place pop-ups divide screen coordinates by window.pageZoom(). */
+@media (min-width: 1700px) { :root { zoom: 1.15; --z: 1.15; } }
+@media (min-width: 1950px) { :root { zoom: 1.3; --z: 1.3; } }
+@media (min-width: 2250px) { :root { zoom: 1.5; --z: 1.5; } }
+@media (min-width: 2600px) { :root { zoom: 1.7; --z: 1.7; } }
+@media (min-width: 3000px) { :root { zoom: 1.95; --z: 1.95; } }
+
+/* Wide screens use the whole window (user feedback, 2026-12-15: titles "more left to fit the length of the visuals",
+   nothing "right in the center"). The page frame runs edge to edge with one margin, the figures' own headings line up
+   with it, and paragraphs keep a reading width, so text sits in the left two thirds and the right stays open.
+   --frame-x: inset of a full-width figure's contents from the window edge; --text-x: the same for text. */
+:root { --frame-x: max(16px, calc(50 * var(--vw) - 600px)); --frame-x0: max(0px, calc(50 * var(--vw) - 600px)); --text-x: max(16px, calc(50 * var(--vw) - 584px)); }
+@media (min-width: 1500px) {
+  :root { --edge: max(40px, calc(4 * var(--vw))); --frame-x: calc(var(--edge) - 16px); --frame-x0: calc(var(--edge) - 16px); --text-x: var(--edge); }
+  .wrap { max-width: none; padding-left: var(--edge); padding-right: var(--edge); }
+  main .intro, main .fig-sub, main section > p, main .panel > p, .site-header .tagline { max-width: 82ch; }
+}

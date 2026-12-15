@@ -266,10 +266,13 @@
     // Companies off the traced path turn pale grey (owner, 2026-12-12: "turn grey and not black so it's more clear").
     d3.selectAll("#vc-flow g.vc-co").classed("vc-off", ([id]) => !reached.has(id));
     const ties = d3.selectAll("#vc-flow path.vc-tie").interrupt();
-    ties.attr("stroke", cssVar("--blue-2")).attr("stroke-opacity", (x) => (on.has(x) ? 0.55 : direct !== on ? 0.16 : 0.4)).attr("stroke-width", (x) => (on.has(x) ? widthOf(x) : Math.max(wOf(x), 1.2)));
+    // A picked company's unrelated ties all but disappear, arrowheads too, so only its own orange and blue ties and
+    // their pale onward ties stand out (user feedback, 2026-12-15: "fade them").
+    const company = direct !== on;
+    ties.attr("stroke", cssVar("--blue-2")).attr("stroke-opacity", (x) => (on.has(x) ? 0.55 : company ? 0.05 : 0.4)).attr("stroke-width", (x) => (on.has(x) ? widthOf(x) : company ? Math.min(wOf(x), 1.2) : Math.max(wOf(x), 1.2)));
     const GROW = REDUCED() ? 0 : 380;
     const defs = d3.select("#vc-flow svg defs");
-    ties.attr("marker-end", (x) => arrowFor(defs, x, direct.has(x) && direct !== on));
+    ties.attr("marker-end", (x) => (company && !on.has(x) ? null : arrowFor(defs, x, direct.has(x) && company)));
     ties.filter((x) => on.has(x)).raise()
       .transition().delay((x) => delay(stage(x.from)) + GROW).duration(REDUCED() ? 0 : 120)
       .attr("stroke", colorOf).attr("stroke-opacity", (x) => (pale(x) ? 0.3 : 1)).attr("stroke-width", (x) => (pale(x) ? 1.6 : widthOf(x)));

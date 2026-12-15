@@ -188,20 +188,22 @@
     let hideT;
     let tipTd = null;
     function placeTip(tip, td) {
-      const r = td.getBoundingClientRect(), w = Math.min(340, innerWidth - 32), h = tip.offsetHeight;
+      // Worked out in screen pixels, then divided by the page zoom (wide screens scale the page; 2026-12-15).
+      const z = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1, px = (v) => `${v / z}px`;
+      const r = td.getBoundingClientRect(), w = Math.min(340 * z, innerWidth - 32), h = tip.offsetHeight * z;
       const right = r.right + 8 + w <= innerWidth - 8, left = r.left - 8 - w >= 8;
       if (right || left) {
-        tip.style.left = `${right ? r.right + 8 : r.left - 8 - w}px`;
-        tip.style.top = `${Math.max(8, Math.min(r.top - 4, innerHeight - h - 8))}px`;
+        tip.style.left = px(right ? r.right + 8 : r.left - 8 - w);
+        tip.style.top = px(Math.max(8, Math.min(r.top - 4, innerHeight - h - 8)));
       } else {
         // Narrow screens: just under the cell, or just above it near the bottom, never over it.
         // A tall list is capped to the larger gap and scrolls, so it never covers its own cell.
         const below = innerHeight - 8 - (r.bottom + 6), above = r.top - 6 - 8, room = Math.max(below, above);
-        tip.style.maxHeight = h > room ? `${Math.max(80, room)}px` : "";
+        tip.style.maxHeight = h > room ? px(Math.max(80, room)) : "";
         tip.style.overflowY = h > room ? "auto" : "";
         const hh = Math.min(h, Math.max(80, room));
-        tip.style.left = `${Math.max(8, Math.min(r.left, innerWidth - w - 8))}px`;
-        tip.style.top = `${below >= hh ? r.bottom + 6 : Math.max(8, r.top - 6 - hh)}px`;
+        tip.style.left = px(Math.max(8, Math.min(r.left, innerWidth - w - 8)));
+        tip.style.top = px(below >= hh ? r.bottom + 6 : Math.max(8, r.top - 6 - hh));
       }
     }
     function showTip(td) {

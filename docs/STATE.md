@@ -20,6 +20,15 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-14 
 
 Principles · AI value chain (Chips to AI products, Routes to labs) · Effects of AI (Topics, Gaps) · AI governance · **Stakeholders** (Stakeholder graph, Investor profiles, Company profiles, Research and advocacy groups, People) · **Proposals** (Proposals graph, Every AI proposal, Upcoming ballots and deadlines) · Plan and test (Plan an engagement, Prediction board, Scenario modelling) · Visual lab. Renamed 2026-12-10: Stakeholder network → Stakeholders, Proposal network → Proposals, Network of stakeholders → Stakeholder graph; "Look up a company" → Company profiles (moved from Proposals; `#company` still opens it). Each section ends with a "Next:" link; the footer columns follow these sections.
 
+## Wide screens (2026-12-15, live)
+
+- From 1700 px of window the whole page scales with CSS `zoom` in steps (1.15, 1.3, 1.5, 1.7, 1.95 at 1700, 1950, 2250, 2600, 3000 px), set on `:root` with `--z`. Every `vw`/`vh` in styles.css is written `calc(N * var(--vw))` so full-width bands don't grow with the zoom. Under zoom Chrome reports getBoundingClientRect and scrollY in screen pixels but offsetWidth and scrollHeight in page pixels: placeTip (coverage.js), the lab tooltip, the topic chart's X0 (app.js), the graph insets and motion.js's scroll limit divide or multiply by the zoom. New code that positions things from screen coordinates must do the same.
+- From 1500 px the page frame runs edge to edge with one margin (`--edge`, 4 vw, at least 40 px) instead of a centred 1200 px column; full-width figures' headings use `--frame-x`/`--text-x` so they line up with it; intro paragraphs keep 82ch.
+- Risks by category packs into three columns when the grid is at least 1380 px wide (shortest tallest column over every split).
+- Value chain: a picked company's unrelated ties fade to 5% with no arrowheads.
+- AI value chain's Next link reads "Next: AI governance causality map".
+- Not reproduced: the owner's screenshot of the Visual lab models chart looking off-centre; asked them to recheck on the new layout.
+
 ## Owner layout pass, fourth round (2026-12-14, live)
 
 - Title font: the site title is DM Sans (SIL OFL, `fonts/dm-sans-latin.woff2`, licence `fonts/OFL-DM-Sans.txt`), preloaded; the rest of the site stays Schibsted Grotesk. Chosen as a free match for the nbim.no headline face.
@@ -193,6 +202,8 @@ Routes table per lab, six columns (ties and strength, next filing deadline, file
 Every chart is screenshot-ready (title, measure, count, years, key, source), except the network: its band stays nodes-only, and a "Key" button opens the key panel. The causal map is an open, full-width workspace. The value chain runs edge to edge (`.vc-band`) and draws in on scroll, and tapping a tie traces its path in orange. Loading a fund under "Your portfolio" makes that fund glow. Scenario modelling's charts use the same frame. Plain tab names, no counts in tabs. Proofread on 2026-12-04 at 1440 and 390 px: the separated terrain stays below its title, horizon labels sit above each row, chord labels are horizontal, waffle grids align, source links have no stray gap. Dark mode was not looked at separately (the screenshot tool's dark setting did not change the page). Not reviewed by agents.
 
 ## Latest check
+
+Full `npm run check` after the wide-screen layout (2026-12-15): lint, build, entities pass; Playwright 540 passed, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 91, desktop 76 (bar 80), in today's busy-machine range. The tests run at 1440 and 390 px, so the zoom steps and wide frame (1500 px and up) were checked by hand at 2560 and 2700 px, not by the suite.
 
 Full `npm run check` after the fourth owner layout pass (2026-12-14): lint, build, entities pass; Playwright 540 passed, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 94, desktop 79 (bar 80), in the range origin/main measured on this machine today.
 

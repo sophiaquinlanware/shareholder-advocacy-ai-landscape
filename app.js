@@ -602,7 +602,7 @@ function renderFeed() {
     // calendar-year bands with their year, axis titles, the topic key and the source all sit inside the SVG.
     const W = Math.max(320, box.clientWidth || 800), narrow = W < 640;
     // The plot runs the width of the screen, like the causal map (owner, 2026-12-11); words keep to the page's text edge.
-    const X0 = Math.max(0, Math.round(el.getBoundingClientRect().left - box.getBoundingClientRect().left)), textW = W - 2 * X0;
+    const X0 = Math.max(0, Math.round((el.getBoundingClientRect().left - box.getBoundingClientRect().left) / (Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1))), textW = W - 2 * X0;
     // Lay the topic key out first, so the figure grows by however many rows it needs.
     const keyPos = [];
     { let kx = 0, row = 0;

@@ -423,13 +423,13 @@
     const box = document.getElementById("net-figcap");
     if (!box || box.hidden || window.innerWidth < 900) return 0;
     const g = document.getElementById("net-graph").getBoundingClientRect();
-    return Math.max(0, box.getBoundingClientRect().right - g.left + 16);
+    return Math.max(0, (box.getBoundingClientRect().right - g.left) / (Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1) + 16); // screen to page pixels under the wide-screen zoom
   };
   const panelInset = () => {
     const p = document.getElementById("net-panel");
     if (!p || !state.selected || window.innerWidth < 900) return 0;
     const g = document.getElementById("net-graph").getBoundingClientRect();
-    return Math.max(0, g.right - p.getBoundingClientRect().left + 16);
+    return Math.max(0, (g.right - p.getBoundingClientRect().left) / (Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1) + 16);
   };
   function fitToContent(smooth) {
     if (state.userZoomed || !state.svg || state.view !== "graph" || state.laying) return;

@@ -121,7 +121,7 @@
       top = r.top < clear || r.height > window.innerHeight - clear ? y + r.top - clear : y + r.bottom - window.innerHeight + 16;
     } else if (block === "center") top = y + r.top - Math.max(clear, (window.innerHeight - r.height) / 2);
     else top = y + r.top - clear;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const max = document.documentElement.scrollHeight * (Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1) - window.innerHeight; // scrollHeight is in page pixels, scrollY in screen pixels
     return Math.max(0, Math.min(max, Math.round(top)));
   }
   function glideTo(el, opts = {}) {
