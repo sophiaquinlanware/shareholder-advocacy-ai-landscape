@@ -1,6 +1,6 @@
 {
  "about": "Built by scripts/build_lab.py for the Visual lab; do not edit.",
- "built": "2026-12-08",
+ "built": "2026-12-15",
  "fred": [
   {
    "id": "IPG3344S",
@@ -2110,6 +2110,10 @@
     [
      "2026-10",
      0.19
+    ],
+    [
+     "2026-11",
+     0.194
     ]
    ],
    "url": "https://fred.stlouisfed.org/series/APU000072610"
@@ -3179,7 +3183,7 @@
     ],
     [
      "2026-12",
-     24612.215
+     24059.543
     ]
    ],
    "url": "https://fred.stlouisfed.org/series/NASDAQCOM"
@@ -3192,7 +3196,7 @@
    "points": [
     [
      "2023-12",
-     1.3256
+     1.3118
     ],
     [
      "2024-01",
@@ -3336,7 +3340,7 @@
     ],
     [
      "2026-12",
-     1.1825
+     1.1989
     ]
    ],
    "url": "https://fred.stlouisfed.org/series/BAMLC0A4CBBB"
@@ -3349,7 +3353,7 @@
    "points": [
     [
      "2023-12",
-     3.5019
+     3.4064
     ],
     [
      "2024-01",
@@ -3493,7 +3497,7 @@
     ],
     [
      "2026-12",
-     3.505
+     3.6067
     ]
    ],
    "url": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2"
@@ -3506,7 +3510,7 @@
    "points": [
     [
      "2023-12",
-     8.995
+     8.7864
     ],
     [
      "2024-01",
@@ -3650,7 +3654,7 @@
     ],
     [
      "2026-12",
-     13.5175
+     13.6222
     ]
    ],
    "url": "https://fred.stlouisfed.org/series/BAMLH0A3HYC"
@@ -3659,8 +3663,8 @@
  "epoch": {
   "source": "Epoch AI, Large-Scale AI Models (models trained with more than 10^23 FLOP)",
   "url": "https://epoch.ai/data/large-scale-ai-models",
-  "fetched": "2026-12-08",
-  "n": 538,
+  "fetched": "2026-12-15",
+  "n": 539,
   "years": [
    2020,
    2021,
@@ -3680,8 +3684,8 @@
    "Anthropic",
    "Google DeepMind",
    "Cursor",
-   "ByteDance",
    "Microsoft",
+   "ByteDance",
    "Moonshot"
   ],
   "compute_share": {
@@ -3692,7 +3696,7 @@
     16.29,
     0.0,
     27.15,
-    81.37
+    81.11
    ],
    "xAI": [
     0.0,
@@ -3737,7 +3741,7 @@
     0.15,
     2.38,
     1.53,
-    2.86
+    2.85
    ],
    "Anthropic": [
     0.0,
@@ -3764,7 +3768,16 @@
     0.0,
     0.0,
     0.0,
-    3.35
+    3.34
+   ],
+   "Microsoft": [
+    0.0,
+    5.96,
+    0.0,
+    0.0,
+    0.32,
+    0.0,
+    2.99
    ],
    "ByteDance": [
     0.0,
@@ -3774,15 +3787,6 @@
     9.52,
     0.31,
     0.0
-   ],
-   "Microsoft": [
-    0.0,
-    5.96,
-    0.0,
-    0.0,
-    0.32,
-    0.0,
-    2.68
    ],
    "Moonshot": [
     0.0,
@@ -3876,6 +3880,15 @@
     0,
     1.0
    ],
+   "Microsoft": [
+    0,
+    0.5,
+    0,
+    0,
+    3.0,
+    0,
+    3.0
+   ],
    "ByteDance": [
     0,
     0,
@@ -3884,15 +3897,6 @@
     4.5,
     10.0,
     0
-   ],
-   "Microsoft": [
-    0,
-    0.5,
-    0,
-    0,
-    3.0,
-    0,
-    2.0
    ],
    "Moonshot": [
     0,
@@ -3911,7 +3915,7 @@
    121,
    167,
    165,
-   42
+   43
   ],
   "open_share": [
    0.0,
@@ -3920,7 +3924,7 @@
    40.4,
    55.8,
    58.8,
-   64.3
+   62.8
   ],
   "open_n": [
    2,
@@ -3929,9 +3933,17 @@
    109,
    163,
    160,
-   42
+   43
   ],
   "points": [
+   {
+    "m": "MAI Code 2 Flash",
+    "d": "2026-11-17",
+    "f": 3.71e+24,
+    "o": "Microsoft",
+    "c": "United States",
+    "w": "closed"
+   },
    {
     "m": "Inkling 2 Small",
     "d": "2026-11-05",
@@ -6581,7 +6593,7 @@
     46.0,
     79.0,
     66.0,
-    22.0
+    23.0
    ],
    "China": [
     0,
@@ -7081,7 +7093,7 @@
     66
    ]
   },
-  "note": "Cumulative count of instruments on record by the end of each year, by the Risks of AI area they cover. Withdrawn instruments and proposals not yet adopted as law are left out; an instrument covering several areas counts once in each."
+  "note": "Cumulative count of instruments on record by the end of each year, by the Effects of AI area they cover. Withdrawn instruments and proposals not yet adopted as law are left out; an instrument covering several areas counts once in each."
  },
  "chord": {
   "groups": [
@@ -7098,8 +7110,8 @@
    [
     151,
     119,
-    386,
-    543,
+    382,
+    550,
     0,
     9,
     1,
@@ -7129,9 +7141,9 @@
     0,
     18,
     6,
-    112,
-    80,
-    35,
+    168,
+    91,
+    42,
     13,
     0
    ],
@@ -7149,9 +7161,9 @@
     0,
     0,
     0,
-    5,
-    0,
-    343,
+    13,
+    10,
+    349,
     1,
     0
    ],
@@ -7166,7 +7178,7 @@
     0
    ],
    [
-    344,
+    345,
     72,
     0,
     0,
@@ -7176,20 +7188,20 @@
     17
    ]
   ],
-  "edges": 2522,
+  "edges": 2624,
   "top_kinds": {
    "Companies|Frontier labs": [
     [
      "equity stake",
-     27
+     28
     ],
     [
      "cloud/compute provider",
      17
     ],
     [
-     "chip supplier",
-     13
+     "revenue share/commercial agreement",
+     14
     ]
    ],
    "Proposals|Companies": [
@@ -7201,7 +7213,7 @@
    "Investors|Proposals": [
     [
      "co-filer",
-     126
+     133
     ],
     [
      "lead filer",
@@ -7231,7 +7243,7 @@
     ],
     [
      "engaged directly",
-     41
+     43
     ],
     [
      "exempt solicitation for",
@@ -7267,7 +7279,7 @@
    "People|Investors": [
     [
      "works at",
-     343
+     344
     ],
     [
      "coalition role",
@@ -7307,14 +7319,14 @@
    "Companies|Companies": [
     [
      "acted in",
-     34
+     53
     ],
     [
      "supplies chips",
-     25
+     29
     ],
     [
-     "signed",
+     "led to",
      15
     ]
    ],
@@ -7341,7 +7353,7 @@
    "Companies|Government": [
     [
      "signed",
-     20
+     27
     ],
     [
      "responded to",
@@ -7361,7 +7373,7 @@
    "Government|Government": [
     [
      "issued",
-     234
+     236
     ],
     [
      "led to",
@@ -7369,21 +7381,21 @@
     ],
     [
      "part of",
-     20
+     24
     ]
    ],
    "Government|Companies": [
     [
-     "led to",
-     2
+     "awarded a grant to",
+     4
     ],
     [
      "cited by",
-     2
+     3
     ],
     [
-     "enables",
-     1
+     "led to",
+     2
     ]
    ],
    "Government|Research and civil society": [
@@ -7477,6 +7489,16 @@
      "signed",
      8
     ]
+   ],
+   "Government|Frontier labs": [
+    [
+     "contracted with",
+     5
+    ],
+    [
+     "tests models of",
+     5
+    ]
    ]
   }
  },
@@ -7499,8 +7521,8 @@
    },
    {
     "year": 2026,
-    "n": 16,
-    "mean": 9.8
+    "n": 19,
+    "mean": 10.7
    }
   ],
   "big3": {
@@ -7522,7 +7544,7 @@
    "NFLX": 21.3,
    "MSFT": 21.3,
    "AAPL": 21.1,
-   "NVDA": 20.8,
+   "NVDA": 20.9,
    "PLTR": 20.4,
    "AMZN": 17.6,
    "META": 17.6,
@@ -7534,10 +7556,10 @@
   },
   "by_company": {
    "MSFT": {
-    "n": 11,
-    "mean": 20.7,
+    "n": 14,
+    "mean": 19.6,
     "from": 2023,
-    "to": 2025
+    "to": 2026
    },
    "META": {
     "n": 12,

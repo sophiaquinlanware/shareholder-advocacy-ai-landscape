@@ -1,8 +1,8 @@
 {
   "about": "Public statements that may show what became of a proposal whose result is not settled in data/proposals.json. Found automatically by scripts/status_evidence.py; a hit is a lead for a person to read, not a status. Signals are read from the words around the match.",
-  "built": "2026-12-09",
+  "built": "2026-12-15",
   "sources_checked": {
-    "sec": false,
+    "sec": true,
     "news": true,
     "transcripts": []
   },
@@ -37,6 +37,50 @@
           "first_seen": "2026-12-09"
         },
         {
+          "date": "2025-06-12",
+          "kind": "SEC filing",
+          "source": "8-K filed by Alphabet Inc.  (GOOG, GOOGL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525139948/d949049d8k.htm",
+          "query": "\"implementing\" \"app\" \"proposal\"",
+          "passage": "A stockholder proposal presented at the 2025 Annual Meeting but not included in the 2025 Proxy Statement regarding a report on implementing AI app&#160;preload…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-06-10",
+          "kind": "news or press release",
+          "source": "WIRED",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9EOWFOMHh5SDNLMHN3TnlZbWlySFZ1RjJWZjB6d3hUdEFtbEZtY09ic29MeHMxbWFVUzY4c003RFNxS2I0N3RHOEdXb3UxakJDdnJoNXA1Vkl6eVEtZjN3N1JyQ1dyMzktVHpScElBMmpGbzA5?oc=5",
+          "query": "\"Alphabet\" implementing app shareholder",
+          "passage": "A Google Shareholder Is Suing the Company Over the TikTok Ban - WIRED",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-04-25",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by Alphabet Inc.  (GOOG, GOOGL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog_courtesy-pdf.pdf",
+          "query": "\"implementing\" \"app\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-04-25",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by Alphabet Inc.  (GOOG, GOOGL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817925000511/goog012701-def14a.htm",
+          "query": "\"implementing\" \"app\" \"proposal\"",
+          "passage": "&#160; &#8226; Implementing and administering any clawback policy allowing Alphabet to recoup compensation paid to current and former named executive officers, members of senior…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
           "date": "2024-05-09",
           "kind": "news or press release",
           "source": "Business Insider",
@@ -46,6 +90,28 @@
           "signal": "mention",
           "reviewed": false,
           "first_seen": "2026-12-09"
+        },
+        {
+          "date": "2024-04-26",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by Alphabet Inc.  (GOOG, GOOGL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.htm",
+          "query": "\"implementing\" \"app\" \"proposal\"",
+          "passage": "&#160; &#8226; Implementing and administering any clawback policy allowing Alphabet to recoup compensation paid to current and former named executive officers, members of senior…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2024-04-26",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by Alphabet Inc.  (GOOG, GOOGL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000130817924000612/lgoog2024_def14a.pdf",
+          "query": "\"implementing\" \"app\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
         }
       ]
     },
@@ -55,64 +121,50 @@
       "filer": "United for Respect Education (submitted by its Co-Executive Director",
       "status_now": "voted",
       "outcome_now": "pending",
-      "evidence": []
-    },
-    "msft-2026-4": {
-      "company": "MSFT",
-      "title": "Additional Disclosures Meeting Climate Commitments",
-      "filer": "Trillium",
-      "status_now": "upcoming",
-      "outcome_now": "pending",
       "evidence": [
         {
-          "date": "2026-10-29",
-          "kind": "news or press release",
-          "source": "Computing UK",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPd28yb052el9aRE54YXcyaFFwbENJVG5IcGhxdFI4SHJjTldrV2k2NFpNbU5WSTBudUN0Qi1IYThjOFlxV2hTZlp2SjZQLVlyYjI0TlIzVzJTeWx4UEt3bElTOVVXa2pQR1I0dzBmYjI3UmVyLUU4YWk3LXhoZmxPdVp4QlhIUFlhUTBmR08xLTdaWXRWekE?oc=5",
-          "query": "\"Microsoft\" \"Trillium\" Climate Commitments shareholder",
-          "passage": "Microsoft faces investor pressure over 2030 climate target - Computing UK",
+          "date": "2026-12-04",
+          "kind": "SEC filing",
+          "source": "8-K filed by AMAZON COM INC  (AMZN)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_ex4-1.htm",
+          "query": "\"Establish\" \"maintain\" \"proposal\"",
+          "passage": null,
           "signal": "mention",
           "reviewed": false,
-          "first_seen": "2026-12-09"
+          "first_seen": "2026-12-15"
         },
         {
-          "date": "2025-12-08",
-          "kind": "news or press release",
-          "source": "Sustainalytics",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPb2pmanljSlMxZFltOXNLNTJEV0tKbGJXSGpuRU9yQnR1TXZjbzFWdEhzcm1abFB0dXV3REVYUUROb25HZzFEVmNaZjJZaW9sWFNEQ0EzR1g0LUZudmMzMGxYUy0wME5BOVdSZnN3VVZkWVV5Z1V5N0ZqQnRRSVpjVXlSMWxqUGgwVmpzVFQxenBnTGlQZVAtR2ZJYmcwRmRCT3pHSW9seThMUkpEaU9fUDMxSDlNRkFFcWJfQUhYUXdTVkdmRFd5ekNoY0EzMFY2?oc=5",
-          "query": "\"Microsoft\" \"Trillium\" Climate Commitments shareholder",
-          "passage": "Can Big Tech Keep Its Climate Commitments as Data Centers Scale? - Sustainalytics",
+          "date": "2026-05-22",
+          "kind": "SEC filing",
+          "source": "8-K filed by AMAZON COM INC  (AMZN)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926065717/tm2614288d1_8k.htm",
+          "query": "\"Establish\" \"maintain\" \"proposal\"",
+          "passage": "Weeks &#160; &#160; 7,751,614,351 &#160; &#160; &#160; 114,022,271 &#160; &#160; &#160; 22,722,742 &#160; &#160; &#160; 1,064,491,660 &#160; &#160; The appointment of Ernst &amp; Young…",
           "signal": "mention",
           "reviewed": false,
-          "first_seen": "2026-12-09"
-        }
-      ]
-    },
-    "msft-2026-5": {
-      "company": "MSFT",
-      "title": "Report on Human Rights Due Diligence",
-      "filer": "Religious Sacred Heart Mary",
-      "status_now": "upcoming",
-      "outcome_now": "pending",
-      "evidence": []
-    },
-    "msft-2026-6": {
-      "company": "MSFT",
-      "title": "Report on Data Operations in Human Rights and Conflict Hotspots",
-      "filer": "Azzad",
-      "status_now": "upcoming",
-      "outcome_now": "pending",
-      "evidence": [
+          "first_seen": "2026-12-15"
+        },
         {
-          "date": "2026-11-30",
-          "kind": "news or press release",
-          "source": "CTech",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1qOXpsRzh5N0p1RUxtc2RkUk1fUTlsN1hHdVA5LWNRWG5JT2NhY0pzNmJhcmxDbzh6ZUlnbUdBYV9ZWDVYek5VU2xka0V1ak52VGxPM3BtbE1mSWI2Y1ladVBlU01JdGc?oc=5",
-          "query": "\"Microsoft\" \"Azzad\" Data Operations shareholder",
-          "passage": "Microsoft shareholders to vote on proposal scrutinizing data center operations in Israel and Gulf - CTech",
-          "signal": "vote",
+          "date": "2026-04-09",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by AMAZON COM INC  (AMZN)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+          "query": "\"Establish\" \"maintain\" \"proposal\"",
+          "passage": "Management has the primary responsibility for establishing and maintaining adequate internal control over financial reporting, for preparing the financial statements, and for the reporting…",
+          "signal": "mention",
           "reviewed": false,
-          "first_seen": "2026-12-09"
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-04-10",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by AMAZON COM INC  (AMZN)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925033442/tm252295-1_def14a.htm",
+          "query": "\"Establish\" \"maintain\" \"proposal\"",
+          "passage": "Management has the primary responsibility for establishing and maintaining adequate internal control over financial reporting, for preparing the financial statements, and for the reporting…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
         }
       ]
     },
@@ -122,7 +174,63 @@
       "filer": "American Baptist Home Mission Society",
       "status_now": "excluded",
       "outcome_now": "excluded",
-      "evidence": []
+      "evidence": [
+        {
+          "date": "2026-12-04",
+          "kind": "SEC filing",
+          "source": "8-K filed by AMAZON COM INC  (AMZN)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926134848/tm2631152d1_ex4-1.htm",
+          "query": "\"Responsible\" \"sales\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2026-05-04",
+          "kind": "SEC filing",
+          "source": "DEFA14A filed by AMAZON COM INC  (AMZN)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926054974/tm261382d4_defa14a.htm",
+          "query": "\"American Baptist Home Mission Society\"",
+          "passage": "&#8226; https://www.sec.gov/files/corpfin/no - action/14a - 8/americanbaptisthomeamazon13026.pdf Substantially the Same (6 th time) American Baptist Home Mission Society, represented by Investor Advocates for Social Justice…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2026-05-04",
+          "kind": "SEC filing",
+          "source": "DEFA14A filed by AMAZON COM INC  (AMZN)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926054974/tm261382d4_defa14a.htm",
+          "query": "\"Responsible\" \"sales\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2026-04-09",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by AMAZON COM INC  (AMZN)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465926041026/tm261382-1_def14a.htm",
+          "query": "\"Responsible\" \"sales\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-04-10",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by AMAZON COM INC  (AMZN)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1018724/000110465925033442/tm252295-1_def14a.htm",
+          "query": "\"Responsible\" \"sales\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        }
+      ]
     },
     "aapl-2026-ai-energy": {
       "company": "AAPL",
@@ -130,7 +238,85 @@
       "filer": "Tulipshare",
       "status_now": "withdrawn",
       "outcome_now": "withdrawn_other",
-      "evidence": []
+      "evidence": [
+        {
+          "date": "2026-01-22",
+          "kind": "SEC filing",
+          "source": "PX14A6G filed by Apple Inc.  (AAPL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000109690626000136/nlpc_px14a6g.htm",
+          "query": "\"Data\" \"Center\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2026-01-08",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by Apple Inc.  (AAPL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000130817926000008/aapl_courtesy-pdf.pdf",
+          "query": "\"Data\" \"Center\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2026-01-08",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by Apple Inc.  (AAPL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000130817926000008/aapl014016-def14a.htm",
+          "query": "\"Data\" \"Center\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-02-13",
+          "kind": "SEC filing",
+          "source": "PX14A6G filed by Apple Inc.  (AAPL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000109690625000152/bowy_px14a6g.htm",
+          "query": "\"Data\" \"Center\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-01-29",
+          "kind": "SEC filing",
+          "source": "PX14A6G filed by Apple Inc.  (AAPL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000109690625000100/nlpc_px14a6g.htm",
+          "query": "\"Data\" \"Center\" \"proposal\"",
+          "passage": "At its core, the debate centers around who truly &#8220;owns&#8221; the data generated by users&#8212;be it personal information, behavioral patterns, or digital content&#8212;and what…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-01-10",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by Apple Inc.  (AAPL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000130817925000008/aapl4359751-def14a.htm",
+          "query": "\"Data\" \"Center\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-01-10",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by Apple Inc.  (AAPL)",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000130817925000008/aapl_courtesy-pdf.pdf",
+          "query": "\"Data\" \"Center\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        }
+      ]
     },
     "nvda-2026-military-ai": {
       "company": "NVDA",
@@ -146,7 +332,96 @@
       "filer": "Azzad (lead filer)",
       "status_now": "upcoming",
       "outcome_now": "pending",
-      "evidence": []
+      "evidence": [
+        {
+          "date": "2026-12-11",
+          "kind": "SEC filing",
+          "source": "PX14A6G filed by CISCO SYSTEMS, INC.  (CSCO)",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000121465926015345/i1210261px14a6g.htm",
+          "query": "\"Human\" \"rights\" \"proposal\"",
+          "passage": "PX14A6G 1 i1210261px14a6g.htm &#160; 1 &#160; &nbsp; &nbsp; &#160; 2SUMMARYAt its 2026 annual meeting of stockholders, shareholders in Cisco Systems Inc (Cisco) will vote…",
+          "signal": "vote",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2026-11-17",
+          "kind": "SEC filing",
+          "source": "PX14A6G filed by CISCO SYSTEMS, INC.  (CSCO)",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000121465926014472/x1116261px14a6g.htm",
+          "query": "\"Human\" \"rights\" \"proposal\"",
+          "passage": "PX14A6G 1 x1116261px14a6g.htm &#160; 1 &#160; &nbsp; &nbsp; &#160; 2SUMMARYAt its 2026 annual meeting of stockholders, shareholders in Cisco Systems Inc (Cisco) will vote…",
+          "signal": "vote",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2026-11-17",
+          "kind": "SEC filing",
+          "source": "PX14A6G filed by CISCO SYSTEMS, INC.  (CSCO)",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000121465926014472/x1116261px14a6g.pdf",
+          "query": "\"Human\" \"rights\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2026-10-29",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by CISCO SYSTEMS, INC.  (CSCO)",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000130817926000439/csco2026_courtesy-pdf.pdf",
+          "query": "\"Human\" \"rights\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2026-10-29",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by CISCO SYSTEMS, INC.  (CSCO)",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000130817926000439/csco-20261029.htm",
+          "query": "\"Human\" \"rights\" \"proposal\"",
+          "passage": "During these updates, the Board engages with the executive leadership team and other business leaders regarding various topics, including business strategy and initiatives, capital…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-11-03",
+          "kind": "SEC filing",
+          "source": "PX14A6G filed by CISCO SYSTEMS, INC.  (CSCO)",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000109690625001730/ncppr_px14a6g.htm",
+          "query": "\"Human\" \"rights\" \"proposal\"",
+          "passage": "Cisco touts its 100% score on the Human Rights Campaign&#8217;s Corporate Equality Index and promotes race-based &#8220;Inclusive Communities&#8221; such as &#8220;Connected Black Professionals.&#8221; Its…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-10-28",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by CISCO SYSTEMS, INC.  (CSCO)",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000150/csco-20251027.htm",
+          "query": "\"Human\" \"rights\" \"proposal\"",
+          "passage": "During these updates, the Board engages with the executive leadership team and other business leaders regarding various topics, including business strategy and initiatives, capital…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        },
+        {
+          "date": "2025-10-28",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by CISCO SYSTEMS, INC.  (CSCO)",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000150/csco_courtesy-pdf.pdf",
+          "query": "\"Human\" \"rights\" \"proposal\"",
+          "passage": null,
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        }
+      ]
     },
     "crm-2026-ai-human-rights": {
       "company": "CRM",
@@ -154,7 +429,19 @@
       "filer": "NorthStar",
       "status_now": "withdrawn",
       "outcome_now": "withdrawn_other",
-      "evidence": []
+      "evidence": [
+        {
+          "date": "2026-04-16",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by Salesforce, Inc.  (CRM)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000085/crm-20260416.htm",
+          "query": "\"AI-Related\" \"Human\" \"proposal\"",
+          "passage": "The Board, including through its committees, oversees the Company&#8217;s AI governance: Committee Board Oversight of AI Cybersecurity&#160;&amp; Privacy Committee &#8226; Primary responsibility for overseeing…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-15"
+        }
+      ]
     },
     "crm-2026-dual-use-defense": {
       "company": "CRM",

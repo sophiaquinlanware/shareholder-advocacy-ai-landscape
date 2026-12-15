@@ -3,7 +3,7 @@
  "sites": [
   {
    "site": "sec.gov",
-   "pages": 613,
+   "pages": 625,
    "files": [
     "ai_effects",
     "alignment_asks",
@@ -22,7 +22,9 @@
     "instruments",
     "inventory",
     "lab",
+    "lab_engagement",
     "lab_leverage",
+    "lab_portfolio",
     "network",
     "pathways",
     "people",
@@ -32,6 +34,7 @@
     "scorecard",
     "sec_leads",
     "sim_params",
+    "status_evidence",
     "upcoming",
     "value_chain",
     "value_chain_amounts",
@@ -42,12 +45,13 @@
   },
   {
    "site": "techcrunch.com",
-   "pages": 32,
+   "pages": 34,
    "files": [
     "ai_effects",
     "causality",
     "graph",
     "lab",
+    "lab_engagement",
     "lab_events",
     "lab_leverage",
     "network",
@@ -68,12 +72,13 @@
   },
   {
    "site": "anthropic.com",
-   "pages": 24,
+   "pages": 27,
    "files": [
     "ai_effects",
     "causality",
     "graph",
     "instruments",
+    "lab_engagement",
     "lab_leverage",
     "pathways",
     "scorecard",
@@ -86,12 +91,13 @@
   },
   {
    "site": "openai.com",
-   "pages": 22,
+   "pages": 26,
    "files": [
     "ai_effects",
     "causality",
     "companies",
     "graph",
+    "lab_engagement",
     "lab_leverage",
     "pathways",
     "stakeholders",
@@ -149,18 +155,19 @@
   },
   {
    "site": "web.archive.org",
-   "pages": 18,
+   "pages": 19,
    "files": [
     "causality",
     "graph",
     "instruments",
     "inventory",
+    "lab_engagement",
     "network"
    ]
   },
   {
    "site": "blogs.microsoft.com",
-   "pages": 17,
+   "pages": 18,
    "files": [
     "alignment_asks",
     "causality",
@@ -169,6 +176,7 @@
     "graph",
     "instruments",
     "inventory",
+    "lab_engagement",
     "lab_leverage",
     "pathways",
     "stakeholders",
@@ -376,6 +384,15 @@
    ]
   },
   {
+   "site": "finance.yahoo.com",
+   "pages": 10,
+   "files": [
+    "lab_engagement",
+    "value_chain_amounts",
+    "value_chain_dependence"
+   ]
+  },
+  {
    "site": "greencentury.com",
    "pages": 10,
    "files": [
@@ -456,14 +473,6 @@
     "instruments",
     "inventory",
     "stakeholders"
-   ]
-  },
-  {
-   "site": "finance.yahoo.com",
-   "pages": 8,
-   "files": [
-    "value_chain_amounts",
-    "value_chain_dependence"
    ]
   },
   {
@@ -652,21 +661,28 @@
    ]
   },
   {
+   "site": "fortune.com",
+   "pages": 6,
+   "files": [
+    "ai_effects",
+    "graph",
+    "lab",
+    "lab_engagement",
+    "lab_events",
+    "network",
+    "people"
+   ]
+  },
+  {
    "site": "nbim.no",
    "pages": 6,
    "files": [
     "graph",
     "holdings",
     "lab_leverage",
+    "lab_portfolio",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "news.google.com",
-   "pages": 6,
-   "files": [
-    "status_evidence"
    ]
   },
   {
@@ -679,6 +695,18 @@
     "instruments",
     "inventory",
     "sim_params"
+   ]
+  },
+  {
+   "site": "osc.ny.gov",
+   "pages": 6,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "lab_engagement",
+    "people"
    ]
   },
   {
@@ -703,6 +731,18 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "apple.com",
+   "pages": 5,
+   "files": [
+    "graph",
+    "lab_footprint",
+    "lab_portfolio",
+    "scorecard",
+    "value_chain",
+    "value_chain_ties"
    ]
   },
   {
@@ -737,6 +777,20 @@
     "inventory",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "cdn-dynmedia-1.microsoft.com",
+   "pages": 5,
+   "files": [
+    "causality",
+    "graph",
+    "instruments",
+    "inventory",
+    "lab_footprint",
+    "lab_portfolio",
+    "scorecard",
+    "stakeholders"
    ]
   },
   {
@@ -799,6 +853,8 @@
     "graph",
     "instruments",
     "inventory",
+    "lab_footprint",
+    "lab_portfolio",
     "scorecard",
     "value_chain"
    ]
@@ -825,6 +881,20 @@
     "inventory",
     "lab",
     "sim_params"
+   ]
+  },
+  {
+   "site": "news.bloomberglaw.com",
+   "pages": 5,
+   "files": [
+    "causality",
+    "companies",
+    "graph",
+    "inventory",
+    "lab_engagement",
+    "network",
+    "proposals",
+    "value_chain"
    ]
   },
   {
@@ -927,16 +997,6 @@
    ]
   },
   {
-   "site": "apple.com",
-   "pages": 4,
-   "files": [
-    "graph",
-    "scorecard",
-    "value_chain",
-    "value_chain_ties"
-   ]
-  },
-  {
    "site": "arjuna-capital.com",
    "pages": 4,
    "files": [
@@ -959,18 +1019,6 @@
    "files": [
     "graph",
     "people"
-   ]
-  },
-  {
-   "site": "cdn-dynmedia-1.microsoft.com",
-   "pages": 4,
-   "files": [
-    "causality",
-    "graph",
-    "instruments",
-    "inventory",
-    "scorecard",
-    "stakeholders"
    ]
   },
   {
@@ -1001,6 +1049,15 @@
     "instruments",
     "inventory",
     "regulators"
+   ]
+  },
+  {
+   "site": "comptroller.nyc.gov",
+   "pages": 4,
+   "files": [
+    "graph",
+    "lab_engagement",
+    "people"
    ]
   },
   {
@@ -1047,24 +1104,25 @@
    ]
   },
   {
-   "site": "fortune.com",
-   "pages": 4,
-   "files": [
-    "ai_effects",
-    "graph",
-    "lab",
-    "lab_events",
-    "network",
-    "people"
-   ]
-  },
-  {
    "site": "frenchsif.org",
    "pages": 4,
    "files": [
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "group.softbank",
+   "pages": 4,
+   "files": [
+    "companies",
+    "graph",
+    "lab_engagement",
+    "lab_leverage",
+    "pathways",
+    "value_chain",
+    "value_chain_sizes"
    ]
   },
   {
@@ -1129,16 +1187,10 @@
    ]
   },
   {
-   "site": "news.bloomberglaw.com",
+   "site": "news.google.com",
    "pages": 4,
    "files": [
-    "causality",
-    "companies",
-    "graph",
-    "inventory",
-    "network",
-    "proposals",
-    "value_chain"
+    "status_evidence"
    ]
   },
   {
@@ -1179,17 +1231,6 @@
     "lab",
     "regulators",
     "sim_params"
-   ]
-  },
-  {
-   "site": "osc.ny.gov",
-   "pages": 4,
-   "files": [
-    "causality",
-    "graph",
-    "instruments",
-    "inventory",
-    "people"
    ]
   },
   {
@@ -1295,6 +1336,16 @@
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "about.fb.com",
+   "pages": 3,
+   "files": [
+    "causality",
+    "graph",
+    "lab_engagement",
+    "stakeholders"
    ]
   },
   {
@@ -1460,11 +1511,15 @@
    ]
   },
   {
-   "site": "comptroller.nyc.gov",
+   "site": "cnbc.com",
    "pages": 3,
    "files": [
     "graph",
-    "people"
+    "lab_engagement",
+    "lab_leverage",
+    "pathways",
+    "value_chain",
+    "value_chain_amounts"
    ]
   },
   {
@@ -1603,18 +1658,6 @@
    "files": [
     "forecast-questions",
     "predictions"
-   ]
-  },
-  {
-   "site": "group.softbank",
-   "pages": 3,
-   "files": [
-    "companies",
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "value_chain",
-    "value_chain_sizes"
    ]
   },
   {
@@ -2049,15 +2092,6 @@
    ]
   },
   {
-   "site": "about.fb.com",
-   "pages": 2,
-   "files": [
-    "causality",
-    "graph",
-    "stakeholders"
-   ]
-  },
-  {
    "site": "accesstomedicinefoundation.org",
    "pages": 2,
    "files": [
@@ -2198,12 +2232,29 @@
    ]
   },
   {
+   "site": "apps.oregon.gov",
+   "pages": 2,
+   "files": [
+    "effect_asks",
+    "lab_engagement"
+   ]
+  },
+  {
    "site": "asiareengage.com",
    "pages": 2,
    "files": [
     "graph",
     "network",
     "people"
+   ]
+  },
+  {
+   "site": "asml.com",
+   "pages": 2,
+   "files": [
+    "graph",
+    "lab_engagement",
+    "pathways"
    ]
   },
   {
@@ -2420,17 +2471,6 @@
     "graph",
     "network",
     "people"
-   ]
-  },
-  {
-   "site": "cnbc.com",
-   "pages": 2,
-   "files": [
-    "graph",
-    "lab_leverage",
-    "pathways",
-    "value_chain",
-    "value_chain_amounts"
    ]
   },
   {
@@ -3409,6 +3449,26 @@
    ]
   },
   {
+   "site": "oracle.com",
+   "pages": 2,
+   "files": [
+    "graph",
+    "lab_footprint",
+    "lab_portfolio",
+    "value_chain",
+    "value_chain_ties"
+   ]
+  },
+  {
+   "site": "oregon.gov",
+   "pages": 2,
+   "files": [
+    "graph",
+    "lab_engagement",
+    "regulators"
+   ]
+  },
+  {
    "site": "otpp.com",
    "pages": 2,
    "files": [
@@ -3533,6 +3593,16 @@
    ]
   },
   {
+   "site": "research.meta.ai",
+   "pages": 2,
+   "files": [
+    "instruments",
+    "inventory",
+    "lab_engagement",
+    "scorecard"
+   ]
+  },
+  {
    "site": "riacanada.ca",
    "pages": 2,
    "files": [
@@ -3619,6 +3689,14 @@
    ]
   },
   {
+   "site": "southerncompany.com",
+   "pages": 2,
+   "files": [
+    "lab_footprint",
+    "lab_portfolio"
+   ]
+  },
+  {
    "site": "ssga.com",
    "pages": 2,
    "files": [
@@ -3649,7 +3727,27 @@
    "pages": 2,
    "files": [
     "effect_asks",
+    "lab_footprint",
+    "lab_portfolio",
     "scorecard"
+   ]
+  },
+  {
+   "site": "sustainability.atmeta.com",
+   "pages": 2,
+   "files": [
+    "effect_asks",
+    "lab_footprint",
+    "lab_portfolio"
+   ]
+  },
+  {
+   "site": "sustainability.google",
+   "pages": 2,
+   "files": [
+    "ai_effects",
+    "lab_footprint",
+    "lab_portfolio"
    ]
   },
   {
@@ -4082,13 +4180,6 @@
    ]
   },
   {
-   "site": "apps.oregon.gov",
-   "pages": 1,
-   "files": [
-    "effect_asks"
-   ]
-  },
-  {
    "site": "arageek.com",
    "pages": 1,
    "files": [
@@ -4107,14 +4198,6 @@
    "pages": 1,
    "files": [
     "instruments"
-   ]
-  },
-  {
-   "site": "asml.com",
-   "pages": 1,
-   "files": [
-    "graph",
-    "pathways"
    ]
   },
   {
@@ -5230,6 +5313,14 @@
    ]
   },
   {
+   "site": "go2.digitalrealty.com",
+   "pages": 1,
+   "files": [
+    "lab_footprint",
+    "lab_portfolio"
+   ]
+  },
+  {
    "site": "google.com",
    "pages": 1,
    "files": [
@@ -5499,6 +5590,13 @@
    "files": [
     "instruments",
     "inventory"
+   ]
+  },
+  {
+   "site": "investing.com",
+   "pages": 1,
+   "files": [
+    "lab_engagement"
    ]
   },
   {
@@ -5924,6 +6022,13 @@
    ]
   },
   {
+   "site": "marylandcomptroller.gov",
+   "pages": 1,
+   "files": [
+    "lab_engagement"
+   ]
+  },
+  {
    "site": "medac.qc.ca",
    "pages": 1,
    "files": [
@@ -5988,6 +6093,13 @@
    "files": [
     "graph",
     "regulators"
+   ]
+  },
+  {
+   "site": "mix929.com",
+   "pages": 1,
+   "files": [
+    "lab_engagement"
    ]
   },
   {
@@ -6332,23 +6444,6 @@
    ]
   },
   {
-   "site": "oracle.com",
-   "pages": 1,
-   "files": [
-    "graph",
-    "value_chain",
-    "value_chain_ties"
-   ]
-  },
-  {
-   "site": "oregon.gov",
-   "pages": 1,
-   "files": [
-    "graph",
-    "regulators"
-   ]
-  },
-  {
    "site": "oregon.public.law",
    "pages": 1,
    "files": [
@@ -6577,15 +6672,6 @@
    ]
   },
   {
-   "site": "research.meta.ai",
-   "pages": 1,
-   "files": [
-    "instruments",
-    "inventory",
-    "scorecard"
-   ]
-  },
-  {
    "site": "resources.rework.com",
    "pages": 1,
    "files": [
@@ -6769,6 +6855,13 @@
    ]
   },
   {
+   "site": "semafor.com",
+   "pages": 1,
+   "files": [
+    "lab_engagement"
+   ]
+  },
+  {
    "site": "seyfarth.com",
    "pages": 1,
    "files": [
@@ -6924,6 +7017,13 @@
    ]
   },
   {
+   "site": "static1.squarespace.com",
+   "pages": 1,
+   "files": [
+    "lab_engagement"
+   ]
+  },
+  {
    "site": "stepstonegroup.com",
    "pages": 1,
    "files": [
@@ -6949,20 +7049,6 @@
   },
   {
    "site": "superintelligence-statement.org",
-   "pages": 1,
-   "files": [
-    "ai_effects"
-   ]
-  },
-  {
-   "site": "sustainability.atmeta.com",
-   "pages": 1,
-   "files": [
-    "effect_asks"
-   ]
-  },
-  {
-   "site": "sustainability.google",
    "pages": 1,
    "files": [
     "ai_effects"
@@ -7457,7 +7543,7 @@
    ]
   }
  ],
- "total_pages": 2554,
+ "total_pages": 2603,
  "discovery": [
   {
    "name": "Timeline of AI policy (Timelines Wiki)",
