@@ -459,13 +459,14 @@
     probe.remove();
   }
 
-  // The trace buttons only act on a selected event, so they are greyed out until one is picked (owner, 2026-12-14:
-  // "When I'm clicking through consequences versus antecedents, nothing's changing").
-  function syncTrace() {
-    const on = !!C.selected;
-    document.querySelectorAll("#tab-causality [data-mode]").forEach((b) => { b.disabled = !on; });
-    const h = document.getElementById("cz-trace-hint");
-    if (h) h.hidden = on;
+  // The trace buttons work at any time (user feedback, 2026-12-15: "why does this section ... not work", and no
+  // "Pick an event on the map first" hint). With no event picked, a click traces the most connected event shown.
+  function syncTrace() {}
+  function hubEvent() {
+    const shown = C.nodeSel ? C.nodeSel.data() : C.events;
+    const deg = new Map();
+    C.links.forEach((l) => { deg.set(l.from, (deg.get(l.from) || 0) + 1); deg.set(l.to, (deg.get(l.to) || 0) + 1); });
+    return shown.reduce((best, e) => ((deg.get(e.id) || 0) > (deg.get(best?.id) || 0) ? e : best), null)?.id || null;
   }
   function clearSelection() {
     if (!C.selected) return;
@@ -546,7 +547,6 @@
           <button type="button" data-mode="causes" aria-pressed="false">Antecedents only</button>
           <button type="button" data-mode="effects" aria-pressed="false">Consequences only</button>
         </div>
-        <span class="cz-trace-hint" id="cz-trace-hint">Pick an event on the map first</span>
         ${regions.length ? `<select id="cz-region" aria-label="Region"><option value="">All regions (${C.events.length})</option>${regions.map((r) => `<option value="${esc(r)}">${esc(r)} (${count((e) => e.region === r)})</option>`).join("")}</select>` : ""}
         <select id="cz-layer" aria-label="Actors shown">${LAYERS.map(([v, l]) => `<option value="${v}">${esc(l)}${v ? ` (${layerSet(v).size})` : ""}</option>`).join("")}</select>
         <select id="cz-juris" aria-label="Jurisdiction"></select>
@@ -581,7 +581,11 @@
     el.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => {
       C.mode = b.dataset.mode;
       el.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-      if (C.selected) select(C.selected);
+      const id = C.selected || hubEvent();
+      if (!id) return;
+      const first = !C.selected;
+      select(id);
+      if (first) document.getElementById("cz-graph").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }));
     syncTrace();
     const fillJuris = () => {

@@ -680,6 +680,7 @@
       <div class="net-tools">
         <button type="button" class="tool" id="net-hold-btn" aria-expanded="false" aria-controls="net-hold">Your portfolio</button>
         <button type="button" class="tool" id="net-gaps" aria-pressed="false">Show asks not yet filed</button>
+        <button type="button" class="tool leg-all" id="net-all" data-all="1">Show all <span aria-hidden="true">↺</span></button>
       </div>
       <div id="net-hold" class="net-hold port" hidden>
         <h4 class="port-h">Your portfolio</h4>
@@ -957,8 +958,7 @@
     };
     const rank = (k) => { const c = hsl(nodeColor(k)); return c.s < 0.35 ? 1000 + c.h : c.h; };
     kinds.sort((a, b) => rank(a) - rank(b) || kindLabel(a).localeCompare(kindLabel(b)));
-    document.getElementById("net-legend").innerHTML = `<button type="button" class="tool leg-all" data-all="1">Show all <span aria-hidden="true">↺</span></button>` +
-      kinds.map((k) => chip("data-kind", k, kindState(k), nodeColor(k), kindLabel(k))).join("");
+    document.getElementById("net-legend").innerHTML = kinds.map((k) => chip("data-kind", k, kindState(k), nodeColor(k), kindLabel(k))).join("");
   }
 
   // One plain line: how much is shown, and what node size means. Recomputed when layers change.
@@ -2791,7 +2791,9 @@
     // A key click repaints at once. Highlighting only restyles; showing or hiding a type also re-runs the layout,
     // which starts after the click has painted and runs in slices (tickSliced).
     const relayoutAfterPaint = () => requestAnimationFrame(() => setTimeout(regroup, 0));
-    document.getElementById("net-legend").addEventListener("click", (e) => {
+    // "Show all" sits in the tools row beside Your portfolio (user feedback, 2026-12-15), the type chips on the row
+    // below; both go through the same handler.
+    const legendClick = (e) => {
       const all = e.target.closest("[data-all]");
       const b = e.target.closest(".leg");
       const before = visKey();
@@ -2814,7 +2816,9 @@
       document.getElementById("net-lens-status").textContent = `${msg} ${c.shown} of ${c.total} organizations, people, proposals and companies shown${c.extra}.`;
       refresh();
       if (visKey() !== before) relayoutAfterPaint();
-    });
+    };
+    document.getElementById("net-legend").addEventListener("click", legendClick);
+    document.getElementById("net-all").addEventListener("click", legendClick);
     // Proposal categories (when colour by category is on): the same toggle, only and show-all controls.
     document.getElementById("net-catkey").addEventListener("click", (e) => {
       const all = e.target.closest("[data-cat-all]");
@@ -2869,7 +2873,7 @@
     set("net-topic", "", "change");
     set("net-year", "", "change");
     if (state.upto) { stopPlay(); scrubTo(yearRange()[1], () => { applyStyles(); intro(); }, false); scrubSync(); }
-    if (state.hiddenKinds.size || (state.litKinds && state.litKinds.size)) { const all = document.querySelector("#net-legend [data-all]"); if (all) all.click(); }
+    if (state.hiddenKinds.size || (state.litKinds && state.litKinds.size)) { const all = document.getElementById("net-all"); if (all) all.click(); }
     if ((state.hiddenCats && state.hiddenCats.size) || (state.litCats && state.litCats.size)) { const cat = document.querySelector("[data-cat-all]"); if (cat) cat.click(); }
     const ps = document.querySelector('#net-pstatus [data-pstatus="all"]'); if (ps && ps.getAttribute("aria-pressed") !== "true") ps.click();
     const gv = document.querySelector('#tab-network .seg [data-view="graph"]'); if (gv && state.view !== "graph") gv.click();

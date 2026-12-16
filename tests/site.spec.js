@@ -86,7 +86,7 @@ test("Risks of AI boxes pack into level columns, and the support chart spans the
   // The columns end as close together as any split of the boxes allows (the closest split depends on the boxes'
   // heights, which change with their titles; 2026-12-14 the larger titles made 76 px the best possible).
   if (wide) {
-    const h = await page.evaluate(() => [...document.querySelectorAll(".tp-card")].map((c) => c.offsetHeight + 16));
+    const h = await page.evaluate(() => [...document.querySelectorAll(".tp-card")].map((c) => c.offsetHeight + 28)); // box plus the 28 px gap
     const all = h.reduce((a, b) => a + b, 0);
     let best = Infinity;
     for (let set = 1; set < 2 ** h.length; set += 2)

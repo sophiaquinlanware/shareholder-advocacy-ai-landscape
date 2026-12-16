@@ -152,7 +152,7 @@ test("key: clicking a type cycles shown, highlighted, crossed off; 'Show all' re
   await chip.click();
   await expect(chip).toHaveAttribute("data-state", "on");
   await chip.click();
-  await page.click("#net-legend [data-all]");
+  await page.click("#net-all");
   await expect(page.locator('#net-legend .leg:not([data-state="on"])')).toHaveCount(0);
 });
 

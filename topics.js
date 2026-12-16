@@ -108,7 +108,7 @@
       const pack = () => {
         // Three columns on a wide frame (user feedback, 2026-12-15: "three boxes across to match the wideness of the
         // other pages"), two on a laptop, one on a phone.
-        const w = grid.clientWidth, want = w >= 1380 ? 3 : w >= 936 ? 2 : 1;
+        const w = grid.clientWidth, want = w >= 1300 ? 3 : w >= 936 ? 2 : 1;
         if (!w || want === nCols) return;
         nCols = want;
         const cols = Array.from({ length: want }, () => Object.assign(document.createElement("div"), { className: "tp-col" }));
@@ -117,7 +117,7 @@
         if (want === 1) return;
         // Of every way to deal the boxes into columns (the first box stays top left), the one whose tallest column is
         // shortest; ties go to the split whose columns end closest together. 7 boxes: at most 3^6 = 729 splits.
-        const h = cards.map((c) => c.offsetHeight + 16);
+        const h = cards.map((c) => c.offsetHeight + 28);
         let best = null, bestKey = [Infinity, Infinity];
         const n = want ** (cards.length - 1);
         for (let code = 0; code < n; code++) {
