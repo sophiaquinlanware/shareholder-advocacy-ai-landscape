@@ -46,9 +46,9 @@ FAMILIES = {
     "Praxis": ["Praxis Mutual Funds"],
     # The largest holders after BlackRock and Vanguard, whose votes most often decide a result (owner, 2026-12-15,
     # after Trillium pointed to N-PX as the way to see who voted for a proposal). By fund ticker, since brand and
-    # trust names differ: SPDR Series Trust by name (the SPDR S&P 500 ETF itself is a unit trust and files no N-PX),
+    # trust names differ: SPDR Series Trust by its SEC filer number, 1064642, which neither its name nor a ticker finds (the SPDR S&P 500 ETF itself is a unit trust and files no N-PX),
     # Fidelity 500 Index and Contrafund, American Funds' three largest, JPMorgan Equity Premium Income and Large Cap Growth.
-    "State Street (SPDR)": ["SPDR Series Trust"],
+    "State Street (SPDR)": ["cik:1064642"],
     "Fidelity": ["ticker:FXAIX", "ticker:FCNTX"],
     "Capital Group (American Funds)": ["ticker:AGTHX", "ticker:AWSHX", "ticker:AIVSX"],
     "JPMorgan": ["ticker:JEPI", "ticker:SEEGX"],
@@ -106,6 +106,8 @@ def find_ciks(name):
     """A trust by name (SEC company search), or "ticker:XXXX" to find the trust behind a fund ticker
     using the SEC's mutual fund ticker file (more reliable when trust names differ from brand names)."""
     global _MF
+    if name.startswith("cik:"):  # an SEC filer number, when neither the name nor a ticker finds the trust
+        return [int(name.split(":", 1)[1])]
     if name.startswith("ticker:"):
         if _MF is None:
             _MF = json.loads(get("https://www.sec.gov/files/company_tickers_mf.json"))
