@@ -32,6 +32,6 @@ test("a refile at a dual-class company shows a floor in Scenario modelling, neve
   const q1 = page.locator("#sim-h-q1").locator("..");
   await expect(q1).toContainText("Dual-class control");
   const text = await q1.innerText();
-  const m = /was at least (\d+)%/.exec(text);
+  const m = /was at least ([\d.]+)%/.exec(text);
   expect(m && +m[1]).toBeLessThanOrEqual(100);
 });
