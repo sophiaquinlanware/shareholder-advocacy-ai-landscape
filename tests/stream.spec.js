@@ -67,7 +67,7 @@ test("value chain: picking a company marks its sellers and buyers, and the table
   await expect(first).toContainText("Broadcom");
   await expect(first).toContainText("50%");
   await page.locator('[data-psort="holders"]').click();
-  await expect(first).toContainText("Votes are spread out");
+  await expect(first).toContainText("No one controls the vote");
   await page.locator("#vc-power-all").click();
   await expect(page.locator("#vc-power-t")).toContainText("held by Anthropic's seven co-founders");
   await expect(page.locator("#vc-power-t")).not.toContainText("insiders");
