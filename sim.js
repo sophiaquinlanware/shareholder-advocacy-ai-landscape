@@ -115,6 +115,13 @@
     return { count, bar: P.thresholds.values[Math.min(count, P.thresholds.values.length - 1)] };
   }
 
+  // An ask no one has filed yet (the planner's "ask-new-*" asks) has no record: add an empty one at every company, so
+  // the model plays it as a first filing everywhere instead of reporting the company as not modelled.
+  function ensureAsk(ask) {
+    if (!ask || !S.M || S.M.cells.has(`${S.M.cos[0].ticker}|${ask}`)) return;
+    S.M.cos.forEach((c) => S.M.cells.set(`${c.ticker}|${ask}`, { co: c.ticker, ask, votes: [], filed: new Set(), pending: [], critical: false, allCritical: false }));
+  }
+
   // The first season a refile is allowed: the next one unless the rule blocks it (then the season the block ends).
   function openSeason(co, ask) {
     const cell = S.M.cells.get(`${co}|${ask}`);
@@ -244,7 +251,7 @@
     const ctl = (F.control || {})[t];
     if (!ctl || !r.last) return "";
     const floor = Math.min(100, r.last.support / (1 - ctl.pct / 100));
-    return `<p class="ticker"><strong>Dual-class control:</strong> ${esc(ctl.who)}, ${pct(ctl.pct, ctl.pct % 1 ? 1 : 0)} of voting power${ctl.source_url ? ` <a class="src" href="${esc(ctl.source_url)}" target="_blank" rel="noopener">[company]</a>` : ""}. Using that figure from this site's current company record at the ${esc(r.last.season)} vote: if those votes were all cast against, support among all other votes cast was at least ${pct(floor, 0)}.</p>`;
+    return `<p class="ticker"><strong>Dual-class control:</strong> ${esc(ctl.who)}, ${pct(ctl.pct, ctl.pct % 1 ? 1 : 0)} of voting power${ctl.source_url ? ` <a class="src" href="${esc(ctl.source_url)}" target="_blank" rel="noopener">[company]</a>` : ""}. Using that figure from this site's current company record at the ${esc(r.last.season)} vote: if those votes were all cast against, support among all other votes cast was at least ${pct(Math.floor(floor * 10) / 10, 1)}.</p>`;
   }
   function q1(plan, t) {
     const r = rangeFor(t, plan.ask);
@@ -312,7 +319,7 @@
     const head = window.figHead ? window.figHead(`Recorded votes on ${askOf(plan.ask).label}, ${seasons[0]}–${seasons.at(-1)}`, `Percent of votes cast for ÷ (for + against), ${plural(list.length, "vote")} at ${plural(new Set(list.map((v) => v.co)).size, "company", "companies")}; the highest per company and season; filers critical of ESG left out.`) : "";
     const key = `<div class="chart-key sim-key"><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/></svg> ${esc(nameOf(plan))}</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="5" fill="var(--blue-mid)"/></svg> Other companies</span><span><svg width="22" height="12" aria-hidden="true"><line x1="0" x2="22" y1="6" y2="6" stroke="var(--ink-soft)" stroke-dasharray="4 4"/></svg> 5%, 15%, 25% bars</span></div>`;
     return `<section class="pl-card pl-wide sim-q" aria-labelledby="sim-h-q2"><h3 id="sim-h-q2"><span class="sim-qn">2</span>What did this ask get at other companies?</h3>
-      <p>Lowest ${pct(Math.min(...sup), 1)}, median ${pct(median(sup), 1)}, highest ${pct(Math.max(...sup), 1)}. ${sup.filter((s) => s >= 15).length} of ${sup.length} reached 15%.</p>
+      <p>Lowest ${pct(Math.min(...sup), 1)}, median ${pct(median(sup), 1)}, highest ${pct(Math.max(...sup), 1)}. ${sup.filter((s) => s >= 15).length} of ${sup.length} reached 15%.${!F.latest[`${t}|${plan.ask}`] && (F.ask_votes[plan.ask] || []).length !== sup.length ? ` Question 1 starts from all ${(F.ask_votes[plan.ask] || []).length} recorded votes on this ask (median ${pct(median(F.ask_votes[plan.ask]), 1)}), as its backtest did; this chart keeps the highest vote per company and season.` : ""}</p>
       <figure class="card chart-card fig">${head}${key}<div class="chart-scroll">${svg}</div>${window.figSource ? window.figSource("8-K vote results (data/forecast.json, from data/proposals.json);") : ""}</figure>
       <details><summary>The same votes as a table</summary><div class="table-wrap"><table><thead><tr><th scope="col">Company</th><th scope="col">Season</th><th scope="col">Support</th><th scope="col">Source</th></tr></thead><tbody>${list.slice().reverse().map((v) => `<tr><td>${esc(v.co)}</td><td>${v.season}</td><td class="num">${pct(v.support, 1)}</td><td>${link(v.source_url, "8-K")}</td></tr>`).join("")}</tbody></table></div></details>
       <p class="ticker">The record, not a model.</p></section>`;
@@ -335,7 +342,7 @@
     const body = rows.map((r) => `<tr><th scope="row">${esc(r.f)}</th><td>${bar(100 * r.rate, "sim-bar-for")} FOR on ${r.v.for} of ${r.v.n}</td><td>${r.h ? `${bar((100 * r.h.ownership_pct) / maxStake, "sim-bar-own")} ${pct(r.h.ownership_pct, 2)}${link(r.h.source_url, "13F")}` : "<span class=\"ticker\">no 13F stake on file</span>"}</td></tr>`).join("")
       + others.map((h) => `<tr><th scope="row">${esc(D.investors.get(h.investor) || orgName(h.investor))}</th><td><span class="ticker">no Form N-PX record on this site</span></td><td>${bar((100 * h.ownership_pct) / maxStake, "sim-bar-own")} ${pct(h.ownership_pct, 2)}${link(h.source_url, h.pct_basis && /13F/.test(h.pct_basis) ? "13F" : "holdings")}</td></tr>`).join("");
     return `<section class="pl-card pl-wide sim-q" aria-labelledby="sim-h-q3"><h3 id="sim-h-q3"><span class="sim-qn">3</span>How did the big fund families vote on this ask, and how much of ${esc(nameOf(plan))} do they hold?</h3>
-      ${rows.length || others.length ? `<p>${rows.length ? `Families whose funds voted FOR this ask every time hold ${pct(always, 1)} of ${esc(nameOf(plan))}'s shares; families that never did hold ${pct(never, 1)}.` : "No Form N-PX record on this ask in this site's records."} Shares held are not votes cast, and support is counted over votes cast, so this is a sense of scale, not a vote count.</p>
+      ${rows.length || others.length ? `<p>${rows.length ? `${rows.some((r) => r.h && r.rate === 1) ? `Families whose funds voted FOR this ask every time hold ${pct(always, always > 0 && always < 0.1 ? 2 : 1)} of ${esc(nameOf(plan))}'s shares` : `No family whose funds voted FOR this ask every time has a 13F stake in ${esc(nameOf(plan))} on file`}; ${rows.some((r) => r.h && r.rate === 0) ? `families that never did hold ${pct(never, never > 0 && never < 0.1 ? 2 : 1)}` : "no family that never did has one on file"}.` : "No Form N-PX record on this ask in this site's records."} Shares held are not votes cast, and support is counted over votes cast, so this is a sense of scale, not a vote count.</p>
       <figure class="card chart-card fig">${window.figHead ? window.figHead(`Fund families on ${askOf(plan.ask).label}, and their stakes in ${nameOf(plan)}`, "Left: proposals on this ask their funds voted FOR (Form N-PX, July 2023 to June 2026). Right: shares held over shares outstanding (13F, latest quarter).") : ""}
         <div class="table-wrap"><table class="sim-fam"><thead><tr><th scope="col">Family or manager</th><th scope="col">Votes on this ask</th><th scope="col">Stake in ${esc(nameOf(plan))}</th></tr></thead><tbody>${body}</tbody></table></div>
         ${window.figSource ? window.figSource("SEC Form N-PX (data/fund_votes.json) and Form 13F (data/holdings.json);") : ""}</figure>
@@ -390,7 +397,7 @@
     const c0 = res[0].states[last].commit / res[0].runs, c1 = res[1].states[last].commit / res[1].runs;
     const B = P.backtest;
     return `<section class="pl-card pl-wide sim-q" aria-labelledby="sim-h-q5"><h3 id="sim-h-q5"><span class="sim-qn">5</span>If you keep filing, where does it end in three seasons, and what does a coalition change?</h3>
-      <p>Filing every season from ${S.M.firstSeason.get(t)}: the company has committed by ${last} in <strong>${share(c0)}</strong> of runs on your own, and <strong>${share(c1)}</strong> leading a coalition.</p>
+      <p>${openSeason(t, plan.ask) > S.M.firstSeason.get(t) ? `A refile can be excluded until ${openSeason(t, plan.ask)} (Rule 14a-8(i)(12)), so ${openSeason(t, plan.ask) > last ? `every season to ${last} shows it blocked` : `filing starts in ${openSeason(t, plan.ask)}`}` : `Filing every season from ${S.M.firstSeason.get(t)}`}: the company has committed by ${last} in <strong>${share(c0)}</strong> of runs on your own, and <strong>${share(c1)}</strong> leading a coalition.</p>
       <figure class="card chart-card fig">${window.figHead ? window.figHead(`Simulated proposal outcomes by season, ${nameOf(plan)}, ${askOf(plan.ask).label}, ${seasons[0]}–${last}`, `Share of ${scen.runs} runs of this site's agent-based model in each state, on your own and leading a coalition.`) : ""}
         <div class="chart-key sim-key">${STATES.map(([k, l]) => `<span><i class="sim-swatch sim-st-${k}" aria-hidden="true"></i> ${esc(l)}</span>`).join("")}</div>
         <div class="sim-paths"><div><p class="sim-path-h">On your own</p>${bars(res[0])}</div><div><p class="sim-path-h">Leading a coalition (×${scen.leadMult} on the chance of a commitment, an assumption)</p>${bars(res[1])}</div></div>
@@ -488,6 +495,7 @@
     const box = el.querySelector("#sim-list");
     const list = plansShown();
     box.innerHTML = list.length ? `<div class="sim-cards">${list.map((p) => {
+      ensureAsk(p.ask);
       const t = tickerOf(p), last = t ? F.latest[`${t}|${p.ask}`] : null;
       const on = S.open && keyOf(S.open) === keyOf(p);
       const has = t && S.M.cells.has(`${t}|${p.ask}`), open1 = has ? openSeason(t, p.ask) : S.M.last + 1;
@@ -532,18 +540,29 @@
     try { sessionStorage.removeItem("sim-open"); } catch (e) { /* not kept */ }
     el.querySelector("#sim-test").innerHTML = "";
   }
+  // The escalation step chosen for this plan in Plan an engagement (planner-docs.js), and what these tests cover of it.
+  function stepNote(p) {
+    const id = window.WORK ? window.WORK.of(p).rung : "";
+    const label = (window.ESCALATION_STEPS || {})[id];
+    if (!label) return "";
+    const what = id === "prop" ? "Questions 1 to 5 test that filing."
+      : id === "coal" ? "Questions 1 to 5 test a filing; question 5 compares filing on your own with leading a coalition."
+        : "Questions 1 to 5 test a filed proposal on this ask; this step leaves too little public record to test on its own.";
+    return `<p class="ticker sim-step">Step chosen in your plan: <strong>${esc(label)}</strong>. ${what} <a href="?plan=${esc(codeOf(p))}#planner">Change it</a></p>`;
+  }
   function openPlan(p, scroll) {
     if (!p) return;
     S.open = { co: p.co, ask: p.ask, mine: p.mine || "" };
     drawList();
     const t = tickerOf(p);
+    ensureAsk(p.ask);
     const box = el.querySelector("#sim-test");
     const back = `?plan=${esc(codeOf(p))}#planner`;
     if (!t || !(P.companies || []).some((c) => c.ticker === t)) {
       box.innerHTML = `<section class="pl-card pl-wide"><h3 id="sim-h-test" tabindex="-1">Testing: ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)}</h3><p>These tests cover US-listed companies under the SEC's proposal rule. ${esc(nameOf(p))} is not one, so there is nothing to test here. <a href="${back}">Back to the plan</a>.</p></section>`;
     } else {
       const f = facts(p, t);
-      box.innerHTML = `<div class="sim-test-head"><h3 id="sim-h-test" tabindex="-1">Testing: ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)}${p.mine ? ` <span class="ticker">for ${esc(orgName(p.mine))}</span>` : ""}</h3></div>
+      box.innerHTML = `<div class="sim-test-head"><h3 id="sim-h-test" tabindex="-1">Testing: ${esc(nameOf(p))}, ${esc(askOf(p.ask).label)}${p.mine ? ` <span class="ticker">for ${esc(orgName(p.mine))}</span>` : ""}</h3></div>${stepNote(p)}
         ${q1(p, t)}${q2(p, t)}${q3(p, t)}${q4(p, t)}${q5(p, t)}
         <section class="pl-card pl-wide sim-q" aria-labelledby="sim-h-rp"><h3 id="sim-h-rp"><span class="sim-qn">6</span>What might the actors say to each other? An agent role-play</h3>
           <p>Each actor gets a brief with only its own records from this site, for this plan. Run them in Claude: the round table plays every actor as a separate agent through one season. Opens claude.ai in a new tab with the brief filled in; you send it there. No key is stored on this site.</p>

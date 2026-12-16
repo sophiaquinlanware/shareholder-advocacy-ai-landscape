@@ -415,7 +415,7 @@ ${postFields()}
       const seat = e.target.closest("[data-seat]");
       if (seat) {
         const all = mine.get();
-        const made = new Date().toISOString().slice(0, 10);
+        const made = window.LOCAL_DAY ? window.LOCAL_DAY() : new Date().toISOString().slice(0, 10);
         let copied = 0, kept = 0;
         for (const q of Q.questions) for (const x of q.scenarios || []) {
           if (x.seat !== seat.dataset.seat || q.resolved != null || isClosed(q)) continue;
@@ -450,7 +450,7 @@ ${postFields()}
       if (!b) return;
       const c = b.closest(".bd-card");
       const all = mine.get();
-      all[c.dataset.q] = { p: +c.querySelector('input[type="range"]').value / 100, made: new Date().toISOString().slice(0, 10) };
+      all[c.dataset.q] = { p: +c.querySelector('input[type="range"]').value / 100, made: window.LOCAL_DAY ? window.LOCAL_DAY() : new Date().toISOString().slice(0, 10) };
       mine.set(all);
       M = all;
       const q = Q.questions.find((x) => x.id === c.dataset.q);

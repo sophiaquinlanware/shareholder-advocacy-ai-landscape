@@ -195,3 +195,33 @@ test("a plan with no precedent can be tested, from the median of all AI votes", 
   await expect(page.locator("#sim-test")).toContainText("this ask has no recorded vote");
   await expect(page.locator("#sim-test")).not.toContainText("ask-new-");
 });
+
+// Five test engagements for Trillium (2026-12-15) turned these up; each test keeps one fixed.
+test("an ask no one has filed runs question 5 at a US company, as a first filing", async ({ page }) => {
+  await seedPlans(page, [{ co: "microsoft", ask: "ask-new-incident-reporting", mine: "trillium", saved: "2026-12-15" }]);
+  await open(page, "/index.html#simulate");
+  await page.locator("#sim-list [data-test]").first().click();
+  const q5 = page.locator("#sim-h-q5").locator("xpath=..");
+  await expect(q5).not.toContainText("Not modelled for");
+  await expect(q5.locator(".sim-path-bar")).toHaveCount(6);
+});
+
+test("the test names the step chosen in the plan, and a blocked refile says why question 5 is empty", async ({ page }) => {
+  await seedPlans(page, [{ co: "alphabet", ask: "ask-dc-climate-energy", mine: "trillium", saved: "2026-12-15" }]);
+  await page.evaluate(() => localStorage.setItem("planner-work-v1", JSON.stringify({ plans: { "alphabet~ask-dc-climate-energy": { rung: "vote" } } })));
+  await open(page, "/index.html#simulate");
+  await page.locator("#sim-list [data-test]").first().click();
+  await expect(page.locator(".sim-step")).toContainText("Votes against directors");
+  await expect(page.locator("#sim-h-q5").locator("xpath=..")).toContainText("A refile can be excluded until 2030");
+  // "At least" is rounded down: 7.35% over the 47.3% of voting power the founders do not hold is 15.54%, not 16%.
+  await expect(page.locator("#sim-test")).toContainText("was at least 15.5%");
+});
+
+test("saved dates are the visitor's own day, and document notes run in reading order", async ({ page }) => {
+  await open(page, "/index.html?plan=nvidia~ask-customer-due-diligence~trillium#planner");
+  expect(await page.evaluate(() => window.LOCAL_DAY(new Date(2026, 11, 15, 23, 30)))).toBe("2026-12-15");
+  await page.locator('input[name="pd-rung"][value="coal"]').check();
+  const nums = await page.locator("#pd-sheet sup.pd-cite").allInnerTexts();
+  const seen = [...new Set(nums.map((n) => +n.replace(/\D/g, "")))];
+  expect(seen).toEqual(seen.map((_, i) => i + 1));
+});
