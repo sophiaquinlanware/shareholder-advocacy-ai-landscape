@@ -355,6 +355,7 @@ Loading an investor's holdings marks that investor's node in the network. It get
 - **Clicked tabs (owner, 2026-12-14):** a clicked tab shows only the selected look (blue top line); keyboard focus underlines the label instead of drawing a box.
 - **Masthead (owner, 2026-12-14):** the title alone; the tagline and "SEC filings checked" line are gone (Principles says what the site is for, and every page's foot lists when each dataset was last checked). The faint foothills are 60% of their old height, about the height of the "Ask the site's data" bar, and the mesh keeps only the nine drag points on the main mountain: no foothill dots or lines.
 - **Section tabs (owner, 2026-12-14):** a clicked section tab shows its underline only, no box.
+- **Value chain details panel side (owner, 2026-12-15):** "if you click on things far to the right, the popups are on the left, and vice versa, so that the pop-up never covers the node." A company in the right half of the chart opens its panel on the left, and the band gives up its left edge instead of its right; a company in the left half keeps the panel on the right. The chart scrolls to its far end on the company's side. Phones keep the sheet along the bottom.
 
 ## Visual lab: portfolio overlay (2026-12-14)
 

@@ -313,12 +313,26 @@
   function closeSide() {
     const panel = document.getElementById("vc-panel");
     if (!panel || !panel.classList.contains("vc-side")) return;
-    panel.classList.remove("vc-side", "vc-lit");
-    document.body.classList.remove("vc-side-open");
+    panel.classList.remove("vc-side", "vc-side-left", "vc-lit");
+    document.body.classList.remove("vc-side-open", "vc-side-left");
     panel.innerHTML = `<p class="status-note">Choose a stage or a company to see what it reaches, the asks made there and who is engaging.</p>`;
     glidedTo = null;
   }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("vc-side-open")) { trace(null); closeSide(); } });
+  // The panel's top lines up with the top of the map (owner, 2026-12-15: "box top of the pop up should be at
+  // the height of the top of the visual graph"), and stops under the sticky tab bar once the map scrolls up.
+  // Screen pixels are divided by the wide-screen zoom on :root, because the panel's top is in page pixels.
+  function placeSide() {
+    const panel = document.getElementById("vc-panel"), band = document.querySelector("#tab-value-chain .vc-band");
+    if (!panel || !band || !panel.classList.contains("vc-side")) return;
+    const z = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    const floor = (Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar-h")) || 0) + 8;
+    panel.style.setProperty("--vc-side-top", `${Math.max(floor, Math.round(band.getBoundingClientRect().top / z))}px`);
+  }
+  let placing = false;
+  const placeSoon = () => { if (placing || !document.body.classList.contains("vc-side-open")) return; placing = true; requestAnimationFrame(() => { placing = false; placeSide(); }); };
+  window.addEventListener("scroll", placeSoon, { passive: true });
+  window.addEventListener("resize", placeSoon);
   function trace(t) {
     S.traced = t;
     if (typeof d3 === "undefined") return;
@@ -409,7 +423,7 @@
   function holderCell(id) {
     const c = CO.get(id) || {}, v = (c.matrix || {})["Voting control"], iv = DEP.vote_holders[id], url = (c.control || {}).url || (v || {}).url;
     if (iv) return `${bar(iv.pct, "vc-bar-in")}<strong>${esc(iv.share)}</strong> of votes held by <strong>${esc(iv.holder)}</strong><span class="fact-d">${esc(iv.how)}. ${iv.pct >= 49 ? "Hardly any shareholder vote passes without them" : "Other shareholders can win a vote, against a large block"}${src(url)}</span>`;
-    if (v && v.level === "open") return `<strong>Votes are spread out</strong><span class="fact-d">No controlling holder, so other shareholders can win a vote${src(url)}</span>`;
+    if (v && v.level === "open") return `<strong>No one controls the vote</strong><span class="fact-d">Voting power is spread across many shareholders, with no single owner or founder holding a majority, so a shareholder proposal can pass if enough of them vote for it${src(url)}</span>`;
     return `<span class="ticker">Not researched here</span>`;
   }
   const holderRank = (id) => { const iv = DEP.vote_holders[id]; return iv ? iv.pct : ((CO.get(id) || {}).matrix || {})["Voting control"] ? 0 : 999; };
@@ -474,8 +488,8 @@
     const ROUTE = { "US proxy rules apply": ["company under US proxy rules", "companies under US proxy rules"], "US-listed foreign issuer": ["US-listed foreign issuer", "US-listed foreign issuers"], private: ["private company", "private companies"] };
     const routesMix = p.shareholder_routes ? Object.entries(p.shareholder_routes).map(([k, n]) => `${n} ${(ROUTE[k] || [k, k])[n === 1 ? 0 : 1]}`).join(", ") : "";
     const panel = document.getElementById("vc-panel");
-    panel.classList.remove("vc-lit", "vc-side");
-    document.body.classList.remove("vc-side-open");
+    panel.classList.remove("vc-lit", "vc-side", "vc-side-left");
+    document.body.classList.remove("vc-side-open", "vc-side-left");
     const capped = (arr, total, what) => (arr && total && arr.length < total ? `<p class="status-note">The ${arr.length} most recent of ${total} ${what}.</p>` : "");
     const drawn = [...new Set(V.ties.flatMap((x) => [x.from, x.to]))].filter((id) => (CO.get(id) || {}).tier === tid).length;
     const ownLabs = tid === "labs" ? " (this tier's own labs included)" : "";
@@ -565,13 +579,28 @@
     const n = traceCompany(id);
     announce(`${c.name || id}: its own ${plural(S.directN || 0, "tie")} drawn in full, orange for who sells to it and blue for who buys from it; ${plural(Math.max(0, n - (S.directN || 0)), "onward tie")} of its suppliers and customers drawn pale, which may not involve ${c.name || id}. Details are in the panel beside the chart; tap empty chart space or press Escape to clear.`);
     const h = document.getElementById("vc-panel-h");
+    // The panel opens on the side away from the company, so the company and its ties stay in view (owner,
+    // 2026-12-15: "if you click on things far to the right, the popups are on the left, and vice versa").
+    // The side comes from the company's place in the whole drawing, which does not move when the band
+    // narrows or scrolls. Phones ignore it: there the panel is a sheet along the bottom.
+    // #vc-flow is the element that scrolls sideways (the band around it only narrows).
+    const sc = document.getElementById("vc-flow"), g =[...document.querySelectorAll("#vc-flow g.vc-co")].find((n) => d3.select(n).datum()[0] === id);
+    const svg = document.querySelector("#vc-flow svg");
+    let left = false;
+    if (g && svg) {
+      const r = g.getBoundingClientRect(), s = svg.getBoundingClientRect();
+      left = r.left + r.width / 2 > s.left + s.width / 2;
+    }
     panel.classList.add("vc-side");
+    panel.classList.toggle("vc-side-left", left);
     document.body.classList.add("vc-side-open");
+    document.body.classList.toggle("vc-side-left", left);
     panel.scrollTop = 0;
-    // Keep the clicked company in view in the narrowed chart.
+    placeSide();
+    // Keep the clicked company in view in the narrowed chart: show the chart's far end on the company's side.
     requestAnimationFrame(() => {
-      const sc = document.querySelector("#tab-value-chain .vc-band"), g = [...document.querySelectorAll("#vc-flow g.vc-co")].find((n) => d3.select(n).datum()[0] === id);
       if (!sc || !g) return;
+      sc.scrollLeft = left ? sc.scrollWidth : 0;
       const r = g.getBoundingClientRect(), b = sc.getBoundingClientRect();
       if (r.left < b.left + 40 || r.right > b.right - 40) sc.scrollLeft += r.left - b.left - b.width / 2;
     });
