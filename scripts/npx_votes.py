@@ -46,9 +46,9 @@ FAMILIES = {
     "Praxis": ["Praxis Mutual Funds"],
     # The largest holders after BlackRock and Vanguard, whose votes most often decide a result (owner, 2026-12-15,
     # after Trillium pointed to N-PX as the way to see who voted for a proposal). By fund ticker, since brand and
-    # trust names differ: SPDR Portfolio S&P 500 (the SPDR S&P 500 ETF itself is a unit trust and files no N-PX),
+    # trust names differ: SPDR Series Trust by name (the SPDR S&P 500 ETF itself is a unit trust and files no N-PX),
     # Fidelity 500 Index and Contrafund, American Funds' three largest, JPMorgan Equity Premium Income and Large Cap Growth.
-    "State Street (SPDR)": ["ticker:SPLG"],
+    "State Street (SPDR)": ["SPDR Series Trust"],
     "Fidelity": ["ticker:FXAIX", "ticker:FCNTX"],
     "Capital Group (American Funds)": ["ticker:AGTHX", "ticker:AWSHX", "ticker:AIVSX"],
     "JPMorgan": ["ticker:JEPI", "ticker:SEEGX"],
