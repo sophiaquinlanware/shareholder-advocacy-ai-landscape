@@ -28,7 +28,7 @@ Principles · AI value chain (Chips to AI products, Routes to labs) · Effects o
 - Stakeholder graph: Show all sits in the grey tools row; the row below is only the colour bubbles.
 - Support over time chart on the dark band, like the governance map. Quiet buttons (Post, Edit plan, Test, Remove) filled in the header mountain's faint blue. Upcoming ballots section titles set apart with a rule and larger type.
 - Value chain panel top aligned with the map (other session, eca5646).
-- **Fund votes for State Street, Fidelity, Capital Group and JPMorgan: pulled, NOT published.** Merged review file in the session scratchpad; REVIEW FIRST rule, waiting on the owner. State Street is found by SEC filer number (`cik:1064642`, SPDR Series Trust); `npx_votes.py` now takes `cik:` entries. The four-family Actions run shows a failed deploy job: with nothing to deploy, deploy-pages found no artifact. The site was not affected.
+- **Fund votes for State Street, Fidelity, Capital Group and JPMorgan: owner reviewed and approved, published** (13 families, 630 rows). State Street is found by SEC filer number (`cik:1064642`, SPDR Series Trust); `npx_votes.py` now takes `cik:` entries. The four-family Actions run shows a failed deploy job: with nothing to deploy, deploy-pages found no artifact. The site was not affected.
 
 ## Wide screens (2026-12-15, live)
 
