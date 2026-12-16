@@ -614,7 +614,10 @@ function renderFeed() {
     const x = d3.scaleTime().domain(d3.extent(dates)).nice().range([m.l + 10, W - m.r - 10]);
     const yMax = Math.max(60, Math.ceil((d3.max(all_pts, (p) => p.support_pct) + 5) / 10) * 10);
     const y = d3.scaleLinear().domain([0, yMax]).range([H - m.b, m.t]);
-    const ink = cssVar("--ink"), soft = cssVar("--ink-soft"), font = "var(--sans)";
+    // On the dark band like the governance map (user feedback, 2026-12-15): colours come from the figure's own box.
+    const figVar = (v) => getComputedStyle(document.getElementById("feed-fig")).getPropertyValue(v).trim();
+    const tColor = (t) => figVar("--" + topicStyle(t).cls);
+    const ink = figVar("--ink"), soft = figVar("--ink-soft"), font = "var(--sans)";
     const yrs = d3.extent(pts, (p) => +p.meeting_date.slice(0, 4));
     const filt = [F.co && companyName(F.co), F.topic, F.year].filter(Boolean).join(", ");
     const svg = d3.select(box).append("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).attr("height", H)
@@ -635,7 +638,7 @@ function renderFeed() {
     yearsIn.forEach((yr, i) => {
       const xa = Math.max(x(yr), m.l + 10), xb = Math.min(x(d3.timeYear.offset(yr, 1)), W - m.r - 10);
       if (xb <= xa) return;
-      if (i % 2 === 0) band.append("rect").attr("x", xa).attr("y", m.t - 18).attr("width", xb - xa).attr("height", H - m.b - m.t + 18).attr("fill", "#f3f5f8");
+      if (i % 2 === 0) band.append("rect").attr("x", xa).attr("y", m.t - 18).attr("width", xb - xa).attr("height", H - m.b - m.t + 18).attr("fill", "#2a2a2e");
       if (xb - xa > 30) band.append("text").attr("x", (xa + xb) / 2).attr("y", m.t - 6).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 500).attr("fill", ink).text(yr.getFullYear());
     });
     // Month ticks; January carries the year so the axis reads on its own.
@@ -651,7 +654,7 @@ function renderFeed() {
     const keyG = svg.append("g").attr("transform", `translate(${X0},${H - m.b + 62})`);
     keyPos.forEach(({ t, x: kx, row }) => {
       const g = keyG.append("g").attr("transform", `translate(${kx},${row * 18})`);
-      g.append("path").attr("transform", "translate(6,-4)").attr("d", d3.symbol(d3[symbolName(topicStyle(t).shape)], 50)()).attr("fill", topicColor(t));
+      g.append("path").attr("transform", "translate(6,-4)").attr("d", d3.symbol(d3[symbolName(topicStyle(t).shape)], 50)()).attr("fill", tColor(t));
       g.append("text").attr("x", 16).attr("y", 0).attr("font-size", 11.5).attr("fill", ink).text(t);
     });
     const src1 = "Source: company 8-K Item 5.07 vote counts.", src2 = "© 2026 Sophia Ware, Shareholder advocacy towards responsible AI, sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape";
@@ -664,16 +667,16 @@ function renderFeed() {
     svg.append("g").selectAll("path").data(pts).join("path")
       .attr("transform", (p) => `translate(${x(new Date(p.meeting_date + "T12:00:00")) + spread.get(p.id)},${y(p.support_pct)})`)
       .attr("d", (p) => d3.symbol(d3[symbolName(topicStyle(p.topic).shape)], 64)())
-      .attr("fill", (p) => (p.id === pickedProp ? "#e8590c" : topicColor(p.topic)))
+      .attr("fill", (p) => (p.id === pickedProp ? "#e8590c" : tColor(p.topic)))
       .attr("class", (p) => (p.id === pickedProp ? "feed-pick" : null))
-      .attr("stroke", cssVar("--surface")).attr("stroke-width", 0.8)
+      .attr("stroke", figVar("--surface")).attr("stroke-width", 0.8)
       .style("cursor", "pointer")
       // A mark brings its proposal to the top of the table, right under the chart, and both turn orange, so the
       // chart stays in view (owner, 2026-11-27).
       .on("click", (ev, p) => {
         pickedProp = p.id;
         d3.select(ev.currentTarget.parentNode).selectAll("path")
-          .attr("fill", (q) => (q.id === pickedProp ? "#e8590c" : topicColor(q.topic)))
+          .attr("fill", (q) => (q.id === pickedProp ? "#e8590c" : tColor(q.topic)))
           .attr("class", (q) => (q.id === pickedProp ? "feed-pick" : null));
         d3.select(ev.currentTarget).raise();
         const row = pinRow();
@@ -712,7 +715,11 @@ function renderFeed() {
       const u = (r.sources || [])[0];
       return `<li><strong>${esc(f)}:</strong> ${esc(FV.voteText(r))}${u ? src(u, "N-PX") : ""}${r.reviewed ? "" : " <span class=\"note\">(not yet checked by a person)</span>"}</li>`;
     }).join("");
-    return `<h4 class="feed-more-h">How fund families voted</h4><ul class="feed-votes">${items}</ul><p class="note">From SEC Form N-PX. No vote is rated; nothing here suggests how to vote. ${FV.otherFunds}</p>`;
+    // Who voted alongside whom on this proposal, in one line above the list (user feedback, 2026-12-15).
+    const side = (v) => voteIx.families.filter((f) => (voteIx.byKey.get(`${f}|${p.id}`) || {}).vote === v);
+    const sides = [["FOR", "For"], ["AGAINST", "Against"], ["ABSTAIN", "Abstained"], ["SPLIT", "Split"]].map(([v, t]) => [t, side(v)]).filter(([, l]) => l.length);
+    const line = sides.length ? `<p class="feed-sides">${sides.map(([t, l]) => `<strong>${t}:</strong> ${l.map(esc).join(", ")}.`).join(" ")}</p>` : "";
+    return `<h4 class="feed-more-h">How fund families voted</h4>${line}<ul class="feed-votes">${items}</ul><p class="note">From SEC Form N-PX. No vote is rated; nothing here suggests how to vote. ${FV.otherFunds}</p>`;
   }
   function pinRow() {
     document.querySelectorAll("#feed-table tr.hit").forEach((r) => r.classList.remove("hit"));

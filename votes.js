@@ -4,7 +4,9 @@
 // Plan and reviews: docs/plans/2026-11-25-fund-votes.md, docs/reviews/2026-11-25 fund votes *.
 //
 // Wording rules (PRODUCT.md "Never claim"): votes are neutral labels, never coloured as
-// right or wrong; no tallies or "agreed with" measures; a missing vote says why only when
+// right or wrong; no per-proposal tallies (the FOR rate and the same-way grid below are the owner's call, 2026-11-27
+// and 2026-12-15: who votes alongside whom is what a filer building a coalition needs to see; both describe past
+// votes only, never a prediction or a suggestion); a missing vote says why only when
 // the data says why ("Not checked" when no readable filing covers that meeting); rows a
 // person has not checked are marked with a dagger and a footnote.
 
@@ -53,7 +55,8 @@
       // Trust and fund names from the families list (ticker entries without their "ticker:" prefix) and filings.
       if (data.families && !Array.isArray(data.families)) Object.entries(data.families).forEach(([fam, list]) => {
         if (!trusts.has(fam)) trusts.set(fam, new Set());
-        (list || []).forEach((t) => trusts.get(fam).add(String(t).replace(/^ticker:/, "")));
+        // A "cik:" entry is only an SEC filer number; its trust name comes from the filings below.
+        (list || []).filter((t) => !String(t).startsWith("cik:")).forEach((t) => trusts.get(fam).add(String(t).replace(/^ticker:/, "")));
       });
       (data.filings || []).forEach((f) => {
         if (!trusts.has(f.family)) trusts.set(f.family, new Set());
@@ -163,10 +166,32 @@
       <ol class="fv-bars">${rate.map((x) => `<li><span class="fv-name">${esc(x.f)}</span><span class="fv-track"><span class="fv-fill" style="width:${pct(x)}%"></span></span><span class="fv-n">${pct(x)}%</span><span class="ticker fv-detail">FOR ${x.for} of ${x.n}; against ${x.against}; split ${x.split}${x.abstain ? `; abstain ${x.abstain}` : ""}</span></li>`).join("")}</ol>
       ${window.figSource ? window.figSource("SEC Form N-PX filings, matched to each proposal; details and filing links in the table below.") : ""}
     </figure>`;
+    // How often each pair of families voted the same way (user feedback, 2026-12-15: "who voted with who ... is
+    // important to creating coalitions"). Counted over proposals where both cast one clear vote (FOR, AGAINST or
+    // ABSTAIN); splits, held-back and unchecked proposals are left out. Families in FOR-rate order, so ones that vote
+    // alike sit together. A pair with fewer than 3 shared votes shows a dash.
+    const clear = (f, id) => { const r = V.byKey.get(`${f}|${id}`); return r && ["FOR", "AGAINST", "ABSTAIN"].includes(r.vote) ? r.vote : ""; };
+    const order = rate.map((x) => x.f);
+    const pair = (a, b) => { let n = 0, same = 0; shownIds.forEach((id) => { const x = clear(a, id), y = clear(b, id); if (x && y) { n++; if (x === y) same++; } }); return { n, same }; };
+    const band = (v) => Math.min(4, Math.floor(v * 5));
+    const gridHtml = order.length < 2 ? "" : `<figure class="card chart-card fig fv-same">
+      ${window.figHead ? window.figHead("How often two fund families voted the same way on AI proposals", "Each cell: of the AI proposals on which both families cast one clear vote (FOR, AGAINST or ABSTAIN), the share where they voted the same way. Darker is more often the same. Families are in the order of the FOR-rate chart above. A dash: fewer than 3 shared votes. Splits are left out. Past votes only: not a prediction and not a suggestion of how anyone should vote.") : ""}
+      <div class="table-wrap" role="region" aria-label="Same-way voting by pair of fund families" tabindex="0"><table class="fv-same-t">
+        <thead><tr><th scope="col"><span class="visually-hidden">Fund family</span></th>${order.map((f) => `<th scope="col"><span>${esc(f)}</span></th>`).join("")}</tr></thead>
+        <tbody>${order.map((a) => `<tr><th scope="row">${esc(a)}</th>${order.map((b) => {
+          if (a === b) return `<td class="fv-self" aria-label="${esc(a)} with itself"></td>`;
+          const { n, same } = pair(a, b);
+          if (n < 3) return `<td class="fv-few" title="${esc(a)} and ${esc(b)}: ${n} shared ${n === 1 ? "vote" : "votes"}">–</td>`;
+          const v = same / n;
+          return `<td class="fv-s${band(v)}" title="${esc(a)} and ${esc(b)}: the same way on ${same} of ${n}">${Math.round(v * 100)}%</td>`;
+        }).join("")}</tr>`).join("")}</tbody></table></div>
+      ${window.figSource ? window.figSource("SEC Form N-PX filings, matched to each proposal; counted by this site. Each vote and its filing are in the table below.") : ""}
+    </figure>`;
     el.innerHTML = `
       <h2>Fund family votes on AI proposals</h2>
       <p class="intro">Form N-PX votes by ${families.length} fund families on AI proposals at tracked companies, meetings ${esc(longDate(data.first_meeting_covered))} to ${esc(longDate(data.last_meeting_covered))}. Each vote links to its filing. No vote is rated; nothing here suggests how to vote. Not affiliated with any fund shown.</p>
       ${rateHtml}
+      ${gridHtml}
       <p class="note fv-other"><strong>Looking for a fund not shown here?</strong> The ${CAS_DATA} holds every US mutual fund and ETF’s Form N-PX votes, on all topics, from July 2023 to June 2026 (free, needs a sign-in). Its ${CAS_AI} compares institutions on AI proposals from 2023 to 2025. The grades there are the Center’s own; this site rates no vote and is not affiliated with it.</p>
       <details class="fv-defs"><summary>How to read the vote table</summary>
       <ul class="steps">

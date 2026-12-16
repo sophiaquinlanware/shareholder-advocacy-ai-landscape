@@ -20,7 +20,8 @@
 
   // Fund families (data/fund_votes.json) by their organization in the network.
   const FAMILY_ORG = { "Parnassus": "parnassus", "Calvert": "calvert-research-and-management", "Domini": "domini", "Green Century": "green-century",
-    "Impax (Pax)": "impax", "Praxis": "praxis-mutual-funds-everence-financial", "TIAA-CREF": "nuveen-tiaa", "Vanguard": "vanguard", "BlackRock (iShares)": "blackrock" };
+    "Impax (Pax)": "impax", "Praxis": "praxis-mutual-funds-everence-financial", "TIAA-CREF": "nuveen-tiaa", "Vanguard": "vanguard", "BlackRock (iShares)": "blackrock",
+    "State Street (SPDR)": "state-street", "Fidelity": "fidelity", "Capital Group (American Funds)": "capital-group" };
   const LEAD = new Set(["lead filer", "filed (named in proxy)"]), CO = new Set(["co-filer", "coordinated by"]);
   const BACK = new Set(["supported by", "exempt solicitation", "exempt solicitation for"]);
   // Shortlist switched off (owner, 2026-12-10: "I don't really get the point of it"; the table already lists each

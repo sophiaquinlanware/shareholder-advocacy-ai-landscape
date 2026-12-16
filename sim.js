@@ -227,7 +227,7 @@
   const tickerOf = (plan) => { const c = coOf(plan.co); return c && c.ticker && !/^(private|UNVERIFIED)$/i.test(c.ticker) ? c.ticker : ""; };
   const nameOf = (plan) => (coOf(plan.co) || { name: plan.co }).name;
   // Fund families with Form N-PX records here (fund_votes.json) and the 13F filer each belongs to (holdings.json).
-  const FAMILY_13F = { "BlackRock (iShares)": "blackrock", Vanguard: "vanguard", Parnassus: "parnassus-investments", "TIAA-CREF": "nuveen-tiaa", "Impax (Pax)": "impax", Domini: "domini-impact-investments" };
+  const FAMILY_13F = { "BlackRock (iShares)": "blackrock", Vanguard: "vanguard", Parnassus: "parnassus-investments", "TIAA-CREF": "nuveen-tiaa", "Impax (Pax)": "impax", Domini: "domini-impact-investments", "State Street (SPDR)": "state-street", Fidelity: "fidelity" };
 
   // ---------- Question 1: the support range and the resubmission bars ----------
   // The support-range rule: the start, then every past miss of the same rule applied to it.
