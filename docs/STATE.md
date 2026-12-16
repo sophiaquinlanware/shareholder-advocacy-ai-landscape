@@ -20,6 +20,16 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-14 
 
 Principles · AI value chain (Chips to AI products, Routes to labs) · Effects of AI (Topics, Gaps) · AI governance · **Stakeholders** (Stakeholder graph, Investor profiles, Company profiles, Research and advocacy groups, People) · **Proposals** (Proposals graph, Every AI proposal, Upcoming ballots and deadlines) · Plan and test (Plan an engagement, Prediction board, Scenario modelling) · Visual lab. Renamed 2026-12-10: Stakeholder network → Stakeholders, Proposal network → Proposals, Network of stakeholders → Stakeholder graph; "Look up a company" → Company profiles (moved from Proposals; `#company` still opens it). Each section ends with a "Next:" link; the footer columns follow these sections.
 
+## Owner feedback round, fifth pass (2026-12-15, live)
+
+- Fund votes: a "voted the same way" grid for each pair of fund families (past votes only, n<3 shown as "–"), and a For / Against / Abstained / Split line on each proposal's fund votes.
+- Risks of AI boxes and saved engagements (Map your engagement, Scenario modelling) each in their own pale box with a firmer edge.
+- Causal map: trace buttons work with no event picked (they trace the most connected event); hint removed; all controls on one row from 1300 px.
+- Stakeholder graph: Show all sits in the grey tools row; the row below is only the colour bubbles.
+- Support over time chart on the dark band, like the governance map. Quiet buttons (Post, Edit plan, Test, Remove) filled in the header mountain's faint blue. Upcoming ballots section titles set apart with a rule and larger type.
+- Value chain panel top aligned with the map (other session, eca5646).
+- **Fund votes for State Street, Fidelity, Capital Group and JPMorgan: pulled, NOT published.** Merged review file in the session scratchpad; REVIEW FIRST rule, waiting on the owner. State Street is found by SEC filer number (`cik:1064642`, SPDR Series Trust); `npx_votes.py` now takes `cik:` entries. The four-family Actions run shows a failed deploy job: with nothing to deploy, deploy-pages found no artifact. The site was not affected.
+
 ## Wide screens (2026-12-15, live)
 
 - From 1700 px of window the whole page scales with CSS `zoom` in steps (1.15, 1.3, 1.5, 1.7, 1.95 at 1700, 1950, 2250, 2600, 3000 px), set on `:root` with `--z`. Every `vw`/`vh` in styles.css is written `calc(N * var(--vw))` so full-width bands don't grow with the zoom. Under zoom Chrome reports getBoundingClientRect and scrollY in screen pixels but offsetWidth and scrollHeight in page pixels: placeTip (coverage.js), the lab tooltip, the topic chart's X0 (app.js), the graph insets and motion.js's scroll limit divide or multiply by the zoom. New code that positions things from screen coordinates must do the same.
@@ -204,6 +214,8 @@ Routes table per lab, six columns (ties and strength, next filing deadline, file
 Every chart is screenshot-ready (title, measure, count, years, key, source), except the network: its band stays nodes-only, and a "Key" button opens the key panel. The causal map is an open, full-width workspace. The value chain runs edge to edge (`.vc-band`) and draws in on scroll, and tapping a tie traces its path in orange. Loading a fund under "Your portfolio" makes that fund glow. Scenario modelling's charts use the same frame. Plain tab names, no counts in tabs. Proofread on 2026-12-04 at 1440 and 390 px: the separated terrain stays below its title, horizon labels sit above each row, chord labels are horizontal, waffle grids align, source links have no stray gap. Dark mode was not looked at separately (the screenshot tool's dark setting did not change the page). Not reviewed by agents.
 
 ## Latest check
+
+Full `npm run check` after the fifth owner pass, merged with eca5646 (2026-12-15): lint, build, entities pass; Playwright 542 passed, 50 skipped, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 91, desktop 77 (bar 80), within the 73 to 80 spread seen today with no code change. Desktop speed is still not confirmed on a quiet machine.
 
 Full `npm run check` after the value chain panel side and top changes (2026-12-15): lint, build, entities pass; Playwright 542 passed, 50 skipped, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 94, desktop 78 (bar 80). Lighthouse alone straight after, with no code change: mobile 80, desktop 73. That spread means machine load. Earlier desktop runs today were 76 to 80 on main. Desktop speed is still not confirmed on a quiet machine.
 
