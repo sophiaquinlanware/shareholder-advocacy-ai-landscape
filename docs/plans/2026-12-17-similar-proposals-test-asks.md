@@ -1,6 +1,6 @@
 # Test asks for similar past proposals
 
-Draft for the owner's approval, 2026-12-17. No search method has been run on these.
+Approved by the owner on 2026-12-17, before any search method was run. Results: docs/reviews/2026-12-17 similar proposals phase 1 test.md.
 
 Each ask is in everyday wording, checked so that it shares no main word with the proposals it should find. The matches are this site's reading of each proposal's title, subtopic and summary in `data/proposals.json`. A method passes an ask when at least one listed proposal is in its top 5, and passes a "none" ask when it returns nothing.
 
