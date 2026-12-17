@@ -13,16 +13,16 @@ tags: [start]
 
 Colour shows the type. Bigger dots have more links on record, which is not the same as more influence.
 
-- <span style="color:#d4d4d8">●</span> **Person** (414): Someone who leads stewardship or engagement.
 - <span style="color:#38bdf8">●</span> **Investor** (288): An asset manager, asset owner, faith-based investor or advocate that files, holds, votes or engages.
+- <span style="color:#4ade80">●</span> **Coalition** (44): A group investors belong to, such as ICCR.
+- <span style="color:#d4d4d8">●</span> **Person** (414): Someone who leads stewardship or engagement.
+- <span style="color:#ffff1a">●</span> **Proposal** (79): One AI shareholder proposal at one company's annual meeting.
+- <span style="color:#ec4899">●</span> **Company** (65): A public company in the AI value chain, such as Microsoft or Nvidia.
+- <span style="color:#f87171">●</span> **Frontier lab** (13): A developer of frontier AI models, such as OpenAI or Anthropic.
+- <span style="color:#c084fc">●</span> **Organization** (40): A research, advocacy or standards body.
+- <span style="color:#5eead4">●</span> **Regulator** (75): A government body.
 - <span style="color:#fb923c">●</span> **Policy** (221): A law, regulation, SEC rule or voluntary framework.
 - <span style="color:#a8a29e">●</span> **Response** (114): What a company, lab or investor did after a policy or event.
-- <span style="color:#ffff1a">●</span> **Proposal** (79): One AI shareholder proposal at one company's annual meeting.
-- <span style="color:#5eead4">●</span> **Regulator** (75): A government body.
-- <span style="color:#ec4899">●</span> **Company** (65): A public company in the AI value chain, such as Microsoft or Nvidia.
-- <span style="color:#4ade80">●</span> **Coalition** (44): A group investors belong to, such as ICCR.
-- <span style="color:#c084fc">●</span> **Organization** (40): A research, advocacy or standards body.
-- <span style="color:#f87171">●</span> **Frontier lab** (13): A developer of frontier AI models, such as OpenAI or Anthropic.
 - <span style="color:#c8b89a">●</span> **Public action** (6): Public pressure, such as an open letter.
 
 ## Lines: how things relate
