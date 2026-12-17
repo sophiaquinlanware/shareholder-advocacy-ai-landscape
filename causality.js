@@ -322,6 +322,14 @@
     C.linkSel.attr("stroke", (l) => cssVar(LINK_VAR[l.type] || "--cz-link")).attr("stroke-width", 1.3)
       .attr("marker-end", (l) => `url(#arr-${(LINK_VAR[l.type] ? l.type : "cited by").replace(/\W/g, "")})`);
     const k = C.keyHi;
+    // The highlight outlives the Key popover, so the chart says what the orange marks are and how to clear them
+    // (design review, 2026-12-16: "some nodes appear circled in orange ... cause is unknown").
+    const note = document.getElementById("cz-keynote");
+    if (note) {
+      note.hidden = !k;
+      const n = !k ? 0 : k.kind === "status" ? C.nodeSel.filter((e) => statusOf(e) === k.key).size() : C.linkSel.filter((l) => l.type === k.key).size();
+      note.innerHTML = !k ? "" : `${k.kind === "status" ? `Circled in orange: ${n} event${n === 1 ? "" : "s"} with the status “${esc(STATUS_LABEL[k.key] || k.key)}”` : `In orange: ${n} “${esc(k.key)}” arrow${n === 1 ? "" : "s"}`}, chosen in the Key. <button type="button" class="linklike" id="cz-keyclear">Clear highlight</button>`;
+    }
     document.querySelectorAll(".cz-keybtn").forEach((b) => { const on = !!k && b.dataset.keyKind === k.kind && b.dataset.key === k.key; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
     if (!k) return;
     if (k.kind === "status") {
@@ -350,6 +358,7 @@
     else g.append("circle").attr("r", r).attr("fill", blue).attr("stroke", white).attr("stroke-width", 1.5);
   }
   document.addEventListener("click", (e) => {
+    if (e.target.closest("#cz-keyclear")) { C.keyHi = null; apply(); return; }
     const b = e.target.closest(".cz-keybtn");
     if (!b) return;
     const same = C.keyHi && C.keyHi.kind === b.dataset.keyKind && C.keyHi.key === b.dataset.key;
@@ -561,6 +570,7 @@
         <div class="net-legend" id="cz-status-key"></div></div>
       <p class="visually-hidden" id="cz-count" aria-live="polite"></p>
       <div class="cz-timebar"><button type="button" class="chip" id="cz-earlier">← Earlier</button> <span id="cz-window" class="ticker" aria-live="polite"></span> <button type="button" class="chip" id="cz-fit" aria-pressed="false" hidden>Fit this chain on screen</button> <button type="button" class="chip" id="cz-later">Later →</button></div>
+      <p class="cz-keynote" id="cz-keynote" role="status" hidden></p>
       <div class="cz-frame"><div class="cz-lanes" id="cz-lanes" aria-hidden="true"></div><div class="cz-scroll"><div id="cz-graph" class="cz-graph"></div></div></div>
       <div class="cz-overview" id="cz-overview" aria-hidden="true" title="Years covered; the box is the part in view. Click to jump."></div>
       ${window.figSource("official texts, court and agency records, and filings, cited for each event in the list view.")}
@@ -625,7 +635,7 @@
     });
     // "Show everything" clears the trace and every filter.
     document.getElementById("cz-reset").addEventListener("click", () => {
-      C.selected = null; C.region = ""; C.juris = ""; C.status = ""; C.layer = "";
+      C.selected = null; C.region = ""; C.juris = ""; C.status = ""; C.layer = ""; C.keyHi = null;
       ["cz-region", "cz-status", "cz-layer"].forEach((id) => { const x = document.getElementById(id); if (x) x.value = ""; });
       fillJuris();
       redraw();

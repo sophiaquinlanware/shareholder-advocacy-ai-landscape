@@ -63,27 +63,27 @@
       <!-- Written into the page so it paints at once; app.js fills #about-body from the data. -->
         <section class="ab-sec">
           <p class="ab-lede">This site maps who holds power across the AI value chain, so that advocates for responsible AI can see where to act and maximize their impact.</p>
-          <!-- Ask the site (owner, 2026-12-10): ask.js answers from data/, ask-view.js draws it. -->
-          <form id="ask" class="ask">
+          <!-- Ask the site (owner, 2026-12-10): ask.js answers from data/, ask-view.js draws it. Set apart as a tool in
+               its own box, with a line saying which data it searches (design review, 2026-12-16). -->
+          <div class="ask-tool">
+            <h3 class="ask-tool-h" id="ask-h">Ask the site’s data</h3>
+            <p class="ask-tool-d" id="ask-d">Answers come from the records on this site: AI shareholder proposals and votes, companies, investors and advocacy groups, and laws and rules.</p>
+            <form id="ask" class="ask" aria-describedby="ask-d">
             <label class="visually-hidden" for="ask-q">Ask the site’s data</label>
             <div class="ask-bar"><input id="ask-q" type="text" maxlength="300" autocomplete="off" enterkeyhint="search" placeholder="Ask the site’s data"></div>
             <div id="ask-say" class="ask-say" role="status"></div>
             <div id="ask-out"></div>
-          </form>
+            </form>
+          </div>
           <!-- Three steps (owner, 2026-12-14): the order an investor reviewing a theme works in: what is happening,
              what the field asks of investors, then where their own holdings sit.
-             Placed above the principles (user feedback, 2026-12-14). -->
+             Placed above the principles (user feedback, 2026-12-14). The 1, 2, 3 above them were removed
+             (design review, 2026-12-16): still an ordered list, shown without numbers. -->
           <h3 class="visually-hidden">Using this site</h3>
           <ol class="ab-steps">
             <li><strong>Context</strong> <span class="ab-step-d">The value chain, the risks, the rules and who is involved.</span> <span class="ab-step-l"><a href="#value-chain">AI value chain</a> · <a href="#topics">Risks of AI</a> · <a href="#causality">AI governance</a> · <a href="#network">Stakeholders</a></span></li>
             <li><strong>Asks</strong> <span class="ab-step-d">The proposals filed and what investors and advocates want.</span> <span class="ab-step-l"><a href="#proposals">Proposals</a> · <a href="#topics">Asks and targets, in Risks of AI</a> · <a href="#groups">Research and advocacy groups</a></span></li>
             <li><strong>Your portfolio</strong> <span class="ab-step-d">Where your holdings sit, and an engagement to plan.</span> <span class="ab-step-l"><a href="#value-chain" data-open-port>Map your portfolio</a> · <a href="#planner">Plan an engagement</a></span></li>
-          </ol>
-          <ol class="ab-principles">
-            <li>The site informs and does not coordinate: it makes no vote recommendations and does not organize investors to act together.</li>
-            <li>Nothing on the site is investment, legal or tax advice.</li>
-            <li>Averages, scenarios and forecasts that the site computes are labelled as its own.</li>
-            <li>People appear only by name, organization and published title.</li>
           </ol>
         </section>
         <section class="ab-sec">
@@ -91,6 +91,16 @@
           <p>SEC EDGAR filings (proxy statements, vote results, Form N-PX, Form 13F), company and investor publications, research and advocacy publications, and government records.</p>
           <p>The site covers AI shareholder proposals at US-listed companies since 2023, the companies across the AI value chain, the investors, coalitions, research and advocacy groups engaging them, and the laws and rules that reach AI. Each record links its source, and records matched automatically are marked until a person reviews them.</p>
           <details class="fold" id="fold-cited"><summary>Every site this site cites</summary><div id="ab-cited" class="fold-body" hidden></div></details>
+        </section>
+        <!-- The four ground rules sit at the foot of the page (design review, 2026-12-16: "move to the bottom"). -->
+        <section class="ab-sec">
+          <h3>Ground rules</h3>
+          <ol class="ab-principles">
+            <li>The site informs and does not coordinate: it makes no vote recommendations and does not organize investors to act together.</li>
+            <li>Nothing on the site is investment, legal or tax advice.</li>
+            <li>Averages, scenarios and forecasts that the site computes are labelled as its own.</li>
+            <li>People appear only by name, organization and published title.</li>
+          </ol>
         </section>
 
     </section>

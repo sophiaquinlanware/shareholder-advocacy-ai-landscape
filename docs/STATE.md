@@ -1,6 +1,6 @@
 # Shareholder Advocacy AI Landscape — current state
 
-Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-15 (five Trillium test engagements through Scenario modelling, and the bugs they found).
+Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-16 (design review: graph hover and click, value chain key and filters, typography tokens, Principles and Risks changes).
 
 ## Sessions and branches (read this first)
 
@@ -19,6 +19,19 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-15 
 ## Sections and views (owner, 2026-12-10)
 
 Principles · AI value chain (Chips to AI products, Routes to labs) · Effects of AI (Topics, Gaps) · AI governance · **Stakeholders** (Stakeholder graph, Investor profiles, Company profiles, Research and advocacy groups, People) · **Proposals** (Proposals graph, Every AI proposal, Upcoming ballots and deadlines) · Plan and test (Plan an engagement, Prediction board, Scenario modelling) · Visual lab. Renamed 2026-12-10: Stakeholder network → Stakeholders, Proposal network → Proposals, Network of stakeholders → Stakeholder graph; "Look up a company" → Company profiles (moved from Proposals; `#company` still opens it). Each section ends with a "Next:" link; the footer columns follow these sections.
+
+## Design review round (2026-12-16, live)
+
+From a design critique of the live site; point-by-point table in docs/plans/2026-12-16-design-review.md, decisions in DESIGN.md ("Design review, 2026-12-16" and "Typography"). Tests: tests/design-review.spec.js.
+
+- **Two owner decisions were reversed, on the reviewer's advice.** (1) Stakeholder and Proposals graphs: a second click on a node no longer reaches one step further (owner, 2026-11-27); it clears the selection. (2) Value chain: the key is no longer a pop-up (owner, 2026-12-11); it stays on screen beside the chart.
+- Stakeholder and Proposals graphs: hover waits 90 ms before lighting a node; a click locks the view to the node and its connections, the rest dims and stops answering the pointer; the node again, empty space, Close or Esc returns. The Proposals timeline says what it is doing beside its slider.
+- Wheel scrolling works inside every box that scrolls on its own (Key pop-ups, side panels, lists). Cause: the smooth-scroll library took the wheel for the page.
+- AI governance map: the orange circles come from the Key's status chips; a line above the map now says so and clears them. The timeline's own scroll bar is hidden; the page's is the only one.
+- Value chain: key column on the chart's left from 1100px (above the chart below that, folded on phones); its tie types are buttons that show one type at a time.
+- Governance gaps: "Risk type" column header, no dots, no rule before Investor, two text sizes.
+- Principles: heavier title, Ask the site's data in its own box with a line naming its records, no 1/2/3 above the steps, ground rules moved to the foot.
+- Typography: four size tokens (`--fs-major`, `--fs-minor`, `--fs-body`, `--fs-small`) replace every size from 13.5 to 34px in styles.css (358 declarations).
 
 ## Owner feedback round, fifth pass (2026-12-15, live)
 
@@ -88,7 +101,7 @@ Full list in DESIGN.md (entries dated 2026-12-14). In short: value chain has no 
 
 - **Design decisions:** DESIGN.md, "Owner feedback, 2026-12-11" (record wording, mode of engagement, map at normal size, Scenario modelling opens on cards, value chain key as a pop-up, Routes table widths, search band). Also: no counts under the lookups, Effects of AI boxes packed in two level columns, the support chart full width.
 - **Center for Active Stewardship:** linked from the footer and the fund votes note. Its database needs a free sign-in to keep scrapers out, so the site links and copies nothing (SOURCES.md).
-- **2026-12-12 round:** value chain has no intro line, its description sits in the Key pop-up, the Key button is in the stage row and the scope note is below the chart (owner: "as little text above the visual as possible"). Routes to labs: intro in complete sentences, one plain sentence per step; the table merges tie and strength, shows strength as Strong, Moderate or Weak with bars (a bare 1 to 3 read as random), and shows the deadline as a status pill.
+- **2026-12-12 round:** value chain has no intro line, its description sat in a Key pop-up (replaced 2026-12-16 by a key beside the chart) and the scope note is below the chart (owner: "as little text above the visual as possible"). Routes to labs: intro in complete sentences, one plain sentence per step; the table merges tie and strength, shows strength as Strong, Moderate or Weak with bars (a bare 1 to 3 read as random), and shows the deadline as a status pill.
 - **2026-12-12, later:** Gaps view stripped to one sentence, one ramp key and gradient cells (summary tiles and the Topics/Gaps buttons replaced 2026-12-14, above); Engagement priorities removed (its angle is in the row panel). AI governance hides its page title; the causal map has one description, chip keys, and clicking empty space clears a selection. Stakeholder engagement lines are teal, violet and orange by kind.
 - **Page titles:** every page's big title and subtitle are screen-reader only (the tab names the page); the Visual lab note stays visible as the owner's own words.
 - **Value chain details panel (2026-12-15, owner):** opens on the side away from the clicked company (right half → panel on the left, band gives up its left edge; `showCompany` in valuechain.js); its top lines up with the map's top and stays under the tab bar on scroll (`placeSide`, `--vc-side-top`). The scroll that keeps the company in view now targets `#vc-flow`, the element that actually scrolls. The open-vote line in "Who … answers to" reads "No one controls the vote" (owner, via the Trillium session). Phones keep the bottom sheet.
@@ -253,6 +266,8 @@ Before that, full `npm run check` after fitting the whole governance panel (2026
 
 ## Queue (found, not picked up)
 
+- **Design review 2026-12-16, not done:** (a) Text sizes set in JavaScript on SVG text (graph.js, valuechain.js, causality.js, lab.js and others, about 30 values from 10 to 14px) and the font weights and uppercase labels (27 rules) are not on the four type tokens; each figure needs its own look. The section menu stays uppercase by the owner's 2026-12-14 decision. (b) AI governance map was not shrunk to fit the window ("size the graph to fit"): 314 events overlap past reading at that size, so only its scroll bar was removed; owner's call if a fitted overview is wanted. (c) Ask the site's data stays on Principles, boxed; moving it into the header as site-wide search was not done because the owner removed the header Search on 2026-12-14. (d) Value chain between 1100 and about 1500px wide: with the key column and a company's side panel both open, the chart scrolls sideways. (e) The stakeholder graph's own Key is still behind its Key button. (f) The Granola transcript could not be read (summary only), so "the small bar" and the orange-circle steps were identified from the code; worth the owner confirming both.
+- The header's mountain art (`.hdr-art` in index.html) is drawn with four `linearGradient` fills, against the owner's no-gradients rule (found 2026-12-16, not changed).
 - Network graph (`#network`): its details panel (`.net-body.is-graph .net-panel`, graph.js) always sits on the right of the band and can cover nodes in the right-hand columns. It is a different panel from the value chain's, so the 2026-12-15 side flip does not apply to it; the same idea could be built for it.
 - Value chain on phones: the bottom sheet (58% of the screen) can cover a company low in the chart. Same as before the 2026-12-15 change.
 - Visual lab: the five portfolio-overlay figure titles (lab-reach, lab-chain, lab-layers, lab-footprint, lab-levers) still use the old explanatory style; rename them in the noun-phrase style the other figures now use.

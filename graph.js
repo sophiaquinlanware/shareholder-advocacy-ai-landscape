@@ -1108,31 +1108,38 @@
     state.nearMemo.set(memoKey, s);
     return s;
   }
-  // Click on a node: the first click opens it with its direct connections; clicking it again reaches one step further.
+  // Click on a node: it opens with its direct connections and the view locks to them; clicking it again, or empty
+  // space, returns to the full network. The earlier second click that reached one step further (owner, 2026-11-27)
+  // was removed after the design review of 2026-12-16: the two reaches could not be told apart.
   function selectNode(d) {
-    const again = state.selected === d.id;
+    if (state.selected === d.id) { clearSelection(); return; }
     const wasOpen = !!state.selected;
-    // Owner, 2026-11-27: first click lights direct connections, the second reaches one step further, the third
-    // returns to the full network.
-    if (again && (state.depth || 1) >= 2) { clearSelection(); return; }
-    state.depth = again ? 2 : 1;
+    clearTimeout(hoverTimer);
+    state.hover = null;
     state.selected = d.id;
-    if (!again) showPanel(d);
+    showPanel(d);
     applyStyles();
     // Fit beside the panel once it has laid out (reading its size now would force a layout inside the click).
     if (!wasOpen) requestAnimationFrame(() => fitToContent(true));
-    const n = neighbors(d.id, state.depth).size - 1;
-    say(state.depth === 1 && streamOf(d.id)
-      ? `Opened ${d.label}: its stream lit, ${n} organizations, coalitions, people and the company behind it. Click it again to reach one step further.`
-      : state.depth === 1
-      ? `Opened ${d.label}: ${n} direct connection${n === 1 ? "" : "s"} lit. Click it again to reach one step further.`
-      : `${d.label}: ${n} nodes within 2 steps lit. Click again to return to the full network.`);
-    const hint = document.getElementById("net-depth");
-    if (hint) hint.textContent = state.depth === 1 ? "Showing direct connections. Click the node again to reach one step further." : "Showing connections up to 2 steps away. Click the node again to return to the full network.";
+    const n = neighbors(d.id, 1).size - 1;
+    say(streamOf(d.id)
+      ? `Opened ${d.label}: its stream lit, ${n} organizations, coalitions, people and the company behind it. Click it again, or empty space, to return to the full network.`
+      : `Opened ${d.label}: ${n} direct connection${n === 1 ? "" : "s"} lit. Click it again, or empty space, to return to the full network.`);
+  }
+  // Hover intent: a node lights only after the pointer rests on it briefly, and stays lit for a moment after it
+  // leaves, so sweeping across the graph no longer restyles it once per node crossed (design review, 2026-12-16).
+  // While a node is selected the view is locked to it, so hovering changes nothing.
+  const HOVER_IN_MS = 90, HOVER_OUT_MS = 140;
+  let hoverTimer = null;
+  function hoverTo(id) {
+    clearTimeout(hoverTimer);
+    if (state.selected || state.hover === id) return;
+    hoverTimer = setTimeout(() => { if (state.selected) return; state.hover = id; applyStyles(); }, id ? HOVER_IN_MS : HOVER_OUT_MS);
   }
   function clearSelection() {
     const wasOpen = !!state.selected;
-    state.selected = null; state.hover = null; state.kbId = null; state.depth = 1;
+    clearTimeout(hoverTimer);
+    state.selected = null; state.hover = null; state.kbId = null;
     applyStyles(); placeFocusMark();
     document.getElementById("net-panel").innerHTML = panelHint();
     if (wasOpen) fitToContent(true);
@@ -1238,7 +1245,7 @@
     document.getElementById("net-panel").innerHTML = `
       <button type="button" class="net-close" id="net-close" aria-label="Close details">Close ×</button>
       ${top}
-      <p class="ticker net-depth" id="net-depth">Showing direct connections. Click the node again to reach one step further.</p>
+      <p class="ticker net-depth" id="net-depth">Showing this node and its direct connections only. Click it again, or empty space, to return to the full network.</p>
       ${pathFinderHtml(n)}`;
     document.querySelectorAll("#net-panel .conn .linklike").forEach((b) => b.addEventListener("click", () => focus(b.dataset.id)));
     wireActions(document.getElementById("net-panel"));
@@ -1589,10 +1596,11 @@
   function applyStyles() {
     const V = vis();
     const shown = (d) => V.has(d.id);
-    const focusId = state.hover || state.selected;
-    const near = focusId ? neighbors(focusId, focusId === state.selected ? state.depth || 1 : 1) : null;
+    // A selected node locks the view: hovering lights a node only while nothing is selected.
+    const focusId = state.selected || state.hover;
+    const near = focusId ? neighbors(focusId, 1) : null;
     const fn = focusId && state.byId.get(focusId);
-    const streamOn = !!(fn && fn.kind === "proposal" && state.mode === "proposals" && (focusId !== state.selected || (state.depth || 1) <= 1));
+    const streamOn = !!(fn && fn.kind === "proposal" && state.mode === "proposals");
     const q = state.query;
     const P = state.path;
     // Portfolio: held companies stay lit, with everything they link to in this view (labs, filers, coalitions)
@@ -1618,6 +1626,8 @@
     state.node.attr("display", (d) => (shown(d) ? null : "none"))
       .classed("is-you", (d) => d.id === you)
       .attr("opacity", nodeOpacity)
+      // Locked to a selection: only the selected node and its connections answer the pointer.
+      .attr("pointer-events", (d) => (state.selected && !P && !near.has(d.id) ? "none" : null))
       .attr("stroke", (d) => (d.id === you || d.id === state.selected || (state.holdings.size && isCompanyKind(d.kind) && isHeld(d)) ? cssVar("--g-focus") : d.kind === "gap" ? cssVar("--g-label-soft") : edgeOf(d)))
       .attr("stroke-width", (d) => (d.id === you ? 3.5 : d.id === state.selected ? 2.5 : state.holdings.size && isCompanyKind(d.kind) && isHeld(d) ? 2 : d.kind === "gap" ? 1.5 : 1));
     if (state.ringSel) state.ringSel.attr("display", (d) => (shown(d) ? null : "none")).attr("opacity", nodeOpacity);
@@ -1626,7 +1636,7 @@
         if (P) return P.links.has(l) ? 0.95 : 0.03;
         // Owner, 2026-11-27 ("why are all the spider webs lit up"): one click lights only the node's own lines; lines
         // between its neighbours light only after a second click reaches further.
-        if (near) return l.source.id === focusId || l.target.id === focusId ? 0.9 : ((streamOn || (focusId === state.selected && (state.depth || 1) > 1)) && near.has(l.source.id) && near.has(l.target.id)) ? (streamOn ? 0.75 : 0.4) : 0.03;
+        if (near) return l.source.id === focusId || l.target.id === focusId ? 0.9 : streamOn && near.has(l.source.id) && near.has(l.target.id) ? 0.75 : 0.03;
         if (q) return 0.08;
         // Portfolio: the lines from held companies stand out; the rest go quiet.
         if (reach) return l.source.id === you || l.target.id === you ? 0.95 : isHeld(l.source) || isHeld(l.target) ? 0.6 : 0.03;
@@ -1718,7 +1728,7 @@
     // 2026-11-27: "dont have this kind of overlap in text and graphics").
     const ringPad = (d) => (rings(d).length ? 12 : 0);
     // With a node selected, the faded nodes (12% opacity) stay out of the count so its connections can still be named.
-    const lit = focusId ? neighbors(focusId, focusId === state.selected ? state.depth || 1 : 1) : null;
+    const lit = focusId ? neighbors(focusId, 1) : null;
     const V = vis();
     const circles = state.data.nodes.filter((d) => d.x != null && V.has(d.id) && (!lit || lit.has(d.id))).map((d) => ({ x: d.x, y: d.y, r: radius(d) + ringPad(d) }));
     const hits = (b) => placed.some((p) => b[0] < p[2] && p[0] < b[2] && b[1] < p[3] && p[1] < b[3])
@@ -2371,7 +2381,8 @@
         state.zoomRaf = requestAnimationFrame(() => { state.zoomRaf = 0; axisFollow(); layoutLabels(); });
       });
     svg.call(state.zoom).on("dblclick.zoom", null);
-    svg.on("click", (ev) => { if (ev.target.tagName === "svg") { state.selected = null; applyStyles(); } });
+    // Any click that is not on a lit node (those stop the event) is a click off: back to the full network.
+    svg.on("click", () => { if (state.selected) clearSelection(); });
 
     const sim = d3.forceSimulation(data.nodes)
       .force("link", d3.forceLink((data.links.forEach((l) => {
@@ -2430,8 +2441,8 @@
       .attr("stroke", (d) => (d.kind === "gap" ? cssVar("--g-label-soft") : edgeOf(d)))
       .attr("stroke-dasharray", (d) => (d.kind === "gap" ? "3 2" : d.posted ? "2 2" : null))
       .style("cursor", "pointer")
-      .on("mouseenter", (ev, d) => { state.hover = d.id; applyStyles(); })
-      .on("mouseleave", () => { state.hover = null; applyStyles(); })
+      .on("mouseenter", (ev, d) => hoverTo(d.id))
+      .on("mouseleave", () => hoverTo(null))
       .on("click", (ev, d) => { ev.stopPropagation(); selectNode(d); })
       .call(d3.drag()
         // Dragging keeps the layout cool and heavily damped, so neighbours follow calmly instead of jostling when a node
@@ -2665,6 +2676,7 @@
     const b = document.getElementById("net-play");
     if (b) { b.textContent = "Play"; b.classList.remove("playing"); }
     yearBadge(state.upto || yearRange()[1], false);
+    scrubSync();
     if (state.selected && state.byId.get(state.selected)) showPanel(state.byId.get(state.selected));
     if (announce) document.getElementById("net-scrub-status").textContent = `Stopped at ${state.upto || yearRange()[1]}.`;
   }
@@ -2691,7 +2703,11 @@
     const single = !!state.year;
     r.disabled = single;
     document.getElementById("net-play").disabled = single;
-    document.getElementById("net-scrub-note").textContent = single ? `Showing ${state.year} only. Choose All years to use the slider.` : "";
+    // Says what the timeline is doing (design review, 2026-12-16: "auto-play on load with contextual text, then allow
+    // manual interaction"): what each step adds while it plays, and how to take over.
+    document.getElementById("net-scrub-note").textContent = single ? `Showing ${state.year} only. Choose All years to use the slider.`
+      : playTimer ? `Playing ${lo} to ${hi}: each step adds that year's proposals and who filed them. Pause, or drag the slider, to explore yourself.`
+      : state.played ? `Drag the slider to see the network up to any year, or play it again.` : "";
     saveUpto();
   }
   function scrubTo(y, refresh, announce) {
@@ -2732,6 +2748,7 @@
       let y = state.upto && state.upto < hi ? state.upto : lo;
       b.textContent = "Pause";
       b.classList.add("playing");
+      state.played = true;
       playTimer = -1; // marks play as started for the first step
       scrubTo(y, refresh, true);
       playTimer = setInterval(() => {

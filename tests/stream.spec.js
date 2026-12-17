@@ -22,14 +22,12 @@ test("value chain: line width follows dollars a year on one scale, and a trace l
 }) => {
   await page.goto("/index.html#value-chain");
   await page.waitForLoadState("networkidle");
-  // The key opens as a pop-up, so the chart comes first (owner, 2026-12-11).
-  await expect(page.locator("#vc-key")).toBeHidden();
-  await page.locator("#vc-keybtn").click();
+  // The key stays on screen beside the chart (design review, 2026-12-16); phones fold it above the chart.
+  if (page.viewportSize().width <= 700) await page.locator("#vc-keyfold > summary").click();
   await expect(page.locator("#vc-key")).toBeVisible();
-  await expect(page.locator("#vc-key .vc-krow").first()).toContainText("sells to it");
-  await expect(page.locator("#vc-key .vc-krow").nth(1)).toContainText("Line width: dollars a year");
-  await page.keyboard.press("Escape");
-  await expect(page.locator("#vc-key")).toBeHidden();
+  await expect(page.locator("#vc-key .vc-krow").first()).toContainText("Line pattern: type of tie");
+  await expect(page.locator("#vc-key .vc-krow").nth(1)).toContainText("sells to it");
+  await expect(page.locator("#vc-key .vc-krow").nth(2)).toContainText("Line width: dollars a year");
   const widths = await page.evaluate(() =>
     [...document.querySelectorAll("#vc-flow path.vc-tie")].map((p) => +p.getAttribute("stroke-width")),
   );

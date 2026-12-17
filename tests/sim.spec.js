@@ -198,7 +198,9 @@ test("a plan with no precedent can be tested, from the median of all AI votes", 
 
 // Five test engagements for Trillium (2026-12-15) turned these up; each test keeps one fixed.
 test("an ask no one has filed runs question 5 at a US company, as a first filing", async ({ page }) => {
-  await seedPlans(page, [{ co: "microsoft", ask: "ask-new-incident-reporting", mine: "trillium", saved: "2026-12-15" }]);
+  await seedPlans(page, [
+    { co: "microsoft", ask: "ask-new-incident-reporting", mine: "trillium", saved: "2026-12-15" },
+  ]);
   await open(page, "/index.html#simulate");
   await page.locator("#sim-list [data-test]").first().click();
   const q5 = page.locator("#sim-h-q5").locator("xpath=..");
@@ -206,9 +208,16 @@ test("an ask no one has filed runs question 5 at a US company, as a first filing
   await expect(q5.locator(".sim-path-bar")).toHaveCount(6);
 });
 
-test("the test names the step chosen in the plan, and a blocked refile says why question 5 is empty", async ({ page }) => {
+test("the test names the step chosen in the plan, and a blocked refile says why question 5 is empty", async ({
+  page,
+}) => {
   await seedPlans(page, [{ co: "alphabet", ask: "ask-dc-climate-energy", mine: "trillium", saved: "2026-12-15" }]);
-  await page.evaluate(() => localStorage.setItem("planner-work-v1", JSON.stringify({ plans: { "alphabet~ask-dc-climate-energy": { rung: "vote" } } })));
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "planner-work-v1",
+      JSON.stringify({ plans: { "alphabet~ask-dc-climate-energy": { rung: "vote" } } }),
+    ),
+  );
   await open(page, "/index.html#simulate");
   await page.locator("#sim-list [data-test]").first().click();
   await expect(page.locator(".sim-step")).toContainText("Votes against directors");

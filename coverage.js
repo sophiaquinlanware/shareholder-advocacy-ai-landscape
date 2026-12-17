@@ -106,11 +106,11 @@
     // A category heading row: the same shape mark and name as the category cards above.
     const groupRow = (label) => {
       const cls = typeof topicStyle === "function" ? topicStyle(label).cls : "tp-other";
-      return `<tr class="cv-grp"><th scope="colgroup" colspan="6"><span class="topic-tag"><span class="dot ${cls}" aria-hidden="true"></span>${esc(label)}</span></th></tr>`;
+      return `<tr class="cv-grp"><th scope="colgroup" colspan="5"><span class="topic-tag"><span class="dot ${cls}" aria-hidden="true"></span>${esc(label)}</span></th></tr>`;
     };
     // In the engagement grouping each risk keeps its category for screen readers.
     const catDot = (label) => `<span class="visually-hidden">${esc(label)}: </span>`;
-    const bandRow = (b, n) => `<tr class="cv-grp cv-band cv-band-${b}"><th scope="colgroup" colspan="6"><span class="cv-band-name">${esc(BANDS[b])}</span> <span class="ticker">${n} risk${n === 1 ? "" : "s"}</span></th></tr>`;
+    const bandRow = (b, n) => `<tr class="cv-grp cv-band cv-band-${b}"><th scope="colgroup" colspan="5"><span class="cv-band-name">${esc(BANDS[b])}</span> <span class="cv-band-n">${n} risk type${n === 1 ? "" : "s"}</span></th></tr>`;
     function render() {
       const M = metrics();
       const rows = M.filter((m) => !S.lever || m.lever);
@@ -141,8 +141,8 @@
         <p class="cv-key cv-hkey"><span class="cv-key-i">0</span><span class="cv-ramp" aria-hidden="true"></span><span class="cv-key-i">more</span><span class="cv-key-i">Each cell is the number of instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; shading compares cells within one column. A count is how much is on record, not whether it worked.</span></p>
         <p class="cv-key">Rows are grouped by investor action. Not engaged: no investor action on record. A success: a company committed to act, or a shareholder proposal won a majority vote.</p></div>
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table cv-heat">
-          <thead><tr><th scope="col">Risk</th><th scope="col" class="cv-tier-h"><span class="visually-hidden">Where it stands</span></th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
-          <tbody>${rows.map((m, k) => `${S.by === "engagement" ? (k === 0 || rows[k - 1].band !== m.band ? bandRow(m.band, rows.filter((x) => x.band === m.band).length) : "") : k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${S.by === "engagement" ? catDot(m.a.area) : ""}${esc(m.a.label)}</button></th><td class="cv-standc"><span class="cv-stand cv-stand-${STAND[m.stand].cls} cv-dot" title="${esc(STAND[m.stand].label)}"></span><span class="visually-hidden">${esc(STAND[m.stand].label)}</span></td>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No risk matches.</td></tr>`}</tbody>
+          <thead><tr><th scope="col">Risk type</th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
+          <tbody>${rows.map((m, k) => `${S.by === "engagement" ? (k === 0 || rows[k - 1].band !== m.band ? bandRow(m.band, rows.filter((x) => x.band === m.band).length) : "") : k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${S.by === "engagement" ? catDot(m.a.area) : ""}${esc(m.a.label)}</button><span class="visually-hidden">. ${esc(STAND[m.stand].label)}</span></th>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="5" class="status-note">No risk matches.</td></tr>`}</tbody>
         </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
         <div class="cv-tip" id="cv-tip" hidden></div>
         ${method()}`;
@@ -161,7 +161,7 @@
       const v = INV.validation || {};
       return `<details class="fold cv-method"><summary>Methodology and data</summary><div class="cv-method-body">
         <p class="ticker">Last updated ${esc(window.DATES ? window.DATES.long((INV.meta || {}).last_updated) : (INV.meta || {}).last_updated)} · version ${esc((INV.meta || {}).version)} · ${INV.instruments.length} instruments in the inventory.${INV.source_note ? ` ${esc(INV.source_note)}` : ""}</p>
-        <p>Soft law and company commitments count as governance in the table but not as binding law in the mark beside each risk. Risks are grouped by category; within each, they run least governed first, then by how many shareholder proposals investors have filed.</p>
+        <p>Soft law and company commitments count as governance in the table but not as binding law. Risks are grouped by category; within each, they run least governed first, then by how many shareholder proposals investors have filed.</p>
         <h4>What counts as one instrument</h4>
         <p>One distinct legal instrument or published commitment, not each clause. Steps of one law (proposal, adoption, entry into force) are one instrument with its current status. An instrument is counted in an area only when a specific provision addresses it; the provision is listed with it. Every AI shareholder proposal is one investor action, counted in the areas its recurring ask covers; proposals lead-filed by filers critical of ESG are left out (${(v.left_out_critical_of_esg || []).length}).</p>
         <h4>Types</h4><ul>${TYPES.map((t) => `<li><strong>${esc(t.label)}:</strong> ${esc(TYPE_NOTE[t.id])}</li>`).join("")}</ul>

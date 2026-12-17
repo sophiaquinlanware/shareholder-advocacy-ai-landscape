@@ -59,6 +59,17 @@ Owner (2026-11-26), with a museum site's screenshot: "make it this font and this
 - **Tabs:** hovering (on devices with a mouse) draws a thin (1px) blue underline that grows from the left; hovered text stays grey, so only the selected tab is black with a 2px underline. No motion under reduced motion.
 - **Sticky page title:** once the header scrolls away, the sticky bar gains one line: the site name as a grey label, then the current page name (18px). Phones show the page name only. Hidden from screen readers (the selected tab already says it). The tab bar stays in full: since the six-section restructure it is one row, so the earlier tuck-on-scroll was removed. Scroll padding follows the bar's real height.
 
+**Four text styles (design review, 2026-12-16).** A reviewer counted ten styles on one page ("large font, all-caps, mid-size, regular, slightly smaller, grayed-out smaller, blue links, bold header, slightly larger bold header, white text") and asked for three or four. The sizes are now tokens on `:root` in `styles.css`, and every `font-size` from 13.5 to 34px in the stylesheet reads one of them:
+
+| Token | Size | Style |
+|---|---|---|
+| `--fs-major` | 30px | major header (was 26 to 34px) |
+| `--fs-minor` | 22px | minor header: h2, section and card titles, the Principles opening sentence (was 20 to 24px) |
+| `--fs-body` | 17px | body; a link is body text in `--blue` (was 16 to 18px) |
+| `--fs-small` | 15px | secondary text, usually `--ink-soft`: notes, captions, chips, table cells (was 13.5 to 15.5px) |
+
+Sizes snap up, not down, because the owner twice asked for larger text (2026-12-14). Outside the four: the site title (DM Sans, 44 to 52px, now weight 600 because it "lacks visual weight"), and chart labels of 10 to 12.5px inside dense figures. The section menu stays uppercase (owner, 2026-12-14). Sizes set in JavaScript on SVG text are not yet on the tokens (queued in STATE.md).
+
 ## Motion foundation
 
 Owner's motion brief (2026-11-26; plan docs/plans/2026-11-26-motion.md, staged). Stage 1:
@@ -361,3 +372,17 @@ Loading an investor's holdings marks that investor's node in the network. It get
 
 Five figures under "Portfolio overlay" at the end of the Visual lab (`lab-portfolio.js`; plan docs/plans/2026-12-14-lab-portfolio-overlay.md), driven by one Holder picker (default CalPERS). Every figure keeps the lab's pattern of title, sub, note and source, and every note ends "Computed by this site, not a forecast, not advice." Marks are one solid colour each: the blue for values and strong ties, `--blue-mid` and `--blue-light` for moderate and minor ties and secondary bars, the trace orange #e8590c for the chosen holder and a traced company or lab. Small in-cell bars are SVG rects, so no inline styles. The threshold line is dashed `--ink`. The two tables use `as-cards` on phones. The chain figure scrolls sideways on phones like the other lab SVGs, with a one-line hint.
 
+
+## Design review, 2026-12-16
+
+From a design critique of the live site (plan: docs/plans/2026-12-16-design-review.md). Where the feedback offered more than one design, the choice and its reason are below.
+
+- **Graphs: hover and click (Stakeholders, Proposals).** Hover is debounced as hover intent: a node lights after the pointer rests on it for 90 ms and stays lit for 140 ms after it leaves, so a sweep across the graph restyles nothing. A click locks the view to that node and its direct connections; every other node dims and takes no pointer events, and hovering changes nothing while the lock holds. Clicking the node again, empty space, Close or Esc returns to the full network. **This reverses the owner's 2026-11-27 decision** that a second click reaches one step further: the reviewer found the two reaches indistinguishable, and of "remove it, or surface it via a hover tooltip" removal was chosen because a tooltip would not make the second reach any easier to tell from the first. The three-state key chips are unchanged.
+- **Proposals timeline.** It already played on load; the line beside the slider now says what each step adds and how to take over ("Pause, or drag the slider, to explore yourself"), and after it finishes invites the slider or a replay.
+- **Value chain key.** A persistent panel on the chart's own dark canvas replaces the Key pop-up (**this reverses the owner's 2026-12-11 decision** to keep the key in a pop-up so the chart comes first; the reviewer could not see key and chart together). From 1100px it is a 256px column on the chart's left, as tall as the chart and scrolling inside if longer; from 701 to 1099px it sits above the chart; on phones it is folded above the chart. It uses the same `.leg` chips as the AI governance key.
+- **Value chain tie types as filters.** The first key row lists each type of tie with its line pattern and count; each is a button that shows only that type (one at a time, as the reviewer asked: "isolate one relationship type at a time"). The other types' lines leave the chart and companies with no tie of that type fade to 28%. The lit type again, or "Show all types", restores everything. Choosing several types at once was considered and left out to keep the control to one decision.
+- **Scrolling boxes inside the page.** Lenis took every wheel event for the page, so a Key pop-up, side panel or long list could not be scrolled with the wheel. `motion.js` now leaves the wheel to any box under the pointer that scrolls on its own.
+- **AI governance map: orange circles.** They come from the Key: choosing a status or arrow type there marks every matching event in orange (owner, 2026-11-29), and the marks stayed after the pop-up closed with nothing to explain them. A line above the map now says what is marked and how many, with "Clear highlight"; Reset filters clears it too.
+- **AI governance map: one scroll bar.** The timeline is about 3,400px wide by design (recent years get more room) and is moved with Earlier, Later, a drag, or the strip of years below it, so its own scroll bar is hidden and the page's is the only one. Shrinking the whole timeline to the window ("size the graph to fit") was considered and not done: 314 events in one screen overlap past reading. "Fit this chain on screen" still fits a selected chain.
+- **Governance gaps heat map.** The first column is headed "Risk type". The dot beside each risk is removed (its text stays for screen readers); the vertical rule before the Investor column is removed; the table is set in two sizes instead of five.
+- **Principles page.** Site title in weight 600. "Ask the site's data" is a tool in its own tinted box with a heading and one line saying which records it searches, instead of a full-width band between sections; it stays second on the page, under the opening sentence, so it is not buried. The 1, 2, 3 above Context, Asks and Your portfolio are removed (still an ordered list). Order: opening sentence, Ask, the three steps, Sources and scope, then the four ground rules at the foot under a "Ground rules" heading.

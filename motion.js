@@ -17,7 +17,16 @@
       easing: (t) => (t === 1 ? 1 : 1 - 2 ** (-10 * t)), // expo out: the site's one curve
       smoothWheel: true,
       // The network graph no longer zooms on a plain wheel (pinch or Ctrl/⌘ + scroll does), so the page scrolls over it.
-      prevent: (node) => !!(node.closest && node.closest("[data-lenis-prevent]")),
+      // A box that scrolls on its own (a Key popover, a side panel, a long list) keeps the wheel: without this the
+      // page scrolled behind it and the box could not be scrolled at all (design review, 2026-12-16: "can't scroll
+      // to see all entries" in the value chain Key). Lenis asks this for each element under the pointer.
+      prevent: (node) => {
+        if (!node || node.nodeType !== 1 || node === document.documentElement || node === document.body) return false;
+        if (node.hasAttribute("data-lenis-prevent")) return true;
+        if (node.scrollHeight <= node.clientHeight + 1) return false;
+        const oy = getComputedStyle(node).overflowY;
+        return oy === "auto" || oy === "scroll";
+      },
     });
     lenis.on("scroll", window.ScrollTrigger.update);
     window.gsap.ticker.add((time) => lenis.raf(time * 1000));

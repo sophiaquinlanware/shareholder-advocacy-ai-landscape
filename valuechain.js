@@ -59,12 +59,20 @@
         .slice()
         .sort((a, b) => a.order - b.order)
         .map((t) => `<button type="button" class="chip" data-tier="${esc(t.id)}" aria-pressed="false">${esc(t.label)}</button>`)
-        .join("")}<button type="button" class="chip vc-keychip" id="vc-keybtn" popovertarget="vc-keypop" aria-label="Key: how to read the chart">Key</button></div>
+        .join("")}</div>
       <figure class="card chart-card fig vc-mapfig" aria-label="AI value chain network, by stage">
-        <div id="vc-keypop" class="vc-keypop" popover aria-labelledby="vc-keyh"><div class="vc-keyhead"><h3 id="vc-keyh">Key</h3><button type="button" class="linklike" popovertarget="vc-keypop" popovertargetaction="hide">Close</button></div>
-          <p class="fig-sub">${plural(V.ties.length, "sourced tie")} among ${nCos} companies, dated ${window.yearSpan(V.ties.map((t) => t.as_of))}. Columns are each company's main role (this site's reading); circle size = market value, on one scale; line pattern = type of tie.</p>
-          <div class="net-legend" id="vc-key"></div></div>
-        <div class="chart-scroll vc-band" tabindex="0" role="region" aria-label="Value chain chart (scrolls sideways on small screens)"><div id="vc-flow" class="vc-flow"></div></div>
+        <!-- The key stays beside the chart (design review, 2026-12-16: "can't view key and graph simultaneously"), and
+             its tie types are buttons that show one type at a time. It replaces the Key pop-up of 2026-12-11. A wide
+             screen sets it in a column on the chart's left; a narrower one sets it above the chart, folded on phones. -->
+        <div class="vc-band">
+          <aside class="vc-keyside" id="vc-keyside" aria-labelledby="vc-keyh" data-lenis-prevent>
+            <details class="vc-keyfold" id="vc-keyfold"${matchMedia("(max-width: 700px)").matches ? "" : " open"}><summary><h3 id="vc-keyh">Key</h3></summary>
+              <div id="vc-key" class="vc-key"></div>
+              <p class="vc-keyfacts">${plural(V.ties.length, "sourced tie")} among ${nCos} companies, dated ${window.yearSpan(V.ties.map((t) => t.as_of))}. Columns are each company's main role (this site's reading).</p>
+            </details>
+          </aside>
+          <div class="chart-scroll vc-chartbox" tabindex="0" role="region" aria-label="Value chain chart (scrolls sideways on small screens)"><div id="vc-flow" class="vc-flow"></div></div>
+        </div>
         ${window.figSource("company filings and announcements, cited for each tie in the list view.")}
       </figure>
       <details class="fold vc-port" id="vc-port"><summary>Map your portfolio onto this chart</summary><div id="vc-port-body"></div></details>
@@ -217,13 +225,43 @@
     // What the two colors mean has its own row, first (owner, 2026-12-11: "where do you say what blue v orange means").
     const hue = (c, text, op = 1) => `<span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><g opacity="${op}"><line x1="2" y1="5" x2="34" y2="5" stroke="${c}" stroke-width="3"></line><path d="M32,0 L42,5 L32,10 Z" fill="${c}"></path></g></svg>${text}</span>`;
     const hueKey = `<div class="vc-krow vc-hues"><span class="vc-klabel">Color: when you click a company</span>${hue(TRACE, "sells to it or owns part of it")}${hue(cssVar("--blue-1"), "buys from it or is part-owned by it")}${hue(TRACE, "further along the chain", 0.3)}</div>`;
-    document.getElementById("vc-key").innerHTML = hueKey + widthKey + `<div class="vc-krow"><span class="vc-klabel">Line pattern: type of tie</span>` + [...new Set(V.ties.map((t) => t.type))].map((k) =>
-      `<span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="${ink}" stroke-width="2.5"${DASH[k] ? ` stroke-dasharray="${DASH[k]}"` : ""}${CAP[k] ? ` stroke-linecap="${CAP[k]}"` : ""}></line></svg>${esc(k)}</span>`).join("") + `</div>` + `<div class="vc-krow"><span class="vc-klabel">Arrow: direction</span><span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="34" y2="5" stroke="${ink}" stroke-width="2"></line><path d="M32,1 L42,5 L32,9 Z" fill="${ink}"></path></svg>from supplier to customer (for ownership, from owner to company)</span></div>`
-      + `<div class="vc-krow"><span class="vc-klabel">Black ring: reliance on one customer</span><span class="leg static"><svg class="mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="3"></circle><path d="M10,2.5 A7.5,7.5 0 0 1 10,17.5" fill="none" stroke="currentColor" stroke-width="3"></path></svg>half filled: half its revenue comes from its biggest customer. No ring: no figure given, or no customer over 10%</span></div>`
+    // Type of tie first: each is a button that shows only that type (design review, 2026-12-16: "filter buttons by
+    // connection category ... isolate one relationship type at a time"). Then what colour, width, arrow and ring mean.
+    const types = [...new Set(V.ties.map((t) => t.type))].map((k) => [k, V.ties.filter((t) => t.type === k).length]).sort((a, b) => b[1] - a[1]);
+    const typeKey = `<div class="vc-krow vc-types" role="group" aria-label="Show one type of tie"><span class="vc-klabel">Line pattern: type of tie</span><span class="vc-khint">Click a type to show only its lines.</span>` + types.map(([k, n]) =>
+      `<button type="button" class="leg vc-typebtn" data-vc-type="${esc(k)}" aria-pressed="false"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="42" y2="5" stroke="${ink}" stroke-width="2.5"${DASH[k] ? ` stroke-dasharray="${DASH[k]}"` : ""}${CAP[k] ? ` stroke-linecap="${CAP[k]}"` : ""}></line></svg>${esc(k)} <span class="vc-typen">${n}</span></button>`).join("") + `<button type="button" class="linklike vc-typeall" id="vc-typeall" hidden>Show all types</button></div>`;
+    document.getElementById("vc-key").innerHTML = typeKey + hueKey + widthKey
+      + `<div class="vc-krow"><span class="vc-klabel">Arrow: direction</span><span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><line x1="2" y1="5" x2="34" y2="5" stroke="${ink}" stroke-width="2"></line><path d="M32,1 L42,5 L32,9 Z" fill="${ink}"></path></svg>from supplier to customer (for ownership, from owner to company)</span></div>`
+      + `<div class="vc-krow"><span class="vc-klabel">Circle size: market value</span><span class="leg static">on one scale for every company; pale = private lab, by its last funding round</span></div>`
+      + `<div class="vc-krow"><span class="vc-klabel">Ring: reliance on one customer</span><span class="leg static"><svg class="mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="3"></circle><path d="M10,2.5 A7.5,7.5 0 0 1 10,17.5" fill="none" stroke="currentColor" stroke-width="3"></path></svg>half filled: half its revenue comes from its biggest customer. No ring: no figure given, or no customer over 10%</span></div>`
       + `<p class="status-note vc-tapnote">Click a company or a line to trace its ties; click the chart again to clear.</p><details class="vc-guide"><summary>How to read this chart</summary><p class="status-note">Each line is one sourced tie; open a company to read its ties in words. Circle size: market value in US dollars, on one scale for every company, as a measure of weight in the market. Solid circles are listed companies' market capitalization at one day's close; pale circles are private labs, sized by the valuation from their latest funding round, which is a price agreed by a few investors rather than a market price; dashed circles are units inside a larger company with no separate value; a small hollow circle means no figure was found. Open a company for its value, its annual revenue and their sources. Line width: estimated US dollars a year flowing from customer to supplier through that tie, on one scale for every line, from disclosed amounts, revenue share times the supplier's revenue, or a contract's value spread over its term. Where no figure is disclosed, a paler line gives a rough estimate from analyst reports or deal sizes, so the chart shows roughly how big each tie is; treat those as orders of magnitude. Open a company for each figure's basis and source. Line pattern: the type of tie, kept at every width. Arrows point from supplier to customer (for ownership, from owner to company); a trace draws in orange in that direction. Tapping a company draws the ties that feed it in orange and the ties it feeds in blue, and the onward ties beyond them pale; those onward ties may not involve the company tapped. Ownership stakes are not supply and stay hairlines. Each column lists its companies with a sourced tie; the count beneath it is the companies at that stage with none yet (listed in the stage's details). Ties to frontier labs, including equity stakes and parent companies, come from Routes to labs.</p></details>`;
+    applyTypes();
     // Lets the portfolio overlay (portfolio.js) mark holdings again after a redraw.
     document.dispatchEvent(new CustomEvent("vcdrawn"));
   }
+
+  // One type of tie at a time: the other types' lines leave the chart and companies with no tie of that type fade.
+  // Choosing the lit type again, or "Show all types", brings everything back.
+  function applyTypes() {
+    const k = S.type || null, shown = (t) => !k || t.type === k;
+    if (typeof d3 !== "undefined") {
+      d3.selectAll("#vc-flow path.vc-tie, #vc-flow path.vc-hit").classed("vc-type-off", (t) => !shown(t));
+      const has = new Set(V.ties.filter(shown).flatMap((t) => [t.from, t.to]));
+      d3.selectAll("#vc-flow g.vc-co").classed("vc-untyped", ([id]) => !!k && !has.has(id));
+    }
+    document.querySelectorAll(".vc-typebtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vcType === k)));
+    const all = document.getElementById("vc-typeall");
+    if (all) all.hidden = !k;
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".vc-typebtn"), all = e.target.closest("#vc-typeall");
+    if (!b && !all) return;
+    S.type = all || S.type === b.dataset.vcType ? null : b.dataset.vcType;
+    applyTypes();
+    const n = V.ties.filter((t) => t.type === S.type).length;
+    announce(S.type ? `Showing only “${S.type}” ties: ${n} of ${V.ties.length}.` : `Showing all ${V.ties.length} ties.`);
+    if (all) { const first = document.querySelector(".vc-typebtn"); if (first) first.focus(); }
+  });
 
   const REDUCED = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Draw-in: once the chart is on screen, the sweep runs from chips to AI products over 4 seconds by itself,
