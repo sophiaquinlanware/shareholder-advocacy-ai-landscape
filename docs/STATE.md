@@ -1,6 +1,6 @@
 # Shareholder Advocacy AI Landscape — current state
 
-Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-16 (design review: graph hover and click, value chain key and filters, typography tokens, Principles and Risks changes).
+Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-17 (owner pass: see DESIGN.md, "Owner pass, 2026-12-17").
 
 ## Sessions and branches (read this first)
 
@@ -20,6 +20,14 @@ Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-16 
 
 Principles · AI value chain (Chips to AI products, Routes to labs) · Effects of AI (Topics, Gaps) · AI governance · **Stakeholders** (Stakeholder graph, Investor profiles, Company profiles, Research and advocacy groups, People) · **Proposals** (Proposals graph, Every AI proposal, Upcoming ballots and deadlines) · Plan and test (Plan an engagement, Prediction board, Scenario modelling) · Visual lab. Renamed 2026-12-10: Stakeholder network → Stakeholders, Proposal network → Proposals, Network of stakeholders → Stakeholder graph; "Look up a company" → Company profiles (moved from Proposals; `#company` still opens it). Each section ends with a "Next:" link; the footer columns follow these sections.
 
+## Owner pass (2026-12-17)
+
+Fifteen points from the owner, with screenshots; what changed is in DESIGN.md ("Owner pass, 2026-12-17"). Tests: tests/design-review.spec.js, planner.spec.js, sim.spec.js.
+
+- Earlier decisions changed: the planner opens blank (2026-12-10: reopened your work), with "Continue your last plan"; the AI governance key is above the map, not a pop-up; Governance gaps use one color scale, not one per column; the Principles layout of the 2026-12-16 review is undone.
+- `#sim-list` cards: one block of rules in styles.css. Don't add a second layout elsewhere; three overlapping ones caused the break.
+- Opening a company redraws the value chain (`makeRoom`, `refit` in valuechain.js).
+
 ## Design review round (2026-12-16, live)
 
 From a design critique of the live site; point-by-point table in docs/plans/2026-12-16-design-review.md, decisions in DESIGN.md ("Design review, 2026-12-16" and "Typography"). Tests: tests/design-review.spec.js.
@@ -28,9 +36,9 @@ From a design critique of the live site; point-by-point table in docs/plans/2026
 - Stakeholder and Proposals graphs: hover waits 90 ms before lighting a node; a click locks the view to the node and its connections, the rest dims and stops answering the pointer; the node again, empty space, Close or Esc returns. The Proposals timeline says what it is doing beside its slider.
 - Wheel scrolling works inside every box that scrolls on its own (Key pop-ups, side panels, lists). Cause: the smooth-scroll library took the wheel for the page.
 - AI governance map: the orange circles come from the Key's status chips; a line above the map now says so and clears them. The timeline's own scroll bar is hidden; the page's is the only one.
-- Value chain: key column on the chart's left from 1100px (above the chart below that, folded on phones); its tie types are buttons that show one type at a time.
-- Governance gaps: "Risk type" column header, no dots, no rule before Investor, two text sizes.
-- Principles: heavier title, Ask the site's data in its own box with a line naming its records, no 1/2/3 above the steps, ground rules moved to the foot.
+- Value chain: key column on the chart's left from 1100px (above the chart below that, folded on phones); its tie types are buttons that show one type at a time. Closes and reopens from its heading, and folds by itself while a company is open (2026-12-17).
+- Governance gaps: "Risk type" column header, no dots, no rule before Investor, two text sizes. Since 2026-12-17: one color scale for every column, and a separate "Successes" column.
+- Principles: heavier title only; the owner asked for the earlier layout back (2026-12-17).
 - Typography: four size tokens (`--fs-major`, `--fs-minor`, `--fs-body`, `--fs-small`) replace every size from 13.5 to 34px in styles.css (358 declarations).
 
 ## Data graph vault (`docs/data-graph/`, 2026-12-16)
@@ -203,7 +211,7 @@ Rule 14a-8(j) notices (the SEC's list; the official record of planned exclusions
 
 ## Plan an engagement (`#planner`)
 
-- **Work is saved as you go (2026-12-10):** `window.WORK` in plans.js (localStorage `planner-work-v1`, this browser only) keeps the open plan and, per company and ask, the step, edited draft, request and post form. The planner reopens where the visitor left off, also in a new tab; this replaces "opens blank on each visit". A `?plan=` link wins and does not replace the saved plan. "Start a new plan" moves the current one to the saved plans.
+- **Work is saved as you go (2026-12-10):** `window.WORK` in plans.js (localStorage `planner-work-v1`, this browser only) keeps the open plan and, per company and ask, the step, edited draft, request and post form. Since 2026-12-17 a new visit opens blank and offers "Continue your last plan"; a refresh in the same tab keeps the plan, and starting a different one saves the old one first. A `?plan=` link wins and does not replace the saved plan. "Start a new plan" moves the current one to the saved plans.
 - **Coalition step:** choosing it lists "Who might be interested" (`matesData` in planner.js, `matesHtml` in planner-docs.js): records on this ask, then fund votes, this company, and related asks; filers critical of ESG left out; the same list feeds the coalition draft. With no precedent and no filed ask in the area, the related ask is board oversight and AI transparency.
 - **Layout (2026-12-10, owner: "no boxes that say the same thing"):** one card, `focus()` in planner.js, in this order: the chosen investor's own record (`yours`), Track record (`trackRecord`), Who is involved, Policy and public opinion, Timing and rights. The old investor table, "Other asks and companies to consider", "How likely is this to pass?" and "Check your wording" (planner-tools.js) are gone; the full investor list is under the coalition step. Fact grids share one pattern, answer then grey detail (`factText`, `factSplit` in app.js).
 - **Three steps after it:** 1 choose your step, 2 edit your document, 3 save, test or post. Steps 2 and 3 stay hidden until a step is chosen. The request, organization and signer fields above the document are `data-live` spans inside it, so changing them updates every place and keeps other edits; the request also fills the post form (`planrequest` event).
@@ -260,16 +268,11 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
-After the pre-call walk-through fixes (2026-12-16): lint, build and entity checks pass. Full Playwright: 575 passed, 52 skipped, 1 failed (planner.spec.js:157 on phone-light, a page-load timeout; 20 of 20 on repeat). Lighthouse: accessibility, best practices and SEO 100; performance mobile 95, desktop 77 (bar 80), as before. Fixed: causal map filter labels cut off at 1440 px (trace buttons now read Both, Antecedents, Consequences), value chain headings overlapping on phones (one word per line), and the white Policy or rule key dot (outlined).
-
-After the design review, merged with origin/main 5a622a4 (docs only) (2026-12-16): lint, build and entity checks pass. Full Playwright on port 4199: 572 passed, 52 skipped, none failed; after that run the causal map's strip of years was made draggable, and design-review, stream and site specs were rerun on the merged build: 48 passed, 4 skipped. Lighthouse: accessibility, best practices and SEO 100; performance mobile 93, desktop 77 (bar 80). Main measured minutes apart scored the same 93 and 77, so `npm run check` still ends on the desktop bar with or without this work. Looked at 1440 and 390 px, light and dark (the site has one theme, so they match). The rule 27 and 28 reviewer rounds were not run for this pass. Screenshots: docs/design/2026-12-16-design-review/.
-
-Check steps after the Trillium test round, merged with main (2026-12-15): lint, build and entity checks pass. Playwright ran on port 4199 because 4173 was busy: 550 passed, 4 failed. The 4 failures were one test reading the dual-class floor as a whole number; it was fixed and passes on rerun. Lighthouse: accessibility, best practices and SEO 100; performance mobile 95, desktop 78 (bar 80), within today's 73 to 80 spread on main.
-
-Full `npm run check` after the fifth owner pass, merged with eca5646 (2026-12-15): lint, build, entities pass; Playwright 542 passed, 50 skipped, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 91, desktop 77 (bar 80), within the 73 to 80 spread seen today with no code change. Desktop speed is still not confirmed on a quiet machine.
+After the owner pass (2026-12-17): lint, build and entity checks pass. Full Playwright on port 4199: 594 passed, 54 skipped, 4 failed; the 4 were one new test with wrong seed names. After fixing it and two small phone styles, the planner, design-review and sim specs passed (204 passed, 16 skipped); the full set was not run again. Lighthouse: accessibility, best practices and SEO 100; performance mobile 93, desktop 77 (bar 80, unchanged).
 
 ## Queue (found, not picked up)
 
+- This file is about 370 lines against its 200-line cap: fold the finished rounds of 9 to 15 December into DESIGN.md or drop them.
 - **Design review 2026-12-16, not done:** (a) Text sizes set in JavaScript on SVG text (graph.js, valuechain.js, causality.js, lab.js and others, about 30 values from 10 to 14px) and the font weights and uppercase labels (27 rules) are not on the four type tokens; each figure needs its own look. The section menu stays uppercase by the owner's 2026-12-14 decision. (b) AI governance map was not shrunk to fit the window ("size the graph to fit"): 314 events overlap past reading at that size, so only its scroll bar was removed; owner's call if a fitted overview is wanted. (c) Ask the site's data stays on Principles, boxed; moving it into the header as site-wide search was not done because the owner removed the header Search on 2026-12-14. (d) Value chain between 1100 and about 1500px wide: with the key column and a company's side panel both open, the chart scrolls sideways. (e) The stakeholder graph's own Key is still behind its Key button. (f) Value chain on phones: the stage headings above the chart overlap (the chart is 720px wide there); the same before this round. (g) The Granola transcript could not be read (summary only), so "the small bar" and the orange-circle steps were identified from the code; worth the owner confirming both.
 - Decided, do not change: the header's mountain art (`.hdr-art` in index.html) keeps its four `linearGradient` fills, an exception to the no-gradients rule (owner, 2026-12-17: "Leave as is").
 - Network graph (`#network`): its details panel (`.net-body.is-graph .net-panel`, graph.js) always sits on the right of the band and can cover nodes in the right-hand columns. It is a different panel from the value chain's, so the 2026-12-15 side flip does not apply to it; the same idea could be built for it.

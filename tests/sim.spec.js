@@ -187,6 +187,42 @@ test.skip("your plans list posted plans and board forecasts at the top", async (
   await page.evaluate(() => localStorage.removeItem("board-mine-v1"));
 });
 
+// Owner, 2026-12-17: on a wide screen the cards had titles one letter to a line and buttons over the text.
+test("plan cards stay readable at every width: titles in lines, nothing overlapping, buttons inside", async ({
+  page,
+}, info) => {
+  await seedPlans(page, [
+    { co: "cisco-systems", ask: "ask-dc-water", mine: "", saved: "2026-12-17" },
+    { co: "nvidia", ask: "ask-customer-due-diligence", mine: "", saved: "2026-12-16" },
+    { co: "microsoft", ask: "ask-dc-water", mine: "", saved: "2026-12-11" },
+    { co: "alphabet", ask: "ask-child-safety", mine: "", saved: "2026-12-10" },
+  ]);
+  const widths = info.project.name.startsWith("phone") ? [390] : [760, 1100, 1440, 2000, 2560];
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 900 });
+    await open(page, "/index.html#simulate");
+    await page.waitForSelector("#sim-list .sim-card");
+    const cards = await page.$$eval("#sim-list .sim-card", (els) =>
+      els.map((c) => {
+        const z = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+        const box = c.getBoundingClientRect();
+        const parts = [...c.children].map((x) => x.getBoundingClientRect());
+        return {
+          head: c.querySelector("h3").getBoundingClientRect().width / z,
+          stacked: parts.every((p, i) => i === 0 || p.top >= parts[i - 1].bottom - 1),
+          inside: [...c.querySelectorAll(".bd-btn")].every((b) => b.getBoundingClientRect().right <= box.right),
+        };
+      }),
+    );
+    expect(cards.length).toBe(4);
+    for (const c of cards) {
+      expect(c.head, `title width at ${width}`).toBeGreaterThan(200);
+      expect(c.stacked, `parts in order at ${width}`).toBe(true);
+      expect(c.inside, `buttons inside at ${width}`).toBe(true);
+    }
+  }
+});
+
 test("a plan with no precedent can be tested, from the median of all AI votes", async ({ page }) => {
   await seedPlans(page, [{ co: "microsoft", ask: "ask-new-capability-evals", mine: "", saved: "2026-12-10" }]);
   await open(page, "/index.html#simulate");

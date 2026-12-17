@@ -503,13 +503,13 @@
       const r = t ? rangeFor(t, p.ask) : null;
       const n = r ? r.dots.filter((d) => d >= nb).length : 0;
       return `<article class="bd-card sim-card${on ? " sim-card-on" : ""}" aria-labelledby="sim-c-${esc(codeOf(p))}">
-        <h3 id="sim-c-${esc(codeOf(p))}">${esc(nameOf(p))}: ${esc(askOf(p.ask).label)}</h3>
+        <h3 id="sim-c-${esc(codeOf(p))}"><span class="sim-co">${esc(nameOf(p))}<span class="visually-hidden">: </span></span>${esc(askOf(p.ask).label)}</h3>
         <p class="note">${p.mine ? `For ${esc(orgName(p.mine))} · ` : ""}${esc(howHere(p))}</p>
         ${p.board ? `<p class="note">On the board: ${esc(p.board.title)} Your forecast ${Math.round(100 * p.board.p)}%${p.board.posted ? ", posted" : ""}. <a href="#predict">See it on the board</a></p>` : ""}
         <dl class="sim-card-facts">
           <div><dt>Last vote here</dt><dd>${last ? `${pct(last.support, 1)} (${last.season})` : "None: a first filing"}</dd></div>
           ${open1 > S.M.last + 1 ? `<div><dt>Filing again</dt><dd>Can be excluded until ${open1}<span class="fact-d">The last vote was under its bar.</span></dd></div>` : ""}
-          ${r ? `<div><dt>${open1 > S.M.last + 1 ? `Vote in ${open1}, estimated` : "Next vote, estimated"}</dt><dd>${n} of ${r.dots.length} scenarios reach the ${nb}% bar for filing again<details class="sim-how"><summary>How this is estimated</summary>This site's estimate, not a forecast of one figure. It starts from ${esc(r.basis)}, then adjusts that figure by each of ${r.dots.length} past gaps between the same kind of starting figure and the vote that followed (${r.kind === "refile" ? "refiled proposals" : "first filings"}, 2024–2026), one scenario per gap.</details></dd></div>` : ""}
+          ${r ? `<div><dt>${open1 > S.M.last + 1 ? `Vote in ${open1}, estimated` : "Next vote, estimated"}</dt><dd>${n} of ${r.dots.length} scenarios reach the ${nb}% bar for filing again<svg class="sim-meter" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="m-all" width="100" height="8"></rect><rect class="m-on" width="${((100 * n) / r.dots.length).toFixed(1)}" height="8"></rect></svg><details class="sim-how"><summary>How this is estimated</summary>This site's estimate, not a forecast of one figure. It starts from ${esc(r.basis)}, then adjusts that figure by each of ${r.dots.length} past gaps between the same kind of starting figure and the vote that followed (${r.kind === "refile" ? "refiled proposals" : "first filings"}, 2024–2026), one scenario per gap.</details></dd></div>` : ""}
         </dl>
         <p class="sim-card-do"><a class="bd-btn bd-btn-quiet" href="?plan=${esc(codeOf(p))}#planner" title="Opens this plan in Plan an engagement, where you can change it">Edit</a>
           <button type="button" class="bd-btn bd-btn-quiet sim-test-btn" data-test="${esc(codeOf(p))}" aria-expanded="${on ? "true" : "false"}" aria-controls="sim-test">${on ? "Close" : "Test"}</button>

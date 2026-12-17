@@ -10,6 +10,11 @@
     { id: "voluntary_commitment", label: "Voluntary commitments", short: "Voluntary" },
     { id: "investor_action", label: "Investor action", short: "Investor" },
   ];
+  // Success has its own column, beside the investor actions it is part of (owner, 2026-12-17: engagement and success
+  // "are both important", but not laid over each other). It is a subset of investor action, not a fifth kind.
+  const WON_COL = { id: "won", label: "Investor successes", short: "Successes" };
+  const COLS = [...TYPES, WON_COL];
+  const WON_NOTE = "Investor actions that worked: the company committed to act, or the proposal won a majority vote.";
   const TYPE_NOTE = {
     binding_law: "Statutes, regulations, binding orders and rulings.",
     soft_law: "Non-binding government or intergovernmental texts: strategies, principles, guidance, codes.",
@@ -74,7 +79,8 @@
         const govTier = binding.length ? (tier >= 5 ? tier : 5) : by.soft_law.length ? 4 : 1;
         const law = binding.length > 0, eng = by.investor_action.length > 0;
         const stand = !law && !eng ? 1 : !law ? 2 : !eng ? 3 : 4;
-        const won = by.investor_action.filter((i) => WON.has(i.id)).length;
+        by.won = by.investor_action.filter((i) => WON.has(i.id));
+        const won = by.won.length;
         const band = !eng ? 0 : won ? 2 : 1;
         return {
           a, list, by, later, tier, stand, won, band,
@@ -87,9 +93,11 @@
       // actions, then all instruments on record, fewest first (user feedback, 2026-12-14: "have some level of consistency").
       }).sort((x, y) => (S.by === "engagement" ? x.band - y.band || x.by.investor_action.length - y.by.investor_action.length || TYPES.reduce((n, t) => n + x.by[t.id].length, 0) - TYPES.reduce((n, t) => n + y.by[t.id].length, 0) || x.a.label.localeCompare(y.a.label) : 0) || x.a.group - y.a.group || x.stand - y.stand || x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
     }
-    // Each column on its own scale (owner, 2026-12-09: "colour gradients ... from blue to orange with orange being gaps"):
-    // a count is a blue gradient whose depth runs from pale at 1 to deep at the column's largest count; none is orange.
-    const depth = (n, max) => (max <= 1 ? 1 : 0.15 + (0.85 * (n - 1)) / (max - 1));
+    // One scale for the whole table, in four steps, so the same number is the same blue in every column (owner,
+    // 2026-12-17: "no correlation of color and number is confusing"). Until then each column had its own scale, and a 1
+    // was pale in one column and navy in the next.
+    const STEPS = [{ from: 1, label: "1", d: 0.12 }, { from: 2, label: "2–4", d: 0.4 }, { from: 5, label: "5–9", d: 0.7 }, { from: 10, label: "10 or more", d: 1 }];
+    const depth = (n) => STEPS.findLast((s) => n >= s.from).d;
     // Binding law whose penalties are not yet recorded reads "Binding law", not "no penalties".
     const tierBadge = (m) => `<span class="cv-tier cv-t${m.tier}">${m.unconfirmed ? `Binding law<span class="cv-tier-note">penalties not yet recorded</span>` : esc(TIERS[m.tier].label)}</span>`;
     const standBadge = (m) => `<span class="cv-stand cv-stand-${STAND[m.stand].cls}">${esc(STAND[m.stand].label)}</span>`;
@@ -106,27 +114,26 @@
     // A category heading row: the same shape mark and name as the category cards above.
     const groupRow = (label) => {
       const cls = typeof topicStyle === "function" ? topicStyle(label).cls : "tp-other";
-      return `<tr class="cv-grp"><th scope="colgroup" colspan="5"><span class="topic-tag"><span class="dot ${cls}" aria-hidden="true"></span>${esc(label)}</span></th></tr>`;
+      return `<tr class="cv-grp"><th scope="colgroup" colspan="6"><span class="topic-tag"><span class="dot ${cls}" aria-hidden="true"></span>${esc(label)}</span></th></tr>`;
     };
     // In the engagement grouping each risk keeps its category for screen readers.
     const catDot = (label) => `<span class="visually-hidden">${esc(label)}: </span>`;
-    const bandRow = (b, n) => `<tr class="cv-grp cv-band cv-band-${b}"><th scope="colgroup" colspan="5"><span class="cv-band-name">${esc(BANDS[b])}</span> <span class="cv-band-n">${n} risk type${n === 1 ? "" : "s"}</span></th></tr>`;
+    const bandRow = (b, n) => `<tr class="cv-grp cv-band cv-band-${b}"><th scope="colgroup" colspan="6"><span class="cv-band-name">${esc(BANDS[b])}</span> <span class="cv-band-n">${n} risk type${n === 1 ? "" : "s"}</span></th></tr>`;
     function render() {
       const M = metrics();
       const rows = M.filter((m) => !S.lever || m.lever);
-      const max = Object.fromEntries(TYPES.map((t) => [t.id, Math.max(1, ...M.map((m) => m.by[t.id].length))]));
       const jLabel = (JURIS.find((j) => j[0] === S.juris) || [])[1];
       const seg = (name, opts, cur) => `<div class="seg" role="group" aria-label="${esc(name)}">${opts.map(([v, l]) => `<button type="button" data-cv-${esc(name.toLowerCase())}="${esc(v)}" aria-pressed="${v === cur}">${esc(l)}</button>`).join("")}</div>`;
       // Gaps and engagement read at a glance (owner, 2026-12-09: "obviously visible where the gaps are and where there's
       // engagement"): a governance type with nothing in force is an orange "None" cell; investor action is a bar.
       // A compact heatmap (owner, 2026-12-10: "see it in one go", "each block one solid colour"): every cell is one
-      // flat colour, orange where there is nothing, blue deeper with the count on each column's own scale.
+      // flat colour, grey where there is nothing, blue deeper with the count on one scale for every column.
       const cell = (m, t) => {
-        const n = m.by[t.id].length, later = m.later(t.id);
+        const n = m.by[t.id].length, later = m.later(t.id), c = t.id === "won" ? " cv-won" : "";
         const label = `aria-label="${esc(m.a.label)}, ${esc(t.label)}: ${n}${later ? `, ${later} not yet in force` : ""}"`;
-        if (n === 0) return `<td class="cv-c cv-gap" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">0</span></td>`;
-        const d = depth(n, max[t.id]);
-        return `<td class="cv-c cv-fill${d > 0.55 ? " cv-deep" : ""}" style="--d:${d.toFixed(2)}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">${n}</span></td>`;
+        if (n === 0) return `<td class="cv-c cv-gap${c}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">0</span></td>`;
+        const d = depth(n);
+        return `<td class="cv-c cv-fill${d > 0.55 ? " cv-deep" : ""}${c}" style="--d:${d.toFixed(2)}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">${n}</span></td>`;
       };
       box.innerHTML = `<h3 class="cv-title">Coverage of AI risks by law, voluntary commitments and investor action</h3>
         <div class="net-controls cv-controls">
@@ -138,11 +145,11 @@
           <div class="fig-tools fig-tools-row"><button type="button" class="chip vc-keychip" popovertarget="cv-keypop" aria-label="Key: how to read the heat map">Key</button></div>
         </div>
         <div id="cv-keypop" class="vc-keypop" popover aria-labelledby="cv-keyh"><div class="vc-keyhead"><h3 id="cv-keyh">Key</h3><button type="button" class="linklike" popovertarget="cv-keypop" popovertargetaction="hide">Close</button></div>
-        <p class="cv-key cv-hkey"><span class="cv-key-i">0</span><span class="cv-ramp" aria-hidden="true"></span><span class="cv-key-i">more</span><span class="cv-key-i">Each cell is the number of instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; shading compares cells within one column. A count is how much is on record, not whether it worked.</span></p>
-        <p class="cv-key">Rows are grouped by investor action. Not engaged: no investor action on record. A success: a company committed to act, or a shareholder proposal won a majority vote.</p></div>
+        <p class="cv-key cv-hkey"><span class="cv-key-i"><i class="cv-sw cv-sw-0" aria-hidden="true"></i>0</span>${STEPS.map((s) => `<span class="cv-key-i"><i class="cv-sw" style="--d:${s.d}" aria-hidden="true"></i>${s.label}</span>`).join("")}<span class="cv-key-i">Each cell is the number of instruments ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; the same number is the same blue in every column. A count is how much is on record, not whether it worked.</span></p>
+        <p class="cv-key">Investor is how many investor actions are on record; Successes is how many of those worked: the company committed to act, or the shareholder proposal won a majority vote. Not engaged: no investor action on record.</p></div>
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table cv-heat">
-          <thead><tr><th scope="col">Risk type</th>${TYPES.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id])}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
-          <tbody>${rows.map((m, k) => `${S.by === "engagement" ? (k === 0 || rows[k - 1].band !== m.band ? bandRow(m.band, rows.filter((x) => x.band === m.band).length) : "") : k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${S.by === "engagement" ? catDot(m.a.area) : ""}${esc(m.a.label)}</button><span class="visually-hidden">. ${esc(STAND[m.stand].label)}</span></th>${TYPES.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="5" class="status-note">No risk matches.</td></tr>`}</tbody>
+          <thead><tr><th scope="col">Risk type</th>${COLS.map((t) => `<th scope="col"${t.id === "investor_action" ? ' class="cv-eng-h"' : ""}><span title="${esc(TYPE_NOTE[t.id] || WON_NOTE)}">${esc(t.short)}</span></th>`).join("")}</tr></thead>
+          <tbody>${rows.map((m, k) => `${S.by === "engagement" ? (k === 0 || rows[k - 1].band !== m.band ? bandRow(m.band, rows.filter((x) => x.band === m.band).length) : "") : k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${S.by === "engagement" ? catDot(m.a.area) : ""}${esc(m.a.label)}</button><span class="visually-hidden">. ${esc(STAND[m.stand].label)}</span></th>${COLS.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="6" class="status-note">No risk matches.</td></tr>`}</tbody>
         </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
         <div class="cv-tip" id="cv-tip" hidden></div>
         ${method()}`;
@@ -168,7 +175,7 @@
         <h4>Enforcement</h4><ul>${Object.entries(ENF).map(([k, l]) => `<li><strong>${esc(l)}</strong>${k === "regulator_with_penalties" ? ": a regulator can impose fines or sanctions for breach" : k === "third_party_audit" ? ": the instrument requires an outside audit or assessment" : k === "self_reported" ? ": the party reports on its own compliance" : ": no mechanism"}</li>`).join("")}</ul>
         <p>Each enforcement value is backed by a quote from the instrument, shown with it.</p>
         <h4>Strongest governance</h4><p>The highest type present in the area and jurisdiction: ${TIERS.slice(1).map((t, k) => `${k + 1}. ${esc(t.label)}`).join("; ")}. "Hold to commitments" marks an area where government action is soft law or less and at least two voluntary commitments exist, so companies have promised more than the law requires.</p>
-        <h4>Known limits</h4><p>The inventory is not exhaustive. Counts reflect activity, not quality, which is why colour is scaled within each column and the strongest-governance column leads. ${(v.enforcement_not_recorded || []).length ? `Enforcement is not yet recorded for ${(v.enforcement_not_recorded || []).length} instruments; binding law among them shows "penalties not recorded".` : ""} ${(v.thin_evidence_areas || []).length ? `Areas with fewer than two instruments: ${esc(v.thin_evidence_areas.join(", "))}.` : ""}</p>
+        <h4>Known limits</h4><p>The inventory is not exhaustive. Counts reflect activity, not quality, so a deeper blue means more on record, not stronger governance. ${(v.enforcement_not_recorded || []).length ? `Enforcement is not yet recorded for ${(v.enforcement_not_recorded || []).length} instruments; binding law among them shows "penalties not recorded".` : ""} ${(v.thin_evidence_areas || []).length ? `Areas with fewer than two instruments: ${esc(v.thin_evidence_areas.join(", "))}.` : ""}</p>
         <h4>Download the data</h4><p><a href="data/inventory/instruments.csv" download>instruments.csv</a> · <a href="data/inventory/instrument_areas.csv" download>instrument_areas.csv</a> · <a href="data/inventory/areas.csv" download>areas.csv</a> · <a href="data/inventory/meta.json" download>meta.json</a></p>
       </div></details>`;
     }
@@ -209,14 +216,14 @@
     function showTip(td) {
       const [area, type] = td.dataset.cvCell.split("|");
       const m = metrics().find((x) => x.a.id === area), tip = box.querySelector("#cv-tip");
-      const list = m.by[type];
+      const list = m.by[type], inv = type === "investor_action" || type === "won";
       clearTimeout(hideT);
       // What sits behind the number (user feedback, 2026-12-11): a high count can be many separate attempts, so the
       // tip says how spread out they are: how many companies or issuers, and over which years.
       const yrs = list.map((i) => Number(year(i.date))).filter(Boolean);
-      const who = new Set(list.map((i) => (type === "investor_action" ? i.applies_to : i.issuer)).filter(Boolean)).size;
-      const spread = list.length > 1 ? `<p class="ticker">${list.length} ${type === "investor_action" ? `at ${who} ${who === 1 ? "company" : "companies"}` : `from ${who} ${who === 1 ? "issuer" : "issuers"}`}${yrs.length ? `, ${Math.min(...yrs) === Math.max(...yrs) ? Math.min(...yrs) : `${Math.min(...yrs)}–${Math.max(...yrs)}`}` : ""}.</p>` : "";
-      tip.innerHTML = `<strong>${esc(m.a.label)}: ${esc(TYPES.find((t) => t.id === type).label)}</strong>${spread}${list.length ? `<ul>${list.slice(0, 8).map((i) => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a> <span class="ticker">${esc(i.issuer)}, ${esc(year(i.date))}${type !== "investor_action" ? `, ${esc(i.enforcement ? ENF[i.enforcement] : "enforcement not recorded")}` : ""}</span></li>`).join("")}</ul>${list.length > 8 ? `<p class="ticker">and ${list.length - 8} more; select the row for all</p>` : ""}` : `<p class="ticker">None.</p>`}`;
+      const who = new Set(list.map((i) => (inv ? i.applies_to : i.issuer)).filter(Boolean)).size;
+      const spread = list.length > 1 ? `<p class="ticker">${list.length} ${inv ? `at ${who} ${who === 1 ? "company" : "companies"}` : `from ${who} ${who === 1 ? "issuer" : "issuers"}`}${yrs.length ? `, ${Math.min(...yrs) === Math.max(...yrs) ? Math.min(...yrs) : `${Math.min(...yrs)}–${Math.max(...yrs)}`}` : ""}.</p>` : "";
+      tip.innerHTML = `<strong>${esc(m.a.label)}: ${esc(COLS.find((t) => t.id === type).label)}</strong>${spread}${list.length ? `<ul>${list.slice(0, 8).map((i) => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a> <span class="ticker">${esc(i.issuer)}, ${esc(year(i.date))}${!inv ? `, ${esc(i.enforcement ? ENF[i.enforcement] : "enforcement not recorded")}` : ""}</span></li>`).join("")}</ul>${list.length > 8 ? `<p class="ticker">and ${list.length - 8} more; select the row for all</p>` : ""}` : `<p class="ticker">None.</p>`}`;
       tip.hidden = false;
       // Right beside the cell (owner, 2026-12-12: the list sat far from the pointer); flips left at the window's edge.
       tipTd = td;

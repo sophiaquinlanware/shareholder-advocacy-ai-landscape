@@ -124,6 +124,56 @@ test("value chain: the key stays beside the chart, scrolls, and its tie types fi
   await expect(page.locator(".vc-typebtn[aria-pressed='true']")).toHaveCount(0);
 });
 
+test("value chain: the key closes, gives the chart its room, and opens again", async ({ page }) => {
+  await page.goto("/index.html#value-chain");
+  await page.waitForSelector("#vc-flow path.vc-tie");
+  const wide = page.viewportSize().width >= 1100;
+  const summary = page.locator("#vc-keyfold > summary");
+  const type = page.locator(".vc-typebtn").first();
+  const svgW = () => page.locator("#vc-flow svg").evaluate((e) => e.getBoundingClientRect().width);
+  if (!wide) await summary.click();
+  await expect(type).toBeVisible();
+  const before = await svgW();
+  // A filter left on when the key closes is named on the closed strip.
+  await type.click();
+  await summary.click();
+  await expect(type).toBeHidden();
+  await expect(page.locator("#vc-keynow")).toContainText("Showing only");
+  if (wide) await expect.poll(svgW).toBeGreaterThan(before + 200);
+  expect(await page.locator("#vc-flow path.vc-type-off").count()).toBeGreaterThan(0);
+  // The keyboard opens it again.
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  await expect(type).toBeVisible();
+  if (wide) await expect.poll(svgW).toBeLessThan(before + 2);
+});
+
+test("value chain: with a company open, the whole chart fits beside its text and the key comes back after", async ({
+  page,
+}) => {
+  test.skip(page.viewportSize().width < 1100, "the text sits beside the chart on wide screens only");
+  await page.goto("/index.html#value-chain");
+  await page.waitForSelector("#vc-flow g.vc-co");
+  await page.evaluate(() =>
+    [...document.querySelectorAll("#vc-flow g.vc-co")]
+      .find((g) => g.textContent.includes("Apple"))
+      .dispatchEvent(new MouseEvent("click", { bubbles: true })),
+  );
+  await expect(page.locator("#vc-panel.vc-side")).toContainText("Apple");
+  await expect(page.locator("#vc-keyfold")).not.toHaveAttribute("open", "");
+  await expect(page.locator(".vc-keyhue-in")).toBeVisible();
+  const spare = () => page.locator(".vc-chartbox").evaluate((e) => e.scrollWidth - e.clientWidth);
+  await expect.poll(spare).toBeLessThanOrEqual(1);
+  const panel = await page.locator("#vc-panel").boundingBox();
+  const chart = await page.locator("#vc-flow").boundingBox();
+  expect(panel.x + panel.width <= chart.x + 1 || chart.x + chart.width <= panel.x + 1).toBe(true);
+  expect(await page.locator("#vc-flow g.vc-co.vc-off").count()).toBeGreaterThan(0); // the trace stays lit
+  await page.locator(".vc-side-close").click();
+  await expect(page.locator("#vc-keyfold")).toHaveAttribute("open", "");
+  await expect.poll(spare).toBeLessThanOrEqual(1);
+  await expect(page.locator("#vc-flow g.vc-co.vc-off")).toHaveCount(0);
+});
+
 test("causal map: the Key's orange highlight is explained on the chart and can be cleared there", async ({ page }) => {
   await page.goto("/index.html#causality");
   await page.waitForSelector("#cz-graph svg");
@@ -148,9 +198,15 @@ test("causal map: the Key's orange highlight is explained on the chart and can b
   await expect.poll(() => page.locator(".cz-scroll").evaluate((e) => e.scrollLeft)).toBeLessThan(5);
   const note = page.locator("#cz-keynote");
   await expect(note).toBeHidden();
-  await page.locator("#tab-causality .vc-keychip").click();
+  // The key sits above the map, so both are in view; phones open it first. Its line samples are long enough to read.
+  const fold = page.locator("#cz-keyfold");
+  if (page.viewportSize().width <= 700) await fold.locator("summary").click();
+  const kb = await fold.boundingBox();
+  const gb = await page.locator("#cz-graph").boundingBox();
+  expect(kb.y + kb.height).toBeLessThanOrEqual(gb.y + 1);
+  expect((await fold.locator(".cz-kline").first().boundingBox()).width).toBeGreaterThanOrEqual(50);
   await page.locator("#cz-status-key .cz-keybtn").first().click();
-  await page.keyboard.press("Escape");
+  await fold.locator("summary").click();
   await expect(note).toBeVisible();
   await expect(note).toContainText("Circled in orange");
   expect(await page.locator("#cz-graph .cz-keyhi").count()).toBeGreaterThan(0);
@@ -159,13 +215,68 @@ test("causal map: the Key's orange highlight is explained on the chart and can b
   await expect(page.locator("#cz-graph .cz-keyhi")).toHaveCount(0);
 });
 
+test("causal map: the timeline ends just after its last event", async ({ page }) => {
+  await page.goto("/index.html#causality");
+  await page.waitForSelector("#cz-graph svg");
+  const spare = await page.evaluate(() => {
+    const svg = document.querySelector("#cz-graph svg");
+    const xs = [...svg.querySelectorAll("circle")].map((c) => c.getBoundingClientRect().right);
+    return svg.getBoundingClientRect().right - Math.max(...xs);
+  });
+  expect(spare).toBeGreaterThanOrEqual(0);
+  expect(spare).toBeLessThan(60);
+});
+
+test("Governance gaps: the same number is the same color in every column, and successes have their own", async ({
+  page,
+}) => {
+  await page.goto("/index.html#topics");
+  await page.locator('#tab-topics [data-view="heat"]').click();
+  await page.waitForSelector("#tab-topics .cv-row");
+  for (const j of ["US", "Any"]) {
+    await page.locator(`#tab-topics [data-cv-jurisdiction="${j}"]`).click();
+    const cells = await page.$$eval("#tab-topics .cv-c", (tds) =>
+      tds.map((td) => [td.textContent.trim(), getComputedStyle(td).backgroundColor]),
+    );
+    const byN = new Map();
+    for (const [n, c] of cells) byN.set(n, (byN.get(n) || new Set()).add(c));
+    for (const [n, colors] of byN) expect([n, colors.size]).toEqual([n, 1]);
+    // A success is one of the investor actions, so it never outnumbers them; the last band is where there is one.
+    const rows = await page.$$eval("#tab-topics .cv-row", (trs) =>
+      trs.map((r) => [...r.querySelectorAll(".cv-c")].slice(-2).map((td) => Number(td.textContent))),
+    );
+    for (const [inv, won] of rows) expect(won).toBeLessThanOrEqual(inv);
+    expect(rows.some(([, won]) => won > 0)).toBe(true);
+  }
+  // The table fits its frame without sideways scrolling.
+  const over = await page.locator("#tab-topics .cv-wrap .table-wrap").evaluate((e) => e.scrollWidth - e.clientWidth);
+  expect(over).toBeLessThanOrEqual(1);
+});
+
+test("the site title never shows below the menu while the page scrolls", async ({ page }) => {
+  await page.goto("/index.html#about");
+  await page.waitForLoadState("networkidle");
+  for (const y of [60, 120, 180, 220, 260]) {
+    await page.evaluate((v) => window.scrollTo({ top: v, behavior: "instant" }), y);
+    await page.waitForTimeout(150);
+    const shown = await page.evaluate(() => {
+      const menu = document.querySelector(".tabs").getBoundingClientRect();
+      const head = document.querySelector(".site-header");
+      const title = head.querySelector("h1").getBoundingClientRect();
+      const clipped = getComputedStyle(head).overflowY === "clip";
+      return (clipped ? Math.min(title.bottom, head.getBoundingClientRect().bottom) : title.bottom) - menu.bottom;
+    });
+    expect(shown, `at ${y}px`).toBeLessThanOrEqual(0);
+  }
+});
+
 test("a Key pop-up taller than the window scrolls with the wheel", async ({ page }) => {
   test.skip(page.viewportSize().width < 600, "wheel test is for pointer devices");
   await page.setViewportSize({ width: 1440, height: 200 });
-  await page.goto("/index.html#causality");
-  await page.waitForSelector("#cz-graph svg");
-  await page.locator("#tab-causality .vc-keychip").click();
-  const pop = page.locator("#cz-keypop");
+  await page.goto("/index.html#topics");
+  await page.locator('#tab-topics [data-view="heat"]').click();
+  await page.locator("#tab-topics .vc-keychip").click();
+  const pop = page.locator("#cv-keypop");
   await expect(pop).toBeVisible();
   const room = await pop.evaluate((e) => e.scrollHeight - e.clientHeight);
   test.skip(room < 20, "the key fits this window");

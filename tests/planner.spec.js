@@ -124,7 +124,7 @@ test("Map your engagement shows proposals on record as a shadow, without the yea
     );
     const rows = (await page.locator("#net-graph text.eff").allTextContents()).map((x) => x.replace(/\s/g, ""));
     expect(rows.slice(0, areas.length)).toEqual(areas);
-    await expect(page.locator("#net-graph text.eff-none")).toHaveText(["No proposal on record"]);
+    await expect(page.locator("#net-graph text.eff-none")).toHaveCount(0);
   }
 });
 
@@ -399,7 +399,10 @@ test("the coalition step lists investors and groups with a record, even for an a
 
 // Owner, 2026-12-10: "when you come back your work is saved". A new tab has no session of its own, as when an emailed
 // sign-in link opens one, and the address has no sign-in code, as when that link has expired.
-test("your work is there when you come back in a new tab, until you start a new plan", async ({ page, context }) => {
+test("a new visit opens blank and offers your last plan, with its work, until you start a new one", async ({
+  page,
+  context,
+}) => {
   await open(page);
   await page.fill("#pl-co-q", "microsoft");
   await page.press("#pl-co-q", "Enter");
@@ -415,6 +418,11 @@ test("your work is there when you come back in a new tab, until you start a new 
 
   const again = await context.newPage();
   await open(again);
+  // Owner, 2026-12-17: "when you first open the site the filters are always clear".
+  await expect(again.locator("#pl-co")).toHaveValue("");
+  await expect(again.locator("#pl-area")).toHaveValue("");
+  await expect(again.locator("#pl-resume")).toContainText("at Microsoft");
+  await again.locator("#pl-continue").click();
   await expect(again.locator("#pl-co-q")).toHaveValue("Microsoft (MSFT)");
   await expect(again.locator("#pl-ask")).toHaveValue("ask-dc-water");
   await expect(again.locator('input[name="pd-rung"][value="board"]')).toBeChecked();

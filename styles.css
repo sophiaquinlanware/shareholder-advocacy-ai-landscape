@@ -105,7 +105,7 @@ strong, b { font-weight: 500; }
 
 /* Reserve a screen of height so the footer doesn't jump up and back down while the data loads (layout shift). */
 /* flow-root: a section's first margin stays inside main, so main's top doesn't move when the section changes. */
-main.wrap { min-height: calc(100 * var(--vh)); display: flow-root; }
+main.wrap { min-height: calc(40 * var(--vh)); display: flow-root; }
 .panel { padding: var(--s-1) 0 var(--s-2); }
 /* More room between a view heading and its intro (owner, 2026-12-10, on the causal map). */
 h2 + .intro { margin-top: var(--s-2); }
@@ -819,18 +819,6 @@ button:active:not([disabled]) { transform: scale(.98); }
 .next-section { margin: 28px 0 8px; font-size: var(--fs-body); }
 .next-section a { font-weight: 500; }
 .sim-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--control-edge); }
-/* Your plans: cards like the Prediction board's, two or three across; the plan being tested is ringed in blue. */
-.sim-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
-.sim-cards .sim-card { display: flex; flex-direction: column; margin: 0; border-left: 4px solid var(--blue-1); border-radius: 0 var(--radius) var(--radius) 0; }
-.sim-card h3 { margin: 6px 0; font-size: var(--fs-body); font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
-.sim-card-on { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-.sim-card-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: auto 0 0; padding-top: 14px; }
-.sim-card-do a.bd-btn { text-decoration: none; }
-.sim-card-facts { margin: 12px 0 0; }
-.sim-card-facts > div { display: grid; grid-template-columns: 104px 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: var(--fs-body); }
-.sim-card-facts dt { color: var(--ink-soft); }
-.sim-card-facts dd { margin: 0; font-weight: 500; }
-.sim-card-facts .fact-d { display: block; font-weight: 400; }
 .sim-test-head { margin: 28px 0 8px; }
 .sim-test-head h3 { font-size: var(--fs-minor); margin: 0 0 4px; }
 .sim-q h3 { display: flex; align-items: baseline; gap: 10px; }
@@ -1385,7 +1373,9 @@ td.num, th.num, .vc-heat td.num, .vc-heat th.num { text-align: center; }
 @keyframes nm-climb { 0%, 100% { fill: inherit; } 40% { fill: #e8590c; stroke: #e8590c; } }
 .ha-note { position: absolute; right: 24px; bottom: 12px; margin: 0; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: var(--fs-small); transition: opacity .8s ease; z-index: 3; }
 .ha-note.out { opacity: 0; }
-.site-header { position: relative; }
+/* The title drifts down as the page scrolls (app.js); the header cuts it off at its own edge, so the tails of its letters
+   do not show below the menu (owner, 2026-12-17). */
+.site-header { position: relative; overflow-y: clip; }
 
 /* Proposals chart: the picked mark and its row, in the site's selection orange. */
 #feed-table tr.hit td { background: rgba(232, 89, 12, .07); }
@@ -1649,7 +1639,6 @@ p.bd-oneline { max-width: none; }
 .cv-heat .cv-standc { width: 18px; padding: 0 4px; }
 .cv-heat .cv-tier-h { width: 18px; }
 .cv-heat .cv-eng-h, .cv-heat td.cv-c:last-child { border-left: 0; }
-.cv-heat td.cv-c:last-child { box-shadow: inset 2px 0 0 var(--surface, #fff); }
 .cv-heat th.cv-eng-h { box-shadow: inset 2px 0 0 var(--ink-soft); }
 .cv-dot { display: inline-block; flex: none; width: 11px; height: 11px; padding: 0; border-radius: 50%; vertical-align: -1px; box-shadow: none; }
 .cv-hkey { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--fs-small); margin: 6px 0 8px; }
@@ -2043,7 +2032,6 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: var(--fs-b
 
 /* Gaps key: solid steps from none to most (owner, 2026-12-14: no gradients, colour always solid) */
 .cv-hkey { align-items: center; gap: 8px; margin: 12px 0 8px; }
-.cv-ramp { display: inline-block; width: 160px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #eef2f7 0 20%, #dbe5f6 20% 40%, #b3c6e6 40% 60%, #6d8fcb 60% 80%, #24478f 80%); }
 /* Topics and Gaps: two separate boxes (owner, 2026-12-12) */
 .cz-keybtn svg { max-height: 16px; width: auto; }
 .group-title.visually-hidden + .group-q:not(.visually-hidden) { margin-top: 28px; }
@@ -2186,24 +2174,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: var(--fs-b
 .eg-plan-do .bd-btn-quiet, .eg-plan-do .eg-slot-ph { width: 84px; min-width: 0; box-sizing: border-box; padding-left: 0; padding-right: 0; }
 .eg-slot-ph { display: inline-block; }
 @media (max-width: 640px) { .eg-plan { grid-template-columns: 1fr; } .eg-plan-do { justify-content: flex-start; } }
-/* Scenario modelling: one slim row per plan, so nine plans read as neatly as three (user feedback, 2026-12-14).
-   Name and source on the left, the two facts in the middle, three equal buttons in one right-hand column. */
-.sim-cards { display: block; border-top: 1px solid var(--line); }
-.sim-cards .sim-card { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 2fr) auto; grid-template-areas: "head facts do"; column-gap: 24px; align-items: center; margin: 0; padding: 12px 4px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: none; }
-.sim-cards .sim-card > h3 { grid-area: head; align-self: end; margin: 0; font-size: var(--fs-body); }
-.sim-cards .sim-card > .note { grid-column: 1; margin: 2px 0 0; font-size: var(--fs-small); align-self: start; }
-.sim-cards .sim-card > .sim-card-facts { grid-area: facts; grid-row: 1 / span 3; margin: 0; }
-.sim-cards .sim-card > .sim-card-do { grid-area: do; grid-row: 1 / span 3; margin: 0; padding: 0; flex-wrap: nowrap; gap: 8px; }
-.sim-card-facts > div { grid-template-columns: 130px 1fr; padding: 2px 0; border-top: 0; }
-.sim-card-do .bd-btn-quiet { width: 84px; padding-left: 0; padding-right: 0; text-align: center; font-size: var(--fs-body); box-sizing: border-box; }
 
-.sim-cards .sim-card-on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
-.sim-how { font-weight: 400; font-size: var(--fs-small); color: var(--ink-soft); }
-.sim-how summary { cursor: pointer; color: var(--accent); width: fit-content; }
-@media (max-width: 900px) {
-  .sim-cards .sim-card { grid-template-columns: 1fr; grid-template-areas: none; row-gap: 8px; }
-  .sim-cards .sim-card > * { grid-column: 1 !important; grid-row: auto !important; }
-}
 /* Principles: the three steps as one plain row, no boxes and no heading (user feedback, 2026-12-14: "as sleek and
    simple as possible ... the steps are obvious"). */
 .ab-steps { list-style: none; counter-reset: abs; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin: 8px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
@@ -2386,9 +2357,29 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: var(--fs-b
 .eg-plans > li:first-child { border-top: 1px solid #cfd6e2; }
 @media (hover: hover) { #eg-plans li[data-key]:hover { background: #edf1f7; } }
 #eg-plans li.on { background: #fdf0e8; border-color: #e8590c; box-shadow: inset 3px 0 0 #e8590c; }
-.sim-cards { border-top: 0; display: grid; gap: 10px; }
-.sim-cards .sim-card { padding: 14px 18px; background: #f4f6fa; border: 1px solid #cfd6e2; border-radius: var(--radius); }
-.sim-cards .sim-card-on { background: #e9effa; border-color: var(--accent); }
+
+/* ---------- Scenario modelling: one card per plan (owner, 2026-12-17: "rebuild this so it is clear") ----------
+   One set of rules; three earlier layouts used to override each other and broke on wide screens. Top to bottom: the
+   company, the ask, whose plan it is, two facts each under its own label, then the buttons, level across a row. */
+.sim-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.sim-cards .sim-card { display: flex; flex-direction: column; margin: 0; padding: 18px 20px; background: #f4f6fa; border: 1px solid #cfd6e2; border-radius: var(--radius); }
+.sim-cards .sim-card-on { background: #e9effa; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.sim-card h3 { margin: 0; font-size: var(--fs-body); font-weight: 400; line-height: 1.4; overflow-wrap: break-word; }
+.sim-card h3 .sim-co { display: block; font-size: var(--fs-minor); font-weight: 500; line-height: 1.25; margin-bottom: 2px; }
+.sim-card > .note { margin: 6px 0 0; font-size: var(--fs-small); }
+.sim-card-facts { margin: 14px 0 0; }
+.sim-card-facts > div { padding: 10px 0; border-top: 1px solid #cfd6e2; }
+.sim-card-facts dt { font-size: var(--fs-small); color: var(--ink-soft); }
+.sim-card-facts dd { margin: 2px 0 0; font-size: var(--fs-body); font-weight: 500; line-height: 1.4; }
+.sim-card-facts .fact-d { font-weight: 400; }
+.sim-meter { display: block; width: 100%; height: 8px; margin: 8px 0 4px; }
+.sim-meter .m-all { fill: #cfd6e2; }
+.sim-meter .m-on { fill: var(--accent); }
+.sim-how { margin-top: 6px; font-weight: 400; font-size: var(--fs-small); color: var(--ink-soft); }
+.sim-how summary { cursor: pointer; color: var(--accent); width: fit-content; }
+.sim-card-do { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: auto 0 0; padding-top: 12px; }
+.sim-card-do .bd-btn-quiet { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; padding: 7px 4px; font-size: var(--fs-body); line-height: 1.4; text-align: center; text-decoration: none; }
+@media (max-width: 640px) { .sim-card-do .bd-btn-quiet { min-height: 44px; } }
 
 /* Upcoming ballots and deadlines: each section's title set apart from the one before and from its table (user
    feedback, 2026-12-15: "more distinct so it's easy to tell what each title is"). */
@@ -2416,9 +2407,20 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: var(--fs-b
 /* Value chain key: always on screen beside the chart, on the chart's own dark canvas. */
 .vc-band { background: var(--g-bg); }
 .vc-keyside { border-radius: 0; padding: 12px var(--text-x) 4px; font-size: var(--fs-small); box-sizing: border-box; border-bottom: 1px solid var(--line); }
-.vc-keyfold > summary { cursor: pointer; }
+/* The heading opens and closes the key at every width; its right end says which. */
+.vc-keyfold > summary { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; cursor: pointer; list-style: none; }
+.vc-keyfold > summary::-webkit-details-marker { display: none; }
+.vc-keyact { margin-left: auto; color: var(--accent); white-space: nowrap; }
+.vc-keyfold > summary:hover .vc-keyact { text-decoration: underline; }
+.vc-keyfold[open] .vc-keyact-show, .vc-keyfold:not([open]) .vc-keyact-close, .vc-keyfold[open] .vc-keynow { display: none; }
+.vc-keynow { color: var(--ink); }
+/* With a company open, the folded key still says what the two lit colors mean. */
+.vc-keyhues { display: none; flex-wrap: wrap; gap: 4px 18px; color: var(--ink); }
+.vc-side-open .vc-keyfold:not([open]) .vc-keyhues { display: flex; }
+.vc-keyhue::before { content: ""; display: inline-block; width: 22px; height: 4px; margin-right: 7px; vertical-align: middle; border-radius: 2px; background: var(--blue-1); }
+.vc-keyhue-in::before { background: #e8590c; }
 .vc-keyfold > summary h3 { display: inline; margin: 0; font-size: var(--fs-small); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
-.vc-key { margin-top: 10px; }
+.vc-key { margin-top: 4px; }
 .vc-keyside .vc-krow { gap: 6px 10px; margin-bottom: 12px; }
 .vc-keyside .vc-klabel { flex-basis: 100%; font-weight: 500; }
 .vc-keyside .leg { font-size: var(--fs-small); text-align: left; }
@@ -2441,9 +2443,14 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: var(--fs-b
   .vc-band { display: grid; grid-template-columns: 256px minmax(0, 1fr); }
   .vc-keyside { position: relative; padding: 0; border-bottom: 0; border-right: 1px solid var(--line); }
   /* The column is as tall as the chart; a key longer than that scrolls inside it. */
-  .vc-keyfold { position: absolute; inset: 0; overflow-y: auto; padding: 14px 16px; }
-  .vc-keyfold > summary { list-style: none; pointer-events: none; }
-  .vc-keyfold > summary::-webkit-details-marker { display: none; }
+  .vc-keyfold { position: absolute; inset: 0; overflow-y: auto; padding: 0 16px 14px; }
+  /* Close stays in reach however far the key is scrolled. */
+  .vc-keyfold > summary { position: sticky; top: 0; z-index: 1; padding: 12px 0 8px; background: var(--g-bg); }
+  /* Closed: a thin strip above the chart, which takes the full width. */
+  .vc-band:has(.vc-keyfold:not([open])) { grid-template-columns: minmax(0, 1fr); }
+  .vc-keyside:has(.vc-keyfold:not([open])) { padding: 0 var(--text-x); border-right: 0; border-bottom: 1px solid var(--line); }
+  .vc-keyfold:not([open]) { position: static; padding: 0; }
+  .vc-keyfold:not([open]) > summary { position: static; justify-content: flex-start; padding: 10px 0; }
 }
 
 /* Causal map: no scroll bar inside the figure; Earlier, Later and the strip of years move the timeline, and the
@@ -2451,6 +2458,21 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: var(--fs-b
 .cz-scroll { overflow-y: hidden; scrollbar-width: none; }
 .cz-scroll::-webkit-scrollbar { display: none; }
 .cz-overview { touch-action: pan-y; user-select: none; }
+/* The key above the map: line samples as long as the gaps between dots, in the map's own blue. */
+.cz-keyfold { padding: 0 var(--text-x) 4px; font-size: var(--fs-small); }
+.cz-keyfold > summary { display: flex; align-items: baseline; gap: 12px; padding: 4px 0 8px; cursor: pointer; list-style: none; }
+.cz-keyfold > summary::-webkit-details-marker { display: none; }
+.cz-keyfold > summary h3 { margin: 0; font-size: var(--fs-small); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.cz-keyfold > summary:hover .vc-keyact { text-decoration: underline; }
+.cz-keyfold[open] .vc-keyact-show, .cz-keyfold:not([open]) .vc-keyact-close { display: none; }
+.cz-keyfold .net-legend { align-items: center; gap: 8px; padding: 0; margin-bottom: 8px; }
+.cz-keyfold .net-legend .status-note { flex: none; width: 56px; margin: 0; }
+.cz-keyfold .cz-keybtn svg.mark { width: 22px; height: 22px; max-height: none; }
+.cz-keyfold .cz-keybtn svg.cz-kline { width: 56px; height: 12px; }
+.cz-kline line { stroke: var(--cz-link); stroke-width: 3; }
+.cz-keybtn.on .cz-kline line { stroke: #e8590c; }
+.cz-fig .cz-timebar { margin-top: 8px; }
+@media (max-width: 700px) { .cz-keyfold .net-legend .status-note { width: 100%; } }
 /* Says what the Key's orange highlight is, and clears it. */
 .cz-keynote { margin: 0 16px 8px; font-size: var(--fs-small); color: var(--ink); }
 .cz-keynote[hidden] { display: none; }
@@ -2464,26 +2486,32 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: var(--fs-b
 .cv-heat td.cv-gap .cv-n { font-weight: 400; }
 .cv-band .cv-band-name, .cv-grp .topic-tag, .cv-title { font-size: var(--fs-body); font-weight: 500; }
 .cv-band-n { color: var(--ink-soft); font-weight: 400; margin-left: 4px; }
+/* Less space between the column headings and the first rows (owner, 2026-12-17). */
+.cv-table.cv-heat thead th { padding-top: 10px; padding-bottom: 0; }
+.cv-heat tbody tr:first-child.cv-grp th { padding-top: 0; }
+/* Plan an engagement's boxes: a hint is grey in every box, a choice is in ink, and the text starts at one inset
+   (owner, 2026-12-17: "all be the same color"). */
+.pl-controls input::placeholder { color: var(--ink-soft); opacity: 1; }
+.pl-controls select:has(> option[value=""]:checked) { color: var(--ink-soft); }
+.pl-controls select option { color: var(--ink); }
+.pl-controls select:not(.visually-hidden) { padding-left: 12px; }
+@media (max-width: 640px) { .pl-controls label { width: 100%; } .pl-controls label input[type="search"] { width: 100%; } }
+/* Phones: five count columns fit beside the names once their headings stand upright. */
+@media (max-width: 640px) {
+  .cv-table.cv-heat thead th:not(:first-child) { writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; vertical-align: bottom; height: auto; padding: 4px 0; white-space: nowrap; }
+  .cv-heat td.cv-c { width: 34px; min-width: 34px; }
+}
+/* The Key's swatches: the table's own blues, one per step. */
+.cv-sw { display: inline-block; width: 22px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; background: color-mix(in oklch, #dbe5f6, #24478f calc(var(--d) * 100%)); }
+.cv-sw-0 { background: #f1f4f9; box-shadow: inset 0 0 0 1px var(--line); }
 @media (max-width: 640px) { .cv-table.cv-heat thead th { font-size: 11px; } }
 
-/* Principles page. The site title carries more weight (DM Sans 600); the three steps lose their 1, 2, 3; the page
-   is set in the four text styles; and Ask the site's data is a tool in its own box, not a band between sections. */
+/* The site title carries more weight (DM Sans 600). The rest of the Principles page keeps its earlier layout: the
+   owner asked for the full-width Ask band, the numbered steps and the principles under them back (2026-12-17). */
 .site-header .wrap h1.brand { font-weight: 600; letter-spacing: -.03em; }
-.ab-steps > li::before { content: none; }
-.ab-lede, .ab-steps li strong, .ab-sec > h3:not(.visually-hidden), .ask-tool-h { font-size: var(--fs-minor); }
-.ab-steps li strong, .ab-sec > h3:not(.visually-hidden), .ask-tool-h { font-weight: 500; }
-.ab-steps li strong { margin-bottom: 6px; }
-.ab-step-d, .ab-step-l, .ab-steps .ab-step-l a, .ab-principles, .ab-sec p, #fold-cited > summary { font-size: var(--fs-body); }
-.ab-step-d { color: var(--ink); }
-.ask-tool { margin: 0 0 var(--s-5); padding: 20px 24px 24px; background: var(--accent-soft); border-radius: var(--radius); }
-.ask-tool-h { margin: 0 0 4px; }
-.ab-sec .ask-tool-d { margin: 0 0 14px; max-width: 82ch; font-size: var(--fs-small); color: var(--ink-soft); }
-.ask-tool .ask { margin: 0; }
-.ask-tool .ask-bar { margin: 0; }
-.ask-tool .ask-bar input { height: 52px; padding: 0 14px; background: var(--surface); border: 1px solid var(--control-edge); border-radius: var(--radius); font-size: var(--fs-body); }
-.ask-tool .ask-say:not(:empty) { border-top: 0; margin-top: var(--s-3); padding-top: 0; }
-@media (max-width: 640px) { .ask-tool { padding: 16px; } }
-.ab-sec p.ab-lede { font-size: var(--fs-minor); }
+.ab-step-d, .ab-step-l, .ab-steps .ab-step-l a { font-size: 16px; }
+.ask-bar input { font-size: 18px; }
+@media (max-width: 640px) { .ab-lede { font-size: 18px; } }
 /* Lists inside the Routes table read at the table's own size, and its lines sit a little closer, so the small text
    going to 15px does not make a row taller than it was. */
 @media (min-width: 701px) { .pw-routes-t td { line-height: 1.35; padding-top: 12px; padding-bottom: 12px; } }
