@@ -69,6 +69,7 @@ SOURCES = {
     "Organization websites": "Team, member and stewardship pages, published by the organization itself.",
     "Laws and government pages": "The enacted text or the agency's own page.",
 }
+ORDER = ["investor", "coalition", "person", "proposal", "company", "lab", "organization", "regulator", "policy", "response", "public"]  # the order types are listed in, to match the files in step 2
 FILES = {  # file -> (what it holds, node types, sources)
     "proposals.json": ("Each AI proposal: company, filer, status, support.", ["proposal"], ["SEC proxy statements", "SEC vote results"]),
     "network.json": ("Investors and coalitions, and who filed what.", ["investor", "coalition", "proposal"], ["SEC proxy statements", "SEC exempt solicitations", "Organization websites"]),
@@ -307,7 +308,15 @@ held_rows = [("proposals.json", "proposals", size("proposals.json", "proposals")
              ("value_chain_ties.json", "supply ties", size("value_chain_ties.json", "ties")), ("causality.json", "events", size("causality.json", "events")), ("regulators.json", "agencies", size("regulators.json", "bodies")), ("stakeholders.json", "groups", size("stakeholders.json", "organizations"))]
 FILE_WHAT = {"proposals.json": "what was asked, where, and the vote", "network.json": "investors and coalitions, and who filed what", "people.json": "who leads engagement, and where they work", "holdings.json": "which investor holds which company",
              "fund_votes.json": "how fund families voted on each proposal", "pathways.json": "stakes and contracts between companies and AI labs", "value_chain_ties.json": "who supplies chips, compute and power", "causality.json": "laws, responses, and what led to what",
-             "regulators.json": "government bodies", "stakeholders.json": "research and advocacy groups"}
+             "regulators.json": "government bodies", "stakeholders.json": "research and advocacy groups", "companies.json": "companies tracked, and investor routes"}
+# Steps 2 and 3 list the same rows in the same order, so file and type can be matched one to one (owner, 2026-12-17).
+PAIRS = [("network.json", ["investor", "coalition"], "those who file, and their groups"), ("people.json", ["person"], "someone who leads stewardship or engagement"), ("proposals.json", ["proposal"], "one AI ask at one company's annual meeting"),
+         ("companies.json", ["company"], "a public company, such as Microsoft"), ("pathways.json", ["lab"], "a developer of AI models, such as OpenAI"), ("stakeholders.json", ["organization"], "a research, advocacy or standards body"),
+         ("regulators.json", ["regulator"], "a government body"), ("causality.json", ["policy", "response", "public"], "")]
+assert [t for _, ts, _ in PAIRS for t in ts] == ORDER and set(ORDER) == set(TYPES)
+held = {f: c for f, _, c in held_rows} | {"companies.json": len(json.load(open(REPO / "data" / "companies.json")))}
+assert {f for f, _, _ in PAIRS} <= set(held)
+upper = lambda f: f.replace(".json", "").replace("_", " ").upper()
 fact_web = f"[that fact's JSON file]({SITE}/data/relationships/{rname})"
 short = ptitle.split(": ")[0] + " proposal"
 steps = [  # (id, group, what happens, the same step for one real fact)
@@ -325,9 +334,11 @@ steps = [  # (id, group, what happens, the same step for one real fact)
 - **Company reports:** stakes, contracts, suppliers
 - **Organizations' own pages:** staff and member lists
 - **Laws and agency pages:** the rules themselves""", f"### One real fact\n{src(filed).replace('source', 'This document')} names **{INV}** as a lead filer of a proposal at Microsoft."),
-    ("b", "file", "# 🔵 2. SORT\n**Put each fact in the file for its subject.** A file is plain text in a format called JSON, so a person can open it and a computer can read it.\n\n" + "\n".join(f"- **{f.replace('.json', '').replace('_', ' ').upper()}** ({c:,} {w}): {FILE_WHAT[f]}" for f, w, c in held_rows),
+    ("b", "file", "# 🔵 2. SORT\n**Put each fact in the file for its subject.** A file is plain text in a format called JSON, so a person can open it and a computer can read it.\n\n" + "\n".join(f"{i}. **{upper(f)}** ({held[f]:,}): {FILE_WHAT[f]}" for i, (f, _, _) in enumerate(PAIRS, 1))
+        + "\n\n**Links only, so they become lines (step 4):** " + ", ".join(f"{upper(f)} ({held[f]:,})" for f in held if f not in {x[0] for x in PAIRS}) + ".",
         "### One real fact\nIt goes in **network.json**, which holds who filed what."),
-    ("c", "type", "# 🟢 3. NAME\n**Decide what each thing is, and give it an ID that never changes.** A thing is called a *node*, and it has exactly one type. If two files name the same investor, both point to one node, so facts from different documents meet.\n\n" + "\n".join(f"- **{TYPES[t][0].upper()}** ({c:,}): {TYPES[t][1][0].lower() + TYPES[t][1][1:] if not TYPES[t][1].startswith('AI ') else TYPES[t][1]}" for t, c in tcount.most_common()),
+    ("c", "type", "# 🟢 3. NAME\n**Decide what each thing is, and give it an ID that never changes.** Each thing is a *node* with exactly one type, so facts from different files meet.\n\n" + "\n".join(f"{i}. " + ", ".join(f"**{TYPES[t][0].upper()}** ({tcount[t]:,})" for t in ts) + (f": {what}" if what else "") for i, (_, ts, what) in enumerate(PAIRS, 1))
+        + "\n\n**Same number, same things:** the file is in step 2, and the types it mainly supplies are here.",
         f"### One real fact\n**{INV}** is an *Investor*, ID {N[inv]['uuid'][:8]}…\n**{short}** is a *Proposal*, ID {N[PROP]['uuid'][:8]}…"),
     ("d", "family", f"# 🟣 4. CONNECT\n**Join two things with a defined relation.** The {len([r for r in REL.values() if isinstance(r, dict) and 'label' in r])} relations each have a written meaning, so *lead filer* always means the same thing. They fall into {len(FAMILIES)} families, each answering one question.\n\n" + "\n".join(f"- **{f.upper()}** ({c:,}): {FAMILIES[f][0][0].lower() + FAMILIES[f][0][1:]}" for f, c in fcount.most_common()),
         f"### One real fact\n**{INV}** → *lead filer* → **{short}**"),
@@ -436,7 +447,7 @@ tags: [start]
 
 Colour shows the type. Bigger dots have more links on record, which is not the same as more influence.
 
-""" + "\n".join(f"- {spot(t)} **{TYPES[t][0]}** ({c:,}): {TYPES[t][1]}" for t, c in tcount.most_common()) + (f"""
+""" + "\n".join(f"- {spot(t)} **{TYPES[t][0]}** ({c:,}): {TYPES[t][1]}" for t, c in ((t, tcount[t]) for t in ORDER)) + (f"""
 
 The {len(TYPES)} large dots named 🟢 are the **types** themselves. Each record is tied to its type.
 
@@ -565,7 +576,7 @@ if args.records:
     (cfg / "snippets").mkdir(exist_ok=True)
     (cfg / "snippets" / "tracker.css").write_text(".theme-dark { --background-primary: #1e1e1e; --background-secondary: #262626; --graph-line: #4d5263; --graph-text: #dcddde; --graph-node-focused: #ffffff; }\n"
         # Text in the collection chain's cards, sized to fill each card; measured in Obsidian, so measure again if the words change.
-        + "".join(f'.canvas-node-content:has(h1[data-heading*=". {w}"]) .markdown-preview-view {{ font-size: {px}px; }}\n' for w, px in {"COLLECT": 19, "SORT": 22, "NAME": 19, "CONNECT": 24, "GRAPH": 24, "USE": 25}.items())
+        + "".join(f'.canvas-node-content:has(h1[data-heading*=". {w}"]) .markdown-preview-view {{ font-size: {px}px; }}\n' for w, px in {"COLLECT": 19, "SORT": 23, "NAME": 23, "CONNECT": 24, "GRAPH": 24, "USE": 25}.items())
         + f'.canvas-node-content:has([data-heading="One real fact"]) .markdown-preview-view {{ font-size: 19px; }}\n')
     (cfg / "appearance.json").write_text(json.dumps({"theme": "obsidian", "enabledCssSnippets": ["tracker"]}, indent=2))
     (cfg / "bookmarks.json").write_text(json.dumps({"items": [{"type": "graph", "ctime": 1, "title": "All the data", "options": real}, {"type": "graph", "ctime": 7, "title": "Records only, without the ontology", "options": plain}, {"type": "graph", "ctime": 2, "title": "How the guide fits together", "options": guide},
