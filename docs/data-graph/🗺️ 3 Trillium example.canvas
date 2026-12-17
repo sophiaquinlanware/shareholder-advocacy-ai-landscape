@@ -1,0 +1,101 @@
+{
+ "nodes": [
+  {
+   "id": "inv",
+   "type": "text",
+   "text": "## 🔴 Trillium Asset Management\nInvestor",
+   "x": 500,
+   "y": 260,
+   "width": 260,
+   "height": 130,
+   "color": "#d6336c"
+  },
+  {
+   "id": "prop",
+   "type": "text",
+   "text": "## 🔴 Microsoft 2026 proposal\nAdditional Disclosures Meeting Climate Commitments (AI data centers)\n\n**21.66% support**",
+   "x": 1020,
+   "y": 0,
+   "width": 340,
+   "height": 230,
+   "color": "#d6336c"
+  },
+  {
+   "id": "co",
+   "type": "text",
+   "text": "## 🔴 Microsoft\nCompany",
+   "x": 1070,
+   "y": 460,
+   "width": 240,
+   "height": 110,
+   "color": "#d6336c"
+  },
+  {
+   "id": "team",
+   "type": "text",
+   "text": "## 🔴 Team\n- Jonas Kron\n- Andrea Ranger\n- Hyewon Han\n- Kate Monahan\n- Emily Lethenstrom\n- Charlie Pereli Silberstein",
+   "x": -160,
+   "y": 0,
+   "width": 300,
+   "height": 280,
+   "color": "#d6336c"
+  },
+  {
+   "id": "coal",
+   "type": "text",
+   "text": "## 🔴 Coalitions\n- Interfaith Center on Corporate Responsibility (ICCR)\n- Investor Alliance for Human Rights\n- Valuing Water Finance Initiative\n- Ceres Investor Network",
+   "x": -160,
+   "y": 360,
+   "width": 400,
+   "height": 250,
+   "color": "#d6336c"
+  }
+ ],
+ "edges": [
+  {
+   "id": "inv-prop-right",
+   "fromNode": "inv",
+   "fromSide": "right",
+   "toNode": "prop",
+   "toSide": "left",
+   "label": "lead filer · proxy",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "prop-co-bottom",
+   "fromNode": "prop",
+   "fromSide": "bottom",
+   "toNode": "co",
+   "toSide": "top",
+   "label": "proposal at",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "inv-co-right",
+   "fromNode": "inv",
+   "fromSide": "right",
+   "toNode": "co",
+   "toSide": "left",
+   "label": "holds shares in · 13F",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "team-inv-right",
+   "fromNode": "team",
+   "fromSide": "right",
+   "toNode": "inv",
+   "toSide": "left",
+   "label": "works at · website",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "inv-coal-left",
+   "fromNode": "inv",
+   "fromSide": "left",
+   "toNode": "coal",
+   "toSide": "right",
+   "label": "member of",
+   "color": "#7c4dbd"
+  }
+ ]
+}

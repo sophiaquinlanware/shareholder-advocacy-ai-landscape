@@ -1,0 +1,236 @@
+{
+ "nodes": [
+  {
+   "id": "g1",
+   "type": "group",
+   "label": "RULES",
+   "x": -30,
+   "y": -30,
+   "width": 1580,
+   "height": 160,
+   "color": "#868e96"
+  },
+  {
+   "id": "g2",
+   "type": "group",
+   "label": "ASKS",
+   "x": -30,
+   "y": 270,
+   "width": 1580,
+   "height": 160,
+   "color": "#868e96"
+  },
+  {
+   "id": "g3",
+   "type": "group",
+   "label": "SHAREHOLDERS",
+   "x": -30,
+   "y": 570,
+   "width": 1580,
+   "height": 160,
+   "color": "#868e96"
+  },
+  {
+   "id": "regulator",
+   "type": "text",
+   "text": "## 🟢 Regulator\n**75** in the graph",
+   "x": 0,
+   "y": 0,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "policy",
+   "type": "text",
+   "text": "## 🟢 Policy\n**221** in the graph",
+   "x": 440,
+   "y": 0,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "response",
+   "type": "text",
+   "text": "## 🟢 Response\n**114** in the graph",
+   "x": 880,
+   "y": 0,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "public",
+   "type": "text",
+   "text": "## 🟢 Public action\n**6** in the graph",
+   "x": 1320,
+   "y": 0,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "organization",
+   "type": "text",
+   "text": "## 🟢 Organization\n**40** in the graph",
+   "x": 0,
+   "y": 300,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "proposal",
+   "type": "text",
+   "text": "## 🟢 Proposal\n**79** in the graph",
+   "x": 440,
+   "y": 300,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "company",
+   "type": "text",
+   "text": "## 🟢 Company\n**65** in the graph",
+   "x": 880,
+   "y": 300,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "lab",
+   "type": "text",
+   "text": "## 🟢 Frontier lab\n**13** in the graph",
+   "x": 1320,
+   "y": 300,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "person",
+   "type": "text",
+   "text": "## 🟢 Person\n**414** in the graph",
+   "x": 0,
+   "y": 600,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "investor",
+   "type": "text",
+   "text": "## 🟢 Investor\n**288** in the graph",
+   "x": 440,
+   "y": 600,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "coalition",
+   "type": "text",
+   "text": "## 🟢 Coalition\n**44** in the graph",
+   "x": 1320,
+   "y": 600,
+   "width": 200,
+   "height": 100,
+   "color": "#2f9e44"
+  }
+ ],
+ "edges": [
+  {
+   "id": "regulator-policy-right",
+   "fromNode": "regulator",
+   "fromSide": "right",
+   "toNode": "policy",
+   "toSide": "left",
+   "label": "issued (236)",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "response-policy-left",
+   "fromNode": "response",
+   "fromSide": "left",
+   "toNode": "policy",
+   "toSide": "right",
+   "label": "responded to (12)",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "company-response-top",
+   "fromNode": "company",
+   "fromSide": "top",
+   "toNode": "response",
+   "toSide": "bottom",
+   "label": "acted in (53)",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "proposal-company-right",
+   "fromNode": "proposal",
+   "fromSide": "right",
+   "toNode": "company",
+   "toSide": "left",
+   "label": "proposal at (79)",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "company-lab-right",
+   "fromNode": "company",
+   "fromSide": "right",
+   "toNode": "lab",
+   "toSide": "left",
+   "label": "equity stake (28)",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "investor-proposal-top",
+   "fromNode": "investor",
+   "fromSide": "top",
+   "toNode": "proposal",
+   "toSide": "bottom",
+   "label": "lead filer / co-filer (236)",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "person-investor-right",
+   "fromNode": "person",
+   "fromSide": "right",
+   "toNode": "investor",
+   "toSide": "left",
+   "label": "works at (344)",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "investor-coalition-right",
+   "fromNode": "investor",
+   "fromSide": "right",
+   "toNode": "coalition",
+   "toSide": "left",
+   "label": "member of (119)",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "investor-company-right",
+   "fromNode": "investor",
+   "fromSide": "right",
+   "toNode": "company",
+   "toSide": "bottom",
+   "label": "holds shares in (440)",
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "organization-policy-top",
+   "fromNode": "organization",
+   "fromSide": "top",
+   "toNode": "policy",
+   "toSide": "bottom",
+   "label": "publicly supported (10)",
+   "color": "#7c4dbd"
+  }
+ ]
+}
