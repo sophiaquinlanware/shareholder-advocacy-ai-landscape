@@ -1,0 +1,92 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "type": "text",
+   "text": "## 🟠 Sources\nSEC filings, company reports, laws, organizations' own pages",
+   "x": 0,
+   "y": 110,
+   "width": 240,
+   "height": 170,
+   "color": "#e8590c"
+  },
+  {
+   "id": "b",
+   "type": "text",
+   "text": "## 🔵 Data files\nOne main source per kind of fact",
+   "x": 420,
+   "y": 110,
+   "width": 200,
+   "height": 170,
+   "color": "#4f78c4"
+  },
+  {
+   "id": "c",
+   "type": "text",
+   "text": "## 🟢🟣 Graph\n**1,359** nodes, **2,624** edges",
+   "x": 770,
+   "y": 110,
+   "width": 200,
+   "height": 170,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "d",
+   "type": "text",
+   "text": "## 🟡 Site pages\nPeople read maps, tables and profiles",
+   "x": 1180,
+   "y": -20,
+   "width": 280,
+   "height": 170,
+   "color": "#d9a400"
+  },
+  {
+   "id": "e",
+   "type": "text",
+   "text": "## ⚪ Linked data\nAgents read subject, relation, object, source",
+   "x": 1180,
+   "y": 240,
+   "width": 280,
+   "height": 170,
+   "color": "#868e96"
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b-right",
+   "fromNode": "a",
+   "fromSide": "right",
+   "toNode": "b",
+   "toSide": "left",
+   "label": "checked",
+   "color": "#868e96"
+  },
+  {
+   "id": "b-c-right",
+   "fromNode": "b",
+   "fromSide": "right",
+   "toNode": "c",
+   "toSide": "left",
+   "label": "merged",
+   "color": "#868e96"
+  },
+  {
+   "id": "c-d-right",
+   "fromNode": "c",
+   "fromSide": "right",
+   "toNode": "d",
+   "toSide": "left",
+   "label": "for people",
+   "color": "#868e96"
+  },
+  {
+   "id": "c-e-right",
+   "fromNode": "c",
+   "fromSide": "right",
+   "toNode": "e",
+   "toSide": "left",
+   "label": "for agents",
+   "color": "#868e96"
+  }
+ ]
+}
