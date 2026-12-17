@@ -81,32 +81,35 @@
   // ---------- Evaluate the level of escalation ----------
   // The rungs follow PRI's collaborative engagement handbook and the PPF escalation policy (private letter, board,
   // collaboration, public steps, a filed resolution, votes against directors).
+  // The steps' names, also shown in Scenario modelling beside the plan it tests.
+  const STEP = { ir: "Email or letter to investor relations", meet: "Meeting with management", board: "Letter to the board", coal: "Collaborative engagement (coalition or co-filers)", public: "Public step (exempt solicitation, AGM statement)", prop: "Shareholder proposal (Rule 14a-8)", vote: "Votes against directors" };
+  window.ESCALATION_STEPS = STEP;
   function ladder(F) {
     const lastHere = F.votedHere[0];
     const R = [
-      { id: "ir", label: "Email or letter to investor relations", doc: "email",
+      { id: "ir", label: STEP.ir, doc: "email",
         what: "Ask management for a conversation and set out the ask.",
         record: F.direct.length ? `Direct engagement reported at this company, on any topic: ${F.direct.map((e) => e.reported_by || e.source).join(", ")}.` : "Private contact is rarely public; none is on record here.", avail: true },
-      { id: "meet", label: "Meeting with management", doc: "plan",
+      { id: "meet", label: STEP.meet, doc: "plan",
         what: "Discuss the ask with investor relations, sustainability, legal or product leads; agree what would show progress.",
         record: F.direct.length ? `${F.direct.reduce((n, e) => n + ((e.steps && e.steps.length) || 0), 0)} reported engagement steps at this company, on any topic.` : "None on record here.", avail: true },
-      { id: "board", label: "Letter to the board", doc: "board",
+      { id: "board", label: STEP.board, doc: "board",
         what: "Write to the chair or lead independent director when management dialogue stalls.",
         record: F.c.director_voting && F.c.director_voting.text ? `Director elections: ${F.c.director_voting.text}` : "Director election rules not on file.", avail: true },
-      { id: "coal", label: "Collaborative engagement (coalition or co-filers)", doc: "coalition",
+      { id: "coal", label: STEP.coal, doc: "coalition",
         what: "Bring in other investors to co-sign a letter or co-file a proposal.",
         record: F.mates.list.length ? `${F.mates.list.length} investors and groups have a public record on this ask, a related one or at this company.` : "No investor or group on record yet for this ask or a related one.", avail: true },
-      { id: "public", label: "Public step (exempt solicitation, AGM statement)", doc: "plan",
+      { id: "public", label: STEP.public, doc: "plan",
         what: "Write to other shareholders before a vote (Notice of Exempt Solicitation) or speak at the annual meeting.",
-        record: F.exempt.length ? `Exempt solicitations on this ask here: ${F.exempt.map((a) => `${a.prop.year}`).join(", ")}.` : F.upcoming.length ? `An AI proposal is on the next ballot (meeting ${fmt(F.meeting)}).` : "No AI proposal on the next ballot on file.",
+        record: F.exempt.length ? `Exempt solicitations on this ask here: ${[...new Set(F.exempt.map((a) => `${a.prop.year}`))].join(", ")}.` : F.upcoming.length ? `An AI proposal is on the next ballot (meeting ${fmt(F.meeting)}).` : "No AI proposal on the next ballot on file.",
         avail: F.upcoming.length > 0 || F.exempt.length > 0 },
-      { id: "prop", label: "Shareholder proposal (Rule 14a-8)", doc: "proposal",
+      { id: "prop", label: STEP.prop, doc: "proposal",
         what: "File a proposal for the next annual meeting; it can be withdrawn if the company agrees to act.",
         record: [lastHere ? `Filed here before: ${lastHere.year}, ${pct(lastHere.support_pct)} support.` : F.here.length ? `Filed here before: ${F.here[0].year} (${F.here[0].status}).` : "Not filed here in this dataset.",
           F.deadline ? `Next filing deadline ${fmt(F.deadline)}${F.open ? ` (${F.daysLeft} days left)` : " (passed)"}.` : F.us ? "Filing deadline not on file." : "Not under the US proxy rules.",
           F.resub ? `Resubmission (this site's reading): last vote ${pct(F.resub.last.support_pct)} against a ${F.resub.need}% threshold after ${F.resub.n} vote${F.resub.n === 1 ? "" : "s"}: ${F.resub.ok ? "a similar proposal can be filed again" : "a similar proposal may be excluded for three years"}.` : ""].filter(Boolean).join(" "),
         avail: F.us && F.open && (!F.resub || F.resub.ok) },
-      { id: "vote", label: "Votes against directors", doc: "plan",
+      { id: "vote", label: STEP.vote, doc: "plan",
         what: "An option some investors use: voting against the chair of the responsible committee and publishing why.",
         record: F.meeting ? `Next annual meeting on file: ${fmt(F.meeting)}.` : "Next meeting date not on file.", avail: true },
     ];
@@ -156,7 +159,7 @@
     const lastHere = F.votedHere[0];
     const evidence = [
       lastHere ? `At ${co}'s ${esc(lastHere.year)} annual meeting, a shareholder proposal on this subject ("${esc(lastHere.title)}") received ${pct(lastHere.support_pct)} of votes cast for and against${cite(lastHere.results_url || lastHere.proxy_url, `${F.c.name} ${lastHere.year} vote results`)}.` : "",
-      F.votedAll.length ? `Across ${F.votedAll.length} votes on this subject in this site's records, at ${new Set(F.votedAll.map((p) => p.company)).size} companies since ${Math.min(...F.votedAll.map((p) => Number(p.year)))}, median support was ${pct(F.med)}${F.best ? `, and as high as ${pct(F.best.support_pct)} (${esc(F.nameOf(F.best.company))} ${esc(F.best.year)})${cite(F.best.results_url || F.best.proxy_url, `${F.best.company} ${F.best.year} vote results`)}` : ""}.` : "",
+      F.votedAll.length ? `Across ${F.votedAll.length} votes on this subject in this site's records, at ${new Set(F.votedAll.map((p) => p.company)).size} companies since ${Math.min(...F.votedAll.map((p) => Number(p.year)))}, median support was ${pct(F.med)}${F.best ? `, and as high as ${pct(F.best.support_pct)} (${esc(F.nameOf(F.best.company))} ${esc(F.best.year)})${cite(F.best.results_url || F.best.proxy_url, `${F.nameOf(F.best.company)} ${F.best.year} vote results`)}` : ""}.` : "",
       F.famFor.size ? `${F.famFor.size} of the fund families in this site's records voted for at least one proposal on this subject (Form N-PX).` : "",
       F.cov.length ? `${F.cov.length} ${F.cov.length === 1 ? "law or rule" : "laws and rules"} on this site's policy map already address part of this subject${(() => { const e = F.cov.map((r) => F.ev.get(r.policy_id)).find(Boolean); return e ? `, for example ${esc(e.title)}${cite(e.source_url, e.title)}` : ""; })()}.` : "",
     ].filter(Boolean);
@@ -166,7 +169,7 @@
       ev.forEach((x) => evidence.push(`${esc(x.text.replace(/\.$/, ""))}${cite(x.url, x.source)}.`));
       if (rule) evidence.push(`${esc(rule.text.replace(/\.$/, ""))}${cite(rule.url, "Rule or commitment on this subject")}.`);
     }
-    const modelLine = () => F.model ? `Modeled on ${esc(F.nameOf(F.model.company))} ${esc(F.model.year)}, "${esc(F.model.title)}"${cite(F.model.proxy_url || F.model.plain_summary_source, `${F.model.company} ${F.model.year} proxy statement`)}.` : "";
+    const modelLine = () => F.model ? `Modeled on ${esc(F.nameOf(F.model.company))} ${esc(F.model.year)}, "${esc(F.model.title)}"${cite(F.model.proxy_url || F.model.plain_summary_source, `${F.nameOf(F.model.company)} ${F.model.year} proxy statement`)}.` : "";
     const head = (title, meta) => `<header class="pd-head"><p class="pd-meta">${meta}</p><h4 class="pd-title">${title}</h4></header>`;
     const date = fmt(F.now);
     let title = "", body = "";
@@ -210,7 +213,7 @@
     } else if (type === "proposal") {
       title = T.title;
       const whereas = [
-        F.model && F.model.plain_summary ? `WHEREAS: a ${esc(F.model.year)} shareholder proposal at ${esc(F.nameOf(F.model.company))} asked ${esc(F.model.plain_summary.replace(/^Asks?\s+/i, "").replace(/\.$/, ""))}${cite(F.model.plain_summary_source || F.model.proxy_url, `${F.model.company} ${F.model.year} proxy statement`)};` : F.A.isNew && evidence.length ? "" : `WHEREAS: ${ph("the risk or impact at issue, with a source")};`,
+        F.model && F.model.plain_summary ? `WHEREAS: a ${esc(F.model.year)} shareholder proposal at ${esc(F.nameOf(F.model.company))} asked ${esc(F.model.plain_summary.replace(/^Asks?\s+/i, "").replace(/\.$/, ""))}${cite(F.model.plain_summary_source || F.model.proxy_url, `${F.nameOf(F.model.company)} ${F.model.year} proxy statement`)};` : F.A.isNew && evidence.length ? "" : `WHEREAS: ${ph("the risk or impact at issue, with a source")};`,
         ...evidence.slice(0, 2).map((e) => `WHEREAS: ${e.replace(/\.$/, ";")}`),
         `WHEREAS: shareholders lack the information needed to assess how ${co} manages these risks;`,
       ].filter(Boolean);
@@ -261,7 +264,14 @@
         ${F.mates.list.length ? `<h5 class="pd-sec">Possible partners (public record)</h5><ul>${F.mates.list.slice(0, 6).map((o) => `<li>${esc(o.name)}: ${o.items.slice(0, 2).map((i) => `${esc(i.text)}${cite(i.url, `${o.name}: ${i.text}`)}`).join("; ")}</li>`).join("")}</ul>` : ""}
         ${F.here.length ? `<h5 class="pd-sec">Past proposals on this subject at ${co}</h5><ul>${F.here.map((p) => `<li>${esc(p.year)}: ${esc(p.title)} · ${esc(p.status)}${p.support_pct != null ? `, ${pct(p.support_pct)}` : ""}${cite(p.results_url || p.proxy_url, `${F.c.name} ${p.year}`)}</li>`).join("")}</ul>` : ""}`;
     }
-    const sources = src.length ? `<section class="pd-sources"><h5 class="pd-sec">Sources</h5><ol>${src.map((s) => `<li>${esc(s.label)}: <a href="${esc(s.url)}">${esc(s.url)}</a></li>`).join("")}</ol></section>` : "";
+    // Number the notes in reading order: a cite built ahead of the text above it (the coalition timeline) would
+    // otherwise read [1], [2], [4], [3].
+    const order = [];
+    body.replace(/<sup class="pd-cite">\[(\d+)\]<\/sup>/g, (m, n) => { if (!order.includes(+n)) order.push(+n); return m; });
+    const to = new Map(order.map((n, i) => [n, i + 1]));
+    body = body.replace(/<sup class="pd-cite">\[(\d+)\]<\/sup>/g, (m, n) => `<sup class="pd-cite">[${to.get(+n)}]</sup>`);
+    const used = order.map((n) => src[n - 1]);
+    const sources = used.length ? `<section class="pd-sources"><h5 class="pd-sec">Sources</h5><ol>${used.map((s) => `<li>${esc(s.label)}: <a href="${esc(s.url)}">${esc(s.url)}</a></li>`).join("")}</ol></section>` : "";
     const foot = `<p class="pd-foot">Draft prepared from public data on Shareholder advocacy towards responsible AI. Check every fact against its source before sending. Not legal or investment advice.</p>`;
     return { title, html: body + sources + foot };
   }

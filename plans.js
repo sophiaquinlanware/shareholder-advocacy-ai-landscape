@@ -4,6 +4,9 @@
 // id, the visitor's own organization id (optional), the date it was saved and, if suggested for the Prediction board
 // from the planner, the date it was posted.
 (() => {
+  // The visitor's own calendar day, for "saved" and "made" dates. toISOString is UTC: a day ahead in the Americas
+  // every evening.
+  window.LOCAL_DAY = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const KEY = "planner-plans-v1";
   const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
   const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* storage blocked: not kept */ } };
@@ -39,7 +42,7 @@
     // Newest first; saving a plan again moves it to the top and keeps its organization up to date.
     add(p) {
       if (!p || !p.co || !p.ask) return;
-      const day = new Date().toISOString().slice(0, 10);
+      const day = window.LOCAL_DAY();
       const had = read().find((x) => same(x, p)) || {};
       // posted: the day the plan was suggested for the Prediction board from Plan an engagement (kept once set).
       const posted = p.posted || had.posted || "";

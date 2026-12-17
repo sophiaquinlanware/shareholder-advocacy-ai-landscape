@@ -1,6 +1,6 @@
 # Shareholder Advocacy AI Landscape — current state
 
-Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-14 (Visual lab portfolio overlay, from the foundation CIO call).
+Rewritten in place, never appended. Hard cap 200 lines. Last updated 2026-12-15 (five Trillium test engagements through Scenario modelling, and the bugs they found).
 
 ## Sessions and branches (read this first)
 
@@ -121,7 +121,7 @@ From the Granola meeting with Trillium. **Status evidence:** `scripts/status_evi
 - **Upcoming ballots and deadlines** (last Proposals tab; `#start` opens it): "Voting deadlines" first (vote-by and record dates from `data/upcoming.json` `vote_by`, `vote_by_time`, `record_date`; Cisco's proxy gives no phone or internet cut-off and says so), then filing deadlines, then ballots.
 - **Past votes still marked upcoming:** `voteHeld(p)` in app.js. A proposal whose meeting date has passed but whose result is not yet read reads "Vote held, result not yet filed" (proposals table, planner, company profile "Last meeting"), and is left out of "next ballot" lists. The data is not changed; the weekly refresh sets the result.
 - **Graphs:** column headings never overlap (short forms, then pushed apart); the Marks key uses short labels with the full sentence as tooltip and screen-reader text; the count line under the subhead matches it.
-- **Scenario modelling** (separate session, plan docs/plans/2026-12-10-scenario-modelling-rebuild.md): opens on your plans; five investor questions with stated tests or limits, then an agent role-play brief per actor; "Model this" on every Prediction board card. Polish notes sent to that session (intro says five questions above six sections; "15% bar" label on its line; "Clears the 15% bar 12 of 18 past misses" wording); check whether they landed.
+- **Scenario modelling** (separate session, plan docs/plans/2026-12-10-scenario-modelling-rebuild.md): opens on your plans; five investor questions with stated tests or limits, then an agent role-play brief per actor; "Model this" on every Prediction board card. Polish notes (intro wording, "15% bar" label, card wording) landed in 15a068a.
 - **Removed:** "What the data shows" cards; the separate Upcoming deadlines view; the planner's support range card and "Log your own forecast" (the range, backtest and dual-class floor are in Scenario modelling Q1; the planner keeps "How likely is this to pass?" with a link).
 - **Open questions to the owner:** whether to get an Alpha Vantage key. The Andrea emails are Gmail drafts, not sent.
 
@@ -203,6 +203,34 @@ Opens with three choices (owner, 2026-12-10): 1 investor you represent (optional
 
 ## Scenario modelling (`#simulate`, Plan and test)
 
+**Five Trillium test engagements (2026-12-15).** Filled in Plan an engagement as Trillium Asset Management and tested each one. Each used a different risk area and escalation step, at a company Trillium holds:
+- Microsoft: incident reporting, email to investor relations.
+- Netflix: creators' work used for training, letter to the board.
+- Nvidia: end-use due diligence, coalition.
+- Meta: AI misinformation, Rule 14a-8 proposal.
+- Alphabet: data center climate, votes against directors.
+
+The model's results, as share of runs where the company has committed by 2029, on your own and then leading a coalition:
+- Microsoft 14% and 16%.
+- Netflix 12% and 17%.
+- Nvidia 8% and 12%.
+- Meta 9% and 11%.
+- Alphabet 0%: the refile can be excluded until 2030 after 7.35% in 2026.
+
+Bugs fixed (f9783e1):
+- A never-filed `ask-new-*` ask showed "Not modelled" at US companies (`ensureAsk` in sim.js).
+- The question 5 headline contradicted a blocked refile.
+- The dual-class "at least" figure rounded up.
+- Question 3 said "0.0%".
+- Question 2's median now says why it differs from question 1's start.
+- Saved and posted dates were UTC (`window.LOCAL_DAY` in plans.js).
+- Coalition document notes ran out of order.
+- Exempt-solicitation years were listed twice.
+- Source labels used tickers.
+
+The test now names the step chosen in the plan (`stepNote`, from `window.ESCALATION_STEPS` in planner-docs.js), below the heading. Open: the drafts leave "[number of shares]" blank, though the site has the investor's 13F stake. The role-play briefs were not sent to claude.ai.
+
+
 Rebuilt 2026-12-10 (owner: "purely a place to test the likelihood of your engagement"). Plan: docs/plans/2026-12-10-scenario-modelling-rebuild.md, which also records what was borrowed from Knowledge Lab's papers. The lab publishes no public prediction tool. **Saved plans:** `plans.js` keeps them in localStorage `planner-plans-v1`. Plan an engagement has "Save to your plans", and its last link "Test this plan: how likely it is to pass" saves the plan and opens it here. The view opens on "Your plans" (cards like the Prediction board; a plan open in the planner but not saved is listed too). Choosing a plan shows five questions: (1) the chance of clearing the 5/15/25% resubmission bar, as a dot plot of the planner rule's past misses, with a new per-bar Brier backtest in forecast.json (`backtest.bars`; better than the naive rule at 15% and 25%, worse at 5%, said on the page); it also says when a refile can be excluded and until when; (2) every recorded vote on the ask; (3) fund families' Form N-PX record on the ask beside their 13F stakes; (4) commitment and exclusion rates and whether commitments were kept; (5) the agent-based model's path over three seasons, alone and leading a coalition. Then (6) the role-play: a round-table brief and one brief per actor (proponent, company, BlackRock, Vanguard, proxy advisors, co-filers, frontier lab), each opened in claude.ai or copied. A pasted transcript is kept in this browser and shown as "Not data". **Connections (owner follow-up, same day):** every Prediction board question that names a company and an ask has "Model this", which opens that plan here. One naming only a company opens Plan an engagement with the company chosen. "Your plans" also lists plans suggested to the board from the planner ("Posted to the Prediction board") and board questions you forecast. **Removed:** the Plan A/B/C form, Assumptions, Actors and their strategy sets, the fan chart, the field, the one-run log, the company-and-ask ranking, and the SEC-rescission switch. Not reviewed by agents.
 
 ## Lab pathways (`#pathways`)
@@ -218,6 +246,8 @@ Routes table per lab, six columns (ties and strength, next filing deadline, file
 Every chart is screenshot-ready (title, measure, count, years, key, source), except the network: its band stays nodes-only, and a "Key" button opens the key panel. The causal map is an open, full-width workspace. The value chain runs edge to edge (`.vc-band`) and draws in on scroll, and tapping a tie traces its path in orange. Loading a fund under "Your portfolio" makes that fund glow. Scenario modelling's charts use the same frame. Plain tab names, no counts in tabs. Proofread on 2026-12-04 at 1440 and 390 px: the separated terrain stays below its title, horizon labels sit above each row, chord labels are horizontal, waffle grids align, source links have no stray gap. Dark mode was not looked at separately (the screenshot tool's dark setting did not change the page). Not reviewed by agents.
 
 ## Latest check
+
+Check steps after the Trillium test round, merged with main (2026-12-15): lint, build and entity checks pass. Playwright ran on port 4199 because 4173 was busy: 550 passed, 4 failed. The 4 failures were one test reading the dual-class floor as a whole number; it was fixed and passes on rerun. Lighthouse: accessibility, best practices and SEO 100; performance mobile 95, desktop 78 (bar 80), within today's 73 to 80 spread on main.
 
 Full `npm run check` after the fifth owner pass, merged with eca5646 (2026-12-15): lint, build, entities pass; Playwright 542 passed, 50 skipped, none failed. Lighthouse: accessibility, best practices and SEO 100; performance mobile 91, desktop 77 (bar 80), within the 73 to 80 spread seen today with no code change. Desktop speed is still not confirmed on a quiet machine.
 
