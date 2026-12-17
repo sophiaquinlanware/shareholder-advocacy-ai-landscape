@@ -33,7 +33,7 @@ Second round the same day (details in DESIGN.md, same heading):
 - Principles: three boxes, then Ask the site's data with what it draws on, then the principles under their own heading.
 - The data is the last tab (`#data`). The menu spreads across the full page when the gaps would be tight.
 - Value chain: key on the right with bold titles; uneven column gaps (`GAPS` in valuechain.js), equal on phones.
-- Governance gaps: two screens (`VIEWS` in coverage.js), Regulation (binding, non-binding) first, then Engagement (public, private). The records hold whether a law allows penalties, not whether one was imposed.
+- Governance gaps: two screens (`VIEWS` in coverage.js), Regulation (binding, non-binding) first, then Engagement (public, private). Rows by risk category only; orange marks a risk with nothing on record. The records hold whether a law allows penalties, not whether one was imposed.
 - Speed: `scripts/build.mjs` strips comments and indentation from the published stylesheet (210 to 171 KB), because the first paint waits for it. Desktop Lighthouse now runs on desktop settings (ADR 0002).
 - Queue: company names on the value chain still touch on phones.
 

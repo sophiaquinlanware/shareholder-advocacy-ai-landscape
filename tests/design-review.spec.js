@@ -239,7 +239,7 @@ test("Governance gaps: the same number is the same color in every column, and th
       tds.map((td) => [td.textContent.trim(), getComputedStyle(td).backgroundColor]),
     );
     const byN = new Map();
-    for (const [n, c] of cells) byN.set(n, (byN.get(n) || new Set()).add(c));
+    for (const [n, c] of cells.filter(([n]) => n !== "0")) byN.set(n, (byN.get(n) || new Set()).add(c));
     for (const [n, colors] of byN) expect([n, colors.size]).toEqual([n, 1]);
   }
   // Public engagement is the same rules the Regulation screen counts, so the two screens always agree.

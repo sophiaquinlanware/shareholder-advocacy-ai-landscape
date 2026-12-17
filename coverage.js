@@ -13,14 +13,14 @@
   // Two screens, one question each (owner, 2026-12-17: "the main goal is to see where there is regulation and where there
   // needs to be", then "another screen which shows purely engagement", public and private, and who is engaging).
   const VIEWS = {
-    regulation: { tab: "Regulation", title: "Where AI risks are regulated, and where they are not", group: "By regulation",
-      intro: "Rules from governments for each risk. Binding rules must be followed; non-binding ones are guidance. Risks with no regulation on record come first: none in this site’s records, which are not complete, so a general law may still apply.",
+    regulation: { tab: "Regulation", title: "Where AI risks are regulated, and where they are not",
+      intro: "Rules from governments for each risk. Binding rules must be followed; non-binding ones are guidance. Orange marks a gap: no regulation on record for that risk. The records are not complete, so a general law may still apply.",
       cols: [
         { id: "binding_law", label: "Binding", sub: "Laws and rules that must be followed" },
         { id: "soft_law", label: "Non-binding", sub: "Guidance, principles and standards" },
       ] },
-    engagement: { tab: "Engagement", title: "Who is engaging on AI risks", group: "By engagement",
-      intro: "How many actions each group has on record for each risk, whether or not they worked. Point at a number to see who; select a risk for the full list.",
+    engagement: { tab: "Engagement", title: "Who is engaging on AI risks",
+      intro: "How many actions each group has on record for each risk, whether or not they worked. Point at a number to see who; select a risk for the full list. Orange marks a gap: no engagement on record.",
       cols: [
         { id: "public", who: "Public", label: "Governments", sub: "Laws and guidance", note: "Laws, rules and guidance issued by governments and intergovernmental bodies." },
         { id: "voluntary_commitment", who: "Private", label: "Companies", sub: "Their own commitments" },
@@ -57,17 +57,12 @@
   const year = (d) => String(d || "").slice(0, 4);
 
   function draw(box) {
-    const S = { juris: "US", status: "in_force", lever: false, area: null, by: "engagement", view: "regulation" };
+    const S = { juris: "US", status: "in_force", lever: false, area: null, view: "regulation" };
     // Investor actions that succeeded, by the proposal record (data/proposals.json): the company committed to act or
     // the proposal won a majority. Inventory ids for proposals are "proposal-" + the proposal id.
     const OUTCOME = new Map(((typeof DATA !== "undefined" && DATA.proposals && DATA.proposals.proposals) || []).map((p) => ["proposal-" + p.id, p.outcome]));
     // Engagement bands (user feedback, 2026-12-14: "look at it and quickly say: these areas aren't engaged, these are
     // engaged a lot but it's not successful, these are engaged and successful").
-    // Both screens run from the biggest gap to the smallest.
-    const BANDS = {
-      regulation: ["No regulation on record", "Non-binding only", "Binding regulation"],
-      engagement: ["No engagement on record", "Public only", "Private only", "Public and private"],
-    };
     let INV = null;
     box.innerHTML = `<p class="status-note" role="status">Loading…</p>`;
     fetch("data/inventory.json").then((r) => r.json()).then((d) => { INV = d; render(); }).catch(() => { box.innerHTML = `<p class="status-note">The governance inventory did not load.</p>`; });
@@ -100,9 +95,9 @@
           gap: !binding.length,
           thin: list.length < 2,
         };
-      // The whole table runs one way, biggest gap at the top: band, then the fewest records on this screen (user feedback,
-      // 2026-12-14: "have some level of consistency").
-      }).sort((x, y) => (S.by === "engagement" ? x.band - y.band || x.n - y.n || x.a.label.localeCompare(y.a.label) : 0) || x.a.group - y.a.group || x.stand - y.stand || x.tier - y.tier || y.by.investor_action.length - x.by.investor_action.length || x.a.label.localeCompare(y.a.label));
+      // Rows are grouped by type of risk only (owner, 2026-12-17: "the left axis should be the type of risk"); in each
+      // group the biggest gap comes first: nothing on record, then the fewest records.
+      }).sort((x, y) => x.a.group - y.a.group || x.band - y.band || x.n - y.n || x.a.label.localeCompare(y.a.label));
     }
     // One scale for the whole table, in four steps, so the same number is the same blue in every column (owner,
     // 2026-12-17: "no correlation of color and number is confusing"). Until then each column had its own scale, and a 1
@@ -127,9 +122,6 @@
       const cls = typeof topicStyle === "function" ? topicStyle(label).cls : "tp-other";
       return `<tr class="cv-grp"><th scope="colgroup" colspan="${VIEWS[S.view].cols.length + 1}"><span class="topic-tag"><span class="dot ${cls}" aria-hidden="true"></span>${esc(label)}</span></th></tr>`;
     };
-    // In the engagement grouping each risk keeps its category for screen readers.
-    const catDot = (label) => `<span class="visually-hidden">${esc(label)}: </span>`;
-    const bandRow = (b, n) => `<tr class="cv-grp cv-band cv-band-${b === 0 ? "gap" : b === BANDS[S.view].length - 1 ? "full" : "part"}"><th scope="colgroup" colspan="${VIEWS[S.view].cols.length + 1}"><span class="cv-band-name">${esc(BANDS[S.view][b])}</span> <span class="cv-band-n">${n} risk type${n === 1 ? "" : "s"}</span></th></tr>`;
     function render() {
       const M = metrics();
       const V = VIEWS[S.view], COLS = V.cols;
@@ -144,7 +136,7 @@
       const cell = (m, t) => {
         const n = m.by[t.id].length, later = m.later(t.id);
         const label = `aria-label="${esc(m.a.label)}, ${esc(t.who ? `${t.who}, ` : "")}${esc(t.label)}: ${n}${later ? `, ${later} not yet in force` : ""}"`;
-        if (n === 0) return `<td class="cv-c cv-gap" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">0</span></td>`;
+        if (n === 0) return `<td class="cv-c cv-gap${m.n ? "" : " cv-none"}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">0</span></td>`;
         const d = depth(n);
         return `<td class="cv-c cv-fill${d > 0.55 ? " cv-deep" : ""}" style="--d:${d.toFixed(2)}" data-cv-cell="${esc(m.a.id)}|${t.id}" tabindex="0" ${label}><span class="cv-n">${n}</span></td>`;
       };
@@ -152,7 +144,6 @@
         <h3 class="cv-title">${esc(V.title)}</h3>
         <p class="cv-sub">${esc(V.intro)}</p>
         <div class="net-controls cv-controls">
-          ${seg("Group", [["engagement", V.group], ["category", "By risk category"]], S.by)}
           ${seg("Jurisdiction", JURIS, S.juris)}
           ${seg("Status", [["in_force", "In force only"], ["all", "Include adopted and proposed"]], S.status)}
           ${S.view === "engagement" ? `<label class="cv-check"><input type="checkbox" id="cv-lever"${S.lever ? " checked" : ""}> Only risks to hold to commitments</label>` : ""}
@@ -160,11 +151,11 @@
           <div class="fig-tools fig-tools-row"><button type="button" class="chip vc-keychip" popovertarget="cv-keypop" aria-label="Key: how to read the heat map">Key</button></div>
         </div>
         <div id="cv-keypop" class="vc-keypop" popover aria-labelledby="cv-keyh"><div class="vc-keyhead"><h3 id="cv-keyh">Key</h3><button type="button" class="linklike" popovertarget="cv-keypop" popovertargetaction="hide">Close</button></div>
-        <p class="cv-key cv-hkey"><span class="cv-key-i"><i class="cv-sw cv-sw-0" aria-hidden="true"></i>0</span>${STEPS.map((s) => `<span class="cv-key-i"><i class="cv-sw" style="--d:${s.d}" aria-hidden="true"></i>${s.label}</span>`).join("")}<span class="cv-key-i">Each cell is the number of records ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; the same number is the same blue in every column. A count is how much is on record, not whether it worked.</span></p>
+        <p class="cv-key cv-hkey"><span class="cv-key-i"><i class="cv-sw cv-sw-0" aria-hidden="true"></i>0</span><span class="cv-key-i"><i class="cv-sw cv-sw-none" aria-hidden="true"></i>0 in every column: a gap</span>${STEPS.map((s) => `<span class="cv-key-i"><i class="cv-sw" style="--d:${s.d}" aria-hidden="true"></i>${s.label}</span>`).join("")}<span class="cv-key-i">Each cell is the number of records ${S.status === "all" ? "in force, adopted or proposed" : "in force"} ${S.juris === "Any" ? "in any jurisdiction" : S.juris === "Global" ? "globally" : ["US", "EU", "UK"].includes(jLabel) ? `in the ${esc(jLabel)}` : `in ${esc(jLabel)}`}; the same number is the same blue in every column. A count is how much is on record, not whether it worked.</span></p>
         ${COLS.map((t) => `<p class="cv-key"><strong>${esc(t.label)}:</strong> ${esc(t.note || TYPE_NOTE[t.id])}</p>`).join("")}</div>
         <div class="cv-wrap"><div class="table-wrap"><table class="cv-table cv-heat">
           <thead><tr><th scope="col"${whos.length ? ' rowspan="2"' : ""} class="cv-rt">Risk type</th>${whos.map(([w, n]) => `<th scope="colgroup" colspan="${n}" class="cv-who">${esc(w)}</th>`).join("")}${whos.length ? "</tr><tr>" : ""}${COLS.map((t) => `<th scope="col" class="cv-h${whos.length ? "" : " cv-h-top"}"><span title="${esc(t.note || TYPE_NOTE[t.id])}">${esc(t.label)}</span><small>${esc(t.sub)}</small></th>`).join("")}</tr></thead>
-          <tbody>${rows.map((m, k) => `${S.by === "engagement" ? (k === 0 || rows[k - 1].band !== m.band ? bandRow(m.band, rows.filter((x) => x.band === m.band).length) : "") : k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${S.by === "engagement" ? catDot(m.a.area) : ""}${esc(m.a.label)}</button><span class="visually-hidden">. ${esc(STAND[m.stand].label)}</span></th>${COLS.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="${COLS.length + 1}" class="status-note">No risk matches.</td></tr>`}</tbody>
+          <tbody>${rows.map((m, k) => `${k === 0 || rows[k - 1].a.group !== m.a.group ? groupRow(m.a.area) : ""}<tr class="cv-row${S.area === m.a.id ? " on" : ""}" data-cv-area="${esc(m.a.id)}"><th scope="row"><button type="button" class="cv-area" data-cv-area="${esc(m.a.id)}">${esc(m.a.label)}</button><span class="visually-hidden">. ${esc(STAND[m.stand].label)}</span></th>${COLS.map((t) => cell(m, t)).join("")}</tr>`).join("") || `<tr><td colspan="${COLS.length + 1}" class="status-note">No risk matches.</td></tr>`}</tbody>
         </table></div><aside class="cv-panel" id="cv-panel"${S.area ? "" : " hidden"}></aside></div>
         <div class="cv-tip" id="cv-tip" hidden></div>
         ${method()}`;
@@ -261,7 +252,6 @@
       if (b && b.dataset.cvView) { S.view = b.dataset.cvView; render(); box.querySelector(`[data-cv-view="${S.view}"]`).focus({ preventScroll: true }); return; }
       if (b && b.dataset.cvJurisdiction) { S.juris = b.dataset.cvJurisdiction; render(); return; }
       if (b && b.dataset.cvStatus) { S.status = b.dataset.cvStatus; render(); return; }
-      if (b && b.dataset.cvGroup) { S.by = b.dataset.cvGroup; render(); return; }
       if (b && b.id === "cv-lever") { S.lever = b.checked; render(); return; }
       if (e.target.closest("[data-cv-close]")) { S.area = null; box.querySelector("#cv-panel").hidden = true; box.querySelectorAll(".cv-row.on").forEach((r) => r.classList.remove("on")); return; }
       if (e.target.closest("a")) return;
