@@ -23,6 +23,12 @@ Picking 5 proposals at random would pass about 6 of the 34.
 - **The cutoff is the weak point.** Best cutoffs were chosen on the same asks they are scored on, so they flatter. Choosing the cutoff without the ask being scored, embeddings found 11 of 34 and were wrong on 2 of 10. The best cutoff also differs between sets: 0.34 for everyday wording, 0.49 for professional.
 - **Embeddings missed** asks 7, 8, 11, 14, 27, 28, 31 and 33.
 
+## Follow-up, same day
+
+- **Merging keywords and embeddings** (reciprocal rank, constant 60): 22 of 34 and 12 of 12, against 26 and 12 for embeddings alone.
+- **Fixed cutoffs, approved set** (right proposal shown of 34, wrongly returned of 10): 0.25 gives 25 and 7; 0.40 gives 7 and 0. Extra set: 0.25 gives 12 of 12 and 5 of 6; 0.40 gives 12 and 2.
+- **Smaller engine** (onnxruntime-web without graphics-card support): identical numbers, 38.6 MB in place of 51. Slowed 6 times: 0.88 seconds to start, 41 milliseconds for a typical ask.
+
 ## Speed of embeddings
 
 Chrome on the owner's Mac, with its processor slowed 4 and 6 times to stand in for a phone: 1.0 and 1.6 seconds to start, then 30 and 45 milliseconds for a typical ask. Not tested on a real phone, and these leave out the download: 30 MB takes about 24 seconds at 10 megabits a second. The two simpler methods were not timed; they do arithmetic over 79 short texts.
