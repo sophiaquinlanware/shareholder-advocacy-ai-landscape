@@ -556,9 +556,9 @@
       <p class="intro">AI laws, regulations and SEC rules, and how companies, investors and labs responded. Select an event to trace its causes and effects; click empty space to clear.</p>
       <div class="net-controls cz-controls">
         <div class="seg" role="group" aria-label="Trace">
-          <button type="button" data-mode="both" aria-pressed="true">Antecedents and consequences</button>
-          <button type="button" data-mode="causes" aria-pressed="false">Antecedents only</button>
-          <button type="button" data-mode="effects" aria-pressed="false">Consequences only</button>
+          <button type="button" data-mode="both" aria-pressed="true" aria-label="Both antecedents and consequences">Both</button>
+          <button type="button" data-mode="causes" aria-pressed="false" aria-label="Antecedents only">Antecedents</button>
+          <button type="button" data-mode="effects" aria-pressed="false" aria-label="Consequences only">Consequences</button>
         </div>
         ${regions.length ? `<select id="cz-region" aria-label="Region"><option value="">All regions (${C.events.length})</option>${regions.map((r) => `<option value="${esc(r)}">${esc(r)} (${count((e) => e.region === r)})</option>`).join("")}</select>` : ""}
         <select id="cz-layer" aria-label="Actors shown">${LAYERS.map(([v, l]) => `<option value="${v}">${esc(l)}${v ? ` (${layerSet(v).size})` : ""}</option>`).join("")}</select>

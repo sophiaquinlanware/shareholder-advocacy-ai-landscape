@@ -148,8 +148,14 @@
     V.ties.forEach((t) => { deg.set(t.from, (deg.get(t.from) || 0) + 1); deg.set(t.to, (deg.get(t.to) || 0) + 1); });
     const svg = d3.select(box).append("svg").attr("viewBox", [0, 0, W, H]).attr("width", W).attr("height", H)
       .attr("role", "group").attr("aria-label", `Value chain: ${V.ties.length} sourced ties between companies, by stage. Each company is a button; the same ties are in the list view below.`);
-    cols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", 24).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 400).attr("fill", cssVar("--ink-soft"))
-      .text((narrow ? SHORT_TIER[c.tid] || tierLabel(c.tid) : c.tid === "business" ? "Business and government" : tierLabel(c.tid)).toUpperCase()));
+    // On phones the columns are closer than a two-word heading is wide, so each word gets its own line.
+    const stacked = gap < 125;
+    cols.forEach((c) => {
+      const label = (narrow ? SHORT_TIER[c.tid] || tierLabel(c.tid) : c.tid === "business" ? "Business and government" : tierLabel(c.tid)).toUpperCase();
+      const lines = stacked ? label.split(" ") : [label];
+      const head = svg.append("text").attr("class", "vc-head").attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 400).attr("fill", cssVar("--ink-soft"));
+      lines.forEach((l, i) => head.append("tspan").attr("x", c.x).attr("y", 24 - (lines.length - 1 - i) * 13).text(l));
+    });
     // Upstream to downstream, the supply-chain terms (user feedback, 2026-12-14: "Sellers" and "Buyers" read as if
     // each company only sells or only buys, but most do both, and ties such as investments run either way).
     // The arrow shows where a stage sits in the chain, not which way each tie runs.

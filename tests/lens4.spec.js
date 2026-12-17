@@ -349,3 +349,31 @@ test("causal map: the trace buttons work with no event picked", async ({ page })
   await expect(page.locator('#tab-causality [data-mode="effects"]')).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#cz-panel")).not.toBeEmpty();
 });
+
+test("causal map filters show their whole label, and value chain headings never overlap", async ({ page }) => {
+  await page.goto("/index.html#causality");
+  await expect(page.locator("#cz-juris")).toBeVisible();
+  const cut = await page.evaluate(() =>
+    [...document.querySelectorAll(".cz-controls select")]
+      .filter((s) => {
+        const c = getComputedStyle(s),
+          ctx = document.createElement("canvas").getContext("2d");
+        ctx.font = `${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;
+        return (
+          ctx.measureText(s.selectedOptions[0].text).width >
+          s.clientWidth - Number.parseFloat(c.paddingLeft) - Number.parseFloat(c.paddingRight) + 1
+        );
+      })
+      .map((s) => s.id),
+  );
+  expect(cut).toEqual([]);
+  await page.goto("/index.html#value-chain");
+  await expect(page.locator(".vc-head").first()).toBeAttached();
+  const overlaps = await page.evaluate(() => {
+    const r = [...document.querySelectorAll(".vc-head")]
+      .map((t) => t.getBoundingClientRect())
+      .sort((a, b) => a.left - b.left);
+    return r.filter((b, i) => i && b.left < r[i - 1].right).length;
+  });
+  expect(overlaps).toBe(0);
+});

@@ -7,7 +7,7 @@ tags: [idea]
 # ⚪ Why relationships help
 
 > [!info] In one sentence
-> A spreadsheet answers questions about one row. A graph answers questions about how rows connect.
+> A spreadsheet stores facts in rows. A graph also stores how the facts connect, so you can follow them across sources.
 
 **The question:** which investors filed an AI proposal at Microsoft, *and* hold its shares, *and* belong to ICCR?
 
