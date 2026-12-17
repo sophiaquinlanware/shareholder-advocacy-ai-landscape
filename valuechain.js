@@ -63,10 +63,11 @@
       <figure class="card chart-card fig vc-mapfig" aria-label="AI value chain network, by stage">
         <!-- The key stays beside the chart (design review, 2026-12-16: "can't view key and graph simultaneously"), and
              its tie types are buttons that show one type at a time. It replaces the Key pop-up of 2026-12-11. A wide
-             screen sets it in a column on the chart's left; a narrower one sets it above the chart, folded on phones. -->
+             screen sets it in a column on the chart's left; a narrower one sets it above the chart, folded on phones.
+             It closes to a thin strip above the chart, from Close in its heading (owner, 2026-12-17). -->
         <div class="vc-band">
           <aside class="vc-keyside" id="vc-keyside" aria-labelledby="vc-keyh" data-lenis-prevent>
-            <details class="vc-keyfold" id="vc-keyfold"${matchMedia("(max-width: 700px)").matches ? "" : " open"}><summary><h3 id="vc-keyh">Key</h3></summary>
+            <details class="vc-keyfold" id="vc-keyfold"${matchMedia("(max-width: 700px)").matches ? "" : " open"}><summary><h3 id="vc-keyh">Key</h3><span class="vc-keynow" id="vc-keynow"></span><span class="vc-keyhues"><span class="vc-keyhue vc-keyhue-in">sells to it or owns part of it</span><span class="vc-keyhue vc-keyhue-out">buys from it or is part-owned by it</span></span><span class="vc-keyact vc-keyact-close" aria-hidden="true">Close ×</span><span class="vc-keyact vc-keyact-show" aria-hidden="true">Show</span></summary>
               <div id="vc-key" class="vc-key"></div>
               <p class="vc-keyfacts">${plural(V.ties.length, "sourced tie")} among ${nCos} companies, dated ${window.yearSpan(V.ties.map((t) => t.as_of))}. Columns are each company's main role (this site's reading).</p>
             </details>
@@ -104,6 +105,7 @@
     if (typeof d3 === "undefined") { box.innerHTML = `<p class="status-note">The chart library did not load; the ties are listed below.</p>`; return; }
     const inTies = new Set(V.ties.flatMap((t) => [t.from, t.to]));
     const everyone = new Set([...CO.keys()].filter((id) => FLOW.includes(roleOfId(id))));
+    S.boxW = box.clientWidth;
     const W = Math.max(720, box.clientWidth || 900);
     // The chart runs edge to edge (owner, 2026-12-10: "span the entire length of the screen"), so wide screens get
     // more room between columns. The right margin holds the last column's names, which sit beside their circles on shorter screens.
@@ -127,7 +129,9 @@
     // divide by the wide-screen zoom.
     const z = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
     const bar = document.querySelector(".tabs")?.offsetHeight || 60;
-    const room = (window.innerHeight || 900) / z - bar - 16;
+    // A folded key is a strip above the chart on wide screens, so the chart gives up that much height.
+    const fold = document.getElementById("vc-keyfold"), strip = fold && !fold.open && matchMedia("(min-width: 1100px)").matches ? fold.offsetHeight + 1 : 0;
+    const room = (window.innerHeight || 900) / z - bar - 16 - strip;
     const fit = (t) => Math.floor((room - t - 48) / longest);
     const compact = fit(100) < 44;
     S.compact = compact;
@@ -258,6 +262,9 @@
     document.querySelectorAll(".vc-typebtn").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.vcType === k)));
     const all = document.getElementById("vc-typeall");
     if (all) all.hidden = !k;
+    // A closed key still says when a filter chosen in it is hiding lines.
+    const now = document.getElementById("vc-keynow");
+    if (now) now.textContent = k ? `Showing only “${k}” ties` : "";
   }
   document.addEventListener("click", (e) => {
     const b = e.target.closest(".vc-typebtn"), all = e.target.closest("#vc-typeall");
@@ -352,6 +359,27 @@
     d3.selectAll("#vc-flow circle.vc-dot").interrupt().attr("stroke", cssVar("--blue-1")).attr("stroke-width", 1.4).attr("stroke-opacity", 1);
     d3.selectAll("#vc-flow g.vc-co").classed("vc-off", false);
   }
+  // Draws the chart again when the room it has changes, and lights an open trace again.
+  function refit() {
+    const box = document.getElementById("vc-flow");
+    if (!box || !box.firstChild || box.clientWidth === S.boxW) return;
+    const t = S.traced;
+    drawFlow();
+    if (t && t.company) traceCompany(t.company); else if (t) trace(t);
+    placeSide();
+  }
+  // While a company is open on a wide screen, the key folds to its strip and the whole chart fits beside the text
+  // (owner, 2026-12-17: "see the value chain and the text about Apple ... at once"). Closing the company puts the key
+  // back as it was. The reader can still open the key meanwhile.
+  function makeRoom(on) {
+    const fold = document.getElementById("vc-keyfold");
+    if (!fold) return;
+    if (on) {
+      if (!matchMedia("(min-width: 1100px)").matches) return;
+      if (S.keyWas == null) { S.keyWas = fold.open; fold.open = false; }
+    } else if (S.keyWas != null) { if (S.keyWas) fold.open = true; S.keyWas = null; }
+    refit();
+  }
   // A company's details open in a side panel beside the chart, so the trace and its context share one screen
   // (owner, 2026-12-12). Closing it, clicking empty chart space or Escape clears the trace.
   function closeSide() {
@@ -361,6 +389,7 @@
     document.body.classList.remove("vc-side-open", "vc-side-left");
     panel.innerHTML = `<p class="status-note">Choose a stage or a company to see what it reaches, the asks made there and who is engaging.</p>`;
     glidedTo = null;
+    makeRoom(false);
   }
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && document.body.classList.contains("vc-side-open")) { trace(null); closeSide(); } });
   // The panel's top lines up with the top of the map (owner, 2026-12-15: "box top of the pop up should be at
@@ -534,6 +563,7 @@
     const panel = document.getElementById("vc-panel");
     panel.classList.remove("vc-lit", "vc-side", "vc-side-left");
     document.body.classList.remove("vc-side-open", "vc-side-left");
+    makeRoom(false);
     const capped = (arr, total, what) => (arr && total && arr.length < total ? `<p class="status-note">The ${arr.length} most recent of ${total} ${what}.</p>` : "");
     const drawn = [...new Set(V.ties.flatMap((x) => [x.from, x.to]))].filter((id) => (CO.get(id) || {}).tier === tid).length;
     const ownLabs = tid === "labs" ? " (this tier's own labs included)" : "";
@@ -638,6 +668,7 @@
     panel.classList.add("vc-side");
     panel.classList.toggle("vc-side-left", left);
     document.body.classList.add("vc-side-open");
+    makeRoom(true);
     document.body.classList.toggle("vc-side-left", left);
     panel.scrollTop = 0;
     placeSide();
@@ -1024,6 +1055,8 @@ function joinValue(M) {
     // a lot (a phone's address bar showing or hiding is ignored), not over a trace the reader has open.
     let wide = innerWidth, tall = innerHeight, later = 0;
     window.addEventListener("resize", () => { clearTimeout(later); later = setTimeout(() => { if (!drawn || el.hidden || S.traced || (innerWidth === wide && Math.abs(innerHeight - tall) < 80)) return; wide = innerWidth; tall = innerHeight; drawFlow(); }, 200); });
+    // Closing or opening the key changes the chart's width, so it is drawn again to fit, and an open trace is lit again.
+    document.getElementById("vc-keyfold").addEventListener("toggle", () => { if (drawn && !el.hidden) refit(); });
     new MutationObserver(draw).observe(el, { attributes: true, attributeFilter: ["hidden"] });
     draw();
   };

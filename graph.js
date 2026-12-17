@@ -229,9 +229,9 @@
     { id: "work-economy", label: "Work and the economy" },
     { id: "information-democracy", label: "Information ecosystem and democracy" },
     { id: "governance-accountability", label: "Corporate governance at AI developers and deployers" },
-    { id: "other", label: "Not linked to an Risks of AI area" },
+    { id: "other", label: "Not linked to a risk of AI" },
   ];
-  const AXIS_W = 150; // the left strip the effect labels sit in
+  const AXIS_W = 166; // the left strip the effect labels sit in
   // Wrap a label into lines of about `n` characters (SVG text does not wrap by itself).
   const wrapWords = (t, n) => String(t).split(" ").reduce((ls, w) => { const last = ls[ls.length - 1]; if (last && (last + " " + w).length <= n) ls[ls.length - 1] = last + " " + w; else ls.push(w); return ls; }, []);
   const areaOfProposal = (d) => {
@@ -307,7 +307,7 @@
     state.axis.selectAll("*").remove();
     state.axis.append("rect").attr("x", 0).attr("y", 0).attr("width", state.size.fullW || width).attr("height", HEADER_H).attr("fill", cssVar("--g-bg"));
     state.axis.selectAll("text.col").data(state.cols).join("text").attr("class", "col")
-      .attr("x", (c) => (state.zt || d3.zoomIdentity).applyX(c.x * width)).attr("y", 30).attr("text-anchor", "middle").attr("font-size", narrow ? 9.5 : 11)
+      .attr("x", (c) => (state.zt || d3.zoomIdentity).applyX(c.x * width)).attr("y", 30).attr("text-anchor", "middle").attr("font-size", narrow ? 10.5 : 12.5)
       .text((c) => (narrow ? SHORT[c.label] || c.label : c.label).toUpperCase());
     state.axis.attr("display", state.cfg.group > 0 ? null : "none");
     // Effects axis, down the left edge on an opaque strip (proposals view only).
@@ -316,18 +316,16 @@
     const wrap = document.querySelector(".net-graph-wrap");
     if (wrap) wrap.classList.toggle("eff-on", on); // moves the Key button clear of the row labels
     state.axis.append("rect").attr("class", "eff-strip").attr("x", 0).attr("y", HEADER_H).attr("width", AXIS_W).attr("height", Math.max(0, height - HEADER_H)).attr("fill", cssVar("--g-bg")).attr("display", on ? null : "none");
-    state.axis.append("text").attr("class", "eff-title").attr("x", 14).attr("y", 30).attr("font-size", 11).attr("display", on ? null : "none").text("RISKS OF AI");
+    state.axis.append("text").attr("class", "eff-title").attr("x", 14).attr("y", 30).attr("font-size", 12.5).attr("display", on ? null : "none").text("RISKS OF AI");
     state.axis.selectAll("line.eff-guide").data(on ? state.effRows : []).join("line").attr("class", "eff-guide")
       .attr("x1", AXIS_W - 6).attr("x2", state.size.fullW || width).attr("stroke", cssVar("--g-label-soft")).attr("stroke-opacity", 0.18).attr("stroke-dasharray", "2 4");
     state.axis.selectAll("text.eff").data(on ? state.effRows : []).join("text").attr("class", "eff")
-      .attr("x", 14).attr("y", (r) => (state.zt || d3.zoomIdentity).applyY(r.y * height)).attr("font-size", 11)
+      .attr("x", 14).attr("y", (r) => (state.zt || d3.zoomIdentity).applyY(r.y * height)).attr("font-size", 13)
       .each(function (r) {
         const lines = wrapWords(r.label, 22);
         d3.select(this).selectAll("tspan").data(lines).join("tspan").attr("x", 14)
           .attr("dy", (_, i) => (i ? "1.45em" : `${0.32 - (lines.length - 1) * 0.725}em`)).text((l) => l);
       });
-    state.axis.selectAll("text.eff-none").data(on ? state.effRows.filter((r) => r.empty) : []).join("text").attr("class", "eff-none")
-      .attr("x", AXIS_W + 8).attr("font-size", 11).attr("fill", cssVar("--g-label-soft")).text("No proposal on record");
   }
   // `reuse`: keep the headings' cluster centres from the last call (the nodes haven't moved; only the view has).
   const axisFollow = (reuse) => {
@@ -357,7 +355,6 @@
     const t = state.zt || d3.zoomIdentity, H = state.size.height;
     const y = (r) => Math.max(HEADER_H + 26, t.applyY(r.y * H)); // room for a three-line label under the headings
     state.axis.selectAll("text.eff").attr("y", y); // every row reads the same, with or without proposals (owner, 2026-12-10)
-    state.axis.selectAll("text.eff-none").attr("y", (r) => y(r) - 6);
     state.axis.selectAll("line.eff-guide").attr("y1", y).attr("y2", y).attr("display", (r) => (t.applyY(r.y * H) < HEADER_H + 4 ? "none" : null));
   }
 
@@ -2487,7 +2484,8 @@
     state.labelEl = new Map();
     state.labels.each(function (d) { state.labelEl.set(d.id, this); });
     // Column labels for the grouped layout: pinned in a strip at the top of the box, sliding sideways with the graph.
-    state.axis = svg.append("g").attr("font-size", 12).attr("font-weight", 400).attr("fill", cssVar("--g-label-soft"))
+    // In the labels' near-white, not the softer grey, so the sides of the graph read easily (owner, 2026-12-17).
+    state.axis = svg.append("g").attr("font-size", 12).attr("font-weight", 400).attr("fill", cssVar("--g-label"))
       .attr("pointer-events", "none").attr("display", state.cfg.group > 0 ? null : "none");
     drawAxis();
 

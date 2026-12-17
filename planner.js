@@ -509,7 +509,11 @@
     const mq = document.getElementById("pl-mine-q");
     if (mq && document.activeElement !== mq) mq.value = S.mine === PRIVATE ? "Private investor" : S.mine && idx.nodes.has(S.mine) ? idx.nodes.get(S.mine).label : "";
     visit.set(PLAN, { co: S.co, ask: S.ask, mine: S.mine, area: S.area });
+    // Starting another plan puts the unfinished one it replaces in Your plans, so no work is lost.
+    if (write && LAST && (S.co || S.ask || S.area || S.mine)) { if (LAST.co && LAST.ask && !(LAST.co === S.co && LAST.ask === S.ask)) window.SAVED_PLANS.add(LAST); LAST = null; }
     if (write) window.WORK.setPlan(S);
+    const again = document.getElementById("pl-resume");
+    if (again) again.hidden = !LAST || !!(S.co || S.ask || S.area || S.mine);
     const kept = document.getElementById("pl-kept");
     if (kept) kept.hidden = !(S.co || S.ask || S.area || S.mine);
     const done = document.getElementById("pl-done");
@@ -611,6 +615,7 @@
   };
   // The asks with no precedent come from two small files, read before the form is drawn.
   const ready = (el, data) => (window.NEW_ASKS ? window.NEW_ASKS.load() : Promise.resolve()).then(() => build(el, data));
+  let LAST = null; // the unfinished plan from an earlier visit, offered but not opened
   function build(el, data) {
     init(data);
     const soon = D.proposals.filter((p) => p.status === "upcoming" && p.meeting_date && p.meeting_date >= today()).sort((a, b) => a.meeting_date.localeCompare(b.meeting_date))[0];
@@ -618,13 +623,15 @@
     const topAsk = [...askCount.entries()].sort((a, b) => b[1] - a[1])[0];
     const fromUrl = (new URLSearchParams(location.search).get("plan") || "").split("~").map((s) => { try { return decodeURIComponent(s); } catch (e) { return ""; } });
     const soonCo = soon ? coById(soon.company) : null;
-    // Blank the first time; after that it opens where you left off, even in a new tab or on another day (owner,
-    // 2026-12-10: "when you come back your work is saved"). A shared link (?plan=) wins; "Start a new plan" clears it.
+    // Every visit opens blank (owner, 2026-12-17: "when you first open the site the filters are always clear"). Work
+    // from an earlier visit is still kept (owner, 2026-12-10) and offered as "Continue your last plan"; a refresh in the
+    // same tab keeps the plan on screen. A shared link (?plan=) wins; "Start a new plan" clears it.
     try { localStorage.removeItem(PLAN); } catch (e) { /* an older version kept the plan across visits */ }
     const now = visit.get(PLAN, {});
-    const kept = now.co || now.ask || now.area || now.mine ? now : window.WORK.get().plan || {};
     const ret = window.ENGAGE_RETURN; // back from an emailed sign-in link: the plan being posted
-    const linked = fromUrl.some(Boolean);
+    const linked = fromUrl.some(Boolean), open = now.co || now.ask || now.area || now.mine, work = window.WORK.get().plan || {};
+    const kept = open ? now : ret ? work : {};
+    LAST = !open && !ret && !linked && (work.co || work.ask || work.area) ? work : null;
     S = { co: linked ? fromUrl[0] : kept.co || "", ask: linked ? fromUrl[1] : kept.ask || "", mine: linked ? fromUrl[2] || "" : kept.mine || "", area: linked && fromUrl[0] !== kept.co ? "" : kept.area || "", memory: [] };
     S.mine = S.mine || visit.get(MINE, "");
     if (S.co && !tick(coById(S.co))) S.co = linked ? (soonCo && (soonCo.id || soonCo.ticker)) || (usCos()[0] || {}).id : "";
@@ -638,12 +645,13 @@
       <h2>Plan an engagement</h2>
       <p class="intro">The plan shows what the record says about your ask, who already works on it and what supports it. An ask with no precedent works too.</p>
       <div class="net-controls pl-controls">
-        <label>1. Investor you represent (optional) <input id="pl-mine-q" type="search" list="pl-mine-list" placeholder="Type to search, or leave blank" autocomplete="off" aria-describedby="pl-mine-note"><datalist id="pl-mine-list"><option value="Private investor" label="Investing for yourself"></option>${orgs.map((o) => `<option value="${esc(o.label)}"></option>`).join("")}</datalist><span class="ticker co-search-note" id="pl-mine-note" role="status"></span></label>
+        <label>1. Investor you represent (optional) <input id="pl-mine-q" type="search" list="pl-mine-list" placeholder="Type to search" autocomplete="off" aria-describedby="pl-mine-note"><datalist id="pl-mine-list"><option value="Private investor" label="Investing for yourself"></option>${orgs.map((o) => `<option value="${esc(o.label)}"></option>`).join("")}</datalist><span class="ticker co-search-note" id="pl-mine-note" role="status"></span></label>
         <select id="pl-mine" hidden aria-hidden="true" tabindex="-1"><option value="">Not set</option><option value="${PRIVATE}">Private investor</option>${orgs.map((o) => `<option value="${esc(o.id)}">${esc(o.label)}</option>`).join("")}</select>
         <label>2. Company <select id="pl-co"><option value="">Choose a company</option>${cos.map((c) => `<option value="${esc(c.id || c.ticker)}">${esc(c.name)} (${esc(c.ticker)})</option>`).join("")}</select></label>
         <label>3. Risk of AI to act on <select id="pl-area"><option value="">Choose a risk</option>${(window.EFFECT_AREAS || []).map(([id, l]) => `<option value="${esc(id)}">${esc(l)}</option>`).join("")}</select></label>
         <label id="pl-ask-l" hidden>The ask <span class="pl-hint">(what you want the company to do)</span> <select id="pl-ask"></select></label>
       </div>
+      <p id="pl-resume" class="ticker"${LAST ? "" : " hidden"}><button type="button" class="linklike" id="pl-continue">Continue your last plan</button>${LAST ? `: ${esc([LAST.ask && askOf(LAST.ask).label, LAST.co && (coById(LAST.co) || {}).name].filter(Boolean).join(" at ") || "not finished")}` : ""}</p>
       <p id="pl-done" class="pl-done" role="status" tabindex="-1" hidden></p>
       <p id="pl-kept" class="ticker" hidden>Your work is saved in this browser as you go. <button type="button" class="linklike" id="pl-fresh">Start a new plan</button></p>
       <p id="pl-status" class="visually-hidden" role="status"></p>
@@ -734,6 +742,11 @@
       if (!S.co || !S.ask) { document.getElementById("pl-save-msg").textContent = "Choose a company and an ask first."; return; }
       save(); draw();
       document.getElementById("pl-save-msg").textContent = "Saved.";
+    });
+    document.getElementById("pl-continue").addEventListener("click", () => {
+      if (!LAST) return;
+      visit.set(PLAN, LAST);
+      location.reload();
     });
     // Start a new plan: the one on screen goes to your plans (with its edits), and the page opens blank.
     document.getElementById("pl-fresh").addEventListener("click", () => {

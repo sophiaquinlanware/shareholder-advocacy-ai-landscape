@@ -367,7 +367,7 @@ window.companySearch = (select, id) => {
     return { value: o.value, text: o.text, also, names };
   });
   const q = document.createElement("input"), dl = document.createElement("datalist"), note = document.createElement("span");
-  Object.assign(q, { type: "search", id, autocomplete: "off", placeholder: "Type a company name or ticker" });
+  Object.assign(q, { type: "search", id, autocomplete: "off", placeholder: "Company name or ticker" });
   dl.id = `${id}-list`;
   q.setAttribute("list", dl.id);
   q.setAttribute("aria-describedby", `${id}-note`);

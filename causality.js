@@ -176,15 +176,14 @@
     const ev = C.events.filter((e) => inView(e) && (!C.fitIds || C.fitIds.has(e.id)));
     instigators(C.events.filter(inView));
     if (!ev.length) { box.innerHTML = `<p class="status-note cz-empty">No events match these filters.</p>`; C.nodeSel = C.labelSel = C.linkSel = null; return; }
-    // Room at the right for the latest event's label (owner, 2026-11-30: "make sure you can see the ending dot and what
-    // it says").
-    const RPAD = 280;
     const ymOf = (d) => d.toISOString().slice(0, 7);
     const fitMonths = C.fitIds ? [...new Set(ev.map((e) => String(e.date).slice(0, 7)))].sort() : null;
-    // In the fitted chain, room at the left too, for the first event's label.
+    // The timeline ends just after its last event (owner, 2026-12-17: "it can just end where the data ends"); a label
+    // near the edge goes to the event's other side. A fitted chain shows every label, so it keeps room at both ends.
+    const RPAD = fitMonths ? 280 : 10;
     const LPAD = fitMonths ? 150 : 0;
     const STEP = fitMonths ? Math.max(84, ((box.clientWidth || 900) - RPAD - LPAD - 40) / fitMonths.length) : 0;
-    const W = fitMonths ? Math.max(box.clientWidth || 900, fitMonths.length * STEP + RPAD + LPAD + 40) : Math.max(box.clientWidth || 900, 720, ev.length * 10) + RPAD; // 10px per event (owner, 2026-12-10: "more smushed", then "condense even more")
+    const W = fitMonths ? Math.max(box.clientWidth || 900, fitMonths.length * STEP + RPAD + LPAD + 40) : Math.max(box.clientWidth || 900, 720, ev.length * 10); // 10px per event (owner, 2026-12-10: "more smushed", then "condense even more")
     // Only lanes that hold events in the current view take space.
     const lanes = LANES.filter((l) => ev.some((e) => e.lane === l.key));
     const dates = ev.map((e) => new Date(e.date));
@@ -229,9 +228,9 @@
     const zoom = Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
     // The room left once the figure's other rows are counted: the Earlier/Later bar above, the overview strip and
     // the source line below (user feedback, 2026-12-15: the whole dark panel, not only the map, on one screen).
-    // Measured as the figure's height less the map's, once there is a map; 200 px before the first draw.
+    // Measured as the figure's height less the map's, once there is a map; before the first draw, 200 px and the key.
     const fig = box.closest(".cz-fig"), frame = box.closest(".cz-frame") || box;
-    const rows = Math.max(200, fig && frame.offsetHeight > 100 ? fig.offsetHeight - frame.offsetHeight + 8 : 0);
+    const rows = Math.max(200, fig && frame.offsetHeight > 100 ? fig.offsetHeight - frame.offsetHeight + 8 : 160 + (document.getElementById("cz-keyfold")?.offsetHeight || 0));
     const room = (window.innerHeight || 900) / zoom - (document.querySelector(".tabs")?.offsetHeight || 60) - rows;
     const squeeze = Math.max(0.5, Math.min(1, (room - top - 10) / laneHs0.reduce((a, b) => a + b, 0)));
     const laneHs = laneHs0.map((h) => h * squeeze);
@@ -326,7 +325,7 @@
     C.linkSel.attr("stroke", (l) => cssVar(LINK_VAR[l.type] || "--cz-link")).attr("stroke-width", 1.3)
       .attr("marker-end", (l) => `url(#arr-${(LINK_VAR[l.type] ? l.type : "cited by").replace(/\W/g, "")})`);
     const k = C.keyHi;
-    // The highlight outlives the Key popover, so the chart says what the orange marks are and how to clear them
+    // The highlight stays when the Key is closed, so the chart says what the orange marks are and how to clear them
     // (design review, 2026-12-16: "some nodes appear circled in orange ... cause is unknown").
     const note = document.getElementById("cz-keynote");
     if (note) {
@@ -550,7 +549,7 @@
     const regions = [...new Set(C.events.map((e) => e.region).filter(Boolean))].sort((a, b) => (REGION_ORDER.indexOf(a) + 99) % 99 - (REGION_ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b));
     const statuses = [...STATUS.map((x) => x.key), "event"].filter((k) => C.events.some((e) => statusOf(e) === k));
     const jurisOptions = () => [...new Set(C.events.filter((e) => !C.region || e.region === C.region).map((e) => e.jurisdiction).filter(Boolean))].sort();
-    const legend = Object.keys(LINK_VAR).map((k) => `<button type="button" class="leg cz-keybtn" data-key-kind="link" data-key="${esc(k)}" aria-pressed="false"><svg class="mark" viewBox="0 0 24 12" aria-hidden="true"><line x1="0" y1="6" x2="24" y2="6" stroke="${cssVar("--cz-link")}" stroke-width="2"${LINK_DASH[k] ? ` stroke-dasharray="${LINK_DASH[k]}"` : ""}></line></svg>${esc(rel(k))}</button>`).join("");
+    const legend = Object.keys(LINK_VAR).map((k) => `<button type="button" class="leg cz-keybtn" data-key-kind="link" data-key="${esc(k)}" aria-pressed="false"><svg class="mark cz-kline" viewBox="0 0 56 12" aria-hidden="true"><line x1="1" y1="6" x2="55" y2="6"${LINK_DASH[k] ? ` stroke-dasharray="${LINK_DASH[k].split(" ").map((n) => n * 1.6).join(" ")}"` : ""}></line></svg>${esc(rel(k))}</button>`).join("");
     el.innerHTML = `
       <h2>Causal map of AI policy and governance</h2>
       <p class="intro">AI laws, regulations and SEC rules, and how companies, investors and labs responded. Select an event to trace its causes and effects; click empty space to clear.</p>
@@ -565,13 +564,13 @@
         <select id="cz-juris" aria-label="Jurisdiction"></select>
         <select id="cz-status" aria-label="Legal status"><option value="">Any status</option>${statuses.map((k) => `<option value="${k}">${esc(STATUS_LABEL[k])} (${count((e) => statusOf(e) === k)})</option>`).join("")}</select>
         <button type="button" class="chip" id="cz-reset">Reset filters</button>
-        <!-- Key at the right end of the controls row, same on every figure (user feedback, 2026-12-14). -->
-        <div class="fig-tools fig-tools-row"><button type="button" class="chip vc-keychip" popovertarget="cz-keypop" aria-label="Key: how to read the map">Key</button></div>
       </div>
       <figure class="fig cz-fig">
-      <div id="cz-keypop" class="vc-keypop" popover aria-labelledby="cz-keyh"><div class="vc-keyhead"><h3 id="cz-keyh">Key</h3><button type="button" class="linklike" popovertarget="cz-keypop" popovertargetaction="hide">Close</button></div>
-        <div class="net-legend">${legend}</div>
-        <div class="net-legend" id="cz-status-key"></div></div>
+      <!-- The key sits above the map, not in a pop-up over it, with samples long enough to tell the lines apart (owner,
+           2026-12-17: "not legible ... make it bigger or have the key above the visual"). Folded on phones. -->
+      <details class="cz-keyfold" id="cz-keyfold"${matchMedia("(max-width: 700px)").matches ? "" : " open"}><summary><h3 id="cz-keyh">Key</h3><span class="vc-keyact vc-keyact-close" aria-hidden="true">Close ×</span><span class="vc-keyact vc-keyact-show" aria-hidden="true">Show</span></summary>
+        <div class="net-legend" role="group" aria-label="Arrows"><span class="status-note">Arrow:</span>${legend}</div>
+        <div class="net-legend" role="group" aria-label="Status of each event" id="cz-status-key"></div></details>
       <p class="visually-hidden" id="cz-count" aria-live="polite"></p>
       <div class="cz-timebar"><button type="button" class="chip" id="cz-earlier">← Earlier</button> <span id="cz-window" class="ticker" aria-live="polite"></span> <button type="button" class="chip" id="cz-fit" aria-pressed="false" hidden>Fit this chain on screen</button> <button type="button" class="chip" id="cz-later">Later →</button></div>
       <p class="cz-keynote" id="cz-keynote" role="status" hidden></p>
