@@ -278,6 +278,7 @@ test("the site title never shows below the menu while the page scrolls", async (
 
 for (const view of ["network", "proposals"]) {
   test(`${view} graph: the open key is a square box from top to bottom, and no text overlaps`, async ({ page }) => {
+    test.slow(); // draws the whole graph at several window sizes: 20 to 40 seconds
     test.skip(page.viewportSize().width < 900, "on phones the key opens below the graph");
     for (const width of [1000, 1440, 2000]) {
       await page.setViewportSize({ width, height: 950 });

@@ -278,7 +278,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
-2026-12-17: lint and entity test ok; pushed before the full browser run finished, at the owner's request (demo). Lighthouse on this round: desktop 100, mobile 83 to 90, the rest 100.
+2026-12-17, build of e2c1f17: lint and entity test ok. Full browser run: 614 passed, 60 skipped, 2 timed out (the open graph key at three window sizes, desktop light); both pass on their own and now have a longer limit. The full run has not been repeated since that limit changed. Lighthouse: desktop 99, mobile 86, the rest 100.
 
 ## Queue (found, not picked up)
 
