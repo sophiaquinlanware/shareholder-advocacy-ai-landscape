@@ -6,7 +6,6 @@
 <title>How the data works · Shareholder advocacy towards responsible AI</title>
 <style>
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 400 500; src: url("data:font/woff2;base64,__FONT_TEXT__") format("woff2"); }
-@font-face { font-family: "DM Sans"; font-weight: 100 1000; src: url("data:font/woff2;base64,__FONT_TITLE__") format("woff2"); }
 :root { --bg: #1e1e1e; --panel: #262626; --edge: #5b6072; --ink: #f4f4f5; --soft: #b4b4bd; --blue: #a5b8d6; }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
@@ -17,9 +16,10 @@ body { background: var(--bg); color: var(--ink); font: 16px/1.5 "Schibsted Grote
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline-offset: -3px; }
 canvas.hot { cursor: pointer; }
 .kicker { margin: 0 0 6px; color: var(--soft); font-size: 14px; }
-#side .kicker { display: flex; justify-content: space-between; gap: 12px; max-width: none; padding-right: 14px; }
-h1 { font: 600 30px/1.15 "DM Sans", "Schibsted Grotesk", sans-serif; letter-spacing: -.01em; margin: 0 0 14px; text-wrap: balance; overflow-wrap: anywhere; }
-#side p { margin: 0 0 12px; max-width: 36ch; }
+#side .kicker { font-size: 14px; margin-bottom: 0; display: flex; justify-content: space-between; gap: 12px; max-width: none; padding-right: 14px; }
+/* One typeface and two sizes in the side text: a heading and its sentences (owner, 2026-12-17: "less typography"). */
+h1 { font: 500 26px/1.25 "Schibsted Grotesk", Arial, sans-serif; margin: 18px 0 14px; text-wrap: balance; overflow-wrap: anywhere; }
+#side p { margin: 0 0 14px; max-width: 34ch; font-size: 17px; line-height: 1.55; }
 #side .soft { color: var(--soft); font-size: 14px; }
 #side a { color: var(--blue); }
 #side a.btn, button { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--edge); border-radius: 999px; padding: 5px 13px; cursor: pointer; }
@@ -29,7 +29,7 @@ button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-c
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
 #key { width: min(760px, 94vw); max-height: 86vh; overflow-y: auto; background: var(--panel); color: var(--ink); border: 1px solid var(--edge); border-radius: 12px; padding: 24px 28px; }
 #key::backdrop { background: rgba(0, 0, 0, .6); }
-#key h2 { font: 600 24px/1.2 "DM Sans", sans-serif; margin: 0 0 10px; } #key h3 { font-size: 18px; margin: 24px 0 6px; } #key p { margin: 0 0 10px; } #key ul, #key ol { margin: 0; padding-left: 20px; } #key li { margin: 4px 0; }
+#key h2 { font: 500 24px/1.2 "Schibsted Grotesk", Arial, sans-serif; margin: 0 0 10px; } #key h3 { font-size: 18px; margin: 24px 0 6px; } #key p { margin: 0 0 10px; } #key ul, #key ol { margin: 0; padding-left: 20px; } #key li { margin: 4px 0; }
 #key .types { list-style: none; padding: 0; } #key .types i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 9px; }
 #key summary { cursor: pointer; padding: 9px 0; border-top: 1px solid var(--edge); } #key details ul { padding-bottom: 12px; } #key .x { float: right; }
 .lab { display: block; color: var(--soft); font-size: 14px; margin: 0 0 6px; }
@@ -302,25 +302,25 @@ nav button[disabled] { opacity: .35; cursor: default; }
   const chips = () => D.picks.map((l) => `<button type="button" data-pick="${find(l).i}">${esc(D.short[l] || l)}</button>`).join("");
   const allNames = [...N].sort((a, b) => b.deg - a.deg).map((n) => `<option value="${esc(n.label)}">`).join("");
   const search = () => `<label class="lab" for="q">Find a record</label><input id="q" list="all" placeholder="Type a name" autocomplete="off"><datalist id="all">${allNames}</datalist>`;
-  const home = `<a href="index.html">← Back to the site</a>`;
+  const home = self === top ? `<a href="index.html#data">← Back to the site</a>` : ""; // inside the site's own tab the menu is already there
   const keyBtn = `<div class="chips"><button type="button" id="openkey">Key: dots, lines and ontology</button></div>`;
   // The key: what dots and lines mean, and how the ontology is built (user feedback, 2026-12-17).
   function openKey() {
     const count = REL.map((_, r) => E.filter((e) => e.r === r).length), fam = FAM.map((_, i) => E.filter((e) => e.fam === i).length);
-    $("key").innerHTML = `<button type="button" class="x" id="closekey">Close</button><h2 id="keyh">Key</h2><p>The picture is not how the data is stored. It is stored as text files a computer reads, and the graph is a drawing of them.</p>
-      <h3>Dots: what each thing is</h3><p>Colour shows the type. A bigger dot has more links on record, which is not the same as more influence.</p><ul class="types">${T.map((t) => `<li><i style="background:${t.color}"></i><strong>${esc(t.name)}</strong> (${fmt(t.n)}): ${esc(t.what)}</li>`).join("")}</ul>
-      <h3>Lines: how things relate</h3><p>Read a line as a sentence: <em>Trillium, lead filer, this proposal.</em> Open a family to see what each relation means.</p>${FAM.map((f, i) => `<details><summary><strong>${esc(f[0])}</strong> (${fmt(fam[i])}): ${esc(f[1])}</summary><ul>${REL.map((r, j) => [r, j]).filter(([r]) => r[1] === i).sort((a, b) => count[b[1]] - count[a[1]]).map(([r, j]) => `<li><strong>${esc(r[0])}</strong> (${fmt(count[j])}): ${esc(r[2])}</li>`).join("")}</ul></details>`).join("")}
+    $("key").innerHTML = `<button type="button" class="x" id="closekey">Close</button><h2 id="keyh">Key</h2><p>The picture is not how the data is stored. It is stored as text files a computer reads, and the graph is a drawing of them. Some records appear in several files; the second step shows each in its main one.</p>
+      <h3>Dots: what each thing is</h3><p>Color shows the type. A bigger dot has more links on record, which is not the same as more influence. ${D.noSource} of ${fmt(N.length)} records have no page of their own; they are known only through sourced relationships.</p><ul class="types">${T.map((t) => `<li><i style="background:${t.color}"></i><strong>${esc(t.name)}</strong> (${fmt(t.n)}): ${esc(t.what)}</li>`).join("")}</ul>
+      <h3>Lines: how things relate</h3><p>Read a line as a sentence: <em>Trillium, lead filer, this proposal.</em> Open a family to see what each relation means. ${D.derived} facts are worked out rather than quoted: investors who filed the same proposal are joined.</p>${FAM.map((f, i) => `<details><summary><strong>${esc(f[0])}</strong> (${fmt(fam[i])}): ${esc(f[1])}</summary><ul>${REL.map((r, j) => [r, j]).filter(([r]) => r[1] === i).sort((a, b) => count[b[1]] - count[a[1]]).map(([r, j]) => `<li><strong>${esc(r[0])}</strong> (${fmt(count[j])}): ${esc(r[2])}</li>`).join("")}</ul></details>`).join("")}
       <h3>How the ontology is built</h3><p>An ontology is the agreed list of what can exist and how things can relate.</p><ol><li><strong>Types:</strong> the ${T.length} kinds of thing above.</li><li><strong>Relations:</strong> ${D.relationCount} verbs, each with a written meaning. ${REL.length} are in use here; the others group narrower ones or have no case yet.</li><li><strong>Rules:</strong> ${D.ruled} relations also state which types they may join. <em>Member of</em> can point to a coalition, never to a proposal.</li><li><strong>Shared standards:</strong> types and relations are matched to public vocabularies such as schema.org, so other systems understand them.</li></ol>
       <h3>Why some dots sit apart</h3><p>${fmt(D.isles[0])} records form one connected network. ${fmt(D.isles[1])} sit in ${fmt(D.isles[2])} small groups, such as an investor and its staff, and ${D.alone} have no relationship yet. A gap means no link has been found and sourced, not that none exists.</p>`;
     $("key").showModal();
   }
   function words() {
     const s = S.step, me = S.pick; let h;
-    if (s === 1) h = `<h1>It starts with public documents</h1><p>Each dot is one record: a person, a company, a proposal, a law. Here they are grouped by where they were found.</p><p><strong>Scripts</strong> check SEC filings every week for votes, holdings and letters to shareholders.</p><p><strong>Research</strong> fills in the rest: proxies, laws, company reports and team pages are read, then entered with a link to the source.</p><p class="soft">${D.noSource} of ${fmt(N.length)} records have no page of their own. They are known only through sourced relationships.</p>`;
-    if (s === 2) h = `<h1>Facts are sorted into files</h1><p>The same dots, now in files by subject. Each file is JSON: plain text that a person can open and a computer can read.</p><p>The files sit in version control, so every change is dated and can be traced.</p><p class="soft">Shown by each record's main file. Some records appear in several.</p>`;
-    if (s === 3) h = `<h1>Every record gets a type and a permanent ID</h1><p>Colour means type. There are ${T.length}, and each record has exactly one.</p><p>The ID never changes, even if a name does. So a vote from one filing and a holding from another can point to the same investor.</p><p>That is how facts from different documents meet. Each type has a written meaning, so a computer never has to guess whether a name is a person, a fund or a law.</p>${keyBtn}`;
-    if (s === 4) h = `<h1>Defined relations connect them</h1><p>This is the <strong>ontology</strong>: the agreed kinds of thing, and the agreed ways they relate.</p><p>Read any arrow as a sentence: <em>an investor holds shares in a company.</em></p><p class="soft">${D.ontology.length} links are shown. There are ${D.relationCount} relations in all, each with a written definition; ${D.ruled} also state which kinds they can join. ${D.derived} facts are worked out: investors who filed the same proposal are joined.</p>${keyBtn}`;
-    if (s === 5) h = `<h1>${fmt(N.length)} records, ${fmt(E.length)} relationships</h1><p>This is all of it: a context graph. Point at a dot to light up its links. Click it to read them.</p>${keyBtn}${search()}<span class="lab">Or try</span><div class="chips">${chips()}</div><span class="lab">Show one kind of relationship</span><div class="chips"><button type="button" data-fam="-1" aria-pressed="${S.fam < 0}">All</button>${FAM.map((f, i) => `<button type="button" data-fam="${i}" aria-pressed="${S.fam === i}">${esc(f[0])}</button>`).join("")}</div><p class="soft">${D.alone} records have no relationship on file yet.</p>`;
+    if (s === 1) h = `<h1>It starts with public documents</h1><p>Each dot is one record: a person, a company, a proposal or a law.</p><p>Scripts check SEC filings every week. The rest is researched and entered with a link to its source.</p>`;
+    if (s === 2) h = `<h1>Records are sorted into files</h1><p>The same dots, now grouped by subject.</p><p>Each file is plain text that a person or a computer can read, and every change is dated.</p>`;
+    if (s === 3) h = `<h1>Each record gets a type and an ID</h1><p>Color shows the type.</p><p>The ID never changes, even if the name does, so facts from different documents can point to the same record.</p>${keyBtn}`;
+    if (s === 4) h = `<h1>Relationships connect them</h1><p>Read any arrow as a sentence: an investor holds shares in a company.</p><p>Every kind of arrow has a written meaning.</p>${keyBtn}`;
+    if (s === 5) h = `<h1>${fmt(N.length)} records, ${fmt(E.length)} relationships</h1><p>Point at a dot to light up its links. Click it to read them.</p>${keyBtn}${search()}<span class="lab">Or try</span><div class="chips">${chips()}</div><span class="lab">Show one kind of relationship</span><div class="chips"><button type="button" data-fam="-1" aria-pressed="${S.fam < 0}">All</button>${FAM.map((f, i) => `<button type="button" data-fam="${i}" aria-pressed="${S.fam === i}">${esc(f[0])}</button>`).join("")}</div>`;
     if (s === 6) {
       const e = S.fact, o = e && N[e.s === me.i ? e.t : e.s];
       h = `<p class="kicker" style="color:${T[me.t].color}"><span>${esc(T[me.t].name)}</span>${home}</p><h1>${esc(me.label)}</h1>`;
@@ -328,7 +328,7 @@ nav button[disabled] { opacity: .35; cursor: default; }
       else h += `<p>${esc(me.desc)}</p><p>${me.deg ? `${me.deg} relationship${me.deg === 1 ? "" : "s"}, grouped by kind. <strong>Click any line</strong> to read that fact as a computer does, or a heading to see one kind alone.` : "No relationship is on file yet."}</p><p>${[linkTo(me.url, "Source document"), linkTo(`${D.site}/data/entities/${me.uuid}.jsonld`, "Its JSON file")].filter(Boolean).join(" · ")}</p>`;
       h += `${S.only ? `<div class="chips"><button type="button" data-all="1">Show every kind of relationship</button></div>` : ""}${search()}<div class="chips">${chips()}</div>`;
     }
-    $("side").innerHTML = (s < 6 ? `<p class="kicker"><span>How the data works</span>${home}</p>` : "") + h; if (!S.keep) $("side").scrollTop = 0;
+    $("side").innerHTML = (s < 6 && home ? `<p class="kicker">${home}</p>` : "") + h; if (!S.keep) $("side").scrollTop = 0;
     $("steps").innerHTML = STEPS.map((t, i) => `<li><button type="button" data-step="${i + 1}"${i + 1 === s ? ' aria-current="step"' : ""} aria-label="Step ${i + 1}: ${t}"><i>${i + 1}</i><span>${t}</span></button></li>`).join("");
     $("back").disabled = s === 1; $("next").disabled = s === 6;
     canvas.setAttribute("aria-label", `Step ${s}, ${STEPS[s - 1]}. ${s === 6 ? `${me.label} and its ${me.deg} relationships. Use the up and down arrow keys to read each fact.` : "The same information is in the text beside it."}`);

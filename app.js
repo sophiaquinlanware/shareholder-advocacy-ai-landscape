@@ -975,6 +975,13 @@ function applyTab(name, focus = false) {
     if (on && focus === "group") b.focus();
   });
   document.querySelectorAll(".group").forEach((g) => { g.hidden = g.id !== "grp-" + group; });
+  // The data: the menu stays, the rest of the window is the black figure, loaded the first time it is opened.
+  document.documentElement.classList.toggle("on-data", group === "data");
+  if (group === "data") {
+    const frame = document.getElementById("data-frame");
+    if (!frame.src) frame.src = frame.dataset.src;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
   document.querySelectorAll(`#grp-${group} [role="tab"][data-tab]`).forEach((b) => {
     const on = b.dataset.tab === name;
     b.setAttribute("aria-selected", String(on));

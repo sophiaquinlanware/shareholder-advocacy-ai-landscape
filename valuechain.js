@@ -23,6 +23,8 @@
   // Each tie type as words that read as a sentence: "{from} {phrase} {to}".
   const PHRASE = { "supplies chips": "supplies chips to", "manufactures for": "manufactures for", "leases capacity to": "leases capacity to", "provides compute to": "provides compute to", "supplies power to": "supplies power to", "distributes models": "distributes the models of", "owns or invests in": "owns or invests in", "commercial agreement with": "has a commercial agreement with" };
   const phrase = (t) => PHRASE[t] || t;
+  // Width of each gap between columns, left to right, as a share of the average gap; they add up to 6.
+  const GAPS = [0.98, 0.98, 1.4, 1, 0.84, 0.8];
   const SHORT_TIER = { chips: "Chips", datacenters: "Data centers", cloud: "Cloud platforms", labs: "Frontier labs", capital: "Strategic investors", consumer: "Consumer", business: "Business" };
   // Columns are the site's company roles (roles.js) in value-chain order, with strategic investors in their own
   // column at the end (owner, 2026-11-27: they looked misplaced under frontier labs).
@@ -110,10 +112,11 @@
     // The chart runs edge to edge (owner, 2026-12-10: "span the entire length of the screen"), so wide screens get
     // more room between columns. The right margin holds the last column's names, which sit beside their circles on shorter screens.
     const [padL, padR] = W >= 1100 ? [85, 165] : [70, 150];
-    const gap = (W - padL - padR) / (FLOW.length - 1);
-    const colX = (i) => padL + i * gap;
-    // Short column headings whenever the full ones would run into each other.
-    const narrow = gap < 175;
+    let gap = (W - padL - padR) / (FLOW.length - 1);
+    // Cloud to frontier labs carries the most lines, so it gets the widest gap, and the columns on the right sit closer
+    // (owner, 2026-12-17). Phones, whose names already fill the gaps, keep equal columns.
+    const share = gap < 125 ? FLOW.slice(1).map(() => 1) : GAPS;
+    const colX = (i) => padL + share.slice(0, i).reduce((a, b) => a + b, 0) * gap;
     // Whole map on one screen (owner, 2026-11-26: "rethink the spacing so that on one computer screen you can see
     // the whole visual … I do like the left to right"). Columns hold only companies with a sourced tie; the rest are
     // counted at the foot of their column. Row spacing fits the window height, between 30 and 58 px.
@@ -135,6 +138,10 @@
     const fit = (t) => Math.floor((room - t - 48) / longest);
     const compact = fit(100) < 44;
     S.compact = compact;
+    // Names centered over their circles need less room at the right edge, so the columns can spread further.
+    if (!compact && W >= 1100) { gap = (W - padL - 110) / (FLOW.length - 1); cols.forEach((c, i) => { c.x = colX(i); }); }
+    // Short column headings whenever the full ones would run into each other; the tightest pair is on the right.
+    const narrow = gap < 190;
     const top = compact ? 74 : 100;
     const rowH = Math.max(22, Math.min(58, fit(top)));
     const H = top + longest * rowH + 48;
@@ -223,10 +230,12 @@
     ring.append("circle").attr("r", ([id]) => rOf(id) + 4.5).attr("fill", "none").attr("stroke", cssVar("--ink")).attr("stroke-opacity", 0.15).attr("stroke-width", 3);
     ring.append("path").attr("fill", cssVar("--ink")).attr("d", ([id]) => d3.arc()({ innerRadius: rOf(id) + 3, outerRadius: rOf(id) + 6, startAngle: 0, endAngle: (mainCustomer(id).share_pct / 100) * 2 * Math.PI }));
     ring.append("title").text(([id]) => mainCustomer(id).statement);
+    // Beside its circle, a name is cut where the next column starts. Phones scroll sideways and keep 20 letters.
+    const nameMax = (id) => { const next = share[FLOW.indexOf(roleOfId(id))]; return gap < 125 || !next ? 20 : Math.min(20, Math.floor((gap * next - rOf(id) - 18) / 6.4)); };
     // Names sit just above each circle, clear of the lines that leave it sideways, larger and with a wide white
     // outline so crossing lines never run through the letters.
     co.append("text").attr("class", "vc-name").attr("x", ([id]) => (compact ? rOf(id) + (mainCustomer(id) ? 9 : 4) : 0)).attr("y", ([id]) => (compact ? 4 : -rOf(id) - (mainCustomer(id) ? 11 : 6))).attr("text-anchor", compact ? "start" : "middle").attr("font-size", compact ? 13 : 14).attr("font-weight", 400).attr("fill", ([id]) => (deg.get(id) ? cssVar("--ink") : cssVar("--ink-soft")))
-      .attr("stroke", cssVar("--surface")).attr("stroke-width", 8).attr("stroke-linejoin", "round").attr("paint-order", "stroke").text(([id]) => { const n = name(id), max = compact ? 20 : Math.max(26, Math.floor(gap / 7.5)); return n.length > max ? n.slice(0, max - 1) + "…" : n; });
+      .attr("stroke", cssVar("--surface")).attr("stroke-width", 8).attr("stroke-linejoin", "round").attr("paint-order", "stroke").text(([id]) => { const n = name(id), max = compact ? nameMax(id) : Math.max(26, Math.floor(gap / 7.5)); return n.length > max ? n.slice(0, max - 1) + "…" : n; });
     untiedCols.forEach((c) => svg.append("text").attr("x", c.x).attr("y", top + Math.max(0, c.ids.length - 1) * c.step + rowH + 4).attr("text-anchor", compact ? "start" : "middle").attr("font-size", 11.5).attr("fill", cssVar("--ink-soft")).text(narrow ? `+${c.untied} untied` : `+${c.untied} with no sourced tie yet`).append("title").text(`${c.untied} more at this stage with no sourced tie yet, listed in the stage's details`));
     // Key: one dash pattern per tie type.
     // Width samples on the same scale as the lines.
@@ -234,7 +243,7 @@
     const widthKey = V.ties.some((t) => t.amt) ? `<div class="vc-krow"><span class="vc-klabel">Line width: dollars a year</span>${[1, 10, 50].map((bn) => `<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.8" stroke-width="${wBn(bn).toFixed(1)}"></line></svg>${money(bn)}</span>`).join("")}<span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.6" stroke-width="${W_MIN}"></line></svg>no amount found</span><span class="leg static"><svg class="mark vc-line vc-wline" viewBox="0 0 44 20" aria-hidden="true"><line x1="2" y1="10" x2="42" y2="10" stroke="${ink}" stroke-opacity="0.38" stroke-width="${wBn(10).toFixed(1)}"></line></svg>rough estimate</span></div>` : "";
     // What the two colors mean has its own row, first (owner, 2026-12-11: "where do you say what blue v orange means").
     const hue = (c, text, op = 1) => `<span class="leg static"><svg class="mark vc-line" viewBox="0 0 44 10" aria-hidden="true"><g opacity="${op}"><line x1="2" y1="5" x2="34" y2="5" stroke="${c}" stroke-width="3"></line><path d="M32,0 L42,5 L32,10 Z" fill="${c}"></path></g></svg>${text}</span>`;
-    const hueKey = `<div class="vc-krow vc-hues"><span class="vc-klabel">Color: when you click a company</span>${hue(TRACE, "sells to it or owns part of it")}${hue(cssVar("--blue-1"), "buys from it or is part-owned by it")}${hue(TRACE, "further along the chain", 0.3)}</div>`;
+    const hueKey = `<div class="vc-krow vc-hues"><span class="vc-klabel">Color: when you click a company</span>${hue(TRACE, "sells to it or owns part of it")}${hue(cssVar("--blue-1"), "buys from it or is part-owned by it")}${hue(TRACE, "its suppliers’ own suppliers", 0.45)}${hue(cssVar("--blue-1"), "its customers’ own customers", 0.45)}</div>`;
     // Type of tie first: each is a button that shows only that type (design review, 2026-12-16: "filter buttons by
     // connection category ... isolate one relationship type at a time"). Then what colour, width, arrow and ring mean.
     const types = [...new Set(V.ties.map((t) => t.type))].map((k) => [k, V.ties.filter((t) => t.type === k).length]).sort((a, b) => b[1] - a[1]);

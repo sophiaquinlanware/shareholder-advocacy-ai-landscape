@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 test("Lab pathways: two-step routes and holders of the route companies, each sourced", async ({ page }) => {
   await page.goto("/index.html#pathways");
   await page.waitForLoadState("networkidle");
-  await expect(page.locator("#pw-pick")).toBeVisible(); // opens with no lab chosen
+  await expect(page.locator("#pw-routes-h")).toBeHidden(); // opens with no lab chosen
   await page.click('#tab-pathways [data-lab="openai"]');
   const two = page.locator("#pw-twostep tbody tr");
   if (await two.count()) await expect(two.first().locator("a.src").first()).toBeVisible();

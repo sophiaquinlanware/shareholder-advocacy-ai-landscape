@@ -300,7 +300,7 @@ test("nothing sits under the question box until a question is asked", async ({ p
   await page.goto("/#about");
   await expect(page.locator("#ask-q")).toBeVisible();
   await expect(page.locator("#ask button")).toHaveCount(0);
-  await expect(page.locator("#ask-q")).toHaveAttribute("placeholder", "Ask the site’s data");
+  await expect(page.locator("#ask-q")).toHaveAttribute("placeholder", "Type a question");
   await expect(page.locator("#ask p")).toHaveCount(0);
 });
 

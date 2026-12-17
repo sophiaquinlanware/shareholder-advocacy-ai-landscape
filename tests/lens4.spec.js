@@ -149,7 +149,7 @@ test("Proposals: filter by what a proposal asks about (when the data has categor
 test("Lab pathways: routes to a lab, sorted by strongest tie, with findings, bars and gaps", async ({ page }, info) => {
   await page.goto("/index.html#pathways");
   await page.waitForLoadState("networkidle");
-  await expect(page.locator("#pw-pick")).toBeVisible(); // opens with no lab chosen
+  await expect(page.locator("#pw-routes-h")).toBeHidden(); // opens with no lab chosen
   await page.click('#tab-pathways [data-lab="openai"]');
   const routes = page.locator("#pw-routes tbody tr");
   await expect(page.locator("#pw-routes-h")).toHaveText("Routes to OpenAI");

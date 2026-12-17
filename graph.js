@@ -353,8 +353,16 @@
   function effFollow() {
     if (!state.axis || !effectAxisOn()) return;
     const t = state.zt || d3.zoomIdentity, H = state.size.height;
-    const y = (r) => Math.max(HEADER_H + 26, t.applyY(r.y * H)); // room for a three-line label under the headings
-    state.axis.selectAll("text.eff").attr("y", y); // every row reads the same, with or without proposals (owner, 2026-12-10)
+    // Zoomed in, the rows near the top used to stack on each other: each label now keeps below the one above it, and a
+    // row that has left the top of the band takes its label with it (owner, 2026-12-17: no text over other text).
+    const at = new Map(), LINE = 13 * 1.45; let floor = HEADER_H + 4;
+    for (const r of [...(state.effRows || [])].sort((a, b) => a.y - b.y)) {
+      const raw = t.applyY(r.y * H), half = (wrapWords(r.label, 22).length * LINE) / 2;
+      if (raw < HEADER_H) { at.set(r, null); continue; }
+      const v = Math.max(floor + half, raw); at.set(r, v); floor = v + half + 2;
+    }
+    const y = (r) => at.get(r) ?? -99;
+    state.axis.selectAll("text.eff").attr("y", y).attr("display", (r) => (at.get(r) == null ? "none" : null)); // every row reads the same, with or without proposals (owner, 2026-12-10)
     state.axis.selectAll("line.eff-guide").attr("y1", y).attr("y2", y).attr("display", (r) => (t.applyY(r.y * H) < HEADER_H + 4 ? "none" : null));
   }
 
@@ -362,9 +370,13 @@
   // in each heading's short form, then push still-touching headings apart, left to right, within the band.
   function declutterAxis() {
     if (!state.axis) return;
+    // With the key open, the risk labels sit to its right (owner, 2026-12-17: the key runs from top to bottom).
+    const key = keyEdge(), risks = effectAxisOn() && state.size.width >= 640;
+    state.axis.selectAll(".eff-strip, .eff-title, .eff, .eff-guide").attr("transform", key ? `translate(${key},0)` : null);
     const nodes = state.axis.selectAll("text.col").nodes();
     if (nodes.length < 2) return;
-    const W = state.size.fullW || state.size.width, GAP = 14;
+    // Headings keep between the key (and the risk labels) and the corner note: no text over other text.
+    const GAP = 14, lo = key + (risks ? 110 : key ? 12 : 0), W = cornerEdge() - 8;
     const box = (el) => { const w = el.getComputedTextLength ? el.getComputedTextLength() : 0; const x = +el.getAttribute("x"); return { el, x, w }; };
     const overlaps = (bs) => bs.some((b, i) => i && b.x - b.w / 2 < bs[i - 1].x + bs[i - 1].w / 2 + GAP);
     let bs = nodes.map(box).sort((a, b) => a.x - b.x);
@@ -373,6 +385,7 @@
       nodes.forEach((el) => { const c = d3.select(el).datum(); if (SHORTS[c.label]) el.textContent = SHORTS[c.label].toUpperCase(); });
       bs = nodes.map(box).sort((a, b) => a.x - b.x);
     }
+    if (bs[0].x - bs[0].w / 2 < lo) bs[0].x = lo + bs[0].w / 2;
     for (let i = 1; i < bs.length; i++) {
       const min = bs[i - 1].x + bs[i - 1].w / 2 + GAP + bs[i].w / 2;
       if (bs[i].x < min) bs[i].x = min;
@@ -380,6 +393,8 @@
     const over = bs[bs.length - 1].x + bs[bs.length - 1].w / 2 - (W - 8);
     if (over > 0) for (let i = bs.length - 1; i >= 0; i--) { const max = i === bs.length - 1 ? bs[i].x - over : bs[i + 1].x - bs[i + 1].w / 2 - GAP - bs[i].w / 2; if (bs[i].x > max) bs[i].x = max; }
     bs.forEach((b) => b.el.setAttribute("x", b.x));
+    // No room for every heading (a small laptop with the key open): the rows' own heading goes, as its labels say it.
+    if (risks) state.axis.select(".eff-title").attr("display", bs[0].x - bs[0].w / 2 < lo - 1 ? "none" : null);
   }
   // Fit the box to the graph once the layout settles (owner, 2026-11-26: "fit the black box to the model so
   // there's a more natural fit"): the box's height shrinks to the nodes' extent, centred, never zoomed in past
@@ -415,12 +430,24 @@
     }
     if (state.draw) state.draw();
   }
-  // The space the open key takes on the left of the band (wide screens), so the graph fits beside it.
-  const keyInset = () => {
+  // The right edge of the open key on wide screens, in page pixels (0 when it is closed or on a small screen).
+  const keyEdge = () => {
     const box = document.getElementById("net-figcap");
     if (!box || box.hidden || window.innerWidth < 900) return 0;
     const g = document.getElementById("net-graph").getBoundingClientRect();
-    return Math.max(0, (box.getBoundingClientRect().right - g.left) / (Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1) + 16); // screen to page pixels under the wide-screen zoom
+    return Math.max(0, (box.getBoundingClientRect().right - g.left) / (Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1)); // screen to page pixels under the wide-screen zoom
+  };
+  // The space the open key takes on the left of the band, with the risk labels that move over beside it.
+  const keyInset = () => { const e = keyEdge(); return e ? e + (effectAxisOn() ? AXIS_W : 16) : 0; };
+  // Where the note and buttons in the band's top right corner (or an open details panel) start: headings stop there.
+  const cornerEdge = () => {
+    const W = state.size.fullW || state.size.width, p = document.getElementById("net-panel");
+    if (!p || window.innerWidth < 900) return W;
+    const hint = p.querySelector(":scope > .net-hint:only-child"), parts = hint ? [...hint.children] : [p];
+    const lefts = parts.map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => r.left);
+    if (!lefts.length) return W;
+    const g = document.getElementById("net-graph").getBoundingClientRect();
+    return Math.min(W, (Math.min(...lefts) - g.left) / (Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1));
   };
   const panelInset = () => {
     const p = document.getElementById("net-panel");
@@ -703,7 +730,7 @@
         <div class="net-graph-wrap">
           <div id="net-graph" class="net-graph" tabindex="0" role="application" aria-roledescription="network graph" aria-describedby="net-kb-hint" aria-label="AI shareholder advocacy graph: investors, proposals, companies, labs and policy. Up and Down arrows move between nodes, Enter opens one, Escape clears. The List view has the same data as a table."></div>
           <div class="net-keybox">
-            <div class="net-figcap" id="net-figcap" hidden></div>
+            <div class="net-figcap" id="net-figcap" role="region" aria-label="Key" tabindex="0" hidden></div>
             <details id="net-settings" class="graph-settings"></details>
           </div>
           <p class="kb-hint" id="net-kb-hint">Keyboard: Tab into the graph, ↑ ↓ to move between nodes, Enter to open, Esc to clear. Zoom: pinch, or Ctrl/⌘ + scroll; drag to pan.</p>
@@ -1013,6 +1040,7 @@
           const kb = document.getElementById("net-key-btn");
           if (kb) { kb.setAttribute("aria-expanded", "false"); kb.textContent = "Key"; }
           fitToContent(true);
+          axisFollow(true);
         }
         return;
       }
@@ -1025,6 +1053,7 @@
       figCap();
       // The key docks on the left; the graph slides over to fit beside it (and back when it closes).
       fitToContent(true);
+      axisFollow(true); // also when the reader has zoomed and the graph stays put
     });
   }
   function intro() {

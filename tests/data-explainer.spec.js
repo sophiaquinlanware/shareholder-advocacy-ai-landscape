@@ -32,16 +32,50 @@ test("how the data works: every step draws, and a fact opens as JSON", async ({ 
   expect(errors).toEqual([]);
 });
 
-test("the section menu links to the teaching page, and it links back", async ({ page }) => {
+test("The data is a tab of the site: black under the menu, and the other tabs still work", async ({ page }) => {
   await page.goto("/");
-  const link = page.locator(".tabs a.tab-link");
-  await expect(link).toHaveText("The data");
-  // Arrow keys still move between the tabs only.
-  await expect(page.locator('.tabs [role="tablist"] a')).toHaveCount(0);
-  await link.click();
-  await expect(page).toHaveURL(/how-the-data-works\.html/);
-  await page.getByRole("link", { name: "Back to the site" }).click();
-  await expect(page.locator("#gbtn-about")).toBeVisible();
+  const tab = page.locator("#gbtn-data");
+  await expect(tab).toHaveText("The data");
+  await tab.click();
+  await expect(page).toHaveURL(/#data$/);
+  await expect(tab).toHaveAttribute("aria-selected", "true");
+  const frame = page.frameLocator("#data-frame");
+  await expect(frame.locator("h1")).toHaveText("It starts with public documents");
+  await expect(frame.getByRole("link", { name: "Back to the site" })).toHaveCount(0);
+  await frame.locator("#next").click();
+  await expect(frame.locator("h1")).toHaveText("Records are sorted into files");
+  // The menu and the figure fill the window exactly: nothing to scroll, no white.
+  const fit = () =>
+    page.evaluate(() => {
+      const f = document.getElementById("data-frame").getBoundingClientRect();
+      return [f.left, f.right - document.documentElement.getBoundingClientRect().right, f.bottom - innerHeight].map(
+        (n) => Math.abs(Math.round(n)),
+      );
+    });
+  await expect.poll(async () => Math.max(...(await fit()))).toBeLessThanOrEqual(2);
+  await page.locator("#gbtn-about").click();
+  await expect(page.locator("#tab-about")).toBeVisible();
+  await expect(page.locator(".site-header")).toBeVisible();
+  await expect(page.locator(".site-footer")).toBeVisible();
+});
+
+test("the section names keep clear gaps on one line", async ({ page }) => {
+  test.skip(page.viewportSize().width < 900, "on phones the menu scrolls sideways");
+  for (const width of [1100, 1280, 1440, 2000]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`/index.html?w=${width}#about`);
+    await page.evaluate(() => document.fonts.ready);
+    const gaps = () =>
+      page.$$eval(".tabs .tab-row button", (bs) => {
+        const text = bs.map((b) => {
+          const r = document.createRange();
+          r.selectNodeContents(b);
+          return r.getBoundingClientRect();
+        });
+        return Math.min(...text.slice(1).map((t, i) => (t.top === text[0].top ? t.left - text[i].right : -1)));
+      });
+    await expect.poll(gaps, { message: `at ${width}px` }).toBeGreaterThanOrEqual(width >= 1280 ? 26 : 18);
+  }
 });
 
 test("the data page's key lists every type and defines every relation in use", async ({ page }) => {

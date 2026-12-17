@@ -28,6 +28,14 @@ Fifteen points from the owner, with screenshots; what changed is in DESIGN.md ("
 - `#sim-list` cards: one block of rules in styles.css. Don't add a second layout elsewhere; three overlapping ones caused the break.
 - Opening a company redraws the value chain (`makeRoom`, `refit` in valuechain.js).
 
+Second round the same day (details in DESIGN.md, same heading):
+
+- Principles: three boxes, then Ask the site's data with what it draws on, then the principles under their own heading.
+- The data is the last tab (`#data`). The menu spreads across the full page when the gaps would be tight.
+- Value chain: key on the right with bold titles; uneven column gaps (`GAPS` in valuechain.js), equal on phones.
+- Governance gaps: two screens (`VIEWS` in coverage.js), Successful engagement first. The "Successes" column is gone. The records hold whether a law allows penalties, not whether one was imposed.
+- Queue: desktop speed is under the bar of 80 (first paint 1.8 s); company names on the value chain still touch on phones.
+
 ## Design review round (2026-12-16, live)
 
 From a design critique of the live site; point-by-point table in docs/plans/2026-12-16-design-review.md, decisions in DESIGN.md ("Design review, 2026-12-16" and "Typography"). Tests: tests/design-review.spec.js.
@@ -36,14 +44,14 @@ From a design critique of the live site; point-by-point table in docs/plans/2026
 - Stakeholder and Proposals graphs: hover waits 90 ms before lighting a node; a click locks the view to the node and its connections, the rest dims and stops answering the pointer; the node again, empty space, Close or Esc returns. The Proposals timeline says what it is doing beside its slider.
 - Wheel scrolling works inside every box that scrolls on its own (Key pop-ups, side panels, lists). Cause: the smooth-scroll library took the wheel for the page.
 - AI governance map: the orange circles come from the Key's status chips; a line above the map now says so and clears them. The timeline's own scroll bar is hidden; the page's is the only one.
-- Value chain: key column on the chart's left from 1100px (above the chart below that, folded on phones); its tie types are buttons that show one type at a time. Closes and reopens from its heading, and folds by itself while a company is open (2026-12-17).
-- Governance gaps: "Risk type" column header, no dots, no rule before Investor, two text sizes. Since 2026-12-17: one color scale for every column, and a separate "Successes" column.
+- Value chain: key column on the chart's right from 1100px (above the chart below that, folded on phones); its tie types are buttons that show one type at a time. Closes and reopens from its heading, and folds by itself while a company is open (2026-12-17).
+- Governance gaps: "Risk type" column header, no dots, no rule before Investor, two text sizes. Since 2026-12-17: one color scale for every column, and two screens.
 - Principles: heavier title only; the owner asked for the earlier layout back (2026-12-17).
 - Typography: four size tokens (`--fs-major`, `--fs-minor`, `--fs-body`, `--fs-small`) replace every size from 13.5 to 34px in styles.css (358 declarations).
 
 ## Showing the data to others (2026-12-17)
 
-- **How the data works** (`how-the-data-works.html` on the site; "The data" in the section menu, a link beside the tabs, and in the footer): six steps from source document to context graph, with each record's JSON. Edit `docs/data-explainer/template.html`, then run `python3 scripts/make_data_explainer.py`; the built page holds a copy of the data, so rerun it after data changes. Steps 3 to 5 have a Key button with every type and relation defined. Test: tests/data-explainer.spec.js.
+- **How the data works** (`how-the-data-works.html` on the site; "The data" tab, `#data`, shows it in a frame that loads on first opening): six steps from source document to context graph, with each record's JSON. Edit `docs/data-explainer/template.html`, then run `python3 scripts/make_data_explainer.py`; the built page holds a copy of the data, so rerun it after data changes. Steps 3 to 5 have a Key button with every type and relation defined. Test: tests/data-explainer.spec.js.
 - **Obsidian vault** (`docs/data-graph/`): colour-coded notes, three canvas maps, a worked example and a talk-through. `python3 scripts/make_data_vault.py .` rewrites the folder, so edit the script and not the notes. Adding `--records --out DIR` also writes one note per record (1,359) and the graph settings; DIR is deleted first. With `--records` the graph also draws the ontology (11 type notes, 8 relation families), an "is a" line from each record to its type, and 408 fund votes from proposals' `fund_votes`; none of these count in the 2,624. `🔑 Key.md` explains dots, lines and ontology, and opens beside the graph. Card text sizes in the collection chain are measured by hand in Obsidian (snippet in the script). The owner presents from a copy in their Documents folder, built that way; a rebuild here does not update it.
 
 ## Owner feedback round, fifth pass (2026-12-15, live)
@@ -68,7 +76,7 @@ From a design critique of the live site; point-by-point table in docs/plans/2026
 
 ## Owner layout pass, fourth round (2026-12-14, live)
 
-- Title font: the site title is DM Sans (SIL OFL, `fonts/dm-sans-latin.woff2`, licence `fonts/OFL-DM-Sans.txt`), preloaded; the rest of the site stays Schibsted Grotesk. Chosen as a free match for the nbim.no headline face.
+- Title font: bold Helvetica Neue, or Arial where a computer lacks it (2026-12-17; replaced DM Sans, whose files are gone); the rest of the site stays Schibsted Grotesk.
 - Drop-downs: a click on a select during a smooth-scroll ease opened and shut it at once (Chrome closes a select when the page moves under it). `motion.js` stops the ease on any press of a form control.
 - AI value chain: with the side panel open the chart ends at the black box's edge and scrolls sideways; the panel's company name is a search box (exact name, or Enter on the start of one name); the picked company's own ties get larger arrowheads so supplier → customer reads on thick lines.
 - Routes to labs opens with no lab chosen ("Choose a lab above…"); tests click OpenAI first.
@@ -269,7 +277,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
-After the owner pass and the "How the data works" page (2026-12-17): lint, build and entity checks pass. Full Playwright: 602 passed, 54 skipped. Lighthouse: accessibility, best practices and SEO 100; performance mobile 94, desktop 77 (bar 80, so `npm run check` exits 1; the same score as before the page was added).
+2026-12-17, on this build: lint no errors, entity test ok, 616 browser tests passed and 60 skipped. Lighthouse: accessibility, best practices and SEO 100; performance mobile 88, desktop 75 to 78 over three runs (bar 80). Desktop was 77 before this round, so `npm run check` stops at its last step until that is fixed (queued).
 
 ## Queue (found, not picked up)
 

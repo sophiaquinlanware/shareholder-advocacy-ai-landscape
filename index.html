@@ -11,8 +11,6 @@
      usually ready before the first paint and the page doesn't jump when it arrives. One variable file covers 400
      and 500, Latin characters (U+0000-00FF and common punctuation); anything else falls back to Arial. -->
 <link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<!-- DM Sans, for the site title only (SIL Open Font License, fonts/OFL-DM-Sans.txt). -->
-<link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- d3 (every chart) and the motion libraries come from these two CDNs: open the connections while the page parses.
      No crossorigin: the scripts load without CORS, so the warmed connection is the one they use. -->
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -52,9 +50,8 @@
     <button type="button" role="tab" id="gbtn-proposals" aria-controls="grp-proposals" data-group="proposals" aria-selected="false" tabindex="-1">Proposals</button>
     <button type="button" role="tab" id="gbtn-plan" aria-controls="grp-plan" data-group="plan" aria-selected="false" tabindex="-1">Plan and test</button>
     <button type="button" role="tab" id="gbtn-lab" aria-controls="grp-lab" data-group="lab" aria-selected="false" tabindex="-1">Visual lab</button>
+    <button type="button" role="tab" id="gbtn-data" aria-controls="grp-data" data-group="data" aria-selected="false" tabindex="-1">The data</button>
     </div>
-    <!-- A page of its own, so a link beside the tabs, not a tab (owner, 2026-12-17: "Add the link"). -->
-    <a class="tab-link" href="how-the-data-works.html" title="How the data works">The data</a>
   </div>
 </nav>
 
@@ -67,23 +64,23 @@
       <!-- Written into the page so it paints at once; app.js fills #about-body from the data. -->
         <section class="ab-sec">
           <p class="ab-lede">This site maps who holds power across the AI value chain, so that advocates for responsible AI can see where to act and maximize their impact.</p>
-          <!-- Ask the site (owner, 2026-12-10): ask.js answers from data/, ask-view.js draws it. A full-width band
-               with no heading, the numbered steps, then the principles: the owner asked for this layout back (2026-12-17). -->
-          <form id="ask" class="ask">
-            <label class="visually-hidden" for="ask-q">Ask the site’s data</label>
-            <div class="ask-bar"><input id="ask-q" type="text" maxlength="300" autocomplete="off" enterkeyhint="search" placeholder="Ask the site’s data"></div>
-            <div id="ask-say" class="ask-say" role="status"></div>
-            <div id="ask-out"></div>
-          </form>
           <!-- Three steps (owner, 2026-12-14): the order an investor reviewing a theme works in: what is happening,
              what the field asks of investors, then where their own holdings sit.
              Placed above the principles (user feedback, 2026-12-14). -->
           <h3 class="visually-hidden">Using this site</h3>
           <ol class="ab-steps">
-            <li><strong>Context</strong> <span class="ab-step-d">The value chain, the risks, the rules and who is involved.</span> <span class="ab-step-l"><a href="#value-chain">AI value chain</a> · <a href="#topics">Risks of AI</a> · <a href="#causality">AI governance</a> · <a href="#network">Stakeholders</a></span></li>
-            <li><strong>Asks</strong> <span class="ab-step-d">The proposals filed and what investors and advocates want.</span> <span class="ab-step-l"><a href="#proposals">Proposals</a> · <a href="#topics">Asks and targets, in Risks of AI</a> · <a href="#groups">Research and advocacy groups</a></span></li>
-            <li><strong>Your portfolio</strong> <span class="ab-step-d">Where your holdings sit, and an engagement to plan.</span> <span class="ab-step-l"><a href="#value-chain" data-open-port>Map your portfolio</a> · <a href="#planner">Plan an engagement</a></span></li>
+            <li><strong>Context</strong> <span class="ab-step-d">The value chain, the risks, the rules and who is involved.</span> <span class="ab-step-l"><a href="#value-chain">AI value chain</a> <a href="#topics">Risks of AI</a> <a href="#causality">AI governance</a> <a href="#network">Stakeholders</a></span></li>
+            <li><strong>Asks</strong> <span class="ab-step-d">The proposals filed and what investors and advocates want.</span> <span class="ab-step-l"><a href="#proposals">Proposals</a> <a href="#topics">Asks and targets, in Risks of AI</a> <a href="#groups">Research and advocacy groups</a></span></li>
+            <li><strong>Your portfolio</strong> <span class="ab-step-d">Where your holdings sit, and an engagement to plan.</span> <span class="ab-step-l"><a href="#value-chain" data-open-port>Map your portfolio</a> <a href="#planner">Plan an engagement</a></span></li>
           </ol>
+          <!-- Ask the site (owner, 2026-12-10): ask.js answers from data/, ask-view.js draws it. A full-width band
+               with no heading, under the three boxes that show how to use the site (owner, 2026-12-17). -->
+          <form id="ask" class="ask">
+            <div class="ask-bar"><label class="ask-what" for="ask-q"><strong>Ask the site’s data:</strong> AI shareholder proposals and how they were voted on, the companies and investors involved, what companies have committed to, and the laws that reach AI. Answers come only from this site’s records and link to their sources.</label><input id="ask-q" type="text" maxlength="300" autocomplete="off" enterkeyhint="search" placeholder="Type a question"></div>
+            <div id="ask-say" class="ask-say" role="status"></div>
+            <div id="ask-out"></div>
+          </form>
+          <h3 class="ab-prin-h">Principles</h3>
           <ol class="ab-principles">
             <li>The site informs and does not coordinate: it makes no vote recommendations and does not organize investors to act together.</li>
             <li>Nothing on the site is investment, legal or tax advice.</li>
@@ -194,12 +191,20 @@
     <section id="tab-lab" class="panel" data-group="lab" hidden></section>
   </div>
 
+  <!-- The data page is a normal tab, black from edge to edge under the menu (owner, 2026-12-17: "it can just be a tab
+       on the site ... where the whole screen is black"). The frame loads when the tab is first opened (app.js). -->
+  <div id="grp-data" class="group" role="tabpanel" aria-labelledby="gbtn-data" hidden>
+    <h2 class="group-title visually-hidden">The data</h2>
+    <section id="tab-data" class="panel" data-group="data" hidden><iframe id="data-frame" title="How the data works, in six steps" data-src="how-the-data-works.html"></iframe></section>
+  </div>
+
 </main>
 <!-- Open the section the address asks for before the first paint, so a deep link doesn't show About for a moment and
      then shift (app.js showTab does the rest: the view, its tab and the history entry). -->
 <script>
 (function () {
   var h = decodeURIComponent(location.hash.slice(1)), p = h && document.getElementById("tab-" + h), g = p && p.dataset.group;
+  document.documentElement.classList.toggle("on-data", g === "data");
   if (!g || g === "about" || !document.getElementById("grp-" + g)) return;
   document.querySelectorAll(".group").forEach(function (x) { x.hidden = x.id !== "grp-" + g; });
   document.querySelectorAll(".tabs [role=tab][data-group]").forEach(function (b) { var on = b.dataset.group === g; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
@@ -217,11 +222,16 @@
     var r = row.getBoundingClientRect(), cs = getComputedStyle(row);
     var contentRight = r.right - parseFloat(cs.paddingRight || 0);
     var p = peak.getBoundingClientRect();
-    var end = Math.min(contentRight, p.left + p.width / 2 + 10);
+    // Under the summit while the names keep clear gaps; with more names than that allows, the full width of the page
+    // (owner, 2026-12-17: "more spacing between the categories"). The header is hidden on The data, so no summit there.
+    var end = p.width ? Math.min(contentRight, p.left + p.width / 2 + 10) : contentRight, items = row.querySelectorAll("button, a");
     // Room for the tabs at their natural width, or leave the row as it is.
-    var natural = Array.prototype.reduce.call(row.querySelectorAll("button, a"), function (n, c) { return n + c.getBoundingClientRect().width; }, 0);
-    if (end - (r.left + parseFloat(cs.paddingLeft || 0)) < natural) return;
-    row.style.paddingRight = Math.round(r.right - end) + "px";
+    var natural = Array.prototype.reduce.call(items, function (n, c) { return n + c.getBoundingClientRect().width; }, 0);
+    var start = r.left + parseFloat(cs.paddingLeft || 0);
+    if ((end - start - natural) / (items.length - 1) < 34) end = contentRight;
+    if (end - start < natural) return;
+    // Measured in screen pixels; the style is in page pixels, which the wide-screen zoom makes larger.
+    row.style.paddingRight = Math.round((r.right - end) / (parseFloat(getComputedStyle(document.documentElement).zoom) || 1)) + "px";
     row.classList.add("spread");
   }
   addEventListener("resize", fit);
@@ -260,7 +270,7 @@
       </nav>
       <nav class="foot-col" aria-label="About the data">
         <h2 class="foot-h">About the data</h2>
-        <ul><li><a href="how-the-data-works.html">How the data works</a></li><li><a href="https://github.com/sophiaquinlanware/shareholder-advocacy-ai-landscape/blob/main/SOURCES.md" target="_blank" rel="noopener">Sources and methods</a></li><li><a href="https://collaborate.unpri.org/shareholder-resolution" target="_blank" rel="noopener">PRI Resolution Database</a></li><li><a href="https://proxydata.org/table" target="_blank" rel="noopener">Proxy voting database (Center for Active Stewardship)</a></li><li><a href="https://github.com/sophiaquinlanware/shareholder-advocacy-ai-landscape/issues" target="_blank" rel="noopener">Report an error</a></li><li><a href="https://github.com/sophiaquinlanware/shareholder-advocacy-ai-landscape" target="_blank" rel="noopener">Code on GitHub</a></li></ul>
+        <ul><li><a href="#data">How the data works</a></li><li><a href="https://github.com/sophiaquinlanware/shareholder-advocacy-ai-landscape/blob/main/SOURCES.md" target="_blank" rel="noopener">Sources and methods</a></li><li><a href="https://collaborate.unpri.org/shareholder-resolution" target="_blank" rel="noopener">PRI Resolution Database</a></li><li><a href="https://proxydata.org/table" target="_blank" rel="noopener">Proxy voting database (Center for Active Stewardship)</a></li><li><a href="https://github.com/sophiaquinlanware/shareholder-advocacy-ai-landscape/issues" target="_blank" rel="noopener">Report an error</a></li><li><a href="https://github.com/sophiaquinlanware/shareholder-advocacy-ai-landscape" target="_blank" rel="noopener">Code on GitHub</a></li></ul>
       </nav>
     </div>
   </div>

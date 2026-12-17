@@ -104,7 +104,7 @@
     const cos = byTier(data.public_companies).map((c) => `<label class="chip"><input type="checkbox" value="${esc(c.id)}"> ${esc(c.name)}${tierOf(c)[1] ? `<span class="ticker"> · ${esc(tierOf(c)[1])}</span>` : ""}</label>`).join("");
     el.innerHTML = `
       <h2>Routes to a frontier lab</h2>
-      <p class="intro">Most frontier labs are private or controlled by their founders, so shareholders cannot file proposals at them. Shareholders can file proposals at the listed companies that own, invest in, supply or sell the products of each lab. This page lists those companies for each lab, drawing on ${data.ties.length} sourced ties between ${data.public_companies.length} companies and ${data.labs.length} labs, and shows the shareholder rights, filing deadlines and past filers at each company.</p>
+      <p class="intro">Shareholders cannot file proposals at most frontier labs, which are private or controlled by their founders. They can file at the listed companies that own, invest in, supply or sell the products of a lab. Use this page to find those companies for any lab, and to see the shareholder rights, filing deadlines and past filers at each one.</p>
       <ol class="pw-how" aria-label="How to read this page">
         <li>Choose a lab.</li>
         <li>Review the companies tied to it, and how strongly.</li>
@@ -116,7 +116,6 @@
       <div id="pw-lab-about" class="pw-about"></div>
       <div id="pw-direct"></div>
       <div id="pw-engaged"></div>
-      <p class="status-note" id="pw-pick">Choose a lab above to see the companies tied to it.</p>
       <h3 class="sub-h pw-needs-lab" id="pw-routes-h" tabindex="-1" hidden>Routes</h3>
       <p class="count-line pw-needs-lab" id="pw-status" role="status" hidden></p>
       <div class="table-wrap pw-routes pw-needs-lab" id="pw-routes" tabindex="0" role="region" aria-labelledby="pw-routes-h" hidden></div>
@@ -582,7 +581,6 @@
   function selectLab(labId, focus) {
     if (S.lab === labId && !S.selectedCos.size) { if (focus) routesHeading(); return; }
     S.lab = labId;
-    document.getElementById("pw-pick").hidden = true;
     document.querySelectorAll("#tab-pathways .pw-needs-lab").forEach((x) => (x.hidden = false));
     S.selectedCos.clear();
     document.querySelectorAll('#tab-pathways .pw-cos input[type="checkbox"]').forEach((b) => (b.checked = false));

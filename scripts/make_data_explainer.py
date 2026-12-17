@@ -93,7 +93,7 @@ data = {
     "nodes": [[n["label"], T[n["type"]], source(n), file_of(n), n["uuid"], n.get("source_url") or "", (n.get("description") or "")[:260]] for n in nodes],
     "edges": [[idx[e["source"]], idx[e["target"]], ri[LABEL[e["type"]]], e.get("source_url") or "", e["rel_uuid"]] for e in edges]}
 b64 = lambda f: base64.b64encode((REPO / "fonts" / f).read_bytes()).decode()
-page = (HERE / "template.html").read_text().replace("__FONT_TEXT__", b64("schibsted-grotesk-latin.woff2")).replace("__FONT_TITLE__", b64("dm-sans-latin.woff2"))
+page = (HERE / "template.html").read_text().replace("__FONT_TEXT__", b64("schibsted-grotesk-latin.woff2"))
 page = page.replace('"__DATA__"', json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 (HERE / "how-the-data-works.html").write_text(page)
 print("sources", Counter(SOURCES[source(n)][0] for n in nodes), "| files", Counter((FILES + [["holdings.json"]])[file_of(n)][0] for n in nodes), f"| {len(page) / 1e6:.1f} MB")

@@ -86,7 +86,7 @@ test("value chain: the key stays beside the chart, scrolls, and its tie types fi
     // Key and chart share the screen: side by side, tops level.
     const k = await key.boundingBox();
     const c = await page.locator("#vc-flow").boundingBox();
-    expect(k.x + k.width).toBeLessThanOrEqual(c.x + 1);
+    expect(c.x + c.width).toBeLessThanOrEqual(k.x + 1); // the key is on the right (owner, 2026-12-17)
     expect(Math.abs(k.y - c.y)).toBeLessThan(2);
     // A key longer than its column scrolls inside it, with the wheel.
     const fold = page.locator("#vc-keyfold");
@@ -227,7 +227,7 @@ test("causal map: the timeline ends just after its last event", async ({ page })
   expect(spare).toBeLessThan(60);
 });
 
-test("Governance gaps: the same number is the same color in every column, and successes have their own", async ({
+test("Governance gaps: the same number is the same color in every column, and the two screens agree", async ({
   page,
 }) => {
   await page.goto("/index.html#topics");
@@ -241,13 +241,22 @@ test("Governance gaps: the same number is the same color in every column, and su
     const byN = new Map();
     for (const [n, c] of cells) byN.set(n, (byN.get(n) || new Set()).add(c));
     for (const [n, colors] of byN) expect([n, colors.size]).toEqual([n, 1]);
-    // A success is one of the investor actions, so it never outnumbers them; the last band is where there is one.
-    const rows = await page.$$eval("#tab-topics .cv-row", (trs) =>
-      trs.map((r) => [...r.querySelectorAll(".cv-c")].slice(-2).map((td) => Number(td.textContent))),
-    );
-    for (const [inv, won] of rows) expect(won).toBeLessThanOrEqual(inv);
-    expect(rows.some(([, won]) => won > 0)).toBe(true);
   }
+  // Every win is one of the investor actions, and every law is counted once, so the two screens always agree.
+  const read = () =>
+    page.$$eval("#tab-topics .cv-row", (trs) =>
+      Object.fromEntries(
+        trs.map((r) => [r.dataset.cvArea, [...r.querySelectorAll(".cv-c")].map((td) => Number(td.textContent))]),
+      ),
+    );
+  const worked = await read();
+  await page.locator('#tab-topics [data-cv-view="all"]').click();
+  const all = await read();
+  for (const [id, [penalty, other, agreed, majority]] of Object.entries(worked)) {
+    expect(penalty + other).toBe(all[id][0]);
+    expect(agreed + majority).toBeLessThanOrEqual(all[id][3]);
+  }
+  expect(Object.values(worked).some(([, , agreed, majority]) => agreed + majority > 0)).toBe(true);
   // The table fits its frame without sideways scrolling.
   const over = await page.locator("#tab-topics .cv-wrap .table-wrap").evaluate((e) => e.scrollWidth - e.clientWidth);
   expect(over).toBeLessThanOrEqual(1);
@@ -269,6 +278,56 @@ test("the site title never shows below the menu while the page scrolls", async (
     expect(shown, `at ${y}px`).toBeLessThanOrEqual(0);
   }
 });
+
+for (const view of ["network", "proposals"]) {
+  test(`${view} graph: the open key is a square box from top to bottom, and no text overlaps`, async ({ page }) => {
+    test.skip(page.viewportSize().width < 900, "on phones the key opens below the graph");
+    for (const width of [1000, 1440, 2000]) {
+      await page.setViewportSize({ width, height: 950 });
+      await page.goto(`/index.html?w=${width}#${view}`);
+      await page.waitForSelector("#net-graph text.col", { state: "attached", timeout: 60000 });
+      await page.locator("#net-key-btn").click();
+      const look = () =>
+        page.evaluate(() => {
+          const band = document.getElementById("net-graph").getBoundingClientRect();
+          const key = document.getElementById("net-figcap");
+          const k = key.getBoundingClientRect();
+          const items = [
+            ...document.querySelectorAll("#net-graph text.col, #net-graph text.eff, #net-graph .eff-title"),
+            ...document.querySelectorAll("#net-panel .net-hint > *"),
+            key,
+          ]
+            .map((e) => ({ name: e.id || e.textContent, r: e.getBoundingClientRect() }))
+            .filter((e) => e.r.width);
+          const hits = [];
+          items.forEach((a, i) => {
+            for (const b of items.slice(i + 1))
+              if (
+                a.r.left < b.r.right - 1 &&
+                b.r.left < a.r.right - 1 &&
+                a.r.top < b.r.bottom - 1 &&
+                b.r.top < a.r.bottom - 1
+              )
+                hits.push(`${a.name} over ${b.name}`);
+          });
+          const edges = [k.left - band.left, k.top - band.top, band.bottom - k.bottom].map((n) =>
+            Math.abs(Math.round(n)),
+          );
+          return { hits, edges, corner: getComputedStyle(key).borderRadius };
+        });
+      await expect
+        .poll(look, { message: `at ${width}px`, timeout: 8000 })
+        .toEqual({ hits: [], edges: [0, 0, 0], corner: "0px" });
+      // Choosing a company zooms in and opens its details: still no text over text.
+      if (width === 1440) {
+        await page.evaluate(() => window.focusNetworkNode("co-MSFT"));
+        await expect(page.locator("#net-panel")).toContainText("Microsoft");
+        await page.waitForTimeout(1500);
+        expect((await look()).hits).toEqual([]);
+      }
+    }
+  });
+}
 
 test("a Key pop-up taller than the window scrolls with the wheel", async ({ page }) => {
   test.skip(page.viewportSize().width < 600, "wheel test is for pointer devices");
