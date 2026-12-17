@@ -39,6 +39,8 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 for (const f of ["index.html", ...localRefs]) cpSync(join(ROOT, f), join(OUT, f));
 cpSync(join(ROOT, "data"), join(OUT, "data"), { recursive: true });
+// The teaching page on how the data works: one self-contained file, written by scripts/make_data_explainer.py.
+cpSync(join(ROOT, "docs/data-explainer/how-the-data-works.html"), join(OUT, "how-the-data-works.html"));
 // 4. Version every local script, stylesheet and data URL with a hash of the built files, so a new deploy shows at
 // once instead of after the host's cache time (GitHub Pages: 10 minutes). The same version goes on the preloads in
 // index.html and on the fetches in the scripts, so each preload is still the request the script makes.

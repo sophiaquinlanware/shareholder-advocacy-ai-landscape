@@ -1,41 +1,46 @@
 ---
 title: "Talk-through"
-date: 2026-12-16
+date: 2026-12-17
 tags: [start]
 ---
 
 # Talk-through
 
-Six steps, about five minutes. Each step names what to show and what to say.
+Five steps, about five minutes. Each step names what to show and what to say.
 
-## 1. The idea · open [🗺️ 2 How a fact travels](%F0%9F%97%BA%EF%B8%8F%202%20How%20a%20fact%20travels.canvas)
+**Easiest way to present:** [How the data works](https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/how-the-data-works.html), one page that tells this same story step by step with the real data. Press Next, or the right arrow key.
 
-> "Every fact starts in a source document, such as an SEC filing. It goes into a data file, and the files merge into one graph. People read it as pages on the site; AI agents read the same facts as linked data."
+## 1. Where the data comes from · open [🗺️ 1 From source to graph](%F0%9F%97%BA%EF%B8%8F%201%20From%20source%20to%20graph.canvas)
 
-## 2. The graph · press Cmd+G
+> "Read it left to right. I start from original documents: scripts check SEC filings every week, and people, laws and company ties are read by hand. Facts are sorted into files by subject. Each thing gets one type and one permanent ID. Then the facts connect those things, and that makes the graph."
 
-> "Each dot is a part of the system, and each colour is a group. Follow one path: the *SEC vote results* (orange) are read into *proposals.json* (blue), which describes a *Proposal* (green). *Filing* (purple) is the kind of relationship that ties a proposal to an *Investor* and a *Company*. The *Proposals* page (yellow) is where you see it."
+## 2. The ontology · open [🗺️ 2 Ontology map](%F0%9F%97%BA%EF%B8%8F%202%20Ontology%20map.canvas)
 
-Hover over a dot to light up only what it touches. Good ones to hover: **Investor**, **Filing**, **Trillium Asset Management**.
+> "An ontology is the agreed list of what things exist and how they can relate. Here that is 11 kinds of thing and 77 defined relations. Read any arrow as a sentence: *investor, holds shares in, company*."
 
-## 3. The ontology · open [🗺️ 1 Ontology map](%F0%9F%97%BA%EF%B8%8F%201%20Ontology%20map.canvas)
+## 3. All the data · press Cmd+G
 
-> "An ontology is the agreed list of what things exist and how they can relate. Here that is 11 kinds of thing, the nodes, and 77 defined relations, the edges. Read any arrow as a sentence: *investor, holds shares in, company*."
+*Needs the vault built with `--records`; the copy in the repository draws only this guide.*
 
-## 4. One investor's record · open [🗺️ 3 Trillium example](%F0%9F%97%BA%EF%B8%8F%203%20Trillium%20example.canvas)
+> "This is the actual data. Each dot is one record: a company, an investor, a person, a proposal, a law. Each line is at least one sourced or derived relationship. Colour is the kind of thing, and bigger dots have more connections."
 
-> "Here is Trillium. The proposal comes from the proxy, the result from an 8-K, the holding from a 13F, the team from the firm's website. Separate documents, joined because they point to the same IDs."
+Hover over a dot to light up what it touches. Click it to open its record. Dots with no line have no relationship on file yet (84 of 1,359).
 
-## 5. Why relationships help · open [⚪ Why relationships help](7%20Ideas/%E2%9A%AA%20Why%20relationships%20help.md)
+## 4. One record · open [Trillium Asset Management](https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld)
 
-> "I can ask who filed at Microsoft, holds the stock and belongs to ICCR. No single filing answers that. The graph does, because it follows the relationships."
+> "Here is Trillium. Each line is a fact: the relation, what it points to, the source document, and the JSON file for that one fact. The record itself is at the bottom, the way a computer reads it."
 
-## 6. Why agents can read it · open [⚪ How an agent reads it](7%20Ideas/%E2%9A%AA%20How%20an%20agent%20reads%20it.md)
+Simpler picture of the same record: [🗺️ 3 Trillium example](%F0%9F%97%BA%EF%B8%8F%203%20Trillium%20example.canvas).
 
-> "Each fact is a small sentence with an ID, a definition and a source. An agent can follow it and cite it, instead of guessing from a web page."
+## 5. Why build it this way · open [⚪ Why relationships help](7%20Ideas/%E2%9A%AA%20Why%20relationships%20help.md)
+
+> "I can ask who filed at Microsoft, holds the stock and belongs to ICCR. No single filing answers that. The graph does, because it follows the relationships. And an AI agent can follow the same links and cite the source of each fact."
+
+More on agents: [⚪ How an agent reads it](7%20Ideas/%E2%9A%AA%20How%20an%20agent%20reads%20it.md).
 
 ## If they ask
 
+- **Is it scraped?** Partly. Scripts check SEC filings weekly. Most other facts were read and entered by hand, with their source.
 - **Is there a database?** No. The data is files under version control, so every change is dated and can be traced.
 - **How current is it?** SEC vote results and new filings are checked weekly. Holdings, people and lab ties are reviewed on slower cycles.
 - **What is missing?** Direct dialogue is only here when an investor publishes it, and fund votes cover 13 fund families.

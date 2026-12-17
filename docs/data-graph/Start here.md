@@ -1,6 +1,6 @@
 ---
 title: "Start here"
-date: 2026-12-16
+date: 2026-12-17
 tags: [start]
 ---
 
@@ -12,8 +12,8 @@ The tracker's data is a **context graph**: 1,359 nodes joined by 2,624 edges, ea
 
 | Map | Shows |
 |---|---|
-| [🗺️ 1 Ontology map](%F0%9F%97%BA%EF%B8%8F%201%20Ontology%20map.canvas) | The kinds of thing and how they relate |
-| [🗺️ 2 How a fact travels](%F0%9F%97%BA%EF%B8%8F%202%20How%20a%20fact%20travels.canvas) | From a filing to a page or an agent |
+| [🗺️ 1 From source to graph](%F0%9F%97%BA%EF%B8%8F%201%20From%20source%20to%20graph.canvas) | How documents become a graph, in six steps |
+| [🗺️ 2 Ontology map](%F0%9F%97%BA%EF%B8%8F%202%20Ontology%20map.canvas) | The kinds of thing and how they relate |
 | [🗺️ 3 Trillium example](%F0%9F%97%BA%EF%B8%8F%203%20Trillium%20example.canvas) | One investor's public record |
 
 ## What the colours mean
@@ -102,4 +102,4 @@ The graph view (Cmd+G) uses the same colours. It draws this guide, not all 1,359
 - [⚪ How an agent reads it](7%20Ideas/%E2%9A%AA%20How%20an%20agent%20reads%20it.md)
 - [⚪ Where facts come from](7%20Ideas/%E2%9A%AA%20Where%20facts%20come%20from.md)
 
-Counts read from `data/graph.json` on 2026-12-16. To refresh: `python3 scripts/make_data_vault.py .`
+Counts read from `data/graph.json` on 2026-12-17. To refresh: `python3 scripts/make_data_vault.py .`

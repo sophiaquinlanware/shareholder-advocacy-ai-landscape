@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the data works · Shareholder advocacy towards responsible AI</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 500; src: url("data:font/woff2;base64,__FONT_TEXT__") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 100 1000; src: url("data:font/woff2;base64,__FONT_TITLE__") format("woff2"); }
+:root { --bg: #1e1e1e; --panel: #262626; --edge: #5b6072; --ink: #f4f4f5; --soft: #b4b4bd; --blue: #a5b8d6; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.5 "Schibsted Grotesk", Arial, sans-serif; overflow: hidden; display: grid; grid-template: minmax(0, 1fr) auto / 350px minmax(0, 1fr); }
+#side { grid-area: 1 / 1; padding: 34px 8px 16px 34px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--edge) var(--bg); }
+#stage { grid-area: 1 / 2; position: relative; overflow: auto hidden; min-width: 0; min-height: 0; }
+#stage, #side, nav { max-width: 100vw; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline-offset: -3px; }
+canvas.hot { cursor: pointer; }
+.kicker { margin: 0 0 6px; color: var(--soft); font-size: 14px; }
+h1 { font: 600 30px/1.15 "DM Sans", "Schibsted Grotesk", sans-serif; letter-spacing: -.01em; margin: 0 0 14px; text-wrap: balance; overflow-wrap: anywhere; }
+#side p { margin: 0 0 12px; max-width: 36ch; }
+#side .soft { color: var(--soft); font-size: 14px; }
+#side a { color: var(--blue); }
+#side a.btn, button { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--edge); border-radius: 999px; padding: 5px 13px; cursor: pointer; }
+button:hover { border-color: var(--ink); }
+button:focus-visible, input:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
+.lab { display: block; color: var(--soft); font-size: 14px; margin: 0 0 6px; }
+input { width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 8px 11px; margin: 0 0 14px; }
+input::placeholder { color: var(--soft); }
+pre { margin: 0 0 10px; padding: 12px 14px; background: var(--panel); border-radius: 8px; font: 12.5px/1.6 ui-monospace, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre b { color: var(--blue); font-weight: 400; }
+.say { font-size: 17px; line-height: 1.45; }
+.say em { font-style: normal; color: var(--blue); }
+em { font-style: normal; color: var(--blue); } strong { font-weight: 500; color: #fff; }
+nav { grid-area: 2 / 1 / 3 / 3; display: flex; align-items: center; gap: 22px; padding: 14px 34px 18px; border-top: 1px solid #3a3a3e; }
+ol { display: flex; flex: 1; justify-content: space-between; list-style: none; margin: 0; padding: 0; gap: 8px; }
+ol button { border: 0; border-radius: 6px; padding: 5px 8px; color: var(--soft); font-size: 15px; display: flex; gap: 8px; align-items: center; background: none; }
+ol button i { font-style: normal; width: 24px; height: 24px; line-height: 22px; text-align: center; border: 1px solid var(--edge); border-radius: 50%; font-size: 13px; }
+ol button[aria-current] { color: var(--ink); background: none; }
+ol button[aria-current] i { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#next { background: var(--ink); color: var(--bg); padding: 8px 20px; } #back { padding: 8px 16px; }
+nav button[disabled] { opacity: .35; cursor: default; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 1750px) and (min-height: 900px) { body { grid-template-columns: 450px minmax(0, 1fr); } #side { zoom: 1.25; } nav { zoom: 1.15; } }
+@media (max-width: 820px) {
+  body { grid-template: minmax(0, 36%) minmax(0, 1fr) auto / 1fr; }
+  #side { grid-area: 1 / 1; padding: 16px 18px 8px; } #stage { grid-area: 2 / 1; } nav { grid-area: 3 / 1; padding: 10px 12px; gap: 6px; } #back { padding: 8px 12px; } #next { padding: 8px 14px; }
+  h1 { font-size: 22px; margin-bottom: 8px; } ol button span { display: none; } ol button { padding: 2px; } #side p { max-width: none; }
+}
+</style>
+</head>
+<body>
+<section id="side" aria-live="polite"></section>
+<main id="stage"><canvas id="c" tabindex="0" role="img" aria-label="Diagram of the data"></canvas></main>
+<nav aria-label="Steps"><button id="back" type="button">Back</button><ol id="steps"></ol><button id="next" type="button">Next</button></nav>
+<script id="data" type="application/json">"__DATA__"</script>
+<script>
+(() => {
+  "use strict";
+  const D = JSON.parse(document.getElementById("data").textContent);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const fmt = (n) => n.toLocaleString("en-US");
+  const T = D.types, REL = D.relations, FAM = D.families;
+  const N = D.nodes.map(([label, t, src, file, uuid, url, desc], i) => ({ i, label, t, src, file, uuid, url, desc, deg: 0, adj: [], x: 0, y: 0, a: 1, c: 0 }));
+  const E = D.edges.map(([s, t, r, url, uuid], i) => ({ i, s, t, r, url, uuid, fam: REL[r][1] }));
+  E.forEach((e) => { N[e.s].adj.push(e); N[e.t].adj.push(e); });
+  N.forEach((n) => { n.deg = n.adj.length; n.r = Math.min(10, 2.4 + Math.sqrt(n.deg) * 0.72); });
+  const find = (l) => N.find((n) => n.label === l) || N[0];
+  const EXAMPLE = find(D.example);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- Where each dot sits at each step. Figure space is 1120 by 800; the canvas scales it to fit. ----
+  const FW = 1120, FH = 800, GREY = [161, 161, 170];
+  const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+  T.forEach((t) => { t.rgb = hex(t.color); });
+  const frames = { 1: [], 2: [] };
+  // Blocks share one height, so a block's width shows how many records it holds.
+  function blocks(step, groups, key, rows, gap, between) {
+    const lists = groups.map((_, gi) => N.filter((n) => n[key] === gi)), cols = lists.map((l) => Math.max(1, Math.ceil(l.length / rows)));
+    let x = (FW - cols.reduce((q, c) => q + c * gap + 16, 0) - between * (groups.length - 1)) / 2;
+    groups.forEach((g, gi) => {
+      const w = cols[gi] * gap + 16, y = 150;
+      lists[gi].forEach((n, j) => { n["p" + step] = [x + 8 + gap / 2 + Math.floor(j / rows) * gap, y + gap / 2 + (j % rows) * gap]; });
+      frames[step].push({ x, y: y - 8, w, h: rows * gap + 16, name: g[0], sub: g[1], n: lists[gi].length }); x += w + between;
+    });
+  }
+  blocks(1, D.sources, "src", 31, 17, 74);
+  blocks(2, D.files, "file", 30, 12.6, 53);
+  N.filter((n) => n.file === D.files.length).forEach((n, j) => { n.p2 = [368 - j * 12, 711]; });
+  const HOME = { Person: [108, 455], Investor: [440, 455], Coalition: [250, 140], Proposal: [530, 138], Company: [792, 440], Regulator: [752, 128], Policy: [1014, 188],
+    Response: [1036, 490], "Frontier lab": [592, 712], Organization: [856, 712], "Public action": [1050, 712] };
+  T.forEach((t, ti) => {
+    const list = N.filter((n) => n.t === ti).sort((a, b) => b.deg - a.deg), [cx, cy] = HOME[t.name], air = t.name === "Person" ? 1.3 : list.length < 20 ? 5 : list.length < 100 ? 2.6 : 1.7;
+    t.x = cx; t.y = cy; t.n = list.length; let area = 0;
+    // Each dot takes room for its own size, so the busiest records sit in the middle without touching.
+    list.forEach((n, j) => { const own = (n.r + air) ** 2 * 1.22, q = Math.sqrt(area + own / 2), a = j * 2.399963; area += own; n.p3 = [cx + q * Math.cos(a), cy + q * Math.sin(a)]; });
+    t.R = Math.sqrt(area) + 5;
+  });
+
+  // ---- State ----
+  const S = { step: 1, fam: -1, pick: EXAMPLE, hover: null, fact: null, rows: [], t0: 0, dur: 0 };
+  const canvas = $("c"), ctx = canvas.getContext("2d");
+  let W = 0, H = 0, k = 1, ox = 0, oy = 0, u = 1; // k scales the figure, u the words in it
+  const X = (x) => ox + x * k, Y = (y) => oy + y * k;
+
+  // One record in the middle; everything it is tied to in labelled rows on both sides.
+  function layoutFocus() {
+    const me = S.pick, groups = new Map(), me1 = `this ${T[me.t].name.toLowerCase()}`;
+    me.adj.forEach((e) => {
+      const out = e.s === me.i, key = e.r + (out ? ">" : "<"), n = N[out ? e.t : e.s]; if (S.only && !S.only.includes(key)) return;
+      if (!groups.has(key)) groups.set(key, { keys: [key], name: out ? phrase(e.r) : `${phrase(e.r)} ${me1}`, n: 0, items: new Map() });
+      const g = groups.get(key); g.n++; if (g.items.has(n.i)) g.items.get(n.i).facts.push(e); else g.items.set(n.i, { n, facts: [e] });
+    });
+    let all = [...groups.values()]; all.forEach((g) => { g.items = [...g.items.values()].sort((a, b) => b.n.deg - a.n.deg || a.n.label.localeCompare(b.n.label)); });
+    all.sort((a, b) => b.items.length - a.items.length);
+    const total = Math.max(...all.map((g) => g.items.length), 0);
+    // A single relation fills both sides; otherwise relations share the space and long lists are cut.
+    if (S.only && all[0] && total > 14) { const g = all[0], half = Math.ceil(total / 2); all = [{ ...g, items: g.items.slice(0, half) }, { ...g, items: g.items.slice(half), again: true }]; }
+    const rowH = S.only ? Math.max(14, Math.min(19 * u, (H - 70) / Math.max(1, Math.ceil(total / 2)))) : 19 * u, headH = 27 * u, room = Math.max(8, Math.floor((H - 40) / rowH)), sides = [{ u: 0, g: [] }, { u: 0, g: [] }];
+    const size = (g, c) => Math.min(g.items.length, c) + 1.9 + (g.items.length > c ? 1 : 0);
+    const need = (c) => { const s = [0, 0]; all.forEach((g) => { s[s[0] <= s[1] ? 0 : 1] += size(g, c); }); return Math.max(...s); };
+    // Rare kinds are gathered into one list when there are too many to show, so every list keeps at least three rows.
+    if (!S.only && need(3) > room) {
+      const rest = { keys: [], name: "other kinds", n: 0, items: [], mixed: true };
+      while (all.length > 2) { const g = all.pop(); rest.keys.push(...g.keys); rest.n += g.n; rest.items.unshift(...g.items.map((it) => ({ ...it, kind: g.name }))); if (Math.max(need(3), 0) + size(rest, 3) / 2 <= room - 1) break; }
+      all.push(rest);
+    }
+    let cap = 60; while (cap > 1 && need(cap) > room) cap--;
+    all.forEach((g) => { const s = sides[sides[0].u <= sides[1].u ? 0 : 1]; s.u += size(g, cap); s.g.push(g); });
+    S.rows = []; S.heads = []; const used = new Set(), dx = Math.min(250, W * 0.23);
+    sides.forEach((s, si) => {
+      const h = s.g.reduce((q, g) => q + headH + (Math.min(g.items.length, cap) + (g.items.length > cap ? 1 : 0)) * rowH + 8, 0);
+      let y = Math.max(10, (H - h) / 2); const x = W / 2 + (si ? dx : -dx);
+      s.g.forEach((g) => {
+        S.heads.push({ key: g.keys, x, y: y + 15 * u, si, text: `${g.name} ${g.again ? "(continued)" : `(${g.n})`}` }); y += headH;
+        g.items.slice(0, cap).forEach((it) => { const row = { ...it, x, y: y + rowH / 2, si, ghost: used.has(it.n.i) }; used.add(it.n.i); S.rows.push(row); y += rowH; });
+        if (g.items.length > cap) { S.heads.push({ key: g.keys, x, y: y + rowH / 2, si, more: true, text: `show all ${g.items.length}` }); y += rowH; }
+        y += 8;
+      });
+    });
+    S.rowH = rowH;
+  }
+
+  function targets() {
+    const s = S.step, at = new Map();
+    if (s === 6) { layoutFocus(); S.rows.forEach((r) => { if (!r.ghost) at.set(r.n.i, r); }); }
+    N.forEach((n) => {
+      let p, a = 1, c = 1, r = n.r;
+      if (s <= 2) { p = n["p" + s]; p = [X(p[0]), Y(p[1])]; c = 0; r = 3.3; } else p = [X(n.p3[0]), Y(n.p3[1])];
+      if (s <= 2) r *= Math.max(0.75, k);
+      else r *= Math.max(0.7, k);
+      if (s === 4) a = 0.34;
+      if (s === 6) { const row = at.get(n.i); if (n === S.pick) { p = [W / 2, H / 2]; r = 17; } else if (row) { p = [row.x, row.y]; r = 5; } else a = 0; }
+      n.from = [n.x, n.y, n.a, n.c, n.rr ?? 3]; n.to = [p[0], p[1], a, c, r];
+    });
+  }
+  const phrase = (r) => D.phrase[REL[r][0]] || REL[r][0];
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  function go(now, instant) {
+    u = S.step === 6 ? Math.max(0.92, Math.min(1.35, Math.min(H / 740, W / 1060))) : Math.max(0.68, Math.min(1.35, k));
+    targets(); S.t0 = now; S.dur = instant || calm ? 0 : 1300; S.lines = instant || calm ? 1 : 0; frame(now);
+  }
+  let raf = 0;
+  function frame(now) {
+    cancelAnimationFrame(raf);
+    const el = now - S.t0; let busy = false;
+    N.forEach((n) => {
+      const wait = S.dur ? (n.i % 97) * 4 : 0, q = S.dur ? Math.min(1, Math.max(0, (el - wait) / (S.dur - 388))) : 1, e = ease(q);
+      if (q < 1) busy = true;
+      n.x = n.from[0] + (n.to[0] - n.from[0]) * e; n.y = n.from[1] + (n.to[1] - n.from[1]) * e; n.a = n.from[2] + (n.to[2] - n.from[2]) * e; n.c = n.from[3] + (n.to[3] - n.from[3]) * e; n.rr = n.from[4] + (n.to[4] - n.from[4]) * e;
+    });
+    S.lines = S.dur ? Math.min(1, Math.max(0, (el - S.dur * 0.8) / 600)) : 1;
+    draw(); if (busy || S.lines < 1) raf = requestAnimationFrame(frame);
+  }
+
+  // ---- Drawing ----
+  const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+  const font = (px, w = 400) => { ctx.font = `${w} ${px * u}px "Schibsted Grotesk", Arial, sans-serif`; };
+  function text(s, x, y, color, align = "left", halo = true) {
+    ctx.textAlign = align; ctx.textBaseline = "middle";
+    if (halo) { ctx.strokeStyle = "#1e1e1e"; ctx.lineWidth = 4; ctx.lineJoin = "round"; ctx.strokeText(s, x, y); }
+    ctx.fillStyle = color; ctx.fillText(s, x, y);
+  }
+  const cut = (s, w) => { if (ctx.measureText(s).width <= w) return s; let t = s; while (t.length > 3 && ctx.measureText(`${t}…`).width > w) t = t.slice(0, -1); return `${t.trimEnd()}…`; };
+  function dot(n, r = n.rr) {
+    const c = T[n.t].rgb.map((v, j) => Math.round(GREY[j] + (v - GREY[j]) * n.c));
+    ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fillStyle = rgba(c, n.a); ctx.fill();
+  }
+  function curve(a, b, bend = 0.12) {
+    const mx = (a.x + b.x) / 2 - (b.y - a.y) * bend, my = (a.y + b.y) / 2 + (b.x - a.x) * bend;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx, my, b.x, b.y); ctx.stroke();
+  }
+  function head(x, y, a, size, color) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-size, -size * 0.55); ctx.lineTo(-size, size * 0.55); ctx.closePath(); ctx.fillStyle = color; ctx.fill(); ctx.restore(); }
+
+  function drawFrames(step) {
+    const a = S.lines;
+    frames[step].forEach((f) => {
+      ctx.strokeStyle = rgba([91, 96, 114], a); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.roundRect(X(f.x), Y(f.y), f.w * k, f.h * k, 8); ctx.stroke();
+      ctx.globalAlpha = a; font(step === 1 ? 17 : 14, 500);
+      const cx = X(f.x + f.w / 2), top = Y(f.y);
+      text(step === 1 ? f.name : f.name.replace(".json", ""), cx, top - (step === 1 ? 46 : 42) * u, "#f4f4f5", "center");
+      font(step === 1 ? 14 : 13); text(`${fmt(f.n)} ${f.sub}`, cx, top - 20 * u, "#b4b4bd", "center"); ctx.globalAlpha = 1;
+    });
+    if (step !== 2) return;
+    ctx.globalAlpha = a; const y = 680, w = 300, gx = 24, x0 = (FW - 3 * w - 2 * gx) / 2;
+    font(14); text("Three more files hold facts about these records:", X(x0), Y(y - 22), "#b4b4bd");
+    D.factFiles.forEach(([name, what], j) => {
+      const x = X(x0 + j * (w + gx)); ctx.strokeStyle = "#5b6072"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.roundRect(x, Y(y), w * k, 62 * k, 8); ctx.stroke();
+      ctx.strokeStyle = "#a1a1aa"; ctx.lineWidth = 1.6; [20, 31, 42].forEach((q) => { ctx.beginPath(); ctx.moveTo(x + 14 * k, Y(y + q)); ctx.lineTo(x + 42 * k, Y(y + q)); ctx.stroke(); }); ctx.lineWidth = 1.2;
+      font(14, 500); text(name.replace(".json", "").replaceAll("_", " "), x + 56 * k, Y(y + 21), "#f4f4f5"); font(13); text(what, x + 56 * k, Y(y + 42), "#b4b4bd");
+    });
+    ctx.globalAlpha = 1;
+  }
+  function typeLabels(a, inside) {
+    ctx.globalAlpha = a;
+    if (inside) { T.forEach((t) => { const y = t.R > 52 ? Y(t.y) : t.y < 300 ? Y(t.y - t.R) - 24 * u : Y(t.y + t.R) + 20 * u; font(17, 500); text(t.name, X(t.x), y - 9 * u, t.color, "center"); font(13.5); text(fmt(t.n), X(t.x), y + 11 * u, "#f4f4f5", "center"); }); ctx.globalAlpha = 1; return; }
+    T.forEach((t) => { const y = Y(t.y - t.R) - 12; font(15, 500); text(t.name, X(t.x), y - 17 * u, t.color, "center"); font(13); text(fmt(t.n), X(t.x), y, "#b4b4bd", "center"); });
+    ctx.globalAlpha = 1;
+  }
+  function drawOntology() {
+    ctx.globalAlpha = S.lines;
+    const pills = [];
+    D.ontology.forEach(([a, label, b, n]) => {
+      const A = T[a], B = T[b], ax = X(A.x), ay = Y(A.y), bx = X(B.x), by = Y(B.y), g = Math.atan2(by - ay, bx - ax), ra = (A.R + 3) * k, rb = (B.R + 7) * k;
+      const x1 = ax + Math.cos(g) * ra, y1 = ay + Math.sin(g) * ra, x2 = bx - Math.cos(g) * rb, y2 = by - Math.sin(g) * rb;
+      ctx.strokeStyle = A.color; ctx.lineWidth = 1.5 + Math.sqrt(n) / 5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(g) * 8, y2 - Math.sin(g) * 8); ctx.stroke(); head(x2, y2, g, 12, A.color);
+      pills.push([(x1 + x2) / 2, (y1 + y2) / 2, label, n]);
+    });
+    pills.forEach(([x, y, label, n]) => {
+      font(13.5, 500); const w = ctx.measureText(label).width; font(12.5); const w2 = ctx.measureText(fmt(n)).width, bw = Math.max(w, w2) + 18;
+      ctx.fillStyle = "#1e1e1e"; ctx.beginPath(); ctx.roundRect(x - bw / 2, y - 19 * u, bw, 38 * u, 7); ctx.fill();
+      font(13.5, 500); text(label, x, y - 8 * u, "#f4f4f5", "center", false); font(12.5); text(fmt(n), x, y + 9 * u, "#b4b4bd", "center", false);
+    });
+    ctx.globalAlpha = 1;
+  }
+  function drawAll() {
+    const on = S.hover, a = S.lines; ctx.lineWidth = 0.9;
+    if (!on) {
+      E.forEach((e) => { if (S.fam >= 0 && e.fam !== S.fam) return; const A = N[e.s], B = N[e.t]; ctx.strokeStyle = S.fam < 0 ? `rgba(122,129,153,${0.2 * a})` : rgba(T[A.t].rgb, 0.42 * a); curve(A, B); });
+      const lit = S.fam < 0 ? null : new Set(E.filter((e) => e.fam === S.fam).flatMap((e) => [e.s, e.t]));
+      N.forEach((n) => { if (lit && !lit.has(n.i)) { const q = n.a; n.a = 0.16; dot(n); n.a = q; } else dot(n); });
+      typeLabels(a); return;
+    }
+    const near = new Map(on.adj.map((e) => [e.s === on.i ? e.t : e.s, e]));
+    N.forEach((n) => { if (n !== on && !near.has(n.i)) { const q = n.a; n.a = 0.13; dot(n); n.a = q; } });
+    ctx.lineWidth = 1.5; on.adj.forEach((e) => { const o = N[e.s === on.i ? e.t : e.s]; ctx.strokeStyle = rgba(T[o.t].rgb, 0.8); curve(N[e.s], N[e.t]); });
+    near.forEach((_, i) => dot(N[i], N[i].rr + 1));
+    const boxes = [], put = (n, px, w) => {
+      font(px, w); const t = cut(n.label, 230), tw = ctx.measureText(t).width, left = n.x + n.rr + 8 + tw > W - 6, x = left ? n.x - n.rr - 6 : n.x + n.rr + 6, b = [left ? x - tw : x, n.y - px * 0.85, tw, px * 1.7];
+      if (boxes.some((q) => b[0] < q[0] + q[2] + 4 && q[0] < b[0] + b[2] + 4 && b[1] < q[1] + q[3] && q[1] < b[1] + b[3])) return; boxes.push(b); text(t, x, n.y, "#f4f4f5", left ? "right" : "left");
+    };
+    dot(on, on.rr + 3); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(on.x, on.y, on.rr + 6, 0, 7); ctx.stroke();
+    put(on, 16, 500); [...near.keys()].map((i) => N[i]).sort((p, q) => q.deg - p.deg).slice(0, 26).forEach((n) => put(n, 13, 400));
+  }
+  function drawFocus() {
+    const me = S.pick, a = S.lines, room = W / 2 - Math.min(250, W * 0.23) - 24;
+    S.rows.forEach((r) => {
+      const on = r.facts.includes(S.fact), c = T[r.n.t].rgb, d = r.si ? 1 : -1, sx = W / 2 + d * 19, ex = r.x - d * 9;
+      ctx.strokeStyle = on ? "#ffffff" : rgba(c, (S.fact || S.hoverRow ? 0.38 : 0.6) * a); if (S.hoverRow === r) ctx.strokeStyle = rgba(c, 1); ctx.lineWidth = on || S.hoverRow === r ? 2.4 : 1.3;
+      ctx.beginPath(); ctx.moveTo(sx, H / 2); ctx.bezierCurveTo(sx + d * 110, H / 2, ex - d * 110, r.y, ex, r.y); ctx.stroke();
+    });
+    S.rows.forEach((r) => {
+      const d = r.si ? 1 : -1, on = r.facts.includes(S.fact) || S.hoverRow === r; ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.arc(r.x, r.y, on ? 6.5 : 5, 0, 7); ctx.fillStyle = T[r.n.t].color; ctx.fill();
+      font(13.5, on ? 500 : 400); text(cut(r.n.label, room - (r.facts.length > 1 ? 24 : 0)) + (r.facts.length > 1 ? ` ×${r.facts.length}` : ""), r.x + d * 13, r.y, on ? "#ffffff" : "#dcddde", r.si ? "left" : "right"); ctx.globalAlpha = 1;
+    });
+    ctx.globalAlpha = a;
+    S.heads.forEach((h) => { const d = h.si ? 1 : -1, hot = S.hoverRow === h; font(h.more ? 13 : 14, h.more ? 400 : 500); h.s = cut(h.text, room); text(h.s, h.x + d * 13, h.y, hot ? "#ffffff" : "#a5b8d6", h.si ? "left" : "right"); if (h.more) { const w = ctx.measureText(h.s).width, x0 = h.si ? h.x + 13 : h.x - 13 - w; ctx.strokeStyle = hot ? "#ffffff" : "#a5b8d6"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, h.y + 8); ctx.lineTo(x0 + w, h.y + 8); ctx.stroke(); } });
+    ctx.globalAlpha = 1; dot(me); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(me.x, me.y, me.rr + 4, 0, 7); ctx.stroke();
+    ctx.globalAlpha = a; font(15, 500); const words = me.label.split(" "), lines = [""]; words.forEach((w) => { const t = `${lines[lines.length - 1]} ${w}`.trim(); if (ctx.measureText(t).width > 190 * u && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = t; });
+    lines.slice(0, 4).forEach((l, j) => text(l, me.x, me.y + 36 * u + j * 19 * u, "#ffffff", "center")); ctx.globalAlpha = 1;
+  }
+  function drawSample() {
+    const n = EXAMPLE, x = n.x, y = n.y, bw = 340 * u, bx = X(HOME.Investor[0]) - 310 * u, by = Y(660), bh = 92 * u; ctx.globalAlpha = S.lines;
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, n.rr + 5, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y + n.rr + 5); ctx.lineTo(x, by); ctx.stroke();
+    ctx.fillStyle = "#262626"; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 8); ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 1; ctx.stroke();
+    font(15, 500); text(n.label, bx + 16 * u, by + 22 * u, "#fff", "left", false); font(13.5); text(`Type: ${T[n.t].name}`, bx + 16 * u, by + 46 * u, T[n.t].color, "left", false); text(`ID: ${n.uuid}`, bx + 16 * u, by + 69 * u, "#b4b4bd", "left", false); ctx.globalAlpha = 1;
+  }
+  function draw() {
+    const dpr = devicePixelRatio || 1; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (S.step <= 2) { N.forEach((n) => dot(n)); drawFrames(S.step); }
+    else if (S.step === 3) { N.forEach((n) => dot(n)); typeLabels(S.lines); drawSample(); }
+    else if (S.step === 4) { N.forEach((n) => dot(n)); drawOntology(); typeLabels(S.lines, true); }
+    else if (S.step === 5) drawAll();
+    else { N.forEach((n) => { if (n.a > 0.02 && n !== S.pick && S.lines < 1) dot(n); }); drawFocus(); }
+  }
+
+  // ---- Words ----
+  const STEPS = ["Collect", "Sort", "Name", "Connect", "See it all", "Read one"];
+  const linkTo = (u, t) => (u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : "");
+  const json = (o) => `<pre>${esc(JSON.stringify(o, null, 2)).replace(/^( +)&quot;([^&]+)&quot;:/gm, '$1<b>"$2"</b>:')}</pre>`;
+  const chips = () => D.picks.map((l) => `<button type="button" data-pick="${find(l).i}">${esc(D.short[l] || l)}</button>`).join("");
+  const allNames = [...N].sort((a, b) => b.deg - a.deg).map((n) => `<option value="${esc(n.label)}">`).join("");
+  const search = () => `<label class="lab" for="q">Find a record</label><input id="q" list="all" placeholder="Type a name" autocomplete="off"><datalist id="all">${allNames}</datalist>`;
+  function words() {
+    const s = S.step, me = S.pick; let h;
+    if (s === 1) h = `<h1>It starts with public documents</h1><p>Each dot is one record: a person, a company, a proposal, a law. Here they are grouped by where they were found.</p><p><strong>Scripts</strong> check SEC filings every week for votes, holdings and letters to shareholders.</p><p><strong>Research</strong> fills in the rest: proxies, laws, company reports and team pages are read, then entered with a link to the source.</p><p class="soft">${D.noSource} of ${fmt(N.length)} records have no page of their own. They are known only through sourced relationships.</p>`;
+    if (s === 2) h = `<h1>Facts are sorted into files</h1><p>The same dots, now in files by subject. Each file is JSON: plain text that a person can open and a computer can read.</p><p>The files sit in version control, so every change is dated and can be traced.</p><p class="soft">Shown by each record's main file. Some records appear in several.</p>`;
+    if (s === 3) h = `<h1>Every record gets a type and a permanent ID</h1><p>Colour means type. There are ${T.length}, and each record has exactly one.</p><p>The ID never changes, even if a name does. So a vote from one filing and a holding from another can point to the same investor.</p>`;
+    if (s === 4) h = `<h1>Defined relations connect them</h1><p>This is the <strong>ontology</strong>: the agreed kinds of thing, and the agreed ways they relate.</p><p>Read any arrow as a sentence: <em>an investor holds shares in a company.</em></p><p class="soft">${D.ontology.length} links are shown. There are ${D.relationCount} relations in all, each with a written definition; ${D.ruled} also state which kinds they can join. ${D.derived} facts are worked out: investors who filed the same proposal are joined.</p>`;
+    if (s === 5) h = `<h1>${fmt(N.length)} records, ${fmt(E.length)} relationships</h1><p>This is all of it: a context graph. Point at a dot to light up its links. Click it to read them.</p>${search()}<span class="lab">Or try</span><div class="chips">${chips()}</div><span class="lab">Show one kind of relationship</span><div class="chips"><button type="button" data-fam="-1" aria-pressed="${S.fam < 0}">All</button>${FAM.map((f, i) => `<button type="button" data-fam="${i}" aria-pressed="${S.fam === i}">${esc(f[0])}</button>`).join("")}</div><p class="soft">${D.alone} records have no relationship on file yet.</p>`;
+    if (s === 6) {
+      const e = S.fact, o = e && N[e.s === me.i ? e.t : e.s];
+      h = `<p class="kicker" style="color:${T[me.t].color}">${esc(T[me.t].name)}</p><h1>${esc(me.label)}</h1>`;
+      if (e) h += `${S.of > 1 ? `<p class="soft">Fact ${S.at + 1} of ${S.of}. Click the line again for the next.</p>` : ""}<p class="say">${esc(N[e.s].label)} <em>${esc(phrase(e.r))}</em> ${esc(N[e.t].label)}</p><p class="soft">What a computer reads, shortened:</p>${json({ subject: N[e.s].label, relation: REL[e.r][0], object: N[e.t].label, source: e.url || "derived from shared filings" })}<p>${[linkTo(e.url, "Source document"), linkTo(`${D.site}/data/relationships/${e.uuid}.jsonld`, "Full JSON file")].filter(Boolean).join(" · ")}</p><div class="chips"><button type="button" data-pick="${o.i}">Go to ${esc(o.label.length > 30 ? `${o.label.slice(0, 28)}…` : o.label)}</button></div>`;
+      else h += `<p>${esc(me.desc)}</p><p>${me.deg ? `${me.deg} relationship${me.deg === 1 ? "" : "s"}, grouped by kind. <strong>Click any line</strong> to read that fact as a computer does, or a heading to see one kind alone.` : "No relationship is on file yet."}</p><p>${[linkTo(me.url, "Source document"), linkTo(`${D.site}/data/entities/${me.uuid}.jsonld`, "Its JSON file")].filter(Boolean).join(" · ")}</p>`;
+      h += `${S.only ? `<div class="chips"><button type="button" data-all="1">Show every kind of relationship</button></div>` : ""}${search()}<div class="chips">${chips()}</div>`;
+    }
+    $("side").innerHTML = (s < 6 ? `<p class="kicker">How the data works</p>` : "") + h; if (!S.keep) $("side").scrollTop = 0;
+    $("steps").innerHTML = STEPS.map((t, i) => `<li><button type="button" data-step="${i + 1}"${i + 1 === s ? ' aria-current="step"' : ""} aria-label="Step ${i + 1}: ${t}"><i>${i + 1}</i><span>${t}</span></button></li>`).join("");
+    $("back").disabled = s === 1; $("next").disabled = s === 6;
+    canvas.setAttribute("aria-label", `Step ${s}, ${STEPS[s - 1]}. ${s === 6 ? `${me.label} and its ${me.deg} relationships. Use the up and down arrow keys to read each fact.` : "The same information is in the text beside it."}`);
+  }
+  function setStep(s, instant) { S.step = Math.max(1, Math.min(6, s)); S.hover = null; S.hoverRow = null; S.fact = null; S.only = null; if (S.step !== 5) S.fam = -1; canvas.classList.remove("hot"); words(); go(performance.now(), instant); centre(); try { history.replaceState(null, "", `#${S.step}`); } catch { /* opened from a file */ } }
+  function pick(n) { S.pick = n; setStep(6); }
+  const centre = () => { const st = $("stage"); st.scrollLeft = S.step === 6 ? (W - st.clientWidth) / 2 : 0; };
+
+  // ---- Input ----
+  const near = (ev) => {
+    const b = canvas.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top; let best = null, bd = 14;
+    if (S.step === 6) { S.rows.forEach((r) => { const inX = r.si ? x > r.x - 14 : x < r.x + 14; if (inX && Math.abs(y - r.y) <= S.rowH / 2) best = r; }); if (!best) S.heads.forEach((h) => { const inX = h.si ? x > h.x : x < h.x; if (inX && Math.abs(y - h.y) < 11 && !(S.only && !h.more)) best = h; }); return best; }
+    if (S.step === 3 || S.step === 5) N.forEach((n) => { const d = Math.hypot(n.x - x, n.y - y) - n.rr; if (d < bd) { bd = d; best = n; } }); return best;
+  };
+  function readRow(r) { const i = r.facts.indexOf(S.fact); S.at = (i + 1) % r.facts.length; S.of = r.facts.length; S.fact = r.facts[S.at]; words(); draw(); }
+  const settled = () => S.lines >= 1;
+  canvas.addEventListener("pointermove", (ev) => {
+    if (!settled()) return; const n = near(ev); canvas.classList.toggle("hot", !!n);
+    if (S.step === 6) { if (S.hoverRow !== n) { S.hoverRow = n; draw(); } } else if (S.step === 5 && S.hover !== n) { S.hover = n; draw(); }
+  });
+  canvas.addEventListener("pointerleave", () => { if (settled() && (S.hover || S.hoverRow)) { S.hover = S.hoverRow = null; draw(); } });
+  canvas.addEventListener("click", (ev) => { if (!settled()) return; const n = near(ev); if (!n) { if (S.step === 6 && S.fact) { S.fact = null; words(); draw(); } return; } if (S.step !== 6) pick(n); else if (n.key) { S.only = n.key; S.fact = null; S.hoverRow = null; words(); go(performance.now()); } else readRow(n); });
+  canvas.addEventListener("keydown", (ev) => { if (S.step !== 6 || !S.rows.length || !["ArrowUp", "ArrowDown"].includes(ev.key)) return; ev.preventDefault(); const i = S.rows.findIndex((r) => r.facts.includes(S.fact)), j = (i + (ev.key === "ArrowDown" ? 1 : i < 0 ? 0 : -1) + S.rows.length) % S.rows.length; readRow(S.rows[j]); });
+  document.addEventListener("keydown", (ev) => { if (ev.target.tagName === "INPUT") return; if (ev.key === "ArrowRight") setStep(S.step + 1); if (ev.key === "ArrowLeft") setStep(S.step - 1); });
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("button"); if (!b) return;
+    if (b.id === "next") setStep(S.step + 1); else if (b.id === "back") setStep(S.step - 1);
+    else if (b.dataset.step) { const s = +b.dataset.step; setStep(s); document.querySelector(`[data-step="${s}"]`)?.focus(); }
+    else if (b.dataset.all) { S.only = null; words(); go(performance.now()); } else if (b.dataset.pick) pick(N[+b.dataset.pick]);
+    else if (b.dataset.fam) { S.fam = +b.dataset.fam; S.keep = true; words(); S.keep = false; document.querySelector(`[data-fam="${S.fam}"]`)?.focus(); draw(); }
+  });
+  $("side").addEventListener("mouseover", (ev) => { const b = ev.target.closest("[data-pick]"); if (S.step === 5 && settled() && b) { S.hover = N[+b.dataset.pick]; draw(); } });
+  $("side").addEventListener("mouseout", (ev) => { if (S.step === 5 && settled() && ev.target.closest("[data-pick]")) { S.hover = null; draw(); } });
+  const tryFind = (ev, loose) => { if (ev.target.id !== "q") return; const v = ev.target.value.trim().toLowerCase(); if (!v) return; const n = N.find((m) => m.label.toLowerCase() === v) || (loose && [...N].sort((a, b) => b.deg - a.deg).find((m) => m.label.toLowerCase().includes(v))); if (n) pick(n); };
+  $("side").addEventListener("change", (ev) => tryFind(ev, true));
+
+  function resize() {
+    const b = $("stage").getBoundingClientRect(), dpr = devicePixelRatio || 1; W = Math.max(b.width, 760); H = b.height; canvas.style.width = `${W}px`; /* phones scroll the figure sideways */ canvas.width = W * dpr; canvas.height = H * dpr;
+    k = Math.min((W - 24) / FW, (H - 20) / FH); ox = (W - FW * k) / 2; oy = (H - FH * k) / 2; go(performance.now(), true);
+  }
+  addEventListener("resize", resize);
+  document.fonts.ready.then(() => { const s = +location.hash.slice(1); S.step = s >= 1 && s <= 6 ? s : 1; words(); resize(); centre(); });
+  window.__x = { S, N, E, pick, setStep };
+})();
+</script>
+</body>
+</html>

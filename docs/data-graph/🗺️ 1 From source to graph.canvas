@@ -1,0 +1,111 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "type": "text",
+   "text": "## 🟠 1. Read\n*Original documents*\n\n**Checked weekly by script**\n- SEC vote results (8-K)\n- SEC holdings (13F)\n- Letters to shareholders (PX14A6G)\n\n**Read and entered by hand**\n- Proposals in SEC proxies\n- Company reports and releases\n- Organizations' own pages\n- Laws and agency pages",
+   "x": 0,
+   "y": 0,
+   "width": 285,
+   "height": 470,
+   "color": "#e8590c"
+  },
+  {
+   "id": "b",
+   "type": "text",
+   "text": "## 🔵 2. Sort\n*Into JSON files, by subject*\n\n- proposals: **79** proposals\n- network: **319** organizations\n- people: **414** people\n- holdings: **440** holdings\n- fund votes: **630** fund votes\n- pathways: **74** company-lab ties\n- value chain ties: **104** supply ties\n- causality: **314** events\n- regulators: **75** agencies\n- stakeholders: **40** groups",
+   "x": 345,
+   "y": 0,
+   "width": 285,
+   "height": 470,
+   "color": "#4f78c4"
+  },
+  {
+   "id": "c",
+   "type": "text",
+   "text": "## 🟢 3. Name\n*One record, one type, one permanent ID*\n\n- Person: **414**\n- Investor: **288**\n- Policy: **221**\n- Response: **114**\n- Proposal: **79**\n- Regulator: **75**\n- Company: **65**\n- Coalition: **44**\n- Organization: **40**\n- Frontier lab: **13**\n- Public action: **6**",
+   "x": 690,
+   "y": 0,
+   "width": 285,
+   "height": 470,
+   "color": "#2f9e44"
+  },
+  {
+   "id": "d",
+   "type": "text",
+   "text": "## 🟣 4. Connect\n*Every link is a defined relation*\n\n- Filing: **676**\n- People and membership: **606**\n- Positions and publications: **481**\n- Ownership: **478**\n- Cause and effect: **135**\n- Engagement: **116**\n- AI supply chain: **115**\n- Government ties: **17**",
+   "x": 1035,
+   "y": 0,
+   "width": 285,
+   "height": 470,
+   "color": "#7c4dbd"
+  },
+  {
+   "id": "e",
+   "type": "text",
+   "text": "## ⚫ 5. Graph\n**1,359** records\n**2,624** relationships\n\nEach has its own JSON file",
+   "x": 1380,
+   "y": 0,
+   "width": 260,
+   "height": 210,
+   "color": "#868e96"
+  },
+  {
+   "id": "f",
+   "type": "text",
+   "text": "## 🟡 6. Use\n**People** read the site's maps and tables\n\n**AI agents** read the same facts as linked data",
+   "x": 1380,
+   "y": 260,
+   "width": 260,
+   "height": 210,
+   "color": "#d9a400"
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b-right",
+   "fromNode": "a",
+   "fromSide": "right",
+   "toNode": "b",
+   "toSide": "left",
+   "label": "",
+   "color": "#868e96"
+  },
+  {
+   "id": "b-c-right",
+   "fromNode": "b",
+   "fromSide": "right",
+   "toNode": "c",
+   "toSide": "left",
+   "label": "",
+   "color": "#868e96"
+  },
+  {
+   "id": "c-d-right",
+   "fromNode": "c",
+   "fromSide": "right",
+   "toNode": "d",
+   "toSide": "left",
+   "label": "",
+   "color": "#868e96"
+  },
+  {
+   "id": "d-e-right",
+   "fromNode": "d",
+   "fromSide": "right",
+   "toNode": "e",
+   "toSide": "left",
+   "label": "",
+   "color": "#868e96"
+  },
+  {
+   "id": "e-f-bottom",
+   "fromNode": "e",
+   "fromSide": "bottom",
+   "toNode": "f",
+   "toSide": "top",
+   "label": "",
+   "color": "#868e96"
+  }
+ ]
+}
