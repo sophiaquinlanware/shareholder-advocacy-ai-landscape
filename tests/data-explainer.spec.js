@@ -31,3 +31,15 @@ test("how the data works: every step draws, and a fact opens as JSON", async ({ 
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
+
+test("the section menu links to the teaching page, and it links back", async ({ page }) => {
+  await page.goto("/");
+  const link = page.locator(".tabs a.tab-link");
+  await expect(link).toHaveText("The data");
+  // Arrow keys still move between the tabs only.
+  await expect(page.locator('.tabs [role="tablist"] a')).toHaveCount(0);
+  await link.click();
+  await expect(page).toHaveURL(/how-the-data-works\.html/);
+  await page.getByRole("link", { name: "Back to the site" }).click();
+  await expect(page.locator("#gbtn-about")).toBeVisible();
+});

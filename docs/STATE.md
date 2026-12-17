@@ -43,7 +43,7 @@ From a design critique of the live site; point-by-point table in docs/plans/2026
 
 ## Showing the data to others (2026-12-17)
 
-- **How the data works** (`how-the-data-works.html` on the site; not linked from the menu, owner to decide): six steps from source document to context graph, with each record's JSON. Edit `docs/data-explainer/template.html`, then run `python3 scripts/make_data_explainer.py`; the built page holds a copy of the data, so rerun it after data changes. Test: tests/data-explainer.spec.js.
+- **How the data works** (`how-the-data-works.html` on the site; "The data" in the section menu, a link beside the tabs, and in the footer): six steps from source document to context graph, with each record's JSON. Edit `docs/data-explainer/template.html`, then run `python3 scripts/make_data_explainer.py`; the built page holds a copy of the data, so rerun it after data changes. Test: tests/data-explainer.spec.js.
 - **Obsidian vault** (`docs/data-graph/`): colour-coded notes, three canvas maps, a worked example and a talk-through. `python3 scripts/make_data_vault.py .` rewrites the folder, so edit the script and not the notes. Adding `--records --out DIR` also writes one note per record (1,359) and the graph settings; DIR is deleted first. The owner presents from a copy in their Documents folder, built that way; a rebuild here does not update it.
 
 ## Owner feedback round, fifth pass (2026-12-15, live)

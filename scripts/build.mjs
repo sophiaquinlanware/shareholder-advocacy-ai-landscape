@@ -24,9 +24,11 @@ for (const f of dataFiles) {
 
 // 2. Every local script and stylesheet named in index.html must exist.
 const html = readFileSync(join(ROOT, "index.html"), "utf8");
-const localRefs = [...html.matchAll(/(?:src|href)="([^"#:]+)"/g)].map((m) => m[1]);
+// The teaching page is written by scripts/make_data_explainer.py and published under a shorter address.
+const MOVED = { "how-the-data-works.html": "docs/data-explainer/how-the-data-works.html" };
+const localRefs = [...new Set([...html.matchAll(/(?:src|href)="([^"#:]+)"/g)].map((m) => m[1]))];
 for (const ref of localRefs) {
-  if (!existsSync(join(ROOT, ref))) problems.push(`index.html points at ${ref}, which does not exist`);
+  if (!existsSync(join(ROOT, MOVED[ref] || ref))) problems.push(`index.html points at ${ref}, which does not exist`);
 }
 
 if (problems.length) {
@@ -37,10 +39,8 @@ if (problems.length) {
 // 3. Copy the site: index.html, the files it references, and data/.
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
-for (const f of ["index.html", ...localRefs]) cpSync(join(ROOT, f), join(OUT, f));
+for (const f of ["index.html", ...localRefs]) cpSync(join(ROOT, MOVED[f] || f), join(OUT, f));
 cpSync(join(ROOT, "data"), join(OUT, "data"), { recursive: true });
-// The teaching page on how the data works: one self-contained file, written by scripts/make_data_explainer.py.
-cpSync(join(ROOT, "docs/data-explainer/how-the-data-works.html"), join(OUT, "how-the-data-works.html"));
 // 4. Version every local script, stylesheet and data URL with a hash of the built files, so a new deploy shows at
 // once instead of after the host's cache time (GitHub Pages: 10 minutes). The same version goes on the preloads in
 // index.html and on the fetches in the scripts, so each preload is still the request the script makes.

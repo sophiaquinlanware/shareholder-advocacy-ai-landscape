@@ -91,17 +91,19 @@ strong, b { font-weight: 500; }
 .tabs { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
 /* Tabs wrap onto a second line rather than hide off-screen, so every task is visible. */
 .tab-row { display: flex; flex-wrap: wrap; gap: 0 2px; }
-.tabs button { position: relative; font: 400 var(--fs-small) var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); background: none; border: 0; padding: 12px 10px; cursor: pointer; white-space: nowrap; transition: color var(--dur-micro) var(--ease); }
+.tab-list { display: contents; }
+.tabs .tab-link { text-decoration: none; }
+.tabs :is(button, .tab-link) { position: relative; font: 400 var(--fs-small) var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); background: none; border: 0; padding: 12px 10px; cursor: pointer; white-space: nowrap; transition: color var(--dur-micro) var(--ease); }
 /* Owner (2026-11-26): hovering a tab draws a thin blue underline, no click needed. It grows from the left;
    the selected tab keeps a slightly heavier one. */
-.tabs button::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-micro) var(--ease); }
-.tabs button:focus-visible::after { transform: scaleX(1); }
+.tabs :is(button, .tab-link)::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform var(--dur-micro) var(--ease); }
+.tabs :is(button, .tab-link):focus-visible::after { transform: scaleX(1); }
 /* No box on a clicked section tab (owner, 2026-12-14); its underline shows focus. */
-.tabs button:focus-visible { outline: none; color: var(--ink); }
-@media (hover: hover) { .tabs button:hover::after { transform: scaleX(1); } }
+.tabs :is(button, .tab-link):focus-visible { outline: none; color: var(--ink); }
+@media (hover: hover) { .tabs :is(button, .tab-link):hover::after { transform: scaleX(1); } }
 .tabs button[aria-selected="true"] { color: var(--ink); }
 .tabs button[aria-selected="true"]::after { transform: scaleX(1); height: 2px; }
-@media (prefers-reduced-motion: reduce) { .tabs button::after, .tabs button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tabs :is(button, .tab-link)::after, .tabs :is(button, .tab-link) { transition: none; } }
 
 /* Reserve a screen of height so the footer doesn't jump up and back down while the data loads (layout shift). */
 /* flow-root: a section's first margin stays inside main, so main's top doesn't move when the section changes. */
@@ -591,8 +593,8 @@ tbody th.sticky-col { text-transform: none; letter-spacing: 0; font-size: var(--
 /* Phones: the section bar is one row that scrolls sideways, so content starts near the top; labels in
    "Coming up" sit on their own line. */
 @media (max-width: 640px) {
-  .tabs .tab-row[role="tablist"] { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-  .tabs .tab-row[role="tablist"]::-webkit-scrollbar { display: none; }
+  .tabs .tab-row.tab-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tabs .tab-row.tab-row::-webkit-scrollbar { display: none; }
   .group-title { font-size: var(--fs-major); margin-top: 18px; }
   .coming-up .kind { display: block; min-width: 0; }
 }
@@ -676,7 +678,7 @@ select { -webkit-appearance: none; appearance: none; background-image: url("data
   /* Organizations table as stacked cards on phones. */
 }
 /* Seven sections fit one row at desktop widths: slightly tighter tab spacing. */
-@media (min-width: 641px) { .tabs .tab-row[role="tablist"] > button { padding-left: 7px; padding-right: 7px; letter-spacing: .02em; } }
+@media (min-width: 641px) { .tabs .tab-row.tab-row :is(button, a) { padding-left: 7px; padding-right: 7px; letter-spacing: .02em; } }
 .eng-steps { margin: 4px 0 2px; padding-left: 18px; font-size: var(--fs-small); }
 .eng-steps li { border: 0; padding: 2px 0; }
 
@@ -2224,8 +2226,8 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: var(--fs-b
 
 /* Section menu and text a step larger, for reading (user feedback, 2026-12-14): the menu words get more room
    between them, and every 13–16px size went up 1px. */
-.tabs button { font-size: var(--fs-body); letter-spacing: .09em; padding-left: 13px; padding-right: 13px; }
-.tabs button::after { left: 13px; right: 13px; }
+.tabs :is(button, .tab-link) { font-size: var(--fs-body); letter-spacing: .09em; padding-left: 13px; padding-right: 13px; }
+.tabs :is(button, .tab-link)::after { left: 13px; right: 13px; }
 /* "Sources and scope" and the other Principles headings read as headings (user feedback, 2026-12-14). */
 .ab-sec > h3:not(.visually-hidden) { font-size: var(--fs-minor); font-weight: 600; margin: 8px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); }
 /* The dense phone ask grid keeps its small text so each row stays two lines. */
