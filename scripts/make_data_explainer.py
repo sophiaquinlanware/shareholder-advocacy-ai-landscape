@@ -58,6 +58,7 @@ def file_of(n):
 
 src = (REPO / "scripts" / "make_data_vault.py").read_text()  # the relation families are defined once, in the vault script
 fam_src = src[src.index("FAMILIES = {"):src.index("FAM = {LABEL")]; ns = {}; exec(fam_src, ns); FAMILIES = ns["FAMILIES"]
+exec(src[src.index("TYPES = {"):src.index("FAMILIES = {")], ns); WHAT = ns["TYPES"]; assert set(WHAT) == set(T)
 fam_of = {LABEL[l]: i for i, (_, ls) in enumerate(FAMILIES.values()) for l in ls}
 rels = sorted({LABEL[e["type"]] for e in edges}); ri = {r: i for i, r in enumerate(rels)}
 
@@ -67,6 +68,12 @@ def onto(a, labels, b, show=None):
 ONTOLOGY = [onto("person", ["works at"], "investor"), onto("person", ["works at"], "coalition"), onto("investor", ["member of"], "coalition"), onto("investor", ["lead filer", "co-filer"], "proposal", "filed or co-filed"),
             onto("investor", ["holds shares in"], "company"), onto("proposal", ["proposal at"], "company", "proposal at"), onto("regulator", ["issued"], "policy"), onto("company", ["signed"], "policy"), onto("company", ["acted in"], "response"),
             onto("response", ["responded to"], "policy"), onto("company", ["equity stake"], "lab", "equity stake in"), onto("organization", ["published a critique of"], "company", "critiqued"), onto("organization", ["evaluated"], "lab")]
+up = {n["id"]: n["id"] for n in nodes}
+def top(x):
+    while up[x] != x: up[x] = up[up[x]]; x = up[x]
+    return x
+for e in edges: up[top(e["source"])] = top(e["target"])
+sizes = sorted(Counter(top(i) for i in up).values(), reverse=True); ISLES = [sizes[0], sum(q for q in sizes[1:] if q > 1), sum(q > 1 for q in sizes[1:])]  # main network, records in small groups, number of groups
 held_n = len(load("holdings.json")["holdings"]); sup = len(load("value_chain_ties.json")["ties"]); votes = load("fund_votes.json")
 extra = sum(file_of(n) == len(FILES) for n in nodes)
 tied = {x for e in edges for x in (e["source"], e["target"])}
@@ -74,9 +81,9 @@ ICCR = next(n["label"] for n in nodes if n["type"] == "coalition" and "(ICCR)" i
 EU = next(n["label"] for n in nodes if n["type"] == "policy" and "EU AI Act" in n["label"])
 data = {
     "site": "https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape", "example": "Trillium Asset Management",
-    "types": [{"name": n, "color": c} for _, n, c in TYPES], "sources": SOURCES, "files": FILES,
+    "types": [{"name": n, "color": c, "what": WHAT[t][1]} for t, n, c in TYPES], "sources": SOURCES, "files": FILES,
     "factFiles": [["holdings.json", f"{held_n} holdings, {extra} more record" + ("" if extra == 1 else "s")], ["value_chain_ties.json", f"{sup} supply ties"], ["fund_votes.json", f"votes by {len(votes['families'])} fund families"]],
-    "relations": [[REL[r]["label"], fam_of[r]] for r in rels], "families": [[f] for f in FAMILIES], "ruled": sum(1 for r in REL.values() if isinstance(r, dict) and r.get("domain") and r.get("range")), "derived": sum(not e.get("source_url") for e in edges), "relationCount": sum(1 for r in REL.values() if isinstance(r, dict) and "label" in r), "ontology": ONTOLOGY,
+    "relations": [[REL[r]["label"], fam_of[r], REL[r].get("definition", "")] for r in rels], "families": [[f, q] for f, (q, _) in FAMILIES.items()], "isles": ISLES, "ruled": sum(1 for r in REL.values() if isinstance(r, dict) and r.get("domain") and r.get("range")), "derived": sum(not e.get("source_url") for e in edges), "relationCount": sum(1 for r in REL.values() if isinstance(r, dict) and "label" in r), "ontology": ONTOLOGY,
     # Wording on screen only, so a relation reads as a sentence; the JSON shown keeps the registry's own label.
     "phrase": {"equity stake": "has an equity stake in", "engaged directly": "engaged directly with", "revenue share/commercial agreement": "has a commercial agreement with", "lead filer": "lead filer of", "co-filer": "co-filer of",
                "exempt solicitation": "filed a letter about", "exempt solicitation for": "filed a letter urging support at", "exempt solicitation against": "filed a letter urging opposition at", "exempt solicitation support": "filed a letter urging support at",

@@ -10,8 +10,9 @@ The tracker's data is a **context graph**: 1,359 nodes joined by 2,624 edges, ea
 
 **Presenting?** Open the [Talk-through](Talk-through.md).
 
-| Map | Shows |
+| Open | Shows |
 |---|---|
+| [🔑 Key](%F0%9F%94%91%20Key.md) | What the dots and lines mean, and how the ontology is built |
 | [🗺️ 1 From source to graph](%F0%9F%97%BA%EF%B8%8F%201%20From%20source%20to%20graph.canvas) | How documents become a graph, in six steps |
 | [🗺️ 2 Ontology map](%F0%9F%97%BA%EF%B8%8F%202%20Ontology%20map.canvas) | The kinds of thing and how they relate |
 | [🗺️ 3 Trillium example](%F0%9F%97%BA%EF%B8%8F%203%20Trillium%20example.canvas) | One investor's public record |

@@ -43,3 +43,15 @@ test("the section menu links to the teaching page, and it links back", async ({ 
   await page.getByRole("link", { name: "Back to the site" }).click();
   await expect(page.locator("#gbtn-about")).toBeVisible();
 });
+
+test("the data page's key lists every type and defines every relation in use", async ({ page }) => {
+  await page.goto("/how-the-data-works.html#5");
+  const graph = JSON.parse(readFileSync("data/graph.json", "utf8"));
+  await page.click("#openkey");
+  await expect(page.locator("#key .types li")).toHaveCount(new Set(graph.nodes.map((n) => n.type)).size);
+  const lines = await page.locator("#key details li").allTextContents();
+  expect(lines.length).toBe(new Set(graph.edges.map((e) => e.relation)).size);
+  expect(lines.filter((l) => /: $/.test(l))).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#key")).toBeHidden();
+});

@@ -27,6 +27,11 @@ button:hover { border-color: var(--ink); }
 button:focus-visible, input:focus-visible, a:focus-visible, canvas:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
+#key { width: min(760px, 94vw); max-height: 86vh; overflow-y: auto; background: var(--panel); color: var(--ink); border: 1px solid var(--edge); border-radius: 12px; padding: 24px 28px; }
+#key::backdrop { background: rgba(0, 0, 0, .6); }
+#key h2 { font: 600 24px/1.2 "DM Sans", sans-serif; margin: 0 0 10px; } #key h3 { font-size: 18px; margin: 24px 0 6px; } #key p { margin: 0 0 10px; } #key ul, #key ol { margin: 0; padding-left: 20px; } #key li { margin: 4px 0; }
+#key .types { list-style: none; padding: 0; } #key .types i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 9px; }
+#key summary { cursor: pointer; padding: 9px 0; border-top: 1px solid var(--edge); } #key details ul { padding-bottom: 12px; } #key .x { float: right; }
 .lab { display: block; color: var(--soft); font-size: 14px; margin: 0 0 6px; }
 input { width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; padding: 8px 11px; margin: 0 0 14px; }
 input::placeholder { color: var(--soft); }
@@ -55,6 +60,7 @@ nav button[disabled] { opacity: .35; cursor: default; }
 <body>
 <section id="side" aria-live="polite"></section>
 <main id="stage"><canvas id="c" tabindex="0" role="img" aria-label="Diagram of the data"></canvas></main>
+<dialog id="key" aria-labelledby="keyh"></dialog>
 <nav aria-label="Steps"><button id="back" type="button">Back</button><ol id="steps"></ol><button id="next" type="button">Next</button></nav>
 <script id="data" type="application/json">"__DATA__"</script>
 <script>
@@ -297,13 +303,24 @@ nav button[disabled] { opacity: .35; cursor: default; }
   const allNames = [...N].sort((a, b) => b.deg - a.deg).map((n) => `<option value="${esc(n.label)}">`).join("");
   const search = () => `<label class="lab" for="q">Find a record</label><input id="q" list="all" placeholder="Type a name" autocomplete="off"><datalist id="all">${allNames}</datalist>`;
   const home = `<a href="index.html">← Back to the site</a>`;
+  const keyBtn = `<div class="chips"><button type="button" id="openkey">Key: dots, lines and ontology</button></div>`;
+  // The key: what dots and lines mean, and how the ontology is built (user feedback, 2026-12-17).
+  function openKey() {
+    const count = REL.map((_, r) => E.filter((e) => e.r === r).length), fam = FAM.map((_, i) => E.filter((e) => e.fam === i).length);
+    $("key").innerHTML = `<button type="button" class="x" id="closekey">Close</button><h2 id="keyh">Key</h2><p>The picture is not how the data is stored. It is stored as text files a computer reads, and the graph is a drawing of them.</p>
+      <h3>Dots: what each thing is</h3><p>Colour shows the type. A bigger dot has more links on record, which is not the same as more influence.</p><ul class="types">${T.map((t) => `<li><i style="background:${t.color}"></i><strong>${esc(t.name)}</strong> (${fmt(t.n)}): ${esc(t.what)}</li>`).join("")}</ul>
+      <h3>Lines: how things relate</h3><p>Read a line as a sentence: <em>Trillium, lead filer, this proposal.</em> Open a family to see what each relation means.</p>${FAM.map((f, i) => `<details><summary><strong>${esc(f[0])}</strong> (${fmt(fam[i])}): ${esc(f[1])}</summary><ul>${REL.map((r, j) => [r, j]).filter(([r]) => r[1] === i).sort((a, b) => count[b[1]] - count[a[1]]).map(([r, j]) => `<li><strong>${esc(r[0])}</strong> (${fmt(count[j])}): ${esc(r[2])}</li>`).join("")}</ul></details>`).join("")}
+      <h3>How the ontology is built</h3><p>An ontology is the agreed list of what can exist and how things can relate.</p><ol><li><strong>Types:</strong> the ${T.length} kinds of thing above.</li><li><strong>Relations:</strong> ${D.relationCount} verbs, each with a written meaning. ${REL.length} are in use here; the others group narrower ones or have no case yet.</li><li><strong>Rules:</strong> ${D.ruled} relations also state which types they may join. <em>Member of</em> can point to a coalition, never to a proposal.</li><li><strong>Shared standards:</strong> types and relations are matched to public vocabularies such as schema.org, so other systems understand them.</li></ol>
+      <h3>Why some dots sit apart</h3><p>${fmt(D.isles[0])} records form one connected network. ${fmt(D.isles[1])} sit in ${fmt(D.isles[2])} small groups, such as an investor and its staff, and ${D.alone} have no relationship yet. A gap means no link has been found and sourced, not that none exists.</p>`;
+    $("key").showModal();
+  }
   function words() {
     const s = S.step, me = S.pick; let h;
     if (s === 1) h = `<h1>It starts with public documents</h1><p>Each dot is one record: a person, a company, a proposal, a law. Here they are grouped by where they were found.</p><p><strong>Scripts</strong> check SEC filings every week for votes, holdings and letters to shareholders.</p><p><strong>Research</strong> fills in the rest: proxies, laws, company reports and team pages are read, then entered with a link to the source.</p><p class="soft">${D.noSource} of ${fmt(N.length)} records have no page of their own. They are known only through sourced relationships.</p>`;
     if (s === 2) h = `<h1>Facts are sorted into files</h1><p>The same dots, now in files by subject. Each file is JSON: plain text that a person can open and a computer can read.</p><p>The files sit in version control, so every change is dated and can be traced.</p><p class="soft">Shown by each record's main file. Some records appear in several.</p>`;
-    if (s === 3) h = `<h1>Every record gets a type and a permanent ID</h1><p>Colour means type. There are ${T.length}, and each record has exactly one.</p><p>The ID never changes, even if a name does. So a vote from one filing and a holding from another can point to the same investor.</p>`;
-    if (s === 4) h = `<h1>Defined relations connect them</h1><p>This is the <strong>ontology</strong>: the agreed kinds of thing, and the agreed ways they relate.</p><p>Read any arrow as a sentence: <em>an investor holds shares in a company.</em></p><p class="soft">${D.ontology.length} links are shown. There are ${D.relationCount} relations in all, each with a written definition; ${D.ruled} also state which kinds they can join. ${D.derived} facts are worked out: investors who filed the same proposal are joined.</p>`;
-    if (s === 5) h = `<h1>${fmt(N.length)} records, ${fmt(E.length)} relationships</h1><p>This is all of it: a context graph. Point at a dot to light up its links. Click it to read them.</p>${search()}<span class="lab">Or try</span><div class="chips">${chips()}</div><span class="lab">Show one kind of relationship</span><div class="chips"><button type="button" data-fam="-1" aria-pressed="${S.fam < 0}">All</button>${FAM.map((f, i) => `<button type="button" data-fam="${i}" aria-pressed="${S.fam === i}">${esc(f[0])}</button>`).join("")}</div><p class="soft">${D.alone} records have no relationship on file yet.</p>`;
+    if (s === 3) h = `<h1>Every record gets a type and a permanent ID</h1><p>Colour means type. There are ${T.length}, and each record has exactly one.</p><p>The ID never changes, even if a name does. So a vote from one filing and a holding from another can point to the same investor.</p><p>That is how facts from different documents meet. Each type has a written meaning, so a computer never has to guess whether a name is a person, a fund or a law.</p>${keyBtn}`;
+    if (s === 4) h = `<h1>Defined relations connect them</h1><p>This is the <strong>ontology</strong>: the agreed kinds of thing, and the agreed ways they relate.</p><p>Read any arrow as a sentence: <em>an investor holds shares in a company.</em></p><p class="soft">${D.ontology.length} links are shown. There are ${D.relationCount} relations in all, each with a written definition; ${D.ruled} also state which kinds they can join. ${D.derived} facts are worked out: investors who filed the same proposal are joined.</p>${keyBtn}`;
+    if (s === 5) h = `<h1>${fmt(N.length)} records, ${fmt(E.length)} relationships</h1><p>This is all of it: a context graph. Point at a dot to light up its links. Click it to read them.</p>${keyBtn}${search()}<span class="lab">Or try</span><div class="chips">${chips()}</div><span class="lab">Show one kind of relationship</span><div class="chips"><button type="button" data-fam="-1" aria-pressed="${S.fam < 0}">All</button>${FAM.map((f, i) => `<button type="button" data-fam="${i}" aria-pressed="${S.fam === i}">${esc(f[0])}</button>`).join("")}</div><p class="soft">${D.alone} records have no relationship on file yet.</p>`;
     if (s === 6) {
       const e = S.fact, o = e && N[e.s === me.i ? e.t : e.s];
       h = `<p class="kicker" style="color:${T[me.t].color}"><span>${esc(T[me.t].name)}</span>${home}</p><h1>${esc(me.label)}</h1>`;
@@ -335,9 +352,11 @@ nav button[disabled] { opacity: .35; cursor: default; }
   canvas.addEventListener("pointerleave", () => { if (settled() && (S.hover || S.hoverRow)) { S.hover = S.hoverRow = null; draw(); } });
   canvas.addEventListener("click", (ev) => { if (!settled()) return; const n = near(ev); if (!n) { if (S.step === 6 && S.fact) { S.fact = null; words(); draw(); } return; } if (S.step !== 6) pick(n); else if (n.key) { S.only = n.key; S.fact = null; S.hoverRow = null; words(); go(performance.now()); } else readRow(n); });
   canvas.addEventListener("keydown", (ev) => { if (S.step !== 6 || !S.rows.length || !["ArrowUp", "ArrowDown"].includes(ev.key)) return; ev.preventDefault(); const i = S.rows.findIndex((r) => r.facts.includes(S.fact)), j = (i + (ev.key === "ArrowDown" ? 1 : i < 0 ? 0 : -1) + S.rows.length) % S.rows.length; readRow(S.rows[j]); });
-  document.addEventListener("keydown", (ev) => { if (ev.target.tagName === "INPUT") return; if (ev.key === "ArrowRight") setStep(S.step + 1); if (ev.key === "ArrowLeft") setStep(S.step - 1); });
+  document.addEventListener("keydown", (ev) => { if (ev.target.tagName === "INPUT" || $("key").open) return; if (ev.key === "ArrowRight") setStep(S.step + 1); if (ev.key === "ArrowLeft") setStep(S.step - 1); });
   document.addEventListener("click", (ev) => {
+    if (ev.target === $("key")) return $("key").close();
     const b = ev.target.closest("button"); if (!b) return;
+    if (b.id === "openkey") return openKey(); if (b.id === "closekey") return $("key").close();
     if (b.id === "next") setStep(S.step + 1); else if (b.id === "back") setStep(S.step - 1);
     else if (b.dataset.step) { const s = +b.dataset.step; setStep(s); document.querySelector(`[data-step="${s}"]`)?.focus(); }
     else if (b.dataset.all) { S.only = null; words(); go(performance.now()); } else if (b.dataset.pick) pick(N[+b.dataset.pick]);

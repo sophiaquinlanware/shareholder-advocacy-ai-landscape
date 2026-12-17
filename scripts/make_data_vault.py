@@ -150,6 +150,10 @@ def strings(x):
     elif isinstance(x, list):
         for v in x: yield from strings(v)
     elif isinstance(x, str): yield x
+# Fund family in fund_votes.json -> the investor it belongs to. Fidelity's US funds belong to FMR LLC, not Fidelity International.
+VOTER = {"Vanguard": "vanguard", "BlackRock (iShares)": "blackrock", "State Street (SPDR)": "state-street", "Capital Group (American Funds)": "capital-group", "Fidelity": "fidelity", "Parnassus": "parnassus", "Calvert": "calvert-research-and-management",
+         "Domini": "domini", "Green Century": "green-century", "Impax (Pax)": "impax", "TIAA-CREF": "nuveen-tiaa", "Praxis": "praxis-mutual-funds-everence-financial", "JPMorgan": None}  # JPMorgan has no investor record yet
+drawn_votes = 0
 if args.records:
     inputs = list(FILES) + ["companies.json"]
     held = {f: set(strings(json.load(open(REPO / "data" / f)))) for f in inputs}
@@ -162,18 +166,37 @@ if args.records:
         by = defaultdict(list)
         for e in es: by[e["_rel"]].append(e)
         return "\n\n".join(f"**{REL[r]['label']}** ({len(v)})\n\n" + "\n".join(fact(e, e[key], arrow) for e in sorted(v, key=lambda e: N[e[key]]["label"])) for r, v in sorted(by.items(), key=lambda kv: -len(kv[1])))
+    # Fund votes live in their own file, not in graph.json. The record notes draw them too, so the picture shows all the facts held.
+    votes_out, votes_in = defaultdict(list), defaultdict(list)
+    for i, n in N.items():
+        for v in n.get("fund_votes") or []:
+            who = VOTER.get(v["family"], "?"); assert who is None or who in N, ("fund family with no match", v["family"])
+            if who: votes_out[who].append((i, v)); votes_in[i].append((who, v)); drawn_votes += 1
+    def ballots(vs): return "\n".join(f"- {rec(o, '../../')} · voted {v['vote'].lower()}" + (f" · [source]({v['sources'][0]})" if v.get("sources") else "") for o, v in sorted(vs, key=lambda ov: N[ov[0]]["label"]))
     for i, n in N.items():
         ids = {i, n["label"], n.get("ticker")} - {None, ""}; files = [f for f in inputs if ids & held[f]]
         o, b = out_e[i], in_e[i]; k = len(o) + len(b)
         body = f"> [!success] {TYPES[n['type']][0]} · {k} relationship{'' if k == 1 else 's'}\n> {re.sub(chr(10), ' ', n.get('description') or TYPES[n['type']][1])}\n\n"
         body += f"**Its own JSON file:** [open]({SITE}/data/entities/{n['uuid']}.jsonld)" + (f" · **Source:** [open]({n['source_url']})" if n.get("source_url") else "") + "\n\n"
+        body += f"**Is a:** [{fname('type', TYPES[n['type']][0])}](../../{quote(G['type'][1] + '/' + fname('type', TYPES[n['type']][0]) + '.md')})\n\n"
         if files: body += "**Named in these data files:** " + ", ".join(f"[{f}]({SITE}/data/{f})" for f in files) + "\n\n"
         if o: body += "## Facts that start here\n\n" + facts(o, "target", "→") + "\n\n"
         if b: body += "## Facts that point here\n\n" + facts(b, "source", "←") + "\n\n"
+        if votes_out[i]: body += f"## How its funds voted ({len(votes_out[i])})\n\nFrom fund_votes.json; not counted in the relationships above.\n\n{ballots(votes_out[i])}\n\n"
+        if votes_in[i]: body += f"## How fund families voted ({len(votes_in[i])})\n\nFrom fund_votes.json; not counted in the relationships above.\n\n{ballots(votes_in[i])}\n\n"
         if not k: body += "No relationship is on file yet.\n\n"
         body += "## The record as JSON\n\n```json\n" + json.dumps({a: v for a, v in n.items() if a != "degree"}, indent=2, ensure_ascii=False) + "\n```\n"
         q = OUT / rec_path[i]; q.parent.mkdir(parents=True, exist_ok=True)
         q.write_text(f"---\ntitle: {json.dumps(n['label'], ensure_ascii=False)}\ntags: [record, {n['type']}]\n---\n\n# {n['label']}\n\n{body}")
+
+def islands():
+    up = {i: i for i in N}
+    def top(x):
+        while up[x] != x: up[x] = up[up[x]]; x = up[x]
+        return x
+    for e in E: up[top(e["source"])] = top(e["target"])
+    return sorted(Counter(top(i) for i in N).values(), reverse=True)
+ISLES = islands(); ALONE = ISLES.count(1)
 
 # Worked example: one investor's public record
 INV, PROP, CO = "Trillium Asset Management", "msft-2026-climate-ai-dc", "co-MSFT"
@@ -282,15 +305,60 @@ size = lambda f, *ks: sum(len(json.load(open(REPO / "data" / f))[k]) for k in ks
 held_rows = [("proposals.json", "proposals", size("proposals.json", "proposals")), ("network.json", "organizations", size("network.json", "organizations")), ("people.json", "people", size("people.json", "people")),
              ("holdings.json", "holdings", size("holdings.json", "holdings")), ("fund_votes.json", "fund votes", size("fund_votes.json", "summary")), ("pathways.json", "company-lab ties", size("pathways.json", "ties")),
              ("value_chain_ties.json", "supply ties", size("value_chain_ties.json", "ties")), ("causality.json", "events", size("causality.json", "events")), ("regulators.json", "agencies", size("regulators.json", "bodies")), ("stakeholders.json", "groups", size("stakeholders.json", "organizations"))]
-steps = [
-    ("a", "source", "## 🟠 1. Read\n*Original documents*\n\n**Checked weekly by script**\n- SEC vote results (8-K)\n- SEC holdings (13F)\n- Letters to shareholders (PX14A6G)\n\n**Read and entered by hand**\n- Proposals in SEC proxies\n- Company reports and releases\n- Organizations' own pages\n- Laws and agency pages"),
-    ("b", "file", "## 🔵 2. Sort\n*Into JSON files, by subject*\n\n" + "\n".join(f"- {f.replace('.json', '').replace('_', ' ')}: **{c:,}** {w}" for f, w, c in held_rows)),
-    ("c", "type", "## 🟢 3. Name\n*One record, one type, one permanent ID*\n\n" + "\n".join(f"- {TYPES[t][0]}: **{c:,}**" for t, c in tcount.most_common())),
-    ("d", "family", "## 🟣 4. Connect\n*Every link is a defined relation*\n\n" + "\n".join(f"- {f}: **{c:,}**" for f, c in fcount.most_common()))]
-H = 470
-canvas("🗺️ 1 From source to graph", [box(i, t, n * 345, 0, G[k][2], 285, H) for n, (i, k, t) in enumerate(steps)] + [
-    box("e", f"## ⚫ 5. Graph\n**{len(N):,}** records\n**{len(E):,}** relationships\n\nEach has its own JSON file", 1380, 0, G["idea"][2], 260, 210), box("f", "## 🟡 6. Use\n**People** read the site's maps and tables\n\n**AI agents** read the same facts as linked data", 1380, 260, G["page"][2], 260, 210)],
-    [arrow("a", "right", "b", "left", "", "#868e96"), arrow("b", "right", "c", "left", "", "#868e96"), arrow("c", "right", "d", "left", "", "#868e96"), arrow("d", "right", "e", "left", "", "#868e96"), arrow("e", "bottom", "f", "top", "", "#868e96")])
+FILE_WHAT = {"proposals.json": "what was asked, where, and the vote", "network.json": "investors and coalitions, and who filed what", "people.json": "who leads engagement, and where they work", "holdings.json": "which investor holds which company",
+             "fund_votes.json": "how fund families voted on each proposal", "pathways.json": "stakes and contracts between companies and AI labs", "value_chain_ties.json": "who supplies chips, compute and power", "causality.json": "laws, responses, and what led to what",
+             "regulators.json": "government bodies", "stakeholders.json": "research and advocacy groups"}
+fact_web = f"[that fact's JSON file]({SITE}/data/relationships/{rname})"
+short = ptitle.split(": ")[0] + " proposal"
+steps = [  # (id, group, what happens, the same step for one real fact)
+    ("a", "source", f"""# 🟠 1. COLLECT
+**Find the fact in an original document, and keep the link to it.** {sourced:,} of {len(E):,} relationships link to their source. The other {len(E) - sourced:,} are worked out from them: investors who filed the same proposal are joined.
+
+### Collected by script
+- **SEC 8-K:** how the vote came out
+- **SEC 13F:** which large managers hold which stocks
+- **SEC PX14A6G:** letters investors send other shareholders
+- **SEC N-PX:** how each fund voted, published every August
+
+### Read by a researcher, then entered
+- **SEC proxy statements:** what is on the ballot and who filed it
+- **Company reports:** stakes, contracts, suppliers
+- **Organizations' own pages:** staff and member lists
+- **Laws and agency pages:** the rules themselves""", f"### One real fact\n{src(filed).replace('source', 'This document')} names **{INV}** as a lead filer of a proposal at Microsoft."),
+    ("b", "file", "# 🔵 2. SORT\n**Put each fact in the file for its subject.** A file is plain text in a format called JSON, so a person can open it and a computer can read it.\n\n" + "\n".join(f"- **{f.replace('.json', '').replace('_', ' ').upper()}** ({c:,} {w}): {FILE_WHAT[f]}" for f, w, c in held_rows),
+        "### One real fact\nIt goes in **network.json**, which holds who filed what."),
+    ("c", "type", "# 🟢 3. NAME\n**Decide what each thing is, and give it an ID that never changes.** A thing is called a *node*, and it has exactly one type. If two files name the same investor, both point to one node, so facts from different documents meet.\n\n" + "\n".join(f"- **{TYPES[t][0].upper()}** ({c:,}): {TYPES[t][1][0].lower() + TYPES[t][1][1:] if not TYPES[t][1].startswith('AI ') else TYPES[t][1]}" for t, c in tcount.most_common()),
+        f"### One real fact\n**{INV}** is an *Investor*, ID {N[inv]['uuid'][:8]}…\n**{short}** is a *Proposal*, ID {N[PROP]['uuid'][:8]}…"),
+    ("d", "family", f"# 🟣 4. CONNECT\n**Join two things with a defined relation.** The {len([r for r in REL.values() if isinstance(r, dict) and 'label' in r])} relations each have a written meaning, so *lead filer* always means the same thing. They fall into {len(FAMILIES)} families, each answering one question.\n\n" + "\n".join(f"- **{f.upper()}** ({c:,}): {FAMILIES[f][0][0].lower() + FAMILIES[f][0][1:]}" for f, c in fcount.most_common()),
+        f"### One real fact\n**{INV}** → *lead filer* → **{short}**"),
+    ("e", "idea", f"""# ⚪ 5. GRAPH
+**All the connected facts together are the context graph:** {len(N):,} things and {len(E):,} relationships.
+
+- **ONE FILE PER THING:** its type, ID, source and links
+- **ONE FILE PER RELATIONSHIP:** who, what relation, to whom, and the source
+
+### How connected is it?
+- **{ISLES[0]:,}** things form one connected network
+- **{len(N) - ISLES[0] - ALONE:,}** sit in {len(ISLES) - 1 - ALONE:,} small groups, such as an investor and its staff
+- **{ALONE:,}** have no relationship recorded yet
+
+A gap means no link has been found and sourced. It does not mean there is none.""", f"### One real fact\nIt now has its own address: {fact_web}."),
+    ("f", "page", f"""# 🟡 6. USE
+**The same facts serve two readers.**
+
+### People
+The site draws them as maps and tables, with a source on every row.
+
+### AI agents
+They skip the pictures. They open the files, look up what each relation means, follow the links and cite the source.
+
+### A question it can answer
+*Who filed at Microsoft, holds its shares and belongs to ICCR?* That takes three kinds of document and one graph.""", f"### One real fact\nOn the site it is a line in the Stakeholder graph. To an agent it is four fields: **subject, relation, object, evidence**.")]
+# Two rows of three, so the cards stay readable when the whole map is on screen. Under each card, one real fact at that step.
+CW, CH, FH, GAP, ROW = 800, 620, 140, 80, 870
+at = [(n % 3 * (CW + GAP), n // 3 * ROW) for n in range(6)]
+canvas("🗺️ 1 From source to graph", [box(i, t, x, y, G[k][2], CW, CH) for (x, y), (i, k, t, _) in zip(at, steps)] + [box(i + "x", f, x, y + CH + 24, G["example"][2], CW, FH) for (x, y), (i, _, _, f) in zip(at, steps)],
+    [arrow(steps[n][0], "right", steps[n + 1][0], "left", "", "#868e96") for n in (0, 1, 3, 4)] + [arrow("cx", "bottom", "d", "top", "then", "#868e96")])
 R = G["example"][2]
 canvas("🗺️ 3 Trillium example", [
     box("inv", f"## 🔴 {INV}\nInvestor", 500, 260, R, 260, 130), box("prop", f"## 🔴 {ptitle.split(': ')[0]} proposal\n{ptitle.split(': ', 1)[1]}\n\n**{support}% support**", 1020, 0, R, 340, 230),
@@ -321,9 +389,11 @@ Five steps, about five minutes. Each step names what to show and what to say.
 
 ## 3. All the data · press Cmd+G
 {'' if args.records else chr(10) + '*Needs the vault built with `--records`; the copy in the repository draws only this guide.*' + chr(10)}
-> "This is the actual data. Each dot is one record: a company, an investor, a person, a proposal, a law. Each line is at least one sourced or derived relationship. Colour is the kind of thing, and bigger dots have more connections."
+> "This is the actual data. Each small dot is one record: a company, an investor, a person, a proposal, a law. Colour is the kind of thing. The large named dots are the ontology: the kinds of thing, and the families of relation that join them. The picture is drawn from text files, which is what an AI agent reads."
 
-Hover over a dot to light up what it touches. Click it to open its record. Dots with no line have no relationship on file yet ({sum(1 for i in N if not any(i in (e['source'], e['target']) for e in E))} of {len(N):,}).
+The [🔑 Key]({quote('🔑 Key.md')}) explains every dot and line.
+
+Hover over a dot to light up what it touches. Click it to open its record. {ALONE} of {len(N):,} records have no relationship on file yet, so they are tied only to their type.
 
 ## 4. One record · open {rec(inv)}
 
@@ -347,9 +417,70 @@ More on agents: {link('idea', 'How an agent reads it', root=True)}.
 
 Back to [Start here]({quote('Start here.md')}).
 """)
+# The key: what dots and lines mean, and how the ontology is built. Opens beside the graph when built with --records.
+DEF = lambda k: REL[k].get("definition", "")
+spot = lambda t: f'<span style="color:{REC_COLOR[t]}">●</span>'
+fam_keys = {f: sorted(dict.fromkeys(LABEL[l] for l in ls), key=lambda k: -rcount[k]) for f, (_, ls) in FAMILIES.items()}
+(OUT / "🔑 Key.md").write_text(f"""---
+title: "Key"
+date: {TODAY}
+tags: [start]
+---
+
+# 🔑 Key
+
+> [!info] The picture is not how the data is stored
+> It is stored as text files that a computer reads. The graph is a drawing of them.
+
+## Dots: what each thing is
+
+Colour shows the type. Bigger dots have more links on record, which is not the same as more influence.
+
+""" + "\n".join(f"- {spot(t)} **{TYPES[t][0]}** ({c:,}): {TYPES[t][1]}" for t, c in tcount.most_common()) + (f"""
+
+The {len(TYPES)} large dots named 🟢 are the **types** themselves. Each record is tied to its type.
+
+The {len(FAMILIES)} white dots named 🟣 are the **families of relation**. Each is tied to the types it mostly joins.""" if args.records else "") + f"""
+
+## Lines: how things relate
+
+Read a line as a sentence: *Trillium, lead filer, this proposal*. Open a family to see what each relation means.
+
+""" + "\n\n".join(f"> [!question]- {f} ({fcount[f]:,}): {FAMILIES[f][0]}\n" + "\n".join(f"> - **{REL[k]['label']}** ({'groups narrower ones' if REL[k].get('abstract') else format(rcount[k], ',')}): {DEF(k)}" for k in fam_keys[f]) for f, _ in fcount.most_common()) + (f"""
+
+Two kinds of line are extra, and not counted in the {len(E):,} relationships:
+
+- **Is a:** joins a record to its type. The type is stored in the record.
+- **Fund votes** ({drawn_votes:,}): joins a fund family to a proposal it voted on. Stored in fund_votes.json.""" if args.records else "") + f"""
+
+## How the ontology is built
+
+An **ontology** is the agreed list of what can exist and how things can relate. It has four layers:
+
+1. **Types:** the {len(TYPES)} kinds of thing above.
+2. **Relations:** {len([r for r in REL.values() if isinstance(r, dict) and 'label' in r])} verbs, each with a written meaning.
+3. **Rules:** which types a relation may join. *Member of* can point to a coalition or an organization, never to a proposal. {sum(1 for r in REL.values() if isinstance(r, dict) and r.get('domain') and r.get('range'))} relations have such a rule.
+4. **Shared standards:** types and relations are matched to public vocabularies such as schema.org, so other systems understand them.
+
+The records are then the real cases that fill it in. See [🗺️ 2 Ontology map]({quote('🗺️ 2 Ontology map.canvas')}).
+
+## What is really stored
+
+The line "Trillium, lead filer, this proposal" is this text:
+
+```json
+{json.dumps({k: rdoc[k] for k in ('relation', 'subject', 'object', 'evidence')}, indent=1, ensure_ascii=False)}
+```
+
+The long addresses are the permanent IDs. Open either one to get that record.
+
+## Why some dots sit apart
+
+{ISLES[0]:,} of {len(N):,} records form one connected network. {len(N) - ISLES[0] - ALONE:,} sit in {len(ISLES) - 1 - ALONE:,} small groups, and {ALONE:,} have no relationship yet. Many are investors whose staff were researched but who have no AI filing, holding or membership on record. A gap means no link has been found and sourced, not that none exists.
+""")
 def listing(group_key, titles): return "\n".join(f"- {link(group_key, t, root=True)}" for t in titles)
 DOT = {"company": "pink", "lab": "coral", "investor": "blue", "coalition": "green", "person": "light grey", "proposal": "yellow", "policy": "orange", "regulator": "aqua", "response": "grey-brown", "organization": "purple", "public": "tan"}
-GRAPH_NOTE = (f"## All the data: press Cmd+G\n\nThe graph view draws all {len(N):,} records and their real relationships.\n\n| Dot | Kind of thing | Records | Start with |\n|---|---|---|---|\n" + "\n".join(
+GRAPH_NOTE = (f"## All the data: press Cmd+G\n\nThe graph view draws all {len(N):,} records, their relationships and fund votes, each tied to its type. The [🔑 Key]({quote('🔑 Key.md')}) explains every dot and line.\n\n| Dot | Kind of thing | Records | Start with |\n|---|---|---|---|\n" + "\n".join(
     f"| {DOT[t]} | {TYPES[t][0]} | {c:,} | {rec(max((i for i in N if N[i]['type'] == t), key=lambda i: N[i].get('degree', 0)))} |" for t, c in tcount.most_common())
     + "\n\nThe graph of this guide itself is saved under Bookmarks in the left sidebar.") if args.records else f"The graph view (Cmd+G) uses the same colours. It draws this guide, not all {len(N):,} nodes."
 (OUT / "Start here.md").write_text(f"""---
@@ -364,8 +495,9 @@ The tracker's data is a **context graph**: {len(N):,} nodes joined by {len(E):,}
 
 **Presenting?** Open the [Talk-through]({quote('Talk-through.md')}).
 
-| Map | Shows |
+| Open | Shows |
 |---|---|
+| [🔑 Key]({quote('🔑 Key.md')}) | What the dots and lines mean, and how the ontology is built |
 | [🗺️ 1 From source to graph]({quote('🗺️ 1 From source to graph.canvas')}) | How documents become a graph, in six steps |
 | [🗺️ 2 Ontology map]({quote('🗺️ 2 Ontology map.canvas')}) | The kinds of thing and how they relate |
 | [🗺️ 3 Trillium example]({quote('🗺️ 3 Trillium example.canvas')}) | One investor's public record |
@@ -420,14 +552,30 @@ def graph_cfg(search, groups, **kw):
     return {"collapse-filter": True, "search": search, "showTags": False, "showAttachments": False, "hideUnresolved": True, "showOrphans": False, "collapse-color-groups": False,
             "colorGroups": [{"query": f'path:"{f}"', "color": {"a": 1, "rgb": rgb(c)}} for f, c in groups], "collapse-display": True, "showArrow": False, "textFadeMultiplier": -3, "nodeSizeMultiplier": 2.2, "lineSizeMultiplier": 1.6,
             "collapse-forces": True, "centerStrength": 0.6, "repelStrength": 14, "linkStrength": 0.9, "linkDistance": 90, "scale": 0.8, "close": True, **kw}
-guide = graph_cfg(f'-file:"Start here" -file:"Talk-through" -path:"{REC}"', [(f, c) for _, f, c in G.values()])
-real = graph_cfg(f'path:"{REC}"', [(f"{REC}/{TYPES[t][0]}", c) for t, c in REC_COLOR.items()], showOrphans=True, textFadeMultiplier=-0.5, nodeSizeMultiplier=1.1, lineSizeMultiplier=2, centerStrength=0.65, repelStrength=12, linkStrength=1, linkDistance=250, scale=0.19)
+guide = graph_cfg(f'-file:"Start here" -file:"Talk-through" -file:"Key" -path:"{REC}"', [(f, c) for _, f, c in G.values()])
+HUB = [(f"{G['type'][1]}/{fname('type', TYPES[t][0])}", c) for t, c in REC_COLOR.items()] + [(G["family"][1], "#ffffff")]
+look = dict(showOrphans=True, textFadeMultiplier=-0.5, nodeSizeMultiplier=1.1, lineSizeMultiplier=2, centerStrength=0.65, repelStrength=12, linkStrength=1, linkDistance=250, scale=0.19)
+onto_look = {**look, "nodeSizeMultiplier": 1.5, "lineSizeMultiplier": 0.6, "centerStrength": 0.45, "repelStrength": 14, "scale": 0.11}
+dots = [(f"{REC}/{TYPES[t][0]}", c) for t, c in REC_COLOR.items()]
+real = graph_cfg(f'path:"{REC}" OR path:"{G["type"][1]}" OR path:"{G["family"][1]}"', HUB + dots, **onto_look)
+plain = graph_cfg(f'path:"{REC}"', dots, **look)
 (cfg / "graph.json").write_text(json.dumps(real if args.records else guide, indent=2))
 if args.records:
     # The Stakeholder graph's look: its black canvas and thin grey-blue lines.
     (cfg / "snippets").mkdir(exist_ok=True)
-    (cfg / "snippets" / "tracker.css").write_text(".theme-dark { --background-primary: #1e1e1e; --background-secondary: #262626; --graph-line: #4d5263; --graph-text: #dcddde; --graph-node-focused: #ffffff; }\n")
+    (cfg / "snippets" / "tracker.css").write_text(".theme-dark { --background-primary: #1e1e1e; --background-secondary: #262626; --graph-line: #4d5263; --graph-text: #dcddde; --graph-node-focused: #ffffff; }\n"
+        # Text in the collection chain's cards, sized to fill each card; measured in Obsidian, so measure again if the words change.
+        + "".join(f'.canvas-node-content:has(h1[data-heading*=". {w}"]) .markdown-preview-view {{ font-size: {px}px; }}\n' for w, px in {"COLLECT": 19, "SORT": 22, "NAME": 19, "CONNECT": 24, "GRAPH": 24, "USE": 25}.items())
+        + f'.canvas-node-content:has([data-heading="One real fact"]) .markdown-preview-view {{ font-size: 19px; }}\n')
     (cfg / "appearance.json").write_text(json.dumps({"theme": "obsidian", "enabledCssSnippets": ["tracker"]}, indent=2))
-    (cfg / "bookmarks.json").write_text(json.dumps({"items": [{"type": "graph", "ctime": 1, "title": "All the data", "options": real}, {"type": "graph", "ctime": 2, "title": "How the guide fits together", "options": guide},
-        {"type": "file", "ctime": 3, "path": "Talk-through.md"}, {"type": "file", "ctime": 4, "path": "🗺️ 1 From source to graph.canvas"}, {"type": "file", "ctime": 5, "path": "🗺️ 2 Ontology map.canvas"}, {"type": "file", "ctime": 6, "path": "🗺️ 3 Trillium example.canvas"}]}, ensure_ascii=False, indent=2))
+    (cfg / "bookmarks.json").write_text(json.dumps({"items": [{"type": "graph", "ctime": 1, "title": "All the data", "options": real}, {"type": "graph", "ctime": 7, "title": "Records only, without the ontology", "options": plain}, {"type": "graph", "ctime": 2, "title": "How the guide fits together", "options": guide},
+        {"type": "file", "ctime": 8, "path": "🔑 Key.md"}, {"type": "file", "ctime": 3, "path": "Talk-through.md"}, {"type": "file", "ctime": 4, "path": "🗺️ 1 From source to graph.canvas"}, {"type": "file", "ctime": 5, "path": "🗺️ 2 Ontology map.canvas"}, {"type": "file", "ctime": 6, "path": "🗺️ 3 Trillium example.canvas"}]}, ensure_ascii=False, indent=2))
 print("notes", sum(1 for _ in OUT.rglob("*.md")), "| families", dict(fcount)); print("answer", answer); print("team", [l for _, l in team]); print("unsourced", Counter(e["type"] for e in E if not e.get("source_url")).most_common(4)); print("holds", holds.get("description"))
+if args.records:
+    # Opens on the graph, with the key beside it.
+    leaf = lambda i, kind, state, title: {"id": i, "type": "leaf", "state": {"type": kind, "state": state, "title": title}}
+    tabs = lambda i, kids: {"id": i, "type": "tabs", "children": kids}
+    (cfg / "workspace.json").write_text(json.dumps({"main": {"id": "m", "type": "split", "direction": "vertical", "children": [tabs("m1", [leaf("graph", "graph", {}, "Graph view"), leaf("c1", "canvas", {"file": "🗺️ 1 From source to graph.canvas"}, "🗺️ 1 From source to graph"), leaf("c2", "canvas", {"file": "🗺️ 2 Ontology map.canvas"}, "🗺️ 2 Ontology map")])]},
+        "left": {"id": "l", "type": "split", "direction": "horizontal", "width": 260, "collapsed": True, "children": [tabs("l1", [leaf("l2", "file-explorer", {"sortOrder": "alphabetical"}, "Files"), leaf("l3", "bookmarks", {}, "Bookmarks")])]},
+        "right": {"id": "r", "type": "split", "direction": "horizontal", "width": 400, "children": [tabs("r1", [leaf("key", "markdown", {"file": "🔑 Key.md", "mode": "preview", "source": False}, "🔑 Key")])]}, "active": "graph"}, ensure_ascii=False, indent=2))
+    print("fund votes drawn", drawn_votes)

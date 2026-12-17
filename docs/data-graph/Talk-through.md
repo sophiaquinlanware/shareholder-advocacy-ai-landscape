@@ -22,9 +22,11 @@ Five steps, about five minutes. Each step names what to show and what to say.
 
 *Needs the vault built with `--records`; the copy in the repository draws only this guide.*
 
-> "This is the actual data. Each dot is one record: a company, an investor, a person, a proposal, a law. Each line is at least one sourced or derived relationship. Colour is the kind of thing, and bigger dots have more connections."
+> "This is the actual data. Each small dot is one record: a company, an investor, a person, a proposal, a law. Colour is the kind of thing. The large named dots are the ontology: the kinds of thing, and the families of relation that join them. The picture is drawn from text files, which is what an AI agent reads."
 
-Hover over a dot to light up what it touches. Click it to open its record. Dots with no line have no relationship on file yet (84 of 1,359).
+The [🔑 Key](%F0%9F%94%91%20Key.md) explains every dot and line.
+
+Hover over a dot to light up what it touches. Click it to open its record. 84 of 1,359 records have no relationship on file yet, so they are tied only to their type.
 
 ## 4. One record · open [Trillium Asset Management](https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/entities/33070032-a751-4ae3-aded-5c7fd1163a0f.jsonld)
 

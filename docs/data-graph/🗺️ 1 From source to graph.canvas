@@ -3,62 +3,122 @@
   {
    "id": "a",
    "type": "text",
-   "text": "## 🟠 1. Read\n*Original documents*\n\n**Checked weekly by script**\n- SEC vote results (8-K)\n- SEC holdings (13F)\n- Letters to shareholders (PX14A6G)\n\n**Read and entered by hand**\n- Proposals in SEC proxies\n- Company reports and releases\n- Organizations' own pages\n- Laws and agency pages",
+   "text": "# 🟠 1. COLLECT\n**Find the fact in an original document, and keep the link to it.** 2,473 of 2,624 relationships link to their source. The other 151 are worked out from them: investors who filed the same proposal are joined.\n\n### Collected by script\n- **SEC 8-K:** how the vote came out\n- **SEC 13F:** which large managers hold which stocks\n- **SEC PX14A6G:** letters investors send other shareholders\n- **SEC N-PX:** how each fund voted, published every August\n\n### Read by a researcher, then entered\n- **SEC proxy statements:** what is on the ballot and who filed it\n- **Company reports:** stakes, contracts, suppliers\n- **Organizations' own pages:** staff and member lists\n- **Laws and agency pages:** the rules themselves",
    "x": 0,
    "y": 0,
-   "width": 285,
-   "height": 470,
+   "width": 800,
+   "height": 620,
    "color": "#e8590c"
   },
   {
    "id": "b",
    "type": "text",
-   "text": "## 🔵 2. Sort\n*Into JSON files, by subject*\n\n- proposals: **79** proposals\n- network: **319** organizations\n- people: **414** people\n- holdings: **440** holdings\n- fund votes: **630** fund votes\n- pathways: **74** company-lab ties\n- value chain ties: **104** supply ties\n- causality: **314** events\n- regulators: **75** agencies\n- stakeholders: **40** groups",
-   "x": 345,
+   "text": "# 🔵 2. SORT\n**Put each fact in the file for its subject.** A file is plain text in a format called JSON, so a person can open it and a computer can read it.\n\n- **PROPOSALS** (79 proposals): what was asked, where, and the vote\n- **NETWORK** (319 organizations): investors and coalitions, and who filed what\n- **PEOPLE** (414 people): who leads engagement, and where they work\n- **HOLDINGS** (440 holdings): which investor holds which company\n- **FUND VOTES** (630 fund votes): how fund families voted on each proposal\n- **PATHWAYS** (74 company-lab ties): stakes and contracts between companies and AI labs\n- **VALUE CHAIN TIES** (104 supply ties): who supplies chips, compute and power\n- **CAUSALITY** (314 events): laws, responses, and what led to what\n- **REGULATORS** (75 agencies): government bodies\n- **STAKEHOLDERS** (40 groups): research and advocacy groups",
+   "x": 880,
    "y": 0,
-   "width": 285,
-   "height": 470,
+   "width": 800,
+   "height": 620,
    "color": "#4f78c4"
   },
   {
    "id": "c",
    "type": "text",
-   "text": "## 🟢 3. Name\n*One record, one type, one permanent ID*\n\n- Person: **414**\n- Investor: **288**\n- Policy: **221**\n- Response: **114**\n- Proposal: **79**\n- Regulator: **75**\n- Company: **65**\n- Coalition: **44**\n- Organization: **40**\n- Frontier lab: **13**\n- Public action: **6**",
-   "x": 690,
+   "text": "# 🟢 3. NAME\n**Decide what each thing is, and give it an ID that never changes.** A thing is called a *node*, and it has exactly one type. If two files name the same investor, both point to one node, so facts from different documents meet.\n\n- **PERSON** (414): someone who leads stewardship or engagement.\n- **INVESTOR** (288): an asset manager, asset owner, faith-based investor or advocate that files, holds, votes or engages.\n- **POLICY** (221): a law, regulation, SEC rule or voluntary framework.\n- **RESPONSE** (114): what a company, lab or investor did after a policy or event.\n- **PROPOSAL** (79): one AI shareholder proposal at one company's annual meeting.\n- **REGULATOR** (75): a government body.\n- **COMPANY** (65): a public company in the AI value chain, such as Microsoft or Nvidia.\n- **COALITION** (44): a group investors belong to, such as ICCR.\n- **ORGANIZATION** (40): a research, advocacy or standards body.\n- **FRONTIER LAB** (13): a developer of frontier AI models, such as OpenAI or Anthropic.\n- **PUBLIC ACTION** (6): public pressure, such as an open letter.",
+   "x": 1760,
    "y": 0,
-   "width": 285,
-   "height": 470,
+   "width": 800,
+   "height": 620,
    "color": "#2f9e44"
   },
   {
    "id": "d",
    "type": "text",
-   "text": "## 🟣 4. Connect\n*Every link is a defined relation*\n\n- Filing: **676**\n- People and membership: **606**\n- Positions and publications: **481**\n- Ownership: **478**\n- Cause and effect: **135**\n- Engagement: **116**\n- AI supply chain: **115**\n- Government ties: **17**",
-   "x": 1035,
-   "y": 0,
-   "width": 285,
-   "height": 470,
+   "text": "# 🟣 4. CONNECT\n**Join two things with a defined relation.** The 77 relations each have a written meaning, so *lead filer* always means the same thing. They fall into 8 families, each answering one question.\n\n- **FILING** (676): who asked which company for what?\n- **PEOPLE AND MEMBERSHIP** (606): who belongs where?\n- **POSITIONS AND PUBLICATIONS** (481): who said, signed or issued what?\n- **OWNERSHIP** (478): who holds a stake in whom?\n- **CAUSE AND EFFECT** (135): what led to what?\n- **ENGAGEMENT** (116): who is talking to whom, outside the ballot?\n- **AI SUPPLY CHAIN** (115): who depends on whom to build and sell AI?\n- **GOVERNMENT TIES** (17): where is government a customer, funder or tester?",
+   "x": 0,
+   "y": 870,
+   "width": 800,
+   "height": 620,
    "color": "#7c4dbd"
   },
   {
    "id": "e",
    "type": "text",
-   "text": "## ⚫ 5. Graph\n**1,359** records\n**2,624** relationships\n\nEach has its own JSON file",
-   "x": 1380,
-   "y": 0,
-   "width": 260,
-   "height": 210,
+   "text": "# ⚪ 5. GRAPH\n**All the connected facts together are the context graph:** 1,359 things and 2,624 relationships.\n\n- **ONE FILE PER THING:** its type, ID, source and links\n- **ONE FILE PER RELATIONSHIP:** who, what relation, to whom, and the source\n\n### How connected is it?\n- **919** things form one connected network\n- **356** sit in 124 small groups, such as an investor and its staff\n- **84** have no relationship recorded yet\n\nA gap means no link has been found and sourced. It does not mean there is none.",
+   "x": 880,
+   "y": 870,
+   "width": 800,
+   "height": 620,
    "color": "#868e96"
   },
   {
    "id": "f",
    "type": "text",
-   "text": "## 🟡 6. Use\n**People** read the site's maps and tables\n\n**AI agents** read the same facts as linked data",
-   "x": 1380,
-   "y": 260,
-   "width": 260,
-   "height": 210,
+   "text": "# 🟡 6. USE\n**The same facts serve two readers.**\n\n### People\nThe site draws them as maps and tables, with a source on every row.\n\n### AI agents\nThey skip the pictures. They open the files, look up what each relation means, follow the links and cite the source.\n\n### A question it can answer\n*Who filed at Microsoft, holds its shares and belongs to ICCR?* That takes three kinds of document and one graph.",
+   "x": 1760,
+   "y": 870,
+   "width": 800,
+   "height": 620,
    "color": "#d9a400"
+  },
+  {
+   "id": "ax",
+   "type": "text",
+   "text": "### One real fact\n[This document](https://www.sec.gov/Archives/edgar/data/789019/000119312526427849/d61756ddef14a1.pdf) names **Trillium Asset Management** as a lead filer of a proposal at Microsoft.",
+   "x": 0,
+   "y": 644,
+   "width": 800,
+   "height": 140,
+   "color": "#d6336c"
+  },
+  {
+   "id": "bx",
+   "type": "text",
+   "text": "### One real fact\nIt goes in **network.json**, which holds who filed what.",
+   "x": 880,
+   "y": 644,
+   "width": 800,
+   "height": 140,
+   "color": "#d6336c"
+  },
+  {
+   "id": "cx",
+   "type": "text",
+   "text": "### One real fact\n**Trillium Asset Management** is an *Investor*, ID 33070032…\n**Microsoft 2026 proposal** is a *Proposal*, ID 6c03a637…",
+   "x": 1760,
+   "y": 644,
+   "width": 800,
+   "height": 140,
+   "color": "#d6336c"
+  },
+  {
+   "id": "dx",
+   "type": "text",
+   "text": "### One real fact\n**Trillium Asset Management** → *lead filer* → **Microsoft 2026 proposal**",
+   "x": 0,
+   "y": 1514,
+   "width": 800,
+   "height": 140,
+   "color": "#d6336c"
+  },
+  {
+   "id": "ex",
+   "type": "text",
+   "text": "### One real fact\nIt now has its own address: [that fact's JSON file](https://sophiaquinlanware.github.io/shareholder-advocacy-ai-landscape/data/relationships/072dc977-d174-4998-add4-16952104c65a.jsonld).",
+   "x": 880,
+   "y": 1514,
+   "width": 800,
+   "height": 140,
+   "color": "#d6336c"
+  },
+  {
+   "id": "fx",
+   "type": "text",
+   "text": "### One real fact\nOn the site it is a line in the Stakeholder graph. To an agent it is four fields: **subject, relation, object, evidence**.",
+   "x": 1760,
+   "y": 1514,
+   "width": 800,
+   "height": 140,
+   "color": "#d6336c"
   }
  ],
  "edges": [
@@ -81,15 +141,6 @@
    "color": "#868e96"
   },
   {
-   "id": "c-d-right",
-   "fromNode": "c",
-   "fromSide": "right",
-   "toNode": "d",
-   "toSide": "left",
-   "label": "",
-   "color": "#868e96"
-  },
-  {
    "id": "d-e-right",
    "fromNode": "d",
    "fromSide": "right",
@@ -99,12 +150,21 @@
    "color": "#868e96"
   },
   {
-   "id": "e-f-bottom",
+   "id": "e-f-right",
    "fromNode": "e",
-   "fromSide": "bottom",
+   "fromSide": "right",
    "toNode": "f",
-   "toSide": "top",
+   "toSide": "left",
    "label": "",
+   "color": "#868e96"
+  },
+  {
+   "id": "cx-d-bottom",
+   "fromNode": "cx",
+   "fromSide": "bottom",
+   "toNode": "d",
+   "toSide": "top",
+   "label": "then",
    "color": "#868e96"
   }
  ]
