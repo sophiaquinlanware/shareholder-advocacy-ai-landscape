@@ -252,6 +252,11 @@ test("each kind of record opens in its place, with the keyboard on it", async ({
   ]) {
     await page.goto("/index.html");
     await ask(page, q);
+    // Between ballot seasons no meeting with a ballot out is ahead, so this answer has no record to open.
+    if (q === "Which votes are coming up?" && !(await page.locator(".ask-rec").count())) {
+      await expect(page.locator("#ask-say")).toContainText("No meeting with a ballot out is still ahead");
+      continue;
+    }
     await page.locator(".ask-rec [data-open]").first().press("Enter");
     await expect(page.locator(spot).first(), q).toBeFocused({ timeout: 10000 });
     await expect(page.locator(spot).first(), q).toBeInViewport();

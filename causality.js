@@ -131,14 +131,18 @@
     };
     const text = (a, b) => C.fitIds
       ? `Showing only the selected chain: ${C.fitIds.size} events from ${D(day(t0))} to ${D(day(t1))}, with months that have none of its events left out, so every link fits in view. Months are evenly spaced, not to scale.`
-      : `Showing ${D(ym(dateAt(Math.max(a, xr(t0)))))} to ${D(ym(dateAt(Math.min(b, xr(t1)))))}, of events from ${D(day(t0))} to ${D(day(t1))}. Each band is a group of actors; each arrow is a cause and effect named in a cited source; heights only keep arrows apart. Scroll sideways or use Earlier and Later; recent years get more room.`;
+      : `Showing ${D(ym(dateAt(Math.max(a, xr(t0)))))} to ${D(ym(dateAt(Math.min(b, xr(t1)))))}, of events from ${D(day(t0))} to ${D(day(t1))}. Each band is a group of actors; each arrow is a cause and effect named in a cited source; heights only keep arrows apart. Use Earlier and Later, or drag along the years below; recent years get more room.`;
     const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     if (back) back.onclick = () => back.getAttribute("aria-disabled") !== "true" && sc.scrollBy({ left: -0.8 * sc.clientWidth, behavior: smooth });
     if (fwd) fwd.onclick = () => fwd.getAttribute("aria-disabled") !== "true" && sc.scrollBy({ left: 0.8 * sc.clientWidth, behavior: smooth });
-    ov.onclick = (e) => {
+    // Click the strip to jump, or hold and drag along it to move through the years: the timeline has no scroll bar of
+    // its own (design review, 2026-12-16), so this is the mouse's way to move it freely.
+    const toPointer = (e, behavior) => {
       const r = ov.querySelector(".cz-ov-track").getBoundingClientRect();
-      sc.scrollTo({ left: ((e.clientX - r.left) / r.width) * W - sc.clientWidth / 2, behavior: smooth });
+      sc.scrollTo({ left: ((e.clientX - r.left) / r.width) * W - sc.clientWidth / 2, behavior });
     };
+    ov.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); ov.setPointerCapture(e.pointerId); toPointer(e, smooth); };
+    ov.onpointermove = (e) => { if (ov.hasPointerCapture(e.pointerId)) toPointer(e, "auto"); };
     sc.onscroll = update;
     requestAnimationFrame(() => { update(); cap.textContent = text(sc.scrollLeft, sc.scrollLeft + sc.clientWidth); });
   }
@@ -572,7 +576,7 @@
       <div class="cz-timebar"><button type="button" class="chip" id="cz-earlier">← Earlier</button> <span id="cz-window" class="ticker" aria-live="polite"></span> <button type="button" class="chip" id="cz-fit" aria-pressed="false" hidden>Fit this chain on screen</button> <button type="button" class="chip" id="cz-later">Later →</button></div>
       <p class="cz-keynote" id="cz-keynote" role="status" hidden></p>
       <div class="cz-frame"><div class="cz-lanes" id="cz-lanes" aria-hidden="true"></div><div class="cz-scroll"><div id="cz-graph" class="cz-graph"></div></div></div>
-      <div class="cz-overview" id="cz-overview" aria-hidden="true" title="Years covered; the box is the part in view. Click to jump."></div>
+      <div class="cz-overview" id="cz-overview" aria-hidden="true" title="Years covered; the box is the part in view. Click to jump, or drag."></div>
       ${window.figSource("official texts, court and agency records, and filings, cited for each event in the list view.")}
       </figure>
       <aside id="cz-panel" class="net-panel cz-panel" aria-live="polite"></aside>

@@ -11,7 +11,7 @@ This round changes behaviour, structure and type together, because the feedback 
 | Click should lock focus; others dim and go inert; click off to return | hover overrode the selection; dimmed nodes stayed clickable | selection wins over hover; other nodes take no pointer events; node again, empty space, Close or Esc clears | same test |
 | Double-click for secondary connections is not intuitive | a second click on the selected node reached 2 steps (owner, 2026-11-27) | removed; a second click clears | same test |
 | Orange circles after one click on the causal map | the Key's chips mark a whole status in orange and the marks outlive the pop-up (causality.js keyPaint) | a line above the map says what is marked, with Clear highlight | "the Key's orange highlight is explained" |
-| Dual scroll bars on AI governance | .cz-scroll showed its own horizontal bar | bar hidden; Earlier, Later, drag and the year strip remain | same test |
+| Dual scroll bars on AI governance | .cz-scroll showed its own horizontal bar | bar hidden; Earlier, Later and sideways swipe remain, and the year strip can now be dragged | same test |
 | Key hidden behind a click; make it a persistent sidebar | pop-up (valuechain.js) | persistent key column, see DESIGN.md | "the key stays beside the chart" |
 | Too many line types; filter by connection category | no filter | tie-type buttons in the key, one type at a time | same test |
 | Key style differs from AI governance | pop-up on white with light-blue samples | same chips, on the chart's dark canvas | looked at |

@@ -136,6 +136,16 @@ test("causal map: the Key's orange highlight is explained on the chart and can b
   expect(sc.y).toBe("hidden");
   expect(sc.bar).toBe("none");
   expect(sc.h).toBeLessThanOrEqual(2);
+  // Dragging along the strip of years moves the timeline.
+  const strip = page.locator("#cz-overview .cz-ov-track");
+  await strip.scrollIntoViewIfNeeded();
+  const t = await strip.boundingBox();
+  await page.mouse.move(t.x + t.width * 0.9, t.y + 8);
+  await page.mouse.down();
+  await page.mouse.move(t.x + t.width * 0.3, t.y + 8, { steps: 8 });
+  await page.mouse.move(t.x + 2, t.y + 8, { steps: 8 });
+  await page.mouse.up();
+  await expect.poll(() => page.locator(".cz-scroll").evaluate((e) => e.scrollLeft)).toBeLessThan(5);
   const note = page.locator("#cz-keynote");
   await expect(note).toBeHidden();
   await page.locator("#tab-causality .vc-keychip").click();

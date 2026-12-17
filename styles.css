@@ -2450,6 +2450,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: var(--fs-b
    page keeps the only scroll bar ("dual scroll bars ... remove the inner scroll"). */
 .cz-scroll { overflow-y: hidden; scrollbar-width: none; }
 .cz-scroll::-webkit-scrollbar { display: none; }
+.cz-overview { touch-action: pan-y; user-select: none; }
 /* Says what the Key's orange highlight is, and clears it. */
 .cz-keynote { margin: 0 16px 8px; font-size: var(--fs-small); color: var(--ink); }
 .cz-keynote[hidden] { display: none; }
@@ -2483,3 +2484,7 @@ dl.facts dd, dl.summary dd, .pl-focus-grid dd { margin: 0; font-size: var(--fs-b
 .ask-tool .ask-say:not(:empty) { border-top: 0; margin-top: var(--s-3); padding-top: 0; }
 @media (max-width: 640px) { .ask-tool { padding: 16px; } }
 .ab-sec p.ab-lede { font-size: var(--fs-minor); }
+/* Lists inside the Routes table read at the table's own size, and its lines sit a little closer, so the small text
+   going to 15px does not make a row taller than it was. */
+@media (min-width: 701px) { .pw-routes-t td { line-height: 1.35; padding-top: 12px; padding-bottom: 12px; } }
+.pw-routes-t .pw-eng-list, .pw-routes-t .pw-eng-more > summary { font-size: var(--fs-small); }
