@@ -242,21 +242,18 @@ test("Governance gaps: the same number is the same color in every column, and th
     for (const [n, c] of cells) byN.set(n, (byN.get(n) || new Set()).add(c));
     for (const [n, colors] of byN) expect([n, colors.size]).toEqual([n, 1]);
   }
-  // Every win is one of the investor actions, and every law is counted once, so the two screens always agree.
+  // Public engagement is the same rules the Regulation screen counts, so the two screens always agree.
   const read = () =>
     page.$$eval("#tab-topics .cv-row", (trs) =>
       Object.fromEntries(
         trs.map((r) => [r.dataset.cvArea, [...r.querySelectorAll(".cv-c")].map((td) => Number(td.textContent))]),
       ),
     );
-  const worked = await read();
-  await page.locator('#tab-topics [data-cv-view="all"]').click();
-  const all = await read();
-  for (const [id, [penalty, other, agreed, majority]] of Object.entries(worked)) {
-    expect(penalty + other).toBe(all[id][0]);
-    expect(agreed + majority).toBeLessThanOrEqual(all[id][3]);
-  }
-  expect(Object.values(worked).some(([, , agreed, majority]) => agreed + majority > 0)).toBe(true);
+  const regulation = await read();
+  await page.locator('#tab-topics [data-cv-view="engagement"]').click();
+  const engagement = await read();
+  for (const [id, [binding, guidance]] of Object.entries(regulation))
+    expect(engagement[id][0]).toBe(binding + guidance);
   // The table fits its frame without sideways scrolling.
   const over = await page.locator("#tab-topics .cv-wrap .table-wrap").evaluate((e) => e.scrollWidth - e.clientWidth);
   expect(over).toBeLessThanOrEqual(1);

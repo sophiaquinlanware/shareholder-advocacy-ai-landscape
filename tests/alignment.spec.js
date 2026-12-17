@@ -71,18 +71,18 @@ test("Risks of AI governance coverage: least governed first, toggles recompute, 
   await page.waitForLoadState("networkidle");
   await page.locator('#tab-topics [data-view="heat"]').click();
   const rows = page.locator("#tab-topics .cv-row");
-  // Opens on Successful engagement: who acted, what came of it, most achieved first (owner, 2026-12-17).
+  // Opens on Regulation: binding and non-binding, the unregulated risks first (owner, 2026-12-17).
   await expect(rows).toHaveCount(41);
-  await expect(page.locator('#tab-topics [data-cv-view="worked"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#tab-topics .cv-who")).toHaveText(["Governments", "Investors"]);
-  await expect(page.locator("#tab-topics .cv-band").first()).toContainText("investor win");
-  await expect(page.locator("#tab-topics .cv-band").last()).toContainText("No law and no investor win");
-  // All engagement: governments, companies and investors, least engaged first.
-  await page.locator('#tab-topics [data-cv-view="all"]').click();
+  await expect(page.locator('#tab-topics [data-cv-view="regulation"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#tab-topics .cv-h span")).toHaveText(["Binding", "Non-binding"]);
+  await expect(page.locator("#tab-topics .cv-band").first()).toContainText("No regulation on record");
+  await expect(page.locator("#tab-topics .cv-band").last()).toContainText("Binding regulation");
+  // Engagement: public and private, and who, the least engaged risks first.
+  await page.locator('#tab-topics [data-cv-view="engagement"]').click();
   await expect(rows).toHaveCount(41);
-  await expect(page.locator("#tab-topics .cv-who")).toHaveText(["Governments", "Companies", "Investors"]);
-  await expect(page.locator("#tab-topics .cv-band")).toHaveCount(2);
-  await expect(page.locator("#tab-topics .cv-band").first()).toContainText("No investor action");
+  await expect(page.locator("#tab-topics .cv-who")).toHaveText(["Public", "Private"]);
+  await expect(page.locator("#tab-topics .cv-h span")).toHaveText(["Governments", "Companies", "Investors"]);
+  await expect(page.locator("#tab-topics .cv-band").first()).toContainText("No engagement on record");
   await page.locator('#tab-topics [data-cv-group="category"]').click();
   // Rows are the 41 risks under their 7 category headings, gaps first within each category.
   await expect(rows).toHaveCount(41);

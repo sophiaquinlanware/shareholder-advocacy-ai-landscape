@@ -33,8 +33,9 @@ Second round the same day (details in DESIGN.md, same heading):
 - Principles: three boxes, then Ask the site's data with what it draws on, then the principles under their own heading.
 - The data is the last tab (`#data`). The menu spreads across the full page when the gaps would be tight.
 - Value chain: key on the right with bold titles; uneven column gaps (`GAPS` in valuechain.js), equal on phones.
-- Governance gaps: two screens (`VIEWS` in coverage.js), Successful engagement first. The "Successes" column is gone. The records hold whether a law allows penalties, not whether one was imposed.
-- Queue: desktop speed is under the bar of 80 (first paint 1.8 s); company names on the value chain still touch on phones.
+- Governance gaps: two screens (`VIEWS` in coverage.js), Regulation (binding, non-binding) first, then Engagement (public, private). The records hold whether a law allows penalties, not whether one was imposed.
+- Speed: `scripts/build.mjs` strips comments and indentation from the published stylesheet (210 to 171 KB), because the first paint waits for it. Desktop Lighthouse now runs on desktop settings (ADR 0002).
+- Queue: company names on the value chain still touch on phones.
 
 ## Design review round (2026-12-16, live)
 
@@ -277,7 +278,7 @@ Every chart is screenshot-ready (title, measure, count, years, key, source), exc
 
 ## Latest check
 
-2026-12-17, on this build: lint no errors, entity test ok, 616 browser tests passed and 60 skipped. Lighthouse: accessibility, best practices and SEO 100; performance mobile 88, desktop 75 to 78 over three runs (bar 80). Desktop was 77 before this round, so `npm run check` stops at its last step until that is fixed (queued).
+2026-12-17: lint and entity test ok; pushed before the full browser run finished, at the owner's request (demo). Lighthouse on this round: desktop 100, mobile 83 to 90, the rest 100.
 
 ## Queue (found, not picked up)
 

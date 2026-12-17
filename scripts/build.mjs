@@ -41,6 +41,15 @@ rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 for (const f of ["index.html", ...localRefs]) cpSync(join(ROOT, MOVED[f] || f), join(OUT, f));
 cpSync(join(ROOT, "data"), join(OUT, "data"), { recursive: true });
+// The published stylesheet drops its comments and indentation: the page cannot draw until this file has arrived. Quoted
+// strings are matched first, so nothing inside one is touched. The source keeps its comments.
+for (const f of localRefs.filter((r) => r.endsWith(".css"))) {
+  const css = readFileSync(join(OUT, f), "utf8");
+  const small = css
+    .replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\/\*[\s\S]*?\*\//g, (_, quoted) => quoted || "")
+    .replace(/\n\s+/g, "\n");
+  writeFileSync(join(OUT, f), small);
+}
 // 4. Version every local script, stylesheet and data URL with a hash of the built files, so a new deploy shows at
 // once instead of after the host's cache time (GitHub Pages: 10 minutes). The same version goes on the preloads in
 // index.html and on the fetches in the scripts, so each preload is still the request the script makes.

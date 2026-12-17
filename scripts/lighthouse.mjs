@@ -42,6 +42,16 @@ try {
               formFactor: "desktop",
               screenEmulation: { mobile: false, width: 1440, height: 900, deviceScaleFactor: 1, disabled: false },
               throttlingMethod: "simulate",
+              // Lighthouse's own desktop settings: 40 ms delay, 10 Mbps, full processor speed. Without them this profile
+              // fell back to the phone's slow 4G network and a processor slowed four times (found 2026-12-17).
+              throttling: {
+                rttMs: 40,
+                throughputKbps: 10 * 1024,
+                cpuSlowdownMultiplier: 1,
+                requestLatencyMs: 0,
+                downloadThroughputKbps: 0,
+                uploadThroughputKbps: 0,
+              },
             },
           }
         : { extends: "lighthouse:default" };
