@@ -717,6 +717,49 @@
    "ledger_ids": []
   },
   {
+   "id": "AVGO|ask-dc-climate-energy",
+   "company": "AVGO",
+   "ask": "ask-dc-climate-energy",
+   "ask_label": "Data center energy, emissions and costs",
+   "states": [
+    {
+     "proposal_id": "avgo-2027-notice-broadcomincparnassus121126",
+     "title": "Shareholders request that Broadcom issue a report, at reasonable cost and omitting proprietary information, on how it is responding to the AI industry’s demand for energy efficiency and lower-emiss…",
+     "critical": false,
+     "date": "2027",
+     "precision": "year",
+     "state": "filed",
+     "label": "Filed",
+     "by": [],
+     "co_filers": 0,
+     "source_url": "https://www.sec.gov/files/corpfin/no-action/14a-8/broadcomincparnassus121126-14a8.pdf"
+    },
+    {
+     "proposal_id": "avgo-2027-notice-broadcomincparnassus121126",
+     "title": "Shareholders request that Broadcom issue a report, at reasonable cost and omitting proprietary information, on how it is responding to the AI industry’s demand for energy efficiency and lower-emiss…",
+     "critical": false,
+     "date": "2027",
+     "precision": "year",
+     "state": "excluded",
+     "label": "Excluded by the company",
+     "detail": "Broadcom Inc. notified the SEC on 2026-12-11 under Rule 14a-8(j) that it intends to leave this proposal out of its proxy statement. SEC staff no longer respond to these notices (August 14, 2026).",
+     "source_url": "https://www.sec.gov/files/corpfin/no-action/14a-8/broadcomincparnassus121126-14a8.pdf"
+    }
+   ],
+   "proposals": [
+    "avgo-2027-notice-broadcomincparnassus121126"
+   ],
+   "critical_only": false,
+   "stage": 1,
+   "stage_label": "Concern raised",
+   "stage_basis": "a filing",
+   "filer_count": 0,
+   "filings": 1,
+   "votes": 0,
+   "best_support": null,
+   "ledger_ids": []
+  },
+  {
    "id": "AXON|ask-customer-due-diligence",
    "company": "AXON",
    "ask": "ask-customer-due-diligence",
@@ -4096,10 +4139,10 @@
  },
  "metrics": {
   "basis": "AI proposals at the companies tracked, leaving out those lead-filed by filers critical of ESG",
-  "filings": 69,
+  "filings": 70,
   "voted": 60,
   "upcoming": 1,
-  "excluded": 3,
+  "excluded": 4,
   "withdrawn_with_commitment": 3,
   "withdrawn_other": 2,
   "conceded": [
@@ -4141,11 +4184,14 @@
     "excluded": 3,
     "withdrawn": 2,
     "upcoming": 1
+   },
+   "2027": {
+    "excluded": 1
    }
   },
-  "campaigns": 48,
+  "campaigns": 49,
   "campaigns_by_stage": {
-   "Concern raised": 41,
+   "Concern raised": 42,
    "Company engaged": 0,
    "Commitment made": 1,
    "Commitment delivered": 2

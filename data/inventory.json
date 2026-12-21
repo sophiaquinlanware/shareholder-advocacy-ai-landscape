@@ -1,9 +1,14 @@
 {
  "about": "Built by scripts/build_inventory.py from data/instruments.json and data/proposals.json; do not edit.",
  "meta": {
-  "last_updated": "2026-12-10",
-  "version": "ea5c2f34",
+  "last_updated": "2026-12-21",
+  "version": "61bda9c3",
   "changelog": [
+   {
+    "date": "2026-12-21",
+    "version": "61bda9c3",
+    "note": "264 instruments, 458 instrument-area rows"
+   },
    {
     "date": "2026-12-10",
     "version": "ea5c2f34",
@@ -9715,6 +9720,37 @@
      "coverage_note": "Asks for: AI bias, discrimination and viewpoint"
     }
    ]
+  },
+  {
+   "id": "proposal-avgo-2027-notice-broadcomincparnassus121126",
+   "name": "Broadcom 2027: Shareholders request that Broadcom issue a report, at reasonable cost and omitting proprietary information, on how it is responding to the AI industry’s demand for energy efficiency and lower-emiss…",
+   "jurisdictions": [
+    "US"
+   ],
+   "jurisdiction_detail": "United States (US-listed company)",
+   "issuer": "Filer not named in the proxy",
+   "instrument_type": "investor_action",
+   "enforcement": "none",
+   "enforcement_quote": null,
+   "enforcement_source": null,
+   "status": "withdrawn",
+   "date": "2027-01-01",
+   "date_kind": "announced",
+   "applies_to": "Broadcom",
+   "url": "https://www.sec.gov/files/corpfin/no-action/14a-8/broadcomincparnassus121126-14a8.pdf",
+   "notes": "Shareholder proposal (excluded)",
+   "areas": [
+    {
+     "area": "physical-footprint",
+     "effect_ids": [
+      "electricity-demand",
+      "emissions",
+      "grid-costs"
+     ],
+     "provision": "Resolved clause, item not recorded",
+     "coverage_note": "Asks for: Data center energy, emissions and costs"
+    }
+   ]
   }
  ],
  "validation": {
@@ -9748,7 +9784,7 @@
   "thin_evidence_areas": [],
   "instruments_by_area": {
    "frontier-safety": 67,
-   "physical-footprint": 56,
+   "physical-footprint": 57,
    "people-using-ai": 110,
    "customer-use": 41,
    "work-economy": 52,

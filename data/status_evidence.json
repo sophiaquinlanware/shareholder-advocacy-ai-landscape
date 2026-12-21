@@ -1,6 +1,6 @@
 {
   "about": "Public statements that may show what became of a proposal whose result is not settled in data/proposals.json. Found automatically by scripts/status_evidence.py; a hit is a lead for a person to read, not a status. Signals are read from the words around the match.",
-  "built": "2026-12-15",
+  "built": "2026-12-21",
   "sources_checked": {
     "sec": true,
     "news": true,
@@ -334,6 +334,17 @@
       "outcome_now": "pending",
       "evidence": [
         {
+          "date": "2026-12-17",
+          "kind": "SEC filing",
+          "source": "8-K filed by CISCO SYSTEMS, INC.  (CSCO)",
+          "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000212/csco-20261215.htm",
+          "query": "\"Human\" \"rights\" \"proposal\"",
+          "passage": "Shimer 2,894,848,444 20,305,064 3,483,496 442,011,752 Marianna Tessel 2,893,760,678 21,543,017 3,333,309 442,011,752 Kevin Weil 2,906,313,697 8,804,604 3,518,703 442,011,752 Proposal 2: To approve, on an advisory…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
           "date": "2026-12-11",
           "kind": "SEC filing",
           "source": "PX14A6G filed by CISCO SYSTEMS, INC.  (CSCO)",
@@ -409,17 +420,6 @@
           "signal": "mention",
           "reviewed": false,
           "first_seen": "2026-12-15"
-        },
-        {
-          "date": "2025-10-28",
-          "kind": "SEC filing",
-          "source": "DEF 14A filed by CISCO SYSTEMS, INC.  (CSCO)",
-          "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887725000150/csco_courtesy-pdf.pdf",
-          "query": "\"Human\" \"rights\" \"proposal\"",
-          "passage": null,
-          "signal": "mention",
-          "reviewed": false,
-          "first_seen": "2026-12-15"
         }
       ]
     },
@@ -450,6 +450,136 @@
       "status_now": "excluded",
       "outcome_now": "excluded",
       "evidence": []
+    },
+    "avgo-2027-notice-broadcomincparnassus121126": {
+      "company": "AVGO",
+      "title": "Shareholders request that Broadcom issue a report, at reasonable cost and omitting proprietary information, on how it is responding to the AI industry’s demand for energy efficiency and lower-emiss…",
+      "filer": null,
+      "status_now": "excluded",
+      "outcome_now": null,
+      "evidence": [
+        {
+          "date": "2026-12-21",
+          "kind": "news or press release",
+          "source": "Longbridge",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1lV2pncmppR2tvMUNCMEJmNEUzd0FrR2NvY041U2IyNmpELW1hcVpwNTloeTV1cWZ5SmVQSlc2dnViZUhhTlR6NVFnNTFmM3R3Nnc?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "NVIDIA Faces Shareholder \"Palace Coup\": Proposals Demand… - Longbridge",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-12-18",
+          "kind": "news or press release",
+          "source": "Nasdaq",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOX0JtLWFuc09YNHpicmFMMzhlUFdqLVkxM3F2VW5tZVFMRkh1X1liaGpDQzc0OV9MUjZOLWlMeW81cjZuVVkxLTlpWm1xdTBJOUs1QTd2WFl5MHloemdsSmtIbG9sY25hem1LRW9kX0FjXy1xRldBS1pOa2pMUlVQTTZJNmZjaWI4Vl90akx3YTdZWDVsaDdyVEE5SEJkZUgtVUhqSUp3N1IxTW9pZ3J3RUdfVTI3VTQ?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Stock Market Today, Dec. 18: Broadcom Stock Shrugs Off Elon Musk's SpaceX Denial and Micron's Earnings Sell-Off - Nasdaq",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-12-18",
+          "kind": "news or press release",
+          "source": "The Motley Fool",
+          "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNUE0xWkIwRURqbUZET2wxMmc3aUNYNkxYeDhOVGFpRXpmdVN4MC1KYWZTUUM5SHh0VFBTX0ppWGdnZFBSNUhsdVJqckV3TFNBb3hnc1JSVGtackZxQ29FMEViWEI1OFoyaURFd1FpZG1NcU1WSnpWR19wU0psZ0xFd05Ydmhrd0IxVGhqcE1HcC1tOC1CUTU4dVBXeE1oanQ0RlNxNElYa09pMU5pcmUzeE10X3QxeHlwamZ0d29VeW84WEdYeWF5N1VPVnhsUEJvcnQtZWNETE9mU1p0Z0NPM2ZzQjBsVmozb19RRGZsWTJ2V1RwMzdncklQeThTUQ?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Stock Market Today, Dec. 18: Broadcom Stock Shrugs Off Elon Musk's SpaceX Denial and Micron's Earnings Sell-Off - The Motley Fool",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-12-16",
+          "kind": "news or press release",
+          "source": "The Motley Fool",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWS1IdVUwaExTbUNmdEJwZkVZWkFhZnBRNGJ4T1hXR3hYSWRZR0g5Smc0MVdFb0pzX05VbkVFM256M0tNZkk5Nk5fX09CMHpOUlY5Si1CRDVEeXBtQ1N5MVlDUzBMYk9KUFJaZHFYWWM0aWFKc3lOSm03M1QwQ2FsTzVlMmNVVE9adkI3R3NYSE5yNzktcmg1UXJRUU1xREo2bm5yaVpubFVNaTVDS0xCd29mUG81SVFK?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Broadcom CEO Hock Tan Just Shared Bad News for Nvidia and AMD Shareholders - The Motley Fool",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-12-10",
+          "kind": "news or press release",
+          "source": "TipRanks",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVXkzYWt2TmdqaDhSRVM3S012ZjVUZjY3VG1kSFlQb3hUdGQ5ei1DRUVEaXRCQlJ2OWhmdkczVTlXQUNCWktuNDlYN2V6N0Z4aEtrZDJ5YVRpS0prWnN3a2tkSWpNUVY0eTVLOWFnZjVodmE1ZTd6M2hrOUhwQTFFNFpxaXVRbGFpb0drTVpZdVB5a2tDcWNOazc4Vl94RDg?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Broadcom Earnings Call Signals AI Growth Surge - TipRanks",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-12-09",
+          "kind": "news or press release",
+          "source": "Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ20xckV0ajFGNTlwV2FSb2s4Sk40YzF6VDhkOVZwVWhkRUZUbV9CMnJENk56cHdvd2xsNlE5RVJKdjJXZUtfUlVmZGlweWNuZlRNTWhpblhVSVQxcmlMUzI4enZTRHJidkFRSEdGNW1HZlRVRC0ydmdpYWVjS2dsSFlhZVpHMV9XYlB3ZHpKVUg4WXpPWTZ6MmMtcXlZblYxREE?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Broadcom Q4 Earnings Call Highlights - Yahoo Finance",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-12-09",
+          "kind": "news or press release",
+          "source": "Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOTEhMbXBHSlBud2dEODV3NzRnTDIzVXp5QzJleEZoUVJpVzJPcGQ1RlNKem81LUpmaV9sLTNNSnhiSE5vYnRPd1JWYXgySTJsOTVaOFJvV2VkVVdHbFVHTEJwOUNzU29oN1lBUExJQkxld3pFR1BvNWtrS1c4bmF3WVpFZmJkSEd3NElTLXZJM3hGR0o0MW1tcEppNklIcU5fRDlyZnNRN0RwdmQyN0dzZlNidjZUV2lIdWZqTEVnN3BPOG03WkhaLQ?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Earnings call transcript: Broadcom tops Q4 2026 forecasts, lifts AI outlook - Investing.com",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-11-16",
+          "kind": "news or press release",
+          "source": "Trefis",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZmhHTTB1UUJxeHRva0NXdFFoeUpuS3Byb3U1Qk1PcVFMWV9aV2RWeXhJR19fVlZwNGt3cXhqWGtiWkNBaDhVemxUZnhjMTR4RTlScTVKbm9iLU15cjVJWl9Mb3h2ZjRXbjVQb3ZLMGVDMHhjSnBEUV8wNy1menRRWnV6NHh5LXRPNmpZOVRsMWYtU3ZDbWlZanluVmFLWnRMVDlNTzNYa3c5UlJlUVctVGpVOA?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "The Dates That Matter Most For Broadcom Shareholders - Trefis",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-11-16",
+          "kind": "news or press release",
+          "source": "TradingView",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNTHVzbTEtUXl1dllTMjhYZThxQktYZFRFUHM1SzVhUnhVRUF3QlBNOU0yZGluMnV3N0JTYV9fUVppN3RxalFNSnc2ejFHWGNJaVl1V2lNY2ljbVl4RmpDZElMM0c4UU9UcmxJN1Q1NENLUEtKN1dUZlhsc0tWZ0ZGRWk4dExhSG5RdmRHRWNYRzZWWjdwaFpVZHJqSUlKYTVZWGVpYnQwNVcyeC13bEVWNldR?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Intel Faces a Shareholder Suit After a 29% Stock Drop - TradingView",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-10-04",
+          "kind": "news or press release",
+          "source": "24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOZ2lZZFB3ZmpQSGlxanc4a1d0NjE4ZHBqMkRRREFaYUc0MHZfZ0dPLVBBeGtIeFg5UHBKbjdoZ21FeS1YTFVnOG4wQmhDaUdpSnF6MF93ZmhrUEMzWUV3T050eVZ1eHBSRXF1TnJtaWhuUVdRNmYtc09jU1l2VWlsOWEydEJYRlVxa082ZVZWUUVpN0l4eWo3d1JKd0l4ODd2eEJuTmg4bXVYQzNvZHdOd2ctVE85SWJXcUE0aU9ZUmtuUC1RcW9XV3dPUjFWMzBoSTJydQ?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Broadcom's Massive $42 Billion Chip-Buying Deal with Anthropic Raises Circular Financing Worries - 24/7 Wall St.",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-03-02",
+          "kind": "SEC filing",
+          "source": "DEF 14A filed by Broadcom Inc.  (AVGO)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526085691/d49254ddef14a.htm",
+          "query": "\"request\" \"that\" \"proposal\"",
+          "passage": "Upon a request by Dr.&#160;Samueli in fiscal 2024 to pledge shares of Broadcom common stock as collateral for loans, the NCG Committee and our…",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-21"
+        }
+      ]
     }
   }
 }

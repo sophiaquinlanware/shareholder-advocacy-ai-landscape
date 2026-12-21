@@ -4,25 +4,26 @@
   2023,
   2024,
   2025,
-  2026
+  2026,
+  2027
  ],
  "estimates": {
   "refile": {
    "k": 17,
-   "n": 32
+   "n": 47
   },
   "lapsed_refile": {
    "k": 2,
-   "n": 14
+   "n": 27
   },
   "new_pair_exposed": {
-   "k": 7,
-   "n": 146,
+   "k": 8,
+   "n": 227,
    "label": "same ask filed at a same-role company the season before"
   },
   "new_pair_unexposed": {
    "k": 30,
-   "n": 840,
+   "n": 1062,
    "label": "not filed at a same-role company the season before"
   },
   "support_delta": {
@@ -30,7 +31,7 @@
    "mean": -4.09,
    "sd": 7.26,
    "log_sd": 0.526,
-   "use_mean": true
+   "use_mean": false
   },
   "commitment": {
    "k": 3,
@@ -50,18 +51,18 @@
    "n": 21
   },
   "exclusion": {
-   "k": 3,
-   "n": 60
+   "k": 4,
+   "n": 61
   },
   "exclusion_latest": {
-   "k": 3,
-   "n": 22,
-   "season": 2026
+   "k": 1,
+   "n": 1,
+   "season": 2027
   },
   "exclusion_before": {
-   "k": 0,
-   "n": 38,
-   "until": 2025
+   "k": 3,
+   "n": 60,
+   "until": 2026
   },
   "unit": "one per company, ask and season with a filing not lead-filed from a critical stance on ESG"
  },
@@ -210,29 +211,30 @@
   "fit_seasons": [
    2023,
    2024,
-   2025
+   2025,
+   2026
   ],
-  "test_season": 2026,
+  "test_season": 2027,
   "refiled": {
-   "expected": 4.3,
-   "actual": 6,
-   "eligible": 9
+   "expected": 7.9,
+   "actual": 0,
+   "eligible": 15
   },
   "lapsed": {
-   "expected": 3.0,
-   "actual": 2,
-   "eligible": 12
+   "expected": 2.4,
+   "actual": 0,
+   "eligible": 13
   },
   "new_pairs": {
-   "expected": 12.2,
-   "actual": 14
+   "expected": 12.6,
+   "actual": 1
   },
   "support_error": {
-   "n": 6,
-   "with_average_drift_mae": 8.14,
-   "same_as_last_year_mae": 9.0
+   "n": 0,
+   "with_average_drift_mae": null,
+   "same_as_last_year_mae": null
   },
-  "support_model": "last year's figure plus the average yearly change"
+  "support_model": "last year's figure carried forward"
  },
  "thresholds": {
   "values": [
@@ -505,6 +507,22 @@
        "nlpc",
        "nlpc"
       ]
+     }
+    ]
+   }
+  },
+  {
+   "company": "AVGO",
+   "ask": "ask-dc-climate-energy",
+   "all_critical": false,
+   "seasons": {
+    "2027": [
+     {
+      "id": "avgo-2027-notice-broadcomincparnassus121126",
+      "status": "excluded",
+      "support": null,
+      "critical": false,
+      "filers": []
      }
     ]
    }
@@ -2521,6 +2539,63 @@
     "unreviewed": 3
    }
   },
+  "Capital Group (American Funds)": {
+   "ask-dc-siting-rights": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-ai-misinformation": {
+    "for": 0,
+    "n": 5,
+    "unreviewed": 5
+   },
+   "ask-ai-oversight-reporting": {
+    "for": 0,
+    "n": 6,
+    "unreviewed": 6
+   },
+   "ask-customer-due-diligence": {
+    "for": 0,
+    "n": 6,
+    "unreviewed": 6
+   },
+   "ask-targeted-ads-rights": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-child-safety": {
+    "for": 1,
+    "n": 4,
+    "unreviewed": 4
+   },
+   "ask-ai-fossil-fuels": {
+    "for": 0,
+    "n": 2,
+    "unreviewed": 2
+   },
+   "ask-ai-training-data": {
+    "for": 0,
+    "n": 9,
+    "unreviewed": 9
+   },
+   "ask-dc-climate-energy": {
+    "for": 0,
+    "n": 9,
+    "unreviewed": 9
+   },
+   "ask-ai-bias": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-dc-water": {
+    "for": 0,
+    "n": 1,
+    "unreviewed": 1
+   }
+  },
   "Domini": {
    "ask-dc-siting-rights": {
     "for": 3,
@@ -2569,6 +2644,63 @@
    },
    "ask-dc-water": {
     "for": 2,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-ai-bias": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   }
+  },
+  "Fidelity": {
+   "ask-dc-siting-rights": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-ai-misinformation": {
+    "for": 1,
+    "n": 5,
+    "unreviewed": 5
+   },
+   "ask-ai-oversight-reporting": {
+    "for": 1,
+    "n": 6,
+    "unreviewed": 6
+   },
+   "ask-customer-due-diligence": {
+    "for": 0,
+    "n": 6,
+    "unreviewed": 6
+   },
+   "ask-targeted-ads-rights": {
+    "for": 1,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-child-safety": {
+    "for": 0,
+    "n": 4,
+    "unreviewed": 4
+   },
+   "ask-ai-fossil-fuels": {
+    "for": 0,
+    "n": 2,
+    "unreviewed": 2
+   },
+   "ask-ai-training-data": {
+    "for": 0,
+    "n": 9,
+    "unreviewed": 9
+   },
+   "ask-dc-climate-energy": {
+    "for": 0,
+    "n": 9,
+    "unreviewed": 9
+   },
+   "ask-dc-water": {
+    "for": 0,
     "n": 3,
     "unreviewed": 3
    },
@@ -2692,6 +2824,63 @@
     "unreviewed": 2
    }
   },
+  "JPMorgan": {
+   "ask-dc-siting-rights": {
+    "for": 1,
+    "n": 2,
+    "unreviewed": 2
+   },
+   "ask-ai-misinformation": {
+    "for": 1,
+    "n": 5,
+    "unreviewed": 5
+   },
+   "ask-ai-oversight-reporting": {
+    "for": 0,
+    "n": 6,
+    "unreviewed": 6
+   },
+   "ask-customer-due-diligence": {
+    "for": 1,
+    "n": 5,
+    "unreviewed": 5
+   },
+   "ask-targeted-ads-rights": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-child-safety": {
+    "for": 1,
+    "n": 5,
+    "unreviewed": 5
+   },
+   "ask-ai-fossil-fuels": {
+    "for": 0,
+    "n": 2,
+    "unreviewed": 2
+   },
+   "ask-ai-training-data": {
+    "for": 1,
+    "n": 9,
+    "unreviewed": 9
+   },
+   "ask-dc-climate-energy": {
+    "for": 0,
+    "n": 9,
+    "unreviewed": 9
+   },
+   "ask-dc-water": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-ai-bias": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   }
+  },
   "Parnassus": {
    "ask-dc-siting-rights": {
     "for": 3,
@@ -2804,6 +2993,63 @@
     "for": 0,
     "n": 2,
     "unreviewed": 2
+   }
+  },
+  "State Street (SPDR)": {
+   "ask-dc-siting-rights": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-ai-misinformation": {
+    "for": 0,
+    "n": 5,
+    "unreviewed": 5
+   },
+   "ask-ai-oversight-reporting": {
+    "for": 0,
+    "n": 6,
+    "unreviewed": 6
+   },
+   "ask-customer-due-diligence": {
+    "for": 0,
+    "n": 6,
+    "unreviewed": 6
+   },
+   "ask-targeted-ads-rights": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-child-safety": {
+    "for": 0,
+    "n": 4,
+    "unreviewed": 4
+   },
+   "ask-ai-fossil-fuels": {
+    "for": 0,
+    "n": 2,
+    "unreviewed": 2
+   },
+   "ask-ai-training-data": {
+    "for": 0,
+    "n": 9,
+    "unreviewed": 9
+   },
+   "ask-dc-climate-energy": {
+    "for": 0,
+    "n": 9,
+    "unreviewed": 9
+   },
+   "ask-dc-water": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
+   },
+   "ask-ai-bias": {
+    "for": 0,
+    "n": 3,
+    "unreviewed": 3
    }
   },
   "TIAA-CREF": {
