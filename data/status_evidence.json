@@ -1,6 +1,6 @@
 {
   "about": "Public statements that may show what became of a proposal whose result is not settled in data/proposals.json. Found automatically by scripts/status_evidence.py; a hit is a lead for a person to read, not a status. Signals are read from the words around the match.",
-  "built": "2026-12-21",
+  "built": "2026-12-28",
   "sources_checked": {
     "sec": true,
     "news": true,
@@ -43,17 +43,6 @@
           "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312525139948/d949049d8k.htm",
           "query": "\"implementing\" \"app\" \"proposal\"",
           "passage": "A stockholder proposal presented at the 2025 Annual Meeting but not included in the 2025 Proxy Statement regarding a report on implementing AI app&#160;preload…",
-          "signal": "mention",
-          "reviewed": false,
-          "first_seen": "2026-12-15"
-        },
-        {
-          "date": "2025-06-10",
-          "kind": "news or press release",
-          "source": "WIRED",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9EOWFOMHh5SDNLMHN3TnlZbWlySFZ1RjJWZjB6d3hUdEFtbEZtY09ic29MeHMxbWFVUzY4c003RFNxS2I0N3RHOEdXb3UxakJDdnJoNXA1Vkl6eVEtZjN3N1JyQ1dyMzktVHpScElBMmpGbzA5?oc=5",
-          "query": "\"Alphabet\" implementing app shareholder",
-          "passage": "A Google Shareholder Is Suing the Company Over the TikTok Ban - WIRED",
           "signal": "mention",
           "reviewed": false,
           "first_seen": "2026-12-15"
@@ -456,30 +445,8 @@
       "title": "Shareholders request that Broadcom issue a report, at reasonable cost and omitting proprietary information, on how it is responding to the AI industry’s demand for energy efficiency and lower-emiss…",
       "filer": null,
       "status_now": "excluded",
-      "outcome_now": null,
+      "outcome_now": "excluded",
       "evidence": [
-        {
-          "date": "2026-12-21",
-          "kind": "news or press release",
-          "source": "Longbridge",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1lV2pncmppR2tvMUNCMEJmNEUzd0FrR2NvY041U2IyNmpELW1hcVpwNTloeTV1cWZ5SmVQSlc2dnViZUhhTlR6NVFnNTFmM3R3Nnc?oc=5",
-          "query": "\"Broadcom\" request that shareholder",
-          "passage": "NVIDIA Faces Shareholder \"Palace Coup\": Proposals Demand… - Longbridge",
-          "signal": "mention",
-          "reviewed": false,
-          "first_seen": "2026-12-21"
-        },
-        {
-          "date": "2026-12-18",
-          "kind": "news or press release",
-          "source": "Nasdaq",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOX0JtLWFuc09YNHpicmFMMzhlUFdqLVkxM3F2VW5tZVFMRkh1X1liaGpDQzc0OV9MUjZOLWlMeW81cjZuVVkxLTlpWm1xdTBJOUs1QTd2WFl5MHloemdsSmtIbG9sY25hem1LRW9kX0FjXy1xRldBS1pOa2pMUlVQTTZJNmZjaWI4Vl90akx3YTdZWDVsaDdyVEE5SEJkZUgtVUhqSUp3N1IxTW9pZ3J3RUdfVTI3VTQ?oc=5",
-          "query": "\"Broadcom\" request that shareholder",
-          "passage": "Stock Market Today, Dec. 18: Broadcom Stock Shrugs Off Elon Musk's SpaceX Denial and Micron's Earnings Sell-Off - Nasdaq",
-          "signal": "mention",
-          "reviewed": false,
-          "first_seen": "2026-12-21"
-        },
         {
           "date": "2026-12-18",
           "kind": "news or press release",
@@ -503,28 +470,6 @@
           "first_seen": "2026-12-21"
         },
         {
-          "date": "2026-12-10",
-          "kind": "news or press release",
-          "source": "TipRanks",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVXkzYWt2TmdqaDhSRVM3S012ZjVUZjY3VG1kSFlQb3hUdGQ5ei1DRUVEaXRCQlJ2OWhmdkczVTlXQUNCWktuNDlYN2V6N0Z4aEtrZDJ5YVRpS0prWnN3a2tkSWpNUVY0eTVLOWFnZjVodmE1ZTd6M2hrOUhwQTFFNFpxaXVRbGFpb0drTVpZdVB5a2tDcWNOazc4Vl94RDg?oc=5",
-          "query": "\"Broadcom\" request that shareholder",
-          "passage": "Broadcom Earnings Call Signals AI Growth Surge - TipRanks",
-          "signal": "mention",
-          "reviewed": false,
-          "first_seen": "2026-12-21"
-        },
-        {
-          "date": "2026-12-09",
-          "kind": "news or press release",
-          "source": "Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQ20xckV0ajFGNTlwV2FSb2s4Sk40YzF6VDhkOVZwVWhkRUZUbV9CMnJENk56cHdvd2xsNlE5RVJKdjJXZUtfUlVmZGlweWNuZlRNTWhpblhVSVQxcmlMUzI4enZTRHJidkFRSEdGNW1HZlRVRC0ydmdpYWVjS2dsSFlhZVpHMV9XYlB3ZHpKVUg4WXpPWTZ6MmMtcXlZblYxREE?oc=5",
-          "query": "\"Broadcom\" request that shareholder",
-          "passage": "Broadcom Q4 Earnings Call Highlights - Yahoo Finance",
-          "signal": "mention",
-          "reviewed": false,
-          "first_seen": "2026-12-21"
-        },
-        {
           "date": "2026-12-09",
           "kind": "news or press release",
           "source": "Investing.com",
@@ -534,6 +479,17 @@
           "signal": "mention",
           "reviewed": false,
           "first_seen": "2026-12-21"
+        },
+        {
+          "date": "2026-12-09",
+          "kind": "news or press release",
+          "source": "MarketBeat",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQVUF0aW9oeE5aQkxNSXhqUU9lQktyRG43cFo4Q21kaHhpXzFleWdKQUpBMzR2Vi1fX3BSUEdIMWxheEhRcW9IUWdYZ1Y2ZEZ1MWxtTnphdTdQcjNtcjduR0xEVDUxNGw3cVJYUG1DRnpvOTRvZjdESFNSRzJFMG1zV2I3QXVRaGQ1c2FBeV9MekFLblBOWmRYZi1YSlM0dHZmLVV3?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Broadcom Q4 Earnings Call Highlights - MarketBeat",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-28"
         },
         {
           "date": "2026-11-16",
@@ -558,15 +514,48 @@
           "first_seen": "2026-12-21"
         },
         {
-          "date": "2026-10-04",
+          "date": "2026-11-10",
           "kind": "news or press release",
-          "source": "24/7 Wall St.",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOZ2lZZFB3ZmpQSGlxanc4a1d0NjE4ZHBqMkRRREFaYUc0MHZfZ0dPLVBBeGtIeFg5UHBKbjdoZ21FeS1YTFVnOG4wQmhDaUdpSnF6MF93ZmhrUEMzWUV3T050eVZ1eHBSRXF1TnJtaWhuUVdRNmYtc09jU1l2VWlsOWEydEJYRlVxa082ZVZWUUVpN0l4eWo3d1JKd0l4ODd2eEJuTmg4bXVYQzNvZHdOd2ctVE85SWJXcUE0aU9ZUmtuUC1RcW9XV3dPUjFWMzBoSTJydQ?oc=5",
+          "source": "Security Boulevard",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWlRIYXpRTERDbjRuNU9KZF9ITHJOQXNmU1V1djNfVzFScmp2RWd5ZGZ6WWJLdDg2QnFSdFQxQlFCckY3ZmY5TWQ4RXcwSHVZT21tUi1RSDh1X21idGZhSmViMEpMTlNaSnlST2gta0lwTlZaOTRLcDl5elBHd04xSWdMYzNNVWk1cG90UGdIcXFCUXJnZTRadlVaOFhEbXZDc1J5RkRVdXJFOTB4Z1lEVFVqei1uVVNYX0Z2a3dOUWtSV2RIc3hOZTJmQnRyMUk?oc=5",
           "query": "\"Broadcom\" request that shareholder",
-          "passage": "Broadcom's Massive $42 Billion Chip-Buying Deal with Anthropic Raises Circular Financing Worries - 24/7 Wall St.",
+          "passage": "NVIDIA and CEO Jensen Huang Sued by Shareholders Over Alleged Affair with Suspected Chinese Spy - Security Boulevard",
           "signal": "mention",
           "reviewed": false,
-          "first_seen": "2026-12-21"
+          "first_seen": "2026-12-28"
+        },
+        {
+          "date": "2026-11-10",
+          "kind": "news or press release",
+          "source": "Newsweek",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPTjVlQUtmd1ZoZmt4WVZDdlhMNkVSam9HVXNRLWtJZmVEcE1qY2hLeF9hRTRQelBZUzViaFBxRVZQZjNOdWgwV2ZzUkdBeDAydmpLb0lCNi05R28wVWh1c1JDNDN5TW9FdVZ5Wm5rSnFHbDB5MVJ4WjlmRy1pNkFLNkdYcl9iUmhoX2ZDWG5n?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Who Could Replace Jensen Huang as Nvidia CEO? Nobody - Newsweek",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-28"
+        },
+        {
+          "date": "2026-11-09",
+          "kind": "news or press release",
+          "source": "24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSWdMLXdhUnNDS2pKR2Nfdm1nRURxX2xXV0NoNFg4S3oxbnNCWVFYTHE3SzBfcmRxdTRBZTl3WnowRUNzTkNjOEt6M2lsbzdmLTkzZE5hZ29YeGxnaGt1em1mSzA0V0ZyazFVTjFFdXpCMmk3ZVVUSVhEZFZyYzRNekZkOUYwbThVbDF1dUthU1J5c1VYQjVvWXhKZlRVSFlNNEQzNENCcFFJOU5OSGlraUhQN1p0MTNGWV9sVElRSDVkY056aE5KZVM5QjlJMkk4OWc?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Cramer's Advice For Nvidia Makes Even More Sense Now As Stock Drops As Board Investigates CEO - 24/7 Wall St.",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-28"
+        },
+        {
+          "date": "2026-08-16",
+          "kind": "news or press release",
+          "source": "富途牛牛",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOaVFRMXNWbTkwMWotLS0taFhXaUlMYUpHd2Fxcm1NeXRNeDg1elVMbC1BYkFkWGlRVHRmTVk1YUtvek9iaTlYX2hRc2tSM2pFelJ3Y0pPdlpXcmgwNWVsLVFoaVNCSG0tMGlNQU9CWXpqc19PcGNNQms5RnhFQzV4NTd2MDl0dThUV3d3T3BqU2dIaHFIZzFWUHBmaWZLejJnQlBsOHpWaw?oc=5",
+          "query": "\"Broadcom\" request that shareholder",
+          "passage": "Futu Morning Brief | Is AI infrastructure beginning to monetize? S&P 500 earnings growth hits a 30-year high; NVIDIA discloses SpaceX stake for the first time, becoming its sixth-largest shareholder; U.S. data center demand spills over into power generati - 富途牛牛",
+          "signal": "mention",
+          "reviewed": false,
+          "first_seen": "2026-12-28"
         },
         {
           "date": "2026-03-02",

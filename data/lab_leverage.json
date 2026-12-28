@@ -33,82 +33,6 @@
      "levers": []
     },
     {
-     "ticker": "GOOGL",
-     "name": "Alphabet",
-     "route": "narrowing",
-     "route_reason": "The notice route stays open, but Page and Brin hold about 52.7% of the vote, so no proposal or director vote can pass without them.",
-     "shareholder_route": "US proxy rules apply",
-     "next_deadline": "2026-12-25",
-     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
-     "next_deadline_status": "open",
-     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
-     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000085/googexhibit302.htm",
-     "threshold": "None beyond being a shareholder of record",
-     "control": "Class B shares carry 10 votes each. Page and Brin together hold about 52.7% of voting power.",
-     "control_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
-     "ai_proposals_filed": 20,
-     "holders": [
-      {
-       "id": "vanguard",
-       "name": "Vanguard Group Inc",
-       "value_usd": 297329954660.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
-      },
-      {
-       "id": "blackrock",
-       "name": "BlackRock, Inc.",
-       "value_usd": 282699436332.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
-      },
-      {
-       "id": "state-street",
-       "name": "State Street Corp",
-       "value_usd": 149566245736.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
-      },
-      {
-       "id": "fidelity",
-       "name": "FMR LLC",
-       "value_usd": 125345370941.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
-      },
-      {
-       "id": "nbim",
-       "name": "Norges Bank Investment Management",
-       "value_usd": 50466058081,
-       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
-      },
-      {
-       "id": "legal-general",
-       "name": "Legal & General Group",
-       "value_usd": 23118465179.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
-      }
-     ],
-     "holders_count": 22,
-     "direct": false,
-     "levers": [
-      {
-       "type": "equity stake",
-       "description": "about 13.7% of all stock post-IPO (non-voting Class N), incl. about $10B bought in IPO private placement.",
-       "strength": 3,
-       "strength_label": "strong",
-       "strength_reason": "Second-largest economic holder, though shares carry no votes.",
-       "as_of": "2026-11",
-       "source_url": "https://techcrunch.com/2026/11/17/amazon-and-google-will-together-own-nearly-30-of-anthropic-after-its-ipo/"
-      },
-      {
-       "type": "cloud/compute provider",
-       "description": "Up to 1M TPUs (Oct 2025) plus multi-GW next-gen TPU deal with Broadcom from 2027.",
-       "strength": 3,
-       "strength_label": "strong",
-       "strength_reason": "One of Anthropic's three core compute platforms.",
-       "as_of": "2026-04",
-       "source_url": "https://www.anthropic.com/news/google-broadcom-partnership-compute"
-      }
-     ]
-    },
-    {
      "ticker": "AMZN",
      "name": "Amazon",
      "route": "open",
@@ -181,6 +105,82 @@
        "strength_reason": "Anthropic's primary training infrastructure.",
        "as_of": "2026-04",
        "source_url": "https://www.anthropic.com/news/anthropic-amazon-compute"
+      }
+     ]
+    },
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet",
+     "route": "narrowing",
+     "route_reason": "The notice route stays open, but Page and Brin hold about 52.7% of the vote, so no proposal or director vote can pass without them.",
+     "shareholder_route": "US proxy rules apply",
+     "next_deadline": "2026-12-25",
+     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+     "next_deadline_status": "passed",
+     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
+     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000085/googexhibit302.htm",
+     "threshold": "None beyond being a shareholder of record",
+     "control": "Class B shares carry 10 votes each. Page and Brin together hold about 52.7% of voting power.",
+     "control_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+     "ai_proposals_filed": 20,
+     "holders": [
+      {
+       "id": "vanguard",
+       "name": "Vanguard Group Inc",
+       "value_usd": 297329954660.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
+      },
+      {
+       "id": "blackrock",
+       "name": "BlackRock, Inc.",
+       "value_usd": 282699436332.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
+      },
+      {
+       "id": "state-street",
+       "name": "State Street Corp",
+       "value_usd": 149566245736.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
+      },
+      {
+       "id": "fidelity",
+       "name": "FMR LLC",
+       "value_usd": 125345370941.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+      },
+      {
+       "id": "nbim",
+       "name": "Norges Bank Investment Management",
+       "value_usd": 50466058081,
+       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
+      },
+      {
+       "id": "legal-general",
+       "name": "Legal & General Group",
+       "value_usd": 23118465179.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+      }
+     ],
+     "holders_count": 22,
+     "direct": false,
+     "levers": [
+      {
+       "type": "equity stake",
+       "description": "about 13.7% of all stock post-IPO (non-voting Class N), incl. about $10B bought in IPO private placement.",
+       "strength": 3,
+       "strength_label": "strong",
+       "strength_reason": "Second-largest economic holder, though shares carry no votes.",
+       "as_of": "2026-11",
+       "source_url": "https://techcrunch.com/2026/11/17/amazon-and-google-will-together-own-nearly-30-of-anthropic-after-its-ipo/"
+      },
+      {
+       "type": "cloud/compute provider",
+       "description": "Up to 1M TPUs (Oct 2025) plus multi-GW next-gen TPU deal with Broadcom from 2027.",
+       "strength": 3,
+       "strength_label": "strong",
+       "strength_reason": "One of Anthropic's three core compute platforms.",
+       "as_of": "2026-04",
+       "source_url": "https://www.anthropic.com/news/google-broadcom-partnership-compute"
       }
      ]
     },
@@ -1086,73 +1086,6 @@
      ]
     },
     {
-     "ticker": "CRWV",
-     "name": "CoreWeave",
-     "route": "narrowing",
-     "route_reason": "The notice route stays open, but directors and officers hold 72.32% of the vote through Class B shares and directors are elected by plurality on a classified board.",
-     "shareholder_route": "US proxy rules apply",
-     "next_deadline": "2026-12-23",
-     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm",
-     "next_deadline_status": "open",
-     "how_to_file": "A stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
-     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525085800/d935353dex32.htm",
-     "threshold": "None beyond being a shareholder of record",
-     "control": "Class B shares carry 10 votes each. As of April 15, 2026, Intrator holds 38.70% of voting power, Venturo 20.30% and McBee 14.59%; directors and officers as a group hold 72.32%.",
-     "control_source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm",
-     "ai_proposals_filed": 0,
-     "holders": [
-      {
-       "id": "vanguard",
-       "name": "Vanguard Group Inc",
-       "value_usd": 3074787928.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
-      },
-      {
-       "id": "blackrock",
-       "name": "BlackRock, Inc.",
-       "value_usd": 2589120251.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
-      },
-      {
-       "id": "state-street",
-       "name": "State Street Corp",
-       "value_usd": 674266111.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
-      },
-      {
-       "id": "nbim",
-       "name": "Norges Bank Investment Management",
-       "value_usd": 611817235,
-       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
-      },
-      {
-       "id": "fidelity",
-       "name": "FMR LLC",
-       "value_usd": 118407219.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
-      },
-      {
-       "id": "legal-general",
-       "name": "Legal & General Group",
-       "value_usd": 116958255.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
-      }
-     ],
-     "holders_count": 10,
-     "direct": false,
-     "levers": [
-      {
-       "type": "cloud/compute provider",
-       "description": "Contracts expanded by up to $6.5B, totaling about $22.4B (Sept 2025).",
-       "strength": 2,
-       "strength_label": "medium",
-       "strength_reason": "Large contract; OpenAI is a top CoreWeave customer.",
-       "as_of": "2025-09",
-       "source_url": "https://www.coreweave.com/news/coreweave-expands-agreement-with-openai-by-up-to-6-5b"
-      }
-     ]
-    },
-    {
      "ticker": "005930",
      "name": "Samsung Electronics",
      "route": null,
@@ -1280,6 +1213,73 @@
      ]
     },
     {
+     "ticker": "CRWV",
+     "name": "CoreWeave",
+     "route": "narrowing",
+     "route_reason": "The notice route stays open, but directors and officers hold 72.32% of the vote through Class B shares and directors are elected by plurality on a classified board.",
+     "shareholder_route": "US proxy rules apply",
+     "next_deadline": "2026-12-23",
+     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm",
+     "next_deadline_status": "passed",
+     "how_to_file": "A stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
+     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525085800/d935353dex32.htm",
+     "threshold": "None beyond being a shareholder of record",
+     "control": "Class B shares carry 10 votes each. As of April 15, 2026, Intrator holds 38.70% of voting power, Venturo 20.30% and McBee 14.59%; directors and officers as a group hold 72.32%.",
+     "control_source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm",
+     "ai_proposals_filed": 0,
+     "holders": [
+      {
+       "id": "vanguard",
+       "name": "Vanguard Group Inc",
+       "value_usd": 3074787928.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
+      },
+      {
+       "id": "blackrock",
+       "name": "BlackRock, Inc.",
+       "value_usd": 2589120251.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
+      },
+      {
+       "id": "state-street",
+       "name": "State Street Corp",
+       "value_usd": 674266111.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
+      },
+      {
+       "id": "nbim",
+       "name": "Norges Bank Investment Management",
+       "value_usd": 611817235,
+       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
+      },
+      {
+       "id": "fidelity",
+       "name": "FMR LLC",
+       "value_usd": 118407219.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+      },
+      {
+       "id": "legal-general",
+       "name": "Legal & General Group",
+       "value_usd": 116958255.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+      }
+     ],
+     "holders_count": 10,
+     "direct": false,
+     "levers": [
+      {
+       "type": "cloud/compute provider",
+       "description": "Contracts expanded by up to $6.5B, totaling about $22.4B (Sept 2025).",
+       "strength": 2,
+       "strength_label": "medium",
+       "strength_reason": "Large contract; OpenAI is a top CoreWeave customer.",
+       "as_of": "2025-09",
+       "source_url": "https://www.coreweave.com/news/coreweave-expands-agreement-with-openai-by-up-to-6-5b"
+      }
+     ]
+    },
+    {
      "ticker": "GOOGL",
      "name": "Alphabet",
      "route": "narrowing",
@@ -1287,7 +1287,7 @@
      "shareholder_route": "US proxy rules apply",
      "next_deadline": "2026-12-25",
      "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
-     "next_deadline_status": "open",
+     "next_deadline_status": "passed",
      "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
      "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000085/googexhibit302.htm",
      "threshold": "None beyond being a shareholder of record",
@@ -1908,7 +1908,7 @@
      "shareholder_route": "US proxy rules apply",
      "next_deadline": "2026-12-25",
      "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
-     "next_deadline_status": "open",
+     "next_deadline_status": "passed",
      "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
      "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000085/googexhibit302.htm",
      "threshold": "None beyond being a shareholder of record",
@@ -2182,140 +2182,6 @@
      ]
     },
     {
-     "ticker": "CRWV",
-     "name": "CoreWeave",
-     "route": "narrowing",
-     "route_reason": "The notice route stays open, but directors and officers hold 72.32% of the vote through Class B shares and directors are elected by plurality on a classified board.",
-     "shareholder_route": "US proxy rules apply",
-     "next_deadline": "2026-12-23",
-     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm",
-     "next_deadline_status": "open",
-     "how_to_file": "A stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
-     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525085800/d935353dex32.htm",
-     "threshold": "None beyond being a shareholder of record",
-     "control": "Class B shares carry 10 votes each. As of April 15, 2026, Intrator holds 38.70% of voting power, Venturo 20.30% and McBee 14.59%; directors and officers as a group hold 72.32%.",
-     "control_source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm",
-     "ai_proposals_filed": 0,
-     "holders": [
-      {
-       "id": "vanguard",
-       "name": "Vanguard Group Inc",
-       "value_usd": 3074787928.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
-      },
-      {
-       "id": "blackrock",
-       "name": "BlackRock, Inc.",
-       "value_usd": 2589120251.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
-      },
-      {
-       "id": "state-street",
-       "name": "State Street Corp",
-       "value_usd": 674266111.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
-      },
-      {
-       "id": "nbim",
-       "name": "Norges Bank Investment Management",
-       "value_usd": 611817235,
-       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
-      },
-      {
-       "id": "fidelity",
-       "name": "FMR LLC",
-       "value_usd": 118407219.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
-      },
-      {
-       "id": "legal-general",
-       "name": "Legal & General Group",
-       "value_usd": 116958255.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
-      }
-     ],
-     "holders_count": 10,
-     "direct": false,
-     "levers": [
-      {
-       "type": "cloud/compute provider",
-       "description": "Meta committed additional $21B (2027-2032) on top of $14.2B Sept 2025 deal.",
-       "strength": 2,
-       "strength_label": "medium",
-       "strength_reason": "Major external compute source for Meta AI.",
-       "as_of": "2026-04",
-       "source_url": "https://www.ciodive.com/news/meta-coreweave-strike-deal-expansion-compute-capacity/817109/"
-      }
-     ]
-    },
-    {
-     "ticker": "GOOGL",
-     "name": "Alphabet",
-     "route": "narrowing",
-     "route_reason": "The notice route stays open, but Page and Brin hold about 52.7% of the vote, so no proposal or director vote can pass without them.",
-     "shareholder_route": "US proxy rules apply",
-     "next_deadline": "2026-12-25",
-     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
-     "next_deadline_status": "open",
-     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
-     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000085/googexhibit302.htm",
-     "threshold": "None beyond being a shareholder of record",
-     "control": "Class B shares carry 10 votes each. Page and Brin together hold about 52.7% of voting power.",
-     "control_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
-     "ai_proposals_filed": 20,
-     "holders": [
-      {
-       "id": "vanguard",
-       "name": "Vanguard Group Inc",
-       "value_usd": 297329954660.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
-      },
-      {
-       "id": "blackrock",
-       "name": "BlackRock, Inc.",
-       "value_usd": 282699436332.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
-      },
-      {
-       "id": "state-street",
-       "name": "State Street Corp",
-       "value_usd": 149566245736.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
-      },
-      {
-       "id": "fidelity",
-       "name": "FMR LLC",
-       "value_usd": 125345370941.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
-      },
-      {
-       "id": "nbim",
-       "name": "Norges Bank Investment Management",
-       "value_usd": 50466058081,
-       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
-      },
-      {
-       "id": "legal-general",
-       "name": "Legal & General Group",
-       "value_usd": 23118465179.0,
-       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
-      }
-     ],
-     "holders_count": 22,
-     "direct": false,
-     "levers": [
-      {
-       "type": "cloud/compute provider",
-       "description": "Multi-year deal for Meta to rent Google TPUs (reported Feb 2026); $10B+ cloud deal Aug 2025.",
-       "strength": 2,
-       "strength_label": "medium",
-       "strength_reason": "Rival supplies Meta training compute.",
-       "as_of": "2026-02",
-       "source_url": "https://siliconangle.com/2026/02/26/google-meta-reportedly-strike-new-multibillion-dollar-ai-chip-deal/"
-      }
-     ]
-    },
-    {
      "ticker": "NBIS",
      "name": "Nebius Group",
      "route": null,
@@ -2409,6 +2275,140 @@
        "strength_reason": "Large second-source accelerator supply.",
        "as_of": "2026-03",
        "source_url": "https://www.techrepublic.com/article/news-meta-27b-ai-infrastructure-deal-nebius/"
+      }
+     ]
+    },
+    {
+     "ticker": "CRWV",
+     "name": "CoreWeave",
+     "route": "narrowing",
+     "route_reason": "The notice route stays open, but directors and officers hold 72.32% of the vote through Class B shares and directors are elected by plurality on a classified board.",
+     "shareholder_route": "US proxy rules apply",
+     "next_deadline": "2026-12-23",
+     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm",
+     "next_deadline_status": "passed",
+     "how_to_file": "A stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
+     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1769628/000119312525085800/d935353dex32.htm",
+     "threshold": "None beyond being a shareholder of record",
+     "control": "Class B shares carry 10 votes each. As of April 15, 2026, Intrator holds 38.70% of voting power, Venturo 20.30% and McBee 14.59%; directors and officers as a group hold 72.32%.",
+     "control_source": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000191/crwv-20260422.htm",
+     "ai_proposals_filed": 0,
+     "holders": [
+      {
+       "id": "vanguard",
+       "name": "Vanguard Group Inc",
+       "value_usd": 3074787928.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
+      },
+      {
+       "id": "blackrock",
+       "name": "BlackRock, Inc.",
+       "value_usd": 2589120251.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
+      },
+      {
+       "id": "state-street",
+       "name": "State Street Corp",
+       "value_usd": 674266111.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
+      },
+      {
+       "id": "nbim",
+       "name": "Norges Bank Investment Management",
+       "value_usd": 611817235,
+       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
+      },
+      {
+       "id": "fidelity",
+       "name": "FMR LLC",
+       "value_usd": 118407219.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+      },
+      {
+       "id": "legal-general",
+       "name": "Legal & General Group",
+       "value_usd": 116958255.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+      }
+     ],
+     "holders_count": 10,
+     "direct": false,
+     "levers": [
+      {
+       "type": "cloud/compute provider",
+       "description": "Meta committed additional $21B (2027-2032) on top of $14.2B Sept 2025 deal.",
+       "strength": 2,
+       "strength_label": "medium",
+       "strength_reason": "Major external compute source for Meta AI.",
+       "as_of": "2026-04",
+       "source_url": "https://www.ciodive.com/news/meta-coreweave-strike-deal-expansion-compute-capacity/817109/"
+      }
+     ]
+    },
+    {
+     "ticker": "GOOGL",
+     "name": "Alphabet",
+     "route": "narrowing",
+     "route_reason": "The notice route stays open, but Page and Brin hold about 52.7% of the vote, so no proposal or director vote can pass without them.",
+     "shareholder_route": "US proxy rules apply",
+     "next_deadline": "2026-12-25",
+     "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+     "next_deadline_status": "passed",
+     "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
+     "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000085/googexhibit302.htm",
+     "threshold": "None beyond being a shareholder of record",
+     "control": "Class B shares carry 10 votes each. Page and Brin together hold about 52.7% of voting power.",
+     "control_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
+     "ai_proposals_filed": 20,
+     "holders": [
+      {
+       "id": "vanguard",
+       "name": "Vanguard Group Inc",
+       "value_usd": 297329954660.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2100121/000210012126001150/"
+      },
+      {
+       "id": "blackrock",
+       "name": "BlackRock, Inc.",
+       "value_usd": 282699436332.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/2012383/000201238326003985/"
+      },
+      {
+       "id": "state-street",
+       "name": "State Street Corp",
+       "value_usd": 149566245736.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000747/"
+      },
+      {
+       "id": "fidelity",
+       "name": "FMR LLC",
+       "value_usd": 125345370941.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/315066/000031506626002964/"
+      },
+      {
+       "id": "nbim",
+       "name": "Norges Bank Investment Management",
+       "value_usd": 50466058081,
+       "source_url": "https://www.nbim.no/api/investments/v2/2026-06-30.json?v=a67e1dcf"
+      },
+      {
+       "id": "legal-general",
+       "name": "Legal & General Group",
+       "value_usd": 23118465179.0,
+       "source_url": "https://www.sec.gov/Archives/edgar/data/764068/000149511526000075/"
+      }
+     ],
+     "holders_count": 22,
+     "direct": false,
+     "levers": [
+      {
+       "type": "cloud/compute provider",
+       "description": "Multi-year deal for Meta to rent Google TPUs (reported Feb 2026); $10B+ cloud deal Aug 2025.",
+       "strength": 2,
+       "strength_label": "medium",
+       "strength_reason": "Rival supplies Meta training compute.",
+       "as_of": "2026-02",
+       "source_url": "https://siliconangle.com/2026/02/26/google-meta-reportedly-strike-new-multibillion-dollar-ai-chip-deal/"
       }
      ]
     }
@@ -2616,7 +2616,7 @@
      "shareholder_route": "US proxy rules apply",
      "next_deadline": "2026-12-25",
      "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
-     "next_deadline_status": "open",
+     "next_deadline_status": "passed",
      "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
      "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000085/googexhibit302.htm",
      "threshold": "None beyond being a shareholder of record",
@@ -3514,7 +3514,7 @@
      "shareholder_route": "US proxy rules apply",
      "next_deadline": "2026-12-25",
      "next_deadline_source": "https://www.sec.gov/Archives/edgar/data/1652044/000130817926000342/goog-20260424.htm",
-     "next_deadline_status": "open",
+     "next_deadline_status": "passed",
      "how_to_file": "Any stockholder of record can bring a proposal with notice 90 to 120 days before the anniversary of the last meeting. No minimum stake.",
      "how_to_file_source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204422000085/googexhibit302.htm",
      "threshold": "None beyond being a shareholder of record",
